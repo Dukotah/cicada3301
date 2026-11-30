@@ -22,7 +22,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C2** | Recognize plaintext in short windows | ML / stats people | days | `challenges/c2_short_recognizer.py` | +0.05 over baseline on a held-out text | baseline **0.408** |
 | **C3** | Certify your decoder | anyone running sweeps | hours | `challenges/c3_decoder_gates.py` | 7/7 gates | reference beam |
 | **C4** | Read a page independently | humans, vision models | ~1 hour per page | `challenges/c4_transcription.py` | a full read of a page nobody has re-read | **1/57** pages |
-| **C5** | Explain the T7 anomaly | modelers | days to weeks | `challenges/c5_t7_mechanism.py` | fits all 7 statistics, evidence ratio ≥ 3 | flat filter: misfits T7 |
+| ~~C5~~ | Explain the T7 anomaly *(finish line broken, pending re-spec as C5b)* | modelers | days to weeks | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | flat filter: misfits T7 |
 | **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | none yet |
 | **C7** | Forge a reference corpus *(heavy lift)* | linguists, corpus builders | days | `challenges/c7_corpus_forge.py` | a validated corpus in a register nobody has covered | 6 language families covered |
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
@@ -172,6 +172,19 @@ throwaway random-session model we tried fits all seven and scores **0.03**.
 **Rules:** at most 5 free parameters, named in your file. The generator may not read the LP2
 stream, its doublet positions or its gaps. A winning mechanism becomes a constraint on the
 key generator, which is the most direct path from an anomaly to the cipher.
+
+> **Status 2026-11-30: this finish line is broken and we are not crediting wins against it.**
+> Carcey ([#19](https://github.com/Dukotah/cicada3301/issues/19)) pre-registered a calibrated
+> search and showed that a 4-parameter modulated-renewal generator meets the gate on flat-filter
+> streams that were rejection-sampled to carry T7 by chance. We reproduced it with our own code
+> and our own draws: the submitted generator meets the finish line on **17 of 20** chance streams
+> (median evidence ratio 21.29), against 8.27 / 7.22 on the real stream. The evidence ratio
+> penalises a vague model but not a sharp one aimed at the single statistic, so at n = 86 it does
+> not discriminate. This extends R45-T1's "not separable at n = 86" from rate models to the
+> doublet positions as a whole. It is **not** evidence that T7 is chance: the nulls are selected
+> on the outcome. C5b will have to ask for a prediction outside the doublet positions, in the
+> doublet values or in the key. Reproduce:
+> `python challenges/c5_gate_falsepos_check.py <submission.py> 20 1000`.
 
 ## C6 — Break one of our closures
 
@@ -581,5 +594,6 @@ the 12,956-rune unsolved stream is reproduced exactly by ONE generator target fr
 | **njloof** | Page numbering from 50 on, traced to the runes-only extraction; book p51 read 92/92 | [#14](https://github.com/Dukotah/cicada3301/issues/14), `liber-primus/data/PAGE-NUMBERING.md` |
 | **njloof** | Reproduced T7 with independent nulls; corrected our "doublet-free" mislabel | [#13](https://github.com/Dukotah/cicada3301/issues/13), [njloof/cicada-lp2-sweeps](https://github.com/njloof/cicada-lp2-sweeps) |
 | **RETSAM3301** | Separator corrections on seg 8 and seg 40; first image-to-page mapping | [#12](https://github.com/Dukotah/cicada3301/issues/12) |
+| **Carcey** | Broke C5's finish line: a pre-registered false-positive control shows a tuned mechanism meets the gate on chance-T7 streams (reproduced here, 17/20). The doublet positions cannot separate mechanism from chance at n = 86 | [#19](https://github.com/Dukotah/cicada3301/issues/19) |
 
 Your name goes here when a checker says you're done and we confirm it.
