@@ -28,7 +28,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
 | **C9** | Recover through null insertion *(re-scoped R47-H2)* | search / decoding people | days | `challenges/c9_rejection_loops.py` | C3 7/7 + ≥ 0.80 of V-NULL plants recovered | both beams **0/40** (X1 probe 8/40) |
 | ~~C10~~ | Attack under shuffled word lengths *(retired pending Round 48)* | — | — | `challenges/c10_shuffled_lengths.py` (instrument only) | none: crossed in-house twice (R47-X1 0.962 at known key; R47-H2 0.88 at unknown key) | not offered |
-| **C11** | Decode the constructions the coin hides *(heavy lift)* | search / decoding people | days to weeks | `challenges/c11_alt_constructions.py` | ≥ 0.80 of V-DELETE and V-SILENT plants recovered | reference beam **0/40** on each |
+| **C11** | Decode the constructions the coin hides *(heavy lift)* — **CROSSED by Carcey, two sealed seeds** ([#21](https://github.com/Dukotah/cicada3301/issues/21)) | search / decoding people | days to weeks | `challenges/c11_alt_constructions.py` | ≥ 0.80 of V-DELETE and V-SILENT plants recovered | V-DELETE 73/80, V-SILENT 80/80; V-TWOLAYER still 0/40 |
 | **C12** | Reproduce 14 runes with a generator *(heavy compute)* | anyone with GPUs or a cluster | 10²–10⁵ core-hours per target | `challenges/c12_generator_hit.py` | an exact run long enough for your search size (≥ 14) | 8 generators × 2³² seeds: 0 hits, longest run 11 |
 
 ## How it works
@@ -428,6 +428,23 @@ about three quarters of the constructions consistent with the data. V-TWOLAYER i
 nobody has shown whether 240 runes carry enough redundancy to recover the unknown shift at all. A bound either
 way is a ledger row.
 
+> **Status 2026-11-30: both scored variants are CROSSED** by Carcey
+> ([#21](https://github.com/Dukotah/cicada3301/issues/21)), with an exact hidden-step beam over
+> (key pointer, previous cipher symbol, LM context). Verified here on two sealed seeds and on held-out
+> text disjoint from the submission's own LM training books, the C11 dev texts and its self-tests:
+>
+> | sealed seed | held-out text | V-DELETE | V-SILENT | control |
+> |---|---|---|---|---|
+> | `2399092492` | Voltaire, Thucydides, Virgil (Dryden) | 36/40 (0.906 mean rec) | 40/40 | 40/40 |
+> | `3973703306` | Nietzsche, Carroll, KJV Isaiah | 37/40 (0.919) | 40/40 | 40/40 |
+> | pooled | | **73/80 = 0.912**, Wilson (0.830, 0.957) | **80/80** | 80/80 |
+>
+> Wrong-key bar held at 1.00 on every passing plant, so this is not a decoder that reads any key as English.
+> Code review passed. **V-TWOLAYER remains open and unattempted**, including the question of whether 240
+> runes carry enough redundancy to recover the unknown shift at all; a bound either way is still a ledger row.
+> What it unlocks is the re-adjudication named below: `R48-M1-C11-ALT-CONSTRUCTION-BASELINE`'s `reopens_if`
+> is now satisfied.
+
 **Rough cost:** 1–5 M agent tokens; the checker runs in under a minute with a fast decoder. V-DELETE is a
 beam over (key pointer, deletions); V-SILENT needs a decoder that tracks unseen symbols and works mod 36.
 
@@ -594,6 +611,7 @@ the 12,956-rune unsolved stream is reproduced exactly by ONE generator target fr
 | **njloof** | Page numbering from 50 on, traced to the runes-only extraction; book p51 read 92/92 | [#14](https://github.com/Dukotah/cicada3301/issues/14), `liber-primus/data/PAGE-NUMBERING.md` |
 | **njloof** | Reproduced T7 with independent nulls; corrected our "doublet-free" mislabel | [#13](https://github.com/Dukotah/cicada3301/issues/13), [njloof/cicada-lp2-sweeps](https://github.com/njloof/cicada-lp2-sweeps) |
 | **RETSAM3301** | Separator corrections on seg 8 and seg 40; first image-to-page mapping | [#12](https://github.com/Dukotah/cicada3301/issues/12) |
+| **Carcey** | **Crossed C11**, the first outside finish-line win here: an exact hidden-step beam reads V-DELETE and V-SILENT with the key in hand (73/80 and 80/80 over two sealed seeds on held-out text), which reopens the ledger's beam negatives under those constructions | [#21](https://github.com/Dukotah/cicada3301/issues/21) |
 | **Carcey** | Broke C5's finish line: a pre-registered false-positive control shows a tuned mechanism meets the gate on chance-T7 streams (reproduced here, 17/20). The doublet positions cannot separate mechanism from chance at n = 86 | [#19](https://github.com/Dukotah/cicada3301/issues/19) |
 
 Your name goes here when a checker says you're done and we confirm it.

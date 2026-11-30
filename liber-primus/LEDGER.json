@@ -17047,7 +17047,7 @@
    ],
    "reproduce": "python challenges/c11_alt_constructions.py --self-test --plants 40 --seed 4811",
    "reopens_if": "A decoder crosses C11 (then the beam negatives can be re-adjudicated under these constructions), or beam_v3 is shown to read them.",
-   "notes": "Same shape as L7-B / V-BACK: a construction consistent with LP2's surface statistics that the standing decoder scores as noise with the correct key. Published as challenge C11."
+   "notes": "Same shape as L7-B / V-BACK: a construction consistent with LP2's surface statistics that the standing decoder scores as noise with the correct key. Published as challenge C11. CROSSED 2026-11-30 by Carcey (#21): an exact hidden-step beam over (key pointer, previous cipher symbol, 4-gram LM context) reads both scored variants with the key in hand. Verified here on two sealed seeds with held-out text disjoint from its LM training books: V-DELETE 36/40 and 37/40 (pooled 73/80 = 0.912, Wilson 0.830-0.957), V-SILENT 40/40 and 40/40, KEYSKIP control 80/80, wrong-key bar 1.00 throughout; code review passed. This row's own result (the REFERENCE beam at 0/40) stands unchanged. reopens_if is now satisfied: the beam negatives can be re-adjudicated under V-DELETE and V-SILENT. V-TWOLAYER is still 0/40 and unattempted. Reproduce: python challenges/c11_alt_constructions.py <decoder> --plants 40 --seed 2399092492 --text data/keys/armada19/voltaire_candide.txt --text data/keys/armada19/thucydides_peloponnesian_war.txt --text data/keys/armada19/virgil_aeneid_dryden.txt (decoder pending its PR, issue #21)."
   }
  ],
  "round18_merged": "2026-08-26"
