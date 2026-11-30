@@ -44,7 +44,8 @@ class SubmissionTimeout(SubmissionError):
 class Sandbox:
     """sb = Sandbox(path, func, kind, attrs=("REGISTER",), timeout=None); sb.call(*args); sb.map(arg_tuples)
 
-    kind: "float" (C8 score), "plain" (C9 decode: dict with plain_idx, or a list) or "list" (C10 attack).
+    kind: "float" (C8 score), "plain" (C9 decode: dict with plain_idx, or a list), "list" (C10 attack)
+    or "preimage" (C13: either {"plain_idx": [...]} or {"alt_plain": [...], "alt_shift": [...]}).
     timeout: wall-clock seconds per call; on expiry the child is killed and restarted (fresh state) and the
     call raises SubmissionTimeout.
     """
@@ -138,6 +139,15 @@ def _coerce(kind, v):
         return x
     if kind == "plain" and isinstance(v, dict):
         v = v["plain_idx"]
+    if kind == "preimage" and isinstance(v, dict) and "plain_idx" in v:
+        return {"plain_idx": [int(x) for x in v["plain_idx"]]}
+    if kind == "preimage":
+        if not isinstance(v, dict) or "alt_plain" not in v or "alt_shift" not in v:
+            raise ValueError('return {"alt_plain": [...], "alt_shift": [...]} or {"plain_idx": [...]}')
+        out = {k: [int(x) for x in v[k]] for k in ("alt_plain", "alt_shift")}
+        if any(not 0 <= x < 29 for k in out for x in out[k]):
+            raise ValueError("rune and shift values must be 0-28")
+        return out
     out = [int(x) for x in v]
     if any(not 0 <= x < 29 for x in out):
         raise ValueError("rune indices must be 0-28")

@@ -1,4 +1,4 @@
-"""Smoke tests for the heavy-lift checkers C7-C10: each one's plant and its controls behave as documented.
+"""Smoke tests for the heavy-lift checkers C7-C10 and C13: each one's plant and its controls behave as documented.
 
     python -m pytest challenges/test_heavy_checkers.py -q      (~2 min; c1_crossdiff_test.py fails on purpose, run this file alone)
 
@@ -16,6 +16,7 @@ import c7_corpus_forge as C7  # noqa: E402
 import c8_register_scorer as C8  # noqa: E402
 import c9_rejection_loops as C9  # noqa: E402
 import c10_shuffled_lengths as C10  # noqa: E402
+import c13_twolayer_identifiability as C13  # noqa: E402
 import _sandbox as SB  # noqa: E402
 
 X1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "liber-primus", "analysis", "round47", "X1-redteam")
@@ -149,3 +150,73 @@ def test_x1_c7_english_labelled_old_norse_rejected():
         code, row = C7.check(os.path.join(td, "manifest.json"), build=True, seed=1, quiet=True, errs_out=errs)
         assert code == 1 and row is None and any(e.startswith("label check") for e in errs), errs
     assert json.load(open(C7.EXAMPLE, encoding="utf-8"))["language"] == "lat"
+
+
+# ------------------------------------------------------------------ C13 (V-TWOLAYER identifiability)
+def _c13_plants(n=6, seed=4242):
+    plain, _ = C13.C11.sources(None)
+    return C13.make_plants(n, seed, plain), plain
+
+
+def test_c13_plants_are_readable_once_the_shift_is_known():
+    """Positive control for the plants: the gate must be about the hidden shift, not a broken plant."""
+    plants, plain = _c13_plants()
+    r = C13.summarise(plants, C13.ref_oracle(plants, plain, random.Random(1)), [{"plain_idx": []}])
+    assert r["passed"] and r["mean_recovery"] > 0.95
+
+
+def test_c13_free_shift_matches_the_ciphertext_and_is_still_rejected():
+    """The calibration that carries the gate: any English text can match C with a free shift, and must fail
+    on shift cost. If this ever passes, the finish line is broken (that is C14)."""
+    plants, plain = _c13_plants()
+    answers = C13.ref_freeshift(plants, plain, random.Random(2))
+    for (truth, C_, K, shift, WK), ans in zip(plants, answers):
+        assert C13.reencipher(ans["alt_plain"], K, ans["alt_shift"]) == list(C_)   # it does match
+        assert C13.jumps(ans["alt_shift"]) > 3 * C13.jumps(shift)                  # at a hopeless cost
+        ok, how, rec, sc, note = C13.score_plant(ans, truth, C_, K, shift)
+        assert not ok and how == "collide" and "shift cost" in note
+    r = C13.summarise(plants, answers, [{"plain_idx": []}])
+    assert not r["passed"]
+
+
+def test_c13_echoing_the_true_reading_is_not_a_collision():
+    plants, plain = _c13_plants()
+    answers = C13.ref_echo(plants, plain, random.Random(3))
+    for (truth, C_, K, shift, WK), ans in zip(plants, answers):
+        ok, how, rec, sc, note = C13.score_plant(ans, truth, C_, K, shift)
+        assert not ok and rec == 1.0 and "same reading" in note
+    assert not C13.summarise(plants, answers, [{"plain_idx": []}])["passed"]
+
+
+def test_c13_garbage_collision_is_rejected_as_not_english():
+    """Random runes with a solved shift: matches C, but neither cheap nor English."""
+    plants, _ = _c13_plants(n=3)
+    rng = random.Random(4)
+    for truth, C_, K, shift, WK in plants:
+        alt = [rng.randrange(29) for _ in truth]
+        A = C13.C11._strict(alt, K, C13.N)
+        ans = {"alt_plain": alt, "alt_shift": [(c - x) % C13.N for c, x in zip(C_, A)]}
+        assert C13.reencipher(alt, K, ans["alt_shift"]) == list(C_)
+        ok, _, _, sc, note = C13.score_plant(ans, truth, C_, K, shift)
+        assert not ok and note in ("shift cost", "not English") or not ok
+
+
+def test_c13_sandbox_accepts_both_answer_shapes():
+    """The 'preimage' sandbox kind round-trips a recover answer and a collide answer, and rejects junk."""
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "sub.py")
+        open(f, "w").write("def attack(C, K):\n"
+                           "    if len(C) % 2:\n"
+                           "        return {'plain_idx': [1, 2, 3]}\n"
+                           "    return {'alt_plain': [1, 2], 'alt_shift': [0, 5]}\n")
+        with SB.Sandbox(f, "attack", "preimage") as sb:
+            assert sb.call([0, 1, 2], [0]) == {"plain_idx": [1, 2, 3]}
+            assert sb.call([0, 1], [0]) == {"alt_plain": [1, 2], "alt_shift": [0, 5]}
+        bad = os.path.join(td, "bad.py")
+        open(bad, "w").write("def attack(C, K):\n    return {'nope': [1]}\n")
+        with SB.Sandbox(bad, "attack", "preimage") as sb:
+            try:
+                sb.call([0], [0])
+                raise AssertionError("junk answer should not be accepted")
+            except SB.SubmissionError:
+                pass

@@ -30,6 +30,8 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | ~~C10~~ | Attack under shuffled word lengths *(retired pending Round 48)* | — | — | `challenges/c10_shuffled_lengths.py` (instrument only) | none: crossed in-house twice (R47-X1 0.962 at known key; R47-H2 0.88 at unknown key) | not offered |
 | **C11** | Decode the constructions the coin hides *(heavy lift)* — **CROSSED by Carcey, two sealed seeds** ([#21](https://github.com/Dukotah/cicada3301/issues/21)) | search / decoding people | days to weeks | `challenges/c11_alt_constructions.py` | ≥ 0.80 of V-DELETE and V-SILENT plants recovered | V-DELETE 73/80, V-SILENT 80/80; V-TWOLAYER still 0/40 |
 | **C12** | Reproduce 14 runes with a generator *(heavy compute)* | anyone with GPUs or a cluster | 10²–10⁵ core-hours per target | `challenges/c12_generator_hit.py` | an exact run long enough for your search size (≥ 14) | 8 generators × 2³² seeds: 0 hits, longest run 11 |
+| **C13** | Is V-TWOLAYER readable at all? *(new, from C11's crossing)* | information theorists, decoding people | days | `challenges/c13_twolayer_identifiability.py` | ≥ 0.80 of plants read **or** collided | reference beam 0/40; free shift costs ~230 jumps vs the truth's ~40 |
+| **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
 
 ## How it works
 
@@ -440,8 +442,9 @@ way is a ledger row.
 > | pooled | | **73/80 = 0.912**, Wilson (0.830, 0.957) | **80/80** | 80/80 |
 >
 > Wrong-key bar held at 1.00 on every passing plant, so this is not a decoder that reads any key as English.
-> Code review passed. **V-TWOLAYER remains open and unattempted**, including the question of whether 240
-> runes carry enough redundancy to recover the unknown shift at all; a bound either way is still a ledger row.
+> Code review passed. **V-TWOLAYER remains open and unattempted**, and is now its own challenge, **C13**:
+> whether 240 runes carry enough redundancy to pin the plaintext down at all, by recovery or by a second
+> reading at no greater shift cost. A bound either way is still a ledger row.
 > What it unlocks is the re-adjudication named below: `R48-M1-C11-ALT-CONSTRUCTION-BASELINE`'s `reopens_if`
 > is now satisfied.
 
@@ -588,6 +591,74 @@ the 12,956-rune unsolved stream is reproduced exactly by ONE generator target fr
 </details>
 
 
+
+### C13 — Is V-TWOLAYER readable at all? *(opened 2026-11-30 by C11's crossing)*
+
+C11 asked for a decoder for the three constructions that fit LP2's doublet law as well as the coin filter
+does. Two of them, V-DELETE and V-SILENT, were crossed within days ([#21](https://github.com/Dukotah/cicada3301/issues/21)).
+The third, **V-TWOLAYER**, is different in kind: a strict-filtered keyskip cipher under a second additive
+shift that jumps to a new value with probability 0.186 per rune, and the shift is **not given**. Nobody has
+shown whether 240 printed runes carry enough redundancy to pin the plaintext down at all.
+
+**Task:** `attack(C, K) -> dict`, answering in either direction.
+
+| direction | you return | what it claims |
+|---|---|---|
+| **RECOVER** | `{"plain_idx": [...]}` | the plaintext, as in C11 |
+| **COLLIDE** | `{"alt_plain": [...], "alt_shift": [...]}` | a *second* reading: a different plaintext and a shift trajectory that encipher to the same printed runes under the same key, at no greater shift cost |
+
+A COLLIDE answer is what a bound looks like here. If the same printed runes and the same key admit two
+unrelated English readings at equal or lower shift cost, then no decoder can prefer the true one, and that
+is a ledger row rather than another 0/40.
+
+**The shift cost is the whole gate.** The shift may vary per rune, so for *any* plaintext you can solve
+`shift_i = (C_i - A'_i) mod 29` and match the printed runes exactly. A collision counts only if it is at
+least as cheap in jumps as the truth. The checker's `--self-test` measures exactly that: free-shift English
+reproduces every rune and reads as English, and still fails, because it jumps ~230 times in 240 runes where
+the truth jumped about 40. That ~190-jump gap is the shift's information content, and it is what you are
+arguing with.
+
+**Finish line:** ≥ 80 % of plants, in either direction, at `--plants 40`, on a seed and held-out text we
+choose, then code review. Directions may be mixed across plants.
+
+**Calibration (what the gate rejects, and why it is not passable by accident):**
+
+| reference attack | verdict | why |
+|---|---|---|
+| free-shift English, shift solved to match `C` | **fail** | shift cost ~230 against the truth's ~40 |
+| the true reading echoed back with its own shift | **fail** | legal, but the same reading, so no bound |
+| the reference beam *handed the true shift* | **pass** | the plants are readable once the shift is known, so the challenge is the shift and not a broken plant |
+
+```bash
+python challenges/c13_twolayer_identifiability.py --self-test        # the three rows above
+python challenges/c13_twolayer_identifiability.py my_attack.py --plants 40
+```
+
+### C14 — Break one of our finish lines *(standing, opened 2026-11-30)*
+
+C6 asks you to break a ledger closure. This asks you to break a **challenge gate**, which is the same
+doctrine rule aimed one level up: aim at the instrument before you aim at the space. It is standing and
+has no deadline, because it is the failure mode we cannot audit from the inside.
+
+**Task:** pick any challenge in the table above. Build a submission that meets its finish line, then show
+that the same submission meets it on data where the thing it claims to explain is **not there** — chance
+or surrogate data, selected the way the real data was selected. Report the **false-win rate**: the fraction
+of such datasets on which the gate is met.
+
+**Finish line:** a pre-registered search, a false-win rate above 0.10 over at least 20 surrogate datasets,
+and a reproduce command. That retires or re-specs the gate, with your name on it.
+
+**The worked example is C5.** Carcey met its gate with a four-parameter modulated-renewal generator, then
+showed the same generator meets it on 15 of 20 flat-filter streams rejection-sampled to carry the T7
+anomaly by chance; we reproduced 17 of 20 with our own code
+([#19](https://github.com/Dukotah/cicada3301/issues/19), `challenges/c5_gate_falsepos_check.py`). C5 is
+struck. Read that thread before starting: it is the whole method, including the caveat that a
+selected-on-the-outcome null says a mechanism cannot be told from chance, **not** that the anomaly is chance.
+
+**What does not count:** a submission that fails the gate on real data (that is just a negative), a gate
+broken by exploiting the harness rather than the statistics (that is C6 or a security report), and a
+false-win rate from fewer than 20 surrogates or without a pre-registration.
+
 ---
 
 ## Rules that apply to every challenge
@@ -596,12 +667,21 @@ the 12,956-rune unsolved stream is reproduced exactly by ONE generator target fr
   ([`docs/LEDGER.md`](https://github.com/njloof/cicada-lp2-sweeps/blob/main/docs/LEDGER.md));
   [`docs/CROSS-LEDGER.md`](docs/CROSS-LEDGER.md) maps one onto the other.
 - **Don't tune to the checker's fixed inputs.** C2 and C5 are re-run on inputs you haven't
-  seen before we credit them; C8, C9 and C11 are re-run at a sealed seed on held-out text, and C7's
+  seen before we credit them; C8, C9, C11 and C13 are re-run at a sealed seed on held-out text, and C7's
   register is checked by a human reading your source and table.
 - **A clean negative counts.** If you work a challenge properly and it doesn't go, file what
-  you tried; for C5 and C6 a documented failure is a ledger row.
+  you tried; for C6, C13 and C14 a documented failure is a ledger row, and for C13 a *bound* is the result.
 - **Page numbers ≥ 50:** read [`liber-primus/data/PAGE-NUMBERING.md`](liber-primus/data/PAGE-NUMBERING.md).
 - **Say what tools you used.** Most contributions here are a person plus an AI agent.
+
+**And one rule on us, added 2026-11-30 after C5.** *No finish line ships here until it has been
+calibrated against chance.* C5's gate asked a model to fit seven statistics and beat the flat filter
+on an evidence ratio; a tuned four-parameter mechanism met it on 17 of 20 streams where the anomaly it
+claimed to explain was pure chance ([#19](https://github.com/Dukotah/cicada3301/issues/19)). A gate that
+a false positive can walk through wastes a contributor's week and would have cost us a round. So every
+challenge here now owes you the same thing we ask of you: a measured false-win rate on surrogate data,
+and a `--self-test` that shows what the gate rejects and why. C13 is the first one built that way; if a
+gate does not carry that calibration, **C14 is an invitation to break it.**
 
 ## Hall of fame
 
