@@ -32,6 +32,8 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C12** | Reproduce 14 runes with a generator *(heavy compute)* | anyone with GPUs or a cluster | 10²–10⁵ core-hours per target | `challenges/c12_generator_hit.py` | an exact run long enough for your search size (≥ 14) | 8 generators × 2³² seeds: 0 hits, longest run 11 |
 | **C13** | Is V-TWOLAYER readable at all? *(new, from C11's crossing)* | information theorists, decoding people | days | `challenges/c13_twolayer_identifiability.py` | ≥ 0.80 of plants read **or** collided | reference beam 0/40; free shift costs ~230 jumps vs the truth's ~40 |
 | **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
+| **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
+| *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26); opens when the C11 decoder lands in-repo)* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | claimed 2026-11-30; first family (R26-C, R37-U1) expected ~2 weeks |
 
 ## How it works
 
@@ -187,6 +189,21 @@ key generator, which is the most direct path from an anomaly to the cipher.
 > on the outcome. C5b will have to ask for a prediction outside the doublet positions, in the
 > doublet values or in the key. Reproduce:
 > `python challenges/c5_gate_falsepos_check.py <submission.py> 20 1000`.
+>
+> **C5b, the brief (2026-12-01).** The replacement is not written yet, and the contributor who broke C5 has
+> offered to propose it with the finish line calibrated first. Whatever it ends up being, it has to meet four
+> constraints, stated here so a proposal can be judged against them:
+> 1. **A prediction outside the doublet positions.** The positions are exhausted at n = 86 (above). The
+>    gate must score something the model was not fitted on: the doublet *values* (which runes double, what
+>    follows them), or the key schedule the mechanism implies, checked against the solved pages.
+> 2. **False-win rate ≤ 0.10** on ≥ 20 chance-T7 surrogate streams, measured in the checker's `--self-test`
+>    *before* the challenge ships (the rule on us, below).
+> 3. **At most 5 free parameters**, named, as before.
+> 4. **`generate(seed, page)`, not `generate(rng, page)`.** A seed is an integer and crosses the sandbox
+>    pipe; a live `numpy.Generator` does not, which is the only reason C5 ran submissions in-process. C5b
+>    runs them isolated like every other checker here.
+>
+> Proposals go on [#19](https://github.com/Dukotah/cicada3301/issues/19).
 
 ## C6 — Break one of our closures
 
@@ -659,6 +676,61 @@ selected-on-the-outcome null says a mechanism cannot be told from chance, **not*
 broken by exploiting the harness rather than the statistics (that is C6 or a security report), and a
 false-win rate from fewer than 20 surrogates or without a pre-registration.
 
+
+### C15 — Finish a ledger row *(standing, opened 2026-12-01)*
+
+The ledger holds **10 `never-run` and 25 `partially-run` rows**: hypotheses that were pre-registered,
+sometimes half-swept, and never carried to their stated coverage. Every one is a negative waiting to be
+measured. This is the honest version of "I have compute, what should I eliminate?": here is the list, pick a
+line, and when it is done it is a row with your name on it.
+
+**Task:** pick a row below, read its `PREREG` and `not_covered` in `liber-primus/LEDGER.json`, and complete
+the coverage it states. **Finish line:** the row's `reproduce` command runs from committed code, a planted
+control of the signal's shape is recovered by it, the row's `status` moves to `negative` or `measured` with
+the exact coverage, and `python analysis/handoff/validate_ledger.py` passes. PR it; credit goes in the commit,
+the row's `notes` and the hall of fame. Claim it on an issue first so two people do not run the same seeds.
+
+The 13 compute-shaped rows (the others are OSINT, legal, human-transcription or image-forensics work and
+belong to C4 or to a lane, not here):
+
+| row | what is left | start from | note |
+|---|---|---|---|
+| `B-01` | the full 32-bit seed sweep is 2/10 generators complete | `analysis/seed_sweep/run_full32.sh` | overlaps C12; claim on [#22](https://github.com/Dukotah/cicada3301/issues/22) |
+| `B-08` | seed residue: > 2³² seeds, other generators, nonzero keystream offset | as `B-02` | overlaps C12 |
+| `B-21` | "seeded-PRNG pads eliminated" was marked *do not re-run* before the sweep finished | `run_full32.sh` | re-audited 12/D3; the row is the claim, not the coverage |
+| `R12-C2` | 29 fresh esoteric/philosophical texts fetched as running-key candidates; **no sweep exists** | `round12/C2/fetch.sh` | pair with `R26-B` below |
+| `R26-B-KEYTEXT-RUNNINGKEY-SKIPAWARE` | 33 curated texts as a letters-only running key, skip-aware, partially run | `round26/B/control.py`, `sweep.py` | has a recipe |
+| `R26-A-GEN-SWEEP-FIRST-FIRE` | built-but-never-swept derived-key generators (Perl rand reductions, TeX RNGs, Py2.7 reducers) | `round26/A/` | has a recipe |
+| `R27-CPORT-MT32-FULLSWEEP` | Py2.7 MT19937 `random.seed(w)` full sweep, 47.9 % of 2³² remaining | `liber-primus/volunteer/` (36 shards, CI-verified) | this is the S2 lane; 0 of 36 shards claimed |
+| `R28-L4-UNSWEPT-GENERATORS-QUEUE` | PHP `mt_rand` (both twists) and the rest of the census's open generators | `round28/L4/BUILD.md`, `QUEUE.md` | overlaps C12 |
+| `R20-SMARS-SCAFFOLDED` | the 679 Marsaglia CDROM physical-randomness units as the pad, ~21 CPU-h, scaffolded and never fired | `round20/S-MARS/` | the round's honest control; pair with `B-13-MARSAGLIA` |
+| `B-13-MARSAGLIA` | the Marsaglia CDROM as a keystream window | `round18/L6-offset-marsaglia/scripts/fetch_marsaglia.sh` | fetch script exists |
+| `R40-B3-R16KDF-REDECODE` | 534 secrets × 27 KDF configs, re-decoded under the current instrument | `round40/B3-english-era-grids/` | instrument-aimed: a re-adjudication, not a new space |
+| `R40-B3-R17-PUBLIC-PAD-REDECODE` | the R17-P3 public pads re-decoded under the current instrument | `round40/B3-english-era-grids/` | same |
+| `R40-B3-COSPAD-REDECODE` | the CicadaOS ISO pads re-decoded under the current instrument | `round40/B3-english-era-grids/` | same |
+| `R40-B2-BASH42-OFFSETS-SIGN` | bash 4.2 `$RANDOM % 29` with the first k draws discarded: k = 28 never run | `round40/B2-offsets/` | small; a good first row |
+
+Two rows are **not offered** because their inputs are gone: `R25-COMPUTE-TAIL-CHUNK1` and `R38-S2-PHP-SANDBOX`
+both record their per-offset detail as unrecoverable, and a row that cannot be reproduced is not a row.
+
+**A clean negative is the point here.** Nobody expects a hit; the prior on every line is low and the ledger
+says so. What a completed row buys is that the next person does not re-run it.
+
+### C16 — Re-adjudicate the beam negatives under V-DELETE and V-SILENT *(not open yet)*
+
+Every beam negative in the ledger was adjudicated by a decoder that reads one construction of the doublet
+leak and scores the other three as noise *with the correct key in hand* (Round 48 / M1). C11's crossing
+([#21](https://github.com/Dukotah/cicada3301/issues/21)) means two of those three are now readable, so
+`R48-M1-C11-ALT-CONSTRUCTION-BASELINE`'s `reopens_if` is satisfied: those negatives can be re-run.
+
+**Claimed** by the C11 crosser on [#26](https://github.com/Dukotah/cicada3301/issues/26) (2026-11-30), family by family,
+starting with `R26-C-SEMANTIC-SEED-ZOO` and `R37-C1-U1-CLUE-STRINGS`. **Opens when** the crossing decoder is committed
+under `challenges/examples/`, so every verdict reproduces from committed code. The shape it will take: for each beam negative, re-run its
+plant set and its real-data sweep with the C11 decoder under V-DELETE and V-SILENT, persist SWEEPROW rows,
+and report coverage × power per construction. A negative that survives all three readable constructions is
+a stronger negative than any in the ledger today; one that does not is the most interesting thing that
+could happen here.
+
 ---
 
 ## Rules that apply to every challenge
@@ -673,6 +745,12 @@ false-win rate from fewer than 20 surrogates or without a pre-registration.
   you tried; for C6, C13 and C14 a documented failure is a ledger row, and for C13 a *bound* is the result.
 - **Page numbers ≥ 50:** read [`liber-primus/data/PAGE-NUMBERING.md`](liber-primus/data/PAGE-NUMBERING.md).
 - **Say what tools you used.** Most contributions here are a person plus an AI agent.
+- **Your code runs isolated.** Every checker that takes a `.py` runs it in a separate `python -I` child
+  process (`challenges/_sandbox.py`) and hands it only what the challenge says you get. C2 and C3 joined
+  the others on 2026-12-01; C5 is struck and C5b will take a seed instead of a generator for the same
+  reason. Two consequences for you: a crash fails loudly instead of silently falling back to our decoder,
+  and we still code-review every crossing, because process isolation is not a trust boundary against a
+  program running as the maintainer's own user.
 
 **And one rule on us, added 2026-11-30 after C5.** *No finish line ships here until it has been
 calibrated against chance.* C5's gate asked a model to fit seven statistics and beat the flat filter

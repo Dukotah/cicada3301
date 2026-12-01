@@ -26,9 +26,17 @@ def main():
     ap.add_argument("submission", nargs="?", help=".py defining decode(C, K, sign=-1)")
     a = ap.parse_args()
 
-    decoder = C.load_module(a.submission).decode if a.submission else None
     print(f"C3 - {a.submission or 'reference decoder (skip-aware beam)'}")
-    rows = gates.run_all(decoder=decoder, verbose=True)
+    if a.submission:
+        # Isolated child process (_sandbox.py): the decoder sees C and a key, never the plant's plaintext.
+        # A crash raises SubmissionError (a RuntimeError), which gates.run_all does NOT swallow, so a broken
+        # submission fails loudly instead of being silently replaced by the reference decoder.
+        import _sandbox
+        with _sandbox.Sandbox(a.submission, "decode", "decode3") as sb:
+            rows = gates.run_all(decoder=lambda C_, K, sign=-1: sb.call([int(x) for x in C_], [int(k) for k in K], int(sign)),
+                                 verbose=True)
+    else:
+        rows = gates.run_all(decoder=None, verbose=True)
     n_ok = sum(r["passed"] for r in rows)
     print("QUALIFIED" if n_ok == len(rows) else
           "NOT QUALIFIED: a failing gate means this decoder cannot see the family that gate plants.")

@@ -220,3 +220,46 @@ def test_c13_sandbox_accepts_both_answer_shapes():
                 raise AssertionError("junk answer should not be accepted")
             except SB.SubmissionError:
                 pass
+
+
+# ------------------------------------------------------------------ C2 / C3 isolation (2026-12-01)
+def test_sandbox_decode3_kind_round_trips_and_rejects_junk():
+    """C3's decoder answers {"score", "translit"[, "plain_idx"]} cross the pipe intact; a crash or a wrong
+    shape raises SubmissionError instead of being swallowed by gates.run_all's TypeError fallback."""
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "dec.py")
+        open(f, "w").write("def decode(C, K, sign=-1):\n"
+                           "    p = [(c + sign * k) % 29 for c, k in zip(C, K)]\n"
+                           "    return {'score': -4.5, 'translit': 'ABC', 'plain_idx': p}\n")
+        with SB.Sandbox(f, "decode", "decode3") as sb:
+            r = sb.call([1, 2, 3], [1, 1, 1], -1)
+            assert r == {"score": -4.5, "translit": "ABC", "plain_idx": [0, 1, 2]}
+        bad = os.path.join(td, "bad.py")
+        open(bad, "w").write("def decode(C, K, sign=-1):\n    return {'score': float('nan'), 'translit': ''}\n")
+        with SB.Sandbox(bad, "decode", "decode3") as sb:
+            try:
+                sb.call([1], [1], -1)
+                raise AssertionError("NaN score must be rejected")
+            except SB.SubmissionError:
+                pass
+        crash = os.path.join(td, "crash.py")
+        open(crash, "w").write("def decode(C, K, sign=-1):\n    raise RuntimeError('boom')\n")
+        with SB.Sandbox(crash, "decode", "decode3") as sb:
+            try:
+                sb.call([1], [1], -1)
+                raise AssertionError("a crashing submission must raise, not fall back")
+            except SB.SubmissionError as e:
+                assert "boom" in str(e)
+
+
+def test_c2_sandboxed_scorer_is_called_per_window_only():
+    """The C2 scorer sees one rune window per call and nothing else (no label, no seed)."""
+    import c2_short_recognizer as C2
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "sc.py")
+        open(f, "w").write("def score(idx):\n    assert isinstance(idx, list) and all(0 <= x < 29 for x in idx)\n"
+                           "    return -float(len(set(idx)))\n")
+        texts = [list(range(29)) * 20]
+        with SB.Sandbox(f, "score", "float") as sb:
+            rows = C2.evaluate(lambda w: sb.call([int(x) for x in w]), texts, n=20, seed=3, lengths=(6, 8))
+        assert [r["L"] for r in rows] == [6, 8] and all(0.0 <= r["both"] <= 1.0 for r in rows)

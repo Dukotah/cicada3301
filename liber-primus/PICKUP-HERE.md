@@ -1,6 +1,22 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-11-27** (Round 48 / M1 independent pass; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+_Refreshed **2026-12-01** (outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+
+> ## Outside contributions (2026-11-30 / 12-01) — C11 CROSSED, C5's gate BROKEN. Read `CHALLENGES.md` and issues #19, #21.
+>
+> - **C11 crossed by Carcey** (#21): an exact hidden-step beam over (key pointer, previous cipher symbol, 4-gram LM context) reads
+>   V-DELETE and V-SILENT with the key in hand. Our sealed runs, held-out text disjoint from its LM training books: V-DELETE 36/40 and
+>   37/40 (pooled 73/80, Wilson 0.830–0.957), V-SILENT 40/40 twice, control 80/80, wrong-key bar 1.00. **Open item (1) below is half
+>   done:** `R48-M1-C11-ALT-CONSTRUCTION-BASELINE` `reopens_if` is satisfied; the re-adjudication of the beam negatives under both
+>   constructions is **C16**, which opens when the decoder is committed (`challenges/examples/`; its PR was requested). V-TWOLAYER stays
+>   0/40 and is now **C13** (recover it, or exhibit a second reading at no greater shift cost; a free shift costs ~230 jumps vs the truth's ~40).
+> - **C5's finish line is broken** (#19, PR #24 merged, `R48-C5-FINISH-LINE-FALSEPOS`): a tuned 4-parameter modulated-renewal generator
+>   meets it on 17/20 flat-filter streams rejection-sampled to carry T7 by chance (`challenges/c5_gate_falsepos_check.py`). The evidence
+>   ratio does not discriminate at n = 86. Not evidence that T7 is chance. C5 struck; **C5b** must score a prediction outside the doublet
+>   positions and ship with a measured false-win rate (brief in `CHALLENGES.md`; the contributor is drafting a proposal).
+> - **Rule on us, now in `CHALLENGES.md`:** no finish line ships uncalibrated against chance. **C14** (break a finish line) and **C15**
+>   (finish one of the 13 compute-shaped `never-run`/`partially-run` rows) are standing. C2 and C3 now run submissions isolated
+>   (`challenges/_sandbox.py`); C5 was the last in-process checker and is struck.
 
 > ## Round 48 / M1 independent pass (2026-11-27) — THE LEAK IS NOT A COIN: filed. Read `analysis/round48/M1-INDEPENDENT-PASS.md` first.
 >

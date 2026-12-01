@@ -1,6 +1,7 @@
 """Run a challenge submission in a separate, isolated Python process (R47-H2; fixes R47-X1 §3.4).
 
-The heavy-lift checkers (C8, C9, C10) used to import your file into their own process, so a submission could
+The heavy-lift checkers (C8, C9, C10) used to import your file into their own process, and C2 and C3
+did so until 2026-12-01, so a submission could
 walk up the stack and read the plaintext, the plant key or the checker's own lists (R47-X1 did exactly that and
 "passed" all three). Now:
 
@@ -45,7 +46,8 @@ class Sandbox:
     """sb = Sandbox(path, func, kind, attrs=("REGISTER",), timeout=None); sb.call(*args); sb.map(arg_tuples)
 
     kind: "float" (C8 score), "plain" (C9 decode: dict with plain_idx, or a list), "list" (C10 attack)
-    or "preimage" (C13: either {"plain_idx": [...]} or {"alt_plain": [...], "alt_shift": [...]}).
+    or "preimage" (C13: either {"plain_idx": [...]} or {"alt_plain": [...], "alt_shift": [...]}),
+    or "decode3" (C3: {"score": float, "translit": str[, "plain_idx": [...]]}).
     timeout: wall-clock seconds per call; on expiry the child is killed and restarted (fresh state) and the
     call raises SubmissionTimeout.
     """
@@ -141,6 +143,17 @@ def _coerce(kind, v):
         v = v["plain_idx"]
     if kind == "preimage" and isinstance(v, dict) and "plain_idx" in v:
         return {"plain_idx": [int(x) for x in v["plain_idx"]]}
+    if kind == "decode3":
+        if not isinstance(v, dict) or "score" not in v or "translit" not in v:
+            raise ValueError('return {"score": float, "translit": str[, "plain_idx": [...]]}')
+        out = {"score": float(v["score"]), "translit": str(v["translit"])}
+        if out["score"] != out["score"]:
+            raise ValueError("score returned NaN")
+        if "plain_idx" in v:
+            out["plain_idx"] = [int(x) for x in v["plain_idx"]]
+            if any(not 0 <= x < 29 for x in out["plain_idx"]):
+                raise ValueError("rune indices must be 0-28")
+        return out
     if kind == "preimage":
         if not isinstance(v, dict) or "alt_plain" not in v or "alt_shift" not in v:
             raise ValueError('return {"alt_plain": [...], "alt_shift": [...]} or {"plain_idx": [...]}')

@@ -21,17 +21,17 @@
   "audit"
  ],
  "counts": {
-  "total": 424,
+  "total": 425,
   "by_status": {
-   "audit": 62,
-   "eliminated": 5,
-   "inconclusive": 14,
-   "measured": 141,
-   "negative": 142,
-   "never-run": 10,
    "open": 20,
+   "superseded": 5,
+   "negative": 142,
    "partially-run": 25,
-   "superseded": 5
+   "eliminated": 5,
+   "never-run": 10,
+   "measured": 141,
+   "audit": 63,
+   "inconclusive": 14
   }
  },
  "entries": [
@@ -17048,6 +17048,37 @@
    "reproduce": "python challenges/c11_alt_constructions.py --self-test --plants 40 --seed 4811",
    "reopens_if": "A decoder crosses C11 (then the beam negatives can be re-adjudicated under these constructions), or beam_v3 is shown to read them.",
    "notes": "Same shape as L7-B / V-BACK: a construction consistent with LP2's surface statistics that the standing decoder scores as noise with the correct key. Published as challenge C11. CROSSED 2026-11-30 by Carcey (#21): an exact hidden-step beam over (key pointer, previous cipher symbol, 4-gram LM context) reads both scored variants with the key in hand. Verified here on two sealed seeds with held-out text disjoint from its LM training books: V-DELETE 36/40 and 37/40 (pooled 73/80 = 0.912, Wilson 0.830-0.957), V-SILENT 40/40 and 40/40, KEYSKIP control 80/80, wrong-key bar 1.00 throughout; code review passed. This row's own result (the REFERENCE beam at 0/40) stands unchanged. reopens_if is now satisfied: the beam negatives can be re-adjudicated under V-DELETE and V-SILENT. V-TWOLAYER is still 0/40 and unattempted. Reproduce: python challenges/c11_alt_constructions.py <decoder> --plants 40 --seed 2399092492 --text data/keys/armada19/voltaire_candide.txt --text data/keys/armada19/thucydides_peloponnesian_war.txt --text data/keys/armada19/virgil_aeneid_dryden.txt (decoder pending its PR, issue #21)."
+  },
+  {
+   "id": "R48-C5-FINISH-LINE-FALSEPOS",
+   "round": "48/C5-audit",
+   "lane": "round48/C5-finish-line-audit",
+   "date": "2026-11-30",
+   "status": "audit",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "Challenge C5's finish line (all 7 R44 W2-B3 statistics at two-sided p >= 0.05 AND evidence ratio >= 3 vs the flat filter, 1000 draws, two seeds) is a discriminator: a generator that meets it on LP2 does so because it captures a mechanism behind T7, not because it is tuned to T7.",
+   "threshold": "Pre-registered by the contributor (PREREG.md sha256 ed78b180...05ce8d, stamped 2026-11-30T15:12Z, before any output): a family's real-data win counts as evidence only if its false-win rate on >= 20 flat-filter streams rejection-sampled to T7 >= 0.380 and S3 = 0 is <= 0.10; above that the win is uninformative. Reproduced here with the checker's own code and own draws.",
+   "positive_control": "passed",
+   "control_detail": "The submitted 4-parameter modulated-renewal generator (challenges/examples/c5_modulated_renewal.py) DOES meet the finish line on the real stream: seed 3301 fits all 7 (min p 0.330), ratio 8.27; seed 4811 fits all 7 (min p 0.322), ratio 7.22. The gate is live and the generator is a genuine passer.",
+   "null": "Chance streams: flat-filter site sets (p = (1/29)(86/447)) rejection-sampled until T7 >= 0.380 (contributor: also S3 = 0; ours: T7 alone, a slightly broader null). Selected on the outcome by design: the question is whether a mechanism can be told from chance GIVEN T7.",
+   "result": "FOUND-ERROR in the gate. Contributor: the fixed generator meets the finish line on 15/20 chance streams (median ratio 10.67) vs 9.87 on LP2; across 3 pre-registered families F-MODREN false-win rate 0.90 (uninformative), F-REGIME 0.70 (uninformative), F-HAWKES no real-data win (not supported). Ours, from c5_t7_mechanism.flat_filter and our seeds (challenges/c5_gate_falsepos_check.py, seed 9001): 17/20 chance streams meet the finish line, median ratio 21.29; the 3 misses failed on fit, never on the ratio. The evidence ratio penalises a vague model but not a sharp one aimed at the single statistic, so at n = 86 it does not discriminate. Exploratory (contributor, 200 flukes): conditional on T7, LP2 is inside the chance range on all 14 other statistics (p 0.36-1.00).",
+   "coverage": "C5's gate as specified; three named mechanism families on fixed grids (188 cells at 300 draws); the submitted generator at 1000 draws against 20 (contributor) + 20 (ours) chance streams.",
+   "not_covered": [
+    "whether T7 itself is chance (the nulls are selected on the outcome; this row says a mechanism cannot be told from chance given T7, NOT that T7 is chance; R44 family-wise p ~ 0.007 stands)",
+    "mechanisms scored on anything other than doublet POSITIONS: doublet values, the rune after a doublet, the key schedule (this is what C5b must ask for)",
+    "a gate with a false-win rate measured BEFORE shipping (now required: CHALLENGES.md, the rule on us, 2026-11-30)",
+    "the Hawkes family at other grids; families not in the pre-registration"
+   ],
+   "evidence": [
+    "liber-primus/analysis/round48/C5-finish-line-audit/PREREG.md",
+    "liber-primus/analysis/round48/C5-finish-line-audit/RESULTS.md",
+    "liber-primus/analysis/round48/C5-finish-line-audit/report.json",
+    "challenges/examples/c5_modulated_renewal.py",
+    "challenges/c5_gate_falsepos_check.py"
+   ],
+   "reproduce": "python challenges/c5_t7_mechanism.py challenges/examples/c5_modulated_renewal.py --draws 1000 --seed 3301 && python challenges/c5_gate_falsepos_check.py challenges/examples/c5_modulated_renewal.py 20 1000",
+   "reopens_if": "A gate on doublet positions alone is shown to have false-win rate <= 0.10 on chance-T7 streams at n = 86 (then C5 as specified was not broken, only this generator was lucky).",
+   "notes": "Contributor: Carcey (#19, PR #24), Claude Opus 5.5-assisted. First outside instrument audit of a challenge gate; the reason CHALLENGES.md now carries a calibration rule on us and challenge C14. Extends R45-T1-MECHANISM-SEPARATION ('not separable at n = 86') from rate models to the doublet positions as a whole. C5 struck pending C5b. Same shape as R47-X1 red-team findings: an instrument that passes what it was built to reject."
   }
  ],
  "round18_merged": "2026-08-26"

@@ -75,10 +75,16 @@ def main():
     ap.add_argument("--text", action="append", help="evaluate on this text file instead of the dev set")
     a = ap.parse_args()
 
-    score = C.load_module(a.submission).score if a.submission else baseline_score
     paths = a.text or [os.path.join(C.LP, "data", "keys", t) for t in DEV_TEXTS]
     texts = [text_to_idx(p) for p in paths]
-    rows = evaluate(score, texts, n=a.n, seed=a.seed)
+    if a.submission:
+        # The submission runs in an isolated child process (_sandbox.py) and is handed one rune window per
+        # call, never the window's label. It used to be imported in-process; see _sandbox.py for why not.
+        import _sandbox
+        with _sandbox.Sandbox(a.submission, "score", "float") as sb:
+            rows = evaluate(lambda w: sb.call([int(x) for x in w]), texts, n=a.n, seed=a.seed)
+    else:
+        rows = evaluate(baseline_score, texts, n=a.n, seed=a.seed)
 
     who = a.submission or "baseline (quadgram)"
     print(f"C2 short recognizer - {who}   TPR at {FPR:.0%} FPR, n={a.n} per class")
