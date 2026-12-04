@@ -11,7 +11,7 @@ under V-DELETE (power 0.70, *not covered*). There are no candidates and no hits.
 
 | | V-DELETE | V-SILENT |
 |---|---|---|
-| ran | 2026-12-02 → 2026-12-03 (29,495 s) | 2026-12-04 (31,888 s) |
+| ran | 2026-12-02 21:45 → 12-03 06:06 (search 29,495 s) | 2026-12-04 02:26 → 11:20 (search 31,888 s) |
 | gate (Q5 checkpoint) | 11/11 registers pass, median recovery 0.858–0.950 | 11/11 pass, 0.97–1.00 |
 | gate vs v1 `plants.json` | identical | identical |
 | screens per stream | 869,440 (2,470 keystreams × ±1 × offsets 0–7 × Atbash 0/1 × 11 registers) | same |
@@ -48,20 +48,26 @@ expected outcome, and it checks that the SWEEPROW writer didn't disturb the scor
 
 ## SWEEPROW (persisted, not used in the verdict)
 
-The rows exist so that a later round can re-adjudicate without rerunning. On the persisted statistics, REAL sits inside
-the surrogates' range:
+The rows exist so that a later round can re-adjudicate without rerunning. On the persisted statistics, REAL does not
+exceed the surrogates on any of them. The table gives the non-degenerate maxima (SWEEPROW §3), over decodes of at least
+3 runes, computed from the full stores:
 
 | max over the stream | V-DELETE REAL | surrogate max | V-SILENT REAL | surrogate max |
 |---|---|---|---|---|
-| `en` | −5.768 | −5.660 | −3.918 | −3.237 |
-| `pmax` | 17.229 | 17.907 | 13.090 | 17.407 |
-| `ioc` | 2.032 | 2.062 | 9.667 | 9.667 |
-| `mds` | 17 | 17 | 21 | 22 |
-| `zl` | 0.725 | 0.729 | 3.667 | 3.667 |
+| `en` | −5.768 | −5.660 | −4.583 | −4.455 |
+| `pmax` | 17.229 | 17.907 | 13.090 | 13.573 |
+| `pmax_ne` | 17.229 | 17.907 | 13.090 | 13.573 |
+| `ioc` | 2.032 | 2.062 | 2.667 | 3.867 |
+| `zl` | 0.725 | 0.729 | 2.143 | 2.143 |
 
-These maxima come from the committed histograms, which leave out decodes shorter than 3 runes. `sweeprow_topN.jsonl`
-keeps those short decodes. They are V-SILENT dead beams, flagged `degenerate: true`. That is why `post.log` shows a
-V-SILENT REAL `ioc` of 29.0: it is a 2-rune decode ("SS").
+- **V-DELETE** has no degenerate rows.
+- **V-SILENT's degenerate rows** come from wrong keys whose beam dies early, leaving a short, near-constant decode:
+  - REAL has 46 rows of 3 runes or more flagged `degenerate`, and 2,716 decodes shorter than 3 runes;
+  - the surrogates have 75–349 flagged rows each.
+- **The committed histograms** leave out decodes shorter than 3 runes but keep the flagged ones, so their V-SILENT
+  `max` fields are higher than this table.
+- **`sweeprow_topN.jsonl` keeps everything.** That is why `post.log` shows a V-SILENT REAL `ioc` of 29.0: it is a
+  2-rune decode ("SS").
 
 ## The three conditionals (Q4)
 
@@ -76,7 +82,8 @@ V-SILENT REAL `ioc` of 29.0: it is a 2-rune decode ("SS").
    - The measured V-DELETE recovery ceiling is about 0.92.
    - A negative here is a negative conditional on all of these.
 3. **Registers:**
-   - **The lane:** 11 4-grams from `testhalves-r36`. LP1_REAL is excluded because 1,769 runes is too few for a 4-gram.
+   - **The lane:** the 11 registers in the table above, as 4-grams from `testhalves-r36`. LP1_REAL is excluded
+     because 1,769 runes is too few for a 4-gram.
    - **The SWEEPROW panel:** the 9 Round 19 registers. Two substitutions are recorded in `panel_build.json` and in each
      header's `corpora_sha256`:
      - CY is the frozen round36 Welsh (`624ffc97…`);
