@@ -1,0 +1,41 @@
+keystreams: 2470 (R26 2137, R37 333); registers 11; built in 98s
+  stream REAL: 2470 keystreams screened, 869,440 SWEEPROW rows; 5143s
+  stream 7201: 2470 keystreams screened, 869,440 SWEEPROW rows; 10011s
+  stream 7202: 2470 keystreams screened, 869,440 SWEEPROW rows; 14879s
+  stream 7203: 2470 keystreams screened, 869,440 SWEEPROW rows; 19751s
+  stream 7204: 2470 keystreams screened, 869,440 SWEEPROW rows; 24616s
+  stream 7205: 2470 keystreams screened, 869,440 SWEEPROW rows; 29482s
+EN_MODERN     real max -4.194 | null bar -4.132 | no candidate | power 0.85 | gate 0.92 | negative
+EN_KJV        real max -4.235 | null bar -4.215 | no candidate | power 1.00 | gate 0.91 | negative
+LATIN         real max -4.246 | null bar -4.222 | no candidate | power 0.95 | gate 0.92 | negative
+OE            real max -4.024 | null bar -3.964 | no candidate | power 0.80 | gate 0.86 | negative
+DE            real max -4.300 | null bar -4.276 | no candidate | power 1.00 | gate 0.95 | negative
+CY            real max -4.099 | null bar -4.086 | no candidate | power 0.85 | gate 0.92 | negative
+EN_HALFVOWEL  real max -3.988 | null bar -3.935 | no candidate | power 0.70 | gate 0.86 | not covered
+EN_NOVOWEL    real max -4.329 | null bar -4.210 | no candidate | power 0.85 | gate 0.89 | negative
+GREEK         real max -4.372 | null bar -4.333 | no candidate | power 1.00 | gate 0.95 | negative
+HEBREW        real max -4.287 | null bar -4.214 | no candidate | power 1.00 | gate 0.93 | negative
+NORSE         real max -4.237 | null bar -4.154 | no candidate | power 0.85 | gate 0.92 | negative
+  stage2 EN_MODERN     R26 gen_perl_r29|20140105                        sign +1 o 5 atb 0 | screen -4.194 | stage-2 -4.098 (plant 5th pct -3.123) | SEATJORTENAHIFIFSFIENATUEYFRYRIANNTHERLYFINDEBUILDITHDAEDOMOSEETHESFRM
+  stage2 EN_MODERN     R26 gen_py27_r29|100                             sign -1 o 5 atb 0 | screen -4.200 | stage-2 -4.137 (plant 5th pct -3.123) | UITUSAOEPACENTHTUHEHNTHYADYAYMFEUBENGTHILYGONGUETESLFERATHFHCANBSCIULS
+  stage2 EN_KJV        R26 gen_perl_r29|432                             sign +1 o 4 atb 0 | screen -4.235 | stage-2 -4.168 (plant 5th pct -2.909) | THBTHMFROESFDYSROHISYITMBULHCANSECHIDEBUTWCWICIDATBLLEMDMNRIPOLTHLCSEM
+  stage2 EN_KJV        R26 gen_perl_r29|432                             sign +1 o 3 atb 0 | screen -4.243 | stage-2 -4.176 (plant 5th pct -2.909) | TATTRPEOPLTEAIDTHBRGICMBULHCANSECHIDEBUTWCWICIDATBLLEMDMNRIPOLTHLCSEMN
+  stage2 LATIN         R37 direct|R-EXCEPTWHATYOUKNOWTOBETRU|UP         sign -1 o 7 atb 0 | screen -4.246 | stage-2 -4.040 (plant 5th pct -3.343) | DOCFNAUTOUMIDTTANTMNRECTNGAEPRNMEERIUSPNALYTBGDUANOTDBEOLNGTRSAEFECTLN
+  stage2 LATIN         R37 direct|R-EXCEPTWHATYOUKNOWTOBETRU|UP         sign -1 o 2 atb 0 | screen -4.265 | stage-2 -4.027 (plant 5th pct -3.343) | RTPMNLOOOUMIDTTANTMNRECTNGAEPRNMEERIUSPNALYTBGDUANOTDBEOLNGTRSAEFECTLN
+  stage2 OE            R37 pbkdf2|U1-001|UP                             sign +1 o 7 atb 0 | screen -4.024 | stage-2 -3.938 (plant 5th pct -3.550) | LWEONGACMTHMPRLWUFNBONSLNWLEULHIJOYATHSTHRSOACSENSGWMTHCREABEONESTHOLC
+  stage2 OE            R37 pbkdf2|U1-001|UP                             sign +1 o 5 atb 0 | screen -4.051 | stage-2 -3.962 (plant 5th pct -3.550) | STEONGACMTHMPRLWUFNBONSLNWLEULHIJOYATHSTHRSOACSENSGWMTHCREABEONESTHOLC
+  stage2 DE            R26 gen_prime|139                                sign +1 o 5 atb 1 | screen -4.300 | stage-2 -4.169 (plant 5th pct -2.832) | SRBEJNGEHREAETESDETRIEGUGANGPPLOCLOSARBGAEBRRNMNODMTSCAEGEATENNGWGEOHI
+  stage2 DE            R26 gen_prime|138                                sign +1 o 6 atb 1 | screen -4.300 | stage-2 -4.169 (plant 5th pct -2.832) | SRBEJNGEHREAETESDETRIEGUGANGPPLOCLOSARBGAEBRRNMNODMTSCAEGEATENNGWGEOHI
+  stage2 CY            R37 sha256ctr|R-NUMBERS|UP                       sign +1 o 5 atb 1 | screen -4.099 | stage-2 -3.950 (plant 5th pct -3.249) | DPANMDGEDFODWYIDOUTLGESYLUMLHACWBAPOLTFWISGTHWMGYLIAEDRESOHECIGRNILOED
+  stage2 CY            R26 gen_py27_grbmod|383                          sign -1 o 4 atb 0 | screen -4.102 | stage-2 -3.972 (plant 5th pct -3.249) | OEDNCSAEFYHOLNCIAWNAENBTHBLSIAWBOAREBETHWEWHNWOGRCERFFTHWLONTLFYRDDYAP
+  stage2 EN_HALFVOWEL  R26 gen_prime_totient|771                        sign -1 o 2 atb 1 | screen -3.988 | stage-2 -3.959 (plant 5th pct -3.416) | RPTEFSRGNGAADWERTUTHUSSUROPNHMENDWRRDTHREEMGETTOILEFSTURTHURWTRAWTHTSE
+  stage2 EN_HALFVOWEL  R26 gen_perl_r29|86                              sign -1 o 3 atb 1 | screen -3.995 | stage-2 -3.982 (plant 5th pct -3.416) | IUELFBWTHANDYNYNSNANTHUFONSHPFYWWRLUBBRCBMTSCHORSAUIDEABNGLSWTETHERATE
+  stage2 EN_NOVOWEL    R26 gen_py27_grbrej|70                           sign -1 o 7 atb 1 | screen -4.329 | stage-2 -4.143 (plant 5th pct -3.274) | TBTHTHSCHSDXCGHFMDWWTHULTFSWLRUSBRHNDLSDPLTLNRNGHBRNFHSMRNNGNGNDWRUWLS
+  stage2 EN_NOVOWEL    R26 gen_py27_grbrej|70                           sign -1 o 4 atb 1 | screen -4.332 | stage-2 -4.149 (plant 5th pct -3.274) | BDTHTHSCHSDXCGHFMDWWTHULTFSWLRUSBRHNDLSDPLTLNRNGHBRNFHSMRNNGNGNDWRUWLS
+  stage2 GREEK         R37 direct|U1-011|UP                             sign -1 o 5 atb 0 | screen -4.372 | stage-2 -4.294 (plant 5th pct -2.947) | ROSCATCABRSIFREOIAEHAIGRIAPRAPIMUBEOIAOOEANOMIACIMIAMGRPTSNMUHLCATAAIS
+  stage2 GREEK         R37 direct|U1-011|UP                             sign -1 o 0 atb 0 | screen -4.372 | stage-2 -4.294 (plant 5th pct -2.947) | ROSCATCABRSIFREOIAEHAIGRIAPRAPIMUBEOIAOOEANOMIACIMIAMGRPTSNMUHLCATAAIS
+  stage2 HEBREW        R26 gen_py27_grbmod|460                          sign +1 o 0 atb 1 | screen -4.287 | stage-2 -4.220 (plant 5th pct -3.006) | RYSIIMGEPUENRAODBEACALNEBRTSHGOITYARDMEASTIMSMWOWADHHSUROTUICAOPOCREYA
+  stage2 HEBREW        R37 pbkdf2|U1-031|UP                             sign +1 o 4 atb 0 | screen -4.298 | stage-2 -4.188 (plant 5th pct -3.006) | ERUASEYISRNYWHABCLECAAAMTYHAENIRBICIYCAIWAEYWYELPGMGILDLHAEEAROTCETUBN
+  stage2 NORSE         R26 gen_perl_r29|1033197561                      sign +1 o 1 atb 1 | screen -4.237 | stage-2 -4.172 (plant 5th pct -3.120) | GFICAERULCHFTHAGSLHOEDCAEIGYMRBRLIFIATHETYHAFOTHRRMEINLAGICIORBIOEELAE
+  stage2 NORSE         R26 gen_perl_r29|1033197561                      sign +1 o 4 atb 1 | screen -4.238 | stage-2 -4.171 (plant 5th pct -3.120) | SFICPRULCHFTHAGSLHOEDCAEIGYMRBRLIFIATHETYHAFOTHRRMEINLAGICIORBIOEELAEC
+done in 29495s
