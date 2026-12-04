@@ -1,0 +1,402 @@
+{
+ "summary": {
+  "EN_MODERN": {
+   "bar": -5.23907679276114,
+   "real_max": -5.3040169202606195,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.989247311827957,
+   "s2_p5": -2.2041654470524614
+  },
+  "EN_KJV": {
+   "bar": -5.763023904286092,
+   "real_max": -5.917238838450673,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9947089947089947,
+   "s2_p5": -2.109129912661835
+  },
+  "LATIN": {
+   "bar": -5.398420365317724,
+   "real_max": -5.437505760050651,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9950738916256158,
+   "s2_p5": -2.4707455399873046
+  },
+  "OE": {
+   "bar": -4.835115560671936,
+   "real_max": -4.916990122012794,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.978494623655914,
+   "s2_p5": -2.9272592846207166
+  },
+  "DE": {
+   "bar": -5.3584222467305755,
+   "real_max": -5.390522403424014,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 1.0,
+   "s2_p5": -2.040754980527466
+  },
+  "CY": {
+   "bar": -4.863641740482611,
+   "real_max": -4.882341138397654,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.978494623655914,
+   "s2_p5": -2.378910579807901
+  },
+  "EN_HALFVOWEL": {
+   "bar": -4.634963315076311,
+   "real_max": -4.75482628989342,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 0.95,
+   "verdict": "negative",
+   "gate": 0.9685863874345549,
+   "s2_p5": -2.758352827434798
+  },
+  "EN_NOVOWEL": {
+   "bar": -5.462422161502014,
+   "real_max": -5.79114795797365,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9764705882352941,
+   "s2_p5": -2.3776600023043555
+  },
+  "GREEK": {
+   "bar": -5.76516745456344,
+   "real_max": -5.832993729664789,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 0.95,
+   "verdict": "negative",
+   "gate": 0.99,
+   "s2_p5": -2.471279537906715
+  },
+  "HEBREW": {
+   "bar": -5.303703401330859,
+   "real_max": -5.473262352061768,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9855072463768116,
+   "s2_p5": -2.364852961994863
+  },
+  "NORSE": {
+   "bar": -5.3001744965712225,
+   "real_max": -5.346155754492307,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9895833333333334,
+   "s2_p5": -2.4852443432668223
+  }
+ },
+ "stage2": [
+  [
+   [
+    -5.3040169202606195,
+    "EN_MODERN",
+    "R26",
+    "gen_prime|1033197561",
+    1,
+    4,
+    1
+   ],
+   -5.127245445951121,
+   "GWDYNEAECESSAININTTUGLNGEOIISYUOULYGTJPNOELFLEEDFOCEUNFIHFJOCIAFEAMHRE"
+  ],
+  [
+   [
+    -5.309606805152725,
+    "EN_MODERN",
+    "R26",
+    "gen_prime|1033197561",
+    1,
+    5,
+    1
+   ],
+   -5.1302099123888185,
+   "FODYNEAECESSAININTTUGLNGEOIISYUOULYGTJPNOELFLEEDFOCEUNFIHFJOCIAFEAMHRE"
+  ],
+  [
+   [
+    -5.917238838450673,
+    "EN_KJV",
+    "R26",
+    "gen_py27_r29|461",
+    1,
+    0,
+    1
+   ],
+   -5.65627073153931,
+   "AYGADSPWICBBAHSSTLRYTWNECUEGPISIAAPXEFNRHULDTHPRNECCIAROCTHEAHSSUGHTHN"
+  ],
+  [
+   [
+    -5.924505103385794,
+    "EN_KJV",
+    "R26",
+    "gen_py27_grbrej|521",
+    -1,
+    1,
+    0
+   ],
+   -5.685583396985021,
+   "SANDECOYAORPPDRMEEAGUELIHIPITCCEHEIRCOUNOURUNNHDAISGOCIDDYEADBOLMLSORS"
+  ],
+  [
+   [
+    -5.437505760050651,
+    "LATIN",
+    "R37",
+    "direct|U1-036|UP",
+    1,
+    1,
+    1
+   ],
+   -5.185893742257516,
+   "OCCARCFCODCGCOEUEUETANGSANCLFNRGOTHAUDEBAIHEMXUEFTABRUINECNMAPLCOINAEA"
+  ],
+  [
+   [
+    -5.4600347733813885,
+    "LATIN",
+    "R37",
+    "direct|U1-036|UP",
+    1,
+    0,
+    1
+   ],
+   -5.208422755588254,
+   "OCCARCFCODCGCOEUEUETANGSANCLFNRGOTHAUDEBAIHEMXUEFTABRUINECNMAPLCOINAEA"
+  ],
+  [
+   [
+    -4.916990122012794,
+    "OE",
+    "R37",
+    "direct|U1-036|UP",
+    1,
+    3,
+    0
+   ],
+   -4.686538226685176,
+   "ICFDTHERYIDFBRSUCWLWLGLCBLWNXEIFEMCARDDOXHNNUHIUULMORTHLEOFDLICYFISENF"
+  ],
+  [
+   [
+    -4.924500890210038,
+    "OE",
+    "R26",
+    "gen_prime_totient|293",
+    -1,
+    2,
+    0
+   ],
+   -4.72722090438668,
+   "NGGASOEUPFAETHEPOASEOUTRNMEPAWGOYRISUPUIHLYBIAMPOWEAOLTSALCCTUEGITMREA"
+  ],
+  [
+   [
+    -5.390522403424014,
+    "DE",
+    "R26",
+    "gen_perl_r29|1357430400",
+    -1,
+    6,
+    1
+   ],
+   -5.276083081832621,
+   "MLDSRUBNUOFLEWILBOTNSCFEWLUHEMLOELNSWOLSSHATUTELAETASGESPCOLPORTHIEHOA"
+  ],
+  [
+   [
+    -5.399019559626807,
+    "DE",
+    "R26",
+    "gen_perl_r29|1357430400",
+    -1,
+    4,
+    1
+   ],
+   -5.2845802380354145,
+   "THADSRUBNUOFLEWILBOTNSCFEWLUHEMLOELNSWOLSSHATUTELAETASGESPCOLPORTHIEHO"
+  ],
+  [
+   [
+    -4.882341138397654,
+    "CY",
+    "R26",
+    "gen_py27_grbrej|347",
+    1,
+    7,
+    1
+   ],
+   -4.66941250161035,
+   "OEIAAUUSPIALCRADYPBAMANGOLDEOXHFEHILENDYLAWHYLGRAANOBOCWNEUFCLAFHIRFRF"
+  ],
+  [
+   [
+    -4.9357543129551535,
+    "CY",
+    "R26",
+    "gen_py27_grbmod|99",
+    1,
+    1,
+    0
+   ],
+   -4.960611978173256,
+   "OGWAUOECODCWLADDEDERERRADFAAAWBAHGBAAEPTODWACEYNYURDDTYAAEHBRAIASWNFNG"
+  ],
+  [
+   [
+    -4.75482628989342,
+    "EN_HALFVOWEL",
+    "R37",
+    "direct|R-EITHERTHEWORDSORTHEIRNUM|UP",
+    1,
+    4,
+    1
+   ],
+   -4.548194113996578,
+   "NEWIMWMENNAGHTHRYPRESORGMFRDUHCNSURSOCHSMCTHFUSHFLDINDGMARLINHNAFDCLOC"
+  ],
+  [
+   [
+    -4.763601501112165,
+    "EN_HALFVOWEL",
+    "R37",
+    "direct|R-EITHERTHEWORDSORTHEIRNUM|UP",
+    1,
+    7,
+    1
+   ],
+   -4.556969325215323,
+   "GTDIMWMENNAGHTHRYPRESORGMFRDUHCNSURSOCHSMCTHFUSHFLDINDGMARLINHNAFDCLOC"
+  ],
+  [
+   [
+    -5.79114795797365,
+    "EN_NOVOWEL",
+    "R37",
+    "direct|U1-036|UP",
+    1,
+    1,
+    0
+   ],
+   -5.371438165896264,
+   "CWFDTHBRNGIDFBRDGCWLWNGGLCBCWNGJGHHTFCNCHDCPHRHTHNSNGLHPSPHSNLPRPCHPLN"
+  ],
+  [
+   [
+    -5.794208024207971,
+    "EN_NOVOWEL",
+    "R37",
+    "direct|U1-036|UP",
+    1,
+    2,
+    0
+   ],
+   -5.374498232130585,
+   "FCFDTHBRNGIDFBRDGCWLWNGGLCBCWNGJGHHTFCNCHDCPHRHTHNSNGLHPSPHSNLPRPCHPLN"
+  ],
+  [
+   [
+    -5.832993729664789,
+    "GREEK",
+    "R26",
+    "gen_py27_grbmod|268",
+    -1,
+    0,
+    1
+   ],
+   -5.70400892412678,
+   "AECHAADIANATIRIYFTOCEPOGEYHLEPRORCHUAAOYMIYHMSAMPCTTTHACIOTYTHNOMOOCIN"
+  ],
+  [
+   [
+    -5.912221919553121,
+    "GREEK",
+    "R26",
+    "gen_py27_grbmod|1325635200",
+    -1,
+    6,
+    1
+   ],
+   -5.7068501724982825,
+   "EPCOMCPXYIXFHTAISRONOAFIENALIAOMOYIORYBLRMNNNTHENERASCHEOEOIGOUEUSIANC"
+  ],
+  [
+   [
+    -5.473262352061768,
+    "HEBREW",
+    "R26",
+    "gen_py27_grbmod|523",
+    1,
+    6,
+    1
+   ],
+   -5.244551193357135,
+   "TITSDSEAIRIBEUREATODIIOMGTWRAADOOLUTAMCLENITUNSWWLCTAHLAPCCWIBGHASMIAO"
+  ],
+  [
+   [
+    -5.476656230352819,
+    "HEBREW",
+    "R26",
+    "gen_py27_grbmod|523",
+    1,
+    5,
+    1
+   ],
+   -5.247945071648186,
+   "TITSDSEAIRIBEUREATODIIOMGTWRAADOOLUTAMCLENITUNSWWLCTAHLAPCCWIBGHASMIAO"
+  ],
+  [
+   [
+    -5.346155754492307,
+    "NORSE",
+    "R26",
+    "gen_py27_grbmod|100",
+    1,
+    2,
+    0
+   ],
+   -5.059200004705539,
+   "OELNLRLRISSBAELFAETHITLNIUOEUGISUIMANSAENTTNISASFNSGLMFOEALNALRAEDCFAE"
+  ],
+  [
+   [
+    -5.34778848043643,
+    "NORSE",
+    "R26",
+    "gen_py27_grbmod|100",
+    1,
+    1,
+    0
+   ],
+   -5.06083273064966,
+   "OELNLRLRISSBAELFAETHITLNIUOEUGISUIMANSAENTTNISASFNSGLMFOEALNALRAEDCFAE"
+  ]
+ ]
+}

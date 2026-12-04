@@ -1,0 +1,41 @@
+keystreams: 2470 (R26 2137, R37 333); registers 11: EN_MODERN, EN_KJV, LATIN, OE, DE, CY, EN_HALFVOWEL, EN_NOVOWEL, GREEK, HEBREW, NORSE; built in 103s
+  stream REAL: 2470 keystreams screened, 869,440 SWEEPROW rows; 5629s
+  stream 7201: 2470 keystreams screened, 869,440 SWEEPROW rows; 10878s
+  stream 7202: 2470 keystreams screened, 869,440 SWEEPROW rows; 16132s
+  stream 7203: 2470 keystreams screened, 869,440 SWEEPROW rows; 21377s
+  stream 7204: 2470 keystreams screened, 869,440 SWEEPROW rows; 26623s
+  stream 7205: 2470 keystreams screened, 869,440 SWEEPROW rows; 31879s
+EN_MODERN     real max -5.304 | null bar -5.239 | no candidate | power 1.00 | gate 0.99 | negative
+EN_KJV        real max -5.917 | null bar -5.763 | no candidate | power 1.00 | gate 0.99 | negative
+LATIN         real max -5.438 | null bar -5.398 | no candidate | power 1.00 | gate 1.00 | negative
+OE            real max -4.917 | null bar -4.835 | no candidate | power 1.00 | gate 0.98 | negative
+DE            real max -5.391 | null bar -5.358 | no candidate | power 1.00 | gate 1.00 | negative
+CY            real max -4.882 | null bar -4.864 | no candidate | power 1.00 | gate 0.98 | negative
+EN_HALFVOWEL  real max -4.755 | null bar -4.635 | no candidate | power 0.95 | gate 0.97 | negative
+EN_NOVOWEL    real max -5.791 | null bar -5.462 | no candidate | power 1.00 | gate 0.98 | negative
+GREEK         real max -5.833 | null bar -5.765 | no candidate | power 0.95 | gate 0.99 | negative
+HEBREW        real max -5.473 | null bar -5.304 | no candidate | power 1.00 | gate 0.99 | negative
+NORSE         real max -5.346 | null bar -5.300 | no candidate | power 1.00 | gate 0.99 | negative
+  stage2 EN_MODERN     R26 gen_prime|1033197561                         sign +1 o 4 atb 1 | screen -5.304 | stage-2 -5.127 (plant 5th pct -2.204) | GWDYNEAECESSAININTTUGLNGEOIISYUOULYGTJPNOELFLEEDFOCEUNFIHFJOCIAFEAMHRE
+  stage2 EN_MODERN     R26 gen_prime|1033197561                         sign +1 o 5 atb 1 | screen -5.310 | stage-2 -5.130 (plant 5th pct -2.204) | FODYNEAECESSAININTTUGLNGEOIISYUOULYGTJPNOELFLEEDFOCEUNFIHFJOCIAFEAMHRE
+  stage2 EN_KJV        R26 gen_py27_r29|461                             sign +1 o 0 atb 1 | screen -5.917 | stage-2 -5.656 (plant 5th pct -2.109) | AYGADSPWICBBAHSSTLRYTWNECUEGPISIAAPXEFNRHULDTHPRNECCIAROCTHEAHSSUGHTHN
+  stage2 EN_KJV        R26 gen_py27_grbrej|521                          sign -1 o 1 atb 0 | screen -5.925 | stage-2 -5.686 (plant 5th pct -2.109) | SANDECOYAORPPDRMEEAGUELIHIPITCCEHEIRCOUNOURUNNHDAISGOCIDDYEADBOLMLSORS
+  stage2 LATIN         R37 direct|U1-036|UP                             sign +1 o 1 atb 1 | screen -5.438 | stage-2 -5.186 (plant 5th pct -2.471) | OCCARCFCODCGCOEUEUETANGSANCLFNRGOTHAUDEBAIHEMXUEFTABRUINECNMAPLCOINAEA
+  stage2 LATIN         R37 direct|U1-036|UP                             sign +1 o 0 atb 1 | screen -5.460 | stage-2 -5.208 (plant 5th pct -2.471) | OCCARCFCODCGCOEUEUETANGSANCLFNRGOTHAUDEBAIHEMXUEFTABRUINECNMAPLCOINAEA
+  stage2 OE            R37 direct|U1-036|UP                             sign +1 o 3 atb 0 | screen -4.917 | stage-2 -4.687 (plant 5th pct -2.927) | ICFDTHERYIDFBRSUCWLWLGLCBLWNXEIFEMCARDDOXHNNUHIUULMORTHLEOFDLICYFISENF
+  stage2 OE            R26 gen_prime_totient|293                        sign -1 o 2 atb 0 | screen -4.925 | stage-2 -4.727 (plant 5th pct -2.927) | NGGASOEUPFAETHEPOASEOUTRNMEPAWGOYRISUPUIHLYBIAMPOWEAOLTSALCCTUEGITMREA
+  stage2 DE            R26 gen_perl_r29|1357430400                      sign -1 o 6 atb 1 | screen -5.391 | stage-2 -5.276 (plant 5th pct -2.041) | MLDSRUBNUOFLEWILBOTNSCFEWLUHEMLOELNSWOLSSHATUTELAETASGESPCOLPORTHIEHOA
+  stage2 DE            R26 gen_perl_r29|1357430400                      sign -1 o 4 atb 1 | screen -5.399 | stage-2 -5.285 (plant 5th pct -2.041) | THADSRUBNUOFLEWILBOTNSCFEWLUHEMLOELNSWOLSSHATUTELAETASGESPCOLPORTHIEHO
+  stage2 CY            R26 gen_py27_grbrej|347                          sign +1 o 7 atb 1 | screen -4.882 | stage-2 -4.669 (plant 5th pct -2.379) | OEIAAUUSPIALCRADYPBAMANGOLDEOXHFEHILENDYLAWHYLGRAANOBOCWNEUFCLAFHIRFRF
+  stage2 CY            R26 gen_py27_grbmod|99                           sign +1 o 1 atb 0 | screen -4.936 | stage-2 -4.961 (plant 5th pct -2.379) | OGWAUOECODCWLADDEDERERRADFAAAWBAHGBAAEPTODWACEYNYURDDTYAAEHBRAIASWNFNG
+  stage2 EN_HALFVOWEL  R37 direct|R-EITHERTHEWORDSORTHEIRNUM|UP         sign +1 o 4 atb 1 | screen -4.755 | stage-2 -4.548 (plant 5th pct -2.758) | NEWIMWMENNAGHTHRYPRESORGMFRDUHCNSURSOCHSMCTHFUSHFLDINDGMARLINHNAFDCLOC
+  stage2 EN_HALFVOWEL  R37 direct|R-EITHERTHEWORDSORTHEIRNUM|UP         sign +1 o 7 atb 1 | screen -4.764 | stage-2 -4.557 (plant 5th pct -2.758) | GTDIMWMENNAGHTHRYPRESORGMFRDUHCNSURSOCHSMCTHFUSHFLDINDGMARLINHNAFDCLOC
+  stage2 EN_NOVOWEL    R37 direct|U1-036|UP                             sign +1 o 1 atb 0 | screen -5.791 | stage-2 -5.371 (plant 5th pct -2.378) | CWFDTHBRNGIDFBRDGCWLWNGGLCBCWNGJGHHTFCNCHDCPHRHTHNSNGLHPSPHSNLPRPCHPLN
+  stage2 EN_NOVOWEL    R37 direct|U1-036|UP                             sign +1 o 2 atb 0 | screen -5.794 | stage-2 -5.374 (plant 5th pct -2.378) | FCFDTHBRNGIDFBRDGCWLWNGGLCBCWNGJGHHTFCNCHDCPHRHTHNSNGLHPSPHSNLPRPCHPLN
+  stage2 GREEK         R26 gen_py27_grbmod|268                          sign -1 o 0 atb 1 | screen -5.833 | stage-2 -5.704 (plant 5th pct -2.471) | AECHAADIANATIRIYFTOCEPOGEYHLEPRORCHUAAOYMIYHMSAMPCTTTHACIOTYTHNOMOOCIN
+  stage2 GREEK         R26 gen_py27_grbmod|1325635200                   sign -1 o 6 atb 1 | screen -5.912 | stage-2 -5.707 (plant 5th pct -2.471) | EPCOMCPXYIXFHTAISRONOAFIENALIAOMOYIORYBLRMNNNTHENERASCHEOEOIGOUEUSIANC
+  stage2 HEBREW        R26 gen_py27_grbmod|523                          sign +1 o 6 atb 1 | screen -5.473 | stage-2 -5.245 (plant 5th pct -2.365) | TITSDSEAIRIBEUREATODIIOMGTWRAADOOLUTAMCLENITUNSWWLCTAHLAPCCWIBGHASMIAO
+  stage2 HEBREW        R26 gen_py27_grbmod|523                          sign +1 o 5 atb 1 | screen -5.477 | stage-2 -5.248 (plant 5th pct -2.365) | TITSDSEAIRIBEUREATODIIOMGTWRAADOOLUTAMCLENITUNSWWLCTAHLAPCCWIBGHASMIAO
+  stage2 NORSE         R26 gen_py27_grbmod|100                          sign +1 o 2 atb 0 | screen -5.346 | stage-2 -5.059 (plant 5th pct -2.485) | OELNLRLRISSBAELFAETHITLNIUOEUGISUIMANSAENTTNISASFNSGLMFOEALNALRAEDCFAE
+  stage2 NORSE         R26 gen_py27_grbmod|100                          sign +1 o 1 atb 0 | screen -5.348 | stage-2 -5.061 (plant 5th pct -2.485) | OELNLRLRISSBAELFAETHITLNIUOEUGISUIMANSAENTTNISASFNSGLMFOEALNALRAEDCFAE
+done in 31888s
