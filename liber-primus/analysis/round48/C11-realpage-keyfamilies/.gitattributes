@@ -1,0 +1,7 @@
+# The stamped files keep their exact bytes (CRLF), so PREREG.sha256 and DEVIATION.sha256 verify as committed.
+PREREG.md -text
+DEVIATION.md -text
+rpkf.py -text
+sweeprow_io.py -text
+sweeprow_post.py -text
+*.pkl binary
