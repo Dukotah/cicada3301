@@ -1,0 +1,413 @@
+{
+ "summary": {
+  "EN_MODERN": {
+   "bar": -5.094534727345065,
+   "real_max": -5.254430500774955,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 0.95,
+   "gate": 1.0,
+   "s2_p5": -2.080806453218247
+  },
+  "EN_KJV": {
+   "bar": -5.620859493119739,
+   "real_max": -5.722197050526059,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9946236559139785,
+   "s2_p5": -2.164869778356903
+  },
+  "LATIN": {
+   "bar": -5.25423864172432,
+   "real_max": -5.379527234425768,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9766355140186916,
+   "s2_p5": -2.6601079475328637
+  },
+  "OE": {
+   "bar": -4.570535022819725,
+   "real_max": -4.676081868447364,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9775280898876404,
+   "s2_p5": -2.930131291617484
+  },
+  "DE": {
+   "bar": -5.319630633228614,
+   "real_max": -5.367465207522036,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9953051643192489,
+   "s2_p5": -1.9956933966954238
+  },
+  "CY": {
+   "bar": -4.656397760993181,
+   "real_max": -4.812144837590555,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 0.95,
+   "gate": 0.9834254143646409,
+   "s2_p5": -2.686502348848929
+  },
+  "EN_HALFVOWEL": {
+   "bar": -4.475445200549439,
+   "real_max": -4.57022067014747,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.967032967032967,
+   "s2_p5": -2.626559396601321
+  },
+  "EN_NOVOWEL": {
+   "bar": -5.287781238743628,
+   "real_max": -5.405706828258311,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9876543209876543,
+   "s2_p5": -2.413011187809305
+  },
+  "GREEK": {
+   "bar": -5.613599757184662,
+   "real_max": -5.606734164099907,
+   "candidate": true,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.9904306220095693,
+   "s2_p5": -2.3593898642555966
+  },
+  "HEBREW": {
+   "bar": -5.126775782155164,
+   "real_max": -5.089236449467717,
+   "candidate": true,
+   "gate_pass": true,
+   "power": 1.0,
+   "gate": 0.985781990521327,
+   "s2_p5": -2.3320946067314554
+  },
+  "NORSE": {
+   "bar": -5.17175880173066,
+   "real_max": -5.298892345372588,
+   "candidate": false,
+   "gate_pass": true,
+   "power": 0.95,
+   "gate": 0.9812206572769953,
+   "s2_p5": -2.588668984353232
+  }
+ },
+ "stage2": [
+  [
+   [
+    -5.254430500774955,
+    "EN_MODERN",
+    1866,
+    1,
+    "s3",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -5.1755059810365,
+   "CHHRSCYCMOTNWIUNCURGYFTRUERWALONPANOLACPCMEAYICEANLMYECHHRRHPEAWTHEFED"
+  ],
+  [
+   [
+    -5.262434814257237,
+    "EN_MODERN",
+    1974,
+    1,
+    "s0",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -5.192552816634755,
+   "SCOYRSEAFDSTRATHCIGEEATHUREGNASPRTHLYUOEGUCRTHSCWGWIASLTCHMHOTNCEASEOS"
+  ],
+  [
+   [
+    -5.722197050526059,
+    "EN_KJV",
+    1601,
+    1,
+    "s33+91",
+    0
+   ],
+   "/messages/2014-01-onion5-liber-primus.asc:hexbytes",
+   0,
+   -5.447866135812364,
+   "EINESMAEOOGCLTHEWJAYTILTHINGICICFGBYIEATLLWLANPIEMPIAGHSARURRCERATULTR"
+  ],
+  [
+   [
+    -5.750863976113154,
+    "EN_KJV",
+    1779,
+    1,
+    "s40",
+    1
+   ],
+   "/messages/2014-01-onion5-liber-primus.asc:hexbytes",
+   0,
+   -5.4248275230900616,
+   "ASRUENJLFIESHUTHUPOYRWHGDCHUIUETUEASPIRWAYBSATHEHIRHMSUBOWERDRTHEDICRR"
+  ],
+  [
+   [
+    -5.379527234425768,
+    "LATIN",
+    1428,
+    1,
+    "s0",
+    1
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -5.209606515041863,
+   "REGBECFANHODESPOABCDBASUMNFRTHXICEMTHLXETNSEASNEXBBFCUIOUGIUMILARPHAXD"
+  ],
+  [
+   [
+    -5.397521669792089,
+    "LATIN",
+    1508,
+    1,
+    "s27",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -5.32060678304988,
+   "MPETWULTHLEIIMEOTGOEONHCUDHUHFMOUBEIAEFCDCFFIECSGAMEANDFFEFIAIACBGAEFT"
+  ],
+  [
+   [
+    -4.676081868447364,
+    "OE",
+    1538,
+    1,
+    "s40",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.603876001861257,
+   "AEHHARMDUTEOHERJMSSMBBOWDANSUSICGTHLGOEWSTYORAFXCWENRSONNRHYRIALFTHABU"
+  ],
+  [
+   [
+    -4.707955860719085,
+    "OE",
+    1586,
+    1,
+    "s0",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.553492884714312,
+   "NREOUEDTHYOXFEAFUDYHWOONOROLSENHGOEGMGRUTHNHLFGTHNNIANTAJGIREAFIRAENPU"
+  ],
+  [
+   [
+    -5.367465207522036,
+    "DE",
+    59,
+    1,
+    "s40",
+    0
+   ],
+   "primes",
+   59,
+   -5.112303135410184,
+   "WRFUPTFSAEGUOSWSTBLBOSBMPLCRUFISCMOHLIEDEANUSBTNIAEBULFATEUALNBOEICHML"
+  ],
+  [
+   [
+    -5.3804682262688095,
+    "DE",
+    50,
+    1,
+    "s40",
+    0
+   ],
+   "primes",
+   50,
+   -5.08425030693373,
+   "MLLSAERFSULUOMMTAESTMODWUHUIMGRJNGAECHLIEDEANUSBTNIAEBULFATEUALNBOEICH"
+  ],
+  [
+   [
+    -4.812144837590555,
+    "CY",
+    2092,
+    1,
+    "s33+91",
+    1
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.662746557515735,
+   "OSNIYDUTUITHATHBYSSNWTHOSYMNROSIRRSIRCBNIRFLIWCGRSIWCINAUGROEPRWLDRYYW"
+  ],
+  [
+   [
+    -4.820658222430696,
+    "CY",
+    1326,
+    1,
+    "s23",
+    0
+   ],
+   "ssages/2014-01-opening-book-code.asc:numbers_mod29",
+   0,
+   -4.66247730916754,
+   "FDRECERYNWRICCAACHIIOEANIRBRWODSFIMAEIROELGUEMAEMSPTRHPLUNOWODWITFURIG"
+  ],
+  [
+   [
+    -4.57022067014747,
+    "EN_HALFVOWEL",
+    1514,
+    1,
+    "s27",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.48465835508423,
+   "ENBLSOADHLEIGELESRPCHGUEHBFDWSEIDFPTNTHOBTCTGYEYNDNTHSFMYRBGTFIWRONSFS"
+  ],
+  [
+   [
+    -4.589405446703313,
+    "EN_HALFVOWEL",
+    1876,
+    1,
+    "s33+91",
+    1
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.4052750349064205,
+   "UEWITSTHNCWTHAAMTHSXTOCWSTHTWNFLISURTROLHGHFENOTHONTHSPPPDYGBUNEWJSTNT"
+  ],
+  [
+   [
+    -5.405706828258311,
+    "EN_NOVOWEL",
+    1598,
+    1,
+    "s0",
+    1
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -5.171833578015988,
+   "HLCBLNUDPCRMTNSFXHUMNBSWLRTHRCTTTHMHUNSDLGMUGHSGNMRRNRRSWFDNWDRSWDWTCT"
+  ],
+  [
+   [
+    -5.460084156144876,
+    "EN_NOVOWEL",
+    1535,
+    -1,
+    "s0",
+    0
+   ],
+   "/messages/2014-01-onion5-liber-primus.asc:hexbytes",
+   0,
+   -5.12362071629957,
+   "THRNSMSMBDTNGMHFTLCTBNNGCTDBTHSWHUSSNPCRRSNCPDNGWXCLDCGSDDTXLFNGPCNGNN"
+  ],
+  [
+   [
+    -5.606734164099907,
+    "GREEK",
+    162,
+    -1,
+    "s40",
+    0
+   ],
+   "phi(n)",
+   40,
+   -5.7408501248954655,
+   "EOITHOFRPILTITOERNAATLEHAUGSBTRYGRNNPOYNMXEOHISTICXOENIANTHMCEATTIERUT"
+  ],
+  [
+   [
+    -5.636680044779011,
+    "GREEK",
+    156,
+    -1,
+    "s40",
+    0
+   ],
+   "phi(n)",
+   34,
+   -5.425553157064132,
+   "ANGMHIPERMIXATTOIIBRTERTHFDAAIAHLIGTNPCXPEFYGIAYIOEFOPNMNYURYXUXOROTRM"
+  ],
+  [
+   [
+    -5.089236449467717,
+    "HEBREW",
+    1542,
+    1,
+    "s8",
+    0
+   ],
+   "essages/2014-01-onion5-liber-primus.asc:hexnibbles",
+   0,
+   -4.95589278740487,
+   "HIWRUWNYUCYCMROLIUTHEOEATTPROPDECHIANEABHIGMABCSOSURODOEYPBEENUMNYRCWT"
+  ],
+  [
+   [
+    -5.334840068155123,
+    "HEBREW",
+    1723,
+    -1,
+    "s40",
+    1
+   ],
+   "/messages/2014-01-onion5-liber-primus.asc:hexbytes",
+   0,
+   -5.204425748231976,
+   "OLNBBBELMPYHAICOPOHDPMCASHBOTALOESMENOTSHMGUHEEPEEESOEBYWRTWASERAPRHBA"
+  ],
+  [
+   [
+    -5.298892345372588,
+    "NORSE",
+    1003,
+    1,
+    "s40",
+    0
+   ],
+   "panel_rev",
+   15,
+   -5.10985192162528,
+   "FADRCIAPATEMYACMEYNAHMGNGHATRFOELITTSCFLLCUHNGCRECYRGGTOEFJIRTLBFLFAES"
+  ],
+  [
+   [
+    -5.306998979956067,
+    "NORSE",
+    1044,
+    -1,
+    "s40",
+    1
+   ],
+   "panel_rev",
+   56,
+   -4.969530546300423,
+   "OTTMUTHCTANAONNOEIBURBTRUTHABYSTAECTMAERTCNTHHAEALAOTHPGLMICGRMURUGDST"
+  ]
+ ]
+}

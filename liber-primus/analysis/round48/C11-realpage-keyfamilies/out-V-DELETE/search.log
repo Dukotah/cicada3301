@@ -1,0 +1,41 @@
+V-DELETE (mod 29): 2202 key jobs {'numeric': 732, 'panel': 512, 'cicada': 958}; registers 11; sections {'s0': 0, 's3': 729, 's8': 1874, 's15+9': 3612, 's23': 5506, 's27': 6527, 's33+91': 8051, 's40': 9640}; built 1s
+  stream REAL: 2202 key jobs screened, 775,104 SWEEPROW rows; 4353s
+  stream 7301: 2202 key jobs screened, 775,104 SWEEPROW rows; 8633s
+  stream 7302: 2202 key jobs screened, 775,104 SWEEPROW rows; 12828s
+  stream 7303: 2202 key jobs screened, 775,104 SWEEPROW rows; 17028s
+  stream 7304: 2202 key jobs screened, 775,104 SWEEPROW rows; 21226s
+  stream 7305: 2202 key jobs screened, 775,104 SWEEPROW rows; 25424s
+EN_MODERN     real max -4.176 | null bar -4.128 | no candidate | power 0.90 | gate 0.92
+EN_KJV        real max -4.248 | null bar -4.202 | no candidate | power 0.85 | gate 0.95
+LATIN         real max -4.309 | null bar -4.231 | no candidate | power 1.00 | gate 0.93
+OE            real max -4.030 | null bar -3.986 | no candidate | power 1.00 | gate 0.88
+DE            real max -4.331 | null bar -4.280 | no candidate | power 0.90 | gate 0.95
+CY            real max -4.092 | null bar -4.071 | no candidate | power 1.00 | gate 0.90
+EN_HALFVOWEL  real max -4.015 | null bar -3.942 | no candidate | power 0.90 | gate 0.85
+EN_NOVOWEL    real max -4.286 | null bar -4.208 | no candidate | power 1.00 | gate 0.91
+GREEK         real max -4.435 | null bar -4.302 | no candidate | power 0.95 | gate 0.95
+HEBREW        real max -4.276 | null bar -4.263 | no candidate | power 1.00 | gate 0.93
+NORSE         real max -4.181 | null bar -4.171 | no candidate | power 0.95 | gate 0.92
+  stage2 EN_MODERN     ges/2014-01-liber-primus-hash-block.asc:hexnibbles o   0 sign -1 s40     atb 0 | screen -4.176 | stage-2 -4.156 (plant 5th pct -3.021) | HACUEAREHEMNESCRFEOFADLIWLRIUTHCARULCATHOTHEYTBRTHETOSECLTBEMBOUTHOWDN
+  stage2 EN_MODERN     essages/2014-01-onion5-liber-primus.asc:hexnibbles o   0 sign +1 s8      atb 0 | screen -4.180 | stage-2 -4.060 (plant 5th pct -3.021) | GHIBUREFTHIOTEDPLNPLYARDBTLITSEOUENSTFCUNGASISOERPILTTHGIETTHUIBLOWUTS
+  stage2 EN_KJV        /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s8      atb 0 | screen -4.248 | stage-2 -4.157 (plant 5th pct -2.899) | LHFDFRNTHAAROEEDITOWHAEREEWOWITHOUUIFUSMEANWETHJSAEUCNSOFMEOALEHWOOJOE
+  stage2 EN_KJV        essages/2014-01-onion5-liber-primus.asc:hexnibbles o   0 sign +1 s15+9   atb 0 | screen -4.254 | stage-2 -4.167 (plant 5th pct -2.899) | MASGOAWHRFTYEAWYBPIETMDIHFGDYSTGBTHSEWMOETHAOHUEFEUDTHSOCABOUSTHEELYCW
+  stage2 LATIN         /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s0      atb 0 | screen -4.309 | stage-2 -4.152 (plant 5th pct -3.209) | AGETUAECESAEULOITOIBLLTRNNNGDDPUEASECDPOISOBSTRSBEATIEAGPDEOEPACFCCGPM
+  stage2 LATIN         /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s15+9   atb 0 | screen -4.312 | stage-2 -4.233 (plant 5th pct -3.209) | NTURCAETICUATEMSMUORRAADUMFNGNSASIBRTPAUODIAEPANORETSPUSNTPESNBMIMNTEI
+  stage2 OE            /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s15+9   atb 1 | screen -4.030 | stage-2 -3.929 (plant 5th pct -3.383) | THNGLICNSEEICEOPNIMWCYNPBHYEURMTHDGEOGNGTHRGDBRTUNDIFNNICDEFLTEATHBWUL
+  stage2 OE            primes_gem                                         o  27 sign -1 s23     atb 0 | screen -4.032 | stage-2 -3.959 (plant 5th pct -3.383) | TLSTHTHGSGIFSETHLPTHAESIENSGSOOMBONWUENERGTHSAREAXAETASCOMEFINGNSGWTHA
+  stage2 DE            /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s15+9   atb 1 | screen -4.331 | stage-2 -4.215 (plant 5th pct -3.024) | ISIWHLSUFGAUSISAIAMTEUISNAEBOSNHEENENDCCHWRCOPWNRMGMEFGRAEGIFULTGWHAGN
+  stage2 DE            /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s40     atb 0 | screen -4.332 | stage-2 -4.226 (plant 5th pct -3.024) | ENHSPNDMHREDAEENGENUDNBDASBGENGLPLOEGEEURHEITFEREUMIMSMIGDEGRCMICLCHHT
+  stage2 CY            /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s3      atb 0 | screen -4.092 | stage-2 -4.020 (plant 5th pct -3.383) | SOAMARROEDGDNLYADAUSWNRTEDAHNDARCICHMIEHLYSIINIANTYDGOYEFATHNGEODDYNSD
+  stage2 CY            essages/2014-01-onion5-liber-primus.asc:hexnibbles o   0 sign -1 s15+9   atb 0 | screen -4.101 | stage-2 -4.005 (plant 5th pct -3.383) | DROMENBBTRFLREIOEWEFUNIFYYFUROFAECLWGETHNIATNSMYENIOSIHWAIYDIHIHWIAELD
+  stage2 EN_HALFVOWEL  /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s15+9   atb 0 | screen -4.015 | stage-2 -3.888 (plant 5th pct -3.440) | YODSCXCSCLEFSMNDBOSAWHTEPNGITSTONCATTFULTHWHTSANNTECMICTROAEASRDLTHIWR
+  stage2 EN_HALFVOWEL  /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s0      atb 1 | screen -4.020 | stage-2 -3.942 (plant 5th pct -3.440) | LWYWCNOIWPRLSURONDNGINWRBYHSTPHOFUNPAYCOSSOFMAWASPHERULTNDCSLBOYMETDCC
+  stage2 EN_NOVOWEL    2014-01-liber-primus-hash-block.asc:hexblock_bytes o   0 sign -1 s40     atb 0 | screen -4.286 | stage-2 -4.223 (plant 5th pct -3.301) | GPWCFSSHMGUBPRSGNLCCSPPUDNFNSBFMBWHTNGSFDRPBRTHBHRSSBNMSTRGTHTMBDNTRRB
+  stage2 EN_NOVOWEL    /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s8      atb 0 | screen -4.319 | stage-2 -4.189 (plant 5th pct -3.301) | DFNWUDFXHTHNRDWLPNLLTLCHSTHSLNBBHLBHFTPTTPLMHGUFDUNGDTSDRHPTHTHPNPNTHH
+  stage2 GREEK         essages/2014-01-onion5-liber-primus.asc:hexnibbles o   0 sign +1 s40     atb 0 | screen -4.435 | stage-2 -4.358 (plant 5th pct -2.938) | NGCETONIGECOECOMBOUPATUCLYCIFETOTENGACACDSRSMDXAUSUCENGGRYOYSDYECBLOIS
+  stage2 GREEK         /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign +1 s0      atb 0 | screen -4.440 | stage-2 -4.312 (plant 5th pct -2.938) | NCNSTTMEIESABBHMTEFGOGDRSNEOTECNECAGHTIYONIAMIFANCLPCYNNECSFAGOSTHIAPR
+  stage2 HEBREW        naturals                                           o  45 sign -1 s33+91  atb 0 | screen -4.276 | stage-2 -4.186 (plant 5th pct -3.008) | NLORAUMIALUOCIWLSERNUCMUCPBIHBCRMEAGBUUCMEASEAMTMYAABDLMTOTROBLCHMONYB
+  stage2 HEBREW        naturals                                           o  16 sign -1 s33+91  atb 0 | screen -4.276 | stage-2 -4.186 (plant 5th pct -3.008) | NLORAUMIALUOCIWLSERNUCMUCPBIHBCRMEAGBUUCMEASEAMTMYAABDLMTOTROBLCHMONYB
+  stage2 NORSE         /messages/2014-01-onion5-liber-primus.asc:hexbytes o   0 sign -1 s15+9   atb 0 | screen -4.181 | stage-2 -4.080 (plant 5th pct -3.107) | OTHMTHRJCOCGRTMAOOGIIREEGCJOAEIIELETHIHEUMCCNEICTTHUPEFRFROEDUMIHPUCIU
+  stage2 NORSE         panel                                              o 255 sign -1 s15+9   atb 0 | screen -4.206 | stage-2 -4.114 (plant 5th pct -3.107) | LDRMIICLTHNUSCJUSATHAATICIPAMNTUNGJLRMETHBJATHAHIUCUFCARSCALFLIFHFAERA
+done in 25436s

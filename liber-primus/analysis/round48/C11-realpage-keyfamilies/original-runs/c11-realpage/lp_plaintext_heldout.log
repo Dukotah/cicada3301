@@ -1,0 +1,12 @@
+C11 alternative constructions   seed=5 (sha256[:16] ef2d127de37b942b)   plants/variant=10  L~240
+
+challenges/examples/c11_beam_hidden.py
+  variant             plants ok   rate     Wilson 95%  mean rec  med score  wrong-key bar  detected  verdict
+  KEYSKIP (control)    10/10      1.00   (0.722, 1.0)     0.999     -4.332         -7.000      1.00  PASS
+  V-DELETE             10/10      1.00   (0.722, 1.0)     0.928     -4.915         -6.223      1.00  PASS
+  V-SILENT             10/10      1.00   (0.722, 1.0)     0.989     -4.915         -6.264      1.00  PASS
+  V-TWOLAYER            0/10      0.00  (-0.0, 0.278)     0.000    -99.000        -99.000      0.00  fail (diagnostic)
+
+scored variants V-DELETE PASS, V-SILENT PASS
+Looks good: re-run with --plants 40 before you submit (the scored run uses 40).
+not yet

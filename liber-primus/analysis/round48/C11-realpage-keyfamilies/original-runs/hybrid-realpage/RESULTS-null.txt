@@ -1,0 +1,8 @@
+V-DELETE-F: REAL max -3.862 | NULL max -3.686 | planted control (real run -3.322, null run -3.322)
+   real section maxima: {'p15': -3.862, 'p18': -3.893, 'p23': -3.887, 'p30+9': -3.883, 'p38': -3.868, 'p42': -3.92, 'p48+91': -3.874, 'p55': -3.983}
+   null section maxima: {'p15': -3.686, 'p18': -3.864, 'p23': -3.863, 'p30+9': -3.883, 'p38': -3.892, 'p42': -3.85, 'p48+91': -3.872, 'p55': -3.851}
+   decision: no real section exceeds the null max -> consistent with noise
+V-SILENT-F: REAL max -4.600 | NULL max -4.575 | planted control (real run -2.356, null run -2.356)
+   real section maxima: {'p15': -4.708, 'p18': -4.787, 'p23': -4.807, 'p30+9': -4.807, 'p38': -4.818, 'p42': -4.76, 'p48+91': -4.6, 'p55': -4.874}
+   null section maxima: {'p15': -4.758, 'p18': -4.693, 'p23': -4.706, 'p30+9': -4.575, 'p38': -4.598, 'p42': -4.575, 'p48+91': -4.714, 'p55': -4.656}
+   decision: no real section exceeds the null max -> consistent with noise
