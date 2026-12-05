@@ -14,7 +14,8 @@ sweeprow_io.py, sweeprow_post.py  SWEEPROW/1 rows per screen decode; store valid
 inputs/                         the panel (p49-51) and the 958 Cicada key streams, with the scripts that made them
 out-V-DELETE/, out-V-SILENT/    gate, plants, search log, results, jobs table, SWEEPROW header / topN / hist / validate
 original-runs/                  the exploratory runs this replaces (history only; they decide nothing)
-RESULTS.md                      verdicts, the two candidates, checks, proposed ledger fields
+RESULTS.md                      verdicts, the two candidates, checks, the C16 rules (Q1-Q5, Q4 conditionals)
+ledger_row.json                 the proposed LEDGER.json row, in the ledger's own field names
 RUNLOG.md                       what ran when, including a stopped first attempt that was never read
 ```
 
@@ -72,7 +73,9 @@ The search regenerates all three. I can upload the stores if you want them for a
 
 ## Reproduce
 
-From this folder, with REPO a clone that has #27, and the LM directories built by #27:
+Needs Python 3 with numpy, sympy and mpmath. REPO is a clone that has #27. LM_VDELETE and LM_VSILENT are #27's
+`out-vdelete/` and `out-vsilent/` after its `lms` mode. The SWEEPROW panel (`round19/I2/models/panel.npz`) is built
+as #27's README describes. `RPKF_WORKERS` sets the pool size (default 24). From this folder:
 
 ```
 python rpkf.py REPO V-DELETE out-V-DELETE LM_VDELETE gate

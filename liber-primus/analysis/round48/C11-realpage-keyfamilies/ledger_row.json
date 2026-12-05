@@ -1,0 +1,58 @@
+{
+ "id": "R48-C11-REALPAGE-KEYFAMILIES",
+ "round": "48/C11-keyfamilies",
+ "lane": "round48/C11-realpage-keyfamilies",
+ "date": "2026-12-05",
+ "status": "negative",
+ "threshold_fixed_in_advance": true,
+ "hypothesis": "Under C11's V-DELETE or V-SILENT, one of 2,202 key jobs (12 numeric streams x offsets 0-60, the p49-51 panel fwd/rev x offsets 0-255, 958 Cicada-authored key streams at offset 0), started at one of LP2's 8 section starts, decrypts that section's first 240 runes into one of 11 language registers.",
+ "threshold": "PREREG.md (sha256 67a9a3f1..., stamped 2026-12-01T13:08Z, before any output; deviations D1-D3 restamped 2026-12-02T19:56Z, before any output): a real screen above its register's null bar is a candidate; a hit also needs a stage-2 score (beam 320) at or above that register's planted 5th percentile AND a human read as language, flagged for the oracle. Power < 0.5 makes a register's negative uninformative.",
+ "positive_control": "passed",
+ "control_detail": "Per register, 20 held-out plants enciphered with a random job from this key set by the checker's own _strict. Gate (6th of 10 recoveries at stage 2, >= 0.70): V-DELETE 0.850-0.950, V-SILENT 0.967-1.000, 22/22 pass. Power (planted screen above the bar): V-DELETE 0.85-1.00, V-SILENT 0.95-1.00.",
+ "null": "Null of the max: the identical search on 5 surrogate LP2 streams (uniform runes, soft anti-repeat filter 0.813, seeds 7301-7305; 77-88 doublets per 12,956 runes vs LP2's 86); each register's bar is its maximum over all 5.",
+ "result": "Negative in all 22 register x construction cells. V-DELETE: no real screen above its bar (real - bar -0.133 to -0.010); best real stage-2 decodes 0.45-1.37 nats/rune below the planted 5th percentile. V-SILENT: two candidates, GREEK (phi(n) offset 40, s40, +0.007) and HEBREW (onion5 PGP message as hex nibbles, s8, +0.038); both fail stage 2 (-5.741 and -4.956 vs -2.359 and -2.332) and read as gibberish. REAL tops all 5 surrogates in 2/22 cells, about chance (expected ~3.7).",
+ "coverage": "2,202 key jobs x 8 LP2 section starts (stream positions 0, 729, 1874, 3612, 5506, 6527, 8051, 9640 of _common.unsolved_stream()) x 240-rune windows x sign +- x Atbash on/off x 11 registers, under V-DELETE (mod 29) and V-SILENT (mod 36).",
+ "not_covered": [
+  "the hybrid F-interrupter variants",
+  "V-TWOLAYER (C13)",
+  "windows other than the 8 section starts",
+  "numeric offsets above 60, and Cicada keys at offsets other than 0",
+  "LP1_REAL as a register (too short for a 4-gram)"
+ ],
+ "three_conditionals": {
+  "key_space": "2,202 jobs listed in out-*/jobs_table.json x 8 section starts x 240 runes x sign +- x Atbash on/off; mod 29 (V-DELETE) / mod 36 (V-SILENT)",
+  "transition_model": "rev2 (challenges/examples/c11_rev2_scored.py): EXTRA 2 hidden steps per printed rune in the screen, 3 in stage 2; <= 4 skips in printed(); top-k (3,2) screen, (4,3,2) stage 2; beam 12 screen, 320 stage 2; ~0.92 V-DELETE recovery ceiling (sealed C11 runs, 73/80)",
+  "adjudicator_register": "11 registers from testhalves-r36 (plain 4-grams for V-DELETE, spaced 4-grams for V-SILENT); LP1_REAL excluded as too short"
+ },
+ "evidence": [
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/PREREG.md",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/PREREG.sha256",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/DEVIATION.md",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/DEVIATION.sha256",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/RESULTS.md",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/rpkf.py",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/results.json",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/results.json",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/plants.json",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/plants.json",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweeprow_header.json",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweeprow_header.json"
+ ],
+ "sweep_store": [
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/REAL.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7301.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7302.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7303.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7304.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7305.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/REAL.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7301.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7302.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7303.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7304.jsonl",
+  "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7305.jsonl"
+ ],
+ "reproduce": "cd liber-primus/analysis/round48/C11-realpage-keyfamilies/ && for V in V-DELETE V-SILENT; do python rpkf.py REPO $V out-$V LM_$V gate && RPKF_RESUME=1 python rpkf.py REPO $V out-$V LM_$V search && python sweeprow_post.py REPO $V out-$V LM_$V; done  (LM dirs and the SWEEPROW panel built as in round48/C16-family1/README.md)",
+ "reopens_if": "A key family outside this set, a construction other than V-DELETE / V-SILENT, a register not in the 11, or evidence that LP2's sections start elsewhere.",
+ "supersedes_note": "Replaces the exploratory real-page key-family run mentioned on #21 (real data before a PREREG, one surrogate, English only), kept in original-runs/ as history."
+}

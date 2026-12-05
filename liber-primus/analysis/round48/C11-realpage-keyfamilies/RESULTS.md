@@ -86,6 +86,46 @@ The best real stage-2 decode falls short of the planted 5th percentile by 1.62�
   - The surrogates run the same jobs, so the null of the max accounts for this. It only means the effective number of
     distinct keys is a little below 2,202.
 
+- **The gate statistic is the 6th of 10 recoveries (the upper median),** not the mean of the 5th and 6th. Using the
+  true median changes no verdict:
+  - V-DELETE: true medians 0.848–0.946, where the tables above show 0.850–0.950;
+  - V-SILENT: true medians 0.967–0.998;
+  - every register clears 0.70 either way.
+- **Stage 2's "plant 5th pct"** is the 2nd lowest of 20 planted stage-2 scores.
+
+## The C16 rules, applied to this search
+
+This PREREG was stamped (2026-12-01 13:08 UTC) before the maintainer set out C16's requirements on #26 (20:07 UTC that
+day). It runs on the same instrument, so here is how it stands against each rule. This section maps the existing
+answers; it adds nothing to the stamped PREREG.
+
+- **Q1, a hit's shape:** a real screen above the null bar whose stage-2 decode reaches the planted 5th percentile and
+  reads as language (the PREREG's decision rule). The instrument is shown to recognise one by 20 planted keys per
+  register, drawn from this same key set.
+- **Q2, the measured fact that raises the prior:** an instrument fact. Before C11 was crossed, no decoder here could
+  read V-DELETE or V-SILENT with the key in hand (`R48-M1-C11-ALT-CONSTRUCTION-BASELINE`: 0/40). So no earlier run of
+  these key families covered those constructions, and the #21 exploratory run was English-only with no null. The
+  per-family priors are unchanged.
+- **Q3, the key space:** 2,202 jobs, finite and listed one by one in `out-*/jobs_table.json`.
+- **Q4, the three conditionals this negative carries:**
+  - **(a) key space:** as Q3, × 8 section starts × 240 runes × sign ± × Atbash on/off; values mod 29 or mod 36.
+  - **(b) the decoder's transition model:** rev2 as in `c11_rev2_scored.py`, with these limits:
+    - at most `EXTRA` hidden steps before each printed rune: 2 in the screen, 3 in stage 2;
+    - at most 4 skips inside `printed()`;
+    - top-k (3, 2) in the screen and (4, 3, 2) in stage 2; beam 12 in the screen, 320 in stage 2;
+    - the ~0.92 V-DELETE recovery ceiling measured on the sealed C11 runs (73/80 plants).
+  - **(c) the registers:** 11 from `testhalves-r36` (EN_MODERN, EN_KJV, LATIN, OE, DE, CY, EN_HALFVOWEL, EN_NOVOWEL,
+    GREEK, HEBREW, NORSE). Plain 4-grams are used for V-DELETE and spaced 4-grams for V-SILENT. LP1_REAL is excluded
+    as too short for a 4-gram. No other register was excluded, and none failed its gate.
+- **Q5, the floor:** the PREREG's floor is 0.5, set before C16's 0.80. The lowest power here is 0.85, so the verdict is
+  the same under either floor.
+  - The recovery gate ran before any real or surrogate screen.
+  - Power is measured against the null bar, so it could only be computed after the surrogate streams. `plants.json`
+    (committed) is enough to recompute it from any bar.
+- **The surrogates keep the doublet law:** uniform runes under the soft anti-repeat filter (0.813). The five
+  surrogates have 85, 77, 88, 83 and 86 doublets per 12,956 runes, against LP2's 86.
+- **R3, SWEEPROW:** see below. Each store carries IoC·N, mds, pmax_ne and zl, and all 12 pass `validate_store`.
+
 ## SWEEPROW (persisted, not used in the decision; DEVIATION D3)
 
 Non-degenerate maxima over every row with n ≥ 3, rescanned from the full stores:
@@ -109,6 +149,8 @@ Non-degenerate maxima over every row with n ≥ 3, rescanned from the full store
 - **Full maxima per stream** are in `out-V-*/nondeg_maxima.json`.
 
 ## Coverage, for the ledger
+
+The full proposed row, in `LEDGER.json`'s own field names, is in `ledger_row.json`. In brief:
 
 | field | value |
 |---|---|
