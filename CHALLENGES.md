@@ -1,7 +1,8 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is twelve problems (C10 is retired for now) that each have a **checker you can run**, a
+What it offers instead is sixteen problems you can start today (C5 is struck, C10 retired, C11 already
+crossed and C16 not open yet) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
 This is different from [`docs/OPEN-LANES.md`](docs/OPEN-LANES.md). A lane is a research
@@ -22,7 +23,8 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C2** | Recognize plaintext in short windows | ML / stats people | days | `challenges/c2_short_recognizer.py` | +0.05 over baseline on a held-out text | baseline **0.408** |
 | **C3** | Certify your decoder | anyone running sweeps | hours | `challenges/c3_decoder_gates.py` | 7/7 gates | reference beam |
 | **C4** | Read a page independently | humans, vision models | ~1 hour per page | `challenges/c4_transcription.py` | a full read of a page nobody has re-read | **1/57** pages |
-| ~~C5~~ | Explain the T7 anomaly *(finish line broken, pending re-spec as C5b)* | modelers | days to weeks | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | flat filter: misfits T7 |
+| ~~C5~~ | Explain the T7 anomaly *(finish line broken; re-specified as C5b)* | modelers | — | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | struck 2026-11-30 |
+| **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5)* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | free change-point scan **0.47** (ceiling 1.00) |
 | **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | none yet |
 | **C7** | Forge a reference corpus *(heavy lift)* | linguists, corpus builders | days | `challenges/c7_corpus_forge.py` | a validated corpus in a register nobody has covered | 6 language families covered |
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
@@ -34,6 +36,8 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
 | **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
 | *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26); opens when the C11 decoder lands in-repo)* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | claimed 2026-11-30; first family (R26-C, R37-U1) expected ~2 weeks |
+| **C17** | Measure the construction space the negatives do not cover *(heavy lift)* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | 4 known members, 2 of them readable |
+| **C18** | Audit our own nulls *(heavy lift)* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
 
 ## How it works
 
@@ -607,6 +611,78 @@ the 12,956-rune unsolved stream is reproduced exactly by ONE generator target fr
 ```
 </details>
 
+<details><summary><b>C5b prompt</b></summary>
+
+```text
+You are working in a clone of github.com/Dukotah/cicada3301. Goal: CHALLENGES.md challenge C5b. Build a
+statistic that tells a T7 MECHANISM from T7 BY CHANCE. Read issue #19 first: it is why C5 was struck, and the
+method you are being asked to beat.
+1. Read CHALLENGES.md (C5b, C14), challenges/c5b_t7_gate.py (the whole docstring, then make_streams and
+   mechanism_filter: they are the ground truth), challenges/c5_gate_falsepos_check.py, and
+   liber-primus/analysis/round44/W2-B3-doublet-sites/ (the registered battery).
+2. Run: python challenges/c5b_t7_gate.py --self-test --streams 40
+   Read the calibration table. T7 itself cannot pass. The free change-point scan is the bar.
+3. Write my_stat.py with NAME, DIRECTION and statistic(x, page) -> float. It gets a 12,956-rune stream and
+   the page index of each position, nothing else. It may not read LP2.
+   What you are looking for: both classes have the same doublet count and the same T7. They differ in whether
+   the doublet rate is piecewise-constant with 15 hidden change-points or constant throughout.
+4. Iterate: python challenges/c5b_t7_gate.py my_stat.py --streams 40     then --streams 200.
+   You do not choose the threshold; the checker sets it at a 5 % false-win rate on the chance class.
+5. If you cannot reach power 0.80, that is the BOUND direction and it is worth as much: pre-register a
+   battery of >= 10 statistics, show each has power against a planted deviation of its own shape, and report
+   the whole ROC table with --battery. Do not edit the checker.
+```
+</details>
+
+<details><summary><b>C17 prompt</b></summary>
+
+```text
+You are working in a clone of github.com/Dukotah/cicada3301. Goal: CHALLENGES.md challenge C17. Design THREE
+cipher constructions that fit LP2's doublet law as well as the admitted ones do and that no committed decoder
+can read even with the correct key.
+1. Read CHALLENGES.md (C17, C11, C13), liber-primus/analysis/round48/M1-leak-census/RESULTS.md section 1 AND
+   its addendum (the addendum proves the admitted mechanisms are one law on the printed runes - read it before
+   you design anything, or you will reinvent a member), challenges/c11_alt_constructions.py (the enc_*
+   functions), and challenges/c17_construction_space.py (its ref_* constructions are four worked examples).
+2. Run: python challenges/c17_construction_space.py --self-test --rev2-plants 4
+   This shows the four failure modes. V-TWOLAYER is the standard your submissions are held to.
+3. Write one .py per construction with NAME, PARAMS (at most 2 fitted), HIDDEN, EXPANSION, encipher(P, seed)
+   and oracle_decode(C, K, state). The hidden state must be exactly what the construction destroys - no more.
+   If oracle_decode reads the plaintext with the WRONG key, your state is smuggling it and stage 3b fails.
+4. Iterate: python challenges/c17_construction_space.py mine1.py --plants 12 --rev2-plants 0
+   then add --rev2-plants 8, then the scored run: 3 files, --plants 40 --rev2-plants 20.
+5. In your write-up, argue inequivalence: for each construction, say what it does that the coin, V-DELETE,
+   V-SILENT and V-TWOLAYER do not, and why no composition of them is the same cipher. That is what code
+   review decides. Do not edit the checker.
+```
+</details>
+
+<details><summary><b>C18 prompt</b></summary>
+
+```text
+You are working in a clone of github.com/Dukotah/cicada3301. Goal: CHALLENGES.md challenge C18. Find a
+statistic that separates real LP2 from the null law this repo tests it against - or show, over 20
+pre-registered directions, that none does.
+1. Read CHALLENGES.md (C18), challenges/c18_null_audit.py (the whole docstring and the FAMILIES block),
+   liber-primus/analysis/round48/M1-leak-census/RESULTS.md section 1 and its addendum, and
+   liber-primus/analysis/round34/I1-v3-null/ (the repo's own null bars).
+2. Run: python challenges/c18_null_audit.py --self-test --nulls 60 --flukes 12
+   Note what the gate refuses to credit: the doublet count (fitted) and T7 (already known).
+3. Write my_stat.py with NAME, CLAIM, DIRECTION, statistic(x, page) -> float and plant(seed, page) -> list of
+   12,956 rune indices. The plant must carry the deviation your statistic claims to detect; without power
+   against it, a quiet result from your statistic means nothing and stage 3 fails.
+   Directions nobody here has tested: anything above lag 1 in the increment process, per-page or per-section
+   structure, the rune VALUES at doublet sites rather than their positions, long-range dependence, the
+   two-letter-rune subset, and the alphabet's own frequency structure.
+4. Iterate: python challenges/c18_null_audit.py my_stat.py --nulls 200 --flukes 20
+   then the scored run: --nulls 1000 --flukes 100. Stage 2 is the one that kills most ideas: your statistic
+   must be quiet on ALL SEVEN null families, not just the one it was calibrated on.
+5. The negative is a result. If you reach 20 statistics that clear stages 1-3 and none flags LP2, submit that
+   with its pre-registration: it is the first measured statement that the repo's nulls are matched to LP2.
+   Do not edit the checker.
+```
+</details>
+
 
 
 ### C13 — Is V-TWOLAYER readable at all? *(opened 2026-11-30 by C11's crossing)*
@@ -731,6 +807,198 @@ and report coverage × power per construction. A negative that survives all thre
 a stronger negative than any in the ledger today; one that does not is the most interesting thing that
 could happen here.
 
+### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06)*
+
+C5 asked for a generator that reproduces the T7 doublet-gap anomaly. Carcey met its finish line and then broke
+it ([#19](https://github.com/Dukotah/cicada3301/issues/19)): a tuned four-parameter mechanism meets the same
+gate on 17 of 20 streams where the anomaly is pure chance. We owed a re-spec. This is it.
+
+The re-spec is **inverted on purpose**. You are not asked to explain T7. You are asked to build the instrument
+that could decide whether T7 is explicable at all — because the honest reading of #19 is not "T7 is chance",
+it is that *nobody knows whether 86 doublet positions carry enough information to tell*. Until some statistic
+separates the two cases, every mechanism proposed for T7 is unfalsifiable, and so is every denial of one.
+
+The checker builds two classes of 12,956-rune stream from the law Round 48 / M1 admits, and **both of them
+carry the anomaly**:
+
+| class | how | acceptance |
+|---|---|---|
+| CHANCE | one constant doublet rate, accepted only when T7 lands in [0.380, 0.46] by luck | ~1 draw in 2,200 |
+| MECHANISM | the rate is piecewise constant over 16 hidden sessions, same acceptance rule | ~1 draw in 90 |
+
+Both are also matched on doublet count (62–110, the coin model's central 99 %), so **neither T7 nor the
+doublet count carries any information about which class a stream came from**. That is the whole design: your
+statistic has to find the mechanism's other fingerprint, or show there isn't one.
+
+**Task:** `statistic(x, page) -> float`, higher meaning more mechanism-like, plus `DIRECTION` and `NAME`. You
+do not choose your own threshold — the checker sets it on the CHANCE class at a 5 % false-win rate and then
+measures power on the MECHANISM class. Declaring `DIRECTION` instead of letting the checker try both is what
+stops this being a two-sided test reported as one-sided.
+
+**Finish line:** false-win rate ≤ 0.05 **and** power ≥ 0.80, at `--streams 200` per class, on a seed we choose.
+
+**The bound is equally a result, and it may be the likelier one.** A pre-registered battery of ≥ 10 statistics,
+every one of them shown to have power against a planted deviation of its own claimed shape, none of which
+reaches 0.80 here, says the doublet positions cannot separate mechanism from chance at n = 86. That retires
+the question instead of leaving it open forever, and it is a ledger row with your name on it. Score a battery
+in one run with `--battery a.py b.py c.py ...`.
+
+**Calibration (`--self-test`, 40 streams per class at seed 4242 — the gate ships with its own measurement):**
+
+| reference statistic | power | verdict | |
+|---|---|---|---|
+| T7 itself, the struck gate's own quantity | 0.00 | **fail** | both classes were selected on it; this is the C5 failure, exactly |
+| a random statistic | 0.03 | **fail** | power = size, as it must be |
+| free change-point scan, 3 cuts on a 24-point grid | 0.47 | fail | the published state of the art, and the bar you actually have to beat |
+| **ceiling:** Neyman–Pearson detector given the true boundaries *and* rates | 1.00 | — | no statistic can beat this; it is why 0.80 is known to be reachable |
+| **plant control:** plug-in LR given the true boundaries | 0.85 | **pass** | the mechanism is detectable once you know where it is, so a failure above is about the statistic and not a broken plant |
+
+Those four rows are the reason this gate is not C5 again: the quantity C5 scored cannot pass it, and the
+headroom between the state of the art and the ceiling is measured and published before anyone starts.
+
+```bash
+python challenges/c5b_t7_gate.py --self-test                 # the table above
+python challenges/c5b_t7_gate.py my_stat.py --streams 200
+python challenges/c5b_t7_gate.py --check-law                 # the chance class IS c5_t7_mechanism.flat_filter
+```
+
+**Rough cost:** building 200 streams per class is a few minutes of rejection sampling (the CHANCE class is the
+slow half by construction, at about 2,200 draws per accepted stream). Your statistic is then called 400 times.
+
+### C17 — How big is the construction space the negatives do not cover? *(heavy lift, opened 2026-12-06)*
+
+Round 48 / M1 found that LP2's doublet leak does not identify a mechanism, and its addendum went further: the
+coin filter, the remembered-drop picker, the deletion model and the two-layer model are **one law** on the
+printed runes — independent increments, zero with probability p0, otherwise uniform on the 28 non-zero values —
+so no ciphertext statistic will ever separate them. They are not one *cipher*, though, and C11 is the proof:
+with the correct key in hand the reference beam reads the keyskip construction 40/40 and the other three 0/40.
+
+That leaves the question every negative in this repository rests on and none of them states. Each one means
+*"a decoder that can represent **one** construction did not find English."* C16 is now re-running the beam
+negatives under two more. **Two more out of how many?** If the space of constructions consistent with LP2's law
+is large and the readable slice is small, then every negative here covers a sliver of what it is written as
+covering, and the ledger should say so in those words. Nobody has measured that denominator. This challenge
+measures it by filling it in, adversarially.
+
+**Task:** each submission file is one construction —
+
+```python
+NAME      = "V-SOMETHING"
+PARAMS    = {"delta": 0.187}   # parameters FITTED to LP2: at most 2 (the coin has 1, the picker 0)
+HIDDEN    = "which runes were dropped"
+EXPANSION = 1.23               # plaintext symbols consumed per printed rune
+def encipher(P, seed) -> {"C": [...], "plain": [...], "K": [...], "state": <json>, "mod": 29}
+def oracle_decode(C, K, state) -> {"plain_idx": [...]}
+```
+
+Three stages and an anti-cheat, per construction:
+
+| stage | bar | what it is for |
+|---|---|---|
+| 1 LAW | every R44 W2-B3 statistic except T7 at two-sided p ≥ 0.05 against real LP2, over `--reps` full-length streams | it has to fit LP2 as well as the admitted members do. T7 is excluded because **no** admitted mechanism reproduces it — that is C5b's question, not this one |
+| 2 OPACITY | ≤ 0.10 of plants read (LCS ≥ 0.85) by **every** committed decoder with the correct key in hand: the reference beam, and the C11 hidden-step beam in both of its modes | a construction a committed decoder can read is already covered by the ledger's negatives. Running rev2 here and not the beam alone is what makes this a test of novelty |
+| 3 READABILITY | ≥ 0.80 of plants read by your own `oracle_decode`, handed the hidden state | separates a cipher nobody can read from a shredder. The no-message reading of LP2 sails through stages 1 and 2 and dies here |
+| 3b STATE HYGIENE | ≤ 0.20 read by `oracle_decode` given the hidden state and the **wrong** key | a `state` that smuggles the plaintext would pass stage 3; this is what catches it |
+
+**Finish line:** **three** constructions, inequivalent to each other and to the four known members, each
+passing 1, 2, 3 and 3b at `--plants 40 --rev2-plants 20`, on a seed we choose. Inequivalence is argued in your
+write-up and settled at code review — stage 2 does most of that work by itself, since anything equivalent to
+V-DELETE or V-SILENT is read by rev2 and dies there.
+
+**What a crossing changes:** it is the denominator. Three new unreadable members means the ledger's beam
+negatives cover at most two of seven constructions consistent with the data, and every one of them has to be
+restated. It also hands C16 its real workload, and C11/C13 their next targets.
+
+**Calibration (`--self-test`): four reference constructions, one per failure mode.**
+
+| reference | law | opacity | readable | must |
+|---|---|---|---|---|
+| KEYSKIP, the coin | pass | **fail** — the reference beam reads it | pass | fail |
+| V-DELETE | pass | **fail** — rev2 reads it ([#21](https://github.com/Dukotah/cicada3301/issues/21)), so it is already covered | pass | fail |
+| Z4 picker m = 36, no message | pass | pass — there is nothing to read | **fail** — no plaintext exists | fail |
+| V-TWOLAYER | pass | pass | pass | **pass** |
+
+Note what that last row means: a passing submission is held to exactly the standard V-TWOLAYER already meets.
+That is deliberate — V-TWOLAYER is also C13, and the two challenges are the same gap seen from opposite ends.
+
+```bash
+python challenges/c17_construction_space.py --self-test
+python challenges/c17_construction_space.py a.py b.py c.py --plants 40 --rev2-plants 20
+```
+
+**Rough cost:** 1–5 M agent tokens to design and defend three constructions. The checker's slow part is the
+C11 hidden-step beam at about 19 s per plant, so a scored run is roughly 25 minutes per construction;
+`--rev2-plants 0` skips it while you iterate, but then stage 2 is not a test of novelty.
+
+**Your file is not sandboxed here**, unlike C9/C11/C13, because it *is* the plant generator — it supplies the
+ground truth the checker scores against, so there is nothing for it to steal and no way to run it at arm's
+length. Whether your construction is a cipher is decided by stages 3/3b and by code review.
+
+### C18 — Audit our own nulls *(heavy lift, opened 2026-12-06)*
+
+Every negative in this repository has the same shape: *the real stream sits inside what our null model
+produces.* Round 48 / M1 pinned that null down to a single law, with one parameter p0 fixed by LP2's own 86
+doublets. **Nobody has ever tested whether LP2 differs from that law in any other way.** If it does, every bar
+in the ledger is set against the wrong distribution, and 48 rounds of "inside the null" have to be re-read.
+
+This is the purest form of the doctrine's first rule — aim at the instrument before you aim at the space — and
+it is the one audit the maintainers cannot do from the inside, because we chose the nulls.
+
+Exactly two things are already known, and the gate refuses to credit either:
+
+- **the doublet count**, matched by construction (p0 was fitted to it), so a statistic that counts doublets
+  cannot pass;
+- **T7**, LP2's +0.380 lag-1 gap autocorrelation against ~0 for the law, replicated independently by njloof
+  ([#13](https://github.com/Dukotah/cicada3301/issues/13)). A statistic that is T7 in disguise is
+  re-discovering a known anomaly, so stage 5 re-runs the whole comparison against nulls rejection-sampled to
+  carry T7, and your statistic has to survive it.
+
+**Task:** `statistic(x, page) -> float` (higher = more LP2-like), `plant(seed, page) -> [ints]`, plus
+`DIRECTION`, `NAME` and `CLAIM`. The `plant` is the load-bearing part: it is a stream carrying the deviation
+you claim to detect, and the checker measures your statistic's power against it, because **a statistic with no
+power is not evidence of anything when it comes back quiet.** Both functions run isolated and never see LP2.
+
+Five stages, all of which must hold:
+
+| | stage | bar |
+|---|---|---|
+| 1 | threshold | calibrated on the coin family at a false-positive rate of `--fpr` (0.01 in a scored run) |
+| 2 | cross-family size | ≤ 2 × `--fpr` on **every** other null family: the flat filter, the soft-0.813 surrogates of [#29](https://github.com/Dukotah/cicada3301/issues/29), the pickers at m = 35 and 36, F2 deletion, F3 two layers. A statistic that merely tells the admitted mechanisms apart from each other is not a statement about LP2. The factor 2 is stated slack for the panel's own multiplicity |
+| 3 | power vs your own plant | ≥ 0.80 |
+| 4 | LP2 flagged | the real stream exceeds the threshold *and* every pooled null draw |
+| 5 | survives the T7 nulls | LP2 still exceeds the maximum over `--flukes` nulls that carry T7 ≥ 0.380 by chance |
+
+Before it reports anything, the checker validates its own null generators against the committed
+`round48/M1-leak-census/census.json` doublet counts and refuses to run if they disagree. The nulls are the
+entire gate here; they do not get to be trusted.
+
+**Finish line:** a statistic passing all five at `--nulls 1000 --flukes 100`. That is a new, measured
+difference between LP2 and the law it has been tested against for 48 rounds — flagged to the human oracle
+([`liber-primus/HUMAN-ORACLE.md`](liber-primus/HUMAN-ORACLE.md)), never auto-certified.
+
+**And the negative is the point here.** A pre-registered battery of ≥ 20 statistics, every one of which clears
+stages 1–3 (so every one of them *would* have seen its own deviation), none of which clears stage 4, says:
+**LP2 is matched by the admitted law beyond the doublet count and T7, at measured power over 20 directions.**
+No statement of that kind exists in this repo, and it is what would let the ledger's bars be trusted at all.
+Run a battery with `--battery a.py b.py ...`.
+
+**Calibration (`--self-test`, 250 nulls per family at seed 4242):**
+
+| reference | stages cleared | dies at | why |
+|---|---|---|---|
+| the doublet count | 1, 2, 3 | **stage 4** | p0 was fitted to it; LP2 is inside by construction (p = 0.48) |
+| T7 itself | 1, 2, 3, 4 | **stage 5** | it is a real anomaly, so it flags LP2 at p = 0.0006 — and then dies on the T7-carrying nulls, which is exactly what stage 5 is for |
+| a random statistic | 1, 2 | **stage 3** | no power against its own plant |
+| lag-2 equal count, with a lag-2 echo plant | 1, 2, 3 | — | the plant control: stages 1–3 are passable, so a failure there is about the statistic and not a broken gate |
+
+```bash
+python challenges/c18_null_audit.py --self-test
+python challenges/c18_null_audit.py my_stat.py --nulls 1000 --flukes 100
+```
+
+**Rough cost:** the slow part is stage 5's rejection sampling (about 2,200 draws per T7-carrying null). Your
+statistic is called once per null draw, so budget for roughly 7,000 calls in a scored run.
+
 ---
 
 ## Rules that apply to every challenge
@@ -739,7 +1007,7 @@ could happen here.
   ([`docs/LEDGER.md`](https://github.com/njloof/cicada-lp2-sweeps/blob/main/docs/LEDGER.md));
   [`docs/CROSS-LEDGER.md`](docs/CROSS-LEDGER.md) maps one onto the other.
 - **Don't tune to the checker's fixed inputs.** C2 and C5 are re-run on inputs you haven't
-  seen before we credit them; C8, C9, C11 and C13 are re-run at a sealed seed on held-out text, and C7's
+  seen before we credit them; C8, C9, C11, C13, C17 and C18 are re-run at a sealed seed on held-out text (C5b at a sealed seed), and C7's
   register is checked by a human reading your source and table.
 - **A clean negative counts.** If you work a challenge properly and it doesn't go, file what
   you tried; for C6, C13 and C14 a documented failure is a ledger row, and for C13 a *bound* is the result.
@@ -758,7 +1026,8 @@ on an evidence ratio; a tuned four-parameter mechanism met it on 17 of 20 stream
 claimed to explain was pure chance ([#19](https://github.com/Dukotah/cicada3301/issues/19)). A gate that
 a false positive can walk through wastes a contributor's week and would have cost us a round. So every
 challenge here now owes you the same thing we ask of you: a measured false-win rate on surrogate data,
-and a `--self-test` that shows what the gate rejects and why. C13 is the first one built that way; if a
+and a `--self-test` that shows what the gate rejects and why. C13 was the first one built that way, and C5b, C17 and C18 ship with the calibration tables printed in
+their sections below; if a
 gate does not carry that calibration, **C14 is an invitation to break it.**
 
 ## Hall of fame
