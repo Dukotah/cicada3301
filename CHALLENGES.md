@@ -24,7 +24,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C3** | Certify your decoder | anyone running sweeps | hours | `challenges/c3_decoder_gates.py` | 7/7 gates | reference beam |
 | **C4** | Read a page independently | humans, vision models | ~1 hour per page | `challenges/c4_transcription.py` | a full read of a page nobody has re-read | **1/57** pages |
 | ~~C5~~ | Explain the T7 anomaly *(finish line broken; re-specified as C5b)* | modelers | — | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | struck 2026-11-30 |
-| **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5)* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | free change-point scan **0.47** (ceiling 1.00) |
+| **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5, [#30](https://github.com/Dukotah/cicada3301/issues/30))* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | free change-point scan **0.47** (ceiling 1.00) |
 | **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | none yet |
 | **C7** | Forge a reference corpus *(heavy lift)* | linguists, corpus builders | days | `challenges/c7_corpus_forge.py` | a validated corpus in a register nobody has covered | 6 language families covered |
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
@@ -36,8 +36,8 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
 | **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
 | *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26); opens when the C11 decoder lands in-repo)* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | claimed 2026-11-30; first family (R26-C, R37-U1) expected ~2 weeks |
-| **C17** | Measure the construction space the negatives do not cover *(heavy lift)* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | 4 known members, 2 of them readable |
-| **C18** | Audit our own nulls *(heavy lift)* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
+| **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | 4 known members, 2 of them readable |
+| **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
 
 ## How it works
 
@@ -807,7 +807,7 @@ and report coverage × power per construction. A negative that survives all thre
 a stronger negative than any in the ledger today; one that does not is the most interesting thing that
 could happen here.
 
-### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06)*
+### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06, [#30](https://github.com/Dukotah/cicada3301/issues/30))*
 
 C5 asked for a generator that reproduces the T7 doublet-gap anomaly. Carcey met its finish line and then broke
 it ([#19](https://github.com/Dukotah/cicada3301/issues/19)): a tuned four-parameter mechanism meets the same
@@ -865,7 +865,7 @@ python challenges/c5b_t7_gate.py --check-law                 # the chance class 
 **Rough cost:** building 200 streams per class is a few minutes of rejection sampling (the CHANCE class is the
 slow half by construction, at about 2,200 draws per accepted stream). Your statistic is then called 400 times.
 
-### C17 — How big is the construction space the negatives do not cover? *(heavy lift, opened 2026-12-06)*
+### C17 — How big is the construction space the negatives do not cover? *(heavy lift, opened 2026-12-06, [#31](https://github.com/Dukotah/cicada3301/issues/31))*
 
 Round 48 / M1 found that LP2's doublet leak does not identify a mechanism, and its addendum went further: the
 coin filter, the remembered-drop picker, the deletion model and the two-layer model are **one law** on the
@@ -921,6 +921,12 @@ restated. It also hands C16 its real workload, and C11/C13 their next targets.
 Note what that last row means: a passing submission is held to exactly the standard V-TWOLAYER already meets.
 That is deliberate — V-TWOLAYER is also C13, and the two challenges are the same gap seen from opposite ends.
 
+> **C17 opens when [#25](https://github.com/Dukotah/cicada3301/pull/25) lands.** The C11 hidden-step beam is half of
+> stage 2: the reference beam reads V-DELETE 0.00 where rev2 reads it 1.00, so without rev2 this gate
+> would credit a construction merely equivalent to one already crossed. Until the decoder is committed
+> the checker refuses to run rather than quietly dropping a decoder from the panel; `--rev2-plants 0`
+> lets you explore, but a run scored that way does not meet the finish line.
+
 ```bash
 python challenges/c17_construction_space.py --self-test
 python challenges/c17_construction_space.py a.py b.py c.py --plants 40 --rev2-plants 20
@@ -934,7 +940,7 @@ C11 hidden-step beam at about 19 s per plant, so a scored run is roughly 25 minu
 ground truth the checker scores against, so there is nothing for it to steal and no way to run it at arm's
 length. Whether your construction is a cipher is decided by stages 3/3b and by code review.
 
-### C18 — Audit our own nulls *(heavy lift, opened 2026-12-06)*
+### C18 — Audit our own nulls *(heavy lift, opened 2026-12-06, [#32](https://github.com/Dukotah/cicada3301/issues/32))*
 
 Every negative in this repository has the same shape: *the real stream sits inside what our null model
 produces.* Round 48 / M1 pinned that null down to a single law, with one parameter p0 fixed by LP2's own 86
