@@ -1,7 +1,7 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is sixteen problems you can start today (C5 is struck, C10 retired, C11 already
+What it offers instead is sixteen problems you can start today (C5 is struck, C10 retired, C11 and C5b already
 crossed and C16 not open yet) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
@@ -24,7 +24,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C3** | Certify your decoder | anyone running sweeps | hours | `challenges/c3_decoder_gates.py` | 7/7 gates | reference beam |
 | **C4** | Read a page independently | humans, vision models | ~1 hour per page | `challenges/c4_transcription.py` | a full read of a page nobody has re-read | **1/57** pages |
 | ~~C5~~ | Explain the T7 anomaly *(finish line broken; re-specified as C5b)* | modelers | — | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | struck 2026-11-30 |
-| **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5, [#30](https://github.com/Dukotah/cicada3301/issues/30))* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | free change-point scan **0.47** (ceiling 1.00) |
+| **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5 — **CROSSED by Jben34, two sealed seeds** ([#30](https://github.com/Dukotah/cicada3301/issues/30)))* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | **power 0.855** at false-win 0.045 (free scan 0.595, ceiling 1.00) |
 | **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | none yet |
 | **C7** | Forge a reference corpus *(heavy lift)* | linguists, corpus builders | days | `challenges/c7_corpus_forge.py` | a validated corpus in a register nobody has covered | 6 language families covered |
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
@@ -264,7 +264,9 @@ receives only the inputs the challenge grants (a window; C and K; C and the prin
 a random order, and returns only a number or rune indices. It never sees the plaintext, the seed or the
 checker's objects. (Before R47-H2, submissions ran in the checker's own process, and R47-X1 passed all four
 checkers by reading their stack frames.) A hostile program can still inspect other processes through the
-operating system, so credit also requires code review. C7's language label is checked by an automatic
+operating system, so credit also requires code review. `python -I` also ignores user site-packages, so anything
+your file imports beyond numpy (scipy, numba) has to be in the **system** site-packages — C5b's crossing hit
+this and lost a full stream-building run to it. C7's language label is checked by an automatic
 profile gate and then by a human reading your source and table.
 
 **What a crossing changes** is named under each challenge below. Every baseline is measured and recorded
@@ -807,7 +809,27 @@ and report coverage × power per construction. A negative that survives all thre
 a stronger negative than any in the ledger today; one that does not is the most interesting thing that
 could happen here.
 
-### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06, [#30](https://github.com/Dukotah/cicada3301/issues/30))*
+### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06, **CROSSED 2026-12-07**, [#30](https://github.com/Dukotah/cicada3301/issues/30))*
+
+> **CROSSED by Jben34, one day after it opened, on two sealed seeds.** A *normalized
+> alternating-session marginal likelihood* — a dynamic program that marginalizes over the initial
+> slow/fast state and all 15 hidden change points, with generalized Gauss-Laguerre quadrature for
+> the length-weighted rate renormalization — scored **power 0.840** and **0.870** at a false-win
+> rate of 0.045 on two maintainer seeds it had never seen (pooled over 400 streams per class:
+> **0.855**, Wilson 0.817–0.886). That reproduces the contributor's own pre-submission claim of
+> 85.5 % / 4.5 % to three digits. On the same streams the state of the art scored 0.595 and the
+> oracle *handed the true change points* scored 0.920 — so marginalizing the change points
+> recovers most of the oracle's power without seeing them. Ledger `R48-C5B-SESSION-DETECTOR`;
+> artifact `challenges/examples/c5b_normalized_jben34.py`; run logs in
+> [`liber-primus/analysis/round48/C5b-crossing/`](liber-primus/analysis/round48/C5b-crossing/).
+>
+> **What it settles:** 86 doublet positions *do* carry enough information to tell a session
+> mechanism from chance. A session mechanism for T7 is no longer unfalsifiable in principle.
+> **What it does not:** the detector hardcodes this gate's published prior (15 cuts, contrast
+> 1.8, alternating), so its power under a *differently shaped* session structure is unmeasured —
+> and nothing here says LP2 carries one. That second question is **C18** ([#32](https://github.com/Dukotah/cicada3301/issues/32)), and it is unclaimed.
+>
+> The challenge stays open for the **bound** direction and for a misspecification-robust detector.
 
 C5 asked for a generator that reproduces the T7 doublet-gap anomaly. Carcey met its finish line and then broke
 it ([#19](https://github.com/Dukotah/cicada3301/issues/19)): a tuned four-parameter mechanism meets the same
@@ -863,7 +885,14 @@ python challenges/c5b_t7_gate.py --check-law                 # the chance class 
 ```
 
 **Rough cost:** building 200 streams per class is a few minutes of rejection sampling (the CHANCE class is the
-slow half by construction, at about 2,200 draws per accepted stream). Your statistic is then called 400 times.
+slow half by construction, at about 2,400 draws per accepted stream — measured here: ~485,000 draws and about
+12 minutes of one laptop core per scored run). Your statistic is then called 400 times. The crossing above cost
+a few CPU-hours in total across its author's own 21-seed validation sweep; no GPU, no cluster.
+
+**One gotcha, found adjudicating the crossing:** `challenges/_sandbox.py` runs your file under `python -I`,
+which does **not** see user site-packages. If your statistic imports anything beyond numpy — scipy, numba —
+install it into the system site-packages (`python -m pip install --no-user ...`) or the gate will report
+`could not load ...: ModuleNotFoundError` after it has already spent the stream-building time.
 
 ### C17 — How big is the construction space the negatives do not cover? *(heavy lift, opened 2026-12-06, [#31](https://github.com/Dukotah/cicada3301/issues/31))*
 
@@ -1044,6 +1073,7 @@ gate does not carry that calibration, **C14 is an invitation to break it.**
 | **njloof** | Page numbering from 50 on, traced to the runes-only extraction; book p51 read 92/92 | [#14](https://github.com/Dukotah/cicada3301/issues/14), `liber-primus/data/PAGE-NUMBERING.md` |
 | **njloof** | Reproduced T7 with independent nulls; corrected our "doublet-free" mislabel | [#13](https://github.com/Dukotah/cicada3301/issues/13), [njloof/cicada-lp2-sweeps](https://github.com/njloof/cicada-lp2-sweeps) |
 | **RETSAM3301** | Separator corrections on seg 8 and seg 40; first image-to-page mapping | [#12](https://github.com/Dukotah/cicada3301/issues/12) |
+| **Jben34** | **Crossed C5b** the day it opened: a marginal-likelihood detector that marginalizes the hidden change points separates a session mechanism from chance at **power 0.855, false-win 0.045** over two sealed seeds (state of the art 0.595; the oracle given the true boundaries 0.920). 86 doublet positions do carry the information — a session mechanism for T7 is falsifiable after all | [#30](https://github.com/Dukotah/cicada3301/issues/30), ledger `R48-C5B-SESSION-DETECTOR` |
 | **Carcey** | **Crossed C11**, the first outside finish-line win here: an exact hidden-step beam reads V-DELETE and V-SILENT with the key in hand (73/80 and 80/80 over two sealed seeds on held-out text), which reopens the ledger's beam negatives under those constructions | [#21](https://github.com/Dukotah/cicada3301/issues/21) |
 | **Carcey** | Broke C5's finish line: a pre-registered false-positive control shows a tuned mechanism meets the gate on chance-T7 streams (reproduced here, 17/20). The doublet positions cannot separate mechanism from chance at n = 86 | [#19](https://github.com/Dukotah/cicada3301/issues/19) |
 

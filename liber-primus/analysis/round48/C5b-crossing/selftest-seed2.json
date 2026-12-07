@@ -1,0 +1,62 @@
+[
+ {
+  "name": "T7 itself (the struck C5 gate's quantity)",
+  "threshold": 0.4398950457167979,
+  "size": 0.045,
+  "power": 0.07,
+  "wilson": [
+   0.042,
+   0.114
+  ],
+  "passed": false,
+  "sep": 0.059839638428121816
+ },
+ {
+  "name": "a random statistic",
+  "threshold": 1.8598546943700633,
+  "size": 0.045,
+  "power": 0.025,
+  "wilson": [
+   0.011,
+   0.057
+  ],
+  "passed": false,
+  "sep": -0.16750192552103124
+ },
+ {
+  "name": "free change-point scan (3 cuts, 24-pt grid)",
+  "threshold": 13.768322743083843,
+  "size": 0.045,
+  "power": 0.595,
+  "wilson": [
+   0.526,
+   0.661
+  ],
+  "passed": false,
+  "sep": 2.3177977472899167
+ },
+ {
+  "name": "ceiling: Neyman-Pearson GIVEN boundaries + rates",
+  "threshold": -1.4533719362523807,
+  "size": 0.045,
+  "power": 1.0,
+  "wilson": [
+   0.981,
+   1.0
+  ],
+  "passed": true,
+  "sep": 3.7956017757819533
+ },
+ {
+  "name": "plant control: plug-in LR GIVEN the boundaries",
+  "threshold": 17.203210117813228,
+  "size": 0.045,
+  "power": 0.92,
+  "wilson": [
+   0.874,
+   0.95
+  ],
+  "passed": true,
+  "sep": 3.9654021028702995
+ }
+]

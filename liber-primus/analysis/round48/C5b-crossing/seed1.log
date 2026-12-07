@@ -1,0 +1,30 @@
+C5b T7 mechanism-vs-chance gate   seed=17559429790464058818 (sha256[:16] 5d30b4601289ae99)   streams=200/class  FPR<=0.05  power>=0.8
+
+real LP2: T7 = 0.380, 86 doublet sites
+both classes are rejection-sampled into T7 in [0.38, 0.46] and 62 <= sites <= 110, so neither statistic can tell them apart
+
+building streams (16 hidden sessions, rate contrast 1.8x) ...
+    chance: 25/200 (50226 draws)
+    chance: 50/200 (125726 draws)
+    chance: 75/200 (175394 draws)
+    chance: 100/200 (232697 draws)
+    chance: 125/200 (310830 draws)
+    chance: 150/200 (369594 draws)
+    chance: 175/200 (420995 draws)
+    chance: 200/200 (484565 draws)
+    chance: 200 streams from 484565 draws (acceptance 0.0004)
+    mechanism: 25/200 (2016 draws)
+    mechanism: 50/200 (4347 draws)
+    mechanism: 75/200 (5900 draws)
+    mechanism: 100/200 (7687 draws)
+    mechanism: 125/200 (9989 draws)
+    mechanism: 150/200 (11624 draws)
+    mechanism: 175/200 (13596 draws)
+    mechanism: 200/200 (16194 draws)
+    mechanism: 200 streams from 16194 draws (acceptance 0.0124)
+    T7 median: chance 0.405, mechanism 0.411   sites median: 81 / 85
+
+  statistic                                          size    power     Wilson 95%   sep sd   verdict
+  Normalized alternating-session marginal likeli    0.045    0.840 (0.783, 0.884)     2.98   PASS
+
+FINISH LINE MET, pending code review

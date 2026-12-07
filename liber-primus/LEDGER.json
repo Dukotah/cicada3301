@@ -21,7 +21,7 @@
   "audit"
  ],
  "counts": {
-  "total": 425,
+  "total": 426,
   "by_status": {
    "open": 20,
    "superseded": 5,
@@ -29,7 +29,7 @@
    "partially-run": 25,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 141,
+   "measured": 142,
    "audit": 63,
    "inconclusive": 14
   }
@@ -17079,6 +17079,38 @@
    "reproduce": "python challenges/c5_t7_mechanism.py challenges/examples/c5_modulated_renewal.py --draws 1000 --seed 3301 && python challenges/c5_gate_falsepos_check.py challenges/examples/c5_modulated_renewal.py 20 1000",
    "reopens_if": "A gate on doublet positions alone is shown to have false-win rate <= 0.10 on chance-T7 streams at n = 86 (then C5 as specified was not broken, only this generator was lucky).",
    "notes": "Contributor: Carcey (#19, PR #24), Claude Opus 5.5-assisted. First outside instrument audit of a challenge gate; the reason CHALLENGES.md now carries a calibration rule on us and challenge C14. Extends R45-T1-MECHANISM-SEPARATION ('not separable at n = 86') from rate models to the doublet positions as a whole. C5 struck pending C5b. Same shape as R47-X1 red-team findings: an instrument that passes what it was built to reject."
+  },
+  {
+   "id": "R48-C5B-SESSION-DETECTOR",
+   "round": "48/C5b",
+   "lane": "round48/C5b-crossing",
+   "date": "2026-12-07",
+   "status": "measured",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C5b's question, left open by R45-T1-MECHANISM-SEPARATION and R48-C5-FINISH-LINE-FALSEPOS: can ANY statistic on the doublet positions of a 12,956-rune stream tell a hidden session mechanism (16 blocks, rate contrast 1.8x, length-weighted mean rate LP2's) from one constant rate, when BOTH classes are rejection-sampled to carry T7 in [0.380, 0.46] and to match LP2's doublet count (62-110), so that neither T7 nor the doublet count carries any information about the class?",
+   "threshold": "Fixed in challenges/c5b_t7_gate.py when C5b was published (2026-12-06, #30), before any submission existed: the checker sets the contributor's threshold itself on the CHANCE class at a 5 % false-win rate, and requires false-win <= 0.05 AND power >= 0.80 at --streams 200 per class on a maintainer seed the contributor never sees (CHALLENGES.md sealed-run rule). The contributor does not pick the threshold and cannot tune to the streams.",
+   "positive_control": "passed",
+   "control_detail": "Gate self-test re-run at the scored size on sealed seed 1945530633613479919 (200 streams/class, the same streams the submission was scored on): T7 itself 0.070 and a random statistic 0.025 both FAIL, as the gate requires; the plug-in LR GIVEN the true change points reaches 0.920 (must pass) and the Neyman-Pearson detector GIVEN boundaries AND rates reaches 1.000 (the information ceiling for this alternative). The plant is detectable when its boundaries are known and the gate still rejects the quantity C5 was built on.",
+   "null": "The CHANCE class: one constant filter rate (keep_repeat = 86/447, doublet rate p0/29), rejection-sampled at acceptance 4.0e-4 until T7 in [0.380, 0.46] and 62 <= doublets <= 110. The threshold is calibrated on this class at 5 %.",
+   "result": "CROSSED on two sealed seeds. The submitted detector - a normalized alternating-session marginal likelihood: a dynamic program marginalizing the initial slow/fast state and the 15 hidden change points, with generalized Gauss-Laguerre quadrature over the length-weighted rate renormalization, Poisson approximation to the Bernoulli process, 50-position bins, 16 quadrature nodes - scored: seed 17559429790464058818 false-win 0.045, power 0.840 (Wilson 0.783-0.884); seed 1945530633613479919 false-win 0.045, power 0.870 (0.816-0.910). Pooled over 400 streams per class: 0.045 and power 0.855 (0.817-0.886), which reproduces the contributor's pre-submission claim of 85.5 % / 4.5 % to three digits on seeds never shown to them. On the identical streams the published state of the art (free 3-cut change-point scan on a 24-point grid) scores 0.595 and the plug-in oracle handed the true boundaries scores 0.920: marginalizing the change points recovers most of the oracle's power without seeing them.",
+   "coverage": "The planted alternative exactly as specified (N_BLOCKS = 16, CONTRAST = 1.8, alternating slow/fast, cuts uniform on [n/10, 9n/10], mean rate renormalized to 86/447); doublet POSITIONS only; two sealed seeds at 200 streams per class each (400 per class pooled).",
+   "not_covered": [
+    "Robustness to misspecification: the detector hardcodes the gate's PUBLISHED prior (15 cuts, contrast 1.8, alternating), so its power at other session counts, other contrasts, non-alternating or random-walk rates, or a single change point is unmeasured. Until that is measured this is a detector for this alternative, not a general instrument for session structure.",
+    "The real stream. Nothing here says LP2 carries a session structure - only that one of this shape would be detectable at this sample size. That question is C18 (#32) and is unrun.",
+    "Statistics on anything but doublet positions (doublet values, the rune after a doublet, page/segment structure).",
+    "Whether a mechanism that is NOT a session structure can also clear this gate (C14 is a standing invitation to show it)."
+   ],
+   "evidence": [
+    "liber-primus/analysis/round48/C5b-crossing/VERDICT.md",
+    "liber-primus/analysis/round48/C5b-crossing/seed1.log",
+    "liber-primus/analysis/round48/C5b-crossing/seed2.log",
+    "liber-primus/analysis/round48/C5b-crossing/selftest-seed2.log",
+    "challenges/examples/c5b_normalized_jben34.py",
+    "challenges/c5b_t7_gate.py"
+   ],
+   "reproduce": "python challenges/c5b_t7_gate.py challenges/examples/c5b_normalized_jben34.py --streams 200 --seed 17559429790464058818   # scipy and numba must be importable under `python -I` (system site-packages), see VERDICT.md",
+   "reopens_if": "The detector is shown to lose power under a session structure differing from the gate's planted prior (then the crossing is specific to this alternative and the instrument question reopens), or a mechanism that is not a session structure is shown to clear the same threshold (C14).",
+   "notes": "Contributor: Jben34 (Jad, issue #30), OpenAI GPT-6.2-assisted; adjudicated by the maintainer on two sealed seeds, 2026-12-07. First crossing of C5b, and the first power claim filed here that reproduced exactly on unseen seeds. It answers the instrument question R48-C5-FINISH-LINE-FALSEPOS left open: 86 doublet positions DO carry enough information to separate a session mechanism from chance (power 0.855), so a session mechanism proposed for T7 is not unfalsifiable in principle - which R45-T1-MECHANISM-SEPARATION's 'not separable at n = 86' had been read as implying. Side finding: challenges/_sandbox.py runs `python -I`, which does not see user site-packages, so submissions importing scipy/numba need them in the system site-packages."
   }
  ],
  "round18_merged": "2026-08-26"

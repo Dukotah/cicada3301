@@ -30,6 +30,8 @@
 >
 > Carcey's stack is the bottleneck for everything else: PRs [#25](https://github.com/Dukotah/cicada3301/pull/25) (the C11 rev2 decoder), [#27](https://github.com/Dukotah/cicada3301/pull/27) (C16 family 1) and [#28](https://github.com/Dukotah/cicada3301/pull/28) (C11 key families, #29) are all open, and C16 does not formally open until #25 lands.
 
+> _2026-12-07:_ **C5b is crossed, one day after it opened.** Jben34 (#30) submitted a normalized alternating-session marginal likelihood — a DP marginalizing the initial state and all 15 hidden change points, with Gauss-Laguerre quadrature over the length-weighted rate renormalization — and it met the finish line on two maintainer seeds it had never seen: false-win 0.045 at power **0.840** and **0.870** (pooled over 400 streams per class, **0.855**, Wilson 0.817–0.886), against a published state of the art of 0.595 and an oracle-given-the-boundaries of 0.920 on the same streams. Their own claim of 85.5 % / 4.5 % reproduced to three digits. Ledger `R48-C5B-SESSION-DETECTOR`. **The instrument question is answered: 86 doublet positions do carry enough information to tell a session mechanism from chance**, so a session mechanism for T7 is not unfalsifiable in principle. Two things it does not answer, both asked of the contributor in #30: whether the detector survives a session structure *unlike* the gate's published prior (it hardcodes 15 cuts at contrast 1.8), and whether LP2 carries such a structure at all — that one is **C18** ([#32](https://github.com/Dukotah/cicada3301/issues/32)), unclaimed.
+
 _Updated **2026-08-26** (frozen; see the banner above). Repo: https://github.com/Dukotah/cicada3301 (default branch `master`)._
 
 > ### ⚠️ READ THIS BEFORE ANYTHING ELSE (2026-08-26)

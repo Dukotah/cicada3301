@@ -1,6 +1,27 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-12-01** (outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+_Refreshed **2026-12-07** (C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+
+> ## C5b CROSSED (2026-12-07, one day after it opened) — 86 doublet positions DO carry the information. Issue #30.
+>
+> - **Jben34 (Jad) crossed C5b** with a *normalized alternating-session marginal likelihood*: a dynamic program that marginalizes
+>   over the initial slow/fast state and all 15 hidden change points, with generalized Gauss-Laguerre quadrature for the
+>   length-weighted rate renormalization. Our sealed runs at `--streams 200` per class: seed 17559429790464058818 → false-win 0.045,
+>   power **0.840** (Wilson 0.783–0.884); seed 1945530633613479919 → 0.045, **0.870** (0.816–0.910); pooled over 400 streams per class
+>   **0.855** (0.817–0.886). Their pre-submission claim was 85.5 % / 4.5 % — it reproduced to three digits on seeds they never saw.
+>   Ledger `R48-C5B-SESSION-DETECTOR`; artifact `challenges/examples/c5b_normalized_jben34.py`; logs in `analysis/round48/C5b-crossing/`.
+> - **What it settles.** On the identical streams the free change-point scan (the published state of the art) scores 0.595 and the
+>   plug-in oracle *handed the true change points* scores 0.920 — so marginalizing the change points recovers most of the oracle's
+>   power without seeing them. The instrument question #19 left open is answered: 86 doublet positions carry enough information to tell
+>   a session mechanism from chance, so a session mechanism for T7 is **not unfalsifiable in principle**. R45-T1's "not separable at
+>   n = 86" must not be read as "no statistic can separate them".
+> - **What it does not settle, and the next two asks (both put to the contributor in #30).** The detector hardcodes the gate's
+>   published prior (15 cuts, contrast 1.8, alternating), so its power under a differently shaped session structure is **unmeasured** —
+>   until that is measured this is a detector for this alternative, not an instrument for session structure. And nothing here says LP2
+>   carries a session structure: that is **C18** (#32), still unclaimed and still the audit we cannot do from the inside.
+> - **Side finding for every challenge:** `challenges/_sandbox.py` runs submissions under `python -I`, which does not see user
+>   site-packages, so a file importing scipy/numba fails to load *after* the checker has spent its stream-building time. Noted in
+>   `CHALLENGES.md`; install such deps with `python -m pip install --no-user`.
 
 > ## Outside contributions (2026-11-30 / 12-01) — C11 CROSSED, C5's gate BROKEN. Read `CHALLENGES.md` and issues #19, #21.
 >
