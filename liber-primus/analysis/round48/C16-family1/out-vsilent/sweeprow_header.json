@@ -1,0 +1,112 @@
+{
+ "v": "SWEEPROW/1",
+ "sweep": "C16-family1-v2-V-SILENT",
+ "fields": [
+  "kid",
+  "n",
+  "en",
+  "pmax",
+  "preg",
+  "pmax_ne",
+  "pcon",
+  "pcreg",
+  "ioc",
+  "mds",
+  "h2",
+  "zl",
+  "z",
+  "degenerate"
+ ],
+ "registers": [
+  "EN_MODERN",
+  "EN_KJV",
+  "LP1_REAL",
+  "LATIN",
+  "OE",
+  "DE",
+  "CY",
+  "EN_HALFVOWEL",
+  "EN_NOVOWEL"
+ ],
+ "english_ref": "EN_MODERN",
+ "window": 32,
+ "panel_build": "2026-12-02T10:29:37",
+ "lambdas": [
+  0.7,
+  0.2,
+  0.09,
+  0.01
+ ],
+ "null": {
+  "draws": 20000,
+  "seed": 3301,
+  "len_grid": [
+   32,
+   48,
+   64,
+   96,
+   128,
+   160,
+   200,
+   240,
+   320,
+   400,
+   500,
+   640,
+   800,
+   1000
+  ]
+ },
+ "corpora_sha256": {
+  "EN_MODERN": [
+   "b2f3dbd3866e0bec5ae41ac29df09b537c2ef18fa1b88678966587b824ca92f0",
+   "e177d7c2ff357bc5e3f506c7131d158d8b8f5e05883110bdf495f0d9d7f49886"
+  ],
+  "EN_KJV": [
+   "0204adaed1f25700aa854218cae63c7172228c41088f335e99167a071eed83c0"
+  ],
+  "LP1_REAL": [
+   "cd3c6d55800375dea4d5d95f87f758ba5e832396e63fb2130f1079eb63bafc85"
+  ],
+  "LATIN": [
+   "84ac8411841a4d8f5f4a49b6a2cd1f466917c6a5af72916d5e0b2b1ecb2f659c",
+   "cc3f9845acd902a26bb58e268499472da99c7c39d7825aa1a86ad8959450b2e8"
+  ],
+  "OE": [
+   "5190b80b0829da81b1b375a5494909dc751aa365de6a88a816b576c048c54839",
+   "e418d496af6ebf34281c60d98ab487a969b766101046bde40631007ed46c095c"
+  ],
+  "DE": [
+   "fed2a58edd6910ee96d27ada614d34bcc41f03750d86541c41246bb74c564ff7",
+   "359d3f5983c812393f4bd7ee49a350ffffc7d476015e58d6b84b6c848dd2b0e9"
+  ],
+  "CY": [
+   "624ffc97186b62b6dc70ae4e968c03d9ed44fc5361452e170780657c09e63329"
+  ],
+  "EN_HALFVOWEL": [
+   "b2f3dbd3866e0bec5ae41ac29df09b537c2ef18fa1b88678966587b824ca92f0",
+   "e177d7c2ff357bc5e3f506c7131d158d8b8f5e05883110bdf495f0d9d7f49886"
+  ],
+  "EN_NOVOWEL": [
+   "b2f3dbd3866e0bec5ae41ac29df09b537c2ef18fa1b88678966587b824ca92f0",
+   "e177d7c2ff357bc5e3f506c7131d158d8b8f5e05883110bdf495f0d9d7f49886"
+  ]
+ },
+ "precision": {
+  "en": 4,
+  "pmax": 3,
+  "pmax_ne": 3,
+  "pcon": 3,
+  "ioc": 4,
+  "h2": 4,
+  "zl": 4,
+  "z": 2
+ },
+ "construction": "V-SILENT",
+ "lane_window": 240,
+ "key_space": "R26-C semantic seeds x 7 generators + R37-C1-U1 clue strings x {direct, sha256ctr, pbkdf2}, mod-36 forms; 2,470 keystreams; sign +-1, offset 0..7, Atbash 0/1",
+ "decoder": "challenges/examples/c11_rev2_scored.py (rev2 + dead-beam fix) sha 7c1f87c2ee85224a4667df15bcfccaab21306e54340ae795f141cef1a15eabca; screen beam 12, EXTRA 2, top-k (3, 2); <= 4 skips in printed(); per-printed-rune LM score; dead beam = -99/rune",
+ "lane_lms": "11 spaced register 4-grams (29 runes + word space) on 70 % of the held-out half (lms.npz sha a955f8ac06edf8d6014196473ed8b49f9fcfaa66091ff94bace72a5b5ba904d7)",
+ "streams": "REAL = _common.unsolved_stream() first 240; surrogates 7201-7205: uniform runes, soft anti-repeat filter 0.813",
+ "stream": "7201"
+}

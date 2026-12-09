@@ -1,0 +1,391 @@
+{
+ "summary": {
+  "EN_MODERN": {
+   "bar": -4.132089956963397,
+   "real_max": -4.194249369256373,
+   "candidate": false,
+   "power": 0.85,
+   "verdict": "negative",
+   "gate": 0.9208333333333333,
+   "s2_p5": -3.1233924745005175
+  },
+  "EN_KJV": {
+   "bar": -4.214904163122785,
+   "real_max": -4.235267286085884,
+   "candidate": false,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9125,
+   "s2_p5": -2.908541660148531
+  },
+  "LATIN": {
+   "bar": -4.221979600069518,
+   "real_max": -4.246017252136564,
+   "candidate": false,
+   "power": 0.95,
+   "verdict": "negative",
+   "gate": 0.9208333333333333,
+   "s2_p5": -3.343021636868152
+  },
+  "OE": {
+   "bar": -3.963805233042188,
+   "real_max": -4.024322726066081,
+   "candidate": false,
+   "power": 0.8,
+   "verdict": "negative",
+   "gate": 0.8583333333333333,
+   "s2_p5": -3.5500017866938145
+  },
+  "DE": {
+   "bar": -4.27578428011198,
+   "real_max": -4.299639350596621,
+   "candidate": false,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.95,
+   "s2_p5": -2.8322282374468157
+  },
+  "CY": {
+   "bar": -4.085980376506304,
+   "real_max": -4.098773587592054,
+   "candidate": false,
+   "power": 0.85,
+   "verdict": "negative",
+   "gate": 0.9166666666666666,
+   "s2_p5": -3.2490488708497764
+  },
+  "EN_HALFVOWEL": {
+   "bar": -3.93534324589566,
+   "real_max": -3.988344934248249,
+   "candidate": false,
+   "power": 0.7,
+   "verdict": "not covered",
+   "gate": 0.8583333333333333,
+   "s2_p5": -3.416326670953762
+  },
+  "EN_NOVOWEL": {
+   "bar": -4.209809003346832,
+   "real_max": -4.329302239491357,
+   "candidate": false,
+   "power": 0.85,
+   "verdict": "negative",
+   "gate": 0.8916666666666667,
+   "s2_p5": -3.274451101667118
+  },
+  "GREEK": {
+   "bar": -4.332690101830565,
+   "real_max": -4.372481523022693,
+   "candidate": false,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9458333333333333,
+   "s2_p5": -2.947300837225511
+  },
+  "HEBREW": {
+   "bar": -4.2143913240951685,
+   "real_max": -4.287433729014143,
+   "candidate": false,
+   "power": 1.0,
+   "verdict": "negative",
+   "gate": 0.9291666666666667,
+   "s2_p5": -3.0063985874855272
+  },
+  "NORSE": {
+   "bar": -4.154425637986472,
+   "real_max": -4.2366624772380375,
+   "candidate": false,
+   "power": 0.85,
+   "verdict": "negative",
+   "gate": 0.9208333333333333,
+   "s2_p5": -3.1199072625091975
+  }
+ },
+ "stage2": [
+  [
+   [
+    -4.194249369256373,
+    "EN_MODERN",
+    "R26",
+    "gen_perl_r29|20140105",
+    1,
+    5,
+    0
+   ],
+   -4.09833311841698,
+   "SEATJORTENAHIFIFSFIENATUEYFRYRIANNTHERLYFINDEBUILDITHDAEDOMOSEETHESFRM"
+  ],
+  [
+   [
+    -4.19985985767924,
+    "EN_MODERN",
+    "R26",
+    "gen_py27_r29|100",
+    -1,
+    5,
+    0
+   ],
+   -4.137460519212388,
+   "UITUSAOEPACENTHTUHEHNTHYADYAYMFEUBENGTHILYGONGUETESLFERATHFHCANBSCIULS"
+  ],
+  [
+   [
+    -4.235267286085884,
+    "EN_KJV",
+    "R26",
+    "gen_perl_r29|432",
+    1,
+    4,
+    0
+   ],
+   -4.167703184603529,
+   "THBTHMFROESFDYSROHISYITMBULHCANSECHIDEBUTWCWICIDATBLLEMDMNRIPOLTHLCSEM"
+  ],
+  [
+   [
+    -4.2426933901952255,
+    "EN_KJV",
+    "R26",
+    "gen_perl_r29|432",
+    1,
+    3,
+    0
+   ],
+   -4.175722419312304,
+   "TATTRPEOPLTEAIDTHBRGICMBULHCANSECHIDEBUTWCWICIDATBLLEMDMNRIPOLTHLCSEMN"
+  ],
+  [
+   [
+    -4.246017252136564,
+    "LATIN",
+    "R37",
+    "direct|R-EXCEPTWHATYOUKNOWTOBETRU|UP",
+    -1,
+    7,
+    0
+   ],
+   -4.040451379460387,
+   "DOCFNAUTOUMIDTTANTMNRECTNGAEPRNMEERIUSPNALYTBGDUANOTDBEOLNGTRSAEFECTLN"
+  ],
+  [
+   [
+    -4.264871056934683,
+    "LATIN",
+    "R37",
+    "direct|R-EXCEPTWHATYOUKNOWTOBETRU|UP",
+    -1,
+    2,
+    0
+   ],
+   -4.027374731957325,
+   "RTPMNLOOOUMIDTTANTMNRECTNGAEPRNMEERIUSPNALYTBGDUANOTDBEOLNGTRSAEFECTLN"
+  ],
+  [
+   [
+    -4.024322726066081,
+    "OE",
+    "R37",
+    "pbkdf2|U1-001|UP",
+    1,
+    7,
+    0
+   ],
+   -3.938317766562718,
+   "LWEONGACMTHMPRLWUFNBONSLNWLEULHIJOYATHSTHRSOACSENSGWMTHCREABEONESTHOLC"
+  ],
+  [
+   [
+    -4.051014181511319,
+    "OE",
+    "R37",
+    "pbkdf2|U1-001|UP",
+    1,
+    5,
+    0
+   ],
+   -3.9622492583614255,
+   "STEONGACMTHMPRLWUFNBONSLNWLEULHIJOYATHSTHRSOACSENSGWMTHCREABEONESTHOLC"
+  ],
+  [
+   [
+    -4.299639350596621,
+    "DE",
+    "R26",
+    "gen_prime|139",
+    1,
+    5,
+    1
+   ],
+   -4.1690276684784235,
+   "SRBEJNGEHREAETESDETRIEGUGANGPPLOCLOSARBGAEBRRNMNODMTSCAEGEATENNGWGEOHI"
+  ],
+  [
+   [
+    -4.299639350596621,
+    "DE",
+    "R26",
+    "gen_prime|138",
+    1,
+    6,
+    1
+   ],
+   -4.1690276684784235,
+   "SRBEJNGEHREAETESDETRIEGUGANGPPLOCLOSARBGAEBRRNMNODMTSCAEGEATENNGWGEOHI"
+  ],
+  [
+   [
+    -4.098773587592054,
+    "CY",
+    "R37",
+    "sha256ctr|R-NUMBERS|UP",
+    1,
+    5,
+    1
+   ],
+   -3.9499335465137393,
+   "DPANMDGEDFODWYIDOUTLGESYLUMLHACWBAPOLTFWISGTHWMGYLIAEDRESOHECIGRNILOED"
+  ],
+  [
+   [
+    -4.101720846957098,
+    "CY",
+    "R26",
+    "gen_py27_grbmod|383",
+    -1,
+    4,
+    0
+   ],
+   -3.9716212900690313,
+   "OEDNCSAEFYHOLNCIAWNAENBTHBLSIAWBOAREBETHWEWHNWOGRCERFFTHWLONTLFYRDDYAP"
+  ],
+  [
+   [
+    -3.988344934248249,
+    "EN_HALFVOWEL",
+    "R26",
+    "gen_prime_totient|771",
+    -1,
+    2,
+    1
+   ],
+   -3.958566354180245,
+   "RPTEFSRGNGAADWERTUTHUSSUROPNHMENDWRRDTHREEMGETTOILEFSTURTHURWTRAWTHTSE"
+  ],
+  [
+   [
+    -3.994923747809969,
+    "EN_HALFVOWEL",
+    "R26",
+    "gen_perl_r29|86",
+    -1,
+    3,
+    1
+   ],
+   -3.982453525845002,
+   "IUELFBWTHANDYNYNSNANTHUFONSHPFYWWRLUBBRCBMTSCHORSAUIDEABNGLSWTETHERATE"
+  ],
+  [
+   [
+    -4.329302239491357,
+    "EN_NOVOWEL",
+    "R26",
+    "gen_py27_grbrej|70",
+    -1,
+    7,
+    1
+   ],
+   -4.142858411594161,
+   "TBTHTHSCHSDXCGHFMDWWTHULTFSWLRUSBRHNDLSDPLTLNRNGHBRNFHSMRNNGNGNDWRUWLS"
+  ],
+  [
+   [
+    -4.332441492503247,
+    "EN_NOVOWEL",
+    "R26",
+    "gen_py27_grbrej|70",
+    -1,
+    4,
+    1
+   ],
+   -4.148744395700122,
+   "BDTHTHSCHSDXCGHFMDWWTHULTFSWLRUSBRHNDLSDPLTLNRNGHBRNFHSMRNNGNGNDWRUWLS"
+  ],
+  [
+   [
+    -4.372481523022693,
+    "GREEK",
+    "R37",
+    "direct|U1-011|UP",
+    -1,
+    5,
+    0
+   ],
+   -4.293921978823071,
+   "ROSCATCABRSIFREOIAEHAIGRIAPRAPIMUBEOIAOOEANOMIACIMIAMGRPTSNMUHLCATAAIS"
+  ],
+  [
+   [
+    -4.372481523022693,
+    "GREEK",
+    "R37",
+    "direct|U1-011|UP",
+    -1,
+    0,
+    0
+   ],
+   -4.293921978823071,
+   "ROSCATCABRSIFREOIAEHAIGRIAPRAPIMUBEOIAOOEANOMIACIMIAMGRPTSNMUHLCATAAIS"
+  ],
+  [
+   [
+    -4.287433729014143,
+    "HEBREW",
+    "R26",
+    "gen_py27_grbmod|460",
+    1,
+    0,
+    1
+   ],
+   -4.220356357593508,
+   "RYSIIMGEPUENRAODBEACALNEBRTSHGOITYARDMEASTIMSMWOWADHHSUROTUICAOPOCREYA"
+  ],
+  [
+   [
+    -4.298249196666683,
+    "HEBREW",
+    "R37",
+    "pbkdf2|U1-031|UP",
+    1,
+    4,
+    0
+   ],
+   -4.187846403264294,
+   "ERUASEYISRNYWHABCLECAAAMTYHAENIRBICIYCAIWAEYWYELPGMGILDLHAEEAROTCETUBN"
+  ],
+  [
+   [
+    -4.2366624772380375,
+    "NORSE",
+    "R26",
+    "gen_perl_r29|1033197561",
+    1,
+    1,
+    1
+   ],
+   -4.171546204894346,
+   "GFICAERULCHFTHAGSLHOEDCAEIGYMRBRLIFIATHETYHAFOTHRRMEINLAGICIORBIOEELAE"
+  ],
+  [
+   [
+    -4.2377448781862,
+    "NORSE",
+    "R26",
+    "gen_perl_r29|1033197561",
+    1,
+    4,
+    1
+   ],
+   -4.170554043332654,
+   "SFICPRULCHFTHAGSLHOEDCAEIGYMRBRLIFIATHETYHAFOTHRRMEINLAGICIORBIOEELAEC"
+  ]
+ ]
+}
