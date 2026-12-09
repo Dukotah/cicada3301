@@ -2,7 +2,7 @@
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
 What it offers instead is sixteen problems you can start today (C5 is struck, C10 retired, C11 and C5b already
-crossed and C16 not open yet) that each have a **checker you can run**, a
+crossed, C16 claimed and running) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
 This is different from [`docs/OPEN-LANES.md`](docs/OPEN-LANES.md). A lane is a research
@@ -35,7 +35,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C13** | Is V-TWOLAYER readable at all? *(new, from C11's crossing)* | information theorists, decoding people | days | `challenges/c13_twolayer_identifiability.py` | ≥ 0.80 of plants read **or** collided | reference beam 0/40; free shift costs ~230 jumps vs the truth's ~40 |
 | **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
 | **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
-| *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26); opens when the C11 decoder lands in-repo)* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | claimed 2026-11-30; first family (R26-C, R37-U1) expected ~2 weeks |
+| *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(open since 2026-12-08, claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26))* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | family 1 (R26-C, R37-U1) merged ([#27](https://github.com/Dukotah/cicada3301/pull/27)): 21 of 22 register × construction cells negative as submitted, 1 not covered; ledger row waits on our re-run |
 | **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | 4 known members, 2 of them readable |
 | **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
 
@@ -794,7 +794,7 @@ both record their per-offset detail as unrecoverable, and a row that cannot be r
 **A clean negative is the point here.** Nobody expects a hit; the prior on every line is low and the ledger
 says so. What a completed row buys is that the next person does not re-run it.
 
-### C16 — Re-adjudicate the beam negatives under V-DELETE and V-SILENT *(not open yet)*
+### C16 — Re-adjudicate the beam negatives under V-DELETE and V-SILENT *(open since 2026-12-08, claimed)*
 
 Every beam negative in the ledger was adjudicated by a decoder that reads one construction of the doublet
 leak and scores the other three as noise *with the correct key in hand* (Round 48 / M1). C11's crossing
@@ -802,12 +802,22 @@ leak and scores the other three as noise *with the correct key in hand* (Round 4
 `R48-M1-C11-ALT-CONSTRUCTION-BASELINE`'s `reopens_if` is satisfied: those negatives can be re-run.
 
 **Claimed** by the C11 crosser on [#26](https://github.com/Dukotah/cicada3301/issues/26) (2026-11-30), family by family,
-starting with `R26-C-SEMANTIC-SEED-ZOO` and `R37-C1-U1-CLUE-STRINGS`. **Opens when** the crossing decoder is committed
-under `challenges/examples/`, so every verdict reproduces from committed code. The shape it will take: for each beam negative, re-run its
+starting with `R26-C-SEMANTIC-SEED-ZOO` and `R37-C1-U1-CLUE-STRINGS`. **Open since 2026-12-08:** the crossing decoder is committed
+as `challenges/examples/c11_beam_hidden_rev2.py` ([#25](https://github.com/Dukotah/cicada3301/pull/25)), with the scored copy the lane cites
+(`c11_rev2_scored.py`), so every verdict reproduces from committed code. The shape it takes: for each beam negative, re-run its
 plant set and its real-data sweep with the C11 decoder under V-DELETE and V-SILENT, persist SWEEPROW rows,
 and report coverage × power per construction. A negative that survives all three readable constructions is
 a stronger negative than any in the ledger today; one that does not is the most interesting thing that
 could happen here.
+
+> **Status 2026-12-08: family 1 is merged, not yet in the ledger.** `R26-C` + `R37-C1-U1` (2,470 keystreams on
+> LP2's first 240 runes, 11 registers) under both constructions is in
+> [`round48/C16-family1/`](liber-primus/analysis/round48/C16-family1/RESULTS.md)
+> ([#27](https://github.com/Dukotah/cicada3301/pull/27)). As submitted: 21 of 22 register × construction cells negative at
+> planted-key power ≥ 0.80 (OE under V-DELETE sits exactly on the floor, 16 of 20 plants), EN_HALFVOWEL under
+> V-DELETE **not covered** (power 0.70), no candidates. The committed tables were checked against the committed
+> `results.json` and `plants.json`; the sweep itself has not been re-run here, and the lane's rule is that a verdict is
+> re-run from committed code before it enters the ledger, so there is no `LEDGER.json` row yet.
 
 ### C5b — Tell a T7 mechanism from T7 by chance *(replaces the struck C5, opened 2026-12-06, **CROSSED 2026-12-07**, [#30](https://github.com/Dukotah/cicada3301/issues/30))*
 
@@ -950,9 +960,9 @@ restated. It also hands C16 its real workload, and C11/C13 their next targets.
 Note what that last row means: a passing submission is held to exactly the standard V-TWOLAYER already meets.
 That is deliberate — V-TWOLAYER is also C13, and the two challenges are the same gap seen from opposite ends.
 
-> **C17 opens when [#25](https://github.com/Dukotah/cicada3301/pull/25) lands.** The C11 hidden-step beam is half of
+> **C17 is open: [#25](https://github.com/Dukotah/cicada3301/pull/25) landed on 2026-12-08.** The C11 hidden-step beam is half of
 > stage 2: the reference beam reads V-DELETE 0.00 where rev2 reads it 1.00, so without rev2 this gate
-> would credit a construction merely equivalent to one already crossed. Until the decoder is committed
+> would credit a construction merely equivalent to one already crossed. If the decoder file is missing
 > the checker refuses to run rather than quietly dropping a decoder from the panel; `--rev2-plants 0`
 > lets you explore, but a run scored that way does not meet the finish line.
 
@@ -962,7 +972,9 @@ python challenges/c17_construction_space.py a.py b.py c.py --plants 40 --rev2-pl
 ```
 
 **Rough cost:** 1–5 M agent tokens to design and defend three constructions. The checker's slow part is the
-C11 hidden-step beam at about 19 s per plant, so a scored run is roughly 25 minutes per construction;
+C11 hidden-step beam. The 19 s per plant we quoted was measured at `BEAM = 320`; the committed decoder ships
+`BEAM = 1000`, which its author measured at about 3× the run time (14 → 45 min on the 40-plant C11 run), so
+budget roughly an hour or more per construction for a scored run until we re-time it;
 `--rev2-plants 0` skips it while you iterate, but then stage 2 is not a test of novelty.
 
 **Your file is not sandboxed here**, unlike C9/C11/C13, because it *is* the plant generator — it supplies the

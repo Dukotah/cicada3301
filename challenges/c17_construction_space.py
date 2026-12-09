@@ -350,7 +350,7 @@ def main():
     ap.add_argument("--reps", type=int, default=150, help="full-length streams for stage 1")
     ap.add_argument("--plants", type=int, default=12, help="short plants (scored run: 40)")
     ap.add_argument("--rev2-plants", type=int, default=8,
-                    help="plants for the C11 hidden-step beam, ~19 s each (scored run: >= 20; 0 skips it)")
+                    help="plants for the C11 hidden-step beam, ~19 s each at BEAM 320, about 3x that at the shipped 1000 (scored run: >= 20; 0 skips it)")
     ap.add_argument("--plain-len", type=int, default=int(NSTREAM * 2.4), help="plaintext symbols for stage 1")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--self-test", action="store_true", help="the gate's calibration: what must fail, and why")

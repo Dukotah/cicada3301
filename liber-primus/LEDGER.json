@@ -21,11 +21,11 @@
   "audit"
  ],
  "counts": {
-  "total": 426,
+  "total": 427,
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 142,
+   "negative": 143,
    "partially-run": 25,
    "eliminated": 5,
    "never-run": 10,
@@ -17047,7 +17047,7 @@
    ],
    "reproduce": "python challenges/c11_alt_constructions.py --self-test --plants 40 --seed 4811",
    "reopens_if": "A decoder crosses C11 (then the beam negatives can be re-adjudicated under these constructions), or beam_v3 is shown to read them.",
-   "notes": "Same shape as L7-B / V-BACK: a construction consistent with LP2's surface statistics that the standing decoder scores as noise with the correct key. Published as challenge C11. CROSSED 2026-11-30 by Carcey (#21): an exact hidden-step beam over (key pointer, previous cipher symbol, 4-gram LM context) reads both scored variants with the key in hand. Verified here on two sealed seeds with held-out text disjoint from its LM training books: V-DELETE 36/40 and 37/40 (pooled 73/80 = 0.912, Wilson 0.830-0.957), V-SILENT 40/40 and 40/40, KEYSKIP control 80/80, wrong-key bar 1.00 throughout; code review passed. This row's own result (the REFERENCE beam at 0/40) stands unchanged. reopens_if is now satisfied: the beam negatives can be re-adjudicated under V-DELETE and V-SILENT. V-TWOLAYER is still 0/40 and unattempted. Reproduce: python challenges/c11_alt_constructions.py <decoder> --plants 40 --seed 2399092492 --text data/keys/armada19/voltaire_candide.txt --text data/keys/armada19/thucydides_peloponnesian_war.txt --text data/keys/armada19/virgil_aeneid_dryden.txt (decoder pending its PR, issue #21)."
+   "notes": "Same shape as L7-B / V-BACK: a construction consistent with LP2's surface statistics that the standing decoder scores as noise with the correct key. Published as challenge C11. CROSSED 2026-11-30 by Carcey (#21): an exact hidden-step beam over (key pointer, previous cipher symbol, 4-gram LM context) reads both scored variants with the key in hand. Verified here on two sealed seeds with held-out text disjoint from its LM training books: V-DELETE 36/40 and 37/40 (pooled 73/80 = 0.912, Wilson 0.830-0.957), V-SILENT 40/40 and 40/40, KEYSKIP control 80/80, wrong-key bar 1.00 throughout; code review passed. This row's own result (the REFERENCE beam at 0/40) stands unchanged. reopens_if is now satisfied: the beam negatives can be re-adjudicated under V-DELETE and V-SILENT. V-TWOLAYER is still 0/40 and unattempted. Reproduce: python challenges/c11_alt_constructions.py <decoder> --plants 40 --seed 2399092492 --text data/keys/armada19/voltaire_candide.txt --text data/keys/armada19/thucydides_peloponnesian_war.txt --text data/keys/armada19/virgil_aeneid_dryden.txt (decoder: challenges/examples/c11_beam_hidden_rev2.py, committed 2026-12-08 via PR #25; it ships BEAM = 1000, the sealed runs above used BEAM = 320 - set that to reproduce them exactly). First re-adjudication row under these constructions: R48-C11-REALPAGE-KEYFAMILIES."
   },
   {
    "id": "R48-C5-FINISH-LINE-FALSEPOS",
@@ -17111,6 +17111,66 @@
    "reproduce": "python challenges/c5b_t7_gate.py challenges/examples/c5b_normalized_jben34.py --streams 200 --seed 17559429790464058818   # scipy and numba must be importable under `python -I` (system site-packages), see VERDICT.md",
    "reopens_if": "The detector is shown to lose power under a session structure differing from the gate's planted prior (then the crossing is specific to this alternative and the instrument question reopens), or a mechanism that is not a session structure is shown to clear the same threshold (C14).",
    "notes": "Contributor: Jben34 (Jad, issue #30), OpenAI GPT-6.2-assisted; adjudicated by the maintainer on two sealed seeds, 2026-12-07. First crossing of C5b, and the first power claim filed here that reproduced exactly on unseen seeds. It answers the instrument question R48-C5-FINISH-LINE-FALSEPOS left open: 86 doublet positions DO carry enough information to separate a session mechanism from chance (power 0.855), so a session mechanism proposed for T7 is not unfalsifiable in principle - which R45-T1-MECHANISM-SEPARATION's 'not separable at n = 86' had been read as implying. Side finding: challenges/_sandbox.py runs `python -I`, which does not see user site-packages, so submissions importing scipy/numba need them in the system site-packages."
+  },
+  {
+   "id": "R48-C11-REALPAGE-KEYFAMILIES",
+   "round": "48/C11-keyfamilies",
+   "lane": "round48/C11-realpage-keyfamilies",
+   "date": "2026-12-05",
+   "status": "negative",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "Under C11's V-DELETE or V-SILENT, one of 2,202 key jobs (12 numeric streams x offsets 0-60, the p49-51 panel fwd/rev x offsets 0-255, 958 Cicada-authored key streams at offset 0), started at one of LP2's 8 section starts, decrypts that section's first 240 runes into one of 11 language registers.",
+   "threshold": "PREREG.md (sha256 67a9a3f1..., stamped 2026-12-01T13:08Z, before any output; deviations D1-D3 restamped 2026-12-02T19:56Z, before any output): a real screen above its register's null bar is a candidate; a hit also needs a stage-2 score (beam 320) at or above that register's planted 5th percentile AND a human read as language, flagged for the oracle. Power < 0.5 makes a register's negative uninformative.",
+   "positive_control": "passed",
+   "control_detail": "Per register, 20 held-out plants enciphered with a random job from this key set by the checker's own _strict. Gate (6th of 10 recoveries at stage 2, >= 0.70): V-DELETE 0.850-0.950, V-SILENT 0.967-1.000, 22/22 pass. Power (planted screen above the bar): V-DELETE 0.85-1.00, V-SILENT 0.95-1.00.",
+   "null": "Null of the max: the identical search on 5 surrogate LP2 streams (uniform runes, soft anti-repeat filter 0.813, seeds 7301-7305; 77-88 doublets per 12,956 runes vs LP2's 86); each register's bar is its maximum over all 5.",
+   "result": "Negative in all 22 register x construction cells. V-DELETE: no real screen above its bar (real - bar -0.133 to -0.010); best real stage-2 decodes 0.45-1.37 nats/rune below the planted 5th percentile. V-SILENT: two candidates, GREEK (phi(n) offset 40, s40, +0.007) and HEBREW (onion5 PGP message as hex nibbles, s8, +0.038); both fail stage 2 (-5.741 and -4.956 vs -2.359 and -2.332) and read as gibberish. REAL tops all 5 surrogates in 2/22 cells, about chance (expected ~3.7).",
+   "coverage": "2,202 key jobs x 8 LP2 section starts (stream positions 0, 729, 1874, 3612, 5506, 6527, 8051, 9640 of _common.unsolved_stream()) x 240-rune windows x sign +- x Atbash on/off x 11 registers, under V-DELETE (mod 29) and V-SILENT (mod 36).",
+   "not_covered": [
+    "the hybrid F-interrupter variants",
+    "V-TWOLAYER (C13)",
+    "windows other than the 8 section starts",
+    "numeric offsets above 60, and Cicada keys at offsets other than 0",
+    "LP1_REAL as a register (too short for a 4-gram)"
+   ],
+   "three_conditionals": {
+    "key_space": "2,202 jobs listed in out-*/jobs_table.json x 8 section starts x 240 runes x sign +- x Atbash on/off; mod 29 (V-DELETE) / mod 36 (V-SILENT)",
+    "transition_model": "rev2 (challenges/examples/c11_rev2_scored.py): EXTRA 2 hidden steps per printed rune in the screen, 3 in stage 2; <= 4 skips in printed(); top-k (3,2) screen, (4,3,2) stage 2; beam 12 screen, 320 stage 2; ~0.92 V-DELETE recovery ceiling (sealed C11 runs, 73/80)",
+    "adjudicator_register": "11 registers from testhalves-r36 (plain 4-grams for V-DELETE, spaced 4-grams for V-SILENT); LP1_REAL excluded as too short"
+   },
+   "evidence": [
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/PREREG.md",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/PREREG.sha256",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/DEVIATION.md",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/DEVIATION.sha256",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/RESULTS.md",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/rpkf.py",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/results.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/results.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/plants.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/plants.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweeprow_header.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweeprow_header.json",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/ledger_row.json"
+   ],
+   "sweep_store": [
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/REAL.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7301.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7302.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7303.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7304.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-DELETE/sweep/7305.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/REAL.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7301.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7302.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7303.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7304.jsonl",
+    "liber-primus/analysis/round48/C11-realpage-keyfamilies/out-V-SILENT/sweep/7305.jsonl"
+   ],
+   "reproduce": "cd liber-primus/analysis/round48/C11-realpage-keyfamilies/ && for V in V-DELETE V-SILENT; do python rpkf.py REPO $V out-$V LM_$V gate && RPKF_RESUME=1 python rpkf.py REPO $V out-$V LM_$V search && python sweeprow_post.py REPO $V out-$V LM_$V; done  (LM dirs and the SWEEPROW panel built as in round48/C16-family1/README.md)",
+   "reopens_if": "A key family outside this set, a construction other than V-DELETE / V-SILENT, a register not in the 11, or evidence that LP2's sections start elsewhere.",
+   "supersedes_note": "Replaces the exploratory real-page key-family run mentioned on #21 (real data before a PREREG, one surrogate, English only), kept in original-runs/ as history.",
+   "notes": "Contributor: Carcey (result issue #29, PR #28 merged 2026-12-08; the pre-registered redo of the exploratory run mentioned on #21), Claude Opus 5.5-assisted. Entered 2026-12-08 nearly verbatim from the contributor's ledger_row.json (only this note and one evidence path added). WHAT WAS RE-RUN HERE, and what was not: the positive control for V-DELETE was re-run from the committed code on a fresh clone (register LMs rebuilt from testhalves-r36 with C16-family1/vdelete.py, content hash 6fd5958d...c23c19a70 as stamped; then rpkf.py V-DELETE gate): 2,202 key jobs and the 8 section positions reproduce, and all 220 plants reproduce out-V-DELETE/plants.json bit for bit (recovery, screen and stage-2 scores), so the committed gate (11/11) and, against the committed null bars, the V-DELETE power column (0.85-1.00) are reproduced. NOT re-run here: the two real-data searches and their surrogate nulls (about 7 h each on 24 workers), and the V-SILENT gate (its spaced LMs and plants_text.npz are gitignored and need the round36 I1 corpora fetch). The null bars, real maxima, the two V-SILENT candidates and all stage-2 decodes are therefore the contributor's numbers, checked here only for internal consistency: all 22 cells of RESULTS.md match results.json; gate and power recompute from plants.json; PREREG.sha256 and DEVIATION.sha256 verify on the committed bytes (rpkf.py fails the first by design, D2); screens.meta.json carries the stamped script and decoder hashes; surrogate seeds 7301-7305 give 85, 77, 88, 83, 86 doublets. Caveats a reader should carry: (1) the stamp times are self-attested - the PREREG was hashed locally and first made public in the PR, after the run; (2) the 12 sweep_store files and screens.json are gitignored and held by the contributor, so validate_store on them is the contributor's report and validate_ledger.py warns that they are absent on a fresh checkout; (3) power is estimated from 20 plants per register; (4) the null bar is the max over 5 surrogates, so REAL tops a cell by chance with probability 1/6 - the two candidates are what that predicts, and the pre-registered stage-2 rule, not the bar, is what closes them; (5) the instrument (challenges/examples/c11_rev2_scored.py and the register LMs) is lane #26's (C16, PR #27), whose own family-1 verdict is not yet in this ledger. First ledger row adjudicated under V-DELETE / V-SILENT; it acts on the reopens_if of R48-M1-C11-ALT-CONSTRUCTION-BASELINE for these key families only."
   }
  ],
  "round18_merged": "2026-08-26"

@@ -26,4 +26,7 @@ collect_ignore = [
     "analysis/round28/R/t3_subsumption_test.py",
     "analysis/armada20/test_id18.py",
     "analysis/armada20/test_id18b.py",
+    # 2026-12-08 (PR #28): exploratory history scripts with sandbox placeholder paths; they chdir at module scope.
+    "analysis/round48/C11-realpage-keyfamilies/original-runs/c11-realpage/topk_test.py",
+    "analysis/round48/C11-realpage-keyfamilies/original-runs/hybrid-realpage/hybrid_test.py",
 ]
