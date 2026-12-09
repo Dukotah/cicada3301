@@ -20,6 +20,8 @@ on:
       - "llms.txt"
       - "docs/**"
       - "research/**"
+      # Decoder and checker PRs touch only challenges/; until 2026-12-08 they got no check at all (#25).
+      - "challenges/**"
   pull_request:
     paths:
       - "liber-primus/**"
@@ -31,6 +33,8 @@ on:
       - "llms.txt"
       - "docs/**"
       - "research/**"
+      # Decoder and checker PRs touch only challenges/; until 2026-12-08 they got no check at all (#25).
+      - "challenges/**"
   workflow_dispatch:
 
 jobs:
