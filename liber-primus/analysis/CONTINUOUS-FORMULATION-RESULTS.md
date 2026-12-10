@@ -102,3 +102,53 @@ python  lane_continuous4.py      # glibc + bash         + control
 ```
 
 Each writes its own `cont*_control.json` and `cont*_results.json`.
+
+## Lane 8 — does the keystream reset at page boundaries? (closed, negative, controls pass)
+
+Every statistic in the rig is position-independent: IoC, entropy, the doublet deficit, the
+difference profiles. All of them are blind to the one property that separates the two
+formulations of "one stream":
+
+| formulation | ciphertext | consequence |
+|---|---|---|
+| continuous | `c_i = p_i + K[i + k_i]` | within-page offset columns are uniform across pages |
+| per-page reset | `c_i = p_i + K[(i - start) + k_i]` | every page shares `K[0..T)`, so offset column `t` is an **English-unigram sample shifted by one constant** |
+
+This had never been tested, and it is the cheapest possible discriminator between them: take the
+55 unsolved pages in book order, collect the rune at within-page offset `t` from each page (55
+samples), subtract a candidate key prefix, and sum the English-unigram log-likelihood ratio
+against uniform (`data/kjv.txt` letters → rune indices via `skipdecode.eng_to_idx`).
+
+Instrument and its validation (`page_reset_test.py`, output `page_reset.json`):
+
+* **positive control** — an English book of the same 55 page shapes, enciphered **with per-page
+  reset** under the totient ladder and the rig's own skip-by-two filter (`p = 0.83`): detected at
+  LLR `+191.98`, **z = +22.68**, `p = 0.005`, and it points at `totient_prime` ✓. The detector has
+  the power to see a reset if one exists.
+* **negative control** — the same book enciphered **continuously**: `z = −0.39`, `p = 0.652`, not
+  detected ✓.
+
+Target result, `T = 12` offsets × 55 pages = 660 runes, null calibrated by 400 simulations of
+uniform ciphertext with the same page shapes (family-wise over the four hypotheses):
+
+| hypothesis | LLR | z | p (family-wise) |
+|---|---|---|---|
+| `prime +` | −557.11 | −1.92 | 0.983 |
+| `prime −` | −559.84 | −2.01 | 0.993 |
+| `totient_prime −` | −565.26 | −2.18 | 0.998 |
+| `totient_prime +` | −608.54 | −3.56 | 1.000 |
+
+and, **without assuming any ladder** (best shift per column, the model-free version):
+observed max column mean-LLR `−0.128` vs null `−0.197 ± 0.069`, **z = +1.01, p = 0.155**.
+
+So the reset formulation is excluded not just for the ladder family but for *every* constant
+shift per column. The significant negative for `totient_prime +` is not a lead: the offset-0
+column shows no marker structure (24 distinct runes over 55 pages, max multiplicity 5, ≈ Poisson
+noise), so it is the unigram model's own bias accumulating over 660 samples, and it lies *below*
+the null, i.e. also not a reset.
+
+Consequence worth stating plainly: the corpus is, on every statistic that can be computed without
+a key, consistent with an ideal keystream. `page_reset_test.py` is therefore also the cheapest
+existing test of the **page-order** caveat — a wrong book order cannot be detected from the
+ciphertext, only from a successful decode, which is why the order remains an assumption of every
+continuous lane (the rig's own and this one's) rather than a fact.
