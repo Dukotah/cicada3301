@@ -878,3 +878,57 @@ next to the uniform value.
    **conservative** target: real English with a 0.18-frequency space would score higher, meaning
    the instrument would see a true reading more easily than the plant suggests.
 4. Only 39 key families, and only the coincidence statistic.
+
+---
+
+## Lane 27 — positional entropy inside the printed word: a powered, construction-free null
+
+The third external audit's strongest practical suggestion is a statistic from Voynichese work
+(Kinnison, *Cryptologia* 2026): within-word positional entropy. It is worth its place because it
+is the only statistic I know that is **key-free, language-free and construction-free at once** —
+it uses printed word boundaries and rune counts, nothing else. Every other null in this file is
+conditional on the key space, the transition model or the adjudicator's register; this one is not.
+
+**Word boundaries exist and are usable**: `data/krisyotam_runes.txt` separates words with `-`,
+sentences with `.` and lines with `/` (0 spaces, 183 dots, 689 line breaks). So the test is
+runnable today without inventing a segmentation.
+
+**Two failed formulations came first, and they are recorded because they are the reason the
+third one counts.**
+
+| version | what it did | why it does not count |
+|---|---|---|
+| v1 (`lane_positional_entropy.py`) | pooled all within-word positions, dBPC | LP2 0.0101, English 0.0101, shuffle 0.0112 — the plant does not separate, the instrument is swamped by alphabet breadth at n = 13 136 |
+| v2 (`lane_positional_entropy2.py`) | first/middle/last classes, but "English" built by chopping a continuous stream into chunks | chopping destroys exactly the word-initial/final structure the statistic is about; plant still did not fire |
+| v3 (`lane_pos_entropy3.py`) | real English words from `data/kjv.txt`, injective letter → rune map, cut to the corpus's own word-length profile | plant fires at z = **+144.8** |
+
+**Result** (3 367 printed words, 13 136 runes, 29 symbols; null = 200 within-word shuffles):
+
+| stream | H(first) | H(middle) | H(last) | χ² | z vs shuffle null |
+|---|---|---|---|---|---|
+| **LP2** | 4.850 | 4.854 | 4.851 | **115.8** | **+1.28 (inside the null, p95 = 120.1, max = 130.9)** |
+| SHUFFLE | 4.851 | 4.855 | 4.853 | 95.2 | −0.55 |
+| ENGLISH (KJV, real words) | 3.970 | 3.958 | 4.033 | **1 729.4** | **+144.8** |
+
+**Reading.** The printed words of LP2 have no positional structure whatsoever: their
+first/middle/last symbol distributions are indistinguishable from a within-word shuffle, while
+real English words are three orders of magnitude away in χ². The instrument is validated (the
+plant fires), so this is a null, not a blind reading.
+
+This is consistent with two things already measured and adds a third: Round 45's finding that
+printed spaces are not the plaintext's words (`R45-W1-ORDER-SCOPE`), and lane 21's finding that
+the cipher is what carries the structure. It also means the Voynich-style statistic, run
+properly, **does not open a new door on LP2** — which is worth having measured rather than
+assumed, because the audit was right that nobody had tested it.
+
+**What this does not prove.**
+
+1. It says nothing about the plaintext: printed word boundaries are not plaintext words.
+2. It is a within-word statistic; a cipher whose structure is *across* words (session, page,
+   counter) is outside it.
+3. The plant's alphabet is 26 letters against the corpus's 29 runes, so the two streams differ
+   in monogram entropy (4.24 vs 4.86 bits). χ² is scale-free across symbols, but the comparison
+   is not a like-for-like language model — it is a structure-vs-shuffle test, which is what was
+   claimed.
+4. One statistic is not C18: the audit's proposal was a battery of ≥ 20 directions. This closes
+   one of them with power.
