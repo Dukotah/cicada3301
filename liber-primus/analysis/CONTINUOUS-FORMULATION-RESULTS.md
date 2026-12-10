@@ -1657,3 +1657,65 @@ Welsh body would change nothing for the monogram (uniform stays uniform) but the
 it was not run. The `V-SILENT` plant ignores upstream's strict filter over *printed-only* symbols, a
 variant not in the census. And 6 plants give a standard error of roughly 0.0007 on a 0.0066 rate,
 so a 5 % discrepancy between constructions is not resolvable here.
+
+
+---
+
+## Lane 40 — V-SILENT with a language model: implemented, and measurably weak
+
+Lane 39 left the parsimonious construction without a decoder that reads it with a language model.
+This lane builds one and reports what it actually recovers. `analysis/lane_silent_dp.py`.
+
+**The decoder.** DP over the *absolute* key drift, not a bounded offset: under V-SILENT the pointer
+grows by about 0.23 per printed rune (7/36 silent symbols plus filter skips), so the state is
+`sk = j - i` over 0..0.45n. Data term: `log P_english((p_i - p_{i-1}) mod 29)` where no invisible
+position intervenes, a flat penalty where some do, and a hard mask where the recovered plaintext
+exceeds 29 (the alphabet ends at the word space).
+
+**Two defects, both instructive.**
+
+1. *Key indexing.* The helper that builds `p[sk] = (C_i - K[i+sk]) mod 36` used `K[0:smax+1]`
+   whenever every pointer was inside the key — i.e. it read the first states of the key for every
+   position. The DP then returned `None` on every plant while a hand-written trace of the same
+   recursion worked, which is what localised it.
+2. *The same bookkeeping error as lane 35, mirrored.* With `sk = j - i` and one printed rune always
+   consuming exactly one key symbol, the drift grows by the number of **extra** consumptions only:
+   `sk_cur = sk_prev + s`, not `sk_prev + s + 1`. With the extra `+1` the state grew by one per
+   printed rune, hit the ceiling halfway through and the table emptied — alive states 127, 121, …,
+   0. Lane 35 had `sk - s - 1` where it should have been `sk - s`; this lane had `s + 1` where it
+   should have been `s`. Both produced an empty table rather than a wrong answer, which is the only
+   mercy in the pattern.
+
+**What it recovers** (477 printed runes, chance is 1/30 = 0.033 because the mask allows 30 of 36
+symbols):
+
+| gap penalty | recovery | wrong key |
+|---|---|---|
+| −4.0 | 0.086 | 0.031 |
+| **−5.0** | **0.323** | 0.036 |
+| −6.0 | 0.302 | 0.038 |
+| −7.0 | 0.040 | 0.035 |
+
+A calibrated geometric penalty (`s · log 0.2`, the actual silent rate) gives 0.063; a soft flat one
+(−1.7) degenerates — the DP then takes a gap at every position and recovers nothing.
+
+**The z statistic is degenerate here and must not be quoted.** Under any key the DP finds *some* gap
+pattern that scores about the same: the null spread of the objective is 0.04 while the correct key
+sits 0.08 above it, which yields z in the thousands. An earlier version of the script printed those
+numbers. Recovery of the visible plaintext is the only meaningful statistic on this construction.
+
+**Verdict, stated as a bound on my own engine.** V-SILENT is now decodable by a language model at
+0.32 of visible runes against a chance floor of 0.036 — nine times chance, and nowhere near usable.
+The knife-edge in the table is the real finding: the objective carries **no information across a
+gap**, so one silent symbol and two silent symbols score identically, and the only thing
+distinguishing them is the penalty, which therefore has to be exactly right. That is why a flat
+penalty works over a range of one and a half units and collapses on either side.
+
+**What would fix it, precisely.** The flat penalty is a crude version of the correct term:
+`P(p_i | p_{i-1}, k invisible positions)` — the English model *marginalised over the dropped runes*
+rather than a constant. That is a genuine n-gram computation, not a tuning knob, and it is where
+this lane stops.
+
+**What this does not prove.** Nothing about LP2: the corpus run is not attempted here because the
+statistic that licenses it (recovery) is unavailable without a plant, and the degenerate z would
+have produced a fake z of ±10⁴ on any ladder. V-DELETE has the same gap problem and the same fix.
