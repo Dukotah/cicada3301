@@ -1349,3 +1349,79 @@ more useful result — a measured demonstration that the project's scorer, not i
 blocks V-TWOLAYER. The next lane is a skip-aware DP whose objective is the difference chain
 (pointer offset within ±k, order-2 chain as the score); nothing else is missing for a powered
 V-TWOLAYER test at Q2 ≤ 0.05.
+
+---
+
+## Lane 35 — the difference-chain DP: first powered null for V-TWOLAYER
+
+Lane 34 left one missing piece and named it: a decoder whose *objective* is the shift-invariant
+difference chain, not the English score of a text that is English+delta. `analysis/lane_diffdp.py`.
+
+**The decoder.** Dynamic programming over the accumulated skip count `sk = j - i`, which is
+monotone and bounded, with the objective
+
+    sum_i  log P_english( (A'_i - A'_{i-1}) mod 29 ),   A'_i = (C_i - K[i + sk_i]) mod 29
+
+plus the construction's own constraint. **The constraint had to be put on the right object**, and
+that was the whole difficulty. The encoder skips key symbols *while the resulting cipher symbol
+would equal the previous one*, so the decoder's test is: every **intermediate key index** between
+the previous pointer and the current one must reproduce the previous cipher symbol. Constraining
+the decoded neighbours instead (`A_i != A_{i-1}`) is a different condition — it leaves the skip
+decisions free, and the order-0 difference model then rewards skipping, because with the ladder
+`K[p] = (p-1) mod 29` one extra skip shifts the difference by exactly −1 and the model has its
+peak at zero. Measured: the unconstrained DP ran to the skip cap (final `sk` = 80 against a true
+46) and recovered 0.085 of runes.
+
+Second defect, in my own bookkeeping: with `sk = j - i` one position always consumes one key
+symbol, so after `s` skips the predecessor state is `sk - s`, **not** `sk - s - 1`. With the
+wrong constant most transitions are unreachable, the table empties, and the reconstructed path is
+a diagonal. Recovery went 0.05 → **0.902** on the same plant, with the skip count right (19 of
+19).
+
+**It decodes the base construction better than the project's beam.**
+
+| arm (n = 400, correct key) | recovery | skips found / true |
+|---|---|---|
+| filter-constrained difference DP | **0.902** | 19 / 19 |
+| same, wrong key | 0.043 | — |
+
+At corpus length (n = 12 956, chunked with a free pointer per 2 000 runes, because the filter
+consumes ~450 key symbols and a global bound cannot represent that): **0.907** of runes for
+strict-filter keyskip, 0.912 if each 40-rune window may pick its own constant.
+
+**Power at the corpus's own length** — the only comparison that licenses the sweep below:
+
+| arm | recovery (per window) | recovery (one global constant) | chain | null | z |
+|---|---|---|---|---|---|
+| KEYSKIP | 0.912 | 0.907 | −2.8395 | −4.2347 ± 0.0124 | **+112.7** |
+| V-TWOLAYER Q2 = 0.02 | 0.752 | 0.058 | −2.9389 | −4.2293 ± 0.0112 | **+115.3** |
+| V-TWOLAYER Q2 = 0.05 | 0.560 | 0.057 | −3.1671 | −4.2288 ± 0.0091 | **+117.1** |
+| V-TWOLAYER Q2 = 0.186 | 0.303 | 0.044 | −3.5965 | −4.2340 ± 0.0108 | **+59.1** |
+| uniform plaintext | 0.164 | — | −4.2413 | — | below the null |
+
+The two recovery columns are the point: under V-TWOLAYER a single global constant recovers 6 % of
+runes while per-segment constants recover 75 %, which is lane 33's per-segment Caesar ambiguity
+showing up as an arithmetic fact about the decoder.
+
+**The corpus** (12 956 runes, 6 ladders, null of 8 random keys, −4.2313 ± 0.0113):
+
+| ladder | chain score | z |
+|---|---|---|
+| totient_prime | −4.2142 | +1.51 |
+| prime | −4.2142 | +1.51 |
+| index | −4.2280 | +0.30 |
+| squares | −4.2431 | −1.05 |
+| cubes | −4.2295 | +0.16 |
+| fib | −4.2413 | −0.88 |
+
+**Verdict: null with power 59 σ to 117 σ.** LP2 is not strict-filter keyskip under any of the six
+key families, and it is not V-TWOLAYER at Q2 ∈ [0.02, 0.186], with the same key families and the
+same instrument. This is the first powered statement the project has for V-TWOLAYER at any rate —
+lane 33 could bound it only from the needing-to-be-readable side, and lane 34 showed the beam
+could not test it at all.
+
+**What this does not prove.** Six ladder families, not a seed space; a null over key families says
+nothing about a key drawn from elsewhere. The plaintext register is English throughout, so the
+result inherits the audit's register condition. And the decoder's own error is not zero: 0.907 on
+a plant means the statistic is ~9 % short of a perfect reading, which is squared into the z, not
+hidden.
