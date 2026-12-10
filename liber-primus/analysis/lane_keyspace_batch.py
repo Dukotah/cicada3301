@@ -156,13 +156,15 @@ def lcg_streams(seeds, n, java=False):
 M32 = np.uint32(0xFFFFFFFF)
 
 
-def mt_raw(seeds):
+def mt_raw(seeds, twists=1):
     """MT19937 with `init_genrand`, batched over seeds — PHP, C++, NumPy legacy, Ruby.
 
     Nothing here is approximate: the seeding recurrence, the in-place twist (which reads entries it has
     already overwritten, so the order is part of the generator) and the tempering are the reference
-    implementations of `lane_seedspace.mt_init_genrand_stream`, vectorised across seeds instead of across
-    time.  One twist yields 624 outputs, which covers the longest key this lane asks for.
+    implementations of `lane_seedspace.mt_init_genrand_stream`, vectorised across seeds instead of
+    across time.  One twist yields 624 outputs; `twists` chains them, which adjudication by length needs
+    (a candidate has to be scored on more ciphertext than one twist holds, or the length rule cannot be
+    applied to this family at all).
     """
     B = len(seeds)
     MT = np.zeros((B, 624), dtype=np.uint32)
@@ -170,23 +172,25 @@ def mt_raw(seeds):
     for i in range(1, 624):
         prev = MT[:, i - 1]
         MT[:, i] = np.uint32(1812433253) * (prev ^ (prev >> np.uint32(30))) + np.uint32(i)
-    for i in range(624):
-        y = (MT[:, i] & np.uint32(0x80000000)) | (MT[:, (i + 1) % 624] & np.uint32(0x7FFFFFFF))
-        val = MT[:, (i + 397) % 624] ^ (y >> np.uint32(1))
-        MT[:, i] = val ^ np.where((y & np.uint32(1)) != 0, np.uint32(2567483615), np.uint32(0))
-    y = MT.copy()
-    y ^= y >> np.uint32(11)
-    y ^= (y << np.uint32(7)) & np.uint32(2636928640)
-    y ^= (y << np.uint32(15)) & np.uint32(4022730752)
-    y ^= y >> np.uint32(18)
-    return y
+    out = []
+    for _ in range(twists):
+        for i in range(624):
+            y = (MT[:, i] & np.uint32(0x80000000)) | (MT[:, (i + 1) % 624] & np.uint32(0x7FFFFFFF))
+            val = MT[:, (i + 397) % 624] ^ (y >> np.uint32(1))
+            MT[:, i] = val ^ np.where((y & np.uint32(1)) != 0, np.uint32(2567483615), np.uint32(0))
+        y = MT.copy()
+        y ^= y >> np.uint32(11)
+        y ^= (y << np.uint32(7)) & np.uint32(2636928640)
+        y ^= (y << np.uint32(15)) & np.uint32(4022730752)
+        y ^= y >> np.uint32(18)
+        out.append(y)
+    return np.concatenate(out, axis=1)
 
 
 def mt_streams(seeds, n):
     """`init_genrand` outputs reduced mod 29 — the shape used by the keyskip sweep."""
-    if n > 624:
-        raise SystemExit("mt_streams covers one twist (624 outputs); ask for less")
-    return (mt_raw(seeds)[:, :n] % np.uint32(N)).astype(np.int64)
+    twists = (n + 623) // 624
+    return (mt_raw(seeds, twists)[:, :n] % np.uint32(N)).astype(np.int64)
 
 
 # ---------------------------------------------------------------- PHP mt_rand(0, 28)
@@ -453,12 +457,57 @@ def epoch(name, i=0, k=1, step=60, n=240):
     return 0
 
 
+def block(name, start=0, end=1 << 24, i=0, k=1, n=240):
+    """A contiguous seed range, worker `i` of `k`.
+
+    Different question from `epoch`: there the seeds are the ones a clock would produce, here they are
+    the first 2^n seeds of the family, because the seeding scheme may be a counter or a loop index
+    rather than a timestamp.  The two blocks are complements, and neither substitutes for the other.
+    """
+    L2 = model()
+    rng = random.Random("lane56|block")
+    seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
+    Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(256)])
+    sc0 = score_batch(seq, Kb, L2)
+    mu, sd = statistics.fmean(sc0), statistics.pstdev(sc0)
+    total = end - start
+    per = total // k
+    lo = start + i * per
+    hi = end if i == k - 1 else lo + per
+    print(f"{name} contiguous block, worker {i}/{k}: seeds {lo}..{hi} ({hi - lo}), "
+          f"null {mu:+.4f} +- {sd:.4f}", flush=True)
+    best = (-1e9, None)
+    t_start = time.time()
+    chunk = 2048
+    done = 0
+    for a in range(lo, hi, chunk):
+        seeds = list(range(a, min(a + chunk, hi)))
+        Kb = pad(gen_streams(name, seeds, n + S + 2), 0)
+        sc = score_batch(seq, Kb, L2)
+        j = int(np.argmax(sc))
+        if sc[j] > best[0]:
+            best = (float(sc[j]), a + j)
+        done += len(seeds)
+        if (a - lo) % (chunk * 40) == 0 and a > lo:
+            el = time.time() - t_start
+            print(f"  {done:8d}/{hi - lo}, {done / el:7.0f}/s, best {best[0]:+.4f} "
+                  f"(seed {best[1]}), z {(best[0] - mu) / sd:+.2f}", flush=True)
+    el = time.time() - t_start
+    print(f"worker {i}/{k} done: {done} seeds in {el:.0f}s = {done / el:.0f}/s; "
+          f"best {best[0]:+.4f} at seed {best[1]}, z = {(best[0] - mu) / sd:+.2f}", flush=True)
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "recover"
     if mode == "recover":
         return recover()
     if mode == "null":
         return null(nseeds=int(sys.argv[2]) if len(sys.argv) > 2 else 256)
+    if mode == "block":
+        return block(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]),
+                     int(sys.argv[5]), int(sys.argv[6]),
+                     int(sys.argv[7]) if len(sys.argv) > 7 else 240)
     if mode == "epoch":
         return epoch(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0,
                      int(sys.argv[4]) if len(sys.argv) > 4 else 1,

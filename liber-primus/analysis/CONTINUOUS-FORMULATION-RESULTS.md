@@ -2941,3 +2941,50 @@ one-time-pad case, already covered by L3 in the other direction.  Nor is a const
 key text is natural but the plaintext is not — a uniform plaintext keeps 29·IoC at 1.0000 exactly
 (uniform P row above), and carries no message, which is why the class statement is phrased as
 "readable message".
+
+## Lane 64 — the context half of the Voynichese method: no positional conditional structure, and that excludes the verbose-substitution family
+
+Lane 27 tested the monogram half of Kinnison's statistic and found LP2 inside its shuffle null.  The half
+that decides between "no positional structure" and "positional structure that is contextual" is dBPC —
+the marginal gain from conditioning on the previous rune *within the same position class*.  It is now
+measured, with the bias removed by construction rather than by correcting it: words are split into train
+and test halves, the conditional law is estimated on train and scored on test, so a model with many
+parameters is not rewarded for having them.
+
+Corpus: 3,367 printed words, 3.9 runes/word, 9,769 within-word bigram positions (4,884 of them in the
+test half).  Smoothed conditional model, α = 0.5, alphabet 29.
+
+| condition | CE0 (bits/rune) | CE1 | **dBPC** | vs shuffle null |
+|---|---|---|---|---|
+| **LP2** | 4.8672 | 5.0445 | **−0.1774** | **+1.16 σ** |
+| shuffle null (45 reps) | — | — | −0.1954 ± 0.0155 | — |
+| **ENGLISH** (KJV words, cut to the corpus's own length profile) | 4.0021 | 3.1134 | **+0.8886** | **+69.7 σ** |
+
+The plant fires, and it fires with room: the null's 3 σ band is 0.0466 bits/rune wide, the English effect
+is +1.0840, so the instrument could see a **23× smaller** effect than a natural language produces.  LP2
+sits 1.16 σ from the null mean, on the *same side* as the null's own noise.
+
+Per position class, which is where the Voynich claim actually lives (a *medial* collapse):
+
+| class | LP2 dBPC | shuffle null | LP2 σ | ENGLISH | ENGLISH σ |
+|---|---|---|---|---|---|
+| inner (3,431 test pairs) | −0.1482 | −0.1608 ± 0.0164 | **+0.77** | +0.9296 | +66.6 |
+| last (1,523) | −0.2433 | −0.2742 ± 0.0251 | **+1.23** | +0.7963 | +42.6 |
+
+(The `first` class has no within-word bigram by definition — a bigram has no first element — so it is
+not measurable this way, and its absence from the table is structural, not a suppressed result.)
+
+**What this excludes, and what it does not.**  A verbose or homophonic substitution over a natural
+source (the Voynich reading of the same profile) maps plaintext letters to fixed code groups, so the code
+keeps the source language's positional *conditional* statistics: its dBPC would look like the English row,
+not like LP2's.  At 23× the required power, LP2 shows no such thing.  So the **verbose-substitution family
+is excluded as a class** for LP2, and it is excluded without a key, without a language model and without a
+transition model.
+
+What the same null does **not** say: an additive cipher with a uniform key stream destroys within-word
+conditional structure by construction (lemma L3, the bijection), so this measurement is exactly what such
+a construction predicts.  It is evidence against the substitution family, not evidence against the
+additive family — and a project that read it as "the words carry nothing, therefore nothing is there"
+would be making the converse error the audit warns about.  The honest sentence: *printed groups under any
+construction that preserves symbol-level conditional structure are ruled out; printed groups under a
+key-additive construction with a flat pad are unaffected, and this test cannot see them by design.*
