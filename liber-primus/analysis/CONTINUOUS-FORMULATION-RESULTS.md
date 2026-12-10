@@ -152,3 +152,61 @@ a key, consistent with an ideal keystream. `page_reset_test.py` is therefore als
 existing test of the **page-order** caveat — a wrong book order cannot be detected from the
 ciphertext, only from a successful decode, which is why the order remains an assumption of every
 continuous lane (the rig's own and this one's) rather than a fact.
+
+## Lane 9 — the interrupter layer, validated on real data, and why "458 interrupters" fails
+
+This lane starts from a mechanism question that decides which decoder is even correct, and it ends
+with a quantitative falsification of a premise several rig artefacts rest on.
+
+**The mechanism, from the rig's own code.** `src/lp/ciphers.py::transform_runes` says an interrupter
+is the rune **F** (`gp.INTERRUPTER`, index 0) and that it **does not advance the keystream**. That is
+*insertion* (ciphertext longer than plaintext), i.e. a different mechanism from the key-skip model
+used elsewhere: skips keep `|ciphertext| = |plaintext|`, insertion does not.
+
+**The rig's shortcut is false on the page where the answer is known.** `03.jpg` has **16** F runes in
+its ciphertext but only **7** interrupters (`SOLVED-PAGES.json`). Decrypting with "every F is an
+interrupter" yields `WELCOFA / BSWAEEOEM…` — right for seven characters, then garbage. So the
+interrupter set is a *subset* of the F positions and has to be recovered jointly with the plaintext.
+
+**Instrument (exact, and validated on real data).** `analysis/insertion_model.py::dp_insert` is a DP
+over the insertion model: at every ciphertext position either a body rune (advance the key) or an
+interrupter (only where the rune is F; emit nothing). Score = quadgram log-probability of the
+plaintext. Against the committed pages it is not "close", it is exact:
+
+| page | ciphertext | F runes | DP interrupters (committed) | DP plaintext vs `SOLVED-PAGES.json` |
+|---|---|---|---|---|
+| `03.jpg` (key `DIVINITY`) | 394 | 16 | **7** (7 ✓) | **409/409 characters identical** |
+| `14.jpg` (key `FIRFUMFERENFE`) | 319 | 5 | **2** (2 ✓) | **338/338 characters identical** |
+
+Interrupter positions found for `03.jpg`: `[48, 74, 84, 132, 160, 165, 250]`.
+
+**`AN END` uses no interrupters at all.** The 85-rune `AN END` page — inside the very LP2 corpus —
+decodes *rigidly* under the prime-totient stream with F left in place:
+
+```
+ANENDWITHINTHEDEEPWEBTHEREEXISTSTAPAGETHATHASHESTO…   (F not skipped)
+ANENDWITHINTHEDEEPWEBTHEREEXISTSTHOEXEANGXLAEEWEOE…   (F treated as interrupters: destroyed)
+```
+
+So the one readable page of the LP2 section has an interrupter count of **zero**, and its known
+alignment (φ(primes) from index 0 at its own start) is an anchor, not a continuous-stream position.
+
+**The 458-interrupter premise fails numerically.** `STRUCTURE-FINDINGS.md` reports "total 458, mean
+8.18, range 0–17" for F runes per page, and `NEXT-ARMADA-ROADMAP.md` S1 treats those 458 positions as
+an interrupter *channel*; `round10b/PA-2/CENSUS.md` plants controls "with ~458 interrupters at the
+observed rate". But on the solved pages there are **2.29 and 2.50 F runes per true interrupter**, so
+458 F runes is not 458 interrupters. And the census itself excludes the layer:
+
+| quantity | value |
+|---|---|
+| LP2 unsolved F runes | 458 of 12,956 (share **0.0354**) |
+| uniform-body expectation | 446.8 (excess **+11.2**, z **+0.5**) |
+| true interrupter rate on `03.jpg` | 0.0178 |
+| predicted F share if LP2 used it, uniform keystream | **0.0516** → observed 0.0354, **z −8.4** |
+| predicted F share if LP2 used it, short-keyword body (measured body-F 0.0233) | 0.0394 → **z −2.4** |
+
+The unsolved block's F share is the *no-interrupter* prediction to within half a sigma. Any lane that
+treats LP2's F runes as interrupter positions — or that plants a control assuming 458 of them — is
+modelling a corpus that does not exist. Conversely the key-skip formulation (equal lengths, no
+inserted runes) is the one the F census supports, which is what `dpdecode.py`/`dpfast.py` already
+implement.
