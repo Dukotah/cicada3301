@@ -23,12 +23,34 @@ def repeat_key(key_indices, length):
 
 
 def _sieve_primes(count):
-    primes, cand = [], 2
-    while len(primes) < count:
-        if all(cand % p for p in primes if p * p <= cand):
-            primes.append(cand)
-        cand += 1
-    return primes
+    """First `count` primes, by bytearray sieve of Eratosthenes.
+
+    Was trial division (`all(cand % p ...)`), which is O(n * pi(n)): 4,448 primes took
+    ~1.1 s and ~122k primes (one book-length ladder) did not finish at all, so every
+    ladder lane was compute-bound by its prime generator rather than by the search.
+    Output is element-for-element identical.
+    """
+    if count <= 0:
+        return []
+    import math
+    if count < 6:
+        limit = 15
+    else:
+        limit = int(count * (math.log(count) + math.log(math.log(count)))) + 10
+    while True:
+        s = bytearray([1]) * (limit + 1)
+        s[0] = 0
+        s[1] = 0
+        i = 2
+        while i * i <= limit:
+            if s[i]:
+                start = i * i
+                s[start::i] = bytearray(len(range(start, limit + 1, i)))
+            i += 1
+        out = [j for j in range(limit + 1) if s[j]]
+        if len(out) >= count:
+            return out[:count]
+        limit = int(limit * 1.3) + 100
 
 
 def _totient(n):
