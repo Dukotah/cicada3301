@@ -2838,3 +2838,106 @@ not for want of tuning.  **There is no language-free test of a key for an additi
 stream, and the filter is not an exception** — it is the construction's only structure, and the construction
 was chosen so that its structure depends on the ciphertext alone.
 
+## Lane 62 — the clock-seed block, three more families, and what a flag has to survive
+
+One block definition, applied identically to every family: **every whole minute from 2012-01-01 to
+2015-01-01 = 1,578,240 seeds**, keyskip, batched scorer at n = 240, 26 σ per candidate, six workers.
+Adding a family is then a few minutes of machine time, which is why the block is defined once and
+reused rather than re-argued per generator.
+
+| family | space covered | best seed in the block | z |
+|---|---|---|---|
+| `drand48` | 2³² (mask fixed this session: it was 48-bit before) | — | +5.25 |
+| `java.util.Random` | 2⁴⁸ | — | +5.99 |
+| MT19937 `init_genrand` | 2³² | — | +6.81 |
+| SHA-256 of the epoch second | 2³² | — | +5.01 (+4.86, +4.65 per worker) |
+| CPython `random.seed(int)` | 2³² | — | +5.28 (+4.84) |
+| **glibc `rand()` / `random()`** | 2³² | **1374181080** | **+5.33** |
+
+glibc's default generator is the 34-word additive-feedback TYPE_3 with a 31-word state; validation
+before the sweep is that `srand(1)` reproduces 1804289383, 846930886, 1681692777, which it does, at
+92,591 seeds/s.  The block ran 263,040 seeds per worker in 451–470 s, six workers.
+
+**A flag has to be adjudicated, not celebrated.**  The maximum of 1.58 M null fluctuations sits near
++5.4 by construction (measured: 200,000 random keys give a maximum of +5.09 against a Gaussian
+expectation of 4.94), so +5.33 is *below the bar for this block*, and even a candidate above the bar is
+only a candidate.  The property that separates a true key from a fluctuation is that its score grows
+with the amount of ciphertext: a true alignment gains linearly, a fluctuation decays as 1/sqrt(n).
+Fixed before looking, the rule is: HIT only if z grows with n by more than 1.0.  The three leaders:
+
+| candidate seed | z at n=240 | z at n=600 | z at n=1200 |
+|---|---|---|---|
+| 1374181080 | +6.13 | +2.93 | +0.86 |
+| 1346778180 | +6.04 | +1.90 | −0.00 |
+| 1338409920 | +5.45 | +3.13 | +1.34 |
+
+All three decay to the null and one reaches zero exactly.  (The n=240 column reads higher than the
+sweep's +5.33 because the null here is resampled in-process at 0.0834 rather than 0.0928; the
+comparison across lengths is the load-bearing one, and it is internally consistent.)
+
+**Verdict.**  The clock-seed class — every whole minute in the 2012–2015 window, through six generator
+families — is a null.  The families are not equivalent in coverage, and that is what the block buys:
+`drand48` and `java.util.Random` are cheap because their recurrence is closed-form in the seed, MT and
+SHA-256 and CPython are not, and all four are now closed on this window rather than on 300 seeds.
+
+**What this does not cover, stated rather than implied.**  It is a keyskip block: under V-DELETE
+(0.86 readable) and V-SILENT (0.92) a true key here would be scored lower, so the null is exact for
+keyskip and weaker for the other two — the honest sentence is "no clock-seeded key stream under the
+keyskip transition model", not "no clock-seeded key stream".  It also covers seeding by `srand()` and
+by the language's own seeding routine; `\pdfuniformdeviate` uses pdfTeX's own LCG, not glibc's, and
+remains open.  And it covers one seeding *scheme* per family: `PRNG(seed)`, not `PRNG(H(seed ‖ salt))`.
+
+
+## Lane 63 — the running-keytext class: the audit's floor is wrong, the exclusion is real and stronger
+
+The audit offers a free class exclusion: the observed 0.664 % doublet rate is said to sit *below* a
+plaintext-independent floor of 1.38 % for a running-keytext construction, so "key = text" would be
+excluded without a decode.  Free exclusions are worth more than sweeps, so this was measured rather
+than quoted, on the pinned stream (12,956 runes, 86 doublets, 29·IoC = 0.9999, max |p̂| = 0.0162,
+component sd 0.0062).
+
+**The floor does not exist.**  Two independent natural-language rune streams through the project's own
+index map, the filter as the same coin with s = s*, 40 replicas per pairing:
+
+| pairing | doublet rate | range over replicas |
+|---|---|---|
+| natural P, natural keytext | **0.683 % ± 0.060** | 0.554 … 0.794 |
+| uniform P, natural keytext | 0.674 % ± 0.070 | 0.554 … 0.846 |
+| natural P, uniform keytext | 0.676 % ± 0.069 | 0.577 … 0.876 |
+| **observed LP2** | **0.664 %** | — |
+
+The residual doublet rate is `(1 − s)·q` with `q = Σ_d p_P(d)·p_T(d)`, and for natural texts
+q = 0.0345–0.0347 against 0.03448 for the uniform case — the plaintext cannot lift the rate to 1.38 %,
+because that would need q ≈ 0.074, more than **twice** the doublet rate of any natural text.  The
+filter alone sets the rate; the keytext hypothesis does not move it.  So no header may cite 1.38 %,
+and the item in the audit triage is closed as *not reproducible* with the numbers above.
+
+**What does exclude the class is uniformity itself, and it is stronger.**  A flat ciphertext is a
+Fourier statement: `p̂_C(k) = p̂_P(k)·p̂_T(k)`, so `p̂_C(k) = 0` forces the plaintext flat at every
+frequency where the key text is not.  Measured:
+
+| quantity | value |
+|---|---|
+| plant (natural P + natural keytext) | 29·IoC = **1.0520 ± 0.0038** |
+| the same plant with the filter | 29·IoC = 1.0539 — the filter removes repeats, not marginal structure |
+| observed LP2 | 29·IoC = **0.9999**, null (60 uniform streams) 0.9998 ± 0.0004 |
+| separation | **+126 σ** |
+
+Frequency by frequency the same statement is quantitative: at k = 4 the key text has |p̂_T| = 0.349, so
+a 3-sd-flat ciphertext allows a plaintext coefficient of at most 0.0535, while a natural-language
+plaintext carries 0.3486 there — **6.5× over the bound**, and 12 of 28 frequencies are excluded this
+way.  A natural-language plaintext under a natural-language key text is therefore incompatible with
+this corpus.
+
+Two things make this worth more than the audit's version.  First, it is **decode-free**: no key
+search, no language model, no beam.  Second, it is **register-free**: it needs only that the plaintext
+be non-uniform at some frequency where the key text is, and Latin, Welsh, German and Old English are
+all non-uniform — nothing here depends on English quadgrams.  It also survives the three conditions
+that govern every other null in this project, because it names its own: it excludes *natural-language
+plaintext under natural-language key text*, and nothing else.
+
+**What this does not prove.**  A key stream that is itself uniform is not excluded — that is the
+one-time-pad case, already covered by L3 in the other direction.  Nor is a construction in which the
+key text is natural but the plaintext is not — a uniform plaintext keeps 29·IoC at 1.0000 exactly
+(uniform P row above), and carries no message, which is why the class statement is phrased as
+"readable message".
