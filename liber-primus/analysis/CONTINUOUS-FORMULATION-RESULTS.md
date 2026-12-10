@@ -359,3 +359,29 @@ Reference levels measured on this exact 12,956-rune length: **English plant −4
 **−7.530**, real ciphertext shuffled **−7.472**, raw ciphertext **−7.440**. All 73 decodes land at or
 below −7.463, i.e. at the noise floor — not one of them reaches even the shuffled-ciphertext level.
 So no ciphertext-autokey or difference construction of lag ≤ 29 produces anything.
+
+## Lane 14 — the transcription is clean, so the nulls are not a data artefact
+
+`analysis/foundation/disagreement_map.txt` records something worth stating plainly before any further
+lane: all seven available transcriptions trace to **one** origin (the rtkd/iddqd master), with
+`cicadasolvers`, `r4nd0mD3v3l0p3r`, `relikd`, `uncovering_wiki` byte-identical over their length,
+`krisyotam` identical to the canon, the `dude123124144` OCR identical after one normalisation, and
+`scream314` differing by three edits. "Seven sources" is one source. So there is no independent
+verification of the ciphertext, and every lane here inherits whatever the master got wrong.
+
+That doubt is measurable on the pages where the answer is known. Decoding the three keyless solved
+pages with their committed methods and scanning every 14-character window for local quadgram
+anomalies locates no junk at all: the lowest-scoring windows are exactly the transliteration's
+documented losses — `AWARNNG` (A WARNING), `BELIEUE` (BELIEVE, V→U), `THNG` (THING, NG rune), `CNOW`
+(KNOW, K→C), `FUNCTIAN` (FUNCTION), `UOID` (VOID), `SCENCE` (SCIENCE). Those are the 29-rune
+alphabet's own conventions, not transcription errors. The full texts read as continuous English:
+`...THATISNOTWHATYOUARETHATISONLYWHATYOUARECALLEDWHOAREYOU...`
+
+Two consequences for reading every null in this file:
+
+1. the master transcription is accurate over at least the ~1,100 runes that can be checked, so the
+   negative results above are about the cipher, not about damaged input;
+2. under an additive running key a wrong ciphertext rune damages exactly one plaintext rune and
+   propagates no further, so even a few percent of transcription error could not hide a correct
+   decode — it would sit at "nearly English", not in the noise band. A null at −7.2 is therefore not
+   something transcription noise can produce.
