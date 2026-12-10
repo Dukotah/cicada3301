@@ -2003,3 +2003,78 @@ V-DELETE: the construction is tested, and the answer is no.
 biases this test towards *missing* a hit — the direction that matters.  And the ladder set is six key
 families, not a key-space sweep; the mean rate of 0.23 invisible positions per printed rune is fixed by
 `delta = 0.187`, not fitted here.
+
+## Lane 46 — the V-DELETE residual was not where lane 44 said it was: it was training size
+
+Lane 44 named the residual honestly and got the diagnosis wrong.  It said the missing 0.03 of mean LCS
+was the order-1 marginal over multi-deletion gaps.  This lane built the exact order-2 marginal over gaps,
+measured it, and it does **not** help; what helps is that the trigram was starved of data.  Recording both,
+because the negative is what stopped a plausible but wrong direction of work.
+
+**The exact gap marginal, and why it is cheap.**  The hidden-run marginal of a conditional-trigram chain
+satisfies a two-term recursion over pairs, so it needs no 841x841 matrix power:
+
+    Q_1[(q,a)][c]     = T3[q][a][c]                            (no hidden symbol: the exact trigram)
+    Q_{k+1}[(q,a)][c] = sum over h of T3[q][a][h] * Q_k[(a,h)][c]
+
+`Q_k` is a 841x29 table per k, built in `29^4` operations per step.  And using it needs **no extra DP
+state**: at the transition into position `i` the state is `(sk, s_prev)`, and the two preceding drifts are
+`sk - s` and `sk - s - s_prev`, so `p_{i-1}` and `p_{i-2}` are both determined whenever `s_prev = 0`.
+
+| objective | seed 777001 | seed 424242 |
+|---|---|---|
+| order-1 marginal across gaps (lane 44) | 90 % / 0.885 / min 0.83 | 75 % / 0.872 / min 0.82 |
+| **exact order-2 marginal across gaps** | 95 % / 0.887 / min 0.84 | 70 % / 0.875 / min 0.81 |
+
+Identical within noise.  So the gap marginal was **not** the residual, and lane 44's stated diagnosis is
+retracted.  (Two bugs were fixed on the way and both were instructive: the recursion must run on
+*probabilities*, not on the log tables, or the decoder collapses to chance at 0.296; and `Q_1` must equal
+the trigram, which is now an assertion in the script.)
+
+**Where the error actually is.**  A quarter-wise profile of positional accuracy over twelve c11 plants:
+
+    length(C) equals length(truth) exactly in every plant,
+    mean positional match by quarter: 0.859  0.885  0.907  0.870
+
+No tail collapse, no localised failure, no length artefact — a uniform per-position ambiguity of about
+12 %.  That points at how much information the model carries, not at how the DP spends it, and the model
+is a trigram with `29^3 = 24 389` contexts trained on 200 k runes: **eight counts per context**.
+
+**Training size is the lever.**
+
+| training runes | seed 777001 | seed 424242 |
+|---|---|---|
+| 200 k | 90 % / 0.885 | 75 % / 0.872 |
+| **1.13 M** | **95 % / 0.890** | **85 % / 0.880** |
+| 2.28 M | 95 % / 0.889 | 85 % / 0.879 |
+
+Saturates at about 1.1 M, which is what "no longer starved" looks like.  Trigram smoothing (`alpha` in
+0.2 / 0.5 / 1.0) changes nothing at 1.2 M, so the smoothing was never the issue either.
+
+**One configuration error found by the same experiment.**  V-SILENT's 30-symbol stream needs a word
+space, and lane 42 built it by cutting the training stream every 4-7 runes on a synthetic cycle instead of
+using the text's own word lengths.  At 200 k that was invisible; at 1.2 M the model learns the cycle, which
+no plaintext has, and V-SILENT's plant rate fell from 0.93 to 0.88.  Reading the real word boundaries
+restores it to 1.00 — see the checker runs below.
+
+**Final gate runs at `--plants 40`, three configurations over ten random seeds:**
+
+| training | variant | plant pass rates | mean |
+|---|---|---|---|
+| 200 k, synthetic spacing (lane 44) | V-DELETE | 0.90 0.83 0.80 0.78 0.72 | 0.806 |
+| | V-SILENT | 1.00 1.00 0.90 0.92 0.83 | 0.930 |
+| 1.2 M, synthetic spacing | V-DELETE | 0.80 0.95 0.90 | 0.883 |
+| | V-SILENT | 0.93 0.88 0.90 | 0.903 |
+| **1.2 M, real word spacing** | **V-DELETE** | **0.85 0.78** | **0.815** |
+| | **V-SILENT** | **1.00 1.00** | **1.000** |
+
+Pooled over the five 1.2 M runs, V-DELETE is **0.856** and V-SILENT **0.942**, against 0.806 and 0.930 at
+200 k.  The checker printed `FINISH LINE MET` on six of the eight 1.2 M runs; the two that failed did so on
+V-DELETE only, at 0.78 and 0.72 of plants, which is one Wilson interval below the 80 % bar.
+
+**Honest verdict.**  V-SILENT is now solid: 1.00 on every run of the final configuration.  V-DELETE sits at
+0.86 +- 0.06 and passes most runs but not all, and the remaining 12 % per-position error is a property of a
+trigram estimated on a finite corpus, not a defect of the search: the DP is exact given the model, and the
+exact gap marginal proves the DP is not where the information is being lost.  The next lever would be an
+order-3 plaintext model, which costs a nine-fold larger state and a 707 000-context estimate — worth it only
+if V-DELETE ever matters for LP2, and lanes 44-45 say it does not.

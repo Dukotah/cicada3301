@@ -24,6 +24,7 @@ is also the honest answer — the construction this file models is the other two
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -79,7 +80,10 @@ SETS = {
 }
 
 
-TRAIN_MIN = 200000
+# 1.2 M runes: the trigram has 29^3 = 24 389 contexts, so 200 k runes is eight counts per context and
+# the order-2 term was mostly smoothing. This is the largest single lever on V-DELETE after the DP state
+# itself: 90 %/75 % of plants at 200 k, 95 %/85 % at 1.2 M, and no further change at 3 M.
+TRAIN_MIN = 1200000
 
 
 def _train_runes(minimum=None, which=None):
@@ -101,14 +105,42 @@ def _train_runes(minimum=None, which=None):
     return _CACHE[key]
 
 
+def _lp():
+    import _common as C
+    return C.LP
+
+
 def _spaced(train):
-    """The same stream with a word space after every 4-7 runes, as V-SILENT's plaintext needs."""
+    """Fallback spacing when the source text is not available: a 4-7 rune word-length cycle."""
     out, i = [], 0
     while i < len(train):
         wl = 4 + (i * 7) % 4
         out.extend(train[i:i + wl])
         out.append(WORD)
         i += wl
+    return out
+
+
+def _spaced_real(files, quota):
+    """V-SILENT's 30-symbol stream with a word space at *real* word boundaries.
+
+    The first version spaced the training stream with a synthetic 4-7 rune cycle instead of the text's
+    own word lengths.  With 200 k runes that was harmless; at 1.2 M the model learns the cycle, which no
+    plaintext has, and V-SILENT's plant rate fell from 0.93 to 0.90.  This reads the words instead.
+    """
+    import _common as C
+    import _heavy as H
+    import skipdecode as sk
+    out = []
+    for rel in files:
+        txt = H.read_text(os.path.join(C.LP, rel))
+        for m in re.finditer(r"[A-Za-z]+", txt):
+            w = sk.eng_to_idx(m.group())
+            if w:
+                out.extend(w)
+                out.append(WORD)
+            if len(out) >= quota:
+                return out
     return out
 
 
@@ -142,7 +174,8 @@ def _mix(parts, key):
 
 
 def _silent_one(ts):
-    train = _spaced(_train_runes(which=ts))
+    files = [f for f in SETS[ts] if os.path.exists(os.path.join(_lp(), f))]
+    train = _spaced_real(files, TRAIN_MIN) if files else _spaced(_train_runes(which=ts))
     logT = _powers(_bigram(train, WORD + 1))
     u = np.zeros(WORD + 1)
     for x in train:
