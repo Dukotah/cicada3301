@@ -10,7 +10,7 @@ artefacts in this directory.  **No decode was re-run to write it**; every number
 ## Outcome
 
 **NULL in every cell.**  The best pmax anywhere in the sweep is **6.3148** (`Graplin`, cell `r29_exact_t1c`)
-against the frozen claim bar **7.3835** — a margin of 1.07, and no row reached the bar, so the
+against the frozen claim bars **7.3835 / 7.6342** (pair / exact) — a margin of at least 1.07, and no row reached the bar, so the
 `FLAGGED-FOR-ORACLE` path never fired (`flagged_survivors: []`).
 
 | cell | reducer | relation | tier | candidates | best pmax | best seed |
