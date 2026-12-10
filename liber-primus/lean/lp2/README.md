@@ -30,6 +30,10 @@ lake build          # или: lake env lean LP2/Main.lean
 | `Identifiability.lean` | `key_for_plain` | для любых двух потоков равной длины есть ключевой поток, отображающий один в другой |
 | `Main.lean` | `corpus_entries_lt` | все напечатанные символы — индексы рун 0…28 |
 | `Main.lean` | **`any_plaintext_fits_corpus`** | **любой открытый текст из 12 956 рун совместим с LP2 при некотором ключевом потоке** |
+| `Invariants.lean` | `coincidences_map` | **L1:** `Σ_v c_v²`, а значит и IoC, инвариантен к любой инъективной перестановке алфавита; аксиомы только `propext/choice/Quot.sound` |
+| `Invariants.lean` | `diff_shift_invariant` | **L2a:** прибавление константы ко всем ключевым символам не меняет их разности (безусловно, ядро) |
+| `Invariants.lean` | `keyDiff_shift_invariant` | **L2b:** то же в форме `keyDiff q a b = (a + q - b) % q` |
+| `Invariants.lean` | `skipVal_shift_29` | **L2c:** предикат легального скипа инвариантен к сдвигу всего ключа на `m` mod 29 — исчерпывающе по `Fin 29⁴` (707 281 случай), `native_decide` |
 
 ## Зачем это нужно
 

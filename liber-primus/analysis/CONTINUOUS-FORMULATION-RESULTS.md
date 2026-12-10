@@ -1095,3 +1095,51 @@ coincidence), not for iid-coin deletion, which lane 25 measured to be unidentifi
    different object and is still uncovered.
 3. The bar is practical, not calibrated: it assumes a hit would look like the plant. A periodic
    key on a non-English plaintext would land between the bar and the null and be missed.
+
+---
+
+## Lane 31 — L1 and L2 proved in Lean; the combiner constant retired
+
+`lean/lp2/LP2/Invariants.lean`, new. Build 2.6 s, `lake build` clean, axioms printed by
+`#print axioms` in `Main.lean`.
+
+**L1 — `coincidences_map`.** For any injective map on symbols, the coincidence count
+`Σ_v c_v²` of a stream is unchanged. Since IoC is `(Σ c_v² − n)/(n(n−1))`, IoC is unchanged
+too. Axioms: `[propext, Classical.choice, Quot.sound]` — kernel only, no `native_decide`.
+
+This retires the premise under lane 18 (blind IoC). That lane's legitimacy was previously
+established by *planting* a relabelled corpus and observing it bit-identical — a test. It is
+now a reason: no statistic built on symbol counts can see a relabelling of the alphabet, so
+the numbering of the plaintext is not identifiable from IoC at all.
+
+**L2 — `diff_shift_invariant`, `keyDiff_shift_invariant`.** Adding a constant to every key
+symbol leaves the difference of two key symbols unchanged (`omega`, unconditional, kernel
+only). **`skipVal_shift_29`** carries the same statement to the skip predicate itself,
+exhaustively over all of `Fin 29⁴` = 707 281 cases by `native_decide`, which is why its axiom
+list contains `Lean.ofReduceBool` and L1/L2's does not. The generic-`q` form is *not* claimed;
+it is queued, because the `Nat`-truncated subtraction makes the algebraic proof longer than
+the finite check is expensive.
+
+**The sweep was redundant before it ran.** `analysis/insertion_model.py` runs the combiner
+constant over m = 1..28 — 244 decodes. Every one of them re-tests the same hypothesis, and the
+constant is not a parameter of the search space but a redundancy of it. This is the cleanest
+form of the project's own recurring defect: a null recorded as a finding about the cipher,
+when it was a null about the coordinate system.
+
+**Measured on the corpus, with controls** — `lane_combiner_constant.py`:
+
+| arm | cells differing from baseline |
+|---|---|
+| all 28 non-zero constants, whole key shifted | **0** of 2 879 992 |
+| control A: shift only the next key symbol | 200 120 |
+| control B: next +7, current +3 | 199 499 |
+| control C: shift `j % 3`, i.e. key-index-dependent | 132 776 |
+
+Legal-skip density in the baseline grid is 0.0347, i.e. ~1/29, so the comparison is not
+0 == 0 everywhere. Run at n = 1200 positions of real LP2 runes with a random key stream.
+
+**One control failed first, and the failure is the same theorem.** The original control B
+shifted both factors by the same `m·(j % 2)`. It produced zero differing cells, because a
+shift common to both factors cancels *whatever its source* — a position-dependent shift is
+still a common shift. The control was testing the theorem, not contradicting it. It is now
+`j % 3` on one factor only, which does move the grid.

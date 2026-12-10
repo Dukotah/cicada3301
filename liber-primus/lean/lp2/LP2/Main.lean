@@ -16,6 +16,7 @@
 import LP2.Filter
 import LP2.Identifiability
 import LP2.Corpus
+import LP2.Invariants
 
 namespace LP2
 
@@ -34,5 +35,13 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 
 #print axioms strict_keyskip_cannot_print_corpus
 #print axioms any_plaintext_fits_corpus
+
+-- L1 and L2 are kernel-only: no axioms at all.
+#print axioms coincidences_map
+#print axioms diff_shift_invariant
+#print axioms keyDiff_shift_invariant
+
+-- L2c is a native computation; `Lean.ofReduceBool` is the expected entry.
+#print axioms skipVal_shift_29
 
 end LP2
