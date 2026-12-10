@@ -3204,3 +3204,47 @@ distribution shift (it does not clear 203 cells) or as a sequence (it reads as n
 lane 37 already established as the register condition on every one of my negatives; an acrostic taken from a
 different position class than the two tested (line *last* was measured in lane 68 as a distribution, not as
 a sequence); and a message spelled by *page* initials, which is 55 letters and cannot be tested at all.
+
+## Lane 70 — G-02 reproduced independently: OutGuess returns a byte-identical "payload" from an image that was never given one
+
+G-02 was listed as never run because "this box has no way to run OutGuess".  It is in fact already closed in
+`corpus/G-forensics/REPORT-G.md` (2026-08-19/20, three Ghostscript controls, seed 24127 / len 7383), and the
+external reading that put it back in the queue predates that closure.  What was worth doing is an
+*independent* reproduction, and it is stronger than the original because the images here are not made by the
+book's pipeline at all: OutGuess 0.2 builds in this WSL, PIL renders three never-embedded JPEGs at the book's
+2400×3600, and nothing else is involved.
+
+| image (nothing embedded) | container | extraction, default key |
+|---|---|---|
+| blank, DeviceRGB | 135,627 B | **7,383 B**, sha `a710ce2a06efb115…`, `Steg retrieve: seed 24127, len 7383` |
+| blank, grayscale | 101,582 B | **7,383 B**, sha `a710ce2a06efb115…`, identical to the RGB case |
+| text-like shapes | 529,646 B | 7,383 B, sha `63a2b8dd6ab9df21…`, same header |
+
+Three things follow.
+
+1. **A bulk extraction with a passing validity check is reproducible on an image with nothing in it**, and
+   the two blank renders return byte-identical output despite being different files (135 KB vs 101 KB,
+   different colour spaces).  So "OutGuess found 7,383 bytes" carries no information about a payload, and the
+   LP2 pages' extractions inherit exactly that.
+2. **The hash matches the upstream control byte for byte.**  `REPORT-G.md` reports
+   `a710ce2a06efb115628277a96b99d1c1efaffe967225b9f89ebb44c59d468617` for its Ghostscript-rendered blank; the
+   PIL-rendered blank here produces the same digest.  Two different rasterisers, one output: the extraction
+   is a function of the blank margin, not of the image content, and now that is confirmed across two
+   independent toolchains.
+3. **The passphrase route gets the same treatment.**  The three passphrases upstream's census lists as never
+   tried: `33011033` returns 0 bytes on all three images, `firfumferenfe` returns 0 on the blanks and 11,661
+   bytes on the text-like image, and **`pilgrim` returns 727 bytes on a blank page**.  So a 727-byte "hit"
+   under `pilgrim` on LP2 would be an artifact of the same kind, and the three named-but-untried passphrases
+   can be screened against a blank reference before anyone spends a night on them.
+
+**The positive control that keeps this honest**: embed a known 1,280-byte payload with key `controlkey` and
+extract it with the same key — the output is **identical to the input, 1,280 of 1,280 bytes**; the same
+carrier with a wrong key returns **0 bytes**.  The tool does return real payloads, and only under the right
+key.  So the null above is not "OutGuess always produces noise", it is "OutGuess produces a fixed artefact
+when there is no payload, and exactly the payload when there is one".
+
+**What this does not cover, stated rather than implied.**  It does not test the actual LP2 page images —
+they are not in this repository as JPEGs, and the passphrase screen above is a *reference signature*, not a
+sweep over the 58 pages.  If someone re-runs the sweep, the rule is now cheap: any extraction matching the
+blank's 7,383-byte artefact, or a 727-byte `pilgrim` block, is a tool artefact; only an extraction that
+differs from the blank signature and survives a content test is worth a second look.
