@@ -285,3 +285,38 @@ would-be doublet rate is 1/29, so the residual implies a suppression probability
 `1 − 0.00667/0.03448 = **0.807 ± 0.047**`, against the `0.83` the rig hard-codes in `enc_book`. The
 rig's constant is independently confirmed here without any key, and the filter is the corpus's only
 non-uniformity.
+
+## Lane 11 — the value-channel keystreams, decoded with a validated instrument (null)
+
+`round20/R/RESULTS.md` records that the wide generator sweeps of the number channel were run through
+`sweep.c decode_score()` = rigid scoring with no key-skip, i.e. **zero power**, and the only
+long-stream constructions ever decoded correctly are the plain prime and φ(prime) ladders. The rest
+of the value channel — the module round 11 was built around — had never been put through an
+instrument that can see a correct key at all.
+
+`analysis/lane_value_channel.py` decodes the whole 12,956-rune block with the exact skip-aware
+Viterbi (5.8 s per decode, 0.9994 recovery on a plant) for nine stream constructions, both signs and
+offsets 0–3: `prime`, `totient`, `index` (k+1), `gap` (prime gaps), `digit10_0/1/2` (decimal digit
+planes of the k-th prime), `cum_prime`, `cum_totient` (cumulative sums mod 29).
+
+Controls, one plant-and-recover per generator, both signs: **all nine recover at 1.0000** (the first
+attempt planted `c = p − K` by flipping the encoder instead of negating K and was correctly refused
+at 0.00–0.04 — recorded here because that is what the gate is for).
+
+Result, 72 decodes:
+
+| generator | best score | worst |
+|---|---|---|
+| `prime` | −7.227 | −7.280 |
+| `totient` | −7.227 | −7.297 |
+| `index` | −7.176 | −7.186 |
+| `gap` | −7.259 | −7.292 |
+| `digit10_0` | −7.256 | −7.295 |
+| `digit10_1` | −7.223 | −7.239 |
+| `digit10_2` | −7.327 | −7.360 |
+| `cum_prime` | −7.240 | −7.250 |
+| `cum_totient` | −7.224 | −7.256 |
+
+Everything sits in the noise band; a correct key scores −4.36 on this corpus length. So the value
+channel is now closed with power, not by assumption: no prime-derived stream — value, totient, index,
+gap, decimal digit or cumulative — keys the unsolved block in book order.
