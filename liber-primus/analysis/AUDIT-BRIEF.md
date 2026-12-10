@@ -19,7 +19,7 @@ measured null and a null about a coordinate system.
 | # | condition | what it excludes | status here |
 |---|---|---|---|
 | C1 | **key space** | which generator, which seed, which ladder, which seed block | stated per lane; lane 36 enumerates four named PRNGs and a 2012–2015 timestamp block, lane 35 six ladder families |
-| C2 | **transition model** | how plaintext becomes printed runes: keyskip, deletion, silent alphabet, two-layer shift | **keyskip and deletion/silent and two-layer are now covered** (lanes 25, 26, 30, 33, 35); the decoder of lanes 25–26 has zero freedom, that of lane 35 is a DP whose objective is a difference chain |
+| C2 | **transition model** | how plaintext becomes printed runes: keyskip, deletion, silent alphabet, two-layer shift | **all four are now covered, and each has a decoder that reads its own plant with the key** (lanes 25, 26, 30, 33, 35, 50, 54–55): 0.998 keyskip, 0.919 silent, 0.837 deletion, 0.819 two-layer at 240 runes |
 | C3 | **adjudicator register** | the language the scorer was trained on | **retired for lane 35's instrument, alive for anything scored with English quadgrams** (lane 37) |
 
 Round 48 / M1 showed that four constructions reproduce LP2's 86 doublets and cannot be told apart at
@@ -34,6 +34,17 @@ inter-doublet gaps, **+0.3795**, z = **+3.71** against a site-matched null, inde
 at p = 0.0006 by an external group. It is the only structure in the corpus that no admissible
 construction generates, and the earlier version of this brief did not mention it. An auditor reading
 "flat everywhere" would never go and look at it.
+
+Lanes 51–53 then measured what T7 is, and the answer is narrower than "sessioned generation": the
+doublet **counts** are at the null at both scales (z +0.53 over the 55 segments, +0.90 over 13 bins of
+1000), so there is no rate heterogeneity to see — what is anomalous is that the **long gaps cluster**
+(clusters at gap indices 8–9, 17–19, 63–64; 10 gaps above 300 against 11.7 expected, but four adjacent
+pairs against 1.6). A per-segment rate inflates the count dispersion fivefold and leaves the
+autocorrelation at +0.03..+0.09, so it is not the mechanism; two to five low-rate episodes of ~1000
+runes reproduce the dispersion and halve the excess (+4.38 σ → +1.8..+2.4 σ), and the clusters cross
+page boundaries at exactly the rate length predicts (20 against 19.1 ± 1.4), so they are not page
+sessions either. **The corpus cannot go further**: 80 % power to identify the episode model needs
+52 000 to 104 000 runes, four to eight books. T7 is a real structure and an underpowered one.
 
 ---
 
@@ -456,8 +467,13 @@ filter, but the **doublet gap process is not flat**: T7 = +0.3795, z = +3.71, re
 p = 0.0006, and no admissible construction generates it. A rate drift between 1-in-1,000 and
 1-in-4,000 is excluded as its cause (chi2 15.1 and 11 against a p95 of 18.7), and no single gap drives
 it (leave-one-out +0.278...+0.385). So the corpus carries **one structure with no generative
-explanation**, localised to three consecutive gaps of 400 / 712 / 537 at positions 17-19 - the
-signature of sessioned generation or a state change, not a smooth drift.
+explanation**, and lanes 51-53 have since measured its shape: not a varying rate (the counts are at the
+null at both scales, and a fitted per-segment rate leaves the autocorrelation at the null), but a
+clustering of long gaps at indices 8-9, 17-19, 63-64, which two to five low-rate episodes of ~1000 runes
+reproduce to within the corpus's own resolution. Cross-checked against the layout: the clusters contain
+20 page boundaries against 19.1 +- 1.4 expected, so they are properties of the stream, not of the
+manuscript. **The corpus cannot identify the mechanism** - that needs 52 000 to 104 000 runes at 80 %
+power.
 
 Three explanations survive: a long non-periodic stream from a generator nobody has named **and whose
 rate varies between sessions**; a genuine per-page one-time pad, which no amount of ciphertext
@@ -477,6 +493,8 @@ Each of these was a verdict in an earlier version. Each is now a bound or a cond
 | "flat everywhere except lag 1" | flat except lag 1 **and** T7, which no admissible construction generates | sect. 3 |
 | any decode-negative as unconditional | every such negative carries key space, transition model and register | sect. 0 |
 | the monogram gate as universal | per construction: under `V-SILENT` the printed subset is a biased mod-36 sample, so the arithmetic of "P English + K => monogram C" changes | sect. 4.3 |
+| "T7 is sessioned generation" | T7 is a clustering of long gaps; a varying rate is excluded as its cause (dispersion at the null, and a fitted rate leaves ac1 at the null), episodes of ~1000 runes reproduce about half the excess, and identifying the mechanism needs 4-8 books | lanes 51-53 |
+| "`V-TWOLAYER` is unreadable even with the key" | it reads 0.819 at 240 runes with a plaintext trigram; the earlier 0.251 and 0.079 were a decoder that could not skip | lanes 54-55 |
 | "transcription is unverified" | one attestation root (2015-01-23, `translation/liber_primus.rne`, 13,136 runes) but two independent blind re-readings, 0 glyph errors in 279; a single root strengthens the dating argument, it does not weaken the text | sect. 4.6 |
 
 ---
@@ -498,7 +516,13 @@ The first version was written against upstream as of 12 November. Since then:
 | 30 | periodic keys under deletion: 88 families x 28 pointer rules gives null (0.0346) against a practical bar of 0.0466 |
 | 31 | Lean: IoC invariance under alphabet relabelling, and the combiner constant cancels - so a sweep over it is a redundancy, measured as 2,879,992 grid cells with zero difference and three controls firing |
 | 32 | Lean: the OTP-class statement as a bijection (`enc q p k = c <-> k = (c + q - p) mod q`), no Mathlib needed |
-| 33 | `V-TWOLAYER` is a per-segment Caesar ambiguity; at Q2 = 0.186 it is unreadable even with the key and the pointer trajectory, so its own fitted rate rules it out |
+| 33 | `V-TWOLAYER` is a per-segment Caesar ambiguity; with the key and the pointer trajectory handed over it reads 0.772 of runes (the row as first written said "unreadable", which lane 54 corrected: it is readable, and 0.772 was that lane's decoder, not a ceiling) |
 | 34-35 | a decoder whose objective is a shift-invariant difference chain recovers strict-filter keyskip at **0.907** at full corpus length and gives the first **powered** null for `V-TWOLAYER` at any rate: z = +113 (keyskip), +115 (Q2 = 0.02), +117 (0.05), +59 (0.186); corpus best z = +1.51 |
 | 36 | seed space of `drand48`, `java.util.Random`, MT19937 `init_genrand`, CPython - 16.65 M streams, B = 24.0, longest run 7 against a bar of 10; and the generator-as-keystream hypothesis null at max z = +3.04 with 133 sigma of power |
 | 37 | register: the difference-chain instrument ranks the correct key +25.8 sigma above false keys on Welsh and +28.2 sigma on Latin, where the quadgram scorer has power 0.00 and 0.33; corpus null in all four registers |
+| 50 | the C17 readability denominator on **one** ruler (order-2 difference chain, 200k English, seed 7; four random-key nulls per construction in the same process): keyskip 0.998, silent 0.919, deletion 0.837, two-layer 0.079 — and the last row is the decoder, not the corpus (see 54). Power 39 / 16 / 21 sigma; the four nulls sit at one level, −4.08 to −4.46 nats per rune |
+| 51 | T7 split into count dispersion and gap autocorrelation: counts at the null (+0.53 over the 55 segments, +0.90 over 13 bins of 1000 — the bin counts that were read as a "fourfold rate contrast" are a chi2 of 15.7 on 12 df, p about 0.20), autocorrelation +0.3800 at z **+4.38**. A per-segment rate fitted to the dispersion (tau 0.5..3.0) inflates it from 54 to 210 and leaves ac1 in +0.025..+0.089: the rate is not the mechanism |
+| 52 | T7's shape is a clustering of long gaps, not a variation of the rate; two to five low-rate episodes of ~1000 runes (parameters read off the clusters, not fitted) reproduce the dispersion (−0.2 to −0.9 sigma) and the doublet count (87.5..91.9 against 86) and halve the autocorrelation excess to +1.8..+2.4 sigma. The clusters are **not page-aligned**: 20 boundaries inside 4580 runes against 19.1 +- 1.4 |
+| 53 | T7's own power: 80 % power to identify the episode model needs 52 000 to 104 000 runes (0.10 / 0.40 / 0.75 / 0.88 at 13k / 26k / 52k / 104k). T7 can reject uniformity on this corpus and cannot identify its mechanism — the finish line is stated in runes |
+| 54 | `V-TWOLAYER` corrected: `lane_twolayer_markov.decode` could not skip (the hard filter condition collapsed to `eq` against a base mask of `~eq`, so every `k > 0` transition scored −inf; measured 0.629 recovery with `supp = 0` and 0.121 with `supp = 0.83`, drift frozen at 1 against 10 true skips). With a working skip branch and an exact Viterbi over (drift, last skip, s_{i−1}, s_i) on a plaintext trigram, 240 runes read **0.819** and the shift trajectory is recovered at the same rate |
+| 55 | order 1 against order 2 on the same search: a corrected bigram reads 0.644 at 240 runes, the trigram 0.819 — most of lane 48's deficit was the dead skip branch, not the language model. Corpus row re-measured: readability 0.896, null −3.443 +- 0.077, plant at **+11.4 sigma**, best null draw +1.44 sigma |
