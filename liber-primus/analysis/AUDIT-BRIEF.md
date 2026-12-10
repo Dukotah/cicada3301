@@ -230,6 +230,7 @@ All rows below are **exact** decodes of the whole block with a skip-aware Viterb
 | ciphertext autokey / difference streams, lags 1–8, 13, 29, three orders, page-local resets, previous-page-ciphertext key, 29 plaintext-feedback seeds | 73 | deterministic | ≤ −7.46 |
 | **pgf default seeds** (`\time × \year`, 2010–2015) × 8 variants | **69,016 screens**, then 262-rune and full-book | plant −4.350, **0 false cells above it** | −7.29 |
 | start axis (page heads) × 8 variants × 5 families | 2,160 cells | plant −4.350, 0 above | −7.09 |
+| **language-free adjudicator** (IoC of the best path), ladders 0–250 + index + 2 hashes + 8,627 pgf seeds, sign ± × plain/reflected | **36,528 cells** | relabelled plant 1.751 = plain plant; null max 1.365 | 30 cells above, all pgf, **all dead at −7.21…−7.28 on the full book** |
 
 **Free pruner (adds no decodes).** Since `C = P + K`, a keystream whose own symbol distribution is far
 from uniform forces the ciphertext monogram away from uniform, and the ciphertext's is 26.4 on 28 df.
@@ -261,12 +262,19 @@ screens never claim recovery; they claim that nothing reaches the plant's level.
 
 ## 7. What is NOT closed (honest list)
 
-1. **Plaintext numbering.** My scorer assumes Gematria-order numbering of plaintext symbols. If the
-   author numbered letters differently, a *correct* key would score as noise in every decode above.
-   This is the most dangerous remaining premise, because it can invalidate a positive result without
-   any error in the search. A language-free adjudicator (index-of-coincidence of the best path) is the
-   fix; the rig's proof-of-concept recovers 480/480 plants at L = 120 across relabellings, +7 constant
-   and Beaufort, but no full sweep has been run through it.
+1. ~~**Plaintext numbering.**~~ **Closed for the swept families (lane 18, `analysis/blind_screen.py`).**
+   All results above are scored by English quadgrams and were therefore conditional on Gematria-order
+   numbering of the plaintext. A language-free adjudicator that scores the best decoded path by index
+   of coincidence — invariant under any permutation of the plaintext alphabet — was validated first:
+   a plain plant scores 1.751, a **relabelled** plant scores the *bit-identical* 1.751, Beaufort 1.759,
+   combiner constant +7 1.751, reflected ciphertext 1.751, against a 400-key null maximum of 1.332.
+   The target was then swept through it: **36,528 cells** (ladders at offsets 0–250, index ladder, two
+   SHA-256 counters, the whole 8,627-seed pgf space; sign ± and plain/reflected). 30 cells crossed the
+   2,000-key null maximum (1.365), all pgf, the largest 1.515 against a plant level of 1.751; **all
+   five largest hits decode at −7.210 … −7.278 on the whole book**, i.e. they are not keys, and the
+   excess tail is explained by the screen taking a maximum over legal paths (pgf streams admit 85
+   legal paths versus 63 for uniform keys). **So the number of a symbol does not hide the message in
+   this coverage** — the premise remains open only for numbering *plus* a generator nobody has named.
 2. **randomtex default seeds** = **3,214,080** (`((time·388 + year)·31 + day)·97 + month`, plus three
    discarded warm-up draws), declared enumerable in `round19/G4/PREREG.md` and, per the audit, never
    run with power. Sized here; **not yet swept** (≈4 h at 4 variants on a 120-rune screen).

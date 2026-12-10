@@ -524,3 +524,50 @@ Since the output period divides the state period, a period above 798,800 rules o
 The practical consequence: one pass at 343,896 phases covers about 40 % of the ILP32 cycle, and the
 "one morning closes it" plan should be re-priced before anyone spends it. (This is a bound on the
 repo's implementation of the generator, which is the code any sweep would use.)
+
+## Lane 18 — the plaintext-numbering premise, closed with a language-free adjudicator
+
+This was the most dangerous open premise, and it is the one that could have invalidated every null in
+this file. All of them are scored by English quadgram log-probability, so all of them are conditional
+on the author numbering plaintext symbols in **Gematria order**. `R44-A0-UNREPRESENTED-PREMISES` lists
+it as premise 7: "any relabelling of the plaintext is noise to a language model".
+
+`analysis/blind_screen.py` is an adjudicator that cannot see numbering at all. A relabelling permutes
+the plaintext alphabet, so it leaves the index of coincidence unchanged — `IoC(relabel(P)) = IoC(P)`
+exactly. IoC is not a sum of per-rune terms, so it cannot drive the Viterbi; instead the screen
+enumerates the legal skip paths (a skip at `(i, j)` is legal only if
+`(C[i] − K[j+2] + K[j]) mod 29 == C[i−1]`, the rule `dpdecode.py` uses and which reproduces the
+encoder at 0.9994), decodes each path, and takes the maximum `IoC × 29`.
+
+Validation, in the order the doctrine requires — every plant must beat the null maximum:
+
+| case | max IoC × 29 | verdict |
+|---|---|---|
+| null, 400 wrong keys | mean 1.094, sd 0.068, **max 1.332** | – |
+| plant, plain English | **1.751** | pass |
+| plant, **plaintext relabelled** (a random permutation of the alphabet) | **1.751** — *bit-identical*, as it must be | pass |
+| plant, Beaufort combiner | 1.759 | pass |
+| plant, combiner constant +7 | 1.751 | pass |
+| plant, reflected ciphertext | 1.751 | pass |
+
+So a correct key is visible to this screen under **any** relabelling, **any** combiner constant,
+Beaufort and Atbash, all at once — the set of premises that defeated the rig's own instrument.
+
+**Target.** Null recalibrated on 2,000 wrong keys (mean 1.097, sd 0.067, p99 1.275, max 1.365), then
+**36,528 cells**: prime and φ(prime) ladders at offsets 0–250, the index ladder, two SHA-256 counters,
+and the whole pgf default seed space (8,627), each under sign ± and plain/reflected ciphertext.
+
+**30 cells exceeded the null maximum**, all in the pgf family, the largest at seed 1,300,398 with
+1.515 against a plant level of 1.751. Two further measurements dispose of them:
+
+* **full-book decode of the five largest hits**: −7.210 … −7.278, i.e. noise. They are not keys.
+* **the mechanism of the tail**: this screen takes a maximum over legal paths, so its tail depends on
+  how many paths a stream admits. pgf streams admit **85** legal paths at the final layer on average
+  versus **63** for uniform keys (hits 93, non-hits 85). A fatter tail against an *iid* null is
+  therefore expected for this family, which is why 30 cells rather than ~1 cross the line; a matched
+  null of 2,000 pgf keys had max 1.365 with none above, and the rate comparison at that null size
+  cannot resolve 8.7 × 10⁻⁴ from zero.
+
+**Result:** no key in this coverage produces a plaintext with English symbol statistics, under any
+numbering of the plaintext alphabet, any combiner constant, Beaufort, or a reflected ciphertext. The
+premise that could have poisoned every earlier null is now measured rather than assumed.
