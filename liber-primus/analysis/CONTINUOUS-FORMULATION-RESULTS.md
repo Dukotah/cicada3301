@@ -1039,3 +1039,59 @@ silent for the others.
 has no power there, which is the opposite of a result. Making it powered needs a statistic that
 survives decimation (a decorrelated-lag coincidence, or the drift decoder of lane 25 applied to
 period detection), and that is where the next work goes.
+
+---
+
+## Lane 30 — periodic keys under deletion, where the lag test has no power
+
+Lane 29 measured the hole: a period-8 key under V-DELETE reads z = +2.45 against a bar of 3.66,
+so "no periodic key" was a keyskip statement. The fix is not a better lag test — deletion
+destroys the alignment any lag test needs — but the zero-freedom decoder of lane 25, whose
+statistic is the coincidence of the **recovered visible text**: if the key is periodic and the
+deletion rule is right, the plaintext comes back and its IoC is ~0.059 instead of 1/29.
+
+Lane 25 swept 39 key families, none periodic beyond period 1. This lane adds **88 periodic
+families** (periods 2…60, plus every multiple of 8 and 13 up to 200) against pointer-only
+deletion rules.
+
+**Two instrument defects were caught by controls before any reading, and both matter.**
+
+**(a) Value-dependent decimation repairs a wrong period.** With the full 86-rule set, a plant
+built on a period-7 key scored **0.0588** — the same as the true period-8 key — because a rule
+that reads the key *value* (`k%m==r`) can decimate a wrong periodic key into a near-constant
+stream, and a constant stream hands the plaintext back. Restricting to rules that read only the
+**key pointer** (`j%m==r`) fixes it: wrong period 0.0375–0.0378, true period 0.0588.
+
+| plant (`j%5==2`, |C| = 1200) | best IoC | via |
+|---|---|---|
+| true period 8 | **0.0588** | true rule, rank 1 |
+| wrong period 7 | **0.0378** | a different rule |
+
+**(b) A sigma bar is degenerate for a uniform-multinomial null.** Under random keys the decoded
+text is uniform-multinomial, and for a uniform multinomial Σc² is nearly deterministic: the
+measured sd of IoC is **2.5·10⁻⁵**, seventeen times smaller than the binomial estimate
+(4.3·10⁻⁴). The first run therefore printed "HIT: 0.0346 vs 0.0345, +4.2σ" — a rounding wobble
+promoted to a discovery by a degenerate variance. The bar is now a **practical midpoint** fixed
+by the validated plant and the uniform value: (0.0588 + 0.0345)/2 = **0.0466**.
+
+**Result** — LP2, whole book, 12 956 runes, 88 periodic families × 28 pointer rules:
+
+| arm | best IoC |
+|---|---|
+| all 88 periodic families | **0.0346** (period 40, `j%4==3`) |
+| null, 40 random keys × 28 rules | mean 0.0345, max 0.0345 |
+| practical bar | **0.0466** |
+
+**Verdict: null.** No periodic key of period 2…200 under pointer-driven deletion. This is the
+powered form of lane 10's claim, and it closes the hole lane 29 opened — with the caveat that it
+is powered for *this* deletion mechanism (pointer-driven) and *this* statistic (visible-text
+coincidence), not for iid-coin deletion, which lane 25 measured to be unidentifiable here at all.
+
+**What this does not prove.**
+
+1. Only pointer-driven deletion rules; value-driven rules are excluded because they are degenerate
+   with periodic keys (measured above), not because they are unlikely.
+2. Only constant-amplitude periodic keys. A periodic key that also jumps (V-TWOLAYER, C13) is a
+   different object and is still uncovered.
+3. The bar is practical, not calibrated: it assumes a hit would look like the plant. A periodic
+   key on a non-English plaintext would land between the bar and the null and be missed.
