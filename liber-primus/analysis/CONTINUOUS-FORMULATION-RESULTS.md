@@ -1719,3 +1719,94 @@ this lane stops.
 **What this does not prove.** Nothing about LP2: the corpus run is not attempted here because the
 statistic that licenses it (recovery) is unavailable without a plant, and the degenerate z would
 have produced a fake z of ±10⁴ on any ladder. V-DELETE has the same gap problem and the same fix.
+
+## Lane 41-42 — why the V-SILENT decoder was blind, and the fix: 0.32 -> 0.91
+
+Lane 40 ended with a named fix: replace the flat gap penalty with `P(p_i | p_{i-1}, s invisible)`.
+Lane 41 implemented that and it *made things worse* (0.066 against 0.323), which turned out to be the
+most useful result of the pair, because it exposed two errors and one property of the statistic.
+
+**Error 1: the modulus.** The plaintext alphabet of V-SILENT is 0..29 — 29 runes plus a word space at
+29 — and lane 40 took differences mod 29. That sends the word space to 0, where it collides with the
+rune that already has index 0, and one position in five is a word space. The true drift path, scored
+under that objective, came out at -3.31 nats per printed rune, which is what a *random* path scores
+(log(1/29) = -3.37): the correct answer was being scored as noise. Differences must be mod 30.
+
+**Error 2: `p_{i-1}` is not free.** In a drift DP the previous plaintext symbol is determined by the
+previous drift, `p_{i-1} = (C[i-1] - K[i-1+sk]) mod 36`. An intermediate version of lane 42 maximised
+over it at each step anyway, which over-counts and let a *wrong* path score -2.02 nats per rune,
+better than the bigram entropy of English at -2.53. That impossibility is how the bug was caught; a
+decoder that beats its own model's entropy is not decoding, it is gambling.
+
+**The property of the statistic, which is the finding.** Measured on the same 80k-rune spaced English
+stream (`lane_silent_dp3._train`):
+
+| statistic | entropy (nats) | information over uniform (3.401) |
+|---|---|---|
+| `H(D_1)`, the marginal difference `(p_i - p_{i-1}) mod 30` | **3.334** | **0.067** |
+| `H(p_i \| p_{i-1})`, the letter bigram | **2.529** | **0.87** |
+
+and the mean log-probability of the difference chain *conditioned on the previous differences* is
+-3.098 at order 1, -2.414 at order 2, -1.856 at order 3. The **unconditioned** difference of English
+runes is almost uniform — 0.097 bits per position, thirteen times less than the letter bigram. Any
+decoder that scores `log D_1` is therefore not weak, it is blind, and it lands wherever its gap prior
+points. This is exactly why lane 35's keyskip decoder (order-2 difference chain) reached 0.90 and lane
+40's V-SILENT decoder (order-1) reached 0.32. It is also a warning that applies outside this lane:
+upstream's diff-chain scorers inherit the same blind statistic unless they condition.
+
+**The model that works** (`lane_vsilent_markov.py`) is a plaintext Markov chain, not a difference law.
+With `T` the 30x30 bigram of the spaced stream and `q` the probability that a position is invisible:
+
+    term(s, p_{i-1} -> p_i) = log (T^{s+1})[p_{i-1}][p_i] + sum over the s hidden positions of log q
+
+`T^{s+1}` is the **exact** marginal of a Markov chain over the s hidden steps, so nothing is fitted and
+no penalty is invented. `q` is not flat either: at a hidden position the key symbol `K[j']` is known to
+the decoder, and the probability that the position is invisible depends on it strongly,
+
+    q(K) = sum over plaintext p of P_english(p) * [ (p + K) mod 36 >= 29 ]
+
+which runs from **0.0208** at K = 35 to **0.3574** at K = 6, mean exactly 7/36 = 0.1944. The residual
+information in `T^{s+1}` stays useful at every gap size: `H(T^k)` weighted is 2.529, 2.827, 2.842,
+2.843 nats for k = 1, 2, 3, 7, all below the uniform 3.401.
+
+**Recovery.**
+
+| plant | printed | objective | text recovery | drift-state recovery |
+|---|---|---|---|---|
+| 600 | 481 | lane 40, flat -5 | 0.323 | — |
+| 600 | 481 | lane 42, flat q | 0.869 | 0.857 |
+| 600 | 481 | lane 42, q(K) | **0.884** | 0.873 |
+| 600 | 483 | lane 42, q(K) | **0.903** | 0.896 |
+| 600 | 474 | lane 42, q(K) | 0.888 | 0.880 |
+| 2000 | 1611 | lane 42, q(K) | 0.885 | 0.880 |
+| **12 956** | **10 435** | lane 42, q(K) | **0.907** | **0.900** |
+
+Chance is 1/30 = 0.033. The decoder is stable across two decades of length, which is the property a
+corpus run needs.
+
+**The corpus test, first time with a language model.** Ten key ladders (the SW families used in lanes
+30-35) against a null of random keys decoded by the same DP, statistic = the order-2 bigram score of
+the recovered plaintext plus the model score itself:
+
+- **POWER**: a corpus-length plant with a random key recovers 0.907 of the plaintext, model score
+  **-30 667** (-2.94 per printed rune).
+- **NULL** (4 random keys): model score **-51 094 +- 37**, bigram -4.067 +- 0.006. The plant sits
+  550 null-sd above the null, so the statistic is powered by three orders of magnitude more than the
+  bar it has to clear.
+- **CONTROL**, the all-zero key: model z = -278.07, bigram z = -21.38. The instrument punishes a
+  degenerate key instead of rewarding it.
+- **LADDERS**: best bigram z = +2.11 (prime family), model z ranging +9.60 to -11.37 with **inconsistent
+  signs**; nothing is within 500 null-sd of the plant level. The `index` ladder has no feasible
+  alignment at all (every drift state is masked out).
+
+**Verdict.** V-SILENT is readable at 0.907 and LP2 is **null** under it for the ten SW ladders. This
+retires the "nobody decodes V-SILENT with a language model" condition from lane 39's discussion: the
+construction now has a powered, validated, first-string decoder and a measured negative.
+
+**What is still approximate, stated rather than hidden.** The hidden-position *filter* is enforced only
+through the per-key prior `q(K)`, not as a hard constraint on each hidden plaintext; the correct term
+would restrict each hidden `p'` to `{p : (p + K[j']) mod 36 >= 29}` before marginalising. That leaves a
+residual margin: on the plants above the decoded path still scores about 0.08 nats per rune *above* the
+true path, so the true path is not the MAP path under this model, and 0.907 rather than 1.000 is where
+that shows up. Making the filter hard needs the alignment DP over the key stream rather than the
+printed stream, which is the next lane if this construction ever becomes live again.
