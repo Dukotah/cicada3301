@@ -258,3 +258,30 @@ no global periodic key (block-level spectrum, family-wise p 0.102). What survive
 non-periodic stream (ladder/PRNG/hash family — the closed lanes) or a genuine per-page one-time pad,
 which no amount of ciphertext analysis can break; or a construction outside the additive model
 altogether.
+
+### Lane 10, corollary — the doublet deficit is local, and that discriminates two rival explanations
+
+Pooling the same spectrum over lags 2–200 gives **1,504,173 comparisons**:
+
+| quantity | value |
+|---|---|
+| coincidence rate, lags 2–200 | **0.03425** vs uniform 0.03448 → **z = −1.59** |
+| mean of the 199 per-lag z | −0.112, sd 0.942 (a textbook null) |
+| lags below 1/29 | 111 of 199 |
+| lag 1 | **0.00667**, z −17.32 |
+| lag 1 / lag 2 ratio | **0.197** ≈ 1/5.1 |
+
+So the entire coincidence spectrum deviates from a uniform stream in exactly one place: adjacent
+runes, by a factor of five. Nothing else, at 1.5 million comparisons.
+
+That settles a dispute the rig never posed. A **randomising or homophonic substitution** — the other
+obvious way to get a flat IoC together with rare doublets — predicts `rate(d) = coincidence/h` at
+*every* lag, because it scales the repeat probability uniformly; it would need lag 1 to sit at the
+same level as lag 2. It does not: it sits five times lower. A **local anti-adjacent-repeat rule**
+predicts precisely what is observed, suppressed lag 1 and an unperturbed spectrum elsewhere.
+
+The same number is a key-free calibration of that rule's strength: with a uniform keystream the
+would-be doublet rate is 1/29, so the residual implies a suppression probability of
+`1 − 0.00667/0.03448 = **0.807 ± 0.047**`, against the `0.83` the rig hard-codes in `enc_book`. The
+rig's constant is independently confirmed here without any key, and the filter is the corpus's only
+non-uniformity.
