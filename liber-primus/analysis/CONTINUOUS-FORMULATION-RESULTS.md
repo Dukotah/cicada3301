@@ -3177,3 +3177,30 @@ distribution of the line-initial symbols in a way a per-symbol z can see: a mess
 the line initials would be visible only as *sequence*, and the natural test for that is whether the line
 initials read as text, which is a language test rather than a distribution test.  That is q19, and it is
 cheap: the 594-letter string is extracted by this script already.
+
+## Lane 69 — q19: the acrostic is not there, at 47–103 σ of instrument power
+
+Lane 68 could not test an acrostic, because an acrostic is a sequence and a per-symbol z tests a
+distribution.  So the line initials (594 runes) and the word initials (3,316 runes) are now scored as texts
+with the project's own quadgram model, in the project's transliteration, against shuffles of their own
+multiset — a shuffle preserves the marginal exactly, so order is the only thing being tested.
+
+| reading | n | score/quadgram | shuffle null | z | plant (English, same length) |
+|---|---|---|---|---|---|
+| line initials | 594 | −7.5583 | −7.5018 ± 0.0697 | **−0.81** | −4.2136 = **+47.2 σ** |
+| word initials | 3,316 | −7.4713 | −7.4857 ± 0.0310 | **+0.47** | −4.2847 = **+103.4 σ** |
+
+The plant separates at both lengths by 47 and 103 sigma, so the instrument is not the limiting factor: an
+English message of 594 letters would have been unmissable, and a 3,316-letter one would have been
+overwhelming.  Both readings sit inside the shuffle band, the line-initial one slightly *below* it.  The
+594-rune sequence starts ᛋᚩᛈᛋᚫᛡᛖᛒᛟᛝᛇᛏᚪᛡᛗᛚᚢᛈᛁᛞᛗ…, which is what a transcription of runic text at
+line starts looks like and not what a message looks like.
+
+**What this closes.**  The first-rune-of-line acrostic, on this transcription, with an English plaintext.
+Together with lane 68 that is the whole of the C-02 lane: a forcing would have to show up either as a
+distribution shift (it does not clear 203 cells) or as a sequence (it reads as noise at 47 σ of power).
+
+**What it does not close.**  An acrostic in a language other than English — my model is English-only, which
+lane 37 already established as the register condition on every one of my negatives; an acrostic taken from a
+different position class than the two tested (line *last* was measured in lane 68 as a distribution, not as
+a sequence); and a message spelled by *page* initials, which is 55 letters and cannot be tested at all.
