@@ -385,3 +385,71 @@ Two consequences for reading every null in this file:
    propagates no further, so even a few percent of transcription error could not hide a correct
    decode — it would sit at "nearly English", not in the noise band. A null at −7.2 is therefore not
    something transcription noise can produce.
+
+## Lane 15 — the combiner premises the audit lists as unrepresented, closed for these families
+
+`R44-A0-UNREPRESENTED-PREMISES` (upstream LEDGER, round 44, **open**) records that the rig's own
+instrument hands a *correct* key a noise score under five premises, naming `C = P + K + 1`, Beaufort
+and Atbash-then-add. Every null the rig produced under those premises is void, and the gap is partly
+mine: `dpdecode.inv_inner` implements the standard combiner and a reflection applied *after*
+decryption, never a reflected ciphertext.
+
+Combiners, and how each is reached: `p = c − K` (standard), `p = atbash(c) + K` (atbash-then-add),
+`p = K − c` (Beaufort = atbash-then-add plus a constant). A constant combiner offset `m` is absorbed
+by shifting the keystream, `p = c − (K + m)`, so the axes are reflected ciphertext × m ∈ 0..28 × sign.
+`analysis/lane_premises.py`.
+
+Controls, required and passed: every combiner is plant-and-recovered end to end through the same
+reflection mapping — reflected × m ∈ {0, 1, 13, 28}, recovery **1.0000** for both test generators.
+
+| sweep | cells | result |
+|---|---|---|
+| both reflections at m = 0, five families (prime, φ(prime), index, SHA-256 of two seeds), both signs | 20 | −7.172 … −7.252 |
+| **full m = 1..28** × both reflections × both signs, prime ladder and φ(prime) ladder | 224 | best **−7.200** |
+
+244 decodes, all in the noise band, against −4.36 for a correct key. So for these families the premise
+gap the audit names is closed: Beaufort, Atbash-then-add and every combiner constant are excluded, not
+merely untested.
+
+## Lane 16 — the pgf default-seed space (8,627 seeds), swept at measured power
+
+The same audit, section 2 item 4: *"TeX default seeds. pgf's `\time x \year` gives 8,627 seeds; the
+only run is a pilot marked `interpretable: false`."* That number is exact and reproducible:
+`gen_tex.pgf_default_seeds()` = `{t·y : y ∈ 2010..2015, t ∈ 0..1439}` = **8,627** seeds, with pgf's
+Lehmer generator reimplemented element-for-element against real TeX output in `round19/G4`.
+
+`analysis/lane_tex_seeds.py`, staged, because 8,627 seeds × 8 variants to full book length is four
+days of decoding:
+
+| stage | segment | cells | result |
+|---|---|---|---|
+| 1 screen | first 120 runes | 8,627 × 8 = **69,016** | best false key **−6.299** |
+| 2 | first 262 runes, top 200 | 200 | best **−6.783** |
+| 3 | whole book, top 12 | 12 | −7.213 … −7.284 |
+
+**Screen power, measured inside the same sweep:** a planted pgf key (seed `2013·613`, sign +1, no
+atbash, forward) scores **−4.350** on the 120-rune head, and **0 of 69,016 false keys reach it**. A
+correct key therefore cannot hide in this space at stage 1, so the null is evidence rather than
+absence.
+
+## Note — the p28/p42 anomaly is diffuse and value-concentrated, not a repeated passage
+
+`R44-A0-FRESH-EYES-AUDIT` 1.5 reports that pages 28 and 42 are related position by position
+(`D = p28 − p42`: chi2 **74.1** on 28 df, p 4.8e-6, top of 1,326 aligned pairs). Replicated exactly
+here, and the counterpart is placed in the full pair distribution: **2.65** normalised, next pair 2.12,
+median 0.97, mean 1.00 over 1,326 pairs — a ~0.6 % family-wise event.
+
+Two things the audit did not report, both cheap and both narrowing:
+
+* **It is not a repeated block.** The longest common substring between the two pages is **3 runes**,
+  the same as for control pairs (2–3); the 21 coincident positions are all singletons. So there is no
+  copied passage to serve as a crib.
+* **It is not layout.** The excess is concentrated by *value of D*, not by position: F contributes
+  14.8 of the 74.1, then D 8.2, C 6.4, O 4.9, Y 3.5, TH 3.5, with the tails depleted (AE 3, L 4, B 4,
+  S 4 against 9.28 expected). F runes sit next to a `/` mark at 4.9 % forward and 3.9 % backward,
+  against a 4.6 % baseline, so F is not a line-break artefact — the 458 F runes and the "458 of 604
+  mid-word line breaks" in `round10b/PA-2/CENSUS.md` are numerically equal by coincidence.
+
+What remains is a monogram skew in the *difference* of two pages: an unexplained ~0.6 % event whose
+obvious explanations (same key with two English plaintexts; a shared passage; a marker layout) are
+each now excluded by a specific measurement.
