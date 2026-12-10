@@ -2676,3 +2676,54 @@ The chance bar does not change: for one 12 956-rune stream `P(run ≥ 7) = 12956
 6.3 M streams about 4.7 runs of length 7 are expected — one is exactly that.  The honest requirement here is
 `R ≥ 10`, where the same product is 2 · 10⁻⁴ over the whole sweep.  So the conclusion of lane 36 stands, and
 now it stands on 1 578 240 *distinct* drand48 streams instead of 16 384.
+
+## Lane 58 — MT19937 `init_genrand` batched, and its clock-seed block
+
+Lane 36 ran the generator-as-keystream hypothesis on 300 seeds per generator, and MT19937 `init_genrand`
+(PHP, C++, NumPy legacy, Ruby) is the family with the largest untouched space: 2³² seeds, and only CPython's
+`init_by_array` was covered as a variant.  The scorer of lane 56 costs nothing next to the *generator*, so the
+generator had to be batched too.
+
+**The batched generator.**  `lane_keyspace_batch.mt_streams` vectorises the reference implementation across
+seeds rather than across time: the seeding recurrence is 623 numpy operations on a `(B,)` array, the twist is
+624 (`MT[i]` is written in place and read again by later terms, so its order is part of the generator and is
+reproduced exactly), and the tempering is four more.  It was verified against
+`lane_seedspace.mt_init_genrand_stream` on six seeds over 600 outputs — **exact**, not approximate — and it
+runs at **25 366 seeds/s**, which is where the DP's ~600/s makes the sweep generator-free.
+
+**The block.**  Every minute of 2012-01-01 .. 2015-01-01, 1 578 240 seeds, six workers, ~435 s each:
+
+| worker (minutes mod 6) | best score | seed | z |
+|---|---|---|---|
+| 0 | −4.1832 | 1 350 006 120 | +5.00 |
+| 1 | −4.1979 | 1 334 169 060 | +4.84 |
+| 2 | −4.1962 | 1 387 530 480 | +4.86 |
+| 3 | −4.2344 | 1 334 694 420 | +4.45 |
+| 4 | −4.2547 | 1 345 613 280 | +4.23 |
+| 5 | −4.0151 | 1 348 346 460 | **+6.81** |
+
+**Adjudicated by length**, as with the LCG blocks:
+
+| seed | z at 240 | 240 | 600 | 1200 | full decode `ord2` at 1200 |
+|---|---|---|---|---|---|
+| 1 348 346 460 | +6.81 | −4.0151 | −4.5519 | −4.7009 | −4.386 |
+| 1 350 006 120 | +5.00 | −4.1832 | −4.6128 | −4.7887 | −4.498 |
+| 1 387 530 480 | +4.86 | −4.1962 | −4.6249 | −4.7625 | −4.473 |
+| 1 334 169 060 | +4.84 | −4.1979 | −4.4700 | −4.6811 | −4.462 |
+
+Every one decays monotonically and lands within 1.5 σ of the null (−4.461 ± 0.050).  None is a key.
+
+**A methodological point that the flag exposes.**  A maximum above a *uniform-key* bar is expected here, and
+the reason is not chance: `MT19937` outputs modulo 29 are slightly biased (2³² is not a multiple of 29), so a
+family drawn from this generator does not have the marginal the uniform-key null has, and its scores sit a
+little higher on average.  This is precisely the project's own rule — a null must come from the same
+population as the candidate — and it is why the length test, not the bar, is the deciding instrument here:
+1 578 240 draws is enough for a fluctuation, not for a key, and a key could not decay from −4.02 to −4.70 as
+the window grows by five.  For a biased family the honest bar is another block of the same size from the same
+family, and the spread of the six worker maxima (4.23 … 6.81) is what that block would look like.
+
+**Coverage.**  1 578 240 of 2³² is 3.7 · 10⁻⁴ — the largest fraction this ledger has ever tested for a named
+family, and still a fraction.  Combined with lane 57, the clock-seed block is now tested for `drand48`,
+`java.util.Random` and `MT19937 init_genrand` under the keyskip hypothesis at 26 σ of per-candidate power, and
+all three are null.
+

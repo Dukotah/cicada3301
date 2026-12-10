@@ -153,11 +153,44 @@ def lcg_streams(seeds, n, java=False):
     return out
 
 
+M32 = np.uint32(0xFFFFFFFF)
+
+
+def mt_streams(seeds, n):
+    """MT19937 with `init_genrand`, batched over seeds — PHP, C++, NumPy legacy, Ruby.
+
+    Nothing here is approximate: the seeding recurrence, the in-place twist (which reads entries it has
+    already overwritten, so the order is part of the generator) and the tempering are the reference
+    implementations of `lane_seedspace.mt_init_genrand_stream`, vectorised across seeds instead of across
+    time.  One twist yields 624 outputs, which covers the longest key this lane asks for.
+    """
+    if n > 624:
+        raise SystemExit("mt_streams covers one twist (624 outputs); ask for less")
+    B = len(seeds)
+    MT = np.zeros((B, 624), dtype=np.uint32)
+    MT[:, 0] = np.array([int(v) & 0xFFFFFFFF for v in seeds], dtype=np.uint32)
+    for i in range(1, 624):
+        prev = MT[:, i - 1]
+        MT[:, i] = np.uint32(1812433253) * (prev ^ (prev >> np.uint32(30))) + np.uint32(i)
+    for i in range(624):
+        y = (MT[:, i] & np.uint32(0x80000000)) | (MT[:, (i + 1) % 624] & np.uint32(0x7FFFFFFF))
+        val = MT[:, (i + 397) % 624] ^ (y >> np.uint32(1))
+        MT[:, i] = val ^ np.where((y & np.uint32(1)) != 0, np.uint32(2567483615), np.uint32(0))
+    y = MT.copy()
+    y ^= y >> np.uint32(11)
+    y ^= (y << np.uint32(7)) & np.uint32(2636928640)
+    y ^= (y << np.uint32(15)) & np.uint32(4022730752)
+    y ^= y >> np.uint32(18)
+    return (y[:, :n] % np.uint32(N)).astype(np.int64)
+
+
 def gen_streams(name, seeds, n):
     if name == "drand48":
         return lcg_streams(seeds, n, java=False)
     if name == "java_util_Random":
         return lcg_streams(seeds, n, java=True)
+    if name == "mt_init_genrand":
+        return mt_streams(seeds, n)
     fn = SS.GENS[name]
     return np.array([fn(int(s), n) for s in seeds], dtype=np.int64)
 
