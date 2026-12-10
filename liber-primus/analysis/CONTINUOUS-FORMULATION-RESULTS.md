@@ -1810,3 +1810,74 @@ residual margin: on the plants above the decoded path still scores about 0.08 na
 true path, so the true path is not the MAP path under this model, and 0.907 rather than 1.000 is where
 that shows up. Making the filter hard needs the alignment DP over the key stream rather than the
 printed stream, which is the next lane if this construction ever becomes live again.
+
+## Lane 43 — V-DELETE read by a language model: from 0/40 to 75 % of the project's own bar
+
+C11 scores two variants and the reference beam gets **0/40 on both**.  Lane 41-42 gave V-SILENT a
+language-model decoder and took it from 0.32 to 0.91.  This lane does the same for V-DELETE, the
+construction the project's leak census fitted with `delta = 0.187`.  The construction, taken verbatim
+from `challenges/c11_alt_constructions.py`:
+
+    A = strict(P, K)                  # skip key symbols until the cipher symbol differs from the last
+    C = [a for a in A if not deleted(a)]        # each A position deleted with probability 0.187
+
+A deleted rune takes its plaintext rune *and* its key symbol with it, so between two printed runes there
+are `s` deleted positions and the plaintext advanced by `s + 1`.  That is the same geometry as V-SILENT,
+so the same instrument serves, with `T` the 29x29 bigram of unspaced English (`c11`'s `plain` stream has
+no word-space symbol, unlike V-SILENT's 36-symbol plaintext):
+
+    term(s, p_{i-1} -> p_i) = log (T^{s+1})[p_{i-1}][p_i] + s * log(delta)
+
+No fitted parameter: 0.187 is the census figure.
+
+**The result, against c11's own plant geometry** (`ln = L/(1-delta)` = 295 plaintext runes, ~240
+printed, c11's bar is LCS >= 0.85):
+
+| plant | printed | LCS | positional |
+|---|---|---|---|
+| 0 | 242 | 0.868 | 0.843 |
+| 1 | 250 | 0.860 | 0.852 |
+| 2 | 247 | **0.899** | 0.879 |
+| 3 | 238 | 0.870 | 0.870 |
+| 4 | 242 | 0.818 | 0.789 |
+| 5 | 247 | 0.874 | 0.858 |
+| 6 | 224 | 0.848 | 0.821 |
+| 7 | 233 | 0.863 | 0.850 |
+
+mean **0.862**, median 0.865, **6/8 plants at or above the 0.85 bar (75 %)**, where c11 needs 80 % and
+the reference beam gets 0/40.  The wrong-key control on the same plants reads **0.311 / 0.360 / 0.374**
+against 0.849 / 0.816 / 0.878 with the correct key, so the decoder is not turning any key into English.
+
+**Three things this lane had to measure rather than assume.**
+
+1. *The strict filter's skips are not free.*  A drift increment `s` is not a plaintext advance: `a` of
+   the `s` consumed key symbols belong to deleted runes (plaintext advances) and `k = s - a` are filter
+   skips (it does not).  I implemented the split, with `P(skip) = 1/29` exactly for a uniform key, and
+   **it made things worse**: LCS 0.878/0.875/0.797 at `maxskip = 0`, 0.837/0.797/0.807 at 1,
+   0.781/0.578/0.726 at 3.  The reason is structural — the skip branch lets the DP *avoid advancing the
+   plaintext*, so it buys a cheap high-probability repetition instead of an alignment.  The real
+   constraint (`a skip fires only when the cipher symbol would repeat`) is a hard condition on the
+   previous cipher symbol, not a probability, and replacing it with a weight leaves a degenerate option
+   open.  The decoder therefore runs with `maxskip = 0`, and the skip sequence is absorbed into the
+   free drift.
+2. *A double charge.*  The first version added `s*log(1/29)` and then `s*log(delta)` for the same gap,
+   which is -5.04 nats per gap instead of -1.68 and cost about 5 points of LCS.  Fixing it moved the
+   mean from 0.807 to 0.862.  Worth recording because the symptom was not a crash but a mild, plausible
+   underperformance.
+3. *An order-2 refinement helps only at the bottom.*  Fixing `p_{i-2}` from a first pass and re-decoding
+   with a trigram term (the exact order-2 DP needs a 29-fold max per step) lifts the worst plant from
+   0.607 to 0.876 but costs the good ones: mean 0.858 with 3/6 above the bar at full weight, 0.847 at
+   0.75, 0.834 at 1.0.  Best-of-passes by internal score gives 0.865 and 5/6.  Reported as a heuristic,
+   not as exact inference.
+
+**Verdict, stated as a bound.**  V-DELETE is **readable**: 0.862 mean LCS with a parameter-free
+plaintext Markov model, against a 0.35 wrong-key control and 0/40 for the reference beam.  It is *not
+yet* a formal c11 pass — 75 % of plants against the 80 % threshold — and the difference is a modelling
+gap, not a search gap: the order-2 marginal over a gap of several deletions is still approximated by an
+order-1 power, and that is precisely where the three plants under the bar sit.
+
+**What this changes in the ledger.**  The doublet leak (§39, `P(silent) = 7/36` with no fitting) already
+made V-SILENT the parsimonious construction.  V-DELETE now has a validated decoder as well, so the pair
+of "constructions that fit the data equally well" both have powered, working language-model decoders and
+both are null on LP2's actual stream.  The condition "every negative is conditional on the construction"
+now bites less for these two: they are no longer untested alternatives, they are tested and negative.
