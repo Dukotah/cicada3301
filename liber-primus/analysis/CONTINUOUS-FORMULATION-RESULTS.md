@@ -2988,3 +2988,55 @@ additive family — and a project that read it as "the words carry nothing, ther
 would be making the converse error the audit warns about.  The honest sentence: *printed groups under any
 construction that preserves symbol-level conditional structure are ruled out; printed groups under a
 key-additive construction with a flat pad are unaffected, and this test cannot see them by design.*
+
+## Lane 65 — q1: can the 17 rows be re-scored under the other constructions?  No — and only four of them ever decoded a key stream
+
+Lane 60 counted 17 negatives that say nothing about the transition model, and the obvious repair was to
+re-score their candidates under V-DELETE, V-SILENT and V-TWOLAYER.  That repair only works if a scorer
+built for one construction can *see* a plant made by another.  It cannot, and the number is small enough
+to state plainly.
+
+One plant per construction from the same key stream, scored by **the keyskip batched DP** — the
+instrument all those rows actually used — against 200 random keys at n = 240 and 150 at n = 600, with the
+drift window at its working value (S = 20) and tripled (S = 64) to separate "window too narrow" from
+"model wrong":
+
+| ciphertext from | printed runes | z, S=20 | z, S=64 | printed runes at n=600 | z, S=20 | z, S=64 |
+|---|---|---|---|---|---|---|
+| **keyskip** (control) | 240 | **+26.02** | +33.49 | 600 | **+48.15** | +48.60 |
+| V-DELETE | 194 | +2.58 | +2.00 | 491 | −0.30 | +2.43 |
+| V-SILENT | 180 | +0.64 | −0.52 | 462 | −0.03 | +0.69 |
+| V-TWOLAYER | 240 | −0.24 | +0.48 | 600 | +1.24 | −0.02 |
+
+The control fires at +26 and grows to +48 with length.  The other three never leave the noise band, and
+they do not grow: V-DELETE's +2.58 at n = 240 is −0.30/+2.43 at n = 600, exactly the signature of a
+statistic without a signal.  Tripling the drift window does not recover them either, and that matters:
+it means the blindness is in the **transition model**, not in the state space — no amount of widening
+repairs it.  So re-scoring a candidate under this instrument cannot re-adjudicate any of those rows in
+either direction, and a project that reported "re-scored under V-DELETE, still negative" would be
+reporting its own blindness as a result.
+
+**Correction to lane 60, my own.**  The census counted by whether a row *mentions* the transition model,
+which conflated two different things.  Read against the actual rows, the 17 split:
+
+| kind | rows | construction-conditional? |
+|---|---|---|
+| key-stream decode negatives (keyskip-scored) | **B-05, B-21, R16-PRNG** | yes — re-adjudication needs a per-construction instrument, not re-scoring |
+| feedback/autokey family (own instrument, not keyskip) | R12-C1 | yes in principle, but its re-opens condition is `k beyond the swept bound`, not the transition model |
+| reconstruction / transcription | A-02, A-05, B-23 | no — O/A/AE adjudication and separator counts have no cipher transition in them; their silence is correct |
+| source artifact, stego, external data | B-11, H-03, I-02, I-04, R20-N1, R22-D, R23-A2, R28-L5, R29-L1, R30-B1 | no — PDF/font hunt, onion cookies, forum, docket, illumination, acrostic, payload micro-structure, steghide, blob crypto: "transition model" is a category error for these |
+
+So the real count of rows blocked on the transition model is **three**, plus one belonging to a different
+instrument family.  The census's 17 was a count of silence, not of dependence, and it should not stand as
+written.
+
+**Where the four are re-adjudicated, then.**  By instruments built for the hypothesis, on the corpus, with
+their own plants — which is where this project already is: V-DELETE read by a Markov decoder gives a null
+with 1188 null-sd of power (lane 45), V-SILENT 40/40 on the C11 gate with a language model (lane 44),
+V-TWOLAYER readable at 0.82 after the bug fix (lane 54).  Those nulls carry the re-adjudication; the three
+ledger rows inherit them rather than being re-scored.
+
+One cross-reference worth the ink: **B-21's own `reopens_if` names PHP `mt_rand` as the highest-prior open
+generator**, and it is no longer open — lane 57 implemented `mt_rand(0, 28)` faithfully (31-bit draw,
+rejection limit 2³¹−8) and the clock block and contiguous block are nulls (lanes 57–58, 62, 66).  A gap the
+project explicitly named has been closed with a measurement rather than a verdict.
