@@ -2255,3 +2255,183 @@ arithmetic rather than analytic; it should not be read as the project having pro
 constructions, and that this book is two orders of magnitude below that point — which is why every
 structural statement in the ledger had to come from an exact constraint (the filter, the bijection) and
 never from a rate.  It says nothing about whether the constructions are distinguishable in principle.
+
+
+## Lane 50 — the C17 denominator on one instrument: four constructions, one ruler
+
+C17 asks for a number per construction — how much of a plant the committed decoders read — and C16 asks
+whether a negative survives more than one transition model.  Neither question can be answered with the
+numbers the earlier lanes produced, because they were taken with different rulers: the corpus null in lane
+47 was scored by an order-2 difference chain fitted on 200 000 runes, lane 45 used the same statistic fitted
+on 80 000, lane 41-42 scored V-SILENT through the 30-symbol clamp, and V-TWOLAYER had no corpus test at all.
+`lane_c17_denominator.py` re-measures all four in one protocol.
+
+    statistic   the order-2 Markov chain on the difference stream, fitted once on 200 000 runes of English
+                (seed 7), scored per rune — `lane_diffchain.fit_chain`
+    protocol    one plant of n runes with a random key decoded by that construction's committed decoder
+                (this is the readability denominator); a null of four random keys through the same decoder
+                on LP2's own stream at the same length; then the six key ladders of the earlier lanes.
+
+| construction | n | readability of the plant | plant score | null (random keys) | power | best ladder |
+|---|---|---|---|---|---|---|
+| KEYSKIP | 1200 | **0.998** | −2.515 | −4.461 ± 0.050 | **39.2 σ** | +1.19 squares |
+| V-SILENT | 1200 | **0.919** | −3.979 | −4.337 ± 0.023 | 15.6 σ | +2.20 fib |
+| V-DELETE | 1200 | **0.837** | −3.249 | −4.297 ± 0.050 | 21.1 σ | +1.30 prime |
+| V-TWOLAYER | 800 | **0.079** | −4.137 | −4.082 ± 0.072 | **−0.8 σ** | no key to try |
+
+Three things fall out that the scattered numbers were hiding.
+
+**The null is one level for all four constructions.**  −4.46, −4.34, −4.30, −4.08 nats per rune: LP2's
+stream, decoded by any of the four committed decoders with random keys, lands in the same place, and the
+differences between the rows are smaller than the gap between any row and the plant.  That is the
+construction-free part of the ledger's claim, and with one ruler it is now a comparison rather than four
+separate assertions.  The all-zero-key control is *below* the null in two rows (−3.08 σ for V-DELETE,
+−4.98 σ for V-SILENT): a degenerate key forces structure onto the stream and scores worse than chance.
+
+**Readability is not a constant of the construction, it is a function of the length.**  On this instrument
+KEYSKIP reads 0.988 at 240 and 0.998 at 1200 — flat.  The three constructions with a hidden state fall as
+the stream grows, because their state space grows with it and the language model runs out of information:
+
+| construction | n = 240 or 600 | n = 1200 or 800 |
+|---|---|---|
+| KEYSKIP | 0.988 (240) | 0.998 (1200) |
+| V-SILENT | 1.000 (600) | 0.919 (1200) |
+| V-DELETE | 0.86 (240, lane 44) | 0.837 (1200) |
+| V-TWOLAYER | 0.251 (240, lane 48) | **0.079 (800)** |
+
+So the C17 denominator has to be quoted as a triple — construction, length, decoder — and not as a single
+number per construction.  V-TWOLAYER at 800 runes is *below* its own null (power −0.8 σ): with the key in
+hand the committed decoder reads 7.9 % of the runes, which is what chance gives, so at that length the
+construction is unreadable in a way the 240-rune figure of 0.251 concealed.  This is the same fact lane 48
+computed from the other side: the shift trajectory carries 1.100 nats per rune and the bigram supplies 0.886,
+so the deficit accumulates and what was recoverable at 240 runes is gone by 800.
+
+**Length-matched power is the right summary, and it is large for three of the four.**  39 σ / 21 σ / 16 σ
+mean the instrument would see a plant of this length about thirty times over: for these three constructions
+the corpus test is not power-limited, and the negative is about the corpus, not the ruler.  V-TWOLAYER is
+the exception, and only there does the negative stay a statement about the instrument.
+
+
+
+## Lane 51 — T7 taken apart: the anomaly is clustering, not a varying rate
+
+T7 is the one structure in the corpus that no admissible construction reproduces, and it has been carried in
+the brief for four rounds as "an unexplained anomaly".  This lane splits it into two statistics that
+different non-stationarities affect differently, and measures both against nulls simulated in the same
+process with the same encoder at the corpus's own segmentation:
+
+    statistic 1  Pearson dispersion of the doublet counts (55 segments; and 13 bins of 1000 runes)
+    statistic 2  lag-1 autocorrelation of the 85 inter-doublet gaps
+
+| statistic | observed | H0 null (120 sims) | z |
+|---|---|---|---|
+| dispersion, 55 segments | 58.50 | 53.32 ± 9.86 | **+0.53** |
+| dispersion, 13 bins of 1000 | 15.71 | 11.79 ± 4.34 | **+0.90** |
+| ac1 of the gaps | **+0.3800** | −0.0164 ± 0.0905 | **+4.38** |
+| doublet count | 86 | 85.8 | — |
+
+Two results, and the first one is a retraction.
+
+**The counts show no rate heterogeneity at either scale.**  The bin counts
+`[8,3,7,2,6,9,10,8,11,2,9,6,5]` that an earlier analysis of this brief read as "a ratio of 5.5, consistent
+with a contrast near 4" are a χ² of 15.7 on 12 degrees of freedom against the pooled rate — p ≈ 0.20, pure
+Poisson noise on an expectation of 6.6 per bin.  There is nothing there.  The per-segment dispersion of the
+same counts is +0.53 σ.  **The "contrast ~4" reading, and the recommendation to re-prior C5b from 1.8 to 4 on
+its strength, are withdrawn.**
+
+**A per-segment rate does not produce autocorrelation at all.**  H1 gives one suppression rate per segment,
+logit-normal around the fitted `s = 0.8129`, one parameter `tau`:
+
+| tau | dispersion, segments | dispersion, bins | ac1 | doublets |
+|---|---|---|---|---|
+| 0.5 | 67.97 ± 12.96 | 13.98 ± 5.38 | +0.025 ± 0.107 | 90.0 |
+| 1.0 | 100.62 ± 18.25 | 23.19 ± 9.30 | +0.060 ± 0.119 | 103.0 |
+| 1.5 | 135.72 ± 22.03 | 26.44 ± 12.94 | +0.084 ± 0.097 | 116.0 |
+| 2.0 | 166.15 ± 27.61 | 35.32 ± 14.62 | +0.089 ± 0.097 | 128.9 |
+| 3.0 | 209.99 ± 25.61 | 43.33 ± 17.00 | +0.072 ± 0.060 | 152.8 |
+
+Even `tau = 0.5`, the smallest value that is already above the observed dispersion of 58.50, leaves ac1 at
++0.025.  Inflating the dispersion fivefold buys 0.09 of autocorrelation.  Since the corpus's dispersion is at
+the null, the fit lands *below* the grid, where ac1 is the null itself.  **H1 is dead: "the rate varies
+between sessions" cannot be the mechanism behind T7.**  This also withdraws the previous turn's hand
+calculation that a fourfold contrast in rate yields a mean ac1 of +0.324 — simulated, it yields +0.07.
+
+**Saturated interludes are the wrong shape too.**  Three windows of mean length 550 with the suppression
+pushed towards 1 (the reading suggested by T7's own localisation of three long gaps):
+
+| windows | dispersion, segments | dispersion, bins | ac1 | doublets |
+|---|---|---|---|---|
+| 3 × 550, s → 0.999 | 61.80 ± 12.49 | 17.28 ± 7.49 | −0.012 ± 0.100 | 75.6 |
+| 3 × 550, s = 0.95 | 57.10 ± 11.16 | 14.58 ± 6.08 | +0.032 ± 0.119 | 78.6 |
+| 3 × 550, s = 0.90 | 54.85 ± 11.59 | 12.30 ± 4.93 | +0.001 ± 0.127 | 80.7 |
+| 8 × 300, s → 0.999 | 63.80 ± 12.91 | 16.82 ± 7.08 | −0.004 ± 0.121 | 71.0 |
+
+A fully suppressed window removes doublets rather than spreading them: it produces *one* long gap with
+ordinary gaps on both sides, which is not clustering.  These models also lose 6 to 15 of the corpus's 86
+doublets, and the corpus has 86.  Both signs say the same thing.
+
+So T7 is neither a slowly varying rate nor a saturated interlude.  It is **clusters of long gaps**: the ten
+gaps above 300 sit at indices 8, 9, 17, 18, 19, 25, 44, 63, 64, 67, and the adjacent clusters are (8,9),
+(17,18,19), (63,64).  Under a constant rate the count of gaps above 300 is unremarkable — 10 observed
+against 11.7 expected — and only their *placement* is anomalous.  That is exactly what an autocorrelation
+of +0.38 on 84 pairs measures, and it is why the first statistic is silent while the second is not.
+
+---
+
+## Lane 52 — episodes: the shape that fits, and how much of the excess it takes
+
+If long gaps cluster, the natural generative shape is a bounded episode of lower doublet rate.  The
+parameters are read off the corpus rather than fitted: three clusters, ~1100 runes each, a rate 4-6x lower
+inside.  The global doublet count then pins both rates through `covered·r_in + (L − covered)·r_out = 86`.
+
+Model `lane_t7_episodes.py`, 100 sims per cell, same encoder and same segmentation as lane 51:
+
+| episodes | ratio | dispersion, segments | dispersion, bins | ac1 | doublets | ac1 z |
+|---|---|---|---|---|---|---|
+| 3 × 1100 | 4.0 | 63.94 ± 14.57 | 20.26 ± 8.91 | +0.0709 ± 0.1374 | 88.3 | **+2.25** |
+| 3 × 1100 | 6.0 | 69.57 ± 15.56 | 22.48 ± 10.51 | +0.0938 ± 0.1388 | 89.0 | **+2.06** |
+| 3 × 700 | 6.0 | 62.47 ± 12.20 | 17.50 ± 7.37 | +0.0464 ± 0.1389 | 87.5 | +2.40 |
+| 5 × 700 | 4.0 | 64.61 ± 12.86 | 19.38 ± 8.33 | +0.0629 ± 0.1367 | 88.4 | +2.32 |
+| 3 × 1650 | 4.0 | 69.99 ± 15.96 | 25.35 ± 10.75 | +0.1094 ± 0.1493 | 91.9 | **+1.81** |
+
+Every row reproduces the corpus's dispersion (−0.2 to −0.9 σ) and the corpus's doublet count, and every row
+halves the autocorrelation excess: from +4.38 σ against the constant-rate null to between +1.8 and +2.4 σ
+against the episode model.  Longer episodes do better, which is the right direction, and a three-episode
+model of ~1650 runes at a 4x lower rate is the best of the shapes tried.
+
+That is the honest position: **T7 is consistent with two to five low-rate episodes of a thousand runes, and
+the corpus cannot do better than that.**  The residual 1.8-2.4 σ is not evidence against the model; it is
+what 84 pairs of gaps can resolve.
+
+---
+
+## Lane 53 — T7's own power: 4x this corpus to identify the mechanism it exposed
+
+The autocorrelation's null sd at 85 gaps is near 0.1, so T7 can reject uniformity and cannot say which
+non-uniform structure produced it.  This lane measures where that changes: H0 and the lane-52 episode model
+side by side at four stream lengths, 40 sims per cell, power = fraction of episode sims above the 95th
+percentile of H0.
+
+| length | doublets | H0 ac1 | episode ac1 | power |
+|---|---|---|---|---|
+| 12 956 (the book) | 86 | −0.0099 ± 0.1118 | +0.0618 ± 0.1268 | **0.10** |
+| 25 912 | 172 | −0.0080 ± 0.0794 | +0.1024 ± 0.1064 | 0.40 |
+| 51 824 | 344 | −0.0118 ± 0.0551 | +0.1128 ± 0.0775 | 0.75 |
+| 103 648 | 688 | −0.0069 ± 0.0415 | +0.1323 ± 0.0564 | **0.88** |
+
+80 % power arrives at four to eight times the book, i.e. 52 000 to 104 000 runes, and the autocorrelation's
+null sd falls as `1/sqrt(doublets)` exactly as an iid-gap argument says.  This is the fixed finish line for
+C18 in runes: **T7 cannot be turned into an identified mechanism on LP2, not because the instrument is
+wrong but because 85 gaps carry about 0.1 of autocorrelation noise.**  Anyone proposing to explain T7 with a
+specific sessioned generator is welcome to, but the corpus will not distinguish that generator from its
+neighbours, and the ledger should say so rather than promote a shape to a mechanism.
+
+For scale: the earlier lag-2 rate bound needs 464 690 runes for 3 σ (lane 49), and this needs ~100 000 for
+80 % power on a statistic whose effect is one *observed* significance.  Both are statements that the book is
+short, but they are short by different amounts, and this one is short by less than an order of magnitude.
+
+The engine for the power curve (`lane_t7_power.py`) rewrites the construction's coin on the difference
+stream — a printed repeat fires exactly when `p_i − p_{i−1} = K[j_prev] − K[j]` mod 29 — and was verified
+bit-identical to `lane_t7_session.encipher` (same doublet positions, not merely the same count) on 3000 and
+12 956 runes before the curve was run.  The 12-seed H0 check on the corpus gives 85.83 ± 8.72 doublets,
+matching lane 51's 85.8.
