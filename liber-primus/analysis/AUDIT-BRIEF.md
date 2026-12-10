@@ -10,6 +10,33 @@ next to it.
 
 ---
 
+## 0. Conditions on every claim below — read this first
+
+Every negative in this document, mine and upstream's, is conditional on three things. The brief as
+first written named only the first. Naming them is not pedantry: it is the difference between a
+measured null and a null about a coordinate system.
+
+| # | condition | what it excludes | status here |
+|---|---|---|---|
+| C1 | **key space** | which generator, which seed, which ladder, which seed block | stated per lane; lane 36 enumerates four named PRNGs and a 2012–2015 timestamp block, lane 35 six ladder families |
+| C2 | **transition model** | how plaintext becomes printed runes: keyskip, deletion, silent alphabet, two-layer shift | **keyskip and deletion/silent and two-layer are now covered** (lanes 25, 26, 30, 33, 35); the decoder of lanes 25–26 has zero freedom, that of lane 35 is a DP whose objective is a difference chain |
+| C3 | **adjudicator register** | the language the scorer was trained on | **retired for lane 35's instrument, alive for anything scored with English quadgrams** (lane 37) |
+
+Round 48 / M1 showed that four constructions reproduce LP2's 86 doublets and cannot be told apart at
+this size: `KEYSKIP` (strict filter over the key), `V-DELETE` (18.7 % of cipher runes deleted),
+`V-SILENT` (mod 36, seven silent symbols), `V-TWOLAYER` (keyskip plus a second shift jumping at
+0.186). A null measured with an instrument built for the first says nothing about the other three.
+Lanes 21–26 measured exactly that: with the *correct key* handed over, the original instrument
+recovers 0.583 of a keyskip plant and 0.297 of a `V-DELETE` plant, which is the noise floor.
+
+**Two structural facts, not one.** §3 below now carries T7 — the lag-1 autocorrelation of the 85
+inter-doublet gaps, **+0.3795**, z = **+3.71** against a site-matched null, independently reproduced
+at p = 0.0006 by an external group. It is the only structure in the corpus that no admissible
+construction generates, and the earlier version of this brief did not mention it. An auditor reading
+"flat everywhere" would never go and look at it.
+
+---
+
 ## 1. The task
 
 Cicada 3301's *Liber Primus* is a book of runic pages. The 29-rune **Gematria Primus** alphabet is
@@ -91,14 +118,20 @@ Alphabet `N = 29`, Gematria Primus. LP2 unsolved block, 55 pages, book order, `n
 | coincidence at lag 1 | **0.00667** | z = −17.3 |
 | coincidence at lags 2–200 pooled | **0.03425** vs 0.03448 | z = −1.59 over 1,504,173 comparisons |
 | page lengths | 66 … 272 | 55 pages |
+| **T7: ac1 of the 85 inter-doublet gaps** | **+0.3795** | site-matched null −0.0096 ± 0.1048, **z = +3.71, p = 1.0e-4**; external reproduction p = 0.0006 |
+| T7 localisation | gaps 17, 18, 19 = **400 / 712 / 537** | three consecutive large gaps, not a doublet-free void |
 
-**The single structural fact.** The coincidence spectrum deviates from a uniform stream in exactly
-one place: adjacent runes, by a factor 5.1. Everywhere else (1.5 million comparisons) it *is* uniform.
-Two consequences, both used below:
+**Two structural facts.** The coincidence spectrum deviates from a uniform stream at adjacent runes
+(by a factor 5.1) and in the *shape* of the doublet process: T7, the lag-1 autocorrelation of the
+inter-doublet gaps, is +0.3795 at z = +3.71. Everywhere else (1.5 million comparisons) the spectrum
+*is* uniform. An earlier version of this brief asserted there was one fact; there are two, and the
+second is the one with no known generator.
+
+Two consequences of the lag-1 suppression, both used below:
 
 1. this excludes a randomising/homophonic substitution, which would scale every lag equally;
 2. with a uniform keystream the residual doublet rate calibrates the anti-repeat rule at
-   **0.807 ± 0.047** key-free, against the `0.83` the rig hard-codes in `enc_book`.
+   **0.8075 ± 0.0207** key-free (sd; the ±0.047 of the first version was a 95 % half-width labelled as sd), against the `0.83` the rig hard-codes in `enc_book`.
 
 **What this means.** On every statistic computable without a key, the LP2 block is consistent with an
 *ideal* keystream. Any explanation must therefore come from the keystream generator, from the
@@ -158,7 +191,7 @@ likelihood-ratio statistic and a simulated null:
 The offset-0 column shows no marker structure (24 distinct runes over 55 pages, maximum multiplicity
 5, Poisson noise). *Falsifier:* a page set where the model-free statistic reaches p < 0.01.
 
-### 4.3 No periodic keystream, up to period 200, for any keyword and any phase
+### 4.3 No periodic keystream up to period 200 under keyskip - and the power map that bounds it
 
 If a page used a keyword of period `m`, then `P(c_i = c_{i+m})` would be the plaintext's coincidence
 (~0.066) instead of 1/29. Because a per-page keyword resets its **phase**, the test is computed
@@ -181,6 +214,30 @@ word of *every* period ≤ 200, not only the words someone thought to spell. The
 phase-resetting keywords, which is exactly the gap this closes.
 
 *Falsifier:* a planted per-page key not detected, or a real corpus with |z| > 3.66 at a lag ≥ 2.
+
+
+**Power map, so "up to 200" is not read as more than it is.** Page lengths run 66...272. Within-page
+comparisons at lag `m` exist only for `m < len(page)`:
+
+| m | 150 | 200 | 240 | 260 | 277 |
+|---|---|---|---|---|---|
+| within-page comparisons | 4,983 | 2,599 | 955 | 280 | **0** |
+
+Full power to `m ~ 150`, marginal 200-240, structural blindness above ~260 - not "no key found" but
+"no comparison exists". A continuous key of any period is covered separately by the block-level
+spectrum, and upstream warns that a key of period ~ 400 is IoC-invisible, which is the same limit
+stated from the other side.
+
+**This test is keyskip-only, and that is measured, not assumed.** Under `V-DELETE` a printed pair at
+distance `m` corresponds to an *original* distance `k >= m`, so the key phase aligns only when
+`k = 0 (mod m)`: a planted period-8 key reads **z = +2.45** under deletion, below the 3.66 bar, and
+the same instrument fires at the wrong lag under `V-SILENT` (max +6.22 at d = 6). Lane 29 is that
+measurement. The powered form under deletion is lane 30: 88 periodic families (periods 2...60 plus the
+multiples of 8 and 13 up to 200) x 28 pointer-only deletion rules, decoded by a zero-freedom decoder
+scored on the **recovered visible text**; best 0.0346 against a practical bar of 0.0466, null 0.0345 -
+a null with power. Value-dependent deletion rules had to be excluded, and the reason is recorded: a
+period-7 plant scored 0.0588, identical to the true period-8 key, because a rule that reads the key
+*value* can decimate a wrong periodic key into a near-constant stream.
 
 ### 4.4 Combiners other than `C = P + K`
 
@@ -369,13 +426,79 @@ failure).
 
 ## 10. Bottom line
 
-LP2 is not enciphered the way any solved page is. It has no interrupter layer, no per-page reset of a
-shared key, no periodic key up to period 200, no combiner constant, no page-head start, and no
-prime-derived, constant-derived, hash-derived or PRNG-derived stream among those swept at power. The
-only non-uniformity anywhere in 12,956 runes is a five-fold suppression of adjacent repeats, and that
-is a property of the enciphering filter, not of the message.
+LP2 is not enciphered the way any solved page is, **under the three conditions of section 0**. What is
+excluded, and how strongly:
 
-Three explanations survive: a long non-periodic stream from a generator nobody has named; a genuine
-per-page one-time pad, which no amount of ciphertext analysis can open; or a construction outside the
-additive model. The external paths (the `AN END` page, the original PDF) are the only ones that do not
-depend on guessing a generator.
+* no interrupter layer - restated as a **bound**: at a uniform body an interrupter share up to
+  **rho <= 0.0044** (~57 runes) is 2-sigma-compatible with the data, and up to ~222 if the body is
+  English. A single 85-rune page (`AN END`) has P(0 of 85 | rho = 0.0044) = 0.69, so it does not
+  decide the point on its own;
+* no per-page reset of a shared key;
+* no periodic key of period <= 200 under keyskip (full power to ~150, blind above ~260), and no
+  periodic key of period 2...200 under pointer-driven deletion (lane 30, null with power);
+* no combiner constant - now a theorem rather than a sweep: adding a constant to every key symbol
+  leaves key differences, and the skip predicate, unchanged (lane 31, kernel-checked, axioms only
+  `propext/choice/Quot.sound` for the algebraic half). The 244-decode sweep over m = 1..28 was
+  re-testing one hypothesis 28 times;
+* no page-head start;
+* no prime-derived, constant-derived, hash-derived or PRNG-derived stream among those swept at
+  power - with the seed space of four named generators enumerated exactly (lane 36) and the
+  generator-as-keystream hypothesis tested with a language model, which upstream's run-match
+  criterion does not test at all;
+* no strict-filter keyskip and no two-layer shift at Q2 in [0.02, 0.186] for six ladder families in
+  four registers, at 27 sigma to 242 sigma of power per arm (lanes 35, 37);
+* and `V-TWOLAYER` at the rate its own doublet census fits is **not readable even with the key in
+  hand**: 49 % of segments undecidable and 77 % of runes recovered by an oracle handed the true
+  pointer trajectory (lane 33).
+
+**What is *not* excluded, and this is the honest headline.** The lag-1 suppression is a property of the
+filter, but the **doublet gap process is not flat**: T7 = +0.3795, z = +3.71, reproduced externally at
+p = 0.0006, and no admissible construction generates it. A rate drift between 1-in-1,000 and
+1-in-4,000 is excluded as its cause (chi2 15.1 and 11 against a p95 of 18.7), and no single gap drives
+it (leave-one-out +0.278...+0.385). So the corpus carries **one structure with no generative
+explanation**, localised to three consecutive gaps of 400 / 712 / 537 at positions 17-19 - the
+signature of sessioned generation or a state change, not a smooth drift.
+
+Three explanations survive: a long non-periodic stream from a generator nobody has named **and whose
+rate varies between sessions**; a genuine per-page one-time pad, which no amount of ciphertext
+analysis can open; or a construction outside the additive model. The external paths (`AN END`, the
+original PDF) are the only ones that do not depend on guessing a generator.
+
+---
+
+## 11. NOT CLAIMED - statements this brief refuses to make
+
+Each of these was a verdict in an earlier version. Each is now a bound or a conditional.
+
+| not claimed | what is claimed instead | evidence |
+|---|---|---|
+| "no interrupter layer" | rho <= 0.0044 at a uniform body, 2 sigma; `AN END` alone does not decide it | sect. 4.1 |
+| "no periodic key up to period 200" | under **keyskip**: null to ~150, marginal 200-240, no comparison above ~260; under **pointer-driven deletion**: null over 88 families with power | lanes 29, 30 |
+| "flat everywhere except lag 1" | flat except lag 1 **and** T7, which no admissible construction generates | sect. 3 |
+| any decode-negative as unconditional | every such negative carries key space, transition model and register | sect. 0 |
+| the monogram gate as universal | per construction: under `V-SILENT` the printed subset is a biased mod-36 sample, so the arithmetic of "P English + K => monogram C" changes | sect. 4.3 |
+| "transcription is unverified" | one attestation root (2015-01-23, `translation/liber_primus.rne`, 13,136 runes) but two independent blind re-readings, 0 glyph errors in 279; a single root strengthens the dating argument, it does not weaken the text | sect. 4.6 |
+
+---
+
+## 12. What changed after this brief was first written
+
+The first version was written against upstream as of 12 November. Since then:
+
+| lane | result |
+|---|---|
+| 21 | coverage: the original instrument implements 1 of the 4 admissible constructions - 0.583 on a keyskip plant with the correct key, 0.297 on `V-DELETE`, which is the noise floor |
+| 22 | Lean: `strict_keyskip_cannot_print_corpus` - the strict-filter keyskip **cannot** print LP2 at all, for any plaintext and any key; `any_plaintext_fits_corpus` - every 12,956-rune plaintext is compatible with some key stream |
+| 24 | Berlekamp-Massey refused **with its control**: an LFSR of degree 8 alone reads LC 8, but English plus that same LFSR reads 750 = n/2, so the instrument is blind by construction |
+| 25 | `V-DELETE` with zero decoder freedom: 86 deterministic rules, 39 key families, whole-book coincidence 0.0345 against a null of 0.0346 - a null whose control recovers at rank 1 |
+| 26 | `V-SILENT` at mod 36: the same, control rank 1 of 86 families, and one **false HIT** caught from a wrong-population null |
+| 27 | positional entropy inside printed words (the Voynich test): a real-English plant fires at z = +144.8; LP2 reads z = +1.28 inside the shuffle null - printed words carry no positional structure |
+| 28 | T7 shape: survives removal of the localised run (+0.2235, z = +2.19), no single gap drives it, and rate drift at 1-in-1,000...4,000 is excluded |
+| 29 | the lag-coincidence test under the other constructions: a period-8 plant reads +6.70 under keyskip, **+2.45** under deletion, and fires at the wrong lag under silent |
+| 30 | periodic keys under deletion: 88 families x 28 pointer rules gives null (0.0346) against a practical bar of 0.0466 |
+| 31 | Lean: IoC invariance under alphabet relabelling, and the combiner constant cancels - so a sweep over it is a redundancy, measured as 2,879,992 grid cells with zero difference and three controls firing |
+| 32 | Lean: the OTP-class statement as a bijection (`enc q p k = c <-> k = (c + q - p) mod q`), no Mathlib needed |
+| 33 | `V-TWOLAYER` is a per-segment Caesar ambiguity; at Q2 = 0.186 it is unreadable even with the key and the pointer trajectory, so its own fitted rate rules it out |
+| 34-35 | a decoder whose objective is a shift-invariant difference chain recovers strict-filter keyskip at **0.907** at full corpus length and gives the first **powered** null for `V-TWOLAYER` at any rate: z = +113 (keyskip), +115 (Q2 = 0.02), +117 (0.05), +59 (0.186); corpus best z = +1.51 |
+| 36 | seed space of `drand48`, `java.util.Random`, MT19937 `init_genrand`, CPython - 16.65 M streams, B = 24.0, longest run 7 against a bar of 10; and the generator-as-keystream hypothesis null at max z = +3.04 with 133 sigma of power |
+| 37 | register: the difference-chain instrument ranks the correct key +25.8 sigma above false keys on Welsh and +28.2 sigma on Latin, where the quadgram scorer has power 0.00 and 0.33; corpus null in all four registers |
