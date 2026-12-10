@@ -484,3 +484,43 @@ Two honest consequences:
 2. **The live families are exactly the ones with a uniform output alphabet**, which is why the ladders,
    the index stream and the hash counters survive the pruner and had to be decoded — and why they are
    the ones whose nulls matter.
+
+## Lane 17 — the stream-start axis (page heads), closed for five families in two seconds
+
+`R44-A0-UNREPRESENTED-PREMISES` row 2: every decoder in the tree assumes "draw t meets rune t, from
+rune 0 of page 0", so "a start at a section head" is noise, and "the 8 section heads and 54 other page
+heads are unused". Mine made the same assumption.
+
+`analysis/lane_start_axis.py` treats the stream as beginning at the first rune of page `p`, so the
+ciphertext under test is `C[p:]` and the keystream restarts at index 0 there. 55 page heads × 8
+variants (sign, atbash, direction) × 5 uniform-alphabet families = **2,160 cells**, screened on 120
+runes.
+
+Control, placed at a page head that is not 0 (page 20, rune 4,833): **−4.350**, a correct key's level.
+
+| quantity | value |
+|---|---|
+| cells | 2,160 |
+| false cells at or above the plant | **0** |
+| best false cell | −6.453 (prime ladder, page 40) |
+| whole-suffix confirmation of the top 10 | −7.086 … −7.327 (noise) |
+
+So the start axis is excluded, not merely unexplored, and it cost two seconds — the screen at 120
+runes is cheap enough that premises of this shape should never be left unrepresented.
+
+## Note — the ILP32 "343,896-state cycle" does not reproduce in the repo's own implementation
+
+The same audit's section 2 item 3 proposes a shortcut for bash 4.2: "seed and offset are the same
+thing ... on ILP32 the cycle is only 343,896 long", so a single pass "would close every seed, every
+explicit `RANDOM=`, every date and every offset at once". Measured against
+`round19/G1/gen_bash.py::bash4.2_i32`, the shortcut is not available:
+
+* the output sequence shows **no period below 798,800**: no offset `p` in `1 … 798,800` reproduces a
+  200-value probe window (an exhaustive scan, not a sample);
+* Brent cycle detection on the state map reports a collision only at **868,183** steps, so the cycle
+  is of order 10⁶, not 3.4 × 10⁵.
+
+Since the output period divides the state period, a period above 798,800 rules out 343,896 for both.
+The practical consequence: one pass at 343,896 phases covers about 40 % of the ILP32 cycle, and the
+"one morning closes it" plan should be re-priced before anyone spends it. (This is a bound on the
+repo's implementation of the generator, which is the code any sweep would use.)
