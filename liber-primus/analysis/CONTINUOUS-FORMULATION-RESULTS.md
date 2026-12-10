@@ -1261,3 +1261,91 @@ families, because the oracle needs the pointer trajectory that only a plant can 
 powered sweep over key ladders at Q2 ≈ 0.02 is the follow-up, not this lane. And the model is
 English-trained: for a Latin or Welsh plaintext the curve moves down, which makes the bound
 stronger, not weaker.
+
+---
+
+## Lane 34 — the V-TWOLAYER sweep: powered for KEYSKIP, and honestly *not* for V-TWOLAYER
+
+Lane 33 named this as the follow-up: test the readable regime (Q2 ≤ 0.02). The instrument is a
+windowed statistic that does not need the shift at all,
+
+    S(window) = max_{delta} english(decode(C_window, K_window) + delta)
+
+because inside a constant-shift segment the decode is the true plaintext plus one constant
+(lane 33). The max over 29 offsets is paid for by a **matched null**: the same max under random
+keys, whose spread across random keys is the bar. `analysis/lane_twolayer_sweep.py`, W = 40.
+
+**Graded power, plants at 1 200 runes** (30 windows):
+
+| arm | mean S | null | z | windows above pooled null p95 |
+|---|---|---|---|---|
+| KEYSKIP (no layer) | −2.8649 | −4.2605 ± 0.0224 | **+62.4** | 29/30 |
+| V-TWOLAYER Q2 = 0.02 | −4.1715 | −4.2624 ± 0.0186 | +4.89 | 4/30 |
+| V-TWOLAYER Q2 = 0.05 | −4.2186 | −4.2680 ± 0.0214 | +2.31 | 2/30 |
+| V-TWOLAYER Q2 = 0.186 | −4.2758 | −4.2684 ± 0.0226 | −0.33 | 1/30 |
+| uniform plaintext | −4.2731 | −4.2645 ± 0.0278 | −0.31 | 2/30 |
+
+The profile is the one lane 33 predicted, and the uniform control sits below the null.
+
+**On the corpus** (12 956 runes, 323 windows, null 24 random keys, mean −4.2664 ± 0.0069):
+
+| ladder | z | windows above pooled null p95 |
+|---|---|---|
+| totient_prime | −1.41 | 14/323 |
+| prime | −1.49 | 16/323 |
+| index | **+1.58** | 16/323 |
+| squares | −0.95 | 17/323 |
+| cubes | −0.37 | 21/323 |
+| fib | −1.08 | 13/323 |
+
+Best ladder z = +1.58 and its tail is 5.0 %, exactly the null expectation. **No keyskip reading
+under a 29-fold Caesar-inclusive search.**
+
+**Then the important part: that null is not a V-TWOLAYER null, and the power run at the
+corpus's own length is what shows it.** At n = 12 956 (323 windows, comparable null):
+
+| arm | mean S | null | z | windows above p95 |
+|---|---|---|---|---|
+| KEYSKIP | −3.6312 | −4.2667 ± 0.0048 | **+133.4** | 113/323 |
+| V-TWOLAYER Q2 = 0.02 | −4.2630 | −4.2674 ± 0.0088 | **+0.50** | 24/323 |
+| V-TWOLAYER Q2 = 0.05 | −4.2595 | −4.2661 ± 0.0076 | +0.87 | 22/323 |
+
+So the instrument is decisive for KEYSKIP and **has no power at all for V-TWOLAYER even at
+Q2 = 0.02**, where 45 % of windows are single-segment. Diagnosed, not guessed: in a pure window
+with the *true* key index handed over, the beam recovers only **0.65** of runes — its inherent
+weakness, the same 0.58 of lane 21 — and under a shift its path choice is worse than that,
+because `driftbeam` chooses paths by the English quadgram score of the recovered text, and the
+recovered text under a shift layer is English + delta, i.e. noise to that scorer. The beam is
+blind one step before the statistic is.
+
+**The fix is validated, not just proposed** — `analysis/lane_diffchain.py`. Differences cancel
+the layer exactly:
+
+    p_i = (A_i + s) - K[j_i]   =>   p_i - p_{i-1} has no s in it
+
+| order | English | English +11 | 40-rune English vs uniform |
+|---|---|---|---|
+| 1 | −3.0713 | −3.0713 | 39/40 windows above the uniform maximum |
+| 2 | −2.6129 | −2.6129 | **40/40** |
+| 3 | −2.4041 | −2.4041 | 40/40 |
+
+Invariance to four decimals, and the statistic still sees the language: reversed English scores
+−3.4674 against −2.4041. So the score a V-TWOLAYER decoder needs exists, is cheap, and is not
+the one the project has been using.
+
+**Two instrument defects, caught by controls.**
+1. Every window was decoded starting at key index `g`, the window's *stream* position. The
+   strict filter consumes extra key symbols, so by rune 1000 the true pointer is ~35 ahead and
+   the "correct key" arm was reading gibberish: it separated at z = +3.21 instead of +62.4. The
+   pointer is now rolled forward by the skips each window actually used, which is legitimate
+   under a shift layer because the filter compares cipher symbols and a constant shift preserves
+   every such comparison.
+2. Per-window scores were compared against the 95th percentile of the *null means* rather than
+   of the pooled per-window null. Different distributions: that mismatch reported 49 % of a
+   null ladder's windows as extreme. Fixed; the corpus now shows 5.0 %, as it must.
+
+**What this lane establishes.** A powered keyskip null under a 29-fold Caesar freedom, and — the
+more useful result — a measured demonstration that the project's scorer, not its statistic,
+blocks V-TWOLAYER. The next lane is a skip-aware DP whose objective is the difference chain
+(pointer offset within ±k, order-2 chain as the score); nothing else is missing for a powered
+V-TWOLAYER test at Q2 ≤ 0.05.
