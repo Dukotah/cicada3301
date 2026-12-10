@@ -2279,9 +2279,15 @@ on 80 000, lane 41-42 scored V-SILENT through the 30-symbol clamp, and V-TWOLAYE
 | V-DELETE | 1200 | **0.837** | −3.249 | −4.297 ± 0.050 | 21.1 σ | +1.30 prime |
 | V-TWOLAYER | 800 | **0.079** | −4.137 | −4.082 ± 0.072 | **−0.8 σ** | no key to try |
 
+> **Superseded for the V-TWOLAYER row.**  That decoder could not skip (lane 54): with a working skip branch
+> and a plaintext trigram the construction reads **0.819 at 240 runes**, null −3.443 ± 0.077, power **+11.4 σ**.
+> The other three rows stand as measured.
+
 Three things fall out that the scattered numbers were hiding.
 
-**The null is one level for all four constructions.**  −4.46, −4.34, −4.30, −4.08 nats per rune: LP2's
+**The null is one level for all four constructions.**  −4.46, −4.34, −4.30, −4.08 nats per rune (the
+V-TWOLAYER entry is the superseded one; its corrected null is −3.44 at 240 runes and is not comparable across
+rows, see lane 54): LP2's
 stream, decoded by any of the four committed decoders with random keys, lands in the same place, and the
 differences between the rows are smaller than the gap between any row and the plant.  That is the
 construction-free part of the ledger's claim, and with one ruler it is now a comparison rather than four
@@ -2442,3 +2448,89 @@ stream — a printed repeat fires exactly when `p_i − p_{i−1} = K[j_prev] �
 bit-identical to `lane_t7_session.encipher` (same doublet positions, not merely the same count) on 3000 and
 12 956 runes before the curve was run.  The 12-seed H0 check on the corpus gives 85.83 ± 8.72 doublets,
 matching lane 51's 85.8.
+
+## Lane 54 — V-TWOLAYER is readable after all: 0.25 → 0.82, and the old number was a bug in my own decoder
+
+Lane 48 put V-TWOLAYER at 0.251 positional recovery with the shift marginalised, and lane 50 carried 0.079 at
+800 runes into the C17 table, where it was the one row whose negative was a statement about the instrument
+rather than about the corpus.  Both numbers were wrong: `lane_twolayer_markov.decode` could not skip.
+
+**The bug.**  The hard filter condition was built as
+
+    pi   = (C[i] - K[i+sk-t] - s) % 29          # p_i with the *skipped* key symbol substituted
+    cond = (pi + K[i+sk-t]) % 29 == A[i-1]      # collapses to (C[i] - s) == A[i-1], i.e. `eq`
+    hard = ~eq & cond                           # empty
+
+so every transition with `k > 0` scored -inf and the drift could never advance.  Two measurements confirm it
+independently of any reading of the code:
+
+| case | true skips | decoded drift, max | recovery |
+|---|---|---|---|
+| `supp = 0` (no skip is possible) | 0 | 0 | 0.629 |
+| `supp = 0.83` (the construction) | 10 | **1** | **0.121** |
+
+A decoder that cannot represent the construction's own drift scores 0.12 where a shift-only decode scores
+0.63, and its drift stops at 1 while the plant has 10 skips.  The fix is one line — `pcur` instead of `pi` in
+the condition — and after it, on the same plant, the drift reaches 6 and recovery is 0.542.
+
+**The new decoder** (`lane_twolayer_trigram.py`) is an exact Viterbi with no beam, over
+`(drift, last step's skip count, s_{i-1}, s_i)`.  The extra state is what a trigram needs: the term is
+`L3[p_{i-2}, p_{i-1}, p_i]`, `p_{i-1}` is fixed by the previous state's shift and `p_{i-2}` by the source
+state's shift, so the block is a gather over `(k', s_2)` and not a maximisation — 25 x 4 x 29 x 29 states,
+50 MB of backpointers at 240 runes.  The build-up, on 120 runes, isolating the four mechanisms:
+
+| construction variant | recovery | shift trajectory |
+|---|---|---|
+| no skips, no jumps | 1.000 | 1.000 |
+| skips only (`q2 = 0`) | 1.000 | 1.000 |
+| jumps only (`supp = 0`) | 0.858 | 0.858 |
+| both, at c11's constants | **0.775** | 0.775 |
+
+At 240 runes with c11's constants, three plants: 0.796, 0.688, 0.883 (mean 0.789) and, in the order
+comparison of lane 55, 0.892, 0.675, 0.892 (mean **0.819**).  The shift trajectory is recovered at the same
+rate as the plaintext — the decoder is not trading one for the other.
+
+**Two consequences.**  First, the C17 readability denominator for V-TWOLAYER is 0.82 at 240 runes, not 0.25,
+and the bar of 0.80 is met — so **all four admissible constructions are readable given the key**, which is the
+statement C17 wants and which lane 50's table could not make.  Second, lane 33's 0.772 was not a ceiling: it
+was that lane's own decoder.  A plaintext trigram plus an exact search beats it, and the entropy budget of
+lane 48 predicted exactly this (328 nats supplied against 264 needed).
+
+**What the failure teaches about the project's own method.**  Lane 48's arithmetic was right and its
+measurement was wrong, and the two were reported together; the arithmetic is what made the wrong number
+plausible.  The check that catches this costs one row — a decoder run with the mechanism it models switched
+off, which must give a *different* answer — and this is the second time in this ledger that a decoder was
+silently unable to represent its own construction (see lane 41-42's maximisation over `p_{i-1}`).  Any
+construction-specific decoder should ship with that row.
+
+---
+
+## Lane 55 — order 1 against order 2 on the same search
+
+The skip bug and the language model were confounded in lane 48's number, so this lane separates them: the same
+exact Viterbi, once with `L3[a,b,c] = L2[b,c]` (a bigram that ignores its first argument, which is the same
+search with one fewer real constraint) and once with the trigram.  240 runes, three plants:
+
+| plant | jumps | order-1 recovery | order-2 recovery | order-1 shift | order-2 shift |
+|---|---|---|---|---|---|
+| 0 | 46 | 0.704 | **0.892** | 0.700 | 0.887 |
+| 1 | 54 | 0.650 | 0.675 | 0.658 | 0.675 |
+| 2 | 42 | 0.579 | **0.892** | 0.579 | 0.892 |
+| mean | — | 0.644 | **0.819** | 0.646 | 0.818 |
+
+A corrected bigram already reads 0.644 — most of lane 48's deficit was the dead skip branch, not the language
+model — and the trigram adds 0.175 on top, which is the part lane 48 predicted (a deficit of 51 nats against
+the 115 nats the trigram adds).  Both statements are true and neither is visible in the old number.
+
+
+**The corpus row, re-measured.**  Lane 50's V-TWOLAYER line was `n = 800, readability 0.079, null
+−4.082 ± 0.072, power −0.8 sigma`.  With the corrected decoder at 240 runes and four random-key nulls:
+
+| construction | n | readability | plant score | null (random keys) | power |
+|---|---|---|---|---|---|
+| V-TWOLAYER, trigram | 240 | **0.896** | −2.562 | −3.443 ± 0.077 | **+11.4 σ** |
+
+The negative is now powered: LP2's stream under V-TWOLAYER sits at the random-key null with the best of four
+null draws at +1.44 σ, and a plant of the same length separates by 11.4 σ.  The level of the null differs from
+the other three constructions (−3.44 against −4.08 to −4.46) because the decoded object is different — the
+shift is absorbed — so this row does not compare across constructions, it only tests this one.

@@ -142,18 +142,25 @@ def decode(C, K, logP, q2=Q2, supp=SUPP, maxskip=MAXSKIP, smax=64):
                 # the coin may fail (probability 1 - supp) and accept the repeat
                 term = term + np.where(eq, math.log(1.0 - supp), 0.0)[None, :, :]
             else:
-                # a skip fired, so the used symbol differs and every skipped key symbol must
-                # reproduce A[i-1]
+                # a skip fired, so the printed symbol differs from the previous one and every
+                # skipped key symbol must have reproduced A[i-1].
+                #
+                # This block was wrong until lane 54: it computed p_i with the *skipped* key symbol
+                # substituted, `pi = (C[i] - K[i+sk-t] - s)`, so `pi + kv` collapsed to `C[i] - s =
+                # A[i]` and the condition became `A[i] == A[i-1]`, i.e. exactly `eq` — while the base
+                # mask is `~eq`.  The conjunction was empty, every skip scored BIG, and the drift
+                # could never advance: measured 0.629 recovery with `supp = 0` (no skip possible) and
+                # 0.121 with `supp = 0.83`, at a maximum decoded drift of 1 against 10 true skips.
+                # The lane 48 number (0.251) is superseded by lanes 54-55 (0.789 at 240 runes).
                 hard = np.broadcast_to(~eq, (smax + 1, N, N))
                 for t in range(1, k + 1):
                     idx = i + np.arange(smax + 1) - t
                     kv = np.zeros(smax + 1, dtype=np.int64)
                     good = idx >= 0
                     kv[good] = Karr[np.minimum(idx[good], Kln - 1)]
-                    # p_i at (sk', s) = (C[i] - K[i+sk'] - s) mod N; the skipped symbol must give
-                    # (p_i + K[j']) mod N == A[i-1]
-                    pi = (Ca[i] - kv[:, None] - np.arange(N)[None, :]) % N      # (S, N_cur)
-                    cond = ((pi[:, None, :] + kv[:, None, None]) % N
+                    # p_i at (sk, s) is already `pcur`; the skipped symbol needs
+                    # (p_i + K[i+sk-t]) mod N == A[i-1]
+                    cond = ((pcur[:, None, :] + kv[:, None, None]) % N
                             == A_prev[None, :, None])                            # (S, N_prev, N_cur)
                     hard = hard & cond
                 term = term + k * logsupp
