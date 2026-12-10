@@ -2143,3 +2143,59 @@ the one that mattered — it was invisible in five of six plants before it was f
 **What this changes.**  The KEYSKIP null in the ledger now rests on an exact decoder rather than on a 0.907
 one, and the instrument question raised by lanes 41-42 is answered in the direction of the project: the
 difference chain was not carrying the result, the filter was.
+
+## Lane 48 — V-TWOLAYER: c11's open question gets an entropy answer, not just a number
+
+`challenges/c11_alt_constructions.py` reports V-TWOLAYER and does not score it, for a stated reason:
+
+    "The shift is NOT given.  Whether this is recoverable at all from 240 runes is itself an open
+     question; it is reported, not scored."
+
+Lane 33 measured two ends of it: 0.186 with the given key only, and **0.772 of runes with the shift
+trajectory handed over**.  This lane tries the middle — key given, pointer *and* shift trajectory
+marginalised — which is the question as posed.
+
+**The decoder.**  `C[i] = (p_i + K[j_i] + s_i) mod 29`, with `s` a Markov chain that stays with
+probability `1 - Q2` and otherwise jumps uniformly to one of the other 28 values.  State `(sk, s)`, and a
+transition is a pair `(skip step k, s_prev -> s)`: the language term couples them through
+`p_{i-1} = (C[i-1] - K[i-1+sk-k] - s_prev) mod 29`, so the inner max is over a 29x29 block per drift
+state.  The filter's conditions are still checkable, because they act on the **pre-shift** stream
+`A[i] = C[i] - s_i`: a skipped key symbol must reproduce `A[i-1]`, and for `k = 0` a repeat is accepted
+with weight `log 0.17`.
+
+| objective | mean positional recovery | shift trajectory |
+|---|---|---|
+| bigram, prior only | 0.231 | 0.223 |
+| bigram + the filter's hard conditions | **0.251** | 0.236 |
+| lane 33, key only, no pointer | 0.186 | — |
+| lane 33, shift given | 0.772 | — |
+
+**Why 0.25 and not more, in nats.**  The shift trajectory is the binding unknown and its entropy is
+computable exactly: per position `H(Q2) + Q2 log 28 = 0.479 + 0.620 = 1.100` nats, so 240 runes carry
+**264 nats** of trajectory uncertainty.  The language models supply
+
+| model | entropy per rune | information over uniform (3.367) | over 240 runes |
+|---|---|---|---|
+| bigram | 2.481 | 0.886 | **213 nats** |
+| trigram | 2.000 | 1.367 | **328 nats** |
+
+The bigram supplies 213 nats against a 264 nat bill, so it **cannot** determine the trajectory and 0.25 is
+what that predicts; the trigram clears the bill by 64 nats, which is why 0.772 becomes reachable.  The
+blocker for the trigram here is not information but state: the third index would make the transition block
+`29^3` per drift state, 1.6 M floats of work per skip step per position, which is minutes per decode
+rather than seconds.
+
+**Verdict.**  V-TWOLAYER at `Q2 = 0.186` is **not** recoverable from 240 runes by an order-1 decoder, and
+the shortfall is arithmetic rather than an artifact of the search: the unknown trajectory costs 1.100 nats
+per rune and the bigram yields 0.886.  That answers c11's question in the direction of "no, at this order",
+and it says exactly what would change the answer.  It also completes the readability denominator the
+project asked for in C17, with one number per construction:
+
+| construction | readability | decoder |
+|---|---|---|
+| KEYSKIP | **1.000** exact, 400 and 12 956 runes | `lane_keyskip_markov.py` (lane 47) |
+| V-SILENT | **1.000** of plants at c11's gate | `c11_submission.py` (lanes 42-46) |
+| V-DELETE | 0.86 of plants, mean LCS 0.88 | `c11_submission.py` (lanes 43-46) |
+| V-TWOLAYER | 0.251 at Q2 = 0.186 | `lane_twolayer_markov.py` (this lane) |
+
+and every one of them is null on LP2's own stream at the lengths and powers recorded in lanes 42, 45 and 47.
