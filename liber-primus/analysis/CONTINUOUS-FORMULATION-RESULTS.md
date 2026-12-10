@@ -1962,3 +1962,44 @@ well now both have *powered, externally-gated* decoders: the condition "your neg
 the construction" no longer means "and nobody can test the other constructions".  It also calibrates how
 much of the earlier 0/40 was the construction being unreadable and how much was the beam being built for
 KEYSKIP: the answer is all of it was the beam.
+
+## Lane 45 — LP2's own stream under V-DELETE: a null with 1188 null-sd of power
+
+Lane 43 read V-DELETE on plants and lane 44 passed it through the project's gate; neither touched LP2's
+stream.  The gap mattered because the only previous test of V-DELETE against LP2 (lane 30) was a
+periodic-key sweep driven by a zero-freedom rule engine, which is a null on a key family, not on the
+construction.  This lane runs the language-model decoder on the 12,956 printed runes themselves.
+
+`lane_vdelete_markov.py corpus`, order-1 DP (the order-2 state is 684 MB of backpointers at corpus
+length and a null test does not need it), statistic = the model's own score plus the order-2 bigram score
+of the recovered text:
+
+| arm | model score | per rune | bigram score |
+|---|---|---|---|
+| null, 4 random keys | **-46 511 +- 7** | -3.590 | -4.151 +- 0.011 |
+| totient_prime | -46 277 (z +36.00) | -3.572 | -4.126 (z +2.30) |
+| prime | -46 272 (z +36.77) | -3.572 | -4.167 (z -1.43) |
+| index | -47 095 (z -89.89) | -3.635 | -4.205 (z -4.93) |
+| squares | -46 984 (z -72.76) | -3.626 | -4.172 (z -1.91) |
+| cubes | -46 622 (z -17.07) | -3.598 | -4.174 (z -2.05) |
+| fib | -47 762 (z -192.52) | -3.687 | -4.194 (z -3.93) |
+| **power plant, same length** | **-31 026** | **-2.948** | LCS 0.854 |
+
+**Read the per-rune column, not z.**  The null spread of the model score under random keys is only 7
+nats over 56 000 runes — the statistic is almost deterministic — so a `z` of +36 looks large while being
+110 nats in absolute terms.  A correct decode moves the score by **0.642 nats per rune** (-3.590 to
+-2.948), i.e. 8 317 nats, i.e. **1 188 null-sd**.  The largest deviation among the six ladders is
+0.018 nats per rune, one thirty-sixth of the shift a hit would produce.  So this is a null with the
+instrument's power measured on the same stream, at the same length, in the same units.
+
+**What it retires.**  Lane 44 showed that V-DELETE is readable at 0.90 of plants and that the 0/40 the
+project recorded was a property of the reference beam, not of the construction.  This lane adds the other
+half: with a decoder that provably reads the construction on plants of the same length and style, LP2's
+stream scores **below** the random-key null on the compiled-key families and within 0.02 nats per rune of
+it on the arithmetic ones.  "Every negative is conditional on the construction" now costs less for
+V-DELETE: the construction is tested, and the answer is no.
+
+**Two honest caveats.**  The order-1 DP is the weaker decoder (0.67 against 0.88 on c11 plants), which
+biases this test towards *missing* a hit — the direction that matters.  And the ladder set is six key
+families, not a key-space sweep; the mean rate of 0.23 invisible positions per printed rune is fixed by
+`delta = 0.187`, not fitted here.

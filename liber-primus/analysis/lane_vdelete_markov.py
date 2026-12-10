@@ -371,10 +371,56 @@ def score_path(C, K, path, logT, maxgap=MAXGAP):
     return tot
 
 
+def corpus(nnull=4):
+    """LP2's own stream under V-DELETE, decoded by the language model.
+
+    The order-2 DP's state is `(sk, s_prev)`, so its backpointer table is `n * smax * 9`; at the corpus
+    length that is 684 MB and it is not needed for a null test, where the only question is whether any
+    key family lifts the score above a matched null.  The order-1 DP (`decode`) is used here and that is
+    the weaker of the two, which biases this test *towards* missing a hit.
+    """
+    train, logT = _train()
+    ord2 = DC.fit_chain(train, 2)
+    seq = [r for pg in lc.pages_unsolved() for r in pg]
+    n = len(seq)
+    rng = random.Random("lane43c|lp2")
+    print(f"corpus {n} printed runes, decoded as V-DELETE (mod 29, delta = {DELTA})")
+
+    def sc(st):
+        return ord2([x % N for x in st])
+
+    nulls = []
+    for _ in range(nnull):
+        W = [rng.randrange(N) for _ in range(6 * n)]
+        st, s1, _ = decode(seq, W, logT)
+        if st is not None:
+            nulls.append((s1, sc(st)))
+    mu, sd = statistics.fmean(x[0] for x in nulls), statistics.pstdev(x[0] for x in nulls)
+    mub, sdb = statistics.fmean(x[1] for x in nulls), statistics.pstdev(x[1] for x in nulls)
+    print(f"null (random keys, {len(nulls)}): model {mu:.0f}+-{sd:.0f}   bigram {mub:.3f}+-{sdb:.3f}")
+
+    from lane_twolayer_sweep import ladders
+    best = (-BIG, None)
+    for name, K in ladders(6 * n):
+        st, s1, _ = decode(seq, [k % N for k in K], logT)
+        if st is None:
+            print(f"  {name:>14} no feasible alignment")
+            continue
+        zm = (s1 - mu) / sd
+        zb = (sc(st) - mub) / sdb
+        print(f"  {name:>14} model {s1:9.0f} z {zm:+7.2f}   bigram {sc(st):7.3f} z {zb:+7.2f}")
+        if zm > best[0]:
+            best = (zm, name)
+    print(f"\nbest ladder by the model score: {best[1]} at z {best[0]:+.2f}")
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "plants"
     if mode == "oracle":
         return oracle()
+    if mode == "corpus":
+        return corpus()
     return plants()
 
 
