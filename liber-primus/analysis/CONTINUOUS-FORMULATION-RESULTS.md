@@ -3373,3 +3373,55 @@ same conclusion lane 71 reached for the CPython tail and upstream reached for it
 
 **What this does not cover.**  The reducer (`% 29` here; `grb5_rej` and 2.7's `int(random()*29)` are separate
 families, one of which is lane 72), the transition model (keyskip only), and the register (English only).
+
+## Lane 74 — the GPU port: bit-identical, 63× a core, and the 2³² tails become day-scale
+
+Both the audit and upstream's own strategy document name one item as the thing worth building: a GPU port of the
+exact skip-aware scorer.  Upstream's parked grind (Round 25) is 0.5 % of 2³² after weeks of six-core CPU.  The
+machine here has an RTX 3070 Laptop with 8 GB and **16 cores** (not the six I had been using), so both halves of
+the arithmetic change.
+
+**Correctness before speed.**  The GPU scorer is the same DP as `score_batch`, with the batch dimension on the
+device.  On 512 identical candidates:
+
+```
+verify on 512 candidates: max |CPU - GPU| = 0.000e+00
+```
+
+Bit-identical, not "close": the DP is integer arithmetic and a table lookup, so any difference would be a bug.
+Two bugs were caught this way and by the sequence verification below — a wrong twist index (`(i + NP - NM)`
+instead of `(i + NM)`, which silently changed every seed's stream) and a missing twist before tempering.
+
+**Throughput, measured at five batch sizes:**
+
+| batch | candidates/s |
+|---|---|
+| 16 384 | 2 955 |
+| 65 536 | 23 536 |
+| 131 072 | 29 612 |
+| 262 144 | **31 376** |
+| 524 288 | 30 650 |
+
+The plateau is ~31,000 candidates/s — **63× a single CPU core**, and the whole point: **2³² at this rate is 38
+hours**, against 14 days on CPU at the measured 3 500/s aggregate.  The 240-step sequential DP is why the speed
+comes from batch size rather than from the DP itself: the kernel launches are amortised over 262,144 candidates.
+
+**End-to-end validation of the harness.**  `lane_gpu_block.py` walks a seed range with checkpoints, and on the
+range where the CPU block already had an answer it reproduces it exactly: best score **−4.1685 at seed 13637**,
+the same value the CPU found in lane 73.  A harness that agrees with the CPU on a known range, and whose
+generator agrees with CPython on six seeds, is a harness that can be left running.
+
+**The period-appropriate Python family, also on the device.**  `init_by_array` is 1,247 elementwise passes over
+the batch, which caps the host implementation at ~3,700 seeds/s.  On the device the same loops give **58,524
+seeds/s** with identical output, and end-to-end with the DP the sweep runs at **25,103 seeds/s**, i.e. 2³² in
+**47.6 hours**.  That is the first time the family upstream parked at 0.5 % has a path to completion in two days.
+
+**What is now running, and what it is worth.**  `py27_rr` over the full 2³², resumed from the 524,288 seeds
+already checked in the smoke run, checkpointed every 20 chunks.  Whatever it finds, the flags it writes are
+samples of a null tail and are adjudicated afterwards by the length rule — the same rule that killed seven
+candidates in lane 73, one of which had beaten its bar.  A flag from this run is a candidate, not a result.
+
+**What this does not change.**  The scorer is still keyskip: V-DELETE, V-SILENT and V-TWOLAYER remain separate
+instruments with their own (lower) speeds, and a null here is a null under one transition model.  Speed does not
+buy coverage of a construction the instrument cannot read — lane 65 measured that blindness at 0–2.4 σ and no
+amount of throughput moves it.

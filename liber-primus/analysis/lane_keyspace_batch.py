@@ -382,7 +382,7 @@ def sweep(name, nseeds=1 << 20, chunk=2048, n=240):
     return 0
 
 
-def bar(nseeds=200000, chunk=4096, n=240):
+def bar(nseeds=200000, chunk=4096, n=240, i=0, k=1):
     """The empirical chance bar: the same number of *random* key streams through the same scorer.
 
     The DP maximises over drift paths as well as over the window, so its null has a right tail fatter
@@ -391,7 +391,7 @@ def bar(nseeds=200000, chunk=4096, n=240):
     will be used.
     """
     L2 = model()
-    rng = random.Random("lane56|bar")
+    rng = random.Random(f"lane56|bar|{i}")
     seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
     Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(256)])
     sc0 = score_batch(seq, Kb, L2)
@@ -409,8 +409,8 @@ def bar(nseeds=200000, chunk=4096, n=240):
     el = time.time() - t0
     zmax = (best - mu) / sd
     gauss = math.sqrt(2.0 * math.log(nseeds)) if nseeds > 1 else 0.0
-    print(f"{nseeds} random key streams in {el:.0f}s ({nseeds / el:.0f}/s): "
-          f"null {mu:+.4f} +- {sd:.4f}; max {best:+.4f} = z {zmax:+.2f}")
+    print(f"worker {i}/{k}: {nseeds} random key streams in {el:.0f}s ({nseeds / el:.0f}/s): "
+          f"null {mu:+.4f} +- {sd:.4f}; max {best:+.4f} = z {zmax:+.2f}", flush=True)
     print(f"a Gaussian would give max z about {gauss:.2f} at this many draws; "
           f"the DP's tail is {'fatter' if zmax > gauss + 0.3 else 'comparable'}")
     return 0
@@ -513,7 +513,9 @@ def main():
                      int(sys.argv[4]) if len(sys.argv) > 4 else 1,
                      int(sys.argv[5]) if len(sys.argv) > 5 else 60)
     if mode == "bar":
-        return bar(int(sys.argv[2]) if len(sys.argv) > 2 else 200000)
+        return bar(int(sys.argv[2]) if len(sys.argv) > 2 else 200000, 4096, 240,
+                   int(sys.argv[3]) if len(sys.argv) > 3 else 0,
+                   int(sys.argv[4]) if len(sys.argv) > 4 else 1)
     if mode == "sweep":
         name = sys.argv[2] if len(sys.argv) > 2 else "drand48"
         return sweep(name, int(sys.argv[3]) if len(sys.argv) > 3 else 1 << 16,
