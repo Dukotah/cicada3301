@@ -1425,3 +1425,78 @@ nothing about a key drawn from elsewhere. The plaintext register is English thro
 result inherits the audit's register condition. And the decoder's own error is not zero: 0.907 on
 a plant means the statistic is ~9 % short of a perfect reading, which is squared into the z, not
 hidden.
+
+---
+
+## Lane 36 — the seed space: a different hypothesis, not more coverage
+
+Lane 35's null was over six ladder families, which says nothing about a key drawn elsewhere. The
+concrete targets are the named PRNGs of C12: `drand48`/Perl, `java.util.Random`, MT19937 with
+`init_genrand` (PHP, C++, NumPy legacy, Ruby). `analysis/lane_seedspace.py`.
+
+**Every generator is checked against a published reference before use**, because a mistyped PRNG
+produces a uniform-looking stream that screens clean and proves nothing:
+
+| generator | reference | result |
+|---|---|---|
+| MT19937 `init_genrand(5489)` | first output 3499211612 | **matches** |
+| `java.util.Random(0)` | published `nextInt(100)` = 60 | **matches**: `next(31)` = 1569741360, `%100` = 60, `%29` = 12 |
+| `drand48` | POSIX 48-bit LCG, `srand48(0)` → x = 0x330E | implemented, first raw output 48083817484545 |
+
+My first Java reference was `nextInt(29) = 21`, written from memory. The implementation said 12,
+the disagreement was resolved against the published `nextInt(100) = 60`, and the memory was wrong,
+not the code. Recorded rather than quietly replaced.
+
+**Two hypotheses, two criteria, and they are not the same test.**
+
+**(a) The corpus IS the generator's output** — upstream's C12 criterion: longest run where the
+emitted stream matches the printed runes exactly, forward or in Atbash. Model-free, so the chance
+bar is arithmetic: at `log2(search) = B` a run of `R` turns up about `2^B · 25 912 / 29^R` times.
+
+| sweep | seeds | generators | pickers × orders | streams | log2 | longest run | need |
+|---|---|---|---|---|---|---|---|
+| python loop | 5 000 | 5 | 1 × 2 | 50 000 | 15.6 | **5** | ≥ 14 (upstream floor) |
+| vectorised | 500 000 | 2 (LCG) | 2 × 2 | 2 000 000 | 20.9 | **6** | ≥ 10 |
+| timestamp block | 1 578 240 | 2 (LCG) | 2 × 2 | 6 312 960 each | 22.6 | **6** and **7** | ≥ 10 |
+
+None of the five generators produced a run longer than 7 runes anywhere in the corpus. The
+maximum is a chance quantity, and the numbers say so: for one 12 956-rune stream
+`P(run >= 7) = 12956 / 29^7 = 7.5e-7`, so over 6.3 M streams about **4.7** runs of length 7 are
+expected, and java_util_Random found one. For `R >= 10` the same product is `2e-4` over the whole
+sweep, which is below upstream's 1e-3 bar — so 10 is the honest requirement here and 7 is noise.
+
+The timestamp block is the targeted part: `srand48(time(0))` / `new Random(System.currentTimeMillis())`
+are how a build script in 2013 would actually have seeded, so every minute of 2012-01-01 ..
+2015-01-01 is covered, 1 578 240 seeds per generator. Total over both criteria: **16.65 M streams,
+B = 24.0.**
+
+The vectorised sweep exists because an LCG stream is closed-form in the seed:
+`x_i = (α_i·x_0 + β_i) mod 2⁴⁸` with `α, β` precomputed once, plus a 24-bit split for the
+`mod 2⁴⁸` product so uint64 does not overflow. That buys ~18 000 seeds/s where the Python loop
+buys ~200, and it covers a seed block 100× larger in the same minute.
+
+**(b) The generator is the key stream, under strict-filter keyskip.** This is the hypothesis
+upstream's C12 does not test at all, and it needs a language model, not a run match: decode the
+corpus under the generator's stream and ask whether the result reads as English. Statistic: lane
+34's windowed max-over-Caesar score, whose power on a keyskip plant is **z = +133** at this length.
+
+| generator | seeds | max z | median z | mean z | above z = +6 |
+|---|---|---|---|---|---|
+| drand48 | 300 | +2.51 | 0.00 | −0.00 | 0 |
+| java_util_Random | 300 | +3.04 | +0.10 | +0.12 | 0 |
+| mt_init_genrand | 300 | +2.39 | +0.06 | +0.12 | 0 |
+| cpython_random | 300 | +2.35 | +0.06 | +0.07 | 0 |
+| sha256 | 300 | +2.32 | +0.01 | +0.05 | 0 |
+
+Null from uniform keys in the same process: −3.9606 ± 0.0061. So a generator's stream scores like
+a random stream to within a tenth of the score's scale, and **no generator is a keyskip keystream
+with 133 σ of margin.** The small positive mean (+0.05 to +0.12) is the expected consequence of
+picking the maximum over 29 offsets on 323 windows for a fixed stream.
+
+**What this lane does and does not add.** It does not add coverage: upstream swept 2³² seeds per
+generator, B = 39.6, which contains every seed I touched. What it adds is (i) an independent
+implementation of the four generators with references, (ii) a **different hypothesis** tested with
+a language model — generator-as-keystream under strict-filter keyskip — which C12 does not
+address, powered at 133 σ, and (iii) confirmation of the run criterion inside a subset of their
+space with my own code. Presenting (a) as if it beat their sweep would be false, and the honest
+statement is that the two criteria partition the hypothesis space differently.
