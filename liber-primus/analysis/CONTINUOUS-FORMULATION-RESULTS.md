@@ -638,3 +638,86 @@ under sign ± and plain/reflected ciphertext. **Best 1.324, and 0 cells above th
 The same two-draw instrument is what produced every other result here, and its own cross-check is the
 one in the table above: 1.763 on its own plant, 1.007 on the other model's. Read every earlier null as
 "two-draw rejection model", which is now a measured statement rather than an unexamined premise.
+
+---
+
+## Lane 21 — coverage audit: my instrument implements one of four admissible constructions
+
+Lane 20 found that my decoder was blind to one alternative encoder rule. It was worse than that: the
+doublet census of round 48 (`challenges/c11_alt_constructions.py`) lists **four** constructions that
+reproduce LP2's 86 doublets and cannot be told apart at LP2's size, and my instrument implements one.
+
+| construction | encoder | reference beam upstream | my instrument |
+|---|---|---|---|
+| KEYSKIP | strict filter over the key only | 40/40 | implemented |
+| V-DELETE | strict filter, then each cipher rune deleted with p = 0.187 | 0/40 | **blind** |
+| V-SILENT | mod 36, 7 silent symbols, word space = symbol 29 | 0/40 | **blind** |
+| V-TWOLAYER | keyskip + a second shift jumping with p = 0.186 | 0/40 | **blind** |
+
+**Measured, not assumed** (`chain_lane/probe_cover.py`, 6 plants × 240 runes, *correct* key handed to my
+decoder): KEYSKIP recovery 0.583; V-DELETE 0.297, which is the accidental floor for an LCS between two
+29-ary streams of that length (≈ 0.37 expected, 0.297 observed below it). My decoder does not merely do
+badly on V-DELETE — it reads it as noise.
+
+**Why it is blind, with the number** (`chain_lane/lane_delete.py`, 3 plants × ~320 runes): deleting 18.7 %
+of the symbols destroys every 4-gram, so the quadgram score cannot separate a correct key from a wrong
+one at all — 0.314 against 0.311, score −7.99 against −7.97. This is structural blindness, not weakness.
+
+**Where the information nevertheless is** (`chain_lane/ioc_delete.py`, oracle deletion mask, 4 plants per
+point): the coincidence rate of the *visible* plaintext,
+
+| length | correct key | wrong key | uniform 1/29 |
+|---|---|---|---|
+| 400 | 0.0621 | 0.0353 | 0.0345 |
+| 1200 | 0.0622 | 0.0345 | 0.0345 |
+
+The channel under V-DELETE does leak, 0.062 against 0.0345, and it leaks precisely in the statistic that
+is robust to holes. What is needed is not an n-gram beam but a drift search scored by coincidence.
+
+**Read every earlier lane accordingly.** Lanes 8–20 are statements about KEYSKIP. Under the other three
+constructions they are silent — not negative. This is the same defect as lane 20, one level up.
+
+---
+
+## Lane 22 — the strict-filter construction is excluded by theorem, not by fit
+
+`liber-primus/lean/lp2/` (Lean 4.36.0-rc2, no Mathlib dependency, `lake build` in 0.6 s):
+
+| theorem | statement |
+|---|---|
+| `go_noAdj` | the strict filter cannot print two adjacent equal symbols — for any alphabet, any combiner `f : P → K → A`, any key, any plaintext |
+| `not_in_range` | consequently a ciphertext containing an equal adjacent pair lies outside the filter's range |
+| `corpus_has_doublet` | the embedded LP2 stream does contain one (computed over all 12 956 runes) |
+| `strict_keyskip_cannot_print_corpus` | **strict-filter keyskip cannot print LP2 at all** |
+
+This converts "KEYSKIP fits badly" into a combinatorial exclusion, and by elimination it *forces* one of
+the three constructions of lane 21 — or a mechanism with no filter at all. The hypothesis space is
+narrowed by proof rather than by preference.
+
+`any_plaintext_fits_corpus` (same package) is the other side: with a free key stream **every** 12 956-rune
+plaintext is compatible with LP2. So no test on the printed runes can exclude a plaintext; what remains
+recoverable is exactly what the construction does not leave free — the rejection rule and the key's
+structure.
+
+**What this does not prove.** It does not pick among V-DELETE, V-SILENT and V-TWOLAYER; it does not say
+anything about literary content; and the two corpus facts use `native_decide` (the axiom
+`Lean.ofReduceBool`), while the mechanism theorems use no extra axioms. `#print axioms` in the build
+output states this.
+
+---
+
+## Lane 23 — next instrument, with its success criterion fixed in advance
+
+**Target.** A drift decoder: state = (key-pointer drift, quadgram tail), transition = consume
+d ∈ {0,…,D} extra key symbols before each printed rune, score = coincidence at small lags (gap tolerant)
+rather than quadgrams.
+
+**Pre-registered criterion.** On V-DELETE plants with the correct key the decoder must reach visible-IoC
+≥ 0.055 while the wrong-key arm stays ≤ 0.040 at the same length, at ≥ 80 % of plants; only then may it
+be pointed at LP2. Failure of the plant arm is `void`, not a null about LP2.
+
+**Null for LP2.** The same decoder under a wrong key family must return ≈ 0.0345; any LP2 reading must
+beat the maximum over the wrong-key families, not a fixed threshold.
+
+**Not started.** This lane is the trigger named in the triage for §4.A (mod-36 / 35–37 symbols),
+§4.B–C (hidden state) and §5 (CP-SAT): each of them needs this decoder's state space to exist first.
