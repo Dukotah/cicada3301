@@ -3290,3 +3290,35 @@ it** — only a C/GPU port of the scorer, which upstream itself estimates at hou
 hypothesis-fishing: both were real API behaviours of the same interpreter family in the relevant years, and each
 is a single pre-registered family with its own null, not a search over reductions.  A family that tested *four*
 reducers and reported the best one would be fishing; listing four and reporting all four is not.
+
+## Lane 72 — the Py2.7 reducer on the clock block: null, and the reason the family was missing
+
+Lane 71 established that my CPython arm had been drawing with the *modern* reducer.  The period-appropriate
+one — Python 2.7's `randrange(29)` = `int(random() * 29)`, two MT words per rune, no rejection — is now a
+separate family `cpython27_rr`, and the clock block has been run on it: every whole minute from 2012-01-01 to
+2015-01-01, 1,578,240 seeds, two workers of 789,120, keyskip, batched scorer at n = 240.
+
+| worker | seeds | best seed | best score | z |
+|---|---|---|---|---|
+| 0/2 | 789,120 | 1418474040 | −4.1671 | **+5.17** |
+| 1/2 | 789,120 | 1393124580 | −4.1631 | **+5.22** |
+
+The bar for a 1.58 M-draw block is about +5.4 (measured, not assumed: 200,000 random keys give a maximum of
++5.09 against a Gaussian expectation of 4.94, and the block is eight times larger).  Neither leader reaches it,
+and both decay with length under the pre-registered rule:
+
+| candidate | z at 240 | z at 600 | z at 1200 |
+|---|---|---|---|
+| 1418474040 | +5.95 | +3.16 | +1.70 |
+| 1393124580 | +5.99 | +1.45 | +2.00 |
+
+**So the reducer fix does not produce a hit — it closes a real gap.**  That is the whole point of doing it: the
+previous arm would have said "CPython is covered on the clock block" while testing the reduction a 2013 script
+would not have used, which is the same defect as the periodic-key test being keyskip-only, one layer down.  The
+two arms are now both null and both stated with their own bar.
+
+**What this does not cover.**  It is one reducer on one seed block.  Python 2.7's `choice()` on a list of 29
+runes routes through the same `int(random() * 29)`, so it is the same family; but `random.shuffle()` and
+`sample()` consume draws differently, and a script that shuffled a deck and dealt runes is a different stream
+that this lane does not touch.  And, as everywhere in this project, keyskip only: under V-DELETE (0.86
+readable) and V-SILENT (0.92) the same null is weaker.
