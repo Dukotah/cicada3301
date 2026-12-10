@@ -3126,3 +3126,54 @@ evidence for one, and the flank-identity rate is 2.89 % against 3.45 % expected 
 i.e. slightly *below* the null, in the direction of fewer interposed runes.  What it shows is that the
 bound I published was stronger than the estimator behind it, and the weaker true statement has to be the one
 in the header.
+
+## Lane 68 — C-02: the forcing detector, a near-miss on ᛠ at line starts, and why the near-miss is not one
+
+The upstream note is right that the pooled monogram χ² = 26.4 on 28 df is blind to a constraint the author
+had to satisfy at particular positions: a forcing is invisible to the pooled marginal by construction.  So
+the test is per position class — line first, line second, line last, word first, word last, page first, page
+last (594 lines, 3,316 words, 55 pages) — with the largest single-symbol excess as a z, and the maximum over
+classes and symbols calibrated against a surrogate that permutes rune identities **within each page**, so
+page lengths, line lengths, word lengths and every page's own multiset survive.
+
+| class | n | max z | symbol | surrogate mean \|z\| | surrogate 95th | Kuiper |
+|---|---|---|---|---|---|---|
+| **line first** | 594 | **+3.75** | ᛠ | 2.22 | 3.15 | 0.0987 |
+| line second | 594 | +2.94 | ᛁ | 2.30 | 3.15 | 0.0414 |
+| line last | 594 | +2.00 | ᚹ | 2.32 | 3.27 | 0.0468 |
+| word first | 3,316 | +2.47 | ᛠ | 1.95 | 2.71 | 0.0294 |
+| word last | 3,316 | +2.31 | ᚢ | 2.08 | 2.79 | 0.0105 |
+| page first | 55 | +2.49 | ᚫ | 2.24 | 3.68 | 0.1397 |
+| page last | 55 | +2.58 | ᚯ | 2.53 | 3.86 | 0.1206 |
+
+The bar that matters is the multiplicity one: 7 classes × 29 symbols = 203 cells needs |z| > 3.9, and
+nothing reaches it.  But one cell is interesting enough to chase rather than file: **ᛠ at line starts, 38
+observed against 21.1 expected, z = +3.75**, one-sided surrogate p < 0.0025 over 400 surrogates
+(mean 0.025, sd 0.905, max 2.641), and the same symbol is the top excess at word starts too (+2.47) — a
+coherent pair, which a single random cell would not usually produce.
+
+**Then it dissolves, and the dissolving is the result.**  Three checks:
+
+1. Split the book at its midpoint (a pre-registered split, not a chosen one).  Pages 0–26: 12 ᛠ at 299 line
+   starts against 11.5 expected, **z = +0.14**.  Pages 27–54: 26 against 9.5, **z = +5.41**.  So whatever
+   this is, it is second-half only.
+2. Look at the top six line-initial symbols in each half.  In **both** halves nearly every frequent symbol is
+   over-represented at line starts (ratios 1.27–1.88 and 1.54–2.72).  That is arithmetically impossible for
+   all symbols at once, so what the statistic is seeing is a **shape change**: the line-initial distribution
+   is more concentrated than the body, not one symbol pushed up.  ᛠ is merely its top element in the second
+   half, and ᛈ is the top element in the first half at a comparable ratio (1.88).
+3. Kuiper's V moves with it (0.0987 at line starts against 0.0294 at word starts), i.e. the whole
+   distribution differs, which is the same reading.
+
+**Verdict.**  No individual forcing clears the bar, and the one candidate that looked like a message-bearing
+constraint is a concentration effect that appears in both halves of the book.  What is real is milder and
+worth one line in the state document: *LP2's line-initial distribution is more concentrated than its body,
+by about 1.5–1.9× in its top symbols, in both halves, and no single-symbol forcing clears a 203-cell bar.*
+This is a positional structure that carries no message as far as this instrument can see, and it does not
+touch any pairwise statistic the project relies on.
+
+**What this does not prove.**  It does not exclude an acrostic.  An acrostic need not shift the marginal
+distribution of the line-initial symbols in a way a per-symbol z can see: a message of 594 letters taken from
+the line initials would be visible only as *sequence*, and the natural test for that is whether the line
+initials read as text, which is a language test rather than a distribution test.  That is q19, and it is
+cheap: the 594-letter string is extracted by this script already.
