@@ -2758,3 +2758,49 @@ That is the constraint the key-space lanes inherit: 240-rune windows are inside 
 which is why the batched scorer of lane 56 was built at 240 and why its 26 σ of per-candidate power is
 honest at that length.
 
+## Lane 60 — C16 from the ledger's side: which negatives actually carry their three conditions?
+
+The brief now says every negative is conditional on the key space, the transition model and the adjudicator's
+register, and that a null measured under one construction says nothing about the other three.  That is a claim
+about the *ledger*, and the ledger is machine-readable (`liber-primus/LEDGER.json`, 172 rows), so it can be
+checked by machine instead of by reading forty prose documents.  `lane_ledger_census.py` classifies every row
+by keyword over the fields that carry its own words — hypothesis, coverage, not_covered, result,
+control_detail, notes, threshold — and prints the keyword lists with the result so a reader can disagree with
+the classification.  It is a census of what is **stated**, not a verdict on what is true.
+
+| status | rows | keyspace | transition | register | decodes | silent on transition | silent **and** a decode |
+|---|---|---|---|---|---|---|---|
+| negative | 48 | 39 | 33 | 36 | 42 | 15 | **12** |
+| eliminated | 5 | 4 | 4 | 5 | 4 | 1 | 0 |
+| partially-run | 15 | 11 | 7 | 6 | 12 | 8 | **5** |
+| **total (68)** | | 54 | 44 | 47 | 58 | **24** | **17** |
+| open | 20 | 6 | 4 | 3 | 8 | 16 | 6 |
+| measured | 49 | 34 | 30 | 31 | 42 | 19 | 16 |
+
+**Seventeen decode negatives are silent on the transition model.**  A decode negative is a row whose result
+came out of a construction-specific decoder, so it is exactly a row that inherits C2 — and these seventeen do
+not say so: `B-05`, `B-21`, `R12-C1`, `A-02`, `A-05`, `H-03`, `I-02`, `I-04`, `B-11`, `B-23`, `R16-PRNG`,
+`R22-D-ILLUSTRATION-DROPCAP`, `R23-A2-LINE-ACROSTIC`, `R20-N1-PDF-RUNIC-FONT-HUNT`, `R28-L5-PAYLOAD-MICRO`,
+`R29-L1-ONION-STEGO`, `R30-B1-BLOB-CRYPTO`.  That is C16's candidate list, and it is the project's own
+headline lesson turned on itself: *a null from an instrument that was never shown to detect the answer is not
+a negative*.  Seventeen of the ledger's negatives were measured by a decoder that implements one of four
+admissible constructions and do not record that fact in the fields an auditor reads.
+
+Three of them are worth naming for what they say rather than what they omit.  `B-05` (70 680 beam decodes,
+best −6.745 against a −5.5 bar) is a *beam* negative, i.e. keyskip-shaped by construction.  `R16-PRNG` (52 556
+decodes over seven named generators) states its own gap precisely: "full 2^32 seed sweep (~0.004 % coverage per
+generator per orientation)" and "PHP mt_rand runtime cross-validation".  And `B-21` closes with "It is not
+closed.  PHP mt_rand alone is an open, named, high-prior gap."
+
+**Eight negative rows have no passed positive control** in the field (`A-02`, `B-01`, `H-02`, `I-02`, `I-04`,
+`B-13`, `R26-A-GEN-SWEEP-FIRST-FIRE`, `R26-B-KEYTEXT-RUNNINGKEY-SKIPAWARE`), and two of those carry the
+evidence in free text instead (`control PASS ...`, `CONTROL_PASSED=True`) — which is the structural problem the
+ledger was built to fix, still present in its own rows: a machine-checkable field left empty while the answer
+sits in prose.
+
+**What this does not say.**  The classification is by keyword, so "silent" means "does not use any of these
+words", which over-counts: a row can be conditional and never say `keyskip`.  It also cannot see whether a row
+that mentions a transition model *tested* the others — the field that would answer that (`coverage`) exists in
+166 of 172 rows but is prose.  What the census establishes is the size of the audit surface: 24 negatives that
+would have to be re-read, 17 of which are decoder-shaped, and that number is the honest scope of C16.
+

@@ -156,7 +156,7 @@ def lcg_streams(seeds, n, java=False):
 M32 = np.uint32(0xFFFFFFFF)
 
 
-def mt_streams(seeds, n):
+def mt_raw(seeds):
     """MT19937 with `init_genrand`, batched over seeds — PHP, C++, NumPy legacy, Ruby.
 
     Nothing here is approximate: the seeding recurrence, the in-place twist (which reads entries it has
@@ -164,8 +164,6 @@ def mt_streams(seeds, n):
     implementations of `lane_seedspace.mt_init_genrand_stream`, vectorised across seeds instead of across
     time.  One twist yields 624 outputs, which covers the longest key this lane asks for.
     """
-    if n > 624:
-        raise SystemExit("mt_streams covers one twist (624 outputs); ask for less")
     B = len(seeds)
     MT = np.zeros((B, 624), dtype=np.uint32)
     MT[:, 0] = np.array([int(v) & 0xFFFFFFFF for v in seeds], dtype=np.uint32)
@@ -181,7 +179,75 @@ def mt_streams(seeds, n):
     y ^= (y << np.uint32(7)) & np.uint32(2636928640)
     y ^= (y << np.uint32(15)) & np.uint32(4022730752)
     y ^= y >> np.uint32(18)
-    return (y[:, :n] % np.uint32(N)).astype(np.int64)
+    return y
+
+
+def mt_streams(seeds, n):
+    """`init_genrand` outputs reduced mod 29 — the shape used by the keyskip sweep."""
+    if n > 624:
+        raise SystemExit("mt_streams covers one twist (624 outputs); ask for less")
+    return (mt_raw(seeds)[:, :n] % np.uint32(N)).astype(np.int64)
+
+
+# ---------------------------------------------------------------- PHP mt_rand(0, 28)
+LOAD_LIMIT = (1 << 31) - ((1 << 31) % N)          # 2^31 - 8, PHP's rejection limit for range 28
+
+
+def php_streams(seeds, n):
+    """PHP's `mt_rand(0, 28)` after `mt_srand(seed)`, batched.
+
+    Three things are PHP rather than the reference MT: `mt_rand` returns the tempered word **shifted right
+    by one** (a 31-bit draw), the range reduction is `draw % 29` only after rejecting draws above
+    `2^31 - (2^31 mod 29)` — eight values out of 2^31, so about 1.5 draws in the whole 1.58 M-seed block —
+    and `mt_srand(seed)` under `MT_RAND_MT19937` (PHP 7.1's default and later) is `init_genrand(seed)`.
+    Rows that hit a rejection are regenerated one at a time rather than approximated.
+
+    What this is *not* checked against: a PHP runtime.  The ledger's own `not_covered` for this family says
+    so ("PHP mt_rand runtime cross-validation (no PHP runtime on machine)"), and this lane inherits that
+    gap — the base MT is validated against mt19937ar's published outputs, the PHP wrapper is implemented
+    from the source semantics.
+    """
+    if n > 623:
+        raise SystemExit("php_streams covers one twist minus the redraw; ask for less")
+    y = mt_raw(seeds)
+    bits = (y[:, :n] >> np.uint32(1)).astype(np.int64)
+    bad_rows = np.where((bits >= LOAD_LIMIT).any(axis=1))[0]
+    out = bits % N
+    for r in bad_rows:
+        out[r] = np.array(php_stream_scalar(int(seeds[r]), n), dtype=np.int64)
+    return out, len(bad_rows)
+
+
+def php_stream_scalar(seed, n):
+    """The same stream one seed at a time, with PHP's redraw on rejection."""
+    import lane_seedspace as SS
+    raw = []
+
+    # raw tempered words from the reference implementation, obtained by walking its own state
+    mt = [0] * 624
+    mt[0] = int(seed) & 0xFFFFFFFF
+    for i in range(1, 624):
+        mt[i] = (1812433253 * (mt[i - 1] ^ (mt[i - 1] >> 30)) + i) & 0xFFFFFFFF
+    for i in range(624):
+        y = (mt[i] & 0x80000000) + (mt[(i + 1) % 624] & 0x7FFFFFFF)
+        mt[i] = mt[(i + 397) % 624] ^ (y >> 1)
+        if y % 2:
+            mt[i] ^= 2567483615
+    for v in mt:
+        y = v
+        y ^= y >> 11
+        y ^= (y << 7) & 2636928640
+        y ^= (y << 15) & 4022730752
+        y ^= y >> 18
+        raw.append(y >> 1)
+    out, k = [], 0
+    while len(out) < n:
+        v = raw[k % len(raw)]
+        k += 1
+        if v >= LOAD_LIMIT:
+            continue
+        out.append(v % N)
+    return out
 
 
 def gen_streams(name, seeds, n):
@@ -191,6 +257,8 @@ def gen_streams(name, seeds, n):
         return lcg_streams(seeds, n, java=True)
     if name == "mt_init_genrand":
         return mt_streams(seeds, n)
+    if name == "php_mt_rand":
+        return php_streams(seeds, n)[0]
     fn = SS.GENS[name]
     return np.array([fn(int(s), n) for s in seeds], dtype=np.int64)
 
