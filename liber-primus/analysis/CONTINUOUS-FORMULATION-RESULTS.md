@@ -1500,3 +1500,80 @@ a language model — generator-as-keystream under strict-filter keyskip — whic
 address, powered at 133 σ, and (iii) confirmation of the run criterion inside a subset of their
 space with my own code. Presenting (a) as if it beat their sweep would be false, and the honest
 statement is that the two criteria partition the hypothesis space differently.
+
+---
+
+## Lane 37 — the register: retired for my instrument, alive for the project's
+
+Every score in this repo is English. The audit's A14 says what that costs: with the correct key
+upstream's instrument ranks vowel-dropped English *below a false key*, and its power at its own
+bar is English 1.00, Old English 0.58, Latin 0.33, **Welsh 0.00**. So every null here is
+conditional on "the plaintext is English", and no lane had tested the other registers.
+`analysis/lane_register.py`.
+
+**Registers.** English (Self-Reliance, 41 875 runes), Welsh (Mabinogion, 428 133), Old English
+(the rune poem, 2 327 — thin, order-1 chain only, stated as such), Latin (Caesar, *De Bello
+Gallico* 1–4, 144 167 characters from thelatinlibrary.com). All four map into rune indices 0–28
+through `skipdecode.eng_to_idx`; Latin needed NFKD and a strip to letters.
+
+**An instrument defect was caught first, and it is the same one as lane 34.** The "uniform"
+baseline was written `[random.Random(seed).randrange(N) for _ in range(n)]`, which constructs a
+fresh RNG on every draw and therefore returns a **constant stream**. A constant stream has all
+differences equal to zero, some models give that high probability, and the baseline duly scored
+*above* real text: the first cross matrix reported Latin as readable by nothing, at 0.00, under
+every model including its own. One RNG drawn n times fixes it. Recorded because it is the second
+time in this session that a null of the wrong population nearly became a result.
+
+**1. Cross matrix** — fraction of 40-rune windows of that text scoring above the maximum of the
+same number of uniform windows, under that model:
+
+| model vs text | english | welsh | oldenglish | latin |
+|---|---|---|---|---|
+| english | 1.00 | 0.93 | 0.70 | 0.83 |
+| welsh | 0.93 | 1.00 | 0.10 | 0.63 |
+| oldenglish | 0.30 | 0.07 | 1.00 | 0.00 |
+| latin | 0.53 | 0.57 | 0.17 | 1.00 |
+
+**2. Rank matrix** — the audit's actual claim, and the one that matters: with the correct key,
+is it ranked above false keys? Cell = z of the correct key's score over four wrong keys, each
+plant enciphered in its own register and decoded with its own model:
+
+| model vs plant | english | welsh | oldenglish | latin |
+|---|---|---|---|---|
+| english | +53.7 | **+25.8** | +7.6 | **+28.2** |
+| welsh | +25.5 | +25.0 | +10.4 | +11.6 |
+| oldenglish | +6.1 | +7.9 | +32.0 | +7.9 |
+| latin | +123.2 | +26.9 | +13.1 | +98.9 |
+
+Every cell is positive. An English difference-chain model ranks the correct key **+25.8 σ** above
+false keys on a Welsh plaintext and **+28.2 σ** on Latin, where the quadgram scorer has power 0.00
+and 0.33. That is the difference between a model of *language* and a model of *English*.
+
+**3. Plant-and-recover per register** (power of each arm, matching model):
+
+| register | recovery | chain | null | z |
+|---|---|---|---|---|
+| english | 0.702 | −2.5800 | −3.9743 ± 0.016 | +88.8 |
+| welsh | 0.772 | −2.6075 | −4.0582 ± 0.006 | +242.4 |
+| oldenglish | 0.789 | −3.0309 | −3.7499 ± 0.027 | +26.9 |
+| latin | 0.874 | −2.3084 | −4.1152 ± 0.011 | +162.4 |
+
+**4. The corpus, under each register's own model and null** (6 ladders each):
+
+| register | null | best ladder | score | z |
+|---|---|---|---|---|
+| english | −3.9866 ± 0.0110 | fib | −3.9970 | −0.94 |
+| welsh | −4.0469 ± 0.0111 | fib | −4.0458 | **+0.10** |
+| oldenglish | −3.7339 ± 0.0058 | cubes | −3.7464 | −2.17 |
+| latin | −4.0875 ± 0.0061 | fib | −4.0922 | −0.76 |
+
+**Verdict.** LP2 is not strict-filter keyskip under six ladder families in *any* of the four
+registers, with per-register power between 27 σ and 242 σ. The audit's third condition —
+"adjudicator register: English quadgrams" — is therefore **retired for this instrument and stands
+for every number produced with the project's quadgram scorer**, which is exactly the split the
+audit asked for and never got: it named the condition without saying which results survive it.
+
+**What this does not prove.** Old English is 2 327 runes with an order-1 chain, so its z of +26.9
+is the weakest arm and its null is the least informative. Latin comes from a single author. The
+rank test uses four wrong keys, so its z values are coarse. And the plants are keyskip without the
+two-layer shift — lane 35 covers that layer for English only.
