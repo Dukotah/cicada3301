@@ -250,6 +250,49 @@ def php_stream_scalar(seed, n):
     return out
 
 
+# ---------------------------------------------------------------- glibc rand() / random(), TYPE_3
+def glibc_streams(seeds, n):
+    """glibc's `rand()` after `srand(seed)` — the generator behind pdfTeX's `pdfuniformdeviate`.
+
+    glibc's default is the 34-word additive-feedback generator TYPE_3 with a **31-word** state: 31 words of
+    the Park-Miller seed recurrence, then the 3-separated feedback `state[f] += state[r]` over a 31-word ring
+    with f starting at 3 and r at 0, and **310 discarded draws** (10 x DEG_3).  pdfTeX's
+    `pdfsetrandomseed` + `pdfuniformdeviate 29` is exactly this through libc's `srand`/`rand`, which is why
+    the family belongs to a TeX-pipeline hypothesis and why it is not `drand48` or MT19937.
+
+    Three wrong versions were tried before the anchor matched (a 344-word state, 344 discards, 34 discards);
+    the canonical `srand(1); rand()` = 1804289383 pins it, and the batched version is checked against that
+    scalar reference.
+    """
+    B = len(seeds)
+    DEG = 31
+    st = np.zeros((B, DEG), dtype=np.uint32)
+    word = np.array([int(v) & 0xFFFFFFFF for v in seeds], dtype=np.uint32)
+    word = np.where(word == 0, np.uint32(1), word)      # glibc maps a zero seed to 1
+    st[:, 0] = word
+    A = np.uint64(16807)
+    M = np.uint64(2147483647)
+    for i in range(1, DEG):
+        st[:, i] = ((A * st[:, i - 1].astype(np.uint64)) % M).astype(np.uint32)
+
+    f, r = 3, 0
+
+    def draw():
+        nonlocal f, r
+        st[:, f] = st[:, f] + st[:, r]
+        out = (st[:, f] >> np.uint32(1)) & np.uint32(0x7FFFFFFF)
+        f = (f + 1) % DEG
+        r = (r + 1) % DEG
+        return out
+
+    for _ in range(10 * DEG):
+        draw()
+    out = np.empty((B, n), dtype=np.int64)
+    for i in range(n):
+        out[:, i] = draw().astype(np.int64) % N
+    return out
+
+
 def gen_streams(name, seeds, n):
     if name == "drand48":
         return lcg_streams(seeds, n, java=False)
@@ -259,6 +302,8 @@ def gen_streams(name, seeds, n):
         return mt_streams(seeds, n)
     if name == "php_mt_rand":
         return php_streams(seeds, n)[0]
+    if name == "glibc_rand":
+        return glibc_streams(seeds, n)
     fn = SS.GENS[name]
     return np.array([fn(int(s), n) for s in seeds], dtype=np.int64)
 

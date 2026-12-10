@@ -2804,3 +2804,37 @@ that mentions a transition model *tested* the others — the field that would an
 166 of 172 rows but is prose.  What the census establishes is the size of the audit surface: 24 negatives that
 would have to be re-read, 17 of which are decoder-shaped, and that number is the honest scope of C16.
 
+## Lane 61 — is the filter a side channel into the key generator?  No, and here is the number
+
+The idea is attractive enough to deserve a measurement rather than an argument: the corpus suppresses
+adjacent repeats at 0.81, so the pointer over the key stream advances at a data-dependent rate, and if the key
+comes from a seed then the *pattern* of advancement might be consistent only with the true seed — a
+language-free channel into the generator's state.
+
+Two things settle it.  The first is structural and was already proved here: the skip condition reads only
+`(C, K)` (lane 47's completeness result), so the set of positions where a coin *can* fire is a function of the
+ciphertext and the candidate key, and the coin itself is `Bernoulli(s)` independent of both.  Therefore
+`P(path | C, K)` has a law that does not depend on `K`; the only `K`-dependence is which positions are
+*eligible*, and the exact DP already uses exactly that.  The doublet pattern is a deterministic function of
+`C` (`C[i] == C[i-1]`), so as an observable it carries nothing beyond `C`.
+
+The second is the measurement.  The strongest language-free statistic the filter supports is the exact DP's
+own score with the language model **set to zero** — every term left is the filter's: `log(1 - s)` at a printed
+repeat and `log s` per skip.  Batched scorer, 240 runes, one plant, 200 random-key nulls:
+
+| adjudicator | plant | null (200 keys) | separation | best of 200 nulls |
+|---|---|---|---|---|
+| **filter only** (language model zeroed) | −0.01554 | −0.00942 ± 0.00350 | **−1.75 σ** | −0.00155 |
+| the same DP with the bigram | −2.58612 | −4.65992 ± 0.07739 | **+26.80 σ** | −4.32286 |
+
+The filter-only score puts the **true key below the null mean**, and below the best of two hundred random
+keys.  It is not weak, it is empty: with the language term removed the DP is maximising over paths of a
+statistic whose expectation is the same for every key, so what is left is noise with a slight negative bias
+from the true path's forced skips.
+
+That also retires the variant that was tried earlier in this project, the legal-skip count along the best
+path (z = 0.32 at step 1 and 2.05 at step 2 against a path-maximised null): it failed for the same reason and
+not for want of tuning.  **There is no language-free test of a key for an additive cipher with a uniform key
+stream, and the filter is not an exception** — it is the construction's only structure, and the construction
+was chosen so that its structure depends on the ciphertext alone.
+
