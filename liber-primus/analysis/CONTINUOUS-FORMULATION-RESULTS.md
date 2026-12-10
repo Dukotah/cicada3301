@@ -2744,8 +2744,8 @@ confirmation would actually use.
 | V-DELETE margin | +1.30 | +0.98 | +1.00 | +0.80 |
 | V-SILENT recovery | 0.920 | 0.873 | 0.776 | **0.805** |
 | V-SILENT margin | +1.07 | +1.13 | +0.83 | +0.98 |
-| V-TWOLAYER recovery | 0.942 | **0.792** | — | — |
-| V-TWOLAYER margin | +0.56 | +1.05 | — | — |
+| V-TWOLAYER recovery | 0.942 | **0.792** | 0.746 | running |
+| V-TWOLAYER margin | +0.56 | +1.05 | +0.74 | running |
 
 Three readings.  KEYSKIP is flat in both columns — its state does not grow with the length, so the window is
 free and a sweep may use any length it likes.  The other three lose recovery as the window grows but keep a
