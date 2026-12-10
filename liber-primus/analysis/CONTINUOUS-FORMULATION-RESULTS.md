@@ -932,3 +932,68 @@ assumed, because the audit was right that nobody had tested it.
    claimed.
 4. One statistic is not C18: the audit's proposal was a battery of ≥ 20 directions. This closes
    one of them with power.
+
+---
+
+## Lane 28 — what T7 actually is, and one correction to the audit's reading of it
+
+T7 is the only live structure in the corpus, so it is worth knowing *which* structure. Three
+mechanisms give a positive lag-1 autocorrelation of the 85 inter-doublet gaps, and they imply
+different ciphers: a drifting doublet rate (sessions), alternation (that would be negative), or
+a run of adjacent long gaps. `analysis/lane_t7_structure.py` separates them.
+
+**First, a correction I owe the audit.** My previous triage said its localisation
+"400 / 712 / 537" did not reproduce. It does: those are gaps at indices **17, 18, 19** — three
+*consecutive* gaps, not the three largest values. My "553 / 662 / 712" were the largest values
+taken out of order. The audit was right; my check was comparing different objects.
+
+**Second, T7 is not one outlier.** Removing the very run the audit localises leaves a positive
+autocorrelation of the same sign:
+
+| gap set | ac1 | n | z vs site-matched null |
+|---|---|---|---|
+| all gaps | +0.3795 | 85 | +3.71 |
+| **drop 17–19 (the localised run)** | **+0.2235** | 82 | **+2.19** |
+| drop 8–9 (553, 390) | +0.4193 | 83 | — |
+| drop both runs | +0.2333 | 80 | — |
+| leave-one-out over the six largest | +0.278 … +0.385 | 84 | — |
+
+No single gap or run carries it. The structure is broader than the span the audit names, which
+makes it harder to dismiss as a local accident and harder to explain as a single event.
+
+**Third, and this corrects the audit's inference, the marginal doublet rate does not drift.**
+The audit's third document reads the per-1000 counts `[8,3,7,2,6,9,10,8,11,2,9,6,5]` (spread
+2…11, ratio 5.5) as evidence of a four-fold rate contrast and proposes that C5b's prior be moved
+from contrast 1.8 to 4. That spread is what a constant rate produces:
+
+| window | counts | χ² | df | p95 |
+|---|---|---|---|---|
+| 1000 | 8,3,7,2,6,9,10,8,11,2,9,6 | 15.1 | 11 | 18.7 |
+| 2000 | 11,9,15,18,13,15 | 3.8 | 5 | 10.2 |
+| 4000 | 20,33,28 | 3.2 | 2 | 5.3 |
+
+All three are inside their nulls, so a rate drift on a 1–4 thousand rune scale is **excluded**,
+and with it the "sessions of four-fold different skip rate" reading. At the same time the span
+the audit localises really is depleted: 2 739–4 388 holds 3 doublets in 1 649 runes, rate
+**0.00182** against the book's **0.00664**, a factor of 6.5. Marginal counts cannot see that
+(1.6 windows' worth), which is exactly why T7, and not a rate test, is the live statistic.
+
+**What this leaves as the type constraint.** T7 requires a mechanism that is *not memoryless*
+and whose deviation is **concentrated** — a depleted span plus adjacent long gaps — rather than a
+smoothly drifting rate. It does not license a session model with a four-fold contrast.
+
+**Coverage limits, recorded rather than glossed.**
+
+1. Page resolution cannot be tested: expected doublets per page is **1.56** (need E > 3); 13 of
+   55 pages have none, the maximum is 5. Only 5 pages have more than 3 doublets, so the
+   within-page ac1 (−0.2649 over 18 gaps) means nothing.
+2. So "does the structure align with pages" is **not answerable with doublets at page
+   resolution**. It needs a different statistic, not a bigger decoder.
+3. 85 gaps is a small sample: the 95 % interval on ac1 is roughly ±0.21, which is why the
+   audit's other independent reproduction (njloof, p = 0.0006) matters more than any single
+   number here.
+
+**What this does not prove.** It does not say what the mechanism is — only that it is not a
+memoryless constant-rate filter, and not a smooth 1–4 k rate drift either. A mechanism that
+changes the doublet *timing* while leaving the *count* Poisson (a switch in how rejections are
+resolved, a counter, a two-layer shift) remains fully open, and is where the next work goes.
