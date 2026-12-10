@@ -2610,3 +2610,59 @@ error this brief documents ("eliminated with 10 generators at 3 % of each seed s
 closed wrapper").  The honest statement is a rate, not a verdict: **653 candidates/s on one core, so any seed
 block of ~2²⁴ per family per CPU-day is now testable.**  What that buys is a decision about which blocks are
 worth a day, not a proof of absence.
+
+## Lane 57 — the targeted seed block, and a seeding bug that had been hiding the coverage
+
+Lane 56 gave the scorer 653 candidates/s on one core, which makes a *targeted* block affordable.  The target
+is not a contiguous range of integers: a build script in 2013 seeds with the current clock, so the seeds that
+matter are the times.  Every minute of 2012-01-01 .. 2015-01-01 is 1 578 240 seeds per family, and six
+workers at ~580/s each cover it in about seven minutes.
+
+| family | seeds | max score | seed (epoch) | date | z |
+|---|---|---|---|---|---|
+| `drand48`, every minute | 1 578 240 | −4.1602 | 1 362 543 300 | 2013-03-06 03:35 | +5.25 |
+| `java.util.Random`, every minute | 1 578 240 | −4.0912 | 1 329 732 900 | 2012-02-20 06:15 | +5.99 |
+
+Nulls measured in each worker: −4.6473 ± 0.0928 (256 random keys, same window, same scorer).  The bar is not
+a Gaussian quantile and it is not borrowed: it was measured at two sizes — 512 draws give a maximum of
++4.07 σ where a Gaussian gives +3.53, and 200 000 draws give +5.09 where a Gaussian gives +4.94 — so the
+excess over Gaussian shrinks with sample size and the 1.58 M bar sits near **+5.4 to +5.5** (Gaussian +5.33).
+Both maxima are below it.  And each was adjudicated by length, which is the decisive test:
+
+| seed | family | z at 240 | 240 | 600 | 1200 | full decode `ord2` at 1200 |
+|---|---|---|---|---|---|---|
+| 1 329 732 900 | java | +5.99 | −4.0912 | −4.4235 | −4.7041 | −4.526 |
+| 1 362 543 300 | drand48 | +5.25 | −4.1602 | −4.6509 | −4.7735 | −4.439 |
+| 1 373 446 740 | drand48 | +5.18 | −4.1666 | −4.4959 | −4.6698 | −4.524 |
+| 1 374 362 400 | drand48 | +5.15 | −4.1690 | −4.6883 | −4.7679 | −4.484 |
+
+Every candidate decays monotonically with the window and lands at the null in the full decoder (−4.461 ± 0.050
+at 1200, lane 50).  A real key improves with more data; these are fixed-window fluctuations, and the pattern is
+the one a null draw produces.
+
+**The bug, found by a coincidence.**  The first drand48 pass had its three workers report *identical* scores at
+every length — −4.2863, −4.6658, −4.7998 — from three different seeds.  Three different seeds cannot give three
+identical trajectories unless the seeding discards the seed, and it did:
+
+    x0 = (seed & 0xFFFF) << 16 | 0x330E          # wrong
+    x0 = ((seed & 0xFFFFFFFF) << 16 | 0x330E) & (2^48 - 1)      # POSIX srand48
+
+`srand48` shifts the seed left by 16 into a 48-bit state, so bits 0..31 of the seed survive, not bits 0..15.
+With the 16-bit mask the entire 2012-2015 minute block collapses onto **16 384 distinct streams**, and the
+three workers were scanning the same 16 384 streams in different orders.  The fix was verified by re-checking
+the vectorised streams against the scalar reference (`lane_seedspace.drand48_stream`) on five seeds, which now
+agree exactly and are distinct.
+
+**What that corrects in lane 36.**  Lane 36's drand48 arms inherited the same mask, so its coverage was much
+smaller than claimed: the "1 578 240 seeds per generator" of its timestamp block were 16 384 distinct
+`drand48` streams, and its contiguous 500 000-seed sweep was at most 65 536.  The `java.util.Random` arm is
+unaffected — it XORs the seed with a 48-bit constant, so all 32 bits survive — which is exactly why the java
+arm showed movement and the drand48 arm did not.  The model-free run criterion of lane 36 keeps its java
+result; for drand48 the coverage has to be restated, and the re-measured block above is what restating it
+looks like.
+
+**Coverage, stated as a fraction.**  1 578 240 of 2⁴⁸ is 5.6 · 10⁻⁹.  This is a null on a targeted, well
+motivated block — the clock seeds of the years in which the book is thought to have been built — and it is not
+a statement about the family.  With six workers the aggregate rate is ~3 500 candidates/s, so **2²⁴ per family
+is 78 minutes and 2²⁸ is 21 hours**; that, not a verdict, is the currency this lane adds.
+

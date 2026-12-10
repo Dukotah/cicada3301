@@ -41,8 +41,13 @@ MASK48 = (1 << 48) - 1
 
 # ---------------------------------------------------------------- generators
 def drand48_stream(seed, length):
-    """POSIX drand48: 48-bit LCG, srand48(seed) sets x = (seed << 16) | 0x330E."""
-    x = ((seed & 0xFFFF) << 16) | 0x330E
+    """POSIX drand48: 48-bit LCG, srand48(seed) sets x = (seed << 16) | 0x330E mod 2^48.
+
+    The mask on the seed is 32 bits, not 16: `srand48` shifts the seed left by 16 into a 48-bit state,
+    so bits 0..31 of the seed survive.  With a 16-bit mask (this file's first version) every seed block
+    collapses onto 65 536 streams, and the 2012-2015 minute block of lane 36 onto 16 384.
+    """
+    x = (((seed & 0xFFFFFFFF) << 16) | 0x330E) & MASK48
     out = []
     for _ in range(length):
         x = (0x5DEECE66D * x + 0xB) & MASK48

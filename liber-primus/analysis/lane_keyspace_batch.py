@@ -141,7 +141,11 @@ def lcg_streams(seeds, n, java=False):
     if java:
         x0 = np.array([(v ^ 0x5DEECE66D) & MASK48 for v in seeds], dtype=np.uint64)
     else:
-        x0 = np.array([((v & 0xFFFF) << 16) | 0x330E for v in seeds], dtype=np.uint64)
+        # POSIX srand48 sets X to (seedval << 16 | 0x330E) mod 2^48, so the low 32 bits of the seed
+        # are what matter.  Masking to 16 bits (as this and lane 36 first did) collapses the whole
+        # seed block: every minute of 2012-2015 maps onto 16 384 distinct streams.
+        x0 = np.array([(((v & 0xFFFFFFFF) << 16) | 0x330E) & MASK48 for v in seeds],
+                      dtype=np.uint64)
     out = np.empty((len(seeds), n), dtype=np.int64)
     for i in range(n):
         x = (mulmod48(alpha[i], x0) + beta[i]) & M48      # closed form in x_0, not a recurrence
@@ -262,12 +266,57 @@ def bar(nseeds=200000, chunk=4096, n=240):
     return 0
 
 
+T0 = 1325376000          # 2012-01-01T00:00:00Z
+T1 = 1420070400          # 2015-01-01T00:00:00Z
+
+
+def epoch(name, i=0, k=1, step=60, n=240):
+    """Seeds of the form `time(0)`: every `step` seconds of 2012-2015, worker `i` of `k`.
+
+    This is the targeted block, not a contiguous one: a build script in 2013 seeds with the current
+    clock, so the seeds that matter are the times, and every `step` of them.
+    """
+    L2 = model()
+    rng = random.Random("lane56|epoch")
+    seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
+    Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(256)])
+    sc0 = score_batch(seq, Kb, L2)
+    mu, sd = statistics.fmean(sc0), statistics.pstdev(sc0)
+    seeds = list(range(T0 + i * step, T1, step * k))
+    print(f"{name} epoch block, worker {i}/{k}, step {step}s: {len(seeds)} seeds, "
+          f"null {mu:+.4f} +- {sd:.4f}")
+    best = (-1e9, None)
+    t_start = time.time()
+    chunk = 2048
+    done = 0
+    for a in range(0, len(seeds), chunk):
+        block = seeds[a:a + chunk]
+        Kb = pad(gen_streams(name, block, n + S + 2), 0)
+        sc = score_batch(seq, Kb, L2)
+        j = int(np.argmax(sc))
+        if sc[j] > best[0]:
+            best = (float(sc[j]), block[j])
+        done += len(block)
+        if a % (chunk * 20) == 0 and a:
+            el = time.time() - t_start
+            print(f"  {done:8d}/{len(seeds)}, {done / el:7.0f}/s, best {best[0]:+.4f} "
+                  f"(seed {best[1]}), z {(best[0] - mu) / sd:+.2f}")
+    el = time.time() - t_start
+    print(f"worker {i}/{k} done: {done} seeds in {el:.0f}s; best {best[0]:+.4f} at seed {best[1]}, "
+          f"z = {(best[0] - mu) / sd:+.2f}")
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "recover"
     if mode == "recover":
         return recover()
     if mode == "null":
         return null(nseeds=int(sys.argv[2]) if len(sys.argv) > 2 else 256)
+    if mode == "epoch":
+        return epoch(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0,
+                     int(sys.argv[4]) if len(sys.argv) > 4 else 1,
+                     int(sys.argv[5]) if len(sys.argv) > 5 else 60)
     if mode == "bar":
         return bar(int(sys.argv[2]) if len(sys.argv) > 2 else 200000)
     if mode == "sweep":
