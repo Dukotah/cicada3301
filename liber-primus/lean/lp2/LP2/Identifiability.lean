@@ -62,6 +62,42 @@ theorem key_for_symbol {q : Nat} (hq : 0 < q) {p c : Nat} (hp : p < q) (hc : c <
     ∃ k, k < q ∧ enc q p k = c :=
   ⟨(c + q - p) % q, Nat.mod_lt _ hq, enc_keyFor hq hp hc⟩
 
+/-- Removing the plaintext symbol from a ciphertext symbol returns the key symbol.  This is
+    `dec_enc` read the other way round: the cipher is a bijection in the key. -/
+theorem dec_of_enc {q : Nat} (hq : 0 < q) {p k : Nat} (hp : p < q) (hk : k < q) :
+    (enc q p k + q - p) % q = k := by
+  unfold enc
+  rcases Nat.lt_or_ge (p + k) q with h | h
+  · rw [Nat.mod_eq_of_lt h]
+    have h1 : p + k + q - p = k + q := by omega
+    rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt hk]
+  · rw [Nat.mod_eq_sub_mod h]
+    have hin : (p + k - q) % q = p + k - q := Nat.mod_eq_of_lt (by omega)
+    rw [hin]
+    have h2 : p + k - q + q - p = k := by omega
+    rw [h2, Nat.mod_eq_of_lt hk]
+
+/-- **L3, discrete form of the OTP-class statement.**  For a fixed plaintext symbol `p`, the
+    map from key symbol to ciphertext symbol is a bijection of `ZMod q`: every ciphertext
+    symbol is produced by exactly one key symbol, namely `c + q - p mod q`.
+
+    Consequences, both free:
+
+    * under a uniform key symbol the ciphertext symbol is uniform *whatever* `p` is, so no
+      statistic computed from the ciphertext alone can see the plaintext;
+    * the unique key symbol depends on `(c, p)` only through their difference, which is why
+      the key stream is a complete transversal of `P ↦ C` (`key_for_plain` below) and why
+      nothing about the message is identifiable without a premise on the key. -/
+theorem enc_key_unique {q : Nat} (hq : 0 < q) {p : Nat} (hp : p < q) {c : Nat} (hc : c < q)
+    (k : Nat) (hk : k < q) : enc q p k = c ↔ k = (c + q - p) % q := by
+  constructor
+  · intro h
+    subst h
+    exact (dec_of_enc hq hp hk).symm
+  · intro h
+    subst h
+    exact enc_keyFor hq hp hc
+
 /-- The key stream that explains `C` given `P`, symbol by symbol. -/
 def keyFor (q : Nat) (P C : List Nat) : List Nat :=
   List.zipWith (fun p c => (c + q - p) % q) P C

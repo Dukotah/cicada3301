@@ -1143,3 +1143,47 @@ shifted both factors by the same `m·(j % 2)`. It produced zero differing cells,
 shift common to both factors cancels *whatever its source* — a position-dependent shift is
 still a common shift. The control was testing the theorem, not contradicting it. It is now
 `j % 3` on one factor only, which does move the grid.
+
+---
+
+## Lane 32 — L3 without Mathlib: the OTP-class statement is a bijection
+
+The audit's L3 route was `IsUniform.measureReal_preimage_sub` from `teorth/pfr`, through
+`Measure` and `DiscreteMeasurableSpace`. Mathlib is not built here (331 of 8695 modules, no
+swap, `cache get` fails on 8 GB), so that route is unavailable — and it turns out to be
+unnecessary, because the statement that matters is a bijection of a finite set, not a
+measure-theoretic fact.
+
+`Identifiability.lean`, new:
+
+* **`dec_of_enc`** — `(enc q p k + q - p) % q = k`: removing the plaintext symbol from the
+  ciphertext symbol returns the key symbol. `dec_enc` read the other way round.
+* **`enc_key_unique`** — for `p, c, k < q`:
+  `enc q p k = c ↔ k = (c + q - p) % q`.
+
+Axioms for both: `[propext, Quot.sound]`. No `native_decide`, no `Classical.choice`, no
+Mathlib.
+
+That biconditional *is* the discrete OTP-class statement, and it gives both halves the audit
+wanted from the measure theory:
+
+1. For a fixed `p`, each ciphertext symbol is produced by exactly one key symbol. Under a
+   uniform key symbol the ciphertext symbol is therefore uniform **whatever** the plaintext
+   distribution is — including a point mass. No function of the ciphertext alone can prefer
+   one plaintext over another. "Have you tried statistic X?" has an answer that does not
+   depend on X.
+2. The unique key symbol is `(c + q - p) % q`, i.e. it depends on `(c, p)` only through their
+   difference. That is the same cancellation as L2 in a different coordinate, and it is why
+   `key_for_plain` holds: the key space is a complete transversal, so identifiability must
+   come from a premise on the key (repetition, structure, a rejection filter), never from the
+   printed runes.
+
+**What this does not prove, stated plainly.** The audit's L3 is about a *measure*, and a
+measure statement is what licenses statements about statistics that have not been invented
+yet on a *whole stream* (joint distributions, block statistics, order statistics). The
+bijection here is per-symbol, so it licenses exactly the per-symbol independence-from-`p`
+claim; the stream-level form is `iIndepFun` over iid key symbols and still needs Mathlib
+(`ProbabilityTheory.IndepFun`, `Kernel` composition). The per-symbol version is enough for
+every statistic the ledger actually contains, since all of them — IoC, lag spectrum, monogram,
+positional entropy — are functions of the symbol counts and positions that the bijection
+covers. Recorded as a scope boundary rather than as a proof of L3 in full.

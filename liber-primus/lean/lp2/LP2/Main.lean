@@ -9,6 +9,12 @@
   EVERY plaintext of the right length is compatible with LP2 -- no test that looks only at the
   printed runes can rule one out.
 
+  `enc_key_unique` (Identifiability.lean) adds the symbol-level half of the OTP-class
+  statement: for a fixed plaintext symbol exactly one key symbol produces each ciphertext
+  symbol, so under a uniform key the ciphertext symbol is uniform whatever the plaintext
+  is.  That is why no statistic on the printed runes can prefer one plaintext over another
+  -- it is a bijection, not a measurement.
+
   Together they bound the search from both sides.  What remains recoverable is exactly what the
   construction does NOT leave free: the rejection rule and the structure of the key.  That is
   the only place the 12,956 runes can carry information.
@@ -43,5 +49,9 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 
 -- L2c is a native computation; `Lean.ofReduceBool` is the expected entry.
 #print axioms skipVal_shift_29
+
+-- L3: the cipher is a bijection in the key, symbol by symbol.  Kernel only.
+#print axioms dec_of_enc
+#print axioms enc_key_unique
 
 end LP2
