@@ -210,3 +210,51 @@ treats LP2's F runes as interrupter positions — or that plants a control assum
 modelling a corpus that does not exist. Conversely the key-skip formulation (equal lengths, no
 inserted runes) is the one the F census supports, which is what `dpdecode.py`/`dpfast.py` already
 implement.
+
+## Lane 10 — no page in LP2 uses a short periodic keyword (key-free, period ≤ 200)
+
+The two keyed solved pages use short-keyword Vigenere: `DIVINITY` (period 8) and `FIRFUMFERENFE`
+(period 13). Lane 9 showed LP2 has no interrupter layer, so inside an unsolved page the relation
+`c_i = p_i + k_(i mod m)` would hold exactly. That makes the whole family testable **without
+guessing a single word**, by counting coincidences at each lag:
+
+| hypothesis | statistic |
+|---|---|
+| periodic key of period `m` | `P(c_i = c_{i+m})` = plaintext coincidence at lag `m` ≈ 0.066 (English) |
+| non-periodic / uniform stream | `P(c_i = c_{i+d})` = 1/29 = 0.0345 at every `d` |
+
+Because a per-page keyword resets its **phase** at every page start, the block-level spectrum is
+blind to it. So the spectrum is computed *inside* each page and summed over all 55 pages: about
+12,500 comparisons per lag, sd(rate) = 0.00163, and completely agnostic about keyword, phase, sign
+and atbash. `analysis/within_page_spectrum.py`, output `within_page_spectrum.json`.
+
+Controls (all three required, all pass):
+
+| control | result |
+|---|---|
+| POSITIVE: per-page keys of period 8, each page a *different* random keyword (phase resets, differs) | detected at d = 8: **z = +18.34** (peak d = 16, z 20.08) |
+| POSITIVE: per-page keys of period 13 | detected at d = 13: **z = +19.26**, rate 0.0663 |
+| NEGATIVE: continuous uniform stream (`enc_book` + totient ladder) | max \|z\| beyond lag 1 = **2.50** |
+
+Target, lags 1–200 (Bonferroni bound for 200 lags at 5 % is |z| = 3.66):
+
+| lag | rate | z |
+|---|---|---|
+| 1 | 0.0067 | −17.32 (the known doublet deficit, explained by the anti-repeat filter) |
+| 11 | 0.0294 | −3.10 |
+| 82 | 0.0288 | −2.86 |
+| 118 | 0.0285 | −2.64 |
+| 177 | 0.0405 | +2.00 |
+
+**Nothing clears the bound; the largest effect beyond lag 1 is z = −3.10**, i.e. no page carries a
+keyword of period ≤ 200. Read the other way: a planted period-8 key lights up at z ≈ +18 while the
+real corpus sits at 3.1, so this is an exclusion with roughly five sigma of margin, and it covers
+*every* keyword of every period up to 200 — much stronger than the 567-word semantic sweep in
+`round10b/B3`, which could only ever exclude the words it spelled.
+
+**Where the map now stands.** Combining lanes 8–10, the unsolved block is not enciphered the way any
+solved page is: no F interrupter layer, no per-page reset of a shared key, no periodic keyword, and
+no global periodic key (block-level spectrum, family-wise p 0.102). What survives is a long
+non-periodic stream (ladder/PRNG/hash family — the closed lanes) or a genuine per-page one-time pad,
+which no amount of ciphertext analysis can break; or a construction outside the additive model
+altogether.
