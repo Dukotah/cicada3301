@@ -997,3 +997,45 @@ smoothly drifting rate. It does not license a session model with a four-fold con
 memoryless constant-rate filter, and not a smooth 1–4 k rate drift either. A mechanism that
 changes the doublet *timing* while leaving the *count* Poisson (a switch in how rejections are
 resolved, a counter, a two-layer shift) remains fully open, and is where the next work goes.
+
+---
+
+## Lane 29 — the periodic-key test is keyskip-only, and that is now measured, not argued
+
+Lane 10 concluded "no periodic key at any lag 2..200" from the coincidence rate
+P(c_i == c_{i+d}), with a family-wise bar of z = 3.66 and a period-8 plant that fired at
+z = +18.3. The external audit objected that this holds only for keyskip: under deletion the
+printed pair at distance d corresponds to a source distance k ≥ d, and the key phase lines up
+only when k is a multiple of the period — so the same plant should fall near the bar.
+
+`analysis/lane_period_under_construction.py` plants one period-8 key three ways and asks what my
+own test does with it. Nothing about LP2 here: this measures the instrument.
+
+| construction | rate at d = 8 | z at d = 8 | max z over d = 2..200 | verdict |
+|---|---|---|---|---|
+| KEYSKIP | 0.0568 | **+6.70** | +6.70 at d = 8 | fires ✓ |
+| **V-DELETE** | 0.0430 | **+2.45** | **+3.58** at d = 77 | **below the 3.66 bar — invisible** |
+| V-SILENT | 0.0363 | +0.52 | **+6.22 at d = 6** | fires, but at the *wrong* lag |
+
+**The objection is correct.** Under deletion, a period-8 key is invisible to the test that
+"excluded periodic keys up to period 200". My lane 10 null is therefore a statement about
+keyskip, and the honest form of the claim is:
+
+> No periodic key with period ≤ 200 under the keyskip construction. Under V-DELETE the same
+> instrument has **no power** at the true lag (z = 2.45 against a bar of 3.66) and its maximum
+> over 199 lags (3.58) is noise — the construction is invisible, not excluded.
+
+Under V-SILENT the failure is the opposite and arguably worse: the true lag reads z = +0.52
+while the maximum over the scan is +6.22 at d = 6. A silent-symbol decimation does not merely
+hide the period, it manufactures a spurious one. One seed is not enough to call that a false
+positive rate, but it is enough to say the test cannot be trusted under this construction either.
+
+**What this changes in the file.** Lane 10 is restated as keyskip-only; the brief gains its
+third condition (transition model) with a measured example rather than a caution; and the
+period question joins lane 21's list of claims that were "closed" for one construction and
+silent for the others.
+
+**What this does not prove.** It does not say LP2 has a periodic key under deletion — the test
+has no power there, which is the opposite of a result. Making it powered needs a statistic that
+survives decimation (a decorrelated-lag coincidence, or the drift decoder of lane 25 applied to
+period detection), and that is where the next work goes.
