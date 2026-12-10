@@ -1577,3 +1577,83 @@ audit asked for and never got: it named the condition without saying which resul
 is the weakest arm and its null is the least informative. Latin comes from a single author. The
 rank test uses four wrong keys, so its z values are coarse. And the plants are keyskip without the
 two-layer shift — lane 35 covers that layer for English only.
+
+
+---
+
+## Lane 39 — A7: the monogram gate re-derived per construction, and what actually moves
+
+The audit's A7 said the monogram gate has to be re-derived per construction, because under
+`V-SILENT` the printed stream is a *subset* of a mod-36 stream and "P English + K => monogram C"
+is different arithmetic. `analysis/lane_monogram_gate.py` does that derivation by simulation for
+all four admissible constructions, at the corpus's own length, 6 plants each, English plaintext
+with the word space 29 re-inserted (eng_to_idx drops spaces, so the spacing has to be modelled and
+its sensitivity is measured below).
+
+| construction | monogram chi2 | IoC x N | doublet rate | F rate |
+|---|---|---|---|---|
+| **LP2 observed** | **26.4** | **0.9999** | **0.00664** | **0.0354** |
+| strict keyskip | 27.6 | 1.0000 | **0.00000** | 0.0348 |
+| coin keyskip (s = 0.8075) | 26.6 | 0.9999 | 0.0071 | 0.0343 |
+| V-SILENT | 23.7 | 0.9996 | 0.0074 | 0.0341 |
+| V-DELETE (delta = 0.187) | 24.6 | 0.9996 | 0.0069 | 0.0345 |
+
+**The monogram gate separates none of the four**, and that is the opposite of what A7 expected. On
+28 df the 95th percentile is 41.3; every construction lands between 23.7 and 27.6 and LP2 sits at
+26.4. The same holds for IoC x N and for the F share. So LP2's monogram value is a genuine
+constraint only against constructions that *would* bias the printed alphabet — a homophonic or
+randomising substitution, which the brief already excludes — and it is no evidence at all for
+choosing between keyskip, deletion, silent and two-layer. A7 is therefore adopted in form and
+**rejected in expectation**: the gate must be derived per construction, and once derived it is
+invariant.
+
+**What does move is the doublet rate, and it moves in an interesting direction.**
+
+| construction | free parameter needed to reach 0.00664 |
+|---|---|
+| strict keyskip | none — it cannot: zero doublets by construction, which is `strict_keyskip_cannot_print_corpus` in Lean |
+| coin keyskip | s = 0.8075, **fitted to the doublet rate it is then used to explain** |
+| V-DELETE | delta = 0.187, fitted |
+| V-SILENT | **none** — the rate follows from the construction |
+
+Under `V-SILENT` a printed doublet requires a silent symbol between two equal printed runes, so
+
+    P(silent) = 7/36 = 0.1944,   P(equal | both printed) = 1/29
+    predicted doublet rate ~ 0.0069
+
+and the simulation gives 0.1944 silent share and **0.00688 +- 0.0007** over 10 plants of 12 956
+runes, against LP2's 0.00664 — 0.4 sigma. The word-spacing sensitivity was measured because the
+spacing is my construction, not the corpus's: word length 2-4 through 15-25 moves the rate only
+over 0.00680-0.00695, because `P(silent) = 7/36` does not depend on the plaintext at all once the
+mod-36 stream is uniform. So the fit is genuinely parameter-free, and the earlier single-run value
+of 0.00832 (3 plants) was noise.
+
+**The lag spectrum, which is the same question as A5 in a cheaper form:**
+
+| construction | lag 1 | lag 2 | lag 3 | lag 4 | pooled 2-200 |
+|---|---|---|---|---|---|
+| **LP2 observed** | **0.00667** | — | — | — | **0.03425** |
+| strict keyskip | 0.00000 | 0.03348 | 0.03554 | 0.03435 | 0.03450 |
+| coin keyskip | 0.00698 | 0.03571 | 0.03429 | 0.03523 | 0.03463 |
+| V-SILENT | 0.00657 | 0.03462 | 0.03413 | 0.03481 | 0.03450 |
+| V-DELETE | 0.00707 | 0.03590 | 0.03385 | 0.03429 | 0.03461 |
+
+Uniform is 1/29 = 0.03448. Lag 1 separates strict keyskip (zero) from everything else, which is
+the numeric shadow of the Lean theorem. For lags >= 2 **every** construction predicts 0.0345-0.0346,
+i.e. at or a hair above uniform, while LP2 sits 0.7 % *below* it (z = -1.59 over 1.5 M comparisons).
+That deficit is not significant by the brief's own accounting, so this is a hint and not a finding —
+but it is a hint in a direction no admissible construction predicts, which is worth recording where
+the T7 lane will look.
+
+**Consequence for the ledger.** The doublet-rate gate is usually read as confirmation of the coin
+model, because 0.8075 was chosen to reproduce it. That reading is circular: the coin model has one
+free parameter and uses it on this number, `V-DELETE` has one and uses it too, and `V-SILENT`
+reaches the same value with none. Parsimony therefore favours `V-SILENT`, not the coin — and no
+engine in the repository decodes `V-SILENT` with a language model yet (lane 26 decodes it only with
+a zero-freedom rule set).
+
+**What this does not prove.** The plant plaintext is English with synthetic word spacing; a Latin or
+Welsh body would change nothing for the monogram (uniform stays uniform) but the reader should note
+it was not run. The `V-SILENT` plant ignores upstream's strict filter over *printed-only* symbols, a
+variant not in the census. And 6 plants give a standard error of roughly 0.0007 on a 0.0066 rate,
+so a 5 % discrepancy between constructions is not resolvable here.
