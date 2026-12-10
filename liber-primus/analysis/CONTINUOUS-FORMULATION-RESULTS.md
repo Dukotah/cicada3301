@@ -3081,3 +3081,48 @@ that the mechanism question was open, and the external reading is correct that a
 ledger would take "by mechanism" to mean the decoder argument.  The sentence to use is: *excluded by the
 marginal distribution of the construction, which is mechanism-independent, at +124 σ for the rewrite variant
 and +140 σ for the skip variant.*
+
+## Lane 67 — the ρ estimator's positive control: the decoder is anchored at page scale, the counting bound is not
+
+Lane 9's sentence "no interrupter layer, ρ ≤ 0.0044 (2 σ)" was computed from a count of zero events.  An
+external reading is right that an estimator of that kind needs a positive control at the scale where it is
+being used, or the bound is instrument-blind.  Both halves are now measured separately, and they give
+opposite answers, which is the point of doing it.
+
+**The decoder-based estimator is anchored.**  Running the project's own interrupter machinery
+(`analysis/h1_interrupter_strip.py`, PART A) on the solved page 03.jpg with the documented DIVINITY key and
+the ᚠ rule: it recovers **7 interrupters in 394 runes (1.8 %)**, the plaintext comes out as
+WELCOMEWELCOMEPILGRIMTOTHEGREATJOURNEY…, and re-enciphering with the recovered interrupter set reproduces
+the ciphertext **exactly, 394 of 394 runes**.  So a search-based estimator of the interrupter layer does
+work at page scale, at the rate the solved pages actually carry.  That had never been stated as a control.
+
+**The counting bound is not, and cannot be.**  With zero events in a window of n runes the 95 % upper bound
+is `ρ ≤ 1 − 0.05^(1/n)`:
+
+| window | runes | ρ bound at 95 % | P(zero events \| ρ = 0.018) |
+|---|---|---|---|
+| AN END page | 85 | **0.0346** | **0.214** |
+| solved page 03.jpg | 394 | 0.0076 | 0.001 |
+| the threshold R21-L2 measured for `n_skips` | 6 000 | 0.0005 | ~0 |
+| whole book | 12 956 | 0.00023 | ~0 |
+
+Two consequences, both of which should replace what lane 9 says.  First, an 85-rune page cannot distinguish
+an interrupter layer of 1.8 % from none — it leaves a 21 % chance of seeing zero — so "AN END has no
+interrupters" was never evidence, exactly as the audit's §3 said.  Second, the book-level bound of 0.0044
+holds **for the ᚠ-specific hypothesis under a uniform body**, and it is confounded there: ᚠ occurs 458 times
+against 446.8 expected at the uniform rate (z = +0.54), so ᚠ is at its cipher-symbol rate, and a generic
+interrupter — any symbol — is not counted by this statistic at all.
+
+**Corrected sentence for the header.**  Not "no interrupter layer (ρ ≤ 0.0044)".  The two defensible
+statements are: *the solved pages show that an interrupter layer at ~1.8 % is recoverable by the project's
+own decoder, and it is present there*; and *in LP2 the ᚠ count is at the uniform rate (458 vs 446.8,
+z = +0.54), which excludes a ᚠ-interrupter layer at book scale but says nothing about a generic one, whose
+separation threshold R21-L2 measured at ≥6 000 runes.*  A generic layer that changes K for every negative in
+the ledger stays an open hazard at page scale, and the ledger should say so rather than carry a bound that
+reads stronger than the instrument.
+
+**What this does not prove.**  It does not show a generic interrupter exists in LP2 — there is no positive
+evidence for one, and the flank-identity rate is 2.89 % against 3.45 % expected under random placement,
+i.e. slightly *below* the null, in the direction of fewer interposed runes.  What it shows is that the
+bound I published was stronger than the estimator behind it, and the weaker true statement has to be the one
+in the header.
