@@ -2534,3 +2534,79 @@ The negative is now powered: LP2's stream under V-TWOLAYER sits at the random-ke
 null draws at +1.44 σ, and a plant of the same length separates by 11.4 σ.  The level of the null differs from
 the other three constructions (−3.44 against −4.08 to −4.46) because the decoded object is different — the
 shift is absorbed — so this row does not compare across constructions, it only tests this one.
+
+## Lane 56 — the key-space currency, measured: a batched skip-aware scorer, and 200 000 seeds per LCG family
+
+Lane 36 tested two hypotheses with very different coverage.  (a) the corpus *is* the generator's output —
+model-free, 16.65 M streams, B = 24.0.  (b) the generator is the *key stream* under strict-filter keyskip —
+needs a language model, and was run on **300 seeds per generator**.  Hypothesis (b) is the one with room, and
+it was throttled by an instrument, not by an idea: the keyskip decoder of lanes 35/47 costs about 2 s per
+candidate, so 10⁶ seeds would be 23 CPU-days.
+
+**The instrument.**  `lane_keyspace_batch.py` is the same exact DP, vectorised over candidates.  The state is
+the key drift alone (0..20), which is exact for keyskip because the plaintext advances by exactly one per
+printed rune, so `p_{i-1}` is determined by the previous drift; the filter enters as the hard `(C, K)`
+conditions lane 47 proved sufficient.  Per position the work is `MAXSKIP x B x (S+1)` instead of a loop over
+candidates, and the LCG families are closed-form in the seed, so 4096 streams cost one gather each.
+
+Validation before any null, as the ledger requires — a plant keyed from a *known* seed must be ranked first
+inside a block that contains it:
+
+| family | key index at the end of the plant | best seed found | true seed's rank (of 96) |
+|---|---|---|---|
+| `drand48` | 250 | 77 | **1** |
+| `java.util.Random` | 245 | 77 | **1** |
+| `sha256` | 254 | 77 | **1** |
+
+and the null, 512 random key streams through the same scorer on LP2's first 240 runes: **−4.6567 ± 0.0860**,
+max +4.07 σ.  A plant at this length scores −2.57, so the per-candidate power is **26 σ** — a hit could not
+be mistaken for noise, and the sweep is not power-limited; it is coverage-limited, which is a different and
+honest statement.
+
+**Throughput, measured.**  1091 candidates/s for scoring alone, **653/s** end to end with key generation, on
+one core.  The per-candidate decoder does 0.5/s.  The reachable key space therefore goes from
+
+| budget | per-candidate decoder | batched scorer |
+|---|---|---|
+| 10⁶ seeds | 23 CPU-days | **25 minutes** |
+| 2²⁴ seeds | 388 CPU-days | 7.4 hours |
+| 2³² seeds | 272 CPU-years | 76 CPU-days |
+
+**The sweep.**  Two LCG families, the first 200 000 seeds of each, keyskip construction, 240-rune window of
+the corpus, null from random keys in the same process:
+
+| family | seeds | best score | seed | z | empirical bar | verdict |
+|---|---|---|---|---|---|---|
+| `drand48` | 200 000 | −4.2800 | 59 451 | +4.83 | **+5.09** | null |
+| `java.util.Random` | 200 000 | −4.2240 | 64 972 | **+5.54** | **+5.09** | **flag, adjudicated below** |
+
+**The bar is not a Gaussian quantile, and it is measured, not assumed.**  The scorer maximises over drift
+paths as well as over the key, so its null can have a fatter right tail than a Gaussian's.  200 000 *random*
+key streams through the same scorer, at the same window and the same number of draws, give
+**−4.6544 ± 0.0771, maximum −4.2621 = z +5.09**; a Gaussian at 200 000 draws would give +4.94, so here the
+tail turns out to be comparable — but that had to be measured, and the same run is what makes the two sweep
+maxima readable at all.  A borrowed threshold is how four false hits were crowned earlier in this ledger.
+
+**The flag, adjudicated by length.**  `java.util.Random` at seed 64 972 reaches +5.54, which is above the
+200 000-draw bar of +5.09.  That is one draw above a maximum-statistic bar, and the decisive test is not
+another run of the same window — it is whether the candidate *improves* with more data.  A real key gains
+score as the window grows; a fluctuation at a fixed window does not:
+
+| candidate | n = 240 | n = 600 | n = 1200 |
+|---|---|---|---|
+| java seed 64 972 | **−4.2240** | −4.6228 | −4.7476 |
+| drand48 seed 59 451 | −4.2800 | −4.5740 | −4.7502 |
+| java seed 0 (control) | −4.7953 | −4.7768 | −4.7733 |
+
+and the full key-skip decoder with backpointers on the same candidates scores them at −4.38, −4.43 and −4.43
+`ord2` at 1200 runes, against lane 50's null of −4.461 ± 0.050.  Both flags decay exactly as null draws do;
+the control does not move.  Neither is a key.
+
+**What this does and does not say.**  It says that no `drand48` or `java.util.Random` keystream among the
+first 200 000 seeds is a strict-filter keyskip key for LP2, at 26 σ of power per candidate and against a
+matched null of the same size — 667× the coverage lane 36 had for this hypothesis.  It does **not** close the
+family: 200 000 of 2⁴⁸ is 7 · 10⁻¹⁰ of the seed space, and calling that eliminated is exactly the upstream
+error this brief documents ("eliminated with 10 generators at 3 % of each seed space is an open lane in a
+closed wrapper").  The honest statement is a rate, not a verdict: **653 candidates/s on one core, so any seed
+block of ~2²⁴ per family per CPU-day is now testable.**  What that buys is a decision about which blocks are
+worth a day, not a proof of absence.

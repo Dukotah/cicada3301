@@ -1,0 +1,282 @@
+"""Lane 56 — the key-space currency, measured: a batched skip-aware scorer and what it buys.
+
+Lane 36 tested two hypotheses about PRNG keystreams and they have very different coverage:
+
+  (a) the corpus *is* the generator's output — model-free, swept 16.65 M streams at B = 24.0;
+  (b) the generator is the *key stream* under strict-filter keyskip — needs a language model, and was
+      run on **300 seeds per generator**.
+
+Hypothesis (b) is the one with room, and it was throttled by an instrument, not by an idea: the keyskip
+decoder of lanes 35/47 costs about 2 s per candidate, so 10^6 seeds would be 23 CPU-days.  This lane removes
+that limit.  The DP is exact and identical in structure; it is simply vectorised over candidates, so the
+per-position work is `MAXSKIP x B x (S+1)` instead of a loop over candidates, and 10^6 seeds cost minutes.
+
+Two things are load-bearing and are stated rather than hidden:
+
+  * the state is the key drift only (0..S), which is exact for keyskip because the plaintext advances by
+    exactly one per printed rune, so `p_{i-1}` is determined by the *previous* drift — the same argument
+    as lane 47, one order lower in the language model (bigram, not trigram);
+  * the filter enters as the hard `(C, K)` conditions lane 47 proved sufficient: a skipped key symbol must
+    reproduce the previous printed symbol, and `(C, K)` is all that condition reads.
+
+Validation before any null, as the ledger requires: a plant made by `encipher_keyskip` from a key stream
+drawn at a *known* seed must be ranked first among a block that contains it, at both ends of the block.
+
+Usage: py -3 lane_keyspace_batch.py recover | null [nseeds] | sweep <generator> [nseeds] [chunk]
+"""
+import math
+import os
+import random
+import statistics
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lane_continuous2 as lc          # noqa: E402
+import lane_keyskip_markov as KS       # noqa: E402
+import lane_seedspace as SS            # noqa: E402
+import lane_vdelete_markov as VD       # noqa: E402
+
+N = 29
+S = 20                 # drift window: 0.029 per printed rune, so ~7 +- 2 at 240 and ~20 at 700
+MAXSKIP = 4
+SUPP = KS.SUPP
+BIG = -1e9
+MASK48 = (1 << 48) - 1
+
+LOGSUPP = math.log(SUPP)
+LOGNOSUP = math.log(1.0 - SUPP)
+
+
+def model(train_n=200000, seed=7):
+    """Log plaintext bigram; `VD.bigram` returns probabilities, and the DP adds logs."""
+    return np.log(VD.bigram(VD.english_plain(train_n, random.Random(seed))))
+
+
+def score_batch(C, Kb, L2, S=S, supp=SUPP):
+    """Best keyskip alignment score per candidate.  `Kb` is (B, len(C) + S + 2).  Returns (B,)."""
+    B = Kb.shape[0]
+    n = len(C)
+    Ca = np.asarray(C, dtype=np.int64)
+    Kb = np.asarray(Kb, dtype=np.int64)
+    ar = np.arange(S + 1)
+    A = np.zeros((B, S + 1))
+    Pprev = (Ca[0] - Kb[:, :S + 1]) % N
+    logs = math.log(supp)
+    lognf = math.log(max(1.0 - supp, 1e-12))
+    for i in range(1, n):
+        Pcur = (Ca[i] - Kb[:, i:i + S + 1]) % N
+        best = np.full((B, S + 1), BIG)
+        same = Ca[i] == Ca[i - 1]
+        for k in range(MAXSKIP + 1):
+            if k > S:
+                break
+            src = A[:, :S + 1 - k]
+            pp = Pprev[:, :S + 1 - k]
+            pc = Pcur[:, k:]
+            term = L2[pp, pc]
+            if k == 0:
+                term = term + (lognf if same else 0.0)
+            else:
+                term = term + k * logs
+                for t in range(1, k + 1):
+                    idx = i + np.arange(k, S + 1) - t
+                    kv = Kb[:, idx]
+                    term = np.where(((pc + kv) % N) == Ca[i - 1], term, BIG)
+            cand = src + term
+            best[:, k:] = np.maximum(best[:, k:], cand)
+        A = best
+        Pprev = Pcur
+    return A.max(axis=1) / n
+
+
+# ---------------------------------------------------------------- LCG families, closed form in the seed
+M48 = np.uint64(MASK48)
+M24 = np.uint64(0xFFFFFF)
+
+
+def mulmod48(a, x):
+    """(a * x) mod 2^48 for uint64 arrays, split so no product overflows."""
+    a1 = a >> np.uint64(24)
+    a0 = a & M24
+    x1 = x >> np.uint64(24)
+    x0 = x & M24
+    mid = (a1 * x0 + a0 * x1) & M24
+    lo = (a0 * x0) & M48
+    return ((mid << np.uint64(24)) + lo) & M48
+
+
+_TABLES = {}
+
+
+def tables(n, a=0x5DEECE66D, c=0xB):
+    """alpha[i], beta[i] such that x_i = (alpha[i]*x_0 + beta[i]) mod 2^48, as uint64 arrays."""
+    if n in _TABLES:
+        return _TABLES[n]
+    alpha = np.zeros(n, dtype=np.uint64)
+    beta = np.zeros(n, dtype=np.uint64)
+    al, be = np.uint64(1), np.uint64(0)
+    A = np.uint64(a)
+    Cc = np.uint64(c)
+    for i in range(n):
+        al = mulmod48(al, A)
+        be = (mulmod48(be, A) + Cc) & M48
+        alpha[i] = al
+        beta[i] = be
+    _TABLES[n] = (alpha, beta)
+    return _TABLES[n]
+
+
+def lcg_streams(seeds, n, java=False):
+    """(B, n) key streams mod 29 for drand48 (`java=False`) or java.util.Random (`java=True`).
+
+    Both are the same 48-bit LCG and both are closed-form in the seed.  Java's `nextInt(29)` rejection
+    loop never fires: it rejects when `bits - r + 28 < 0` with `r = bits % 29 <= 28`, which cannot happen.
+    """
+    alpha, beta = tables(n)
+    seeds = [int(v) for v in seeds]
+    if java:
+        x0 = np.array([(v ^ 0x5DEECE66D) & MASK48 for v in seeds], dtype=np.uint64)
+    else:
+        x0 = np.array([((v & 0xFFFF) << 16) | 0x330E for v in seeds], dtype=np.uint64)
+    out = np.empty((len(seeds), n), dtype=np.int64)
+    for i in range(n):
+        x = (mulmod48(alpha[i], x0) + beta[i]) & M48      # closed form in x_0, not a recurrence
+        out[:, i] = ((x >> np.uint64(17)) % np.uint64(N)).astype(np.int64)
+    return out
+
+
+def gen_streams(name, seeds, n):
+    if name == "drand48":
+        return lcg_streams(seeds, n, java=False)
+    if name == "java_util_Random":
+        return lcg_streams(seeds, n, java=True)
+    fn = SS.GENS[name]
+    return np.array([fn(int(s), n) for s in seeds], dtype=np.int64)
+
+
+def pad(Kb, extra):
+    return np.concatenate([Kb, np.zeros((Kb.shape[0], extra), dtype=Kb.dtype)], axis=1)
+
+
+# ---------------------------------------------------------------- validation
+def recover(n=240):
+    """A plant keyed by a known seed of each family must be ranked first in a block containing it."""
+    L2 = model()
+    rng = random.Random("lane56|plain")
+    P = VD.english_plain(n, rng)
+    for name in ("drand48", "java_util_Random", "sha256"):
+        seeds = list(range(0, 96))
+        Ks = gen_streams(name, seeds, n + S + 2)
+        true_seed = 77
+        K = list(int(v) for v in Ks[seeds.index(true_seed)])
+        C, used = KS.encipher_keyskip(P, K, seed=rng.getrandbits(32))
+        sc = score_batch(C, Ks, L2)
+        order = np.argsort(-sc)
+        rank = int(np.where(order == seeds.index(true_seed))[0][0])
+        print(f"  {name:>18}: key index at the end {used[-1]:3d}, best score {sc[order[0]]:+.3f} "
+              f"at seed {seeds[int(order[0])]:>3d}, true seed rank {rank + 1} of {len(seeds)}")
+    return 0
+
+
+def null(n=240, nseeds=256):
+    """Random key streams through the same scorer: the null must be centred at the plant-free level."""
+    L2 = model()
+    rng = random.Random("lane56|null")
+    seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
+    Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(nseeds)])
+    t = time.time()
+    sc = score_batch(seq, Kb, L2)
+    dt = time.time() - t
+    print(f"corpus {n} runes, {nseeds} random keys: score {statistics.fmean(sc):+.4f} +- "
+          f"{statistics.pstdev(sc):.4f}, max {sc.max():+.4f} "
+          f"({(sc.max() - sc.mean()) / statistics.pstdev(sc):+.2f} sigma), {dt:.1f}s "
+          f"= {nseeds / dt:.0f} candidates/s")
+    return 0
+
+
+def sweep(name, nseeds=1 << 20, chunk=2048, n=240):
+    L2 = model()
+    rng = random.Random("lane56|sweep")
+    seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
+    # the null from random keys, in this process, with this scorer
+    Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(256)])
+    sc0 = score_batch(seq, Kb, L2)
+    mu, sd = statistics.fmean(sc0), statistics.pstdev(sc0)
+    print(f"{name}: {nseeds} seeds under keyskip, n = {n}; null {mu:+.4f} +- {sd:.4f} (256 random keys)")
+    best = (-1e9, None)
+    t0 = time.time()
+    done = 0
+    for start in range(0, nseeds, chunk):
+        seeds = list(range(start, min(start + chunk, nseeds)))
+        Kb = pad(gen_streams(name, seeds, n + S + 2), 0)
+        sc = score_batch(seq, Kb, L2)
+        j = int(np.argmax(sc))
+        if sc[j] > best[0]:
+            best = (float(sc[j]), seeds[j])
+        done += len(seeds)
+        if start % (chunk * 16) == 0 and start:
+            el = time.time() - t0
+            print(f"  {done:8d} seeds, {done / el:7.0f}/s, best {best[0]:+.4f} "
+                  f"(seed {best[1]}), z {(best[0] - mu) / sd:+.2f}")
+    el = time.time() - t0
+    print(f"done: {done} seeds in {el:.0f}s = {done / el:.0f} candidates/s; "
+          f"best score {best[0]:+.4f} at seed {best[1]}, z = {(best[0] - mu) / sd:+.2f}")
+    return 0
+
+
+def bar(nseeds=200000, chunk=4096, n=240):
+    """The empirical chance bar: the same number of *random* key streams through the same scorer.
+
+    The DP maximises over drift paths as well as over the window, so its null has a right tail fatter
+    than a Gaussian's; a sweep bar taken from a normal quantile would be too low.  This is the project's
+    own rule - a null is measured with the instrument that will be used, at the number of draws that
+    will be used.
+    """
+    L2 = model()
+    rng = random.Random("lane56|bar")
+    seq = [r for pg in lc.pages_unsolved() for r in pg][:n]
+    Kb = np.array([[rng.randrange(N) for _ in range(n + S + 2)] for _ in range(256)])
+    sc0 = score_batch(seq, Kb, L2)
+    mu, sd = statistics.fmean(sc0), statistics.pstdev(sc0)
+    best = -1e9
+    t0 = time.time()
+    done = 0
+    for _ in range(0, nseeds, chunk):
+        m = min(chunk, nseeds - done)
+        Kb = np.array([rng.randrange(N) for _ in range(m * (n + S + 2))], dtype=np.int64)
+        Kb = Kb.reshape(m, n + S + 2)
+        sc = score_batch(seq, Kb, L2)
+        best = max(best, float(sc.max()))
+        done += m
+    el = time.time() - t0
+    zmax = (best - mu) / sd
+    gauss = math.sqrt(2.0 * math.log(nseeds)) if nseeds > 1 else 0.0
+    print(f"{nseeds} random key streams in {el:.0f}s ({nseeds / el:.0f}/s): "
+          f"null {mu:+.4f} +- {sd:.4f}; max {best:+.4f} = z {zmax:+.2f}")
+    print(f"a Gaussian would give max z about {gauss:.2f} at this many draws; "
+          f"the DP's tail is {'fatter' if zmax > gauss + 0.3 else 'comparable'}")
+    return 0
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "recover"
+    if mode == "recover":
+        return recover()
+    if mode == "null":
+        return null(nseeds=int(sys.argv[2]) if len(sys.argv) > 2 else 256)
+    if mode == "bar":
+        return bar(int(sys.argv[2]) if len(sys.argv) > 2 else 200000)
+    if mode == "sweep":
+        name = sys.argv[2] if len(sys.argv) > 2 else "drand48"
+        return sweep(name, int(sys.argv[3]) if len(sys.argv) > 3 else 1 << 16,
+                     int(sys.argv[4]) if len(sys.argv) > 4 else 2048)
+    print("modes: recover | null [nseeds] | sweep <generator> [nseeds] [chunk]")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
