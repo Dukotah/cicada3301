@@ -3322,3 +3322,54 @@ runes routes through the same `int(random() * 29)`, so it is the same family; bu
 `sample()` consume draws differently, and a script that shuffled a deck and dealt runes is a different stream
 that this lane does not touch.  And, as everywhere in this project, keyskip only: under V-DELETE (0.86
 readable) and V-SILENT (0.92) the same null is weaker.
+
+## Lane 73 — the contiguous MT block, 2²⁴ seeds: a null, and the first candidate in this project that beat its bar and was still killed by the length rule
+
+The clock block asks what a *timestamp* would produce.  The contiguous block asks the complement: what a
+counter, a loop index, or any seeding scheme that walks 0, 1, 2, … would produce.  Six workers, seeds
+0 … 16 777 215 under `init_genrand`, reducer `% 29`, keyskip, batched scorer at n = 240, 5 478–5 573 s per
+worker (≈503 seeds/s per worker, 3 000 aggregate).
+
+| worker | seeds | best seed | best score | z |
+|---|---|---|---|---|
+| 0/6 | 2 796 202 | 713786 | −4.1336 | +6.63 |
+| 1/6 | 2 796 202 | 4200046 | −4.1583 | +6.32 |
+| 2/6 | 2 796 202 | 8046680 | −4.1139 | +6.88 |
+| 3/6 | 2 796 202 | 8412621 | −4.1597 | +6.30 |
+| 4/6 | 2 796 202 | 13155493 | −4.1173 | +6.83 |
+| 5/6 | 2 796 206 | **14843921** | **−4.0875** | **+7.21** |
+
+**A flag above the bar, and what happened to it.**  For 16.78 M draws a Gaussian maximum is
+`sqrt(2 ln N)` = 5.75, and the DP's tail measured at 200,000 draws was fatter by only 0.15, which put the bar
+near 5.9.  The block produced +7.21.  That is exactly the situation a project without a pre-registered rule
+mistakes for a hit, so the rule was applied as written — a candidate is a hit only if its z **grows** with the
+amount of ciphertext:
+
+| candidate | z at 240 | z at 600 | z at 1200 | wider |
+|---|---|---|---|---|
+| 14843921 | +6.90 | +4.76 | +1.74 | — |
+| 8046680 | +6.58 | +4.52 | +2.12 | — |
+| 13155493 | +6.54 | +3.57 | +2.46 | — |
+| 713786 | +6.35 | +5.10 | +3.10 | +0.23 at 2400, −0.30 at 4800 |
+| 4200046 | +6.05 | +1.30 | +0.61 | — |
+| 8412621 | +6.03 | +4.37 | +1.12 | — |
+| 5695034 | +6.20 | +3.87 | +3.91 | +0.34 at 2400, −0.59 at 4800 |
+
+Every one decays.  Two of them (713786, 5695034) were chased two lengths further because their z *plateaued*
+rather than fell at 1200 — the plateau is the shape a weak true signal would have — and both went to zero at
+2400 and below zero at 4800.
+
+**The calibration datum is the interesting part.**  At this multiplicity the score's null tail is fatter than
+the Gaussian-plus-correction the earlier lanes used: an observed maximum of +7.21 against a predicted ≈5.9
+means the DP's tail carries about 1.3 σ more than the 200 000-draw calibration implied.  So the bar at 2²⁴ is
+not +5.4 and not +5.9; it is somewhere above +7.2, and any future sweep of this size should **measure its bar
+with as many random keys as it sweeps** rather than extrapolating from a smaller calibration.  That is a
+limitation of the earlier lanes' bars, not of this block's verdict — the length rule is what killed these
+candidates, and it killed them without needing a bar at all.
+
+**Coverage, stated plainly.**  2²⁴ of 2³² is **0.39 %** of the `init_genrand` seed space.  The block took 1.5
+hours on six cores; the full space at this rate is 14 days.  There is no CPU path to closing it, which is the
+same conclusion lane 71 reached for the CPython tail and upstream reached for its own parked grind.
+
+**What this does not cover.**  The reducer (`% 29` here; `grb5_rej` and 2.7's `int(random()*29)` are separate
+families, one of which is lane 72), the transition model (keyskip only), and the register (English only).
