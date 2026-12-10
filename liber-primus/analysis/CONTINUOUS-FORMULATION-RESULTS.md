@@ -2078,3 +2078,68 @@ trigram estimated on a finite corpus, not a defect of the search: the DP is exac
 exact gap marginal proves the DP is not where the information is being lost.  The next lever would be an
 order-3 plaintext model, which costs a nine-fold larger state and a 707 000-context estimate — worth it only
 if V-DELETE ever matters for LP2, and lanes 44-45 say it does not.
+
+## Lane 47 — KEYSKIP decoded exactly, and the filter's conditions are (C, K)-only
+
+Lane 35 read KEYSKIP at 0.902 (400 runes, 19/19 skips) and 0.907 at corpus length with an order-2
+difference chain, and that number is the basis of the project's KEYSKIP null.  Lane 41-42 then showed the
+marginal difference statistic is nearly empty on this corpus, so the question was whether lane 35's figure
+came from the statistic it names or from the constraint structure around it.  This lane answers it with a
+different statistic — the letter trigram — and the answer is that **the filter is a hard constraint on the
+ciphertext and the key alone**, which turns out to be worth more than any language model.
+
+**Why KEYSKIP is easier than it looks.**  From `skipdecode.encipher_keyskip`: advance the key pointer
+while the produced symbol would equal the previous one *and* a coin with `P = supp = 0.83` fires.  Two
+hard conditions follow, and both are checkable from `(C, K)` without any plaintext:
+
+  * every **skipped** key symbol `K[j']` must reproduce the previous cipher symbol:
+    `(p_i + K[j']) mod 29 == C[i-1]`;
+  * if at least one skip fired, the symbol finally used must **not** reproduce it — and that condition is
+    on ciphertext symbols, so it is simply `C[i] != C[i-1]`;
+  * if the coin did **not** fire (probability `1 - supp = 0.17`), a repeat is accepted and the position
+    carries the weight `log 0.17`.
+
+So the plaintext advances by exactly one per printed rune, the state is `(drift, previous skip)`, and the
+objective is the plaintext trigram with no hidden symbols anywhere.
+
+**Recovery.**
+
+| test | result |
+|---|---|
+| 6 plants of 400 runes, 5-15 skips each | **1.000** positional, drift 1.000, all six |
+| lane 35, same length, order-2 difference chain | 0.902 |
+| plant at corpus length, 12 956 runes | **1.000** positional, drift **1.000** |
+| lane 35, corpus length | 0.907 |
+
+Exact, at both lengths, on the project's own encipher.  The 0.907 was a property of the statistic, not of
+the construction: KEYSKIP is not merely readable, it is *solved* once the filter is read as a constraint
+instead of as a prior.
+
+**The corpus test, with the power measured on the same stream.**
+
+| arm | bigram score of the recovered text |
+|---|---|
+| power plant, 12 956 runes, recovery 1.000 | **-2.293** |
+| null, 4 random keys | **-4.452 +- 0.014** |
+| totient_prime | -4.459 (z -0.49) |
+| prime | -4.472 (z -1.42) |
+| index | -4.477 (z -1.76) |
+| squares | -4.470 (z -1.29) |
+| cubes | -4.449 (z **+0.17**) |
+| fib | -4.488 (z -2.54) |
+
+Separation is **2.159 nats per rune**, 154 null standard deviations, and the best ladder sits at +0.17 of
+one.  Six key families, null.  Note the null is *below* V-DELETE's (-4.452 against -4.151): under a wrong
+key the hard filter conditions force the DP into worse paths, so the filter itself is informative to the
+decoder whatever the key — the opposite of a statistic that rewards degenerate alignment.
+
+**Three bugs, all instructive, all in the same direction.**  The first version reported nonsense and each
+failure named its own cause: `NS` was sized to the drift window instead of the skip count (4 minutes and
+no paths); the no-repeat condition was written on the plaintext instead of the ciphertext (`x != C[i-1]`
+instead of `C[i] != C[i-1]`), which killed every plant; and the accepted-doublet branch was missing
+entirely, so any plant containing one of the ~2 % repeats the coin accepts was undecodable.  The third is
+the one that mattered — it was invisible in five of six plants before it was found.
+
+**What this changes.**  The KEYSKIP null in the ledger now rests on an exact decoder rather than on a 0.907
+one, and the instrument question raised by lanes 41-42 is answered in the direction of the project: the
+difference chain was not carrying the result, the filter was.
