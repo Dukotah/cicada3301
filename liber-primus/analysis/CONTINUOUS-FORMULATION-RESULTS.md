@@ -2403,6 +2403,13 @@ That is the honest position: **T7 is consistent with two to five low-rate episod
 the corpus cannot do better than that.**  The residual 1.8-2.4 σ is not evidence against the model; it is
 what 84 pairs of gaps can resolve.
 
+**Are the episodes pages?**  No.  The cluster spans 1038-1981, 2740-4389, 4774-5075, 6756-7118, 8934-9917 and
+10166-10508 cross page boundaries freely — 20 boundaries inside 4580 runes of cluster, against
+19.1 ± 1.4 for random windows of the same lengths (z +0.6).  They neither prefer nor avoid the book's own
+segmentation, which is a third independent reason to reject a page-sessioned generator, after lane 51's
+segment-rate result and the previous lanes' page-reset negatives.  Whatever the episodes are, they are
+properties of the stream, not of the manuscript's layout.
+
 ---
 
 ## Lane 53 — T7's own power: 4x this corpus to identify the mechanism it exposed
