@@ -270,7 +270,7 @@ def vec_run_sweep(per, gens=("drand48", "java_util_Random"), pickers=(0, 1), sta
         for k in range(per):
             seed = start + k * step
             if name == "drand48":
-                x0 = np.uint64(((seed & 0xFFFF) << 16) | 0x330E)
+                x0 = np.uint64((((seed & 0xFFFFFFFF) << 16) | 0x330E) & ((1 << 48) - 1))
                 xs = (mulmod48(alpha, x0) + beta) & m48
             elif name == "java_util_Random":
                 x0 = np.uint64((seed ^ 0x5DEECE66D) & ((1 << 48) - 1))

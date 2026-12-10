@@ -2666,3 +2666,13 @@ motivated block — the clock seeds of the years in which the book is thought to
 a statement about the family.  With six workers the aggregate rate is ~3 500 candidates/s, so **2²⁴ per family
 is 78 minutes and 2²⁸ is 21 hours**; that, not a verdict, is the currency this lane adds.
 
+**The re-measurement of lane 36's model-free criterion.**  Restating a coverage number is weaker than
+re-measuring it, so the timestamp block was re-run with the fixed seeding through lane 36's own vectorised
+exact-run sweep: 1 578 240 seeds × 2 pickers × 2 orders = **6 312 960 streams**, B = 22.6, on the whole
+12 956-rune corpus.  Longest run of printed runes matching the keystream forward or in Atbash: **7**, at seed
+1 326 342 420 (forward, picker 0), in 1034 s.
+
+The chance bar does not change: for one 12 956-rune stream `P(run ≥ 7) = 12956/29^7 = 7.5 · 10⁻⁷`, so over
+6.3 M streams about 4.7 runs of length 7 are expected — one is exactly that.  The honest requirement here is
+`R ≥ 10`, where the same product is 2 · 10⁻⁴ over the whole sweep.  So the conclusion of lane 36 stands, and
+now it stands on 1 578 240 *distinct* drand48 streams instead of 16 384.
