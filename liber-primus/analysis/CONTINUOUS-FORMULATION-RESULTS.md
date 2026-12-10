@@ -831,3 +831,50 @@ otherwise.
 3. Only these 39 key families; a family nobody has thought of is not excluded.
 4. Only the coincidence statistic judged it. Quadgrams were refused in lane 21 and would be
    blind here for the same reason.
+
+---
+
+## Lane 26 — V-SILENT (mod 36) against LP2, and a false HIT caught by asking what the null is
+
+V-SILENT is the construction the external audit's §4.A describes in other words: the cipher works
+mod 36, 29 symbols print, 7 print nothing, and the word space is plaintext symbol 29. So the
+printed stream is a subsequence of a mod-36 cipher stream — the same shape of problem as
+V-DELETE, one alphabet wider.
+
+Same instrument as lane 25 (`analysis/lane_silent.py`, 86 deterministic silent-symbol rules on
+the key pointer, no decoder freedom), revalidated at the new modulus. Control:
+
+| plant | correct key | wrong key |
+|---|---|---|
+| rule `k%5==2` | **rank 1 of 86**, IoC 0.0656, recovery **1.000** | best 0.0285, true rule rank 12 |
+| rule `j%4==1` | **rank 1 of 86**, IoC 0.0648, recovery **1.000** | best 0.0283, true rule rank 49 |
+
+The wrong-key floor at mod 36 is 1/36 = 0.0278 and it lands there, so the separation is clean.
+
+LP2, whole book, 12,956 printed runes, 39 key families mod 36 × 86 rules: best **0.0345**.
+Matched null (174 draws: 30 random keys plus 6 random rotations of every family, × 86 rules):
+max **0.0345**, p95 0.0345. **Verdict: null.**
+
+**A false HIT, and what it teaches.** The first version of the null used independent random keys,
+floor 1/36 = 0.0278, and the run printed `HIT: 0.0345 vs 0.0280`. It was wrong, and the number
+itself said so: a **constant shift key does not randomise the ciphertext**, it preserves LP2's own
+distribution over the 29 symbols it actually uses, whose coincidence rate is 0.0345 — above 1/36
+for the trivial reason that the support is 29, not 36. Comparing a shift arm against a random-key
+null manufactures a hit out of an alphabet-size difference. The null for each family therefore has
+to be random **rotations of that same family**, so that a degenerate family's null is degenerate
+too. After that the bar is 0.0345 and the verdict is null.
+
+That is the ninth-type error the lab names (`PROTOCOL.md` §18): a number read off the wrong
+population. It was caught before publication, by reading the null next to the arm instead of
+next to the uniform value.
+
+**What this does not prove.**
+
+1. The model has **no strict filter** and no two-layer shift; it is "additive mod 36 + rules that
+   consume silent symbols", a simplification of upstream's V-SILENT.
+2. Only **structured** silent-symbol rules; an iid-coin placement is not covered, and lane 25
+   measured that a free search over it is not identifiable at these lengths.
+3. The English-36 source used for the control has crude 6-rune words, so its 0.0656 is a
+   **conservative** target: real English with a 0.18-frequency space would score higher, meaning
+   the instrument would see a true reading more easily than the plant suggests.
+4. Only 39 key families, and only the coincidence statistic.
