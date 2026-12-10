@@ -571,3 +571,39 @@ and the whole pgf default seed space (8,627), each under sign ± and plain/refle
 **Result:** no key in this coverage produces a plaintext with English symbol statistics, under any
 numbering of the plaintext alphabet, any combiner constant, Beaufort, or a reflected ciphertext. The
 premise that could have poisoned every earlier null is now measured rather than assumed.
+
+## Lane 19 — a fast exact adjudicator, and the random.tex default-seed sweep
+
+The IoC adjudicator of lane 18 cost 5.5 ms per cell, which put the remaining enumerable space out of
+reach: `random.tex`'s default seed is
+`((time·388 + year)·31 + day)·97 + month` over `time ∈ [0,1439]`, years 2010–2015, `day ∈ 1..31`,
+`month ∈ 1..12` — `round19/G4/PREREG.md` §3.3 calls its **3,214,080** values enumerable, and the
+round-44 audit lists "TeX default seeds" among the finite high-prior spaces never run with power, but
+only pgf's 8,627 had ever been sized.
+
+`analysis/blind_fast.py` replaces the per-path plaintext lists with integer masks and reconstructs the
+plaintext once per path. **Correctness is checked, not assumed**: `blind_fast.py --selftest` compares
+it against the slow screen on 100 cells (both signs, a constant, reflected ciphertext, and pgf
+streams) and reports `max |slow − fast| = 0.000000000000` — exact. Cost: **1.7 ms per cell**, i.e.
+3.4× faster, which puts the full `3,214,080 × 4` sweep at about six hours of CPU as a checkpointed
+background job (`lane_randomtex.py`, state in `randomtex_state.json`, every hit logged to
+`randomtex_hits.jsonl`).
+
+Partial result at the time of writing, and the methodological point that matters more than it:
+
+| quantity | value |
+|---|---|
+| cells screened so far | ~10,000 of 12,856,320 |
+| cells above the 1.365 null maximum | 14 records over 7 distinct seeds |
+| their IoC range | 1.3728 … **1.5109** (plant level is **1.751**) |
+| full-book decode of the three largest | **−7.224, −7.228, −7.236** — noise |
+
+So the hits are the same phenomenon as in the pgf family (lane 18): a maximum-over-paths statistic has
+a **family-dependent** tail, because how many legal skip paths a stream admits depends on the
+generator (pgf 85 paths on average versus 63 for uniform keys). A threshold calibrated on uniform keys
+therefore lets through ~1 in 10³–10⁴ cells for PRNG families while a correct key still sits ~0.4 IoC
+units higher. The decisive adjudication is and remains the **full-book quadgram decode**: a correct
+key scores −4.36, these score −7.2.
+
+The sweep is running; coverage is reported as partial until it completes, and any future hit will be
+adjudicated the same way before it is called anything.

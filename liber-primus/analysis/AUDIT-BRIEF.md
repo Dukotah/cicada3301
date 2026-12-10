@@ -41,10 +41,13 @@ mechanism proof from the first kind.
 ## 2. Sources and links
 
 **Primary rig (source of record):**
-- https://github.com/Dukotah/cicada3301 — branch `master`, `liber-primus/LEDGER.json` = **324** entries,
-  rounds up to 44 (2026-11-12). Statuses: 111 `negative`, 91 `measured`, 45 `audit`,
-  25 `partially-run`, 19 `open`, 13 `inconclusive`, 10 `never-run`, 5 `superseded`, 5 `eliminated`.
-  **No entry is positive.**
+- https://github.com/Dukotah/cicada3301 — branch `master`, `liber-primus/LEDGER.json` = **427** entries,
+  rounds up to 48 (2026-11-30). Statuses: 143 `negative`, 142 `measured`, 63 `audit`,
+  25 `partially-run`, 20 `open`, 14 `inconclusive`, 10 `never-run`, 5 `superseded`, 5 `eliminated`.
+  **No entry is positive.** Two independent corroborations found there: `R45-S1-CANON-ERROR-RATE`
+  adjudicated 0 erroneous glyphs out of 398 against the page masters (CP95 upper bounds 2.49 %–5.44 %),
+  which matches lane 14 below; and **no entry in the 427 addresses the plaintext-numbering premise**,
+  which is what lane 18 closes.
 - Round-44 self-audit (`analysis/round44/A0-fresh-eyes-audit/AUDIT.md`) is the most useful single
   document in the tree: it lists every lane that ran without power and every premise no decoder in
   the repository represents.
@@ -277,7 +280,11 @@ screens never claim recovery; they claim that nothing reaches the plant's level.
    this coverage** — the premise remains open only for numbering *plus* a generator nobody has named.
 2. **randomtex default seeds** = **3,214,080** (`((time·388 + year)·31 + day)·97 + month`, plus three
    discarded warm-up draws), declared enumerable in `round19/G4/PREREG.md` and, per the audit, never
-   run with power. Sized here; **not yet swept** (≈4 h at 4 variants on a 120-rune screen).
+   run with power. **Being swept now** through the exact fast adjudicator (`analysis/blind_fast.py`,
+   selftest `max |slow−fast| = 0.0`; 1.7 ms per cell ⇒ ≈6 h for 3,214,080 × 4). Partial coverage:
+   ~10,000 of 12.86 M cells, 7 seeds above the null maximum (IoC 1.37–1.51 against a plant level of
+   1.751), and **all three largest decode at −7.22…−7.24 on the whole book**, i.e. not keys.
+   Coverage must be described as partial until `randomtex_state.json` reaches 3,214,080.
 3. **glibc clock-second band**, ≈2.7 × 10⁷ seeds for 2011-12 … 2014-04. Needs a vectorised screen;
    not run.
 4. **pdfTeX explicit seeds**, 2²⁸ = 268,435,456 — too large for a screen at this cost; its default is
