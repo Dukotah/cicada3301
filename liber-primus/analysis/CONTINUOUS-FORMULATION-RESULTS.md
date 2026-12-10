@@ -2199,3 +2199,59 @@ project asked for in C17, with one number per construction:
 | V-TWOLAYER | 0.251 at Q2 = 0.186 | `lane_twolayer_markov.py` (this lane) |
 
 and every one of them is null on LP2's own stream at the lengths and powers recorded in lanes 42, 45 and 47.
+
+## Lane 49 — L6: the lag-2 bound re-derived, and one prose figure corrected
+
+The queue's last "measured, then formalised" item was L6, the sample size at which a lag-2 rate test
+could see the difference between two constructions.  Two numbers had been carried in prose across the
+triage table — 464 701 for 3 sigma and 1 290 836 for 5 sigma — plus "λ = −0.028839".  Carrying a figure
+without its derivation is the exact failure the ledger exists to catch, so this lane pins all three.
+
+**The derivation, from the round-18 filter model.**  With `q = 1/29`, the residual doublet rate is
+`r(s) = q(1−s)/(1−qs)`; inverting it on the observed 86/12955 reproduces the PREREG's numbers to five
+figures:
+
+| quantity | this lane | round18 PREREG |
+|---|---|---|
+| implied suppression `s*` | 0.812884 | 0.8129 |
+| extra key draws per rune `rho` | 0.028839 | 0.028839 |
+| extra draws over 12 956 runes | 373.6 | 373.7 |
+
+The decay is `lambda = (r − q)/(1 − q)`, and `rho = −lambda` — the two agree to **3.5e-18**, so "λ" was
+never an independent parameter, it is minus the skip rate.  Then `e = (1−q)λ²` is the lag-2 excess and
+`n(k) = k² q (1−q)/e²` is the k-sigma sample size.
+
+**One correction.**  With `lambda` exact rather than rounded to 0.0008, the excess is
+**0.0008030090272…**, not 0.000803, and
+
+| | prose figure | exact |
+|---|---|---|
+| n(3 sigma) | 464 701 | **464 690** |
+| n(5 sigma) | 1 290 836 | **1 290 807** |
+
+Right to three significant figures, wrong in the fourth.  The claim it supported is unaffected — the
+book is 12 956 runes, **35.9 copies short** — and at the book's own length the 3-sigma bar is 62.3 counts
+against an expected excess of 10.4, so **0.167 of the bar**.
+
+**The Lean content** (`LP2/SampleBound.lean`, Mathlib-free).  Writing `A = 28839`, `B = 10^6`, the excess
+is `e = 28A²/(29B²)` and the `1/29` and `28/29` cancel against `e²`, so the sample sizes collapse to
+`n(k) = k² B⁴/(28A⁴)` and every statement becomes a comparison of two naturals.
+
+| theorem | content |
+|---|---|
+| `lag2_needs_more_than_the_book` | 464 600 < n(3) |
+| `lag2_between_464600_and_464700` | and n(3) < 464 700 — pins the correction |
+| `lag2_needs_more_for_five_sigma` | 1 290 000 < n(5) |
+| `corpus_is_thirty_five_times_short` | 35 · 12 956 < 464 600 |
+| `excess_below_three_sigma` | `(e N)² < 9 N q (1−q)` at N = 12 956, squared to avoid the root |
+| `excess_below_a_fifth_of_the_bar` | and five times the excess is still below it |
+
+All six are proved with `decide` on natural numbers, and `#print axioms` reports **"does not depend on any
+axioms"** for every one — no `propext`, no `Classical.choice`, no `native_decide`.  That is a stronger
+position than L1, L2, L3 and the corpus facts occupy, and it is available only because the statement is
+arithmetic rather than analytic; it should not be read as the project having proved more than it has.
+
+**What it does and does not say.**  It says where a rate test would see the difference between two
+constructions, and that this book is two orders of magnitude below that point — which is why every
+structural statement in the ledger had to come from an exact constraint (the filter, the bijection) and
+never from a rate.  It says nothing about whether the constructions are distinguishable in principle.
