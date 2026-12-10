@@ -721,3 +721,48 @@ beat the maximum over the wrong-key families, not a fixed threshold.
 
 **Not started.** This lane is the trigger named in the triage for §4.A (mod-36 / 35–37 symbols),
 §4.B–C (hidden state) and §5 (CP-SAT): each of them needs this decoder's state space to exist first.
+
+---
+
+## Lane 24 — two recommendations of the external audit, answered by instrument
+
+The audit recommends SageMath / Berlekamp–Massey (§5.3) and a generator alphabet of 35–37 symbols
+(§4.A). Both were checkable today, so neither is left as a promise.
+
+**Berlekamp–Massey over GF(29) cannot see an LFSR keystream, and the control proves it.**
+`analysis/bm_linear_complexity.py`, n = 1500:
+
+| stream | linear complexity |
+|---|---|
+| LFSR of degree 8 alone | **8** (the control fires — the instrument is correct) |
+| English plaintext stream | 750 = n/2 |
+| English + that same LFSR, mod 29 | **750 = n/2** (the control *cannot* fire) |
+
+The additive combiner destroys linearity, so BM on any ciphertext of this form is blind to an LFSR
+keystream by construction. On LP2 itself (n = 3000) the linear complexity is **1500 = n/2**, identical
+to the shuffled stream and to English: no short linear recurrence in the printed stream, and — per the
+control — that fact says nothing about the generator. **The instrument is refused, with its control,
+not with an opinion.**
+
+*The control caught a defect in my own instrument on the way.* The first version took `B = C[:]`
+**after** updating `C` instead of before, and reported the degree-8 LFSR as 750. A test that cannot fire
+where the effect is known is broken (PROTOCOL §2.1); this is the second turn in a row in which the
+control, not the reasoning, found the error.
+
+**The 35–37 symbol hypothesis is not supported by the plaintext side, and not refuted either.**
+`analysis/alphabet_census.py` over `SOLVED-PAGES.json`:
+
+| measurement | value |
+|---|---|
+| printed alphabet (unsolved stream) | **29** symbols, indices 0…28, every one used |
+| distinct characters in solved-page plaintext | 22 letters — `ABCDEFGHIJLMNOPRSTUWXY` |
+| spaces in the stored plaintext | **0** (the transliteration is lossy and space-free, by its own `reading_note`) |
+| punctuation, digits | none |
+
+So the measured 22 is the count *after* a lossy, space-free transliteration, not an alphabet size; the
+printed side gives 29 and says nothing about an internal 36. 29 printed + 7 silent = 36 is exactly the
+V-SILENT premise, so §4.A and C11 are the same question, and it waits on the same decoder as lane 23.
+
+**What this does not prove.** LC = n/2 does not exclude an LFSR keystream — that is the whole point of
+the control. The alphabet count does not exclude a 36-symbol internal alphabet. Both results fix which
+instrument can answer the question, not the answer.
