@@ -607,3 +607,34 @@ key scores −4.36, these score −7.2.
 
 The sweep is running; coverage is reported as partial until it completes, and any future hit will be
 adjudicated the same way before it is called anything.
+
+## Lane 20 — the rejection model my own decoder does not implement, and its closure
+
+Every null in this file is conditional on one encoder rule, and this lane found the condition rather
+than assuming it away. `enc_book` implements: on a would-be doublet the key cursor advances by **two**
+(`j += 2`) and the attempt is retried, so a skip is legal iff
+`K[j+2] − K[j] ≡ C[i] − C[i−1]`. The round-44 audit states the condition as
+`K[j+1] − K[j] ≡ C[i] − C[i−1]` — that is the model in which a rejection consumes **one** draw — and
+its premise table lists "rejection consumes key" as unrepresented. My instrument, like the rig's, only
+ever implemented the two-draw variant.
+
+**The two models are mutually blind.** With the IoC adjudicator extended to the single-draw advance
+set `{0, 1}`, plants and cross-reads:
+
+| encoder | single-draw model | two-draw model |
+|---|---|---|
+| single-draw plant | **1.751** | 1.235 |
+| two-draw plant | 1.007 | **1.763** |
+| null, 200 wrong keys | max **1.373** | – |
+
+So a book enciphered with single-draw rejection would have scored **1.007–1.235 against a null maximum
+of 1.373** in every earlier lane: below the floor, invisible, reported as a clean null. That is exactly
+the failure mode the doctrine calls an unvalidated null, and it was mine.
+
+**Closure.** `analysis/lane_single_draw.py` runs the single-draw model over the LP2 head on 1,460
+cells: prime and φ(prime) ladders at offsets 0–120, the index ladder, and two SHA-256 counters, each
+under sign ± and plain/reflected ciphertext. **Best 1.324, and 0 cells above the 1.373 null maximum.**
+
+The same two-draw instrument is what produced every other result here, and its own cross-check is the
+one in the table above: 1.763 on its own plant, 1.007 on the other model's. Read every earlier null as
+"two-draw rejection model", which is now a measured statement rather than an unexamined premise.

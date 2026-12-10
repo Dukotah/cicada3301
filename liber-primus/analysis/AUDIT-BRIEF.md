@@ -291,7 +291,15 @@ screens never claim recovery; they claim that nothing reaches the plant's level.
    clock-microseconds and is not enumerable.
 5. **lcg package default seed** depends on `\inputlineno` and `\value{page}`, so it is samplable, not
    enumerable (`PREREG` §3.2 says so explicitly).
-6. **The p28/p42 anomaly.** `D = c28 − c42` over 269 runes has chi² **74.1** on 28 df (p = 4.8e-6),
+6. **Rejection models beyond two-draw.** Every null in §5 is conditional on the encoder rule
+   `j += 2` on a would-be doublet (legality `K[j+2] − K[j] = C[i] − C[i−1]`). The single-draw variant
+   (`j += 1`, legality `K[j+1] − K[j] = C[i] − C[i−1]`, the form the upstream audit states) was
+   invisible to it: a single-draw plant scores **1.751** on its own adjudicator but **1.235** on mine,
+   against a null maximum of 1.373 — i.e. previously reported as a clean null. **Closed for the
+   ladder/hash families (lane 20):** 1,460 cells, best 1.324, 0 above the null maximum. Deletion-type
+   rejection (drop the second rune of a would-be doublet with no key draw) remains unrun here; the
+   audit records it as unrepresented in the rig too.
+7. **The p28/p42 anomaly.** `D = c28 − c42` over 269 runes has chi² **74.1** on 28 df (p = 4.8e-6),
    the top of 1,326 aligned page pairs (2.65 normalised; next 2.12; median 0.97). It is *not* a
    repeated block (longest common substring 3 runes, same as control pairs) and *not* layout (F sits
    beside a `/` at 4.9 %/3.9 % vs 4.6 % baseline). The excess is value-concentrated: F contributes
