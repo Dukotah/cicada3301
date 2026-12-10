@@ -766,3 +766,68 @@ V-SILENT premise, so §4.A and C11 are the same question, and it waits on the sa
 **What this does not prove.** LC = n/2 does not exclude an LFSR keystream — that is the whole point of
 the control. The alphabet count does not exclude a 36-symbol internal alphabet. Both results fix which
 instrument can answer the question, not the answer.
+
+---
+
+## Lane 25 — V-DELETE against LP2: the free decoder is `void`, the structured one is a null with power
+
+Lane 23 pre-registered its own success criterion. Both halves are now answered, and the first
+half is a failure of the instrument, not a result about the book.
+
+**Half one, `void`: a free drift search cannot separate a correct key from a wrong one.**
+`analysis/lane_drift.py` — state (drift, last two visible symbols), transition = consume
+d ∈ {0..3} extra key symbols, score = bigram fitted on English through the same 18.7 %
+deletion, plus a second-order term; final drift constrained to ±10 % of the rate implied by
+0.187:
+
+| length (visible runes) | correct key | wrong key | gap |
+|---|---|---|---|
+| 155–158 | 0.0591 | 0.0477 | 0.011 |
+| 628–647 | 0.0565 | 0.0508 | **0.006** |
+
+The gap *shrinks* with length: the freedom to choose ~4 candidate plaintext symbols per
+position manufactures English-like coincidences under any key, and that selection effect does
+not average out. Pre-registered criterion (correct ≥ 0.055, wrong ≤ 0.040) **not met**. By its
+own terms this is `void`: it says nothing about LP2, and it does say that an iid-coin deletion
+model is not identifiable from the printed runes at these lengths by this instrument.
+
+**Half two: remove the freedom instead of modelling it.** `analysis/lane_delete_rules.py` —
+86 deterministic rules that drop a rune when a predicate on the key pointer fires
+(`j%m==r`, `k%m==r`, `(j+k)%m==r` for m ≤ 7, `k<t`, and `keep-all`). Under such a rule the
+plaintext is determined by the key alone, so there is nothing to search and the null is clean.
+
+Control (PROTOCOL §2, all three tests):
+
+| plant | correct key | wrong key |
+|---|---|---|
+| rule `k%5==2` | best 0.0612 **via the true rule, rank 1 of 86**, recovery **1.000** | best 0.0348, true rule rank 30 |
+| rule `j%4==1` | best 0.0629 **via the true rule, rank 1 of 86**, recovery **1.000** | best 0.0350, true rule rank 72 |
+
+Then LP2, whole book, 12,956 runes, 39 key families (primes, φ(prime), index, Fibonacci,
+squares, cubes, triangular, prime², cumulative primes, atbash-prime, and all 29 constant
+shifts) × 86 rules:
+
+| arm | best visible IoC |
+|---|---|
+| all 39 key families | **0.0345** (uniform 1/29 = 0.0345) |
+| null, 60 random keys × 86 rules | max 0.0346, p95 0.0346 |
+
+**Verdict: null, and the null is tight** — the bar is 0.0346 against a plant signal of 0.0612,
+so the instrument had the power to see a hit and did not.
+
+*The control found a defect in my own encoder on the way, for the third turn in a row.* The
+first version planted through a strict filter and decoded without one, so encoder and decoder
+were not inverses: the true rule came back at rank 64 and 83 of 86, with the correct key
+indistinguishable from a wrong one (0.0343 against 0.0340). Making the two exact inverses
+fixed it. A plant that does not come back is a statement about the instrument until proven
+otherwise.
+
+**What this does not prove.**
+
+1. The model under test has **no strict filter** — it is "additive cipher + key-pointer-driven
+   deletions", a simplification of upstream's V-DELETE, not the original encoder.
+2. Only **structured** deletion rules are covered. iid random deletion is not, and per half one
+   it is not identifiable here at all.
+3. Only these 39 key families; a family nobody has thought of is not excluded.
+4. Only the coincidence statistic judged it. Quadgrams were refused in lane 21 and would be
+   blind here for the same reason.
