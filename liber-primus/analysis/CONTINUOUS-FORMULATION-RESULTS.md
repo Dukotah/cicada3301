@@ -453,3 +453,34 @@ Two things the audit did not report, both cheap and both narrowing:
 What remains is a monogram skew in the *difference* of two pages: an unexplained ~0.6 % event whose
 obvious explanations (same key with two English plaintexts; a shared passage; a marker layout) are
 each now excluded by a specific measurement.
+
+## Note — the monogram gate prunes generators key-free, and some closed lanes were a priori void
+
+`R44-A0-FRESH-EYES-AUDIT` 1.3 uses the ciphertext monogram as a key-free bound. The same arithmetic
+turns into a free **pruner of generator families**: since `C = P + K` with `P` English, a keystream
+whose own symbol distribution is far from uniform forces the ciphertext's monogram away from uniform,
+and the ciphertext's is measured — **chi2 = 26.4 on 28 df** (reproduced here exactly).
+
+Taking each family's actual stream over 12,956 symbols, planting English, and measuring the ciphertext
+monogram:
+
+| generator | chi2 of the keystream | chi2 of `P + K` | verdict |
+|---|---|---|---|
+| `prime` ladder | 465 | 31.8 | live (z = +0.5 on 28 df) |
+| `totient` ladder | 465 | 31.8 | live |
+| `index` ladder | 0 | 30.9 | live |
+| SHA-256 of a counter | 18 | 37.0 | live (z = +1.2) |
+| prime **gaps** | 26,277 | **773.6** | **excluded key-free** |
+| decimal **digit plane** (units) | 80,947 | **2,805.6** | **excluded key-free** |
+| decimal digit plane (tens) | 24,620 | **499.6** | **excluded key-free** |
+
+Two honest consequences:
+
+1. **Some of my own closed lanes were void before they ran.** Lane 11 spent decodes on prime gaps and
+   on two decimal digit planes, and Lane 12 on the raw-digit reductions of π, e and √2 — every one of
+   those keystreams draws from a subset of the alphabet (10 of 29 values for a digit plane), which the
+   ciphertext's flat monogram forbids at hundreds of sigma. The nulls are still true, but they cost
+   time they need not have; the gate above would have discarded them in milliseconds.
+2. **The live families are exactly the ones with a uniform output alphabet**, which is why the ladders,
+   the index stream and the hash counters survive the pruner and had to be decoded — and why they are
+   the ones whose nulls matter.
