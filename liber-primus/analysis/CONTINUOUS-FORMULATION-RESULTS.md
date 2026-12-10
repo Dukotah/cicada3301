@@ -1187,3 +1187,77 @@ claim; the stream-level form is `iIndepFun` over iid key symbols and still needs
 every statistic the ledger actually contains, since all of them — IoC, lag spectrum, monogram,
 positional entropy — are functions of the symbol counts and positions that the bijection
 covers. Recorded as a scope boundary rather than as a proof of L3 in full.
+
+---
+
+## Lane 33 — V-TWOLAYER: the gap is closed as a bound, not as a decoder
+
+C13 was the one of four constructions with no instrument here, and upstream left it
+`0/40 diagnostic`. The instrument now exists, and it does not decode — it measures, which is
+the honest outcome for C13's own RECOVER-or-COLLIDE framing.
+
+**The algebra first, because it decides what to measure.** `c11_alt_constructions.py` defines
+V-TWOLAYER as `C_i = (A_i + s_i) mod 29`, where `A` is the strict-filtered keyskip stream and
+`s` jumps with probability Q2 = 0.186. Unshifting by a wrong constant `s'` gives
+
+    p'_i = (p_i + delta) mod 29,   delta = s_i - s'
+
+with the *same* `delta` for every rune of a segment. So the second layer is not a decoding
+problem on top of the first: it is a **per-segment Caesar ambiguity**. That is lane 31's L2c
+— the combiner constant cancels in differences — appearing as the whole difficulty of a
+construction. The number of ambiguities is `Q2 · n`: ~2 400 independent 29-way choices at
+LP2's size.
+
+**So the question is a power curve, measured with an oracle that is more generous than any
+decoder.** Given the true key *and* the true key-pointer trajectory, can an English model pick
+each segment's constant? `analysis/lane_twolayer.py`, KJV → rune indices, add-alpha trigram
+model, 240-rune plants:
+
+| Q2 | segments | segments right | rune accuracy | mean segment |
+|---|---|---|---|---|
+| 0.186 | 275 | 0.491 | 0.772 | 5.2 |
+| 0.100 | 137 | 0.686 | 0.909 | 10.5 |
+| 0.050 | 80 | 0.775 | 0.957 | 18.0 |
+| 0.020 | 42 | 0.833 | 0.986 | 34.3 |
+| 0.005 | 13 | 1.000 | 1.000 | 110.8 |
+
+**The oracle is validated in both directions**, which is the only reason the table means
+anything:
+
+| arm (Q2 = 0.186) | segments right | rune accuracy |
+|---|---|---|
+| English (truth delta 0) | 0.446 | 0.754 |
+| **uniform plaintext** | **0.021** | **0.028** |
+| English shifted globally by +7 | 0.497 | 0.786 |
+| English shifted globally by +13 | 0.516 | 0.800 |
+
+The uniform arm sits at chance (1/29 = 0.034), so the instrument reports no structure where
+there is none. The two Caesar arms recover the *shifted* English, i.e. the winning delta is
+`-delta0` rather than 0 — the instrument follows the language, not the answer it was hoping
+for.
+
+**One artefact had to be caught first.** In the first run, segments of length 1 and 2 scored a
+perfect 1.000. They are scored by `-50.0` for every candidate, so `argmax` returned 0 and
+"the true constant was found" was recorded for a segment that carried no evidence at all. Ties
+are now failures and lengths below 3 are excluded. That single artefact moved the headline
+from 0.825 to 0.491 — a larger effect than anything the construction does.
+
+**Verdict on C13.** At the rate that the doublet census fits (Q2 = 0.186), V-TWOLAYER is not
+readable even with the key and the pointer trajectory handed over: 51 % of segments are
+undecidable and 23 % of runes come out wrong. Readability (≥ 98 % runes) needs segments of
+~34 runes, i.e. Q2 ≤ 0.02 — an order of magnitude less jumping than the fitted value.
+
+This is a verdict about the *class*, not about my decoder, and it is the first of the four
+constructions where the fitted parameter is the thing that rules it out: KEYSKIP is decodable
+(40/40), V-DELETE and V-SILENT are open questions at their parameters, and V-TWOLAYER is
+unreadable at its own. Consequence for the ledger: the ~2 400 segment constants demand
+`log2(29) · 2400 ≈ 11 700` bits that no lever in the corpus supplies — the audit's own
+key-free budget is 741 bits, a deficit of 16×. If LP2 were V-TWOLAYER at Q2 = 0.186 it would
+be unsolvable by construction rather than merely unsolved.
+
+**What this does not prove.** It does not exclude V-TWOLAYER at small Q2 (≤ 0.02), which would
+be readable and which no lane has tested. It does not test the stream with the real LP2 key
+families, because the oracle needs the pointer trajectory that only a plant can supply; a
+powered sweep over key ladders at Q2 ≈ 0.02 is the follow-up, not this lane. And the model is
+English-trained: for a Latin or Welsh plaintext the curve moves down, which makes the bound
+stronger, not weaker.
