@@ -2727,3 +2727,34 @@ family, and still a fraction.  Combined with lane 57, the clock-seed block is no
 `java.util.Random` and `MT19937 init_genrand` under the keyskip hypothesis at 26 σ of per-candidate power, and
 all three are null.
 
+## Lane 59 — the usable window: readability is a function of the length, and a sweep depends on it
+
+Lane 50 found that readability falls with the length for the constructions that carry hidden state, which
+makes C17's denominator a triple (construction, length, decoder).  It also has a practical consequence a
+sweep cannot ignore: a candidate can only be *confirmed* at a window its decoder can still read.  This lane
+measures the curve for all four on one English stream, committed decoders unchanged, one plant and one
+random-key null per cell — recovery, and the plant-minus-null `ord2` margin in nats per rune, which is what a
+confirmation would actually use.
+
+| construction | n = 120 | 240 | 480 | 960 |
+|---|---|---|---|---|
+| KEYSKIP recovery | 1.000 | 1.000 | 1.000 | **1.000** |
+| KEYSKIP margin | +1.96 | +1.90 | +2.16 | +2.03 |
+| V-DELETE recovery | 0.861 | 0.821 | 0.870 | **0.805** |
+| V-DELETE margin | +1.30 | +0.98 | +1.00 | +0.80 |
+| V-SILENT recovery | 0.920 | 0.873 | 0.776 | **0.805** |
+| V-SILENT margin | +1.07 | +1.13 | +0.83 | +0.98 |
+| V-TWOLAYER recovery | 0.942 | **0.792** | — | — |
+| V-TWOLAYER margin | +0.56 | +1.05 | — | — |
+
+Three readings.  KEYSKIP is flat in both columns — its state does not grow with the length, so the window is
+free and a sweep may use any length it likes.  The other three lose recovery as the window grows but keep a
+**positive margin throughout**, which is the operative fact: a hit found in a short window can be
+*confirmed* by lengthening, even where the recovered fraction drops, because the score still separates.  And
+V-TWOLAYER's margin at 120 is the thinnest in the table (+0.56), which is the quantitative reason its sweep
+should use 240 or more, not less.
+
+That is the constraint the key-space lanes inherit: 240-rune windows are inside every decoder's usable range,
+which is why the batched scorer of lane 56 was built at 240 and why its 26 σ of per-candidate power is
+honest at that length.
+
