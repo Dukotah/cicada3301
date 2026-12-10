@@ -3040,3 +3040,44 @@ One cross-reference worth the ink: **B-21's own `reopens_if` names PHP `mt_rand`
 generator**, and it is no longer open — lane 57 implemented `mt_rand(0, 28)` faithfully (31-bit draw,
 rejection limit 2³¹−8) and the clock block and contiguous block are nulls (lanes 57–58, 62, 66).  A gap the
 project explicitly named has been closed with a measurement rather than a verdict.
+
+## Lane 66 — audit check on my own §9: the rewrite mechanism does not rescue running keytext, and the marginal says why
+
+An external reading of this project says the keytext closure must be reworded from "by mechanism" to "by
+exhaustion": round12/D1_redteam showed that the *soft anti-repeat rewrite* keeps the key synced 1:1, so the
+existing beam decoder does recover a rewrite-enciphered running key (rewrite arm −4.45…−4.70, skip control
+−4.27…−4.32), which means the closure rests on the ~200 texts actually swept, and R26-B (3 of 9 pages) is a
+hole.  The critique of the *wording* is correct.  The conclusion is not, and the reason is arithmetic rather
+than a decoder.
+
+Under **either** transition mechanism the cipher symbol is `C_i = (P_i + K_i) mod 29` at every position that
+is not rewritten, and a rewrite touches 0.6–0.7 % of positions.  So what the construction emits is the
+convolution of two natural-language distributions, and its IoC cannot depend on whether repeats are skipped
+or rewritten.  Measured with the project's own `encipher_rewrite` and `encipher_keyskip` at corpus length
+(12,956 runes, eight offsets, English plaintext against the concatenated keytexts in `data/keys/`):
+
+| mechanism | 29·IoC(C) | doublets | separation from the corpus (0.9999) |
+|---|---|---|---|
+| skip (key desyncs) | **1.0559 ± 0.0029** | 0.74 % | **+140 σ** |
+| rewrite (key stays synced) | **1.0494 ± 0.0020** | 0.59 % | **+124 σ** |
+| uniform key stream, for contrast | 0.9989 | — | the OTP class, which is what the corpus matches |
+
+At their own 233-rune message the same construction gives 29·IoC between 0.97 and 1.12 across twelve
+keytext/offset/mechanism cells, i.e. the effect is present and noisy for the reason sample size predicts.
+
+**So the class is closed by a statistic no transition mechanism can move.**  That is stronger than
+exhaustion, and it makes the coverage question moot: 4 keytexts or 200 or 20 000, the sum of two non-uniform
+streams is not a flat stream.  The retraction upstream is right that the *decoder* argument was unsound —
+and it does not matter, because the exclusion never needed a decoder.
+
+**What this does not prove, stated as before and now with the mechanism question settled.**  It excludes a
+natural-language plaintext under a natural-language key text.  It does not exclude a flat pad (that is the
+OTP class and is the one the corpus matches), and it does not exclude a construction in which the "key
+text" is not text but a table with a flat marginal.  A cascade — the key being another page's plaintext —
+is the same class and is excluded the same way.
+
+**One honest bookkeeping note.**  My lane 63 sentence "excluded as a class" was right, but it did not say
+that the mechanism question was open, and the external reading is correct that a reader of the upstream
+ledger would take "by mechanism" to mean the decoder argument.  The sentence to use is: *excluded by the
+marginal distribution of the construction, which is mechanism-independent, at +124 σ for the rewrite variant
+and +140 σ for the skip variant.*
