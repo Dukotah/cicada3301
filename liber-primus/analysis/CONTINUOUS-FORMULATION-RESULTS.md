@@ -3248,3 +3248,45 @@ they are not in this repository as JPEGs, and the passphrase screen above is a *
 sweep over the 58 pages.  If someone re-runs the sweep, the rule is now cheap: any extraction matching the
 blank's 7,383-byte artefact, or a 727-byte `pilgrim` block, is a tool artefact; only an extraction that
 differs from the blank signature and survives a content test is worth a second look.
+
+## Lane 71 — round25's object is the same generator I sweep, but under the other reducer — and mine was the anachronistic one
+
+Upstream's Round 25 is a parked, 0.5 %-complete grind of "Py2.7-MT `init_by_array([w])`, 2³² seed tail,
+reducer `random29`".  Two things needed checking before that could be inherited or dismissed, and one of them
+turned into a defect of my own.
+
+**Same generator — verified, not assumed.**  A hand-written `init_by_array` (including the in-place twist, which
+a first attempt omitted and which made every seed return the same first word until it was added) reproduces
+CPython's own `random.Random(w)` output stream for single-word keys:
+
+| seed | CPython `getrandbits(32)` first two | my `init_by_array([w])` + twist |
+|---|---|---|
+| 0 | 3626764237, 1654615998 | identical |
+| 1 | 577090037, 2444712010 | identical |
+| 42 | 2746317213, 478163327 | identical |
+| 12345 | 1789368711, 3146859322 | identical |
+| 2³¹ | 1455117090, 1620553392 | identical |
+| 2³²−1 | 2728839433, 2661025012 | identical |
+
+So for w < 2³², `init_by_array([w])` **is** CPython's integer seeding, and my `cpython_random` arm sweeps that
+object rather than something adjacent to it.
+
+**Different reducer — and mine was wrong for the period.**  My arm draws with CPython 3's `randrange(29)`, which
+is `getrandbits(5)` plus rejection (upstream's `grb5_rej`).  Round 25 draws with `int(random() * 29)`
+(upstream's `random29`), which is what **Python 2.7's** `randrange` did for step 1 and which consumes exactly two
+MT words per rune with no rejection.  `_randbelow` arrived later, so for a generator used in 2013 the 2.7 rule
+is the period-appropriate one and my arm was testing the anachronistic reduction.  This is now a separate
+family, `cpython27_rr` in `lane_seedspace.py`, verified against the 2.7 rule (`int(random()*29)` reproduces the
+same first three runes), and the clock block is running on it.
+
+**What that does and does not buy.**  It buys the reducer axis for the CPython family, which is the reducer a
+2013 author's script would actually have produced.  It does not buy coverage: the contiguous 2²⁴ block covers
+0.39 % of 2³², the clock block covers 1.58 M timestamps, and a full 2³² sweep at the measured 3 500
+candidates/s costs about 14 days.  Upstream's parked run is at 0.5 %.  The union of the two still leaves ~99 %
+of that tail untouched, and the honest sentence is that **round25's tail is open, with no CPU path to closing
+it** — only a C/GPU port of the scorer, which upstream itself estimates at hours, changes the arithmetic.
+
+**A note on what this does not mean.**  Escaping the reducer question by trying both reducers is not
+hypothesis-fishing: both were real API behaviours of the same interpreter family in the relevant years, and each
+is a single pre-registered family with its own null, not a search over reductions.  A family that tested *four*
+reducers and reported the best one would be fishing; listing four and reporting all four is not.

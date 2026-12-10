@@ -114,11 +114,23 @@ def sha_stream(seed, length):
     return out[:length]
 
 
+def python27_stream(seed, length):
+    """Python 2.7's `randrange(29)` / `randint(0, 28)` -- the period-appropriate reducer.
+
+    2.7's `randrange` for step 1 is `int(self.random() * width)`; `_randbelow` (getrandbits + rejection)
+    arrived later, which makes the modern `randrange` the anachronistic choice for a 2013 generator.
+    `random()` consumes two MT words and is bit-identical in 2.7 and 3.x, so this is exact.
+    """
+    rng = random.Random(seed)
+    return [int(rng.random() * N) for _ in range(length)]
+
+
 GENS = {
     "drand48": drand48_stream,
     "java_util_Random": java_stream,
     "mt_init_genrand": mt_init_genrand_stream,
     "cpython_random": python_stream,
+    "cpython27_rr": python27_stream,
     "sha256": sha_stream,
 }
 
