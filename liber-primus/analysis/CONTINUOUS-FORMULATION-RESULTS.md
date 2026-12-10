@@ -320,3 +320,42 @@ Result, 72 decodes:
 Everything sits in the noise band; a correct key scores −4.36 on this corpus length. So the value
 channel is now closed with power, not by assumption: no prime-derived stream — value, totient, index,
 gap, decimal digit or cumulative — keys the unsolved block in book order.
+
+## Lane 12 — constant digits, hash counters and the corpus's own lengths as keystreams (null)
+
+After lanes 8–11 the untried non-periodic generators were the ones not derived from primes and not
+among the PRNG families already closed. `analysis/lane_constants.py` builds 18 of them — the decimal
+expansion of π, e and √2 in three reductions each (raw digits 0–9, two-digit groups mod 29, and the
+positional base-29 expansion), SHA-256 of a counter for six seeds, MD5 of a counter, the 55 page
+lengths and their cumulative sums — and decodes the whole block exactly, both signs, offsets 0–2.
+
+Controls: plant-and-recover for all 18, **18/18 pass** (recovery 1.0000 on both signs).
+
+Result, 108 decodes, best five:
+
+| generator | sign | offset | score | head |
+|---|---|---|---|---|
+| `sqrt2_chunk2` | +1 | 2 | −7.199 | `DTHXATHEYMSTHIAEODAPATJDXN` |
+| `sqrt2_chunk2` | +1 | 0 | −7.203 | `UDYYTHJYNGJAEBJCWLYXETHRSU` |
+| `sha256_cicada` | −1 | 1 | −7.204 | `NGTTHYDEAMELHEYNGGTHSNGIUT` |
+| `sha256_2012` | −1 | 0 | −7.218 | `WBIASFLAREOFSJNAEPEOJPDWTH` |
+| `sha256_2012` | −1 | 2 | −7.218 | `ALEORODAOEOTOEXEONIABIAUSS` |
+
+A correct key scores −4.36 on this length. Everything is in the noise band, so no constant expansion,
+no hash-of-counter and no page-length stream keys the block.
+
+## Lane 13 — ciphertext autokey and the deterministic difference family (null, and cheap)
+
+The rig refuted *plaintext* autokey (`c_i = p_i + p_{i-1}`) from the flat profile of `d = (b − a) mod 29`,
+which is sound. The mirror construction is not covered by that argument because it needs no keystream
+at all — `c_i = p_i + c_{i−1}` implies `p_i = c_i − c_{i−1}`, a one-pass deterministic decode:
+
+`analysis/autokey.py` scores 73 such decodes — lags 1–8, 13, 29, in three orders
+(`c_i − c_{i−k}`, `c_{i−k} − c_i`, `c_i + c_{i−k}`), the page-local resets of the same, the
+"previous page's ciphertext as this page's key" variant (wrapped and truncated), and all 29 seeds of
+the lag-1 plaintext feedback.
+
+Reference levels measured on this exact 12,956-rune length: **English plant −4.356**, uniform iid
+**−7.530**, real ciphertext shuffled **−7.472**, raw ciphertext **−7.440**. All 73 decodes land at or
+below −7.463, i.e. at the noise floor — not one of them reaches even the shuffled-ciphertext level.
+So no ciphertext-autokey or difference construction of lag ≤ 29 produces anything.
