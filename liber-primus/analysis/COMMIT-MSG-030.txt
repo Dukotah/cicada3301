@@ -1,0 +1,18 @@
+analysis/lane_315_window.py: the build window re-scanned, screen power measured - and found wanting.
+analysis/lane_316_window_screen.py: a repair-tolerant screen, and the sweep it makes meaningful.
+analysis/rec_315_316.py: records EXP-315..316, K-COR-62.
+
+The clock sweeps on this map were straight scans, which the repair makes useless (K-OPEN-18). This
+re-runs the tight part of that space properly: every second within five thousand of the eight
+authenticated timestamps, MT19937 and drand48, 160 016 seeds, the best 300 per timestamp through the
+two-draw decoder.
+
+Nothing decrypts: best -3.8879, no candidate with an adjacent pair of dictionary words against about
+-2.70 for a real decode. What makes that negative worth recording is the power check, done twice and
+wrong the first time. Lane 315's rigid prefix screen put its own control seed 3 643rd of 10 001, so
+its cut would have thrown the answer away; lane 316's window screen puts it 161st, inside the kept
+300, and the decoder then recovers that page at 0.901 overlap. A control also has to be screened
+against the text it made - screening another page with it measures nothing, which is the second
+mistake this thread had to correct.
+
+What remains open is the rest of the clock space and the SHA-256 family, and K-OPEN-18 keeps them.
