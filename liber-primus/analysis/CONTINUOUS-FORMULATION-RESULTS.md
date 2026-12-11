@@ -6378,3 +6378,45 @@ maximum goes back on the table.
 **What is not in question.**  No seed in the covered range decodes the book to English: the best is 1.06 nats short
 of the planted-true level measured in lane 144 (-2.7682), which is where a real key would sit.  The seed that won,
 5 886 230, is 1970-03-08T05:03:50Z as a timestamp, which is outside the era the clock family covers anyway.
+
+## Lane 150 (2026-12-11) -- two of the circulating "page masters" are not single images, and one carries 336 KB that no page analysis has read
+
+Lane 148 needed page bitmaps and used `relikd/LiberPrayground/pages` (70 files). Before trusting those as *pages*, a
+byte-level check: a single JPEG has one SOI near offset 0 and its last EOI at the end of file.  Scanning all 70:
+
+| file | SOI markers | bytes after the first EOI | size |
+|---|---|---|---|
+| 68 of 70 | 1 | 0 | -- |
+| `0_loss_of_divinity_1.jpg` | **4** | 3 486 295 | 4 240 957 |
+| `0_wisdom.jpg` | **2** | **336 713** | 673 066 |
+
+**`0_loss_of_divinity_1.jpg` is the onion6 container, not a page.**  It is four 2400x3600 JPEGs concatenated with
+zero gaps between members (754 662 + 712 733 + 703 428 + 2 070 134 = 4 240 957), and members 1-3 are **byte-identical
+by sha256** to the separate files `0_loss_of_divinity_2.jpg` (7bd11a2c...), `_3` (a5b58076...) and `_4`
+(bef0fc48...) in the same directory.  Member 0 (754 662 B, sha `07910a85...`) exists only inside the container.  This
+is independently confirmed by the community's own note (`The complete story of onion 6.txt`): `ut3qtzbrvs7dtvzp.onion`
+served one hexdump of **4 240 957 bytes**, which their `DetectJPG_v2.py` split into `onion6.image00.jpg` at
+`0..754662`, `onion6.image01.jpg` at `754662..1467395`, and so on -- the same boundaries, the same total.  relikd's
+`pages/0_loss_of_divinity_1.jpg` is that container under a per-page name; the individual members are its pages.
+
+**`0_wisdom.jpg` carries 336 713 bytes that no page analysis has read.**  A 336 353-byte JPEG, then:
+
+| region | bytes | what it is |
+|---|---|---|
+| ASCII prefix | 362 | hex-looking text (`a023732302020202...`), ending in a reversed `d9 ff` |
+| NUL run | 15 204 | zero fill |
+| binary body | 321 509 | entropy **7.33** bits/byte, and it contains **9** SOI and **6** EOI byte pairs |
+
+So the file is a page plus something else, and the something else is neither cleanly a second JPEG (a member would
+start `ffd8ff` and the split finds none there) nor text.  Entropy 7.33 is what compressed image data looks like, and
+nine SOI markers inside it say image data is in there somewhere, but the structure is not a valid member sequence --
+which is exactly the case that needs a decoder rather than a byte scan.  It is recorded as an open item with a named
+next step (decode with PIL, check whether the tail is scan data the EOI at 336 353 falsely closed, or a separate
+blob), not as a finding.
+
+**Why this belongs in the ledger.**  Two of the artefacts that the project has been treating as pages are not pages:
+one is four pages, one is a page plus 336 KB of unread bytes.  Nothing here says the 55-segment stream is wrong --
+the container's members 1-3 are duplicates of files already in the stream, and member 0 is the page the container is
+named after -- but the page-to-file map did double-count, and the second file hides a region that has never been
+looked at.  The check itself is now mechanical: SOI/EOI counting on every held image, which costs milliseconds and
+would have caught this at any point in the last year.
