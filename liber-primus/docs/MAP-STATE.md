@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **104** — bounded 9, established 10, open 17, superseded 5, unverified 63
+claims: **105** — bounded 9, established 11, open 16, superseded 6, unverified 63
 
-experiments: **8**
+experiments: **9**
 
 ## Frontier
 
@@ -46,6 +46,8 @@ Drifted:
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
 * **K-INST-11** — bounded negative: Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim
   * audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
+* **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
+  * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
 * **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
@@ -73,8 +75,6 @@ Drifted:
   * R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus
 * **K-OPEN-04**: The unconsumed part of the PHP/PRNG key space
   * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
-* **K-OPEN-05**: T7 — clustering of long inter-doublet gaps
-  * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06**: A transcription error at gpos 9877
   * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
 * **K-OPEN-07**: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
@@ -192,6 +192,9 @@ Drifted:
 * **K-STAT-17** [established]: The ciphertext has no repeated 8-gram and no repeat longer than chance, so the key is not reused anywhere in the book and Kasiski is not available
   * longest repeated substring is 6 runes (positions 6555 and 12950), exactly what a rune permutation produces (5-6 across 20 draws); zero 8-grams occur twice. Consequence: methods that need a repeated key fragment or a coincident passage have nothing to work with, and a crib cannot be located by matching repeats.
   * evidence: `analysis/lane_213_repeats.py`*, `analysis/lane_213_repeats.json`*
+* **K-STAT-18** [established]: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
+  * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
+  * evidence: `analysis/lane_195_t7_ordering.py`*, `analysis/lane_195_t7_ordering.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -254,7 +257,7 @@ Drifted:
   * R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus
 * **K-OPEN-04** [open]: The unconsumed part of the PHP/PRNG key space
   * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
-* **K-OPEN-05** [open]: T7 — clustering of long inter-doublet gaps
+* **K-OPEN-05** [superseded]: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** [open]: A transcription error at gpos 9877
   * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
@@ -399,4 +402,8 @@ Drifted:
   * method: longest repeated substring by binary search over 12 956 runes, doubled 8-grams, and repeats at a fixed offset inside a page; the null is 20 rune permutations of the same stream
   * result: longest repeat is 6 runes, and the null produces 5 or 6; doubled 8-grams are 0, the null's 0. So the stream is random at segment scale as it is at monogram scale: no reused key, no page transcribed twice, no Kasiski period to find.
   * artifacts: `analysis/lane_213_repeats.py`, `analysis/lane_213_repeats.json`
+* **EXP-214-T7-VERDICT** [negative] Does T7 (the clustering of long inter-doublet gaps) survive every admissible null?
+  * method: lane 195 with six ordering statistics (ac1, SCAN, TAU, RUNS, KUIPER, rho1) over the 86-doublet gap sequence, each against three null families: uniform, a smooth profile fitted at four degrees of freedom, and an encoder null that runs the same encoding machinery
+  * result: against the uniform null ac1 = 0.3800 at z = +3.6 and rho1 = 0.267 at z = +2.6, which is where the quoted p = 0.0010 comes from. Against the encoder null every statistic fails: ac1 p = 0.126, SCAN p = 0.487, TAU p = 0.745, RUNS p = 0.347, KUIPER p = 0.068, rho1 p = 0.200. The dispersion statistic that T7 was originally stated on is consistent with the smooth null at p = 0.74. Six statistics times three nulls is eighteen looks, so a single 3.6 sigma becomes about 2 sigma before any correction and 1 sigma after.
+  * artifacts: `analysis/lane_195_t7_ordering.py`, `analysis/lane_195_t7_ordering.json`
 
