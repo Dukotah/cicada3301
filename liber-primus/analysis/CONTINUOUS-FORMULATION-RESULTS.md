@@ -7945,3 +7945,62 @@ reports "page k" from a slot index is off by one for k >= 50.
 the tail where the md's page labels disambiguate. (2) This checks *counts*, not glyph identity -- lane 169
 owns cell-level agreement (99.77 %). (3) The numeral tables themselves are still outside the corpus by
 design; lanes 187/188-190 are the only channels that read them.
+
+## Lanes 192-193 -- the dashes are word breaks, and that yields an instrument 60x sharper than quadgrams
+
+A channel nobody had used: `data/krisyotam_runes.txt` writes `-` between words (2 764 of them) and `/`
+at line ends, and every lane in this repo filters those away. If they mark the *plaintext's* word
+boundaries, the corpus carries the plaintext's word segmentation.
+
+**Lane 192 -- is the segmentation real?** LP2: 3 226 dash-separated rune-words, mean length 4.07, peak
+at 3. That is language-like, not geometric. But letters and runes differ (TH, NG, OE, EO, AE, IA, EA are
+one rune each, and the book's own convention drops a clear-text F), so the only fair reference is English
+transliterated into Gematria. Measured against that:
+
+| reference (rune-transliterated) | total variation distance from LP2 |
+|---|---|
+| Self-Reliance **+ F-skip** | **0.071** |
+| Self-Reliance, no F-skip | 0.099 |
+| KJV + F-skip | 0.125 |
+| KJV, no F-skip | 0.159 |
+
+The best match is the reference built the way the book itself is built (F-skip included). Direct
+confirmation on solved pages, where the separator is `•`: `ᛋᚩᛗᛖ` = SOME, `ᚹᛁᛋᛞᚩᛗ` = WISDOM. **The dashes
+are word breaks.**
+
+**Lane 193 -- the instrument that follows.** Because a position-wise stream cipher preserves them, a
+candidate decryption can be judged word by word: lexicon of **16 785 distinct rune-words** built from
+`kjv.txt` + `self_reliance.txt` + `mabinogion.txt`, each transliterated with the F-skip, then the fraction
+of decoded words that are real words (WVR), reported overall and for length > 2 (short words match by
+chance and are dropped).
+
+| set | WVR overall | WVR len>2 |
+|---|---|---|
+| solved KOAN | 84.8 % | **79.3 %** |
+| solved LOSS OF DIVINITY | 83.9 % | **77.3 %** |
+| solved WARNING | 91.1 % | **87.9 %** |
+| solved WISDOM (a number table, 19 words) | 60.9 % | 52.6 % |
+| **LP2 ciphertext as printed** | 7.7 % | **1.1 %** (25/2 260) |
+| null: 30 random streams, same word lengths, real 29-rune alphabet | median 8.3 %, max 9.3 % | **median 0.9 %, max 1.3 %** |
+
+**Two results.**
+1. **The ciphertext sits exactly at the random level** (1.1 % against a null max of 1.3 %) while a true
+   decryption lands at 53-88 %. That is a ~60x separation with a measured null and four controls, at
+   *word* resolution -- where a quadgram average is at its noisiest. It can certify a hit on a page of
+   twelve words.
+2. **The cipher preserves word boundaries**, so it acts position-wise on the stream: no word-level
+   transposition, no word reordering, no per-word substitution with a moved boundary. Whatever the
+   mechanism is, it treats the plaintext as a sequence of positions, not as a bag of words.
+
+**Named limits.** (1) The lexicon is English and 16.8k words; a correct decryption of unusual vocabulary
+(e.g. OE, Latin, proper nouns) would score lower than 79 % -- the instrument is calibrated on KJV-flavoured
+prose, which is what the solved pages are. (2) WVR is a *filter*, not a scorer: it says "this text is
+words", not "this text is the right words", so it must be paired with a fluency statistic. (3) The
+F-skip convention is assumed; if some page does not apply it, that page's WVR is depressed. (4) The
+unsolved ciphertext's 1.1 % is at the null, so **nothing here decodes** -- this lane delivers an
+instrument and a structural fact, not plaintext.
+
+**Reopen trigger / next step:** wire WVR as the flag criterion on short targets (headings, rubricated
+lines, 16-rune blocks) in the existing lane_driver path, where quadgrams are blind, and re-score the
+already-flagged candidates with it. That is the one place a correct key could be sitting below a
+quadgram bar.
