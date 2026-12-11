@@ -8004,3 +8004,38 @@ instrument and a structural fact, not plaintext.
 lines, 16-rune blocks) in the existing lane_driver path, where quadgrams are blind, and re-score the
 already-flagged candidates with it. That is the one place a correct key could be sitting below a
 quadgram bar.
+
+### Lane 193b -- per-page scan: the instrument finds the one plaintext page by itself
+
+A page-level scan of word validity over all 57 slots, with the lane-193 lexicon and length>2 words:
+
+| page (slot) | WVR len>2 | hits |
+|---|---|---|
+| **56** | **53.8 %** | 7/13 |
+| 49 | 9.1 % | 1/11 |
+| 14 | 7.4 % | 2/27 |
+| 17 | 4.3 % | 2/47 |
+| everything else | <= 2.8 % | 0-1 per page |
+| **median** | **0.0 %** | |
+
+**Slot 56 is the PARABLE page, and it is plaintext.** Transliterated straight from the corpus:
+
+    PARABLE LICE THE INSTAR TUNNEL NG TO THE SURFACE WE MUST SHED OUR OWN
+    CIRCUMFERENCES FIND THE DIVINITY WITHIN AND EMERGE
+
+which is exactly relikd's solved `p57_parable` page. So the scan did not discover anything new -- it
+rediscovered the one page that was never enciphered, unprompted, and put it 45 points above every
+enciphered page. **That is a positive control on the real corpus**, the strongest kind available here:
+the instrument was calibrated on relikd's solved files and then found the same kind of object inside
+the corpus itself.
+
+Two consequences worth keeping:
+1. Every enciphered page sits at 0-9 % with a median of **0.0 %** -- below the random-stream median
+   (0.9 %), consistent with the doublet deficit and the non-uniform letter distribution (lane 189).
+2. Slot 56 must never be treated as ciphertext by a later lane: it is book page 57, plaintext, and the
+   project's "unsolved = pages 0-54" already excludes it -- but the corpus slot numbering (lane 191)
+   makes that easy to get wrong.
+
+**Named limits.** Page-level denominators are 11-47 words, so a single hit moves a page by 2-9 points;
+the null for a page of this size is not the corpus-wide 1.3 %, and the only claim this scan supports is
+the 45-point separation of slot 56 from every other slot.
