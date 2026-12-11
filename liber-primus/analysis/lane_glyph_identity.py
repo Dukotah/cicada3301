@@ -48,9 +48,12 @@ def canonical_lines(path=None):
     return pages
 
 
-def line_bands(ink, min_h=25, min_frac=0.004):
+def line_bands(ink, min_h=25, min_frac=0.08):
+    # a text line carries ~500-800 ink pixels per row at 2400 px wide; illustrations carry 100-200.  A threshold of
+    # 8% of the page width separates them, which a 0.4% threshold does not: the side illustrations then bridge every
+    # row and the whole page becomes one band (measured on p42: 2 bands at 0.4%, 12 at 8%).
     rows = ink.sum(axis=1)
-    thr = max(2, ink.shape[1] * min_frac)
+    thr = max(20, ink.shape[1] * min_frac)
     bands, start = [], None
     for i, v in enumerate(rows):
         if v > thr and start is None:
@@ -64,9 +67,11 @@ def line_bands(ink, min_h=25, min_frac=0.004):
     return bands
 
 
-def cell_bitmaps(ink, band, tall=0.55):
-    """Rune cells of one line: (x0, x1) list and their 32x32 bitmaps."""
+def cell_bitmaps(ink, band, tall=0.55, xr=None):
+    """Rune cells of one line: (x0, x1) list and their bitmaps.  `xr` clips the scan to the text block."""
     sub = ink[band[0]:band[1], :]
+    if xr is not None:
+        sub = sub[:, xr[0]:xr[1]]
     cols = sub.sum(axis=0)
     runs, start = [], None
     for x, v in enumerate(cols):
@@ -119,9 +124,37 @@ def page_cells(path):
     img = Image.open(path).convert("L")
     g = np.asarray(img, dtype=np.uint8)
     ink = g < 128
+    bands = line_bands(ink)
+    # the text block: on illustrated pages the side illustrations put ink in the columns of every band, so cells must
+    # be scanned only where the text is.  Aggregate the column profile over the text bands (illustration strokes are
+    # thin, so they sit far below 5% of the peak) and clip to the columns above that.
+    prof = np.zeros(ink.shape[1], dtype=np.int64)
+    for (y0, y1) in bands:
+        prof += ink[y0:y1, :].sum(axis=0)
+    # the text block is the *contiguous* run of inked columns containing the page centre: an illustration's strokes
+    # can out-ink a text column (a vertical stroke is full-height in every band), so a magnitude threshold does not
+    # work, but an illustration is always separated from the text by a blank gutter.
+    xr = None
+    if prof.max() > 0:
+        mask = prof > max(1, int(0.005 * prof.max()))
+        runs, start = [], None
+        for x, v in enumerate(mask):
+            if v and start is None:
+                start = x
+            elif not v and start is not None:
+                runs.append((start, x))
+                start = None
+        if start is not None:
+            runs.append((start, len(mask)))
+        mid = ink.shape[1] // 2
+        hit = [r for r in runs if r[0] <= mid < r[1]] or []
+        if not hit and runs:
+            hit = [max(runs, key=lambda r: r[1] - r[0])]
+        if hit:
+            xr = hit[0]
     res = []
-    for band in line_bands(ink):
-        cells_here = cell_bitmaps(ink, band)
+    for band in bands:
+        cells_here = cell_bitmaps(ink, band, xr=xr)
         if len(cells_here) < 5:          # page furniture (a decorative rule, a stray mark), not a text line
             continue
         res.append(cells_here)

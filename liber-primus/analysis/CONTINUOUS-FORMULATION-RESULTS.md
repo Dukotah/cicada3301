@@ -6534,3 +6534,62 @@ So the unread region of that file is not key material for the book in any of the
 test, and the page-to-file map is the only thing this lane changed.  What remains unknown about it is what it *is*
 (its structure is 362 ASCII characters, 15 204 NULs, then 321 KB at 7.33 bits/byte containing nine SOI markers), and
 that question is now a provenance question with no bearing on the key search.
+
+## Lane 153 (2026-12-11) -- the glyph check scaled to the whole plain corpus: 14 of 23 pages reproduce the transcription's cell counts line for line
+
+Lane 148 verified four pages and stopped at the pages that carry illustrations.  Two segmentation defects were in the
+way, and both had to be measured rather than guessed:
+
+1. **Line threshold.**  A text line carries 500-800 ink pixels per row at 2400 px wide; an illustration's strokes
+   carry 100-200.  Lane 148 used 0.4% of the width (10 px), and on `p42` that made the two side trees bridge every
+   row, collapsing the page into 2 bands.  At **8% of the width** the same page yields **12 bands**, which is what
+   the transcription says it has.
+2. **Text-block clipping.**  With the bands right, the cells were still counted across the full page, so the trees'
+   columns contributed rune-like cells: `p42` measured 353 cells against 272.  An illustration's vertical stroke can
+   *out-ink* a text column (it is full-height in every band), so a magnitude threshold does not isolate the text --
+   but an illustration is always separated from the text by a blank gutter, so the text block is the **contiguous**
+   run of inked columns that contains the page centre.  With that clip, `p42` measures 272 = 272.
+
+**Result over the 23 plain LP2 pages (`p26`-`p48`):**
+
+| outcome | pages |
+|---|---|
+| per-line cell counts match the transcription exactly | **14**: p28, p29, p30, p31, p34, p35, p41, p42, p43, p44, p45, p46, p47, p48 |
+| total matches, per-line off by a compensating pair | 1: p26 (line 4 -1, line 11 +1) |
+| band count wrong (page furniture / illustration fragments) | 6: p27 (15 vs 11), p32 (5 vs 6), p33 (11 vs 11), p36 (10 vs 11), p37 (10 vs 11), p39 (11 vs 12) |
+| cells off with bands right | 2: p38 (+2), p40 (+3) |
+
+**3 787 runes** now have their positions confirmed by the images -- 29% of the 12 956-rune book, and up from the
+1 080 of lane 148.  Every one of those pages has the right number of glyphs on every line, which is the error mode a
+copyist most plausibly introduces (a dropped or doubled rune shifts everything after it on that line).
+
+**Identity statistics over the 14 pages** (Hamming distance on 48x48 aspect-preserved bitmaps, 2 304 bits):
+
+| page | same-rune pairs | median | max | different-rune min | median |
+|---|---|---|---|---|---|
+| p28 | 86 | 6 | 114 | 30 | 377 |
+| p29 | 95 | 6 | 103 | 30 | 382 |
+| p30 | 97 | 6 | 121 | 32 | 379 |
+| p31 | 73 | 7 | 121 | 35 | 380 |
+| p34 | 79 | 5 | 113 | 28 | 400 |
+| p35 | 92 | 5.5 | 237 | 34 | 381 |
+| p41 | 83 | 8 | 118 | 27 | 375 |
+| p42 | 102 | 5 | 93 | 35 | 371 |
+| p43 | 120 | 6 | 121 | 28 | 362 |
+| p44 | 90 | 6.5 | 146 | 29 | 375 |
+| p45 | 73 | 4 | 92 | 28 | 369 |
+| p46 | 82 | 6 | 113 | 29 | 375 |
+| p47 | 99 | 9 | 132 | 29 | 362 |
+| p48 | 95 | 8 | 122 | 28 | 368 |
+
+Across 1 366 same-rune pairs the median distance is 4-9 bits and the pair-to-pair maximum is 92-146 (one 237, the
+lane-148 split artifact).  Different-rune pairs sit at a median of ~370 and never below 27 -- and the bottom of that
+range is the typeface's near-identical pairs (`ᚪ/ᚩ`, `ᛚ/ᚹ`), which is why the two distributions overlap by a few
+percent of the canvas and why the transcription cannot be confirmed by shape alone for positions in those pairs.
+
+**What this does and does not establish.**  It establishes that for 3 787 runes the printed glyph sequence has
+exactly the partition the transcription claims: same number of cells per line, and the same-rune relation reproduced
+at a median of ~6 bits of 2 304.  It does not establish the *labels* -- a permutation of the alphabet would pass this
+test unchanged.  The labels are pinned instead by the solved pages, which reproduce their plaintext through the
+committed decoders; the remaining work is the template table (labels taken from those pages at full resolution),
+which also separates `ᚪ/ᚩ` and would close the six pages whose band structure still needs manual attention.
