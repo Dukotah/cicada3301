@@ -4926,3 +4926,38 @@ to 3). For the key-stream decode rows, the honest statement is no longer "re-sco
 "they have now been read under V-DELETE as well, and they are null there too". That is the first
 construction-complete verdict this project has on any of its candidates, and it is the shape every future
 verdict should take.
+
+## Lane 115 (2026-12-11) -- V-SILENT at book length: 1.6 nat and 343 sigma, and it costs nothing to state
+
+Three of the four admitted constructions now have an instrument with a book-length null. This lane supplies
+the third. V-SILENT is `C = (P + K) mod 36` over a 30-symbol plaintext (runes 0..28 plus a word space at
+29) with only values below 29 printed, so a position is invisible exactly when `(p + k) mod 36 >= 30` --
+a property of the key residue and the plaintext letter, **not a fitted rate**. Of the four mechanisms it is
+the only one with no free parameter, and that shows up in the measurement.
+
+The instrument is `c11_submission._dp`, reused rather than re-derived: it is the alignment DP whose term is
+`log T^(s+1)[p_{i-1}][p_i]` plus the per-residue invisibility cost `log q(K[j])`, and it scores V-SILENT
+plants at 1.00 against the project's own checker. What it never had was a measurement at the length that
+matters, and something to compare against:
+
+| measurement | value |
+|---|---|
+| plant, held-out spaced English, true key, n = 2 000 | -2.6497 |
+| same at **n = 12 956** (10 397 printed, 19.8 % invisible) | **-2.6979** |
+| wrong keys, n = 2 000 | -4.3010 +- 0.0097 |
+| wrong keys, **n = 12 956** | -4.3069 +- 0.0047 |
+| separation at book length | **+1.61 nat = 343 sigma** |
+| **corpus null** (10 wrong py27 keys, mod-36 streams) | **-4.2963 +- 0.0041** |
+
+For comparison on the same corpus: keyskip separates by 2.35 nat (lane 101's null -4.8704), V-DELETE by
+0.79 nat (lane 112). V-SILENT sits between them, and unlike V-DELETE it needs no deletion-count prior --
+the mechanism supplies its own penalty, which is why its null is the *lowest* of the three and its gap is
+the least ambiguous.
+
+**One methodological note that belongs in the record.** The corpus null here is measured on keys generated
+mod 36, not mod 29: V-SILENT's key stream lives in a different alphabet, so a candidate seed means a
+different stream under this construction than under the other two. A verdict that ignored this would be
+scoring the wrong keys and reporting the result as a property of the construction.
+
+The 114 py27 seeds are being read under this third instrument now; the first reads -4.3009, inside its own
+null.
