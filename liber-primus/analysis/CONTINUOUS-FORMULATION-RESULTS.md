@@ -4776,3 +4776,53 @@ produces, and every leader that was tested for growth fell.
 Worth stating plainly, because six families landing in the same narrow band (+4.6..+5.2) looks like a
 signal and is not: it is the largest of 1.58 million draws from one distribution, once per family. The
 band's width is the arithmetic of extremes, not a property of the corpus.
+
+## Lane 111 (2026-12-11) -- q1c: the two-offset DP, and V-DELETE read at 0.35 nat from English
+
+Of the four constructions the project admits, three have their own decoder and V-DELETE has none. The best
+any Markov decoder managed on a V-DELETE text is +4.35 against keyskip's +20.42 (lane 87), 1.1 nat short of
+the English level, and re-scoring under the *keyskip* instrument moves nothing in either direction (lane
+65). Lane 88 named the reason: a memory-less bigram model charged through a skip does not know **which
+pair** the skip belongs to, so the `(1-d)B + d*B^2` mixture charged the wrong positions and moved nothing
+(+3.42).
+
+**The construction that fixes it.** V-DELETE computes `C = P + K` and then drops a fraction of the
+generated runes. A dropped rune consumed one key symbol **and** one plaintext letter, so decoding is not
+"spend an extra key symbol" (keyskip) but "insert a hidden *pair* whose letter is unknown". The language
+cost of a hidden letter is the marginal through the bigram model,
+
+```
+pair(prev, cur) = logsumexp_p [ B(prev, p) + B(p, cur) ]
+```
+
+charged to the two pairs the skip actually spans. State is the number of hidden runes so far (key and
+plaintext offsets advance together, one per hidden rune), the DP is exact Viterbi over the joint
+alignment, and each hidden rune pays `log(pd/(1-pd))` with pd = 0.187, so the path cannot delete freely.
+
+**Three-part gate, because a high score proves nothing.** A decoder is trusted when (i) it lands near
+where a decoder holding the true key lands, (ii) it sits far above its *own* null, and (iii) its chosen
+deletion set is the true one. All three are measured:
+
+| generated n | printed | plaintext | DP score | level vs English | wrong-key null | separation | path agreement |
+|---|---|---|---|---|---|---|---|
+| 3 000 | 2 452 | -2.4818 | **-2.8112** | -0.33 nat | -3.6192 +- 0.0087 (5 keys) | **+0.81 nat = 93 sigma** | 0.677 |
+| 8 000 | 6 522 | -2.4888 | **-2.8446** | -0.36 nat | -3.6245 +- 0.0042 (5 keys) | **+0.78 nat = 187 sigma** | 0.674 |
+
+The keyskip instrument on the *same printed text, with the true key*, returns **-4.82** -- 2 nat below
+what the V-DELETE instrument sees, which is the blindness this lane removes. The deletion *count* is
+recovered almost exactly (546 of 548, 1471 of 1478), and the separation in sigma grows with length because
+the null's sd falls (0.0087 -> 0.0042) while the gap holds at ~0.8 nat.
+
+**Two things this lane states against itself.** First, the DP's level sits 0.35 nat *above* English, and
+that is not luck: the marginal over the hidden letter is a 29-way mixture, and `P(cur | prev, one hidden)`
+is genuinely larger than any single bigram. It follows that this score may not be compared with the
+plaintext level of another instrument -- only with a null measured the same way at the same length, which
+is the project's own rule and is why `nullcy` exists. Second, **the instrument is a scorer, not a
+decoder**: path agreement stays at 0.67, so it finds *that* a text carries this construction and not
+reliably *where* each rune went. Claiming a plaintext from it would be the exact error this project keeps
+catching in others.
+
+**What it is for, then.** Adjudication of the three ledger rows that genuinely depend on the transition
+model (B-05, B-21, R16-PRNG) and of the 114 py27 seeds that lanes 96 and 100 killed under the keyskip
+instrument: those seeds have never been read under V-DELETE. `py -3 lane_twooffset_dp.py nullcy 20` gives
+the matched null on the corpus itself; `flags` re-reads all 114. Both are running.
