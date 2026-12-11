@@ -1,0 +1,37 @@
+{
+ "q": 0.775,
+ "rounds": 25,
+ "runs": {
+  "short_two_step": {
+   "best": {
+    "seed": 3,
+    "score": -3.756,
+    "overlap": 0.151,
+    "key_slots_right": 1,
+    "hist": [
+     -3.923,
+     -3.5349,
+     -3.5462,
+     -3.756
+    ]
+   },
+   "true_key_score": -2.8416
+  },
+  "long_two_step": {
+   "best": {
+    "seed": 3,
+    "score": -4.0505,
+    "overlap": 0.066,
+    "key_slots_right": 3,
+    "hist": [
+     -4.0505
+    ]
+   },
+   "true_key_score": -3.0089
+  }
+ },
+ "em_works": {
+  "short_two_step": 0.151,
+  "long_two_step": 0.066
+ }
+}

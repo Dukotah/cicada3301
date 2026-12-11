@@ -1,0 +1,35 @@
+{
+ "q": 0.775,
+ "runs": {
+  "short_two_step": {
+   "11": {
+    "overlap": 0.043,
+    "score": -3.7972
+   },
+   "13": {
+    "start_slots": 2,
+    "after_slots": 1,
+    "overlap": 0.097,
+    "score": -3.7527,
+    "true_key_score": -2.8416
+   }
+  },
+  "long_two_step": {
+   "11": {
+    "overlap": 0.073,
+    "score": -4.013
+   },
+   "13": {
+    "start_slots": 0,
+    "after_slots": 0,
+    "overlap": 0.06,
+    "score": -3.9939,
+    "true_key_score": -3.0089
+   }
+  }
+ },
+ "em_from_columns": {
+  "short_two_step": 0.097,
+  "long_two_step": 0.06
+ }
+}

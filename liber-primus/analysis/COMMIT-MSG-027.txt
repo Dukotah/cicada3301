@@ -1,0 +1,17 @@
+analysis/lane_309_em.py: EM over the repair model, propagating a maximum - a caveat, not a sweet spot.
+analysis/lane_310_em_init.py: EM from the column estimate; a counting bug in the report line found and fixed.
+analysis/lane_311_column_repair.py: column key then repair-aware decode, the combination nobody ran.
+analysis/lane_312_em_exact.py: the same EM with true log-sum-exp posteriors.
+analysis/rec_309_312.py: records EXP-309..312, K-COR-58..59.
+
+Six local routes are now spent on the repair-plus-key model and none recovers a ciphertext that
+model generated, including a correct log-sum-exp EM: overlap 0.022 to 0.108 where 1.0 is the
+answer. The mechanics are the same each time - a repair shifts the key phase, so anything
+committing to one phase path is right only up to the first repair, about 29 runes in - and the
+interaction between repair positions and key slots leaves local optima that local ascent does
+not leave.
+
+The column estimator needed correcting too: on a repaired page it recovers 0 to 2 of 13 slots,
+because the shifts move positions to other slots. Lane 310 briefly reported 13 of 13 for it; that
+was a counting bug (positions summed instead of matches), caught by re-deriving the number by
+hand, fixed, and the record says so.

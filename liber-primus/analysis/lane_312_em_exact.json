@@ -1,0 +1,52 @@
+{
+ "q": 0.775,
+ "rounds": 30,
+ "runs": {
+  "short_two_step": {
+   "column": {
+    "start_slots": 2,
+    "end_slots": 0,
+    "overlap": 0.075,
+    "score": -4.1633
+   },
+   "random1": {
+    "start_slots": 0,
+    "end_slots": 1,
+    "overlap": 0.108,
+    "score": -3.7693
+   },
+   "random2": {
+    "start_slots": 1,
+    "end_slots": 0,
+    "overlap": 0.022,
+    "score": -4.1419
+   },
+   "true_key_score": -2.8416
+  },
+  "long_two_step": {
+   "column": {
+    "start_slots": 0,
+    "end_slots": 0,
+    "overlap": 0.06,
+    "score": -3.9939
+   },
+   "random1": {
+    "start_slots": 0,
+    "end_slots": 0,
+    "overlap": 0.047,
+    "score": -4.0531
+   },
+   "random2": {
+    "start_slots": 1,
+    "end_slots": 1,
+    "overlap": 0.052,
+    "score": -4.0587
+   },
+   "true_key_score": -3.0089
+  }
+ },
+ "best_overlap": {
+  "short_two_step": 0.108,
+  "long_two_step": 0.06
+ }
+}
