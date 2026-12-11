@@ -105,12 +105,17 @@ def main():
             out.append("_пусто._")
             out.append("")
             continue
-        out.append("| id | утверждение | детали, число, граница |")
-        out.append("|---|---|---|")
+        out.append("| id | утверждение | детали, число, граница | пин |")
+        out.append("|---|---|---|---|")
         for r in items:
-            out.append("| `%s` | %s | %s |"
+            ev = r.get("evidence") or []
+            pin = "—"
+            if ev:
+                src = ev[0].get("source") or ""
+                pin = "`%s`" % os.path.basename(str(src)) if src else "есть"
+            out.append("| `%s` | %s | %s | %s |"
                        % (r.get("id"), cell(r.get("text"), 200),
-                          cell(r.get("detail"), args.width)))
+                          cell(r.get("detail"), args.width), pin))
         out.append("")
 
     # experiments, as the audit trail of how the above were decided

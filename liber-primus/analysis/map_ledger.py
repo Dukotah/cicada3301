@@ -237,6 +237,45 @@ def attach(claim_id, evidence, replace=False):
     return claim_id
 
 
+def promote(claim_id, to, reason, evidence=None):
+    """Change a claim's status in place, with the reason written into the record.
+
+    Needed because the migration left most records `unverified` even where the number
+    they quote is sitting in an artifact: without a way to promote them, an audit can
+    only ever add new claims beside the old ones and the register keeps listing work
+    that is in fact done. As with `_mark_superseded`, the fact stays and only its
+    status moves -- and the reason is appended, so a later reader sees why.
+    """
+    if to not in ("established", "bounded", "open", "unverified", "superseded"):
+        raise SystemExit("unknown status %r" % to)
+    records = load()
+    found = False
+    for record in records:
+        if record["id"] != claim_id or record.get("kind") != "claim":
+            continue
+        found = True
+        was = record.get("epistemic")
+        record["epistemic"] = to
+        note = "[promoted %s -> %s %s] %s" % (was, to, _today(), reason)
+        record["detail"] = (record.get("detail", "") + " · " + note).strip(" ·")
+        if evidence:
+            entries = list(record.get("evidence", []))
+            for item in evidence:
+                exact = os.path.isfile(os.path.join(ROOT, item))
+                entries.append({
+                    "kind": "file" if exact else "glob",
+                    "source": item,
+                    "sha256": _sha256(item) if exact else None,
+                    "strength": "pinned by the provenance audit",
+                })
+            record["evidence"] = entries
+        record["updated_at"] = _today()
+    if not found:
+        raise SystemExit("no claim %s in the ledger" % claim_id)
+    _rewrite(records)
+    return claim_id
+
+
 # ------------------------------------------------------------------- reports
 def _claims(records=None):
     return [r for r in (records if records is not None else load()) if r.get("kind") == "claim"]
@@ -519,6 +558,12 @@ def main(argv=None):
     att.add_argument("--id", required=True)
     att.add_argument("--evidence", action="append", default=[])
     att.add_argument("--replace", action="store_true")
+    pro = sub.add_parser("promote", help="change a claim status in place, with a written reason")
+    pro.add_argument("--id", required=True)
+    pro.add_argument("--to", required=True,
+                     choices=["established", "bounded", "open", "unverified", "superseded"])
+    pro.add_argument("--reason", required=True)
+    pro.add_argument("--evidence", action="append", default=[])
     chk = sub.add_parser("check", help="validate the ledger")
     chk.add_argument("--strict", action="store_true", help="exit non-zero on any problem, for CI")
     sub.add_parser("frontier", help="claims without evidence / drifted / cited after refutation")
@@ -544,6 +589,10 @@ def main(argv=None):
         return 0
     if args.command == "attach":
         print("attached %d evidence item(s) to %s" % (len(args.evidence), attach(args.id, args.evidence, args.replace)))
+        return 0
+    if args.command == "promote":
+        promote(args.id, args.to, args.reason, args.evidence)
+        print("promoted %s -> %s" % (args.id, args.to))
         return 0
     if args.command == "build":
         out, count = build()
