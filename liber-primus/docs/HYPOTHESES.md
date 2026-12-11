@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 21 |
 | ПРОВЕРЕНО | 65 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 44 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 45 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 57 |
-| **всего записей** | **227** |
+| экспериментов всего | 60 |
+| **всего записей** | **231** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -122,6 +122,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---|---|---|
 | `K-AUD-02` | "PRNG and hash-key ciphers are excluded" | not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) · [promoted unverified -> bounded 2026-12-11] true only in the narrow reading. As a *direct* keystream every plaintext-independent source is excluded by mechanism (K-EX-18): P(c_i = c_i+1) is exactly 1/29 for any of them and the book read… | `audit_pass2.json` |
 | `K-AUD-06` | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5… | `audit_pass2.json` |
+| `K-COR-35` | LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-… | The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream wh… | `lane_265_planted_control.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -277,6 +278,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-256-PERIOD` | Is there a period of 256 (or a multiple) in the enciphered rune stream, as the payload-as-key reading of K-OPEN-15 requires? | negative | `` |
 | `EXP-257-WIDE` | Is the print/transcription doublet gap stable on a larger sample, and how big is it? | pass | `` |
 | `EXP-259-TOTIENT` | Is the AN END page (relikd p56 / printed 73) enciphered with the keystream (prime_i - 1) mod 29 over consecutive primes? | pass | `` |
+| `EXP-264-PRIMESTREAM-LP2` | Do the unsolved LP2 pages use the AN END keystream c = p + (q_i-1) mod 29 from any start? | negative | `` |
+| `EXP-265-PLANTED-PRIME` | Does the sweep in lanes 264/266 actually recover a page enciphered with the AN END generator? | pass | `` |
+| `EXP-266-PRIME-FAMILY` | Does any prime sub-sequence drive LP2, beyond the consecutive primes? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
