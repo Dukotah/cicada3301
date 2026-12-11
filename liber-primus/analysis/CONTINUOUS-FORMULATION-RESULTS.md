@@ -3796,10 +3796,16 @@ Which means the loss is in the implementation, not the hypothesis space:
 | **two-draw** | **+8.5 .. +10.7** | **+13.7 .. +19.0** |
 
 `score_batch` is *better* than my explicit DP on single-draw and *much worse* on
-two-draw, and the reason is visible in its code: it charges `k * log(supp)` per
-skip *count* (so a two-draw refusal is charged twice) and its vectorised legality
-test spans a whole window of key indices rather than the specific refused one.
-Both are cheap to fix and both are wrong for the two-draw variant.
+two-draw, which is strange and worth stating honestly: on paper its cost model is
+the same one my explicit DP uses (k skips cost k log(supp), a printed repeat
+costs log(1 - supp)), so the defect is **not** yet isolated. Two candidates
+remain -- its vectorised legality test slides a window of key indices across all
+offsets at once, and a two-draw refusal skips an index that my single-step
+emulation insists on checking -- and isolating which one costs the 1.2 nats is
+the first task of q27, not something to assert now. What is measured is only the
+effect: at the corpus parameter the batched scorer loses 1.2 nats/rune and 8
+sigma on that variant, and an explicit DP that charges per refusal event recovers
+it.
 
 **The consequence that matters.** On a 240-rune window at the corpus parameter,
 a two-draw solution scores **+9.4** under the running sweep's scorer, against an
