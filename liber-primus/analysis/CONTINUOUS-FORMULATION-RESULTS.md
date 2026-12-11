@@ -6772,3 +6772,38 @@ at the measured sweep rate -- not the 34 h a full 2011-2017 era would cost.  The
 sweeps already on the device.  What remains unaddressed by any of this is the family this reduction does *not* touch:
 implicit PHP seeding (`GENERATE_SEED()`, which mixes time, pid and address), which is a different construction and
 still unnamed in the coverage ledger.
+
+## Lane 157 (2026-12-11) -- the constant-suppression worry, planted and killed: 0.0006 nats
+
+Lane 80 established that the doublet deficit is not uniform -- 86 doublets over 12 955 adjacent pairs (0.66 %), but
+only three inside segments 12-18 (0.23 %).  Every sweep in this project scores with **one** number, `supp = 0.812884`,
+baked into the instrument, so a fair question sat unanswered: *if the book's filter really is heterogeneous, would the
+scorer still find the true key?*  That decides whether thirty rounds of negatives mean anything along this axis.
+
+It is a planting question, not a corpus question.  The per-segment profile is read off the corpus itself
+
+| quantity | value |
+|---|---|
+| global suppression implied by the corpus's own doublets | **0.8075** (the scorer uses 0.8129 -- consistent) |
+| per-segment spread after clipping to plausible strength | 0.40 (segment 28) .. 0.98 (segment 6) |
+| segments above 0.86 | **27 of 55**, including all of 12-18 |
+
+and two ciphertexts are then built at book length with the *same* plaintext and the *same* key from seed
+1 357 171 691: **A** with the constant the scorer assumes, **B** with the measured per-segment profile (segment
+geometry taken from the book, so the drift pattern matches the book's shape as well as its level).
+
+| plant | drift | best score | at seed | z vs its own null |
+|---|---|---|---|---|
+| A constant `0.812884` (control) | 375 | **-2.5183** | **1 357 171 691** | +30.52 |
+| B measured per-segment profile | 346 | **-2.5177** | **1 357 171 691** | +30.49 |
+
+Nulls under the same two filters (white-noise keys, 24 draws at book length): median **-4.8740** (A) vs **-4.8680** (B),
+max -4.8382 vs -4.8398.  **Misspecification cost at the truth: |A - B| = 0.0006 nats.**
+
+**Verdict: the constant-suppression scorer survives a heterogeneous filter, and the existing negatives stand on this
+axis.**  The gate that produced the verdict is the control: the first attempt at this lane used the double-skip
+encoder (`j += 2`) against an instrument validated on single-skip, the control failed to recover its own seed
+(z -2.05), and the lane therefore returned *no verdict* rather than a wrong one -- which is the only reason the
+number above can be believed.  The remaining caveat is narrow and named: this tests a filter whose suppression is
+piecewise-constant per segment; a mechanism that changes suppression *within* a segment (e.g. a positional rule tied
+to line ends) is a different plant and has not been built.
