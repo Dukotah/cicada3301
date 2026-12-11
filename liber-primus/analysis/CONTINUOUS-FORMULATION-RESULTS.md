@@ -6807,3 +6807,30 @@ encoder (`j += 2`) against an instrument validated on single-skip, the control f
 number above can be believed.  The remaining caveat is narrow and named: this tests a filter whose suppression is
 piecewise-constant per segment; a mechanism that changes suppression *within* a segment (e.g. a positional rule tied
 to line ends) is a different plant and has not been built.
+
+## Lane 159 (2026-12-11) -- the segmentation-free glyph census: a dead end, measured, with the number that stops it
+
+The nine plain pages that the band detector could not read fail for *band* reasons, not glyph reasons, so the obvious
+move is to drop band detection: ink components at 8-connectivity, keep those with glyph-sized height, cluster centres
+into rows, classify by nearest centroid.  Built, then killed by its own gate.
+
+| step | measurement |
+|---|---|
+| glyph height | a tight **114-115 px** on every plain page -- the filter is not the problem |
+| raw components passing (h, w, area) | **255** on p30, against **263** transcribed runes; 254 vs 269 on p28 |
+| with a merge/split pass to recover the difference | **287** on p30 (over-splits), 19..71 with wider merge windows (chains) |
+| classification gate, leave-one-page-out on the 14 verified pages | **0.0394 / 0.0409** -- chance is 1/29 = 0.0345 |
+| order-free check (label histogram vs transcript histogram, p30/p28) | **92 % / 86 %** of runes differ -- also chance |
+
+The failure is one specific object: **eight touching glyph pairs on p30** (nine on p28).  Two glyphs that print as one
+connected mark are not wider than a single wide glyph -- the width distribution has only one component above twice the
+narrow median -- so width cannot split them, and without splitting the reading order shifts by the number of merged
+pairs and every downstream comparison, including the centroid table itself, becomes noise.  The order-free test
+confirms that this is not a classifier problem but a pairing problem: the centroids are built *from* the same wrong
+pairing, so they are noise too.
+
+**Verdict: no route to the nine pages this way, and the number above is the reason.**  What would work is a per-line
+grid fit calibrated on the 14 pages that already pass (the pages are set on a regular grid, so the pitch is
+measurable), with touching pairs split by the grid rather than by width -- that is a real instrument, not a parameter
+tweak, and it is entered as a named item rather than attempted here.  The nine pages stay recorded as
+**transcription unverified by machine**, which is what they were before this lane.
