@@ -107,6 +107,78 @@ extern "C" __global__ void beam(
     out[b] = best / (float)n;
 }
 
+/* Lane 160 -- the same beam with the candidate buffer removed.  The original keeps `cc/pn/vv` of
+   WMAX*(RMAX+1) = 32 entries each, declared inside the position loop: 96 words of live state per position, which the
+   compiler spills to local memory and which caps occupancy.  This variant inserts each candidate straight into a
+   sorted top-WMAX set of 8, so the same candidates are considered with 24 words of state instead of 96.  Scores should
+   reproduce `beam` to rounding; `bench_beam.py` checks both halves of that claim. */
+extern "C" __global__ void beam_ins(
+    const signed char* __restrict__ K,
+    const signed char* __restrict__ C,
+    const float* __restrict__ L2T,
+    int B, int n, int m, long long keyStride,
+    float logs, float lognf,
+    float* __restrict__ out)
+{
+    __shared__ float L[29 * 29];
+    for (int t = threadIdx.x; t < 29 * 29; t += blockDim.x) L[t] = L2T[t];
+    __syncthreads();
+
+    int b = blockIdx.x * blockDim.x + threadIdx.x;
+    if (b >= B) return;
+    const signed char* Kb = K + (long long)b * keyStride;
+
+    int cur[WMAX]; int pp[WMAX]; float val[WMAX];
+    int cnt = 1;
+    cur[0] = 1;
+    pp[0] = ((int)C[0] - (int)Kb[0]) % 29; if (pp[0] < 0) pp[0] += 29;
+    val[0] = 0.0f;
+
+    for (int i = 1; i < n; i++) {
+        int ci = (int)C[i], cprev = (int)C[i - 1];
+        bool same = (ci == cprev);
+        int nc[WMAX]; int npn[WMAX]; float nv[WMAX];
+        int cnt2 = 0;
+        for (int r = 0; r <= RMAX; r++) {
+            for (int w = 0; w < cnt; w++) {
+                int j = cur[w] + r;
+                if (j >= m) continue;
+                int pnew = (ci - (int)Kb[j]) % 29; if (pnew < 0) pnew += 29;
+                bool legal = true;
+                if (r) {
+                    int target = (cprev - pnew) % 29; if (target < 0) target += 29;
+                    for (int t = 0; t < r; t++) {
+                        if ((int)Kb[cur[w] + t] != target) { legal = false; break; }
+                    }
+                }
+                if (!legal) continue;
+                float v = val[w] + L[pnew * 29 + pp[w]] + r * logs;
+                if (r == 0 && same) v += lognf;
+                int ne = j + 1;
+                if (cnt2 < WMAX) {                       /* still filling: plain insertion */
+                    int pos = cnt2;
+                    while (pos > 0 && nv[pos - 1] < v) {
+                        nv[pos] = nv[pos - 1]; nc[pos] = nc[pos - 1]; npn[pos] = npn[pos - 1]; pos--;
+                    }
+                    nv[pos] = v; nc[pos] = ne; npn[pos] = pnew; cnt2++;
+                } else if (v > nv[WMAX - 1]) {           /* replace the worst of the kept WMAX */
+                    int pos = WMAX - 1;
+                    while (pos > 0 && nv[pos - 1] < v) {
+                        nv[pos] = nv[pos - 1]; nc[pos] = nc[pos - 1]; npn[pos] = npn[pos - 1]; pos--;
+                    }
+                    nv[pos] = v; nc[pos] = ne; npn[pos] = pnew;
+                }
+            }
+        }
+        if (cnt2 == 0) { out[b] = -1e9f / (float)n; return; }
+        cnt = cnt2;
+        for (int a = 0; a < cnt; a++) { cur[a] = nc[a]; pp[a] = npn[a]; val[a] = nv[a]; }
+    }
+    float best = val[0];
+    for (int w = 1; w < cnt; w++) if (val[w] > best) best = val[w];
+    out[b] = best / (float)n;
+}
+
 extern "C" __global__ void texgen(
     const long long* __restrict__ seeds,   /* B seeds                     */
     signed char* __restrict__ K,           /* B x m out                   */

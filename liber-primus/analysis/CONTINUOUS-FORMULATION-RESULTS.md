@@ -6834,3 +6834,39 @@ grid fit calibrated on the 14 pages that already pass (the pages are set on a re
 measurable), with touching pairs split by the grid rather than by width -- that is a real instrument, not a parameter
 tweak, and it is entered as a named item rather than attempted here.  The nine pages stay recorded as
 **transcription unverified by machine**, which is what they were before this lane.
+
+## Lanes 158/161 (2026-12-11) -- the 122 pastebins the corpus listed and never fetched: 95 recovered, one forgery, and the corpus identified
+
+`corpus/C-community/_logs/pb_targets.txt` enumerates 122 `pastebin.com/<id>` links cited across the r/cicada corpus,
+with the note that `/raw/` is robots-disallowed.  Nothing was ever retrieved -- there was no `pastebin/` directory at all.
+It is the external-material door the audits keep open, and it was closable for the price of 122 Wayback lookups.
+
+**Recovered: 95 of 122** (26 have no snapshot in the CDX index, 1 died mid-transfer).  Each body is classified and
+every long hex run is decoded, hashed, and compared against every artifact the corpus already holds.
+
+**The material.**  Two pastes carry runes, seven carry long hex, the rest are prose and link lists.
+
+| paste | content | verdict |
+|---|---|---|
+| `t1ea3dEd` | 12 956 runes | **elementwise identical to the LP2 corpus**, all 55 segments, 12 956/12 956 positions; IoC x29 1.0020 and 86 doublets exactly as the corpus |
+| `b0rEM6mG` | PGP-signed Cicada message + 288-byte code | **forged**: `gpg --verify` returns **BAD signature** from key `181F01E57A35090F` |
+| `RCm5ywNF` | "Using [alphabet]: ..." integer sequences | a community transposition worksheet, not key material |
+| `PyK69UXg`, `HujYhwFJ` | 23 015 B and 1 104 B, entropy 7.99 / 7.79 | unstructured high-entropy blobs, no container magic at any bit shift |
+| `jg43u3SD`, others | hex beginning `12345678`, 13-23 KB | structured but unidentified; not a held artifact |
+
+**The forgery is the interesting one.**  The paste reads *"Welcome again. We have decided to spread some clues all
+around the internet. Here is a randomly generated code. Good luck. 3301 / Code: 6f868af1..."* -- and its signature block
+is **byte-identical** to the genuine 2013-01-03 "book code" message the corpus already holds, whose body is a different
+text.  Two different bodies cannot share one signature, so the test decides which is real: the corpus copy verifies
+`Good signature`, the paste returns `BAD signature from "Cicada 3301 (845145127)"`, and the signed bodies differ
+(573 B vs 719 B, different sha256).  So the "randomly generated code" that circulated with that message is **not
+Cicada's**, and any work that ever treated `6f868af1...` as key material was working from a doctored paste.
+
+**The identity result matters for everything else.**  The corpus this project scores against is not merely "a"
+transcription: it is *the* text that circulated in a community pastebin, byte-for-byte.  Whatever reading errors the
+original reader made are shared with the whole community's copy -- which is why lanes 153/154 spent their effort
+checking the transcription against the page images rather than against other copies.
+
+Open from this lane: 26 pastebin ids with no snapshot, and four unidentified blobs (`PyK69UXg`, `HujYhwFJ`,
+`jg43u3SD`, `drrnsPqw`) which are held but unnamed.  None of them is long enough to serve as a pad for a 12 956-rune
+manifest, so they enter the ledger as content, not as candidate keys.

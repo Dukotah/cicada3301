@@ -1,0 +1,27 @@
+manifest 12956 runes, key width 14356, reps 2
+VRAM 7.5 GB free of 8.6 GB
+
+keygen steady state:  0.108 s for 8192 seeds ->   75761 seeds/s (0.12 GB)
+keygen cost per seed: 11.9% of a 9 000 seeds/s lane
+
+batch x block sweep (kernel `beam`, the production one):
+  B=  4096 threads  64 blocks    64   1.372 s ->    2986 seeds/s  mean -4.8719  max -4.8056
+  B=  4096 threads 128 blocks    32   0.828 s ->    4947 seeds/s  mean -4.8719  max -4.8056
+  B=  4096 threads 256 blocks    16   1.233 s ->    3321 seeds/s  mean -4.8719  max -4.8056
+  B=  8192 threads  64 blocks   128   1.993 s ->    4110 seeds/s  mean -4.8721  max -4.8056
+  B=  8192 threads 128 blocks    64   1.284 s ->    6380 seeds/s  mean -4.8721  max -4.8056
+  B=  8192 threads 256 blocks    32   1.244 s ->    6586 seeds/s  mean -4.8721  max -4.8056
+  B= 16384 threads  64 blocks   256   4.021 s ->    4074 seeds/s  mean -4.8722  max -4.7967
+  B= 16384 threads 128 blocks   128   2.761 s ->    5935 seeds/s  mean -4.8722  max -4.7967
+  B= 16384 threads 256 blocks    64   2.630 s ->    6229 seeds/s  mean -4.8722  max -4.7967
+  B= 32768 threads  64 blocks   512  13.507 s ->    2426 seeds/s  mean -4.8720  max -4.7967
+  B= 32768 threads 128 blocks   256  11.571 s ->    2832 seeds/s  mean -4.8720  max -4.7967
+  B= 32768 threads 256 blocks   128  11.921 s ->    2749 seeds/s  mean -4.8720  max -4.7967
+  B= 65536 threads  64 blocks  1024  25.022 s ->    2619 seeds/s  mean -4.8720  max -4.7967
+  B= 65536 threads 128 blocks   512  35.835 s ->    1829 seeds/s  mean -4.8720  max -4.7967
+  B= 65536 threads 256 blocks   256  35.519 s ->    1845 seeds/s  mean -4.8720  max -4.7967
+
+best: B=8192 threads=256 at 6586 seeds/s
+implied cost per family over the 189 388 800-second plausible era: 7.99 h
+note: these numbers are taken while three other lanes run, so they are a lower bound on an idle card
+rc=0
