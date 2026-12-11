@@ -5294,3 +5294,34 @@ in 2013 -- is also the reason the test is worth running rather than assuming: th
 lane that closed them, instead of continuing to read "never fed". A gap list that is not updated as it is
 closed turns into a claim that work remains where none does, which is the opposite failure to the one this
 project usually worries about.
+
+## Lane 125 (2026-12-11) -- the Infotomb dumps and the community mirror: five page JPEGs, and no generator code
+
+The community mirror `iBotPeaches/cicada_3301` carries an `other/infotomb/` folder -- five `.txt` files of 3 to
+8.6 MB, named `hrz8z`, `hw0l5`, `laqs9`, `oyfhl`, `vnq3e`, from the file host Cicada used in 2013-2014. File
+hosts are exactly where "author-authored keystream material" would live, and the artifact inventory's first
+Tier-1 entry is a file of this kind (`DATA/_560.00`), so the folder was worth decoding rather than listing.
+
+Decoded, they are images:
+
+| file | hex chars | decoded bytes | what it is |
+|---|---|---|---|
+| hrz8z.txt | 8 623 291 | 4 240 958 | JPEG, `<!--761-->` comment prefix |
+| hw0l5.txt | 4 302 962 | 2 116 140 | JPEG, 2400x3600 |
+| laqs9.txt | 4 302 979 | 2 116 149 | JPEG, 2400x3600 |
+| oyfhl.txt | 3 641 310 | 1 820 650 | JPEG, `<!--761-->` prefix |
+| vnq3e.txt | 5 149 029 | 2 532 309 | **gzip** wrapping `Data.out`, a 2400x3600 JPEG |
+
+So the Infotomb material is page images at the same 2400x3600 resolution as the distributed set, one of them
+wrapped in a gzip and named `Data.out` inside. Nothing here is a keystream, a number list or a program.
+
+**And the mirror's `tool/` is not Cicada's code.** It is a PHP solver suite by the mirror's author
+(`GeneratePermutation`, `RotationCipher`, `TranslateVigenere`, `BruteforceAudioSteganography`, ...), plus
+`other/service/src/index.php`, a mock "Cicada Upload Service" that logs GET/POST/uploads. Useful as a record of
+what the community tried; it says nothing about how the book was produced, and in particular it does not
+support or refute the PHP-RNG prior for the key -- which remains a prior, not a lead.
+
+**What this changes.** Two doors that looked like they might still be open from the outside -- "the file host
+holds key material" and "the community mirror might hold the author's tooling" -- are both checked and both
+empty, with the artefacts decoded rather than guessed at. The recording is the point: the next person to read
+`other/infotomb/` will know it is five page scans.
