@@ -6715,3 +6715,18 @@ facts are recorded and nothing more: the 29 in its factorisation is suggestive g
 = 62 782 exactly) and no reading of that structure exists yet.  It is entered as a named open item, not as a lead: the
 snapshots the community kept are of the *string*, not of the moment it changed, so the channel hypothesis cannot be
 tested from what is held.
+
+**Addendum 2 to lane 155 -- the growing string as a pad: 1 816 279 offsets x 3 transforms, all NUL.**  The queued
+test was whether the one family member that does not resolve to media could be the missing pad.  Every byte alignment
+of its 1 820 678 decoded bytes was scored under the three readings the project now standardises:
+
+| transform | cells | null median | null sd | best | best offset | z | EVT bar | verdict |
+|---|---|---|---|---|---|---|---|---|
+| `id` | 1 816 279 | -4.8621 | 0.0373 | -4.7008 | 25 352 | +4.32 | 8.00 | **NUL** |
+| `cumsum` | 1 816 279 | -4.8590 | 0.0374 | -4.6793 | 470 549 | +4.81 | 8.00 | **NUL** |
+| `diff` | 1 816 279 | -4.8604 | 0.0372 | -4.7006 | 1 586 334 | +4.30 | 8.00 | **NUL** |
+
+The largest z in 5.4 million cells is +4.81 against a bar of 8.00, and the three transforms do not even agree on where
+the "best" alignment is -- which is what a null looks like.  So onion5's string is not the pad in any of the three
+senses the project can test, and the family's only non-media member is now excluded as key material as well as
+unexplained as content.  Its status in the ledger: **content unidentified, key use excluded.**
