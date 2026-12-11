@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **107** — bounded 10, established 12, open 16, superseded 7, unverified 62
+claims: **109** — bounded 11, established 13, open 16, superseded 7, unverified 62
 
-experiments: **10**
+experiments: **12**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 65 | not admissible as established |
-| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06, K-STAT-07, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-06, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-01, K-GEN-02, K-GEN-03, K-GEN-04, K-GEN-05, K-GEN-06, K-GEN-07, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-02, K-INST-03, K-INST-04, K-INST-05, K-INST-06, K-INST-07, K-AUD-01, K-AUD-02, K-AUD-03, K-AUD-04, K-AUD-05, K-AUD-06, K-AUD-07, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -21,6 +21,7 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
+* K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -44,6 +45,8 @@ Drifted:
   * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
 * **K-EX-13** — bounded negative: Number-theoretic keystreams, plain additive, both signs: swept and negative
   * 16 generators, 4 survive the flatness prefilter, all decode to noise (-7.47 against a shuffled-stream null of -7.48; readable -4.24). Bounded in two ways: the interrupters the book uses on AN END (every F a candidate null) are not modelled here, and the generator list is finite -- digits of pi/e/sqrt2 are included, OEIS-style sequences are not.
+* **K-EX-14** — bounded negative: Arithmetic keystreams with the interrupter mechanism: no page decodes
+  * four prefiltered streams times both signs times 55 pages, greedy F-null decisions: best page -6.877, median -7.51, readable -4.24, nothing above -5.5. Bounded: the decisions are greedy, not a beam, so this says 'greedy finds nothing', not 'no decision set works' -- the honest next step is a beam on the few pages where greedy lifted the score most.
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -202,6 +205,9 @@ Drifted:
 * **K-STAT-18** [established]: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
   * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
   * evidence: `analysis/lane_195_t7_ordering.py`*, `analysis/lane_195_t7_ordering.json`*
+* **K-STAT-19** [established]: No two pages share a keystream, so the key does not restart on every page
+  * over all 1 485 page pairs the statistic IoC x 29 of c_A - c_B at equal offsets reads 1.15658, against a uniform null of 1.15632 +- 0.00127 (z = +0.2) and 1.2392 +- 0.1156 for the shared-key prediction measured at the same lengths (standard error of the mean about 0.003, so the observation is ~27 sigma below it). AN END's fresh-stream-at-index-0 is therefore a property of that page, and the unsolved pages use a stream that runs continuously.
+  * evidence: `analysis/lane_215_shared_key.py`*, `analysis/lane_215_shared_key.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -291,6 +297,9 @@ Drifted:
 * **K-EX-13** [bounded]: Number-theoretic keystreams, plain additive, both signs: swept and negative
   * 16 generators, 4 survive the flatness prefilter, all decode to noise (-7.47 against a shuffled-stream null of -7.48; readable -4.24). Bounded in two ways: the interrupters the book uses on AN END (every F a candidate null) are not modelled here, and the generator list is finite -- digits of pi/e/sqrt2 are included, OEIS-style sequences are not.
   * evidence: `analysis/lane_214_arithmetic_streams.py`*, `analysis/lane_214_arithmetic_streams.json`*
+* **K-EX-14** [bounded]: Arithmetic keystreams with the interrupter mechanism: no page decodes
+  * four prefiltered streams times both signs times 55 pages, greedy F-null decisions: best page -6.877, median -7.51, readable -4.24, nothing above -5.5. Bounded: the decisions are greedy, not a beam, so this says 'greedy finds nothing', not 'no decision set works' -- the honest next step is a beam on the few pages where greedy lifted the score most.
+  * evidence: `analysis/lane_216_interrupters.py`*, `analysis/lane_216_interrupters.json`*
 * **K-GEN-01** [unverified]: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602
 * **K-GEN-02** [open]: glibc, other state-generation conventions
@@ -420,4 +429,12 @@ Drifted:
   * method: 16 generators (primes, prime-1, prime+1, prime squared, prime gaps, index*prime, phi(n), sigma(n), tau(n), pi(n), n, n^2, n^3, triangular, n!, Fibonacci, digits of pi, e and sqrt2 in base 29), each first passed through lane 211's flatness prefilter, then both signs decoded over the full 12 956-rune block and scored with the quadgram model
   * result: the prefilter keeps 4 of 16: n, n^3, index*prime (IoC x 29 = 1.0023, z = +4.1) and phi(n) (1.0024, z = +4.2). The other twelve cannot produce a flat ciphertext at all -- the primes themselves read 1.0359 (z = +63), pi(n) 1.0088, sigma(n) 1.0055, n^2 1.9656, prime gaps 3.0282, tau(n) 4.4314, n! 28.8748. The four survivors decode to noise: best -7.471 against -7.476 for the same stream shuffled, with the readable level at -4.24.
   * artifacts: `analysis/lane_214_arithmetic_streams.py`, `analysis/lane_214_arithmetic_streams.json`
+* **EXP-216-INTERRUPTERS** [negative] Does the book's own interrupter mechanism rescue the arithmetic streams?
+  * method: the four streams that pass the flatness prefilter (n, n^3, index*prime, phi(n)) times both signs, decoded page by page with the stream offset equal to the page's cumulative rune index, and at every F a greedy choice between null and real rune by local quadgram gain
+  * result: no page moves: the best single page reads -6.877 (n, shift-down, page 32) against a median of -7.51 across all pages, and readable is about -4.24. Turning the interrupters on does lift the score a little (-6.88 vs -7.03 for the same stream without them), which is what extra freedom does, but nothing approaches English.
+  * artifacts: `analysis/lane_216_interrupters.py`, `analysis/lane_216_interrupters.json`
+* **EXP-217-SHARED-KEY** [negative] Does the keystream restart on every page, as it does on AN END?
+  * method: for all 1 485 page pairs, the statistic IoC x 29 of c_A - c_B at equal offsets; if the key were the same on every page this difference would be a difference of two English texts and would read high. Null: uniform differences at the same lengths. Prediction computed at the same lengths, not on one long sample
+  * result: observed 1.15658 against a uniform null of 1.15632 +- 0.00127, i.e. z = +0.2, and against 1.2392 +- 0.1156 for the shared-key prediction at these lengths. So pages do not share a fixed keystream: the per-page restart reading of AN END does not generalise, which leaves only a stream that runs continuously through the book.
+  * artifacts: `analysis/lane_215_shared_key.py`, `analysis/lane_215_shared_key.json`
 
