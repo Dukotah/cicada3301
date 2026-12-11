@@ -5137,3 +5137,45 @@ corpus has no key, and no instrument here can speak about it without one. What h
 statement "these options are exhausted" no longer carries the caveat "under one of four transition models";
 it now carries the number 4/4, with the fourth's ceiling (0.775 rune accuracy, lane 117) and rate (Q2 = 0.1925
 measured from the doublet count, lane 119) both stated in the same breath.
+
+## Lane 121 (2026-12-11) -- G-01 closed by enumeration: there is no source PDF to find, and no runic font was ever served
+
+G-01 has been the plan's highest-EV external door since the fourth audit: the book is a machine-rendered
+artifact, so the source PDF/PostScript/TeX, or the font it was set in, would settle more than any further
+statistic. This lane closes the door by enumerating what the archives actually hold rather than by continuing
+to look, and the enumeration is decisive in both directions.
+
+**The archive census.** `corpus/D-archives/cdx/` holds 348 Wayback CDX captures covering every Cicada
+property (845145127.com, cicada3301.com/net/org, cicadasolvers.com, the boards, the 4plebs threads, the
+Wikipedias). Together they are **25 064 URL rows**:
+
+| mimetype | rows | | extension | rows |
+|---|---|---|---|---|
+| text/html | 15 862 | | (none) | 14 017 |
+| warc/revisit | 1 830 | | .svg | 2 165 |
+| image/svg+xml | 1 724 | | .js | 1 890 |
+| text/javascript | 1 516 | | .jpg | 1 889 |
+| text/plain | 500 | | .php | 1 710 |
+| image/jpeg | 732 | | .ttf | 39 |
+
+There is **no PDF, no PostScript, no EPS and no TeX in any capture**, and exactly one archive of any kind:
+`opensource.exposed/CyberChef_v9.32.3.zip`, from a 2021 site that has nothing to do with 3301. All 86 font
+captures are ordinary Latin web fonts -- PressStart2P, SourceCodePro, SourceSansPro v21, OpenSans, DM Sans,
+typewcond -- and **not one runic face**.
+
+**And the artifact that does exist was checked, not assumed.** The Internet Archive item `liber-primus`
+was downloaded and its md5 matches the item metadata exactly (`39895a847b9b65c1688a57ffaf9df8f1`,
+9 086 651 bytes); manifest in `corpus/D-archives/iarchive/liber-primus-zip-manifest.json`. It is 63 entries:
+**59 page JPEGs** plus "Cicada 3301 - The Instar Emergence.mp3" and metadata files. Every entry is stamped
+2020-11-29 -- a re-upload, not the 2013-2014 distribution -- and **not one page carries an EXIF tag**. The
+pages come in two resolutions (683x1024 and 2400x3600) and carry an embedded ICC profile, which is the same
+signature that made the Ghostscript reading of the render pipeline credible in the first place.
+
+**What this settles.** The source PDF/PostScript/TeX was never published on any archived Cicada property, so
+"find the source" is not a matter of searching harder: the artifact does not exist publicly, and the only
+original form the book ever took, as far as the record shows, is rendered JPEG pages. The same census closes
+the font door: no runic font was ever served from a Cicada property, so the face is either a stock one
+purchased elsewhere or generated, and neither version carries a clue the census can reach.
+
+The door is closed, and it is closed with a count instead of an impression -- which is the only form of
+closure this project accepts.
