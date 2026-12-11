@@ -5259,3 +5259,38 @@ amount of z would make it something else.
 `DATA/_560.00`, `560.13`, `560.17`, `twitter.txt`, `Interconnectedness.mp3`, `tmp/folly` and `tmp/wisdom` --
 the rest of Tier 1 -- are either already fed or not held here; that incompleteness is recorded rather than
 papered over, and the held blobs are now closed.
+
+## Lane 124 (2026-12-11) -- the Tier-1 artifacts that were never held: the 2014 mp3 pair and the 2013 tweet stream
+
+The artifact inventory ranks key material by "key-shapedness", and its top tier is material **the author
+demonstrably used as a pad herself**. Three of those entries were recorded as not held, so none had ever been
+run here: `twitter.txt` (the 2013 hex tweet stream, "the other half of the published XOR pair" with 761.mp3),
+`Interconnectedness.mp3` (the 2014 OpenPuff carrier) and the derived stego file.
+
+They are held by the community mirror `iBotPeaches/cicada_3301` and were fetched today:
+`tool/storage/interconnected.mp3` (6 651 873 B), `tool/storage/mp3stego.mp3` (1 795 542 B), and
+`other/Twitter_1231507051321_Chars.md`, whose hexdump parses back to **64 167 bytes** of the tweet stream. The
+OpenPuff extraction recipe in the same repo (`33011103`, 50 % MP3 bit selection, output `magicsquares.txt`) is
+not needed for a pad test -- the bytes are the bytes.
+
+Seven streams, n = 3 000, drift-aware instrument, null of 8 random streams **-4.7729 +- 0.0142**:
+
+| stream | score | z |
+|---|---|---|
+| interconnected.mp3, bytes mod 29 from 0 | -4.7654 | +0.53 |
+| interconnected.mp3 from the ID3 payload start | -4.8029 | -2.12 |
+| mp3stego.mp3 from 0 | -4.7744 | -0.10 |
+| mp3stego.mp3 from the payload start | -4.7744 | -0.10 |
+| tweet stream, bytes mod 29 | -4.7827 | -0.69 |
+| tweet dump, ASCII text mod 29 | -4.7491 | **+1.68** |
+| tweet dump, hex digits as values | -4.7749 | -0.14 |
+
+Nothing above the bar, and the levels sit exactly where wrong keys sit. Two of these were the inventory's
+highest-ranked *unheld* items, and the reason they ranked high -- the author used this exact material as a pad
+in 2013 -- is also the reason the test is worth running rather than assuming: the same author's other pad,
+761.mp3, was closed the same way in lane 122.
+
+**Bookkeeping.** The inventory file itself is updated so that entries 3, 4 and 11 of the gap list carry the
+lane that closed them, instead of continuing to read "never fed". A gap list that is not updated as it is
+closed turns into a claim that work remains where none does, which is the opposite failure to the one this
+project usually worries about.

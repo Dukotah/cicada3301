@@ -162,9 +162,14 @@ this type in 2012–2013?* Everything in Tier 1 answers yes.
 **Tier 1 — author-authored keystream files (she used these AS PADS herself).**
 1. `DATA/_560.00` (4 MB), `DATA/560.17` (1.18 MB), `DATA/560.13` — never held, never fed.
 2. `761.mp3` raw bytes (held!) as a mod-29 additive stream at offsets — the author XOR'd this
-   exact file against the tweet stream to produce the Gematria Primus.
-3. `twitter.txt` — the 2013 hex tweet stream, the other half of that same published XOR pair.
-4. `Interconnectedness.mp3` (2014) raw bytes — the OpenPuff carrier; not held.
+   exact file against the tweet stream to produce the Gematria Primus. **TESTED** (lane 122): official file
+   md5 946a3ba94aac53ef30415eaa489bcecb, eight streams null at n = 3000, 7 of 8 below the null.
+3. `twitter.txt` — the 2013 hex tweet stream, the other half of that same published XOR pair. **TESTED**
+   (lane 124): fetched via `iBotPeaches/cicada_3301` (`other/Twitter_1231507051321_Chars.md`, 64 167 bytes),
+   three forms, all null at n = 3000 (best z +1.68 against a -4.7729 +- 0.0142 null).
+4. `Interconnectedness.mp3` (2014) raw bytes — the OpenPuff carrier. **TESTED** (lane 124): held via the
+   community mirror (`tool/storage/interconnected.mp3`, 6 651 873 B; `mp3stego.mp3`, 1 795 542 B), four
+   streams, all null at n = 3000.
 5. `tmp/folly` / `tmp/wisdom` (3,368 B, held) — the community's canonical "never used" files.
 6. `prime_echo` ELF / `cicada` script / `SPLASH.RLE` / `3301.img` — never pulled.
 
@@ -174,7 +179,9 @@ this type in 2012–2013?* Everything in Tier 1 answers yes.
 9. The 6 SSSS shares (hex) and the 7 poster access codes / Dataset-Offset triplets.
 10. The onion-2 **inter-byte timing series** (multiples of 5, recorded by solvers over 23 h) —
     a genuine author-emitted numeric channel, nowhere in this repo.
-11. The three 2014 onion 256-byte RSA hex blobs (held, characterized, never fed).
+11. The three 2014 onion 256-byte RSA hex blobs (held, characterized, never fed). **TESTED** as periodic
+   pads of period 256 (lane 123): a +4.67 leader fell to +3.18 under a 20-blob null and to +0.90 under the
+   growth rule.
 
 **Tier 3 — published prose never used as a key.**
 12. The 2013 telnet KOAN + the TCP-spec text; the ASCII-art banner; the `hint` output.
