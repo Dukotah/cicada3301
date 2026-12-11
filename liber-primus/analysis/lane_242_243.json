@@ -1,0 +1,136 @@
+{
+  "lane": "242/243",
+  "date": "2026-12-12",
+  "question": "Is the 0.67 % doublet rate on the unsolved pages a property of the printed text, or did a transcriber merge doubled glyphs?",
+  "why_this_route": "K-OPEN-14 named the page masters as the discriminating evidence. Reading the masters needs either an absolute glyph census (to test the predicted +360 runes) or a direct check of a printed glyph pair. Before spending a session on images, the transcription side can be tested for free: any merge is content-blind, so it must show up as disagreement between transcriptions and as a deficit on pages whose content is known.",
+  "image_census": {
+    "script": "analysis/lane_242_glyph_count.py",
+    "method": "PyMuPDF render at 200 dpi -> grey threshold 140 -> scipy.ndimage connected components (area >= 30 px, height >= 15 px) -> optional merge of parts of one glyph (side by side, dx <= 6 px; dot over stem, dy <= 12 px)",
+    "calibration_truth": "the three code pages carry 80 / 104 / 72 table cells and each cell is printed as two glyphs (digit + rune), so 160 / 208 / 144 glyphs",
+    "raw_components": {
+      "pdf67": 234,
+      "pdf68": 214,
+      "pdf69": 243,
+      "note": "PDF 68 lands within 2.9 % of its truth by luck; 67 and 69 overshoot by 46 % and 69 %"
+    },
+    "after_merge": {
+      "pdf67": {
+        "measured": 152,
+        "truth": 160,
+        "ratio": 0.95
+      },
+      "pdf68": {
+        "measured": 158,
+        "truth": 208,
+        "ratio": 0.76
+      },
+      "pdf69": {
+        "measured": 133,
+        "truth": 144,
+        "ratio": 0.924
+      },
+      "note": "the merge step collapses digit+rune pairs across the cell boundary: the printed rows come back with 11-14 glyphs where 16 are printed"
+    },
+    "verdict": "negative",
+    "conclusion": "projection bands and connected components do not give a calibrated glyph count on this scan: three variants of the same pipeline disagree with the truth by -24 % to +46 %, so the +360-glyph prediction of K-OPEN-14 cannot be tested this way. A real census needs template matching against the font or OCR, which is a different project."
+  },
+  "cross_transcription": {
+    "script": "analysis/lane_243_crosstext.py",
+    "sources": [
+      "data/krisyotam_runes.txt",
+      "data/sources/relikd_p*.txt",
+      "data/scream314_lp.md"
+    ],
+    "streams": {
+      "canon": {
+        "runes": 13136,
+        "doublets": 89,
+        "pairs": 13135,
+        "rate_pct": 0.678
+      },
+      "relikd": {
+        "runes": 13136,
+        "doublets": 89,
+        "pairs": 13135,
+        "rate_pct": 0.678
+      },
+      "scream": {
+        "runes": 15934,
+        "doublets": 163,
+        "pairs": 15933,
+        "rate_pct": 1.023
+      }
+    },
+    "shuffle_null_canon_pct": {
+      "mean": 3.437,
+      "sd": 0.162,
+      "z": -17.1
+    },
+    "alignment": {
+      "canon_vs_relikd": {
+        "aligned_pairs": 10259,
+        "both": 74,
+        "only_canon": 0,
+        "only_relikd": 0,
+        "jaccard": 1.0
+      },
+      "canon_vs_scream": {
+        "aligned_pairs": 13118,
+        "both": 89,
+        "only_canon": 0,
+        "only_scream": 0,
+        "jaccard": 1.0
+      }
+    },
+    "caveat": "canon and relikd carry the same rune count to the rune (13 136) and the same doublet count, and differ only in their delimiter alphabet, so they are one transcription lineage rather than two independent readings. The agreement therefore confirms that no in-tree source contradicts the others; it does not by itself prove independence from the printing."
+  },
+  "per_page": {
+    "script": "analysis/lane_243b_perpage.py",
+    "pages": 57,
+    "spread_pct": {
+      "min": 0.0,
+      "max": 2.38
+    },
+    "pages_with_zero_doublets": 12,
+    "global_rate_pct": 0.678,
+    "note": "the spread is what a uniform low rate produces on 200-270-pair pages (0.17 chance of a zero page at 0.678 %), so no page is anomalous; segments 55 (2/84 = 2.38 %) and 27 (5/233 = 2.15 %) are the high tail and neither is significant after a 57-page multiplicity correction"
+  },
+  "cleartext_control": {
+    "script": "analysis/lane_243c_cleartext.py",
+    "english_in_runes_control_pct": 3.19,
+    "control_source": "data/kjv.txt transliterated into Gematria Primus (2 972 737 pairs, 94 825 doublets)",
+    "corpus_cleartext_pages": [
+      {
+        "segment": 56,
+        "content": "PARABLE LICE THE INSTAR TUNNEL NG TO THE SURFACE WE MUST SHED OUR OWN ...",
+        "runes": 95,
+        "doublets": 1,
+        "pairs": 94,
+        "rate_pct": 1.06,
+        "expected_at_control": 3.0,
+        "poisson_p_le_observed": 0.199
+      }
+    ],
+    "conclusion": "the only page of the corpus that is direct English is the Instar parable, 95 runes long. It preserves one doublet where the runes-to-runes control predicts 3.0, i.e. it points the same way as the rest of the book but is far too short to decide anything (p ~ 0.20).",
+    "page_text": "PARABLE LICE THE INSTAR TUNNEL NG TO THE SURFACE WE MUST SHED OUR OWN CIRCUMFERENCES FIND THE DIUINITY WITHIN AND EMERGE",
+    "doublet_position": {
+      "index": 21,
+      "rune": "ᚾ",
+      "context": "CETHE INSTAR TUNNEL NG TO THE S",
+      "identification": "the NN of TUNNEL: the only adjacent equal letter in the plaintext of this page"
+    },
+    "conditional_test": {
+      "expected_if_faithful": 1,
+      "expected_if_merge_applied_at_measured_081": 0.19,
+      "observed": 1,
+      "bayes_factor_faithful_vs_merge": "1.0 / 0.19 = 5.3 : 1",
+      "conclusion": "the generic 3.19 % control is the wrong reference for a 95-rune page: the page carries exactly one double letter of its own, so the faithful prediction is 1 doublet and the observed count is 1. This rules out a merge applied to every opportunity, and favours faithful transcription by about 5:1 against a merge at the 0.81 rate that the deficit itself implies."
+    }
+  },
+  "verdict": "K-OPEN-14 stays open. What is now excluded: an in-tree transcription that merged doubles while another did not (Jaccard 1.000, zero discordant positions), and the cheap image route to the predicted +360 glyphs (no calibration). What decides it remains a printed-glyph count or a by-eye read of a bounded sample of printed lines.",
+  "reopen_triggers": [
+    "a template-matching or OCR pass over the masters that reproduces 160 / 208 / 144 on the three code pages within 2 %",
+    "a by-eye count of adjacent identical glyphs on ~10 printed lines at 400 dpi (300 pairs): 0-2 doubles means the transcription is faithful, 8-10 means it is not",
+    "any fourth transcription of the unsolved pages from an independent digitisation project"
+  ]
+}

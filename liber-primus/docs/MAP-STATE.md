@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **156** — bounded 43, established 53, open 21, superseded 35, unverified 4
+claims: **158** — bounded 43, established 55, open 21, superseded 35, unverified 4
 
-experiments: **41**
+experiments: **44**
 
 ## Frontier
 
@@ -246,6 +246,9 @@ Drifted:
 * **K-COR-29** [established]: The 256 bytes read out of the silent code pages (66-68) are the same data as analysis/pp49_51/canon_256.bin, the OutGuess payload of pages 49-51: 253 of 256 bytes identical, and all three disagreements are the case-ambiguous glyph pairs (1l / 0l / 3I against L / L / i) differing by exactly 26, the case step of the 60-symbol alphabet
   * This is the first cross-artifact identification in the project, and it settles three things at once. (1) The base-60 reading of the code table is confirmed by an independent channel at p ~ 256^-253, so K-COR-27's notation is right beyond argument. (2) The book publishes the same 2048-bit blob twice: steganographically out of pages 49-51, and openly in its own notation on pages 66-68. (3) The three disputed bytes are resolved by the code pages, which read them as lowercase l, lowercase l and uppercase I; the delta is +/-26 because that is A->a in the alphabet. The _decpref variant of the paylo…
   * evidence: `analysis/lane_235.json`*, `analysis/lane_232.json`*
+* **K-COR-30** [established]: No in-tree transcription of the Liber Primus merged doubled glyphs against another: the three sources are identical at every doublet position (89 doublets in 13 135 pairs, Jaccard 1.000, zero discordant positions), so the deficit is not the signature of one careless reading
+  * This is a provenance result rather than a cipher result, and it is worth recording because it removes the cheapest escape hatch from K-OPEN-14. Canon (data/krisyotam_runes.txt) and relikd (data/sources/relikd_p*.txt) both hold exactly 13 136 runes and 89 doublets and differ only in their delimiter alphabet, so they are one lineage; scream314 (data/scream314_lp.md) yields 15 934 runes because it also carries material the corpus drops, and inside the 13 118 aligned rune pairs it too has all 89 doublets and none of its own. The alignment, not the totals, is the evidence: difflib matched blocks w…
+  * evidence: `analysis/lane_242_243.json`*
 * **K-EX-22** [bounded]: The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random invertible 5x5 matrices mod 29 produce 445.5 +- 28.2 doublets (min 367) against the measured 86, z = -12.8, and the square's matrix used as the key scores -7.4718 where random keys give -7.4955 +- 0.0159 with a max of -7.4590 over 200 draws
   * Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the readable baseline, is above 1/29 anyway). Hill is therefore the first class this project has excluded without running a decoder: the census alone does it. The direct decode confirms the same thing from the other side -- the square's matrix lands at the 6.5th percentile of random ke…
   * evidence: `analysis/lane_228b_hill_doublets.py`*, `analysis/lane_228_hill_square.py`*
@@ -291,6 +294,9 @@ Drifted:
 * **K-STAT-30** [bounded]: The 86 doublet positions carry only 3 prime positions against 10.2 expected (z = -2.4), and their gaps are prime at exactly the chance rate (21 of 85 against 20.1) -- noted, not claimed, because that z is the expected maximum over the eight prime statistics now tested
   * Recorded because the deficit direction is odd enough to be worth a line and because the number is easy to re-derive. A schedule keyed on primality would have been invisible to K-STAT-23's residue sweep, since the primes are not a residue class mod m -- hence the test. The empirical null (20 000 random position sets of the same size) reproduces the analytic expectation, 10.23 +- 3.00, so the arithmetic is sound; what is not sound is reading a 2.4-sigma minimum of eight correlated statistics as structure. If the doublet positions ever become the object of a real test, this is the number to beat.
   * evidence: `analysis/lane_230b.json`*
+* **K-STAT-31** [established]: English set in Gematria Primus produces 3.19 % adjacent equal runes, not the 6.6 % of the Latin alphabet, and the one cleartext page of the corpus (the Instar parable, 95 runes) shows 1 doublet where that control predicts 3.0
+  * The rune alphabet folds TH, NG, EO, IA, IO and AE into single glyphs, so the same English that gives 6.6 % letter doublets gives 3.19 % rune doublets (data/kjv.txt transliterated, 94 825 doublets in 2 972 737 pairs). Every earlier 'English would have ~6 % doublets' comparison in this project was therefore wrong by a factor of two, including the prior attached to the deficit. The parable page is the only place in the transcription where plaintext is written directly, and its single doublet points the same way as the rest of the book but predicts nothing: 1 against an expectation of 3.0 is p = …
+  * evidence: `analysis/lane_242_243.json`*
 * **K-STR-12** [established]: The page-16 magic square is verified as printed: rows, columns and both diagonals all sum to 3301, the total 16 505 is 5 x 3301, the square is symmetric under 180-degree rotation, it holds 13 distinct values between 204 and 1311, and the 2025 community transcription of it is identical to the one the corpus markdown carries
   * This is the first time the 25 integers were checked rather than quoted. The published square was the only obstacle to testing K-OPEN-07 at all, and the first transcription offered by a web search (a symmetric-looking grid of 620/626/653/671/686/809 values) is fabricated: only three of its five rows sum to 3301, its columns give 3235 and 3433, and its diagonals 3403. The real square is asymmetric in row values and only pairs up under 180-degree rotation.
   * evidence: `analysis/lane_228_hill_square.py`*
@@ -572,7 +578,7 @@ Drifted:
   * evidence: `analysis/lane_208_consensus_tokenisation.py`*, `analysis/lane_209_break_mixture.py`*
 * **K-OPEN-14** [open]: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
   * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem
-  * evidence: `analysis/lane_219.json`*, `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
+  * evidence: `analysis/lane_242_243.json`*
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -871,6 +877,18 @@ Drifted:
   * method: map the 86 doublets back to (page, transcribed line, column) from the corpus markdown; render candidate PDF pages with PyMuPDF at 110-400 dpi and compare their content with what the label claims; count text bands as a fallback index
   * result: the doublet addressing works fine inside the transcription (149 in the raw markdown over 15 570 runes, 18 of them on the 57.jpg section), but the page identity does not: PDF 67 is confirmed as community 66.jpg, while PDF 58 is a short-line page with a decorative initial and PDF 34 is a plain 12-line rune page with no numeral grid. Band counting collapses a dense rune page into a single band at 200 dpi, so it cannot serve as an index
   * artifacts: `analysis/lane_241.json`, `analysis/pageimg/p058_top.png`
+* **EXP-242-GLYPH** [negative] Can the printed glyphs be counted automatically on the masters, so the +360-rune prediction of K-OPEN-14 can be tested?
+  * method: render the three code pages at 200 dpi with PyMuPDF, threshold at 140, label connected components with scipy.ndimage, filter by area and height, then optionally merge parts of one glyph; calibrate against the known cell counts 80 / 104 / 72 cells at two printed glyphs per cell
+  * result: raw component counts 234 / 214 / 243 against truths 160 / 208 / 144; after the merge pass 152 / 158 / 133, with printed rows coming back at 11-14 glyphs where 16 are printed because digit and rune are merged across the cell boundary. Three variants of the pipeline bracket the truth from -24 % to +46 %, so none of them is a counter
+  * artifacts: `analysis/lane_242_243.json`, `analysis/lane_242_glyph_count.py`
+* **EXP-243-SOURCES** [pass] Do independent transcriptions of the unsolved pages agree about where the doublets are?
+  * method: extract the rune stream from three in-tree sources, measure the doublet rate against a shuffle null, align the streams with difflib and compare the doublet masks position by position inside the matched blocks
+  * result: canon and relikd are identical (13 136 runes, 89 doublets, 0.678 %); scream has 15 934 runes and in the 13 118 aligned pairs it agrees on all 89 doublets with no doublet of its own; Jaccard 1.000 against both, zero discordant positions, against a shuffle null of 3.437 +- 0.162 % (z = -17.1). The alignment cannot show independence from the printing, because a merge committed before digitisation would be shared
+  * artifacts: `analysis/lane_242_243.json`, `analysis/lane_243_crosstext.py`
+* **EXP-243B-CLEARTEXT** [pass] On the only page of the corpus that is direct English, does the transcription keep the double letters the plaintext has?
+  * method: transliterate corpus segment 56 with the Gematria map and compare its doublet positions with the double letters of the plaintext the segment spells out
+  * result: the page reads PARABLE LICE THE INSTAR TUNNELNG TO THE SURFACE WE MUST SHED OUR OWN CIRCUMFERENCES FIND THE DIUINITY WITHIN AND EMERGE, 95 runes. Its one doublet sits at index 21 and is the NN of TUNNEL, which is the page's only adjacent equal letter. A faithful transcription predicts 1; a merge at the 0.81 rate the deficit itself implies predicts 0.19, so the observation favours faithful transcription 5.3 : 1
+  * artifacts: `analysis/lane_242_243.json`, `analysis/lane_243c_cleartext.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
