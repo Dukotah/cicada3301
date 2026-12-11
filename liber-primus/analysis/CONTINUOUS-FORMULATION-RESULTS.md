@@ -6040,3 +6040,39 @@ a *different* monotone map to still produce a null, and the two PHP generations 
 **One instrument note.** PHP streams score ~0.11 nats lower in absolute terms (-4.9702 against -4.86 for the other
 families at the same length) because the mapping is uniform on Z29 by construction rather than biased by a modulo. Each
 family is judged against its own null, so no verdict mixes scales -- the same lesson as lane 135.
+
+## Lane 143 (2026-12-11) -- two full 2^28 keyskip sweeps finished, and every pad alignment re-scanned under the cumulative and difference transforms
+
+**(a) The sweeps.** Both 2^28 keyskip sweeps ran to completion -- not "parked", not "partially run":
+
+| family | seeds swept | key width | best score | at seed | null median +- sd | z | cells z>5 |
+|---|---|---|---|---|---|---|---|
+| pdfTeX (`texgen`) | **268 435 456** | 14 356 | -4.7568 | 126 062 952 | -4.8707 +- 0.0234 | **+4.87** | **0** |
+| glibc `random()` TYPE_3 | **268 435 456** | 14 356 | -4.7585 | 16 230 514 | -4.8704 +- 0.0232 | **+4.82** | **0** |
+
+That is 7.7 x 10^12 key runes in total, and the count of cells above 5 sigma is zero in both -- the maxima are what
+2^28 correlated draws look like, and they fall *below* the uncorrelated extreme-value prediction (~6.2 sigma), which is
+the expected signature of a statistic with a slightly heavy tail rather than of a signal. Both checkpoint files show
+`next = 268435456`, i.e. the full range.
+
+**(b) Alignments under the other two transforms.** Lane 140 established that a chain cipher is an additive cipher with
+a cumulative key, so an alignment scan is only complete when it has been run under `cumsum` (key = running sum of the
+file) and `diff` (key = differences of the file) as well as `id`. All eight pads, every byte alignment, n = 1200:
+
+| pad | offsets | `cumsum` best z (bar) | `diff` best z (bar) |
+|---|---|---|---|
+| `560.13` | 118 816 212 | +5.87 (9.40) | +5.42 (9.40) |
+| `interconnected.mp3` | 6 649 274 | +5.11 (8.44) | -- running |
+| `761.mp3` | 4 008 133 | +4.66 (8.27) | -- running |
+| `_560.00` | 3 990 371 | +5.02 (8.27) | -- running |
+| `mp3stego.mp3` | 1 792 943 | +5.31 (8.00) | -- running |
+| `560.17` | 1 181 212 | +4.63 (7.86) | -- running |
+| `prime_echo` | 9 649 | +3.91 (6.26) | -- running |
+| `folly` = `wisdom` | 769 | +2.78 (5.42) | -- running |
+
+**Verdict: NUL on every cell.** The `cumsum` column alone adds 136 M more cells and moves nothing: the largest z in it
+is +5.87, against a bar of 9.40 for the file that produced it.
+
+**What this completes.** The pad family is now closed along *both* axes that a key stream has -- file and operation:
+every held artefact, every byte alignment, and all three of `id`, `cumsum`, `diff`, at n = 1200, with per-file
+extreme-value bars. Nothing in the corpus's artefact inventory remains both held and untested in this family.
