@@ -8298,3 +8298,63 @@ rune-to-letter convention than `lp.gematria`.
 plausible baseline range. (ii) The control baselines are two English books, not this author. (iii) A
 prime-sum habit at *sentence* scale is not excluded by a null at *word* scale: the two live at
 different granularities, and only the sentence scale is confirmed.
+
+---
+
+# Lane 201 -- the transcriptions contain no solved page at all, so slot indices are not book page numbers
+
+Lane 200 left `SOLVED-PAGES.json` unpaired with the corpus and listed two candidate explanations. Lane
+201 eliminates both. Script `analysis/lane_201_affine_sweep_wvr.py` plus two scans recorded inline.
+
+**Test 1 -- word validity under all 58 affine maps, every slot.** `lane_193`'s instrument, which does
+not depend on any rune-identity convention: decode each slot under each of the 58 maps (atbash on/off x
+shift 0..28) and ask what fraction of the resulting words are real words from the 16 780-word lexicon.
+
+| quantity | value |
+|---|---|
+| positive control (slot 56, plaintext, no map) | **0.538** |
+| best over all 57 slots x 58 maps = 3 306 decodes | **0.200** (2 hits of 10 words, slot 49 shift+13) |
+| per-slot best, typical | 0.04-0.07 |
+| distribution over all decodes | median 0.036, p99 0.10 |
+
+No slot lights up. A solved page present under any affine map would sit at 0.4-0.9.
+
+**Test 2 -- substitution-invariant alignment.** Affinity was never the necessary assumption, so the
+scan was rerun without it: for every offset in every transcription (all eleven relikd chunks plus the
+krisyotam 57-slot file) check whether `plaintext[i] -> ciphertext[i+offset]` is consistent with *some*
+fixed substitution, i.e. whether it stays a function, over 24 positions.
+
+| page | min violations of 24 | windows with <=1 violation | windows with <=2 |
+|---|---|---|---|
+| 01 (A WARNING) | 5 | 0 | 0 |
+| 05 (SOME WISDOM) | 8 | 0 | 0 |
+| 06 (KOAN master/student) | 8 | 0 | 0 |
+| 03 (WELCOME) | 8 | 0 | 0 |
+| 14 (KOAN circumference) | 6 | 0 | 0 |
+
+across ~26 000 windows per page. A genuine alignment under any substitution scores 0, or 1-2 if the
+plaintext transliteration is ambiguous at a letter or two. Nothing comes closer than 5.
+
+**Conclusion, and the correction it forces.** The solved pages are **not in the transcription**, in
+either the krisyotam 57-slot file or relikd's per-page chunks. With K-COR-03/04/05 this closes
+arithmetically: 12 956 + 85 + 95 = 13 136 is the whole corpus, so the 57 slots are the **55 enciphered
+pages plus `AN END` plus the `PARABLE`** -- exactly 57. The five pages solved in 2013 simply are not
+part of it.
+
+Therefore **slot index is not book page minus one**, and any lane that assumed it was is measuring a
+page other than the one it thinks (the early-slot assumption is the risky one). What survives unaffected
+is every result keyed on slot number alone, which is nearly all of them: slots are just labels for 55
+enciphered pages plus two known ones.
+
+**What this costs and how to get it back.** The solved pages are the only place where plaintext and
+ciphertext are both known *with their skip structure*, i.e. the best available material for testing the
+anti-repeat filter (K-STR-03) directly. They are recoverable -- from the page master images, which this
+host has -- but that requires transcribing five pages from the images (the projection-segmentation and
+ink-height machinery of lane 185 already exists), which is a real task rather than a scan. Recorded as
+the named route, not attempted here.
+
+**Named limits.** (i) The alignment test uses the first 24 plaintext runes; a page could align later,
+but a cipher has no reason to start matching at rune 25 only, and the affine test covered entire slots.
+(ii) The plaintexts are excerpts, so a full alignment would also need the untruncated text. (iii)
+Absence from the transcription says nothing about whether the recorded plaintexts are correct -- they
+are community-verified against the page images, and this lane did not re-verify them.
