@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 20 |
-| ПРОВЕРЕНО | 58 |
+| ПРОВЕРЕНО | 59 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 43 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 52 |
-| **всего записей** | **213** |
+| экспериментов всего | 53 |
+| **всего записей** | **215** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -77,6 +77,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-INST-05` | Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴) | calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000 | `audit_unverified.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
+| `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `gl_vdelete_hi.log` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -263,6 +264,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-249-PRINTDOUBLETS` | Do the printed pages carry adjacent identical runes at the rate the transcription says, or at the random 3.45 %? | pass | `` |
 | `EXP-250-GLYPHREAD` | Can a page be read glyph by glyph from the masters, without OCR and without the transcription? | negative | `` |
 | `EXP-252-MARKERADJ` | How many adjacent identical runes do the printed pages hold once adjacency is defined by the printed markers instead of a distance threshold? | inconclusive | `` |
+| `EXP-253-STALL` | How do the GPU sweeps fail, and how much does a checkpointed restart recover? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **161** — bounded 43, established 58, open 20, superseded 36, unverified 4
+claims: **162** — bounded 43, established 59, open 20, superseded 36, unverified 4
 
-experiments: **52**
+experiments: **53**
 
 ## Frontier
 
@@ -288,6 +288,9 @@ Drifted:
 * **K-EXT-13** [established]: The page index exists and it is the identity: page p of the masters is (p-1).jpg of the community archive, so PDF 67 is 66.jpg, PDF 17 is 16.jpg, PDF 58 is 57.jpg, and no offset or reordering is involved outside the front matter
   * Built by content: the 75 published page images of the Liber Primus were fetched and matched to the 75 renders by normalised 48x48 signature and a Hungarian assignment. 68 of 75 pages fall on the identity with a positive margin over the runner-up; all seven exceptions are PDF pages 2-9, the front matter, where 01-05 and 07-08 are near-duplicate ceremonial pages, and there the map is a permutation of that block rather than a lost page. Two anchors are decided by structure instead of similarity: PDF 58 reproduces the band-height ratios of 57.jpg (1 : 0.140 : 0.230 against 1 : 0.136 : 0.228) whil…
   * evidence: `analysis/lane_245_pageindex.json`*, `analysis/lane_245c_structure.py`*
+* **K-INST-14** [established]: A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list
+  * Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offset space is now split into two checkpoints, gl_vdelete.json for 0..2^31 and gl_vdelete_hi.json for 2^31..2^32, so killing and restarting a lane does not redo work.
+  * evidence: `analysis/record_lane253.py`*
 * **K-OPEN-15** [bounded]: The 256-byte payload may be the block's own key material: a periodic key with a consuming filter is precisely the escape K-EX-18 leaves open, and the book would then carry its pad internally
   * K-EX-18 excludes every plaintext-independent keystream by the doublet census, but its escape (a) is an output step that depends on the plaintext and consumes the stream -- and a 256-byte cyclic key under the measured 0.807 filter is that. A rigid decode cannot test it (it desynchronises at the first collision, mean wait 29 runes), which is exactly K-OPEN-02's decoder-blindness. The decisive cheap route is the known-plaintext pair: 73.jpg is solved by the totient stream, so its alignment can be reconstructed exactly, and then c - p mod 29 at the aligned positions is the true key, which can be …
   * evidence: `analysis/lane_233.json`*, `analysis/lane_232.json`*, `analysis/campaign18_skip/RUN-payload-skip.log`*, `analysis/lane_236.json`*
@@ -930,6 +933,10 @@ Drifted:
   * method: on labels 45-50 at 300 dpi: blobs of 5-26 px are the markers, components within 2 px and overlapping vertically are grouped into one glyph, words are the glyph runs between markers, and every consecutive pair inside a word is compared by normalised 40x30 bitmap correlation; the same-rune rate at distance inside the same words is the sensitivity control
   * result: 1 303 printed glyphs against 1 236 transcribed runes, 934 same-word pairs, 11 pairs above 0.95 (1.18 %) against 4 transcribed doublets (0.32 %). The control fires on 43 of 1 479 pairs at distance, i.e. 2.91 % where 3.45 % is expected, so the detector runs at 0.84 efficiency and the corrected printed rate is about 1.4 %. Inspecting the eleven: six have a clean letter gap of 3-6 px on one baseline (page 46 lines 4, 5, 7; page 47 line 12; page 50 lines 6, 7), and five are artefacts on page 50 where a component was grouped across two bands (vertical offsets 190-377 px, widths 70 px). So the print…
   * artifacts: `analysis/lane_252_marker_pairs.py`, `analysis/pageimg/hits_11_lines.png`
+* **EXP-253-STALL** [pass] How do the GPU sweeps fail, and how much does a checkpointed restart recover?
+  * method: compare the three running sweeps' log and checkpoint mtimes against the clock, their reported cumulative rate and nvidia-smi, then restart each from its checkpoint with setsid nohup and measure the new rate on the same slice
+  * result: all three lanes froze at 22:46 while their processes kept 82-92 % CPU and nvidia-smi read 0 %: no log line and no checkpoint for 34 minutes. A checkpointed restart on the identical slice runs at 100 % GPU and 3 362 911 seeds/s where the frozen process reported 4 135/s, and the driver lane resumed exactly from its stored offsets (367 058 944 -> 367 558 656 and 1 082 886 826 -> 1 083 386 538) at 44-46 k/s. The failure is silent: a live process, a healthy-looking CPU number and a stale file. The tell is the pair (log mtime, nvidia-smi)
+  * artifacts: `analysis/gl_vdelete_hi.log`, `analysis/gl_vdelete_hi.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
