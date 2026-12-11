@@ -1,0 +1,12 @@
+analysis/lane_313_clock_two_draws.py: the clock families through the two-draw decoder.
+analysis/rec_313.py: records EXP-313, K-COR-60.
+
+K-OPEN-18 said the plaintext-independent keystreams had to be re-scanned with a decoder that lets
+a repair eat a stream step; that decoder now exists and its round trip recovers 223 runes at 0.982
+overlap. The eight authenticated author timestamps, as MT19937, SHA-256 and drand48 keystreams,
+decrypt no page: 24 combinations, no adjacent dictionary words anywhere, best -2.7163 on noise.
+
+The control's first version used random plaintext and scored 0.042; that was the control's fault,
+not the decoder's - with no language signal there is nothing to recover - and the artifact says so.
+What remains of the clock space is the build window, which the map swept with a straight scan and
+which now needs this pipeline instead.

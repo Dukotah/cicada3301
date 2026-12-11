@@ -1,0 +1,80 @@
+{
+ "stamps": {
+  "prime_echo": 1356827461,
+  "cicada": 1357128136,
+  "message.txt.asc": 1357171726,
+  "message.txt": 1357171737,
+  "tmp/wisdom": 1357176222,
+  "tmp/folly": 1357176310,
+  "gzip header": 1357273113,
+  "signature": 1357171691
+ },
+ "families": [
+  "mt",
+  "sha256",
+  "drand48"
+ ],
+ "q": 0.775,
+ "controls": {
+  "round_trip_mt": {
+   "runes": 223,
+   "score": -2.8529,
+   "overlap": 0.982
+  }
+ },
+ "pages": {},
+ "scan": {
+  "combinations": 24,
+  "best": [
+   [
+    "drand48/message.txt",
+    65,
+    -2.7163,
+    0
+   ],
+   [
+    "mt/tmp/wisdom",
+    65,
+    -2.8162,
+    0
+   ],
+   [
+    "drand48/prime_echo",
+    72,
+    -2.8173,
+    0
+   ],
+   [
+    "mt/message.txt",
+    14,
+    -2.839,
+    0
+   ],
+   [
+    "drand48/tmp/folly",
+    14,
+    -2.852,
+    0
+   ],
+   [
+    "mt/gzip header",
+    48,
+    -2.8608,
+    0
+   ],
+   [
+    "sha256/message.txt",
+    65,
+    -2.8781,
+    0
+   ],
+   [
+    "drand48/gzip header",
+    71,
+    -2.8932,
+    0
+   ]
+  ],
+  "pair_hits": []
+ }
+}
