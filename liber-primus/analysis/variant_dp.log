@@ -1,0 +1,11 @@
+n = 240, S = 16, 40 random keys per null, supp = 0.83
+
+  plant                     scorer          true      null mean +- sd       z
+  two-draw (enc_book)      single-draw     -4.6241   -4.8525 +- 0.1487    +1.54
+  two-draw (enc_book)      two-draw        -3.3238   -4.8496 +- 0.1351   +11.29
+  single-draw (skipdecode) single-draw     -4.2987   -4.8169 +- 0.1365    +3.80
+  single-draw (skipdecode) two-draw        -4.3063   -4.8584 +- 0.1445    +3.82
+
+  reference, same plants: the batched DP (KB.score_batch) gives two-draw +8.5..+10.7
+  and single-draw +26.9..+28.4, with two-draw's true-path score frozen at -3.939
+  whatever the window -- i.e. it searches one variant and cannot represent the other.

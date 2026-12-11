@@ -3732,3 +3732,84 @@ harder: the printed positions are *less* ambiguous there. Segments 10-18 are
 therefore the natural place to test keyskip pointer inference, and the natural
 place where a scorer built on a global skip rate of 0.807-0.813 is
 misspecified. That is a located, falsifiable next experiment rather than a mood.
+
+## Lane 81 (2026-12-11, q6b) -- the suppression prior is inert; the skip *variant* is not
+
+Lane 80 measured a three-fold difference in the printed lag-1 rate (0.00754 body,
+0.00232 in segments 10-18), which maps to a local prior s = 1 - 29 p1 of 0.781
+against 0.933. q6b asked whether that local parameter is worth a local sweep.
+`lane_suppmatrix.py`, plants and scorers both varied:
+
+| plant supp | two-draw z (n=240) | single-draw z (n=240) | two-draw z (n=2165) | single-draw z (n=2165) |
+|---|---|---|---|---|
+| 0.40 | +8.5 | +26.9 | +49.6 | +96.5 |
+| 0.60 | -- | -- | +36.5 | +103.3 |
+| 0.70 | +9.4 | +28.9 | +9.9 | +96.6 |
+| **0.83 (corpus)** | **+9.4** | **+28.2** | **+5.2** | **+93.7** |
+| 0.90 | +9.0 | +28.2 | +3.7 | +91.4 |
+| 0.99 | +8.9 | +28.1 | +3.3 | +82.9 |
+
+Two things fall out, and neither is the one I asked for:
+
+1. **The scorer's own prior is inert.** Holding the plant fixed and moving the
+   scorer's `supp` from 0.40 to 0.99 moves z by **0.24 sigma**. So the project's
+   "s = 0.807 / 0.8129 / 0.83" discussion is a statement about the corpus, not
+   about any decoder, and q6b is dead by construction: a parameter that does
+   nothing globally cannot matter locally. Filed closed.
+2. **The variant gap is enormous**: on the same key and plaintext, a two-draw
+   plant scores +9.4 and a single-draw plant +28.2. That is not a parameter
+   effect, so lane 82 goes after it.
+
+## Lane 82 (2026-12-11) -- the batched DP is ~2x weaker on one of the two admissible skip variants
+
+The project carries two enciphers and calls them the same thing.
+`skipdecode`'s (used by `lane_keyskip_markov.encipher_keyskip`) consumes **one**
+key symbol per refused repeat; `lane_continuous2.enc_book` consumes **two**
+(`j += 2`, legality `K[j+2] - K[j] = C[i] - C[i-1]`), and
+`lane_single_draw.py`'s docstring asserts that "my whole instrument implements
+`enc_book`'s rule". Measured, `KB.score_batch` does not: on a two-draw plant its
+true-path score is frozen at **-3.939** whatever the drift window (S = 20, 32, 40,
+64, 128 all give -3.939), while the single-draw plant reaches **-2.731**. A
+window that does not move the true-path score is a modelling failure, not a
+state-space one -- the same signature lane 65 found for V-DELETE.
+
+`lane_variant_dp.py` writes both variants explicitly and fills the 2x2 (n = 240,
+S = 16, 30 nulls; refusals charged one log(supp) per *event*):
+
+| plant | scorer | true score | z |
+|---|---|---|---|
+| two-draw | single-draw DP | -2.7394 | **+18.96** |
+| two-draw | two-draw DP | -2.7237 | +16.80 |
+| single-draw | single-draw DP | -2.7228 | +18.50 |
+| single-draw | two-draw DP | -3.8869 | +5.74 |
+
+So a DP that refuses **one key symbol at a time** and charges **one log(supp) per
+refusal event** recovers *both* variants, at the English-level score (-2.72) and
+z ~ +17..+19. The single-draw DP is the more general instrument: refusing one at
+a time can emulate a two-draw refusal by refusing twice, and the converse fails.
+
+Which means the loss is in the implementation, not the hypothesis space:
+
+| construction | `KB.score_batch` (the sweeps) | explicit DP |
+|---|---|---|
+| single-draw | +26.9 .. +28.4 | +18.5 .. +18.8 |
+| **two-draw** | **+8.5 .. +10.7** | **+13.7 .. +19.0** |
+
+`score_batch` is *better* than my explicit DP on single-draw and *much worse* on
+two-draw, and the reason is visible in its code: it charges `k * log(supp)` per
+skip *count* (so a two-draw refusal is charged twice) and its vectorised legality
+test spans a whole window of key indices rather than the specific refused one.
+Both are cheap to fix and both are wrong for the two-draw variant.
+
+**The consequence that matters.** On a 240-rune window at the corpus parameter,
+a two-draw solution scores **+9.4** under the running sweep's scorer, against an
+EVT bar of **9.26** at 2**32. So the sweep would not flag a genuine two-draw
+solve at all -- it would have to be caught by the length-growth rule, and
+`score_batch`'s true-path score for that variant is 1.2 nats/rune short of
+English, which means the growth rule has very little to grow from. With the
+corrected accounting the same solution sits at +17, comfortably above the bar.
+
+Filed as q27 with the sweep restart attached: the current 2**32 run (2 % in) is
+a valid *single-draw* sweep and its null is internally consistent, but finishing
+48 h of a scorer that is half-blind to one admissible variant is the wrong trade
+now that the fix is three hours of work and the run is two percent old.

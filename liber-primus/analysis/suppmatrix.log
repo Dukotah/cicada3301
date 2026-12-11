@@ -1,0 +1,25 @@
+==============================================================================
+n = 240, S = 64, 200 random keys per null
+  plant supp | scored supp |   two-draw z | single-draw z
+      0.40    |     0.40    |      +16.50 |      +28.59
+      0.60    |     0.60    |       +9.51 |      +28.92
+      0.70    |     0.70    |       +9.42 |      +28.90
+      0.83    |     0.83    |       +9.44 |      +28.19
+      0.90    |     0.90    |       +9.00 |      +28.16
+      0.99    |     0.99    |       +8.93 |      +28.13
+  matched-supp sweep, spread of z: two-draw 7.57, single-draw 0.79  (S = 64)
+  variant gap at supp 0.83: two-draw +9.44 vs single-draw +28.19 -> 18.76 sigma
+==============================================================================
+n = 2165, S = 64, 200 random keys per null
+  plant supp | scored supp |   two-draw z | single-draw z
+      0.40    |     0.40    |      +49.58 |      +96.51
+      0.60    |     0.60    |      +36.47 |     +103.34
+      0.70    |     0.70    |       +9.87 |      +96.56
+      0.83    |     0.83    |       +5.23 |      +93.72
+      0.90    |     0.90    |       +3.72 |      +91.37
+      0.99    |     0.99    |       +3.28 |      +82.85
+  matched-supp sweep, spread of z: two-draw 46.30, single-draw 20.49  (S = 64)
+  variant gap at supp 0.83: two-draw +5.23 vs single-draw +93.72 -> 88.49 sigma
+
+READING RULE (fixed above): supp is inert if the matched-supp sweep moves z by < 1 sigma;
+the variant gap binds if it exceeds 2 sigma at both lengths.
