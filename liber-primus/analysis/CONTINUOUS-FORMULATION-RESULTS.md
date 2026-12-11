@@ -4476,3 +4476,50 @@ answer did not change -- which is what a properly powered re-test is for.
 instrument now available, each needs its generator plus a reference gate (WSL has gcc, so the reference
 for the two libc families and the 48-bit LCGs can be taken from the running system rather than from
 documentation). Recorded as the next item rather than claimed.
+
+## Lanes 102-103 (2026-12-11) -- T7: the construction null, and what a session boundary does and does not explain
+
+T7 is the one structure in the corpus with no generative explanation: ac1 of the 85 inter-doublet gaps is
+**+0.3840** against a permutation null of −0.0116 ± 0.1050. Lane 79 built permutation and geometry nulls;
+neither is the cipher's own dynamics. So simulate the cipher.
+
+### Lane 102 -- the construction null (`lane_t7_construction_null.py`)
+Per replicate: English plaintext (`english_plain`), uniform iid key, keyskip at the corpus' own
+s\* = 0.812884, book length 12 956, then lane 79's `gaps_of`/`ac1` verbatim. 150 replicates:
+
+| statistic | construction null | observed | z | p (one-sided) |
+|---|---|---|---|---|
+| doublets | 84.7 | 86 | — | the null reproduces the doublet count, so it is the right null |
+| **ac1 of gaps** | **−0.0134 ± 0.1048** | **+0.3840** | **+3.79** | **0.0066** |
+| doublets in segments 12-18 | 12.60 ± 3.54 | 4 | −2.43 | 0.008 |
+
+So **T7 is not a construction artifact**: the cipher itself produces ac1 ≈ 0 and about the right number of
+doublets. The gap clustering is a property of this key stream, not of the filter.
+
+### Lane 103 -- does a session boundary explain it? (`lane_t7_session_fit.py`)
+If suppression varies across the book (lane 80 measured 3.1x stronger in segments 10-18), then a
+*piecewise* s should reproduce both the void deficit and the autocorrelation at once. Grid over
+s inside segments 10-18 and outside, checking all three reported facts:
+
+| s_void | s_rest | doublets | ac1 | in the void | crossing pairs | z(ac1) | z(void) | z(cross) |
+|---|---|---|---|---|---|---|---|---|
+| 0.850 | 0.800 | 89.6 | −0.007 | 12.3 ± 3.4 | 41.5 | +4.05 | −1.58 | −0.16 |
+| **0.925** | **0.780** | 90.3 | **+0.069** | **6.2 ± 2.0** | 41.2 | **+2.61** | **+0.38** | −0.10 |
+| 0.950 | 0.780 | 88.0 | +0.142 | 4.2 ± 1.9 | 40.5 | +1.84 | +1.47 | +0.20 |
+| 0.999 | 0.750 | 99.2 | +0.016 | 0.1 ± 0.4 | 38.9 | +4.19 | +15.97 | +0.88 |
+| observed | — | 86 | **+0.384** | **7** | **41** | — | — | — |
+
+**The result is the tension, not a fit.** A single step can match the *count* in the void (s = 0.925/0.78:
+6.2 against 7, z +0.38) or push the autocorrelation up (s = 0.95/0.78: 0.142, z +1.84), but not both:
+at the setting that matches the count, ac1 is 2.6 sigma short of the observation, and at the setting that
+gets closest on ac1 the void is already 1.5 sigma over-suppressed. And a strong void (s = 0.999) drives
+the void to ~0 doublets, which the corpus does not show.
+
+**Two consequences worth keeping.**
+1. C18's session model explains the *void deficit* and not the *clustering*. Whatever produces T7 must
+   bunch the gaps together without changing how many doublets there are -- a local burst in s, or a
+   clustered repeat structure in the key -- so the two observations are separate constraints, not one.
+2. The crossing-pair count matches the constant-s null in every cell (41 observed, 40.5-41.5 modelled,
+   z between −0.17 and +0.20), so lane 79's "5 adjacent crossing/crossing pairs carry 85 % of the
+   numerator" is a property of *this realisation* of the statistic, not a construction imprint. It also
+   means ac1's numerator here rests on five pairs, which is why every null for it is wide.
