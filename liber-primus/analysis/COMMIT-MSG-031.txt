@@ -1,0 +1,12 @@
+analysis/lane_317_glyph_widths.py: the rune count in the masters, attempted through blob widths.
+analysis/rec_317.py: records EXP-317, K-COR-63.
+
+K-EXT-08 says the clean test of the merge question is a count of runes in the page masters, and this
+attempts the cheapest version: a doubled glyph should appear as a blob about twice as wide as its
+neighbours, so the width distribution alone would answer it without a classifier.
+
+It does not calibrate, and the numbers are the reason: the glyphs touch, so a page with 266
+transcribed runes yields between 2 and 173 blobs, and the wide-blob share comes out at 12.4% against
+the 3.4% a clean ciphertext would show. That is the touching-glyph artefact, not a count of doubles.
+The route the map already names - template matching or OCR calibrated to reproduce the code pages'
+160 / 208 / 144 glyph counts - is therefore the only one left to it.

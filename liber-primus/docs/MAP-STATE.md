@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **203** — bounded 56, established 83, open 22, superseded 38, unverified 4
+claims: **204** — bounded 56, established 84, open 22, superseded 38, unverified 4
 
-experiments: **109**
+experiments: **110**
 
 ## Frontier
 
@@ -437,7 +437,7 @@ Drifted:
   * evidence: `analysis/audit_pass2.json`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
-  * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
+  * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
 
 ### 2. Statistics of the ciphertext
 
@@ -896,6 +896,9 @@ Drifted:
 * **K-COR-59** [established]: Six local routes have now been spent on the repair-plus-periodic-key model, including a correct log-sum-exp EM, and none recovers a ciphertext that model generated.
   * Free repair branch by coordinate ascent 0.065 at 40 restarts (EXP-305-POWER); prior-charged ascent 0.046-0.086 (EXP-306-PRIOR); staged from the ordinary search 0.059 (EXP-307-STAGED); clean prefix then EM 0.323 short and 0.046 long (EXP-308-PREFIX-EM); EM from random starts 0.066-0.151 (EXP-309-EM); EM from the column estimate 0.06-0.097 (EXP-310-EM-INIT); exact log-sum-exp EM 0.022-0.108 (EXP-312-EM-EXACT). The mechanics of the failure are the same in each: a repair shifts the key phase, so anything that commits to one phase path is right only up to the first repair, about 29 runes in, and t…
   * evidence: `analysis/lane_309_em.json`*, `analysis/lane_312_em_exact.json`*, `analysis/lane_308_prefix_em.json`*
+* **K-COR-63** [established]: A vertical projection profile cannot count runes in the page masters: the glyphs touch, so a page with 266 transcribed runes yields 2 to 173 blobs, and the double-width share it reports is that artefact, not a count of doubled glyphs.
+  * Eight unsolved pages, measured against each page's own median glyph width: 2, 3 and 3 blobs on three pages (median 490 to 837 pixels per blob), 123 to 173 elsewhere, and a wide-blob share of 12.4 % overall against the 3.4 % a clean ciphertext would give (EXP-317-GLYPH-WIDTHS). This closes the cheapest route to the count K-EXT-08 wants and leaves the one the map already named: template matching or OCR calibrated to reproduce the code pages' 160 / 208 / 144 glyph counts.
+  * evidence: `analysis/lane_317_glyph_widths.py`*, `analysis/lane_317_glyph_widths.json`*
 * **K-OPEN-19** [open]: What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib.
   * Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restart sweep of that EM rather than of coordinate ascent; exhaustive search over keys of length 4 to 6, where 29^6 = 594 million decodes is out of reach but 29^4 = 707 281 is not; and a crib - a phrase known to be on a page - which converts the problem into a phase alignment and makes…
   * evidence: `analysis/lane_305_power.json`*, `analysis/lane_306_prior.json`*, `analysis/lane_308_prefix_em.json`*
@@ -1332,6 +1335,10 @@ Drifted:
   * method: Screen: cut the page into twenty-five-rune windows, score each under the best of four constant stream shifts, sum - a window that begins after a repair realigns itself at the next boundary. Power check on the ciphertext the control seed actually made, then 8 timestamps x 10 001 seconds x 2 families, top 300 per tag through the two-draw dynamic program, hits judged by adjacency (analysis/lane_316_window_screen.py).
   * result: The screen has power: on its own ciphertext it ranks the true seed 161st of 10 001 with a gap of -1.71 to the top, inside the 300 kept, and the dynamic program then recovers that page at 0.901 overlap. The sweep finds nothing: 160 016 seeds screened, 4 800 candidates decoded, best -3.8879 with zero adjacent dictionary words against about -2.70 for a real decode. A first version of this control screened page 2 with the control window instead of the control's own text and reported rank 4 957; a seed can only be found on the text it made, and that mistake is why the number had to be recomputed.
   * artifacts: `analysis/lane_316_window_screen.py`
+* **EXP-317-GLYPH-WIDTHS** [negative] Can the rune count be read out of the page masters as a width distribution - a doubled glyph being a blob about twice as wide as its neighbours - and so settle the merge question without a classifier?
+  * method: For eight unsolved pages: threshold the scan, split into line bands by row ink, take the vertical projection profile of each band, cut it into blobs and record their widths; a page is judged against its own median width, and blobs wider than 1.55 medians are counted as doubled (analysis/lane_317_glyph_widths.py).
+  * result: The segmentation does not calibrate, and the numbers say why. On a page with 266 transcribed runes the profile yields 123 blobs and on two others 3 and 2 blobs with a median width of 490 pixels - the glyphs touch, so whole phrases become one blob. Where the count is plausible the double-width share is 14-17 % against the 3.4 % a clean ciphertext would show, which is the same touching-glyph contamination and not a measurement of doubles. So the clean test K-EXT-08 asks for cannot be done with a projection profile on these scans; it needs template matching or OCR that reproduces the code pages'…
+  * artifacts: `analysis/lane_317_glyph_widths.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
