@@ -1,0 +1,147 @@
+{
+ "q": 0.775,
+ "ds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "controls": {
+  "encoded_d0": {
+   "repaired": 5,
+   "decoded_with_0": {
+    "score": -2.5254,
+    "overlap": 0.765
+   },
+   "decoded_with_1": {
+    "score": -2.8012,
+    "overlap": 0.694
+   },
+   "decoded_with_2": {
+    "score": -2.814,
+    "overlap": 0.624
+   },
+   "decoded_with_3": {
+    "score": -2.8151,
+    "overlap": 0.694
+   }
+  },
+  "encoded_d1": {
+   "repaired": 7,
+   "decoded_with_0": {
+    "score": -3.3198,
+    "overlap": 0.094
+   },
+   "decoded_with_1": {
+    "score": -2.7939,
+    "overlap": 0.976
+   },
+   "decoded_with_2": {
+    "score": -2.8742,
+    "overlap": 0.282
+   },
+   "decoded_with_3": {
+    "score": -2.9322,
+    "overlap": 0.494
+   }
+  },
+  "encoded_d2": {
+   "repaired": 5,
+   "decoded_with_0": {
+    "score": -3.2419,
+    "overlap": 0.282
+   },
+   "decoded_with_1": {
+    "score": -2.8217,
+    "overlap": 0.859
+   },
+   "decoded_with_2": {
+    "score": -2.7882,
+    "overlap": 0.965
+   },
+   "decoded_with_3": {
+    "score": -2.8725,
+    "overlap": 0.247
+   }
+  },
+  "encoded_d3": {
+   "repaired": 4,
+   "decoded_with_0": {
+    "score": -2.9222,
+    "overlap": 0.518
+   },
+   "decoded_with_1": {
+    "score": -2.775,
+    "overlap": 0.824
+   },
+   "decoded_with_2": {
+    "score": -2.8765,
+    "overlap": 0.718
+   },
+   "decoded_with_3": {
+    "score": -2.7496,
+    "overlap": 0.953
+   }
+  }
+ },
+ "scan": {
+  "combinations": 16,
+  "best": [
+   [
+    "totient_+1_d0_all_starts",
+    72,
+    -2.7199,
+    0
+   ],
+   [
+    "totient_+1_d2_all_starts",
+    72,
+    -2.7893,
+    1
+   ],
+   [
+    "totient_-1_d2_all_starts",
+    49,
+    -2.8617,
+    0
+   ],
+   [
+    "prime_-1_d2_all_starts",
+    59,
+    -2.8689,
+    0
+   ],
+   [
+    "totient_-1_d2_page_start",
+    18,
+    -2.9131,
+    0
+   ],
+   [
+    "prime_+1_d2_all_starts",
+    58,
+    -2.9184,
+    0
+   ],
+   [
+    "prime_-1_d2_page_start",
+    47,
+    -2.93,
+    0
+   ],
+   [
+    "totient_+1_d2_page_start",
+    67,
+    -2.934,
+    0
+   ]
+  ],
+  "pair_hits": [
+   [
+    "totient_+1_d2_all_starts",
+    72,
+    1
+   ]
+  ]
+ }
+}

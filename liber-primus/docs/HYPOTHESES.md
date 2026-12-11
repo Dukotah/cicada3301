@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 21 |
-| ПРОВЕРЕНО | 80 |
+| ОТКРЫТО | 22 |
+| ПРОВЕРЕНО | 81 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 53 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 95 |
-| **всего записей** | **291** |
+| экспериментов всего | 101 |
+| **всего записей** | **299** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -37,6 +37,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-13` | Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths | lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page maste… | `lane_208_consensus_tokenisation.py` |
 | `K-OPEN-17` | Does the adjacent-repeat suppression sit in the cipher as a re-draw, or in the transcription as a merged doubled glyph? The repair model is now implemented and it works, which makes the cipher readin… | K-OPEN-14 asked this and named the page masters as the only decider. Two new facts change the balance without settling it. First, the deficit is at lag 1 and nowhere else (K-STAT-21), so the mechanism is a local rule on the previous rune, which is what a re-draw is. Second, the re-draw reading is now a working decoder… | `lane_297_lagprofile.json` |
 | `K-OPEN-18` | Under the re-draw mechanism, K-EX-18's exclusion of every plaintext-independent keystream by the doublet rate no longer holds, and those families have to be re-scanned with a decoder that lets a repa… | K-EX-18's argument is that c = p + k with k independent of p gives P(c(i) = c(i+1)) = 1/29 exactly, whatever the key law, while the block reads 1/130. That argument is sound only while the written rune is a pure function of plaintext and stream. With a re-draw the doublet rate is a property of the filter, and the enco… | `lane_302_two_draws.py` |
+| `K-OPEN-19` | What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib. | Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restar… | `lane_305_power.json` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -85,6 +86,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-53` | A repeat repair at the rate the unsolved block carries is by itself enough to destroy key recovery: on a known plaintext the calibrated search goes from 0.616 of the text recovered to 0.059. | Simulation on 1 096 runes of this book's own read text, encrypted with a 13-rune key and then repaired at q = 0.775, the rate implied by K-STAT-21: overlap 0.616 and 8 of 13 key slots at q = 0, 0.379 and none at q = 0.5, 0.059 and none at 0.775 (EXP-298-REPAIR-SIM). This is the quantitative explanation of the whole ne… | `lane_298_repair_simulation.py` |
 | `K-COR-54` | The repair is invertible: at a repaired position the plaintext follows from the rune before it, so a decoder offering an honest and a repaired branch recovers a repaired page completely. | On the q = 0.775 simulation the repair-aware search recovers 13 of 13 key slots and 0.808 of the plaintext, where the naive decoder recovered 0.059 (EXP-299-REPAIR-DECODER). The branch is exact rather than heuristic: the encoder wrote something else instead of a rune equal to its predecessor, so the plaintext at that… | `lane_299_repair_decoder.py` |
 | `K-COR-55` | A decode is certified by adjacent dictionary words, not by the count or density of long words: the koan page produces five adjacent pairs and a fourteen-rune phrase, while every noise candidate in th… | Calibrated on the book's cleartext page (17-rune phrase, 2 pairs), the deep koan candidates (page 13: 14 runes, 5 pairs, 13 words; page 14: 8 runes, 1 pair), page 71 (nothing at all) and all 58 candidates of lane 300 (EXP-301-PHRASE-CERT). This supersedes counting long words on its own (K-COR-52's rule), which lane 30… | `lane_301_phrase_certificate.py` |
+| `K-COR-57` | The repair-aware key model is not searchable by coordinate ascent in any of the four forms tried, and on ciphertexts generated by the model itself; this bounds what lanes 300 and 304 may be taken to… | Measured against ciphertexts produced by the model, so the answer is known: free repair branch 0.065 overlap at 40 restarts (EXP-305-POWER); repair charged its own 2.7% probability, best found -4.0089 against -3.0089 for the true key (EXP-306-PRIOR); staged from the ordinary Vigenere search 0.059 (EXP-307-STAGED); cle… | `lane_305_power.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
@@ -341,6 +343,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-300-REPAIR-SEARCH` | Does any page give up a repeating Vigenere key once the decoder is allowed to repair? | negative | `` |
 | `EXP-301-PHRASE-CERT` | Can a decode be certified by words standing next to each other, rather than by counting long words? | pass | `` |
 | `EXP-302-TWO-DRAWS` | Does a re-draw that consumes an extra step of a fixed keystream - the case the map says was never scanned - decrypt any page? | negative | `` |
+| `EXP-303-DRAW-MODELS` | How many draws does a repair eat, and does any of those models decrypt a page with the book's own streams? | negative | `` |
+| `EXP-304-KEY-TWO-STEP` | Does a repeating key still decrypt a page if a repair also costs a key step? | inconclusive | `` |
+| `EXP-305-POWER` | Is lane 304's failure a matter of search budget? | pass | `` |
+| `EXP-306-PRIOR` | Does charging the repair branch its own probability turn the decoder back into a likelihood that the true key wins? | pass | `` |
+| `EXP-307-STAGED` | Does staging help - ordinary key search first, repair likelihood second? | negative | `` |
+| `EXP-308-PREFIX-EM` | Can the phase be taken from the clean prefix before the first repair, and then carried through the page by expectation-maximisation? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

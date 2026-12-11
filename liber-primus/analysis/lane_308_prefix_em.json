@@ -1,0 +1,160 @@
+{
+ "q": 0.775,
+ "prefixes": [
+  20,
+  26,
+  32
+ ],
+ "runs": {
+  "long_two_step": {
+   "len": 1096,
+   "prefix": {
+    "20": {
+     "score": -2.0275,
+     "key_slots_right": 0,
+     "key": [
+      14,
+      9,
+      4,
+      1,
+      3,
+      19,
+      26,
+      24,
+      15,
+      27,
+      12,
+      2,
+      19
+     ]
+    },
+    "26": {
+     "score": -2.2561,
+     "key_slots_right": 0,
+     "key": [
+      16,
+      25,
+      19,
+      25,
+      11,
+      15,
+      11,
+      0,
+      10,
+      18,
+      18,
+      10,
+      21
+     ]
+    },
+    "32": {
+     "score": -2.3329,
+     "key_slots_right": 0,
+     "key": [
+      14,
+      9,
+      27,
+      4,
+      6,
+      6,
+      18,
+      14,
+      11,
+      18,
+      18,
+      10,
+      19
+     ]
+    }
+   },
+   "em": {
+    "start_slots": 0,
+    "key_slots_right": 0,
+    "overlap": 0.046,
+    "score_hist": [
+     -4.1336
+    ]
+   },
+   "true_key_score": -3.0089
+  },
+  "short_two_step": {
+   "len": 93,
+   "prefix": {
+    "20": {
+     "score": -2.0032,
+     "key_slots_right": 0,
+     "key": [
+      18,
+      0,
+      18,
+      22,
+      4,
+      18,
+      25,
+      16,
+      28,
+      27,
+      15,
+      24,
+      10
+     ]
+    },
+    "26": {
+     "score": -2.2746,
+     "key_slots_right": 5,
+     "key": [
+      0,
+      1,
+      19,
+      0,
+      18,
+      25,
+      2,
+      23,
+      20,
+      27,
+      15,
+      24,
+      4
+     ]
+    },
+    "32": {
+     "score": -2.4366,
+     "key_slots_right": 2,
+     "key": [
+      10,
+      15,
+      19,
+      16,
+      18,
+      25,
+      2,
+      23,
+      20,
+      27,
+      15,
+      11,
+      12
+     ]
+    }
+   },
+   "em": {
+    "start_slots": 5,
+    "key_slots_right": 5,
+    "overlap": 0.323,
+    "score_hist": [
+     -3.5607
+    ]
+   },
+   "true_key_score": -2.8416
+  }
+ },
+ "prefix_works": {
+  "long_two_step": 0,
+  "short_two_step": 5
+ },
+ "em_works": {
+  "long_two_step": 0.046,
+  "short_two_step": 0.323
+ }
+}

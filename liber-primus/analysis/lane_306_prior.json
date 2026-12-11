@@ -1,0 +1,61 @@
+{
+ "q": 0.775,
+ "p_repair": 0.02672,
+ "budgets": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "short": {
+  "5": {
+   "score": -3.4046,
+   "overlap": 0.086,
+   "key_slots_right": 0
+  },
+  "10": {
+   "score": -3.4046,
+   "overlap": 0.086,
+   "key_slots_right": 0
+  },
+  "20": {
+   "score": -3.4046,
+   "overlap": 0.086,
+   "key_slots_right": 0
+  },
+  "40": {
+   "score": -3.4046,
+   "overlap": 0.086,
+   "key_slots_right": 0
+  }
+ },
+ "long": {
+  "5": {
+   "score": -4.0227,
+   "overlap": 0.06,
+   "key_slots_right": 2
+  },
+  "10": {
+   "score": -4.0227,
+   "overlap": 0.06,
+   "key_slots_right": 2
+  },
+  "20": {
+   "score": -4.0177,
+   "overlap": 0.027,
+   "key_slots_right": 0
+  },
+  "40": {
+   "score": -4.0089,
+   "overlap": 0.061,
+   "key_slots_right": 1
+  }
+ },
+ "short_true_key_score": -2.8416,
+ "long_true_key_score": -3.0089,
+ "max_overlap": {
+  "short": 0.086,
+  "long": 0.061
+ },
+ "true_key_wins": false
+}

@@ -1,0 +1,38 @@
+{
+ "q": 0.775,
+ "runs": {
+  "long_two_step": {
+   "len": 1096,
+   "stage1": {
+    "score": -4.5,
+    "overlap": 0.056,
+    "key_slots_right": 0
+   },
+   "stage2": {
+    "score": -3.8971,
+    "overlap": 0.059,
+    "key_slots_right": 0
+   },
+   "true_key_reference": {
+    "score": -3.0089
+   }
+  },
+  "short_two_step": {
+   "len": 93,
+   "stage1": {
+    "score": -3.192,
+    "overlap": 0.054,
+    "key_slots_right": 1
+   },
+   "stage2": {
+    "score": -3.2194,
+    "overlap": 0.054,
+    "key_slots_right": 1
+   },
+   "true_key_reference": {
+    "score": -2.8416
+   }
+  }
+ },
+ "staging_works": false
+}
