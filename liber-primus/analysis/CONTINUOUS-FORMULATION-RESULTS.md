@@ -3819,3 +3819,94 @@ Filed as q27 with the sweep restart attached: the current 2**32 run (2 % in) is
 a valid *single-draw* sweep and its null is internally consistent, but finishing
 48 h of a scorer that is half-blind to one admissible variant is the wrong trade
 now that the fix is three hours of work and the run is two percent old.
+
+## Lane 83 (2026-12-11, q27) -- one instrument that covers both refusal variants
+
+The general model, and why it is the right one: at each position a *refusal* is
+one event that consumes one or two key symbols, costs one `log(supp)`, and is
+legal only at the index where the attempt actually happened. Single-draw and
+two-draw are then two special cases of one scorer instead of two scorers, and no
+admissible construct is a blind spot.
+
+`lane_mixed_dp.py`, n = 240, S = 16, 30 random keys, supp = 0.83:
+
+| plant | true-path score | null mean +- sd | z |
+|---|---|---|---|
+| two-draw (`enc_book`) | **-2.7184** | -4.1484 +- 0.0744 | +19.23 |
+| single-draw (`skipdecode`) | **-2.7186** | -4.1434 +- 0.0767 | +18.58 |
+
+Both land on the *same* score, which is the English level, and the symmetry is
+the point: the instrument no longer prefers the construction it was built from
+(compare `KB.score_batch`: -3.939 for two-draw against -2.731 for single-draw).
+
+A useful simplification fell out of the algebra and is what makes a batched
+version possible. All refused attempts at a position share one plaintext `p`, and
+each must reproduce the previous cipher symbol, so with `c = p + K`:
+
+    legality  <=>  K[j] == K[i+o]   for each index j where an attempt was refused
+
+a comparison of key *values* rather than an arithmetic relation.
+
+## Lane 84 (2026-12-11, q27) -- the batched instrument, gated against exhaustive enumeration
+
+`lane_score_v2.py` reshapes that DP into `KB.score_batch`'s (B, S+1) form, since
+the plaintext at an offset is determined by the offset itself
+(`p = C[i] - K[i+o]`), so no plaintext dimension is needed in the state.
+
+**Verification, and it found a bug -- mine.** Two modes, both passing:
+
+| gate | result |
+|---|---|
+| brute force: exhaustive enumeration over all refusal-sequence assignments, n = 6, S = 3 and 4, both plants | worst abs delta **0.00e+00** |
+| reference DP (`dp_mixed`) over 16 candidates per plant, n = 240, S = 16 | worst abs delta **2.7e-15** |
+
+The first version over-scored by 0.10-0.12 nats/rune and the brute force caught
+it: `A` was initialised to zeros for every offset, so a path could *start*
+mid-stream for free at any key offset. Initialising `A[0] = 0, A[o>0] = -inf`
+fixed it. That is why the brute-force gate exists -- the two DPs agreeing proves
+nothing when they share a bug, which is exactly what happened with
+`KB.score_batch` and the two enciphers.
+
+**The cost is the open question.** Numpy throughput on one core:
+
+| B | time | candidates/s |
+|---|---|---|
+| 4 096 | 5.7 s | 720 |
+| 32 768 | 61.3 s | 534 |
+
+against ~2 955 candidates/s for `KB.score_batch` on the same machine -- the
+general instrument is **4-5x more expensive**, because it carries seven refusal
+sequences per offset instead of one skip count. The null also shifts
+(-4.15 against -4.65), so a sweep on it needs its own EVT bar; nothing transfers.
+
+Scheduling consequence, stated plainly: a 2**32 sweep on this instrument at the
+observed GPU factor would take roughly a week rather than 48 h. Options, in order
+of what I would do: (a) run the corrected scorer on 2**28 (~8 h) first, to learn
+whether the extra coverage changes any answer before paying for the full space;
+(b) prune the sequence set to `(), (1,), (2,), (1,1)` and re-verify; (c) accept the
+week. Not decided here -- the instrument is now gated, which was the blocker.
+
+### Lane 84, addendum -- the sequence set prunes from seven to three with no loss
+
+The cost is in the sequence set, so the obvious question is which of the seven
+refusal sequences actually bind. On both plants and on 40 null keys, at n = 240,
+S = 16:
+
+| sequence set | two-draw true score | single-draw true score | null mean +- sd |
+|---|---|---|---|
+| all seven `(), (1), (2), (1,1), (1,2), (2,1), (2,2)` | -2.7184 | -2.7186 | -4.1219 +- 0.0940 |
+| **`(), (1), (2)`** | **-2.7184** | **-2.7186** | **-4.1219 +- 0.0940** |
+| `(), (1), (2), (1,1)` | -2.7184 | -2.7186 | -- |
+
+Identical to four decimals on both the plants and the null. So a refusal that
+consumes two key symbols never needs to be built out of two refusals of one, and
+the multi-refusal sequences are dead weight: the production scorer needs three
+sequences, not seven, and is ~2.3x cheaper than the version benchmarked above.
+
+**What that changes about the bar.** The corrected null is **-4.1219 +- 0.0940**
+at n = 240, against -4.6564 +- 0.0774 for `KB.score_batch` -- a permissive refusal
+structure raises the null, as it must, because it can find better paths by
+accident. Nothing transfers: a sweep on this instrument needs its own EVT fit at
+its own multiplicity. The plant sits at -2.72, i.e. **+14.9 sigma** above the new
+null (19.2 with the wider sequence set, whose sd was 0.0744), so the discrimination
+is intact but the numbers are new numbers.

@@ -1,0 +1,11 @@
+n = 240, S = 16, maxref = 3, 30 nulls, supp = 0.83
+the general instrument: a refusal consumes 1 or 2 key symbols, one log(supp) each,
+legality only at the index where the attempt happened
+
+  plant                       true      null mean +- sd      z
+  two-draw (enc_book)         -2.7184   -4.1484 +- 0.0744   +19.23
+  single-draw (skipdecode)    -2.7186   -4.1434 +- 0.0767   +18.58
+
+  reference: KB.score_batch gives two-draw +9.4 / single-draw +28.2 with true scores
+  -3.939 / -2.731; the single-step explicit DP (lane 82) gives +19 / +18.5 at -2.72.
+  The general instrument is right if BOTH plants land near -2.72 and z > +15.
