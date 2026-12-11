@@ -254,6 +254,7 @@ def sweep(family, lo, hi, n=1200, chunk=8192, ckpt=None):
     t0 = time.time()
     med = None
     thr = (4.0, 4.5, 5.0, 5.5, 6.0)
+    allsc = []                     # every score of this session, for an empirical (not assumed) null
     while st["next"] < hi:
         seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=dt)
         sc = score_gpu(C, _keys_for(family, seeds, m), TAB, logit)
@@ -272,14 +273,28 @@ def sweep(family, lo, hi, n=1200, chunk=8192, ckpt=None):
             j = int(np.argmax(z))
             st["flags"].append({"seed": int(seeds[j]), "score": float(sc[j]), "z": float(z[j])})
         st["next"] = int(seeds[-1]) + 1
+        allsc.append(sc)
+        arr = np.concatenate(allsc[-64:])
+        gmed, gsd = float(np.median(arr)), float(np.std(arr))
+        zN = 3.2 + math.log(max(2, st["next"] - lo)) / 3.0
+        bar = gmed + gsd * zN           # absolute-score bar for this many cells (lane 144)
+        st["null_median_all"], st["null_sd_all"], st["bar"] = gmed, gsd, bar
         if ckpt:
             json.dump(st, open(ckpt, "w", encoding="utf-8"))
-        print("%12d/%d  %.0f/s  best %.4f (%s)  flags %d  %s"
+        print("%12d/%d  %.0f/s  best %.4f (%s)  flags %d  %s   [all-cells null %.4f+-%.4f bar %.4f -> %s]"
               % (st["next"], hi, (st["next"] - lo) / max(time.time() - t0, 1e-9), st["best"],
-                 st["best_seed"], len(st["flags"]), st["counts"]))
+                 st["best_seed"], len(st["flags"]), st["counts"], gmed, gsd, bar,
+                 "ABOVE BAR" if st["best"] > bar else "below bar"))
         sys.stdout.flush()
         cp.get_default_memory_pool().free_all_blocks()
-    return 0
+    arr = np.concatenate(allsc)
+    gmed, gsd = float(np.median(arr)), float(np.std(arr))
+    zN = 3.2 + math.log(len(arr)) / 3.0
+    bar = gmed + gsd * zN
+    print("FINAL %s %d..%d: cells %d, all-cell null %.4f +- %.4f, best %.4f at %s, bar %.4f (z_N %.2f) -> %s"
+          % (family, lo, hi, len(arr), gmed, gsd, st["best"], st["best_seed"], bar, zN,
+             "CANDIDATE" if st["best"] > bar else "NUL"))
+    return 0 if st["best"] <= bar else 2
 
 
 def main():

@@ -6117,3 +6117,44 @@ assumed (after the drift DP's CPU/GPU split, lane 135, and the `len(K)` scale, l
 time: a statistic that maximises over something -- paths, delete patterns, alignments -- needs its *own* extreme-value
 calibration, and the calibration must be redone whenever the number of cells changes, because the bar is a function of
 both the tail and N.
+
+## Lane 145 (2026-12-11) -- the coverage ledger: "sweep complete" was hiding a 0.8 % figure
+
+An earlier audit asked for `coverage` / `not_covered` fields instead of `status`, and this lane shows why that mattered
+more than it looked. Compiled straight from the checkpoint files (`ledger_coverage.py`), the project's clock coverage
+reads:
+
+| instrument | seed set | covered | best | flags | not covered |
+|---|---|---|---|---|---|
+| pdfTeX keyskip | raw seeds 0..268 435 456 | **100.0 %** | -4.7568 | 0 | timestamps |
+| glibc keyskip | raw seeds 0..268 435 456 | **100.0 %** | -4.7585 | 0 | timestamps |
+| pdfTeX V-DELETE | raw seeds 0..16 777 216 | 36.4 % (in flight) | -3.4769 | 28 | timestamps |
+| clock cpyth | timestamps 2012-2014, step 60 s | 1 578 528 seconds (1 in 60) | -4.5906 | 6 | odd seconds |
+| clock glibc | timestamps 2012-2014, step 60 s | 1 578 528 seconds | -4.5795 | 6 | odd seconds |
+| clock java | timestamps 2012-2014, step 60 s | 1 578 528 seconds | -4.5824 | 5 | odd seconds |
+| clock mt | timestamps 2012-2014, step 60 s | 1 578 528 seconds | -4.5890 | 3 | odd seconds |
+| clock drand48 | timestamps 2012-2014, step 60 s | 1 578 528 seconds | -4.5602 | 3 | odd seconds |
+| clock sha256 | timestamps 2012-2014, step 60 s | 1 578 528 seconds | -4.5945 | 2 | odd seconds |
+
+**The number that matters.** The plausible seed era for 2013 software is `2011-01-01 .. 2017-01-01` = **189 388 800
+seconds**. Counting every second the project has actually scored at one-second resolution (the authenticated build
+window, lane 132, plus the individual seconds that the 60-second grid happens to land on):
+
+```
+per-second coverage of that era, any family:  1 583 328 seconds = 0.836 %
+```
+
+So seven families have "been swept", and 99.16 % of the timestamp space has never been sampled at all. The two
+hundred-million-seed raw sweeps do not help here: they cover integer seeds `0 .. 2^28`, and a seed of `1357171691` is
+not in that set. This is the difference between a *complete* sweep and a *covering* one, and it is the distinction the
+ledger exists to make.
+
+**What it costs to close.** 189 388 800 seconds at the measured rates: **3.7 h per family under keyskip**
+(14 300 cells/s) and **5.5 h per family under V-DELETE** (9 600 cells/s). That is days, not months, for the whole
+family set -- which makes "the clock hypothesis is unaffordable" false, and this lane retired it the same way lane 141
+retired the alignment bound.
+
+**Queued from this finding.** The per-second era sweep for CPython 2.7 `init_by_array` is now running
+(`lane_gpu_drift_kernel.py py27 1293840000 1483228800`, 13 278 cells/s, ETA 3.9 h): it is the family with the *least*
+existing coverage (its 60-s grid is the only thing it had) and the only one whose seeding path is not plain
+`init_genrand`. glibc and pdfTeX follow in the same form, and each of them replaces a 1-in-60 grid with a complete one.
