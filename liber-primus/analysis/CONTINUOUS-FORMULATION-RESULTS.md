@@ -5031,3 +5031,36 @@ V-SILENT -4.2963 +- 0.0041). The fourth has a *measured ceiling* of 0.775 rune a
 of length, and a state space 29 times larger than the others' (drift x shift: ~35 000 states at book length
 against ~1 200), which is why it is the one instrument in the family that is not yet written. Between the two
 numbers, "no key here" is now a statement with exactly one named hole rather than a category of them.
+
+## Lane 118 (2026-12-11) -- V-TWOLAYER gets a scorer, and the fourth construction stops being a hole
+
+Lane 117 closed V-TWOLAYER as a *decoding* bound (0.775 rune accuracy at Q2 = 0.186, flat from 240 to 12 956
+runes) but left the scoring question open, and the ledger cannot say "no key here" with a quarter of the
+construction space unscored. This lane writes that scorer.
+
+State is `(drift d, shift s)`: `d` counts key symbols consumed beyond one per printed rune (the strict
+filter's skips), `s` is the current Caesar constant, and the plaintext is `p_i = (C_i - K[i+d] - s) mod 29`.
+A position either keeps its shift (cost `log(1-Q2)`) or jumps to one of the other 28 (cost `log(Q2/28)`), and
+the cursor either advances or skips (`log(1/29)`, as in the drift DP). The jump is a max over 29
+predecessors, which collapses to `max(own, best-other)` by the top-2 trick, so a position costs
+`O(dmax * 29)` and not `O(dmax * 29^2)`: 14 s per candidate at book length in numpy.
+
+| n | segments | true key | wrong keys | separation |
+|---|---|---|---|---|
+| 400 | 68 | -3.3083 | -3.6561 +- 0.0132 | **+0.35 nat = 26 sigma** |
+| 3 000 | 540 | -3.3528 | -3.6406 +- 0.0029 | **+0.29 nat = 98 sigma** |
+| **12 956** | 2 379 | **-3.3775** | -3.6382 +- 0.0006 | **+0.26 nat = 436 sigma** |
+
+Two numbers belong beside those. First, the **keyskip instrument on the same ciphertext with the true key
+returns -4.81 to -4.87** -- the shift layer destroys it completely, which is the whole reason a second
+instrument was needed. Second, the two-layer score sits 0.88 nat *above* the plaintext level (-2.50), and that
+gap is the shift ambiguity made visible: it is the price of not knowing the Caesar constants, and it is
+exactly the ceiling lane 117 measured as 0.775 rune accuracy.
+
+**The growth rule, stated carefully, because here it does not look like growth.** The separation in nat
+*decays* with length (0.35 -> 0.29 -> 0.26) while the wrong-key sd decays faster (0.0132 -> 0.0029 -> 0.0006),
+so power still rises 26 -> 98 -> 436 sigma. The decay is not a null signal appearing: it is the ambiguity
+ceiling biting harder as more segments accumulate, and it is why this instrument is a *scorer* whose verdict
+must always be read against its own matched null, never against a plaintext level. A candidate at the
+corpus's null (-3.640 +- 0.003) would have to reach about -3.62 to be worth a second look; a true V-TWOLAYER
+key would sit near -3.38, i.e. 400 sigma away.
