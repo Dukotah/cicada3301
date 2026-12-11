@@ -4679,3 +4679,100 @@ They share one card, so each runs at about 14 000/s instead of 24 000-39 000/s a
 sequentially would take about the same wall clock (1.8 h + 3.1 h against 5.3 h together), and this way both
 progress. The glibc range is 0..2²⁸ first because that covers every small seed an author might type; the
 checkpoint format takes a larger `hi` on resume, so extending to 2³² is a restart, not a rewrite.
+
+## Lane 109 (2026-12-11) -- the py27 family at book length: integer reduction in a device kernel, and a full 2**32 that now fits in a day and a half
+
+The most-worked open generator in this project's ledger is the one a period-appropriate Python script gets
+for free: `random.seed(int)` (CPython's `init_by_array` over a one-word key) drawn as `int(random() * 29)`.
+`round25`/lane 71 established it, lane 72 ran it on the clock block, and the 2**32 tail was stopped at
+117 964 800 seeds with 114 flags -- all of which lanes 96 and 100 then killed under the drift-aware
+instrument, because the instrument that produced them held only 16 symbols of key drift.
+
+Three things stood between that family and an honest full sweep, and this lane removed all three.
+
+**1. The seeding was on the host.** `lane_gpu_py27.streams_cp` vectorises `init_by_array` across the batch,
+but one step of the batch means one CuPy launch, and there are 1 247 of them plus a 624-step twist per
+window. A kernel does the same recurrence in registers: `py27gen`, one thread per seed, the 624-word state
+in local memory, twists chained until the window is covered. At m = 14 356 (book length plus the drift
+margin) and B = 16 384 it generates **127 436 seeds/s** while two other sweeps are running.
+
+**2. The reduction was done in floats.** `random()` is `((a>>5) * 2**26 + (b>>6)) / 2**53`, and
+`int(random()*29)` is then a truncation of a product that needs 58 bits. The kernel never forms the float:
+`floor(29 * v / 2**53)` with `v` as a 53-bit integer is the exact value of that expression, and `v * 29`
+fits in 64 bits. No rounding to argue about.
+
+**3. Nobody had checked a chained stream against the real module.** The existing gate compared against the
+one-twist numpy path at n = 240. This lane compares against `random.Random(seed)` itself, at n = 3 000,
+which needs five chained twists:
+
+| seed | n | worst abs delta |
+|---|---|---|
+| 0, 1, 42, 12 345, 2**31, 2**32-1 | 3 000 | **0** (all six) |
+| 4 096 seeds (strided) vs the one-twist numpy path | 240 | **0** |
+
+`2**31` and `2**32-1` are in that list on purpose: the integer split of the seed into 32-bit words is the
+one place where a transcription can go wrong only outside the small range.
+
+**End-to-end plant at book length.** Plaintext from the corpus generator, keyskip at the corpus' own
+s* = 0.813, keys from the py27 stream of a chosen seed:
+
+```
+plant: n=12956 drift=360 plaintext -2.5028 truth 200001
+   scanned 4096 in 0.6 s (6732/s)  best -2.5440 at 200001  RECOVERED
+```
+
+Drift 360 is 22 times the window the old scorer kept, which is the point: the plant is at the corpus'
+own construction, not at a 240-rune toy. 6 732 seeds/s *shared with two running sweeps* puts a full
+2**32 at roughly 30-40 hours alone -- the same order as the glibc family, and the reason a full sweep of
+this family is now a scheduling decision rather than a research question.
+
+## Lane 110 (2026-12-11) -- java.util.Random closed against a real JVM, and the clock block is closed on all six families
+
+`java.util.Random` has been the last open family of the clock block since lane 105, and the reason
+recorded was "no JVM on the machine, and an unvalidated generator is not a generator". That reason was
+about validation, not about the algorithm: the generator is a 48-bit LCG published in
+`java.base/share/classes/java/util/Random.java`, and `nextInt(29)` for a non-power-of-two bound is
+`next(31) % 29` with a redraw when `bits - val + 28` overflows an int -- a guard that fires about once in
+8e7 draws and therefore, over 1.6e6 seeds, silently shifts the stream if it is ignored.
+
+**The blocker dissolved with a download.** A portable Temurin JDK 17.0.21.1 (194 MB, unpacked under
+`/tmp`, no root) gives a real reference: `new java.util.Random(seed).nextInt(29)` for six seeds and 2 000
+draws each, against my vectorised uint64 implementation --
+
+| check | result |
+|---|---|
+| 8 seeds x 2 000 draws, scalar transcription vs vectorised (uint64 LCG) | worst abs delta **0** |
+| 6 seeds x 2 000 draws, **real JVM** vs mine | worst abs delta **0** |
+
+The seeds include two clock-shaped ones (1 325 376 000 000 and 1 374 181 080 000 ms) because that is what
+the block feeds it. A plant at n = 1 200 with a java key recovers the truth seed at -2.5195 (drift 37), so
+the instrument has power here before any null is quoted.
+
+**The block.** Every whole minute 2012-01-01..2015-01-01, 1 578 240 seeds, `new Random(millis)` then
+`nextInt(29)`, n = 1 200, drift-aware kernel:
+
+```
+null -4.8564 +- 0.0559   best -4.5824 at 1336986060 (z +4.90)
+above 5.0: 0    above 4.5: 5    above 4.0: 47  (expected 50 under the null)
+```
+
+**And the growth rule, because a block leader is not a candidate.** With 1 578 240 draws the expected
+maximum of a standard normal is +5.06, so a leader at +4.6..+5.2 is what this null *looks like*. The
+pre-registered test is growth, with the null re-drawn from the same block at each length (200 random
+clock seeds, not reused):
+
+| n | leader z | null median | null sd |
+|---|---|---|---|
+| 1 200 | +4.39 | -4.8477 | 0.0605 |
+| 2 400 | +3.96 | -4.8562 | 0.0428 |
+| 4 800 | +3.01 | -4.8651 | 0.0298 |
+
+It falls. **`java.util.Random` is a null, and with it the clock block is closed on all six families** --
+glibc `random()` (lane 101, +4.89, growth-killed in lane 106 as drand48 and MT were), CPython
+`random.seed(int)` (+4.78), drand48 (+5.17 -> +0.51), MT `init_genrand` (+4.62 -> -0.31), SHA-256 of the
+seconds (+4.62), and now java (+4.90 -> +3.01). Not one of them is above the level a null of this size
+produces, and every leader that was tested for growth fell.
+
+Worth stating plainly, because six families landing in the same narrow band (+4.6..+5.2) looks like a
+signal and is not: it is the largest of 1.58 million draws from one distribution, once per family. The
+band's width is the arithmetic of extremes, not a property of the corpus.

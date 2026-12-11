@@ -190,6 +190,66 @@ extern "C" __global__ void glibcgen(
         row[t] = (signed char)(v % (unsigned)modv);
     }
 }
+
+__device__ __forceinline__ unsigned int py27temper(unsigned int y)
+{
+    y ^= y >> 11;
+    y ^= (y << 7) & 0x9d2c5680u;
+    y ^= (y << 15) & 0xefc60000u;
+    y ^= y >> 18;
+    return y;
+}
+
+/* CPython integer seeding (init_by_array over a one-word key) + 2.7's `int(random() * 29)`,
+   chained over as many twists as the window needs.  One thread per seed; the 624-word state
+   lives in local memory, which is what makes this a device job rather than 1,247 host passes. */
+extern "C" __global__ void py27gen(
+    const unsigned int* __restrict__ seeds,
+    signed char* __restrict__ K,
+    int B, int m, int modv)
+{
+    int b = blockIdx.x * blockDim.x + threadIdx.x;
+    if (b >= B) return;
+    unsigned int mt[624];
+    unsigned int w = seeds[b];
+    mt[0] = 19650218u;
+    for (int i = 1; i < 624; i++) {
+        unsigned int pv = mt[i - 1];
+        mt[i] = 1812433253u * (pv ^ (pv >> 30)) + (unsigned int)i;
+    }
+    int i = 1;
+    for (int k = 0; k < 624; k++) {
+        unsigned int pv = mt[i - 1];
+        mt[i] = (mt[i] ^ ((pv ^ (pv >> 30)) * 1664525u)) + w;
+        i++;
+        if (i >= 624) { mt[0] = mt[623]; i = 1; }
+    }
+    for (int k = 0; k < 623; k++) {
+        unsigned int pv = mt[i - 1];
+        mt[i] = (mt[i] ^ ((pv ^ (pv >> 30)) * 1566083941u)) - (unsigned int)i;
+        i++;
+        if (i >= 624) { mt[0] = mt[623]; i = 1; }
+    }
+    mt[0] = 0x80000000u;
+
+    signed char* row = K + (long long)b * m;
+    int n2 = 2 * m, out = 0;
+    while (out < n2) {
+        for (int j = 0; j < 624; j++) {
+            unsigned int y = (mt[j] & 0x80000000u) | (mt[(j + 1) % 624] & 0x7fffffffu);
+            unsigned int v = mt[(j + 397) % 624] ^ (y >> 1);
+            mt[j] = v ^ ((y & 1u) ? 0x9908b0dfu : 0u);
+        }
+        /* res53 and the reduction are done in integers: floor(29*(hi<<26|lo)/2**53) is the
+           exact value of `int(random()*29)` and carries no rounding at all. */
+        for (int j = 0; j < 624 && out < n2; j += 2, out += 2) {
+            unsigned long long hi = (unsigned long long)(py27temper(mt[j]) >> 5);
+            unsigned long long lo = (unsigned long long)(py27temper(mt[j + 1]) >> 6);
+            unsigned long long v = (hi << 26) | lo;
+            row[out >> 1] = (signed char)(int)((v * (unsigned long long)modv) >> 53);
+        }
+    }
+}
 """
 
 
@@ -213,8 +273,21 @@ def glibc_keys_device(seeds, m, modv=N, threads=128):
     return K
 
 
+def py27_keys_device(seeds, m, modv=N, threads=128):
+    """CPython-2.7 `int(random()*29)` streams for a batch of seeds, generated on the device."""
+    import cupy as cp
+    seeds = np.asarray(seeds, dtype=np.uint32)
+    B = seeds.size
+    sg = cp.asarray(seeds)
+    K = cp.empty((B, m), dtype=cp.int8)
+    k = _kernel("py27gen")
+    k((int((B + threads - 1) // threads),), (threads,), (sg, K, np.int32(B), np.int32(m), np.int32(modv)))
+    return K
+
+
 def keys_device(seeds, m, order=N, threads=128):
     """pdfTeX streams for a batch of seeds, generated on the device (no host upload of keys)."""
+
     import cupy as cp
     seeds = np.asarray(seeds, dtype=np.int64)
     B = seeds.size
@@ -408,6 +481,120 @@ def sweep_glibc(lo, hi, chunk=1 << 14, ckpt=None):
     return 0
 
 
+def parity_py27(n=3000, batch=4096):
+    """Gate for the py27 kernel: chained twists against the real `random` module at book length,
+    plus the already-validated one-twist numpy path at n = 240."""
+    seeds = [0, 1, 42, 12345, 2 ** 31, 2 ** 32 - 1]
+    Kg = py27_keys_device(seeds, n)
+    got = Kg.get()
+    worst = 0
+    for s, row in zip(seeds, got):
+        r = random.Random(s)
+        exp = [int(r.random() * N) for _ in range(n)]
+        d = int(np.max(np.abs(np.asarray(exp, dtype=np.int64) - row.astype(np.int64))))
+        worst = max(worst, d)
+        print("seed %-11d n=%d  worst |delta| = %d" % (s, n, d))
+    import lane_gpu_py27 as PY27
+    sd = np.arange(0, 4096, dtype=np.uint32) * 7919 + 13
+    a = py27_keys_device(sd, 240).get().astype(np.int64)
+    b = PY27.streams(sd, 240).astype(np.int64)
+    d2 = int(np.max(np.abs(a - b)))
+    print("one-twist path, 4096 seeds x 240: worst |delta| = %d" % d2)
+    ok = worst == 0 and d2 == 0
+    print("PARITY %s" % ("IDENTICAL" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
+def plant_py27(half=1 << 12, n=None):
+    """End-to-end: py27 keys -> keyskip cipher at book length -> drift-aware kernel finds the seed."""
+    import cupy as cp
+    import lane_vdelete_markov as VD
+    L2 = KB.model()
+    truth = 200001
+    C_real = [r for pg in lc.pages_unsolved() for r in pg]
+    n = n or len(C_real)
+    K = py27_keys_device([truth], 3 * n).get()[0].astype(np.int64).tolist()
+    rng = random.Random(1)
+    P = VD.english_plain(n, rng)
+    C, j, prev = [], 0, None
+    for p in P:
+        while True:
+            c = (p + K[j]) % N
+            if prev is not None and c == prev and rng.random() < 0.812884:
+                j += 1
+                continue
+            break
+        C.append(c)
+        j += 1
+        prev = c
+    drift = j - n
+    eng = float(np.mean([L2[P[i], P[i + 1]] for i in range(n - 1)]))
+    print("plant: n=%d drift=%d plaintext %.4f truth %d" % (n, drift, eng, truth))
+    m = n + 1200
+    t0, best, best_seed, done, ch = time.time(), -1e18, None, 0, 1 << 13
+    for lo in range(truth - half, truth + half, ch):
+        seeds = np.arange(lo, min(lo + ch, truth + half), dtype=np.uint32)
+        Kg = py27_keys_device(seeds, m)
+        sc = score_kernel(C, Kg, L2)
+        b = int(np.argmax(sc))
+        if float(sc[b]) > best:
+            best, best_seed = float(sc[b]), int(seeds[b])
+        done += seeds.size
+        print("   %6d/%d  %.0f/s  best %.4f at %s" % (done, 2 * half, done / max(time.time() - t0, 1e-9),
+                                                      best, best_seed))
+        sys.stdout.flush()
+        del Kg
+        cp.get_default_memory_pool().free_all_blocks()
+    k = "RECOVERED" if best_seed == truth else "MISSED (truth %d)" % truth
+    print("scanned %d in %.1f s (%.0f/s); best %.4f at %s; %s"
+          % (done, time.time() - t0, done / max(time.time() - t0, 1e-9), best, best_seed, k))
+    return 0 if best_seed == truth else 1
+
+
+def sweep_py27(lo, hi, chunk=1 << 14, ckpt=None):
+    """CPython integer-seed py27 family over a seed range, scored at book length, drift-aware."""
+    import cupy as cp
+    L2 = KB.model()
+    C = [r for pg in lc.pages_unsolved() for r in pg]
+    m = len(C) + 1400
+    st = {"lo": lo, "hi": hi, "next": lo, "best": -1e18, "best_seed": None, "family": "py27",
+          "width": m, "flags": [], "counts": {}}
+    if ckpt and os.path.exists(ckpt):
+        st.update(json.load(open(ckpt, encoding="utf-8")))
+        print("resuming at %d of %d, best %.4f" % (st["next"], hi, st["best"]))
+    t0 = time.time()
+    med = None
+    thr = (5.0, 5.5, 6.0, 6.5, 7.0)
+    while st["next"] < hi:
+        seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=np.uint32)
+        Kg = py27_keys_device(seeds, m)
+        sc = score_kernel(C, Kg, L2)
+        if med is None:
+            med, sd = float(np.median(sc)), float(np.std(sc))
+            st["null_median"], st["null_sd"] = med, sd
+            print("null from first chunk: median %.4f sd %.4f" % (med, sd))
+        b = int(np.argmax(sc))
+        if float(sc[b]) > st["best"]:
+            st["best"], st["best_seed"] = float(sc[b]), int(seeds[b])
+        z = (sc - med) / max(sd, 1e-9)
+        for t in thr:
+            key = "%.1f" % t
+            st["counts"][key] = st["counts"].get(key, 0) + int((z > t).sum())
+        if z.max() > 5.0:
+            j = int(np.argmax(z))
+            st["flags"].append({"seed": int(seeds[j]), "score": float(sc[j]), "z": float(z[j])})
+        st["next"] = int(seeds[-1]) + 1
+        if ckpt:
+            json.dump(st, open(ckpt, "w", encoding="utf-8"))
+        print("%12d/%d  %.0f/s  best %.4f (%s)  flags %d  %s"
+              % (st["next"], hi, (st["next"] - lo) / max(time.time() - t0, 1e-9), st["best"],
+                 st["best_seed"], len(st["flags"]), st["counts"]))
+        sys.stdout.flush()
+        del Kg
+        cp.get_default_memory_pool().free_all_blocks()
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "parity"
     if mode == "parity":
@@ -415,7 +602,7 @@ def main():
     if mode == "plant":
         half = int(sys.argv[2]) if len(sys.argv) > 2 else (1 << 13)
         return plant(half)
-    if mode == "glibc":
+    if mode in ("glibc", "py27"):
         lo, hi = int(sys.argv[2]), int(sys.argv[3])
         ck, ch = None, 1 << 14
         a = sys.argv[4:]
@@ -424,7 +611,12 @@ def main():
                 ck = a[i + 1]
             elif x == "--chunk":
                 ch = int(a[i + 1])
-        return sweep_glibc(lo, hi, chunk=ch, ckpt=ck)
+        fn = sweep_glibc if mode == "glibc" else sweep_py27
+        return fn(lo, hi, chunk=ch, ckpt=ck)
+    if mode == "py27parity":
+        return parity_py27(n=int(sys.argv[2]) if len(sys.argv) > 2 else 3000)
+    if mode == "py27plant":
+        return plant_py27(half=int(sys.argv[2]) if len(sys.argv) > 2 else (1 << 12))
     if mode == "sweep":
         lo, hi = int(sys.argv[2]), int(sys.argv[3])
         ck, ch, order = None, 1 << 14, 29

@@ -1,2 +1,5 @@
   B =    4096: 7.1 s ->      574 candidates/s
   B =   32768: 79.8 s ->      411 candidates/s
+  B =  131072: 298.9 s ->      438 candidates/s
+  (KB.score_batch was measured at ~2 955 candidates/s per core; the 2**32 run
+   on the GPU at 24 794/s finishes in 48 h.  Divide that by the ratio here.)
