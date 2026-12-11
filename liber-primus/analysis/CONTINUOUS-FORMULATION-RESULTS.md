@@ -5419,8 +5419,11 @@ verdict. It is not the bias. Handing the *same* stream to the DP as 3000 runes o
 runes scores -4.7897; white noise moves by the same amount (-5.1436 vs -4.7991). **The drift budget of the DP
 scales with `len(K)`, so the score level is a function of the key length handed in, and a null must be built at the
 same `len(K)` as the cell it judges.** Lanes 122-126 satisfied that implicitly (`need = n + 1400` for both stream
-and null); this lane satisfied it at `len(K) = n`. At equal length the `% 29` bias is worth **0.0007 nats**
-(-5.1443 file vs -5.1436 white), i.e. nothing. Both earlier verdicts stand, and lane 128 re-checks the one part of
+and null); this lane satisfied it at `len(K) = n`. At equal length a uniform file's byte stream and white bytes differ by **0.0007 nats**
+(-5.1443 vs -5.1436), i.e. nothing -- which is the comparison that matters for the earlier pad verdicts, since
+they reduced their nulls the same way. (Lane 132 later measures the *other* side of it: a 32-bit draw `% 29` is
+more nearly uniform than a byte `% 29`, so a PRNG stream sits ~0.07 nats *below* a byte-stream null at the same
+length. Both numbers are real; they answer different questions.) Both earlier verdicts stand, and lane 128 re-checks the one part of
 the null that is still questionable -- its *species*, not its length.
 
 **Named trigger to reopen.** `560.13` is 113 MB, so an exhaustive offset sweep at 1.5 s/cell over 10^5 offsets is
@@ -5593,3 +5596,75 @@ Primus.** "The ISO contains the generator" was a live hope in the audit; it is n
 **What this closes.** Inventory row 24f and, with lane 129, all of Tier 1. It also removes an expectation: there is
 no separate ext2 filesystem inside the ISO, so no unlisted payload hides in one. What it opens: a seed class taken
 from the author's own clock (lane 131), and an authenticated ISO for anything that needs provenance from here on.
+
+## Lane 132 (2026-12-11) -- the build-session window swept at one-second granularity: the first artifact-justified seed space
+
+Lane 131 feeds the eight timestamps that *survived* in the initramfs -- the instants of individual file writes. A
+generator seeded by `time(NULL)` does not care which file was open; it cares about any second inside the session.
+Lane 130 dated the sessions from the artefact's own metadata and they are narrow: signature 00:08:11 and files at
+00:08:46/00:08:57 on 2013-01-03, then `tmp/wisdom` 01:23:42 and `tmp/folly` 01:25:10. This lane sweeps the whole
+span between them -- **1357171600 .. 1357176400, 4 800 consecutive seconds** -- one seed per second, six families.
+It is the first sweep in this project whose seed space is fixed by an artefact rather than by an assumption about
+when the author was at her desk.
+
+Keys are generated on the host with the standing vectorised references (already parity-gated against C and the
+stdlib) and scored by the CUDA drift kernel, so 4 800 seeds x 6 families x n = 3000 costs ~2 s of GPU per family.
+
+| family | median | sd | best score | best seed | best z | cells z>5 | cells above EVT bar 6.03 |
+|---|---|---|---|---|---|---|---|
+| glibc | -4.8605 | 0.0375 | -4.7358 | 1357174223 | +3.33 | 0 | 0 |
+| cpyth | -4.8595 | 0.0373 | -4.7329 | 1357174131 | +3.40 | 0 | 0 |
+| java | -4.8582 | 0.0379 | -4.7256 | 1357173516 | +3.49 | 0 | 0 |
+| mt | -4.8589 | 0.0376 | -4.7159 | 1357173094 | **+3.81** | 0 | 0 |
+| drand48 | -4.8580 | 0.0375 | -4.7383 | 1357176351 | +3.19 | 0 | 0 |
+| sha256 | -4.8594 | 0.0375 | -4.7349 | 1357176331 | +3.32 | 0 | 0 |
+
+**Verdict: NUL.** The maximum of 28 800 cells is z = +3.81, and the expected maximum of that many draws is ~3.9 --
+the top of the list is exactly what noise looks like. No family has a single cell above 5, let alone above the
+extreme-value bar for 4 800 cells (6.03).
+
+**What this closes.** The hypothesis "the author read her own clock to seed the puzzle's generator, and that clock
+was the one on the machine that built `3301.iso`" is now exhausted at one-second resolution over the entire span her
+metadata exposes, across six generator families and the project's three reduction conventions. If a clock seed is
+behind LP2 at all, it is a clock that was not this one -- and the ISO's timestamps are the last evidence this corpus
+had that could have pinned such a clock.
+
+**An instrument note worth keeping.** The per-family medians here (-4.858 .. -4.861) sit ~0.07 nats below the byte
+`% 29` nulls of lanes 122-128 (-4.787 +- 0.017 at the same `len(K) = 4400`), because a 32-bit draw `% 29` is more
+nearly uniform than a byte `% 29`. Every cell above is judged against its own family's empirical distribution, so
+no verdict mixes the two; but a lane that compares a PRNG stream to a byte-stream null will be wrong by ~0.07 nats,
+and `lane_author_window.py` is the template that does not.
+
+## Lane 133 (2026-12-11) -- the `761.mp3` offset scan finished: 4 096 alignments, no offset stands out
+
+Lane 122 tested eight *named* streams of the official `761.mp3` (offsets 0, 10, 206, 1024, 4096, reversed, strides
+2 and 3) and lane 128 re-judged them against a matched null. All null. What remained open was the obvious objection:
+if the pad is the file's bytes, the author had no reason to start at offset 0, and 206 (the end of the ID3 tag) was
+only a guess. This lane closes that by scanning **every byte offset 0 .. 4 095** at n = 1 200, one alignment per
+cell (`lane_mp3_pad.py scan 1200 4096`, 3 911 s).
+
+| quantity | value |
+|---|---|
+| offsets scanned | 4 096 |
+| per-offset median | -4.7966 |
+| per-offset sd | 0.0576 |
+| best offset | **813** |
+| best score | -4.6441 |
+| z of best (vs the run's own distribution) | **+2.65** |
+| extreme-value bar for 4 096 cells | 5.97 |
+| cells above the bar | **0** |
+
+The running maximum tells the same story: it improved from -4.8488 (offset 0) to -4.7115 by offset 768 and to
+-4.6441 by offset 1 024, then **did not move for the remaining 3 072 offsets**. A real alignment would keep producing
+new maxima as the scan approaches it; a plateau in the last three quarters of the range means the maximum arrived early
+and nothing after it was close.
+
+**Verdict: NUL.** Best cell z = +2.65 against a distribution whose own expected maximum is ~3.5-3.9, so the winner is
+*below* what noise predicts. Combined with lanes 122 and 128, `761.mp3` as a mod-29 additive pad is closed at one-byte
+alignment over its first 4 KiB.
+
+**Honest bound.** The file is 4 010 732 bytes; 4 096 offsets is 0.1% of the alignment space. Exhausting the rest at
+this resolution would cost ~1 000 scans (~45 days of one core), which the extreme-value arithmetic already makes
+pointless: at 4 x 10^6 cells the bar rises to ~8.5 sigma, and a pad that produces z = 2.65 at 813 will not produce
+z = 8.5 at 2 000 000. The named trigger to reopen is the same as for every pad lane: an offset *published by the
+puzzle* (a book code, a server-status field, a phone number). Absent one, this is finished.
