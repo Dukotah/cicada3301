@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **168** — bounded 44, established 64, open 20, superseded 36, unverified 4
+claims: **169** — bounded 44, established 64, open 21, superseded 36, unverified 4
 
 experiments: **56**
 
@@ -194,6 +194,8 @@ Drifted:
   * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
 * **K-EXT-06**: Cicada's own signed messages (key `7A35090F`)
   * the only channel through which a true external pad could be published
+* **K-EXT-15**: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
+  * Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. I…
 * **K-GEN-02**: glibc, other state-generation conventions
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
@@ -579,6 +581,9 @@ Drifted:
 
 ### 5. What is still alive
 
+* **K-EXT-15** [open]: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
+  * Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. I…
+  * evidence: `analysis/lane_258c_dots2.py`*
 * **K-OPEN-01** [open]: A pad or key stream generated from something outside the book (external object, event stream, physical source)
   * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
 * **K-OPEN-02** [open]: A decoder-blind construction: the true key exists but every beam scores it as noise
