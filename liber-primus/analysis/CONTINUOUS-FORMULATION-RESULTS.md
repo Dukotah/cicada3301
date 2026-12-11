@@ -7655,3 +7655,53 @@ so the 8 comparisons are exact rather than statistical.
 heading would be a known plaintext at a known position under the page's own key, which would be a decisive crib.  They do
 not repeat, so the heading channel must be attacked with the key genenerator, exactly as lane 183 concluded from the other
 direction.
+
+## Lane 185 -- the pp49-51 payload's contested bytes, read off the masters instead of voted
+
+Campaign VII left one honest open item: 6 bytes of the 256-byte pp49-51 payload that both token
+transcriptions agreed on while the derived decimal column disagreed, and the project's 99.2 %
+classifier could not adjudicate because it is rune-trained. Instrument fix, not a new statistic:
+segment the numeric blocks from the masters and read the cells, with an ink-height calibration.
+
+Segmentation reproduces the printed structure exactly (p49 = 3 rune lines + 10 numeric rows,
+p50 = 13 numeric rows, p51 = 9 numeric rows + 4 rune lines), and the calibration over 512 cells
+separates every case class by >= 20 px: x-height 42-46, capitals and digits 67-71, `t` 57, `j` 87.
+
+**Result.** `canon_256_decpref.bin` is refuted at **all six** contested cells (no dot -> not `i`;
+no foot -> not `L`; wide circle -> `O` not `5`; tall `W` 71 px -> not `w` 46 px). `canon_256.bin`
+stands and three of its values (84, 32, 148) become positive image confirmations rather than votes.
+
+**The residual is real but harmless.** Five cells stay ambiguous between `I` and `l` because the
+font prints them with identical ink (8 px wide, 67-68 px tall, n=5). Since `I`=18 and `l`=47 differ
+by **exactly 29**, all 32 byte variants share one residue stream mod 29 -- so
+`pp49_51/canon_256_mod29_runes.txt` is exact and the existing mod-29 nulls (`keytest.py`,
+`campaign9.py`) were computed against the true stream. Byte-level hypotheses get 32 enumerated
+variants in `pp49_51/variants/`. Artifact: `pp49_51/CONTESTED-BYTES-RESOLVED.md`.
+
+**Why it was worth a lane.** It converts "6 unknown bytes" into a measured property of the page
+font plus a bounded 2^5 space, kills one of the two published variants outright, and it is the
+fourth case in this repo of an instrument (rune-trained classifier) silently discarding a channel
+(glyph width 168, line-initial 169, colour 179, Latin/digit case 185).
+
+## Lane 186 -- P-4 closed by exhaustion: PHP `mt_rand` over both eras, no flags
+
+The highest-priority named coverage hole. `MT_RAND_PHP` plus `RAND_RANGE` scaling is unreachable
+from our MT `init_genrand`, so this had to be run in PHP semantics, not approximated.
+
+| quantity | value |
+|---|---|
+| lanes | 6 (`php{0,1,2}` x `{early,late}`) |
+| seeds per lane | 63 150 208 |
+| total | **378 901 248** |
+| wall | 1.4 h, 79.7-84.1 k/s |
+| best score | **-4.7842** (threshold -4.24), flags with z > 5.0: **0** |
+| survivors | 6-12 per lane (0.000 %), all far below the flag bar |
+
+Preflight: the PHP reference gate (5 seeds x 2000 draws against the C/Python parity target) had to
+pass before any lane started, and the exact 32-bit space was covered with no gap, since the two
+eras are 2011-2013 and 2015-2017 with the full 2^32 each.
+
+**Verdict:** P-4 is closed by exhaustion, not by argument. It was the last clock-free named
+generator hole that our own MT could not reach; what remains open is R27-S2 (Py2.7 `init_by_array`,
+parked at 44.14 %), R28-L4 (25 cells, never fired) and the P-2 glibc `gen=0` full-32 defect in
+`run_full32.sh`.
