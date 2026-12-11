@@ -8039,3 +8039,77 @@ Two consequences worth keeping:
 **Named limits.** Page-level denominators are 11-47 words, so a single hit moves a page by 2-9 points;
 the null for a page of this size is not the corpus-wide 1.3 %, and the only claim this scan supports is
 the 45-point separation of slot 56 from every other slot.
+
+---
+
+# Lane 194 -- the doublet deficit is not positional, and it is word-internal
+
+Lane 189 left one open question: the anti-doublet deficit (0.678 % observed against 3.464 % for an
+additive-keystream control) is a keystream property, an author-side rewrite, or a transcription
+artefact? Lane 194 asks where, positionally, the suppression lives. Script:
+`analysis/lane_194_word_position.py`, `analysis/lane_194c_by_length.py`. Corpus: LP2 as word tokens
+(the `-` separator is a word boundary, lane 192); null: the lane-193 simulated corpora, which
+reproduce the book's rune distribution and word-length distribution and carry a uniform keystream, so
+a doublet appears at 1/29 inside words and across boundaries alike.
+
+## 194a -- no first-position effect, and the chi-squared was noise
+
+First-rune-of-word IoC against interior-rune IoC: **1.003** for LP2 (a stream cipher predicts 1.000).
+So the first rune of a word is not privileged -- no initial-letter acrostic, no per-word reset of the
+keystream, no word-initial constant. And a chi-squared of 58.0 across word positions looked like a
+signal but is not one: over 200 simulated corpora the same statistic has median 41.4 and p95 65.6, so
+**p = 0.100**. Recorded as a null, not a lead, and the number is kept here so a later lane does not
+rediscover 58.0 and over-read it.
+
+## 194b -- doublets across a word boundary are commoner than inside a word
+
+| class | doublets | pairs | rate |
+|---|---|---|---|
+| inside words | 65 | 9 380 | 0.693 % |
+| across a word boundary | 32 | 3 197 | **1.001 %** |
+
+Ratio **1.44**, against a 200-corpus null with median 1.00, p95 1.17 and **maximum 1.30** -- no
+simulated corpus reaches LP2's value, so **p < 0.005**. This is a genuine word-aware structure: the
+suppression is stronger inside a word than at the seam between two words.
+
+## 194c -- it is not a length confound
+
+Inside-word pairs are concentrated in long words, so any length dependence of the deficit would fake
+the same ratio. It does not: the inside-word rate is low in **every** length bucket, against the
+same-bucket null.
+
+| word length | LP2 % | null median % | null p95 % | LP2 pairs |
+|---|---|---|---|---|
+| 3 | 0.956 | 3.472 | 3.973 | 1 464 |
+| 4 | 0.660 | 3.452 | 4.089 | 1 515 |
+| 5 | 0.670 | 3.605 | 4.532 | 1 344 |
+| 6 | 0.538 | 3.429 | 4.599 | 1 115 |
+| 7 | 1.210 | 3.458 | 4.710 | 1 074 |
+| 8 | 0.714 | 3.476 | 4.814 | 840 |
+| 9 | 0.391 | 3.343 | 4.934 | 512 |
+
+Every bucket sits 3-9x below its own null, so the deficit is a property of the data at all lengths and
+not a length artefact. Splitting the boundary rate by neighbour length does show where the 1.44 ratio
+comes from: **6/879 = 0.683 %** when both words are <= 3 runes, **26/2318 = 1.122 %** otherwise. So the
+across-versus-inside asymmetry is 2x and lives in long-word contexts; with 6 and 26 events its error
+bars are wide. The robust statement is the one the buckets give: suppression at every length, uniformly
+several-fold.
+
+## What this licenses and what it forbids
+
+Licensed: any mechanism proposed for the deficit must explain suppression **inside words at every
+length**, with only a mild relaxation at word seams. An author-side soft anti-repeat rewrite -- which
+sees the rune stream before word separators are laid down -- fits without tuning, and this measurement
+independently corroborates upstream R10/R12-D1's retraction of the "deficit identifies the key type"
+argument: a rewrite sets the doublet rate regardless of how the keystream was built.
+
+Forbidden: reading the deficit as evidence about the keystream. 194a rules out the positional versions
+of that idea (per-word reset, initial-letter structure) and the remaining asymmetry is small enough to
+be a by-product of word length. The deficit stays classified as **mechanism-side, not key-side**.
+
+**Named limits.** Boundary denominators are 3 197 seams, so 32 events carry a Poisson sigma of ~5.7 and
+the 1.44 ratio is ~4 sigma only because the null is tight. Nothing here narrows the four admissible
+constructions, because all four predict the same uniform-keystream doublet rate and the rewrite sits in
+front of all of them. Reopen trigger: a transcription that splits or joins words differently (relikd's
+own file, or images with the dash separators re-read) -- the 194b ratio depends on where the word
+boundaries are, so it must be recomputed if the boundaries move.
