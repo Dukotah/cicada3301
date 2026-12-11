@@ -7113,3 +7113,50 @@ the key space.  It removes one failure mode -- "the sweeps might be running agai
 
 **Reopen trigger.**  A page with three or more *isolated* disagreements, or any disagreement at a margin above ~120
 outside a known misaligned line, would mean a genuine transcription difference rather than an instrument artefact.
+
+## Lane 170 -- the external 27x27 / totient claim on LP2 pp. 0-2, audited
+
+`2retooz270703/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption` (created 2026-09-04, pushed 2026-12-05, 4
+stars, ~150 MB) claims plaintext for LP2 pp. 0-2: *"SECUENDI RATIO -- As I go, the weather turns cold ... The idea of
+the end is death ... Life may be the death of you ... Die."*  Found by a GitHub sweep for recently updated Liber
+Primus repositories (the P-5 external door).
+
+**What the author states himself,** and it is the decisive part of the audit: the project "cannot yet be considered
+complete", the mechanisms "have not yet been identified", and it "has not produced plaintext on other pages".  So the
+claim is a hypothesis with an undocumented procedure, and no reproduction of that procedure is possible from the
+documentation alone.
+
+**Test A -- the mechanism in the title.**  Euler's totient over consecutive primes is the keystream that solves the AN
+END page here (`lp.ciphers.prime_totient_stream`).  If pp. 0-2 used it, some sign and offset over the whole page would
+give English.  Exhaustive: two stream families (prime totients, totient of all n) x two signs x 29 offsets = 116 cells,
+scored by the repo's quadgram model over all **729** runes of pp. 0-2 (262 + 266 + 201).
+
+| quantity | value |
+|---|---|
+| ciphertext read as text (reference) | -7.460 |
+| best totient cell | **-7.270** (prime totients, sign +1, offset 19) |
+| random-key null, 200 draws | **-7.511 +- 0.089**, max -7.227 |
+| z of the best cell | **+2.71** |
+
+The best of 116 cells sits at the maximum a null of that size is expected to produce (+2.7 sigma), and the null's own
+best over 200 draws (-7.227) is *above* it.  **NUL** -- the same verdict shape as every sweep in this repo.
+
+**Test B -- the claimed text itself.**  Transliterated to runes (74 runes for the opening sentence) and slid against
+every position of the best decode: **longest match 2 of 74**.  Their sentence is not present in any totient decode at
+any alignment.  So the claim is not this mechanism misfiring; it is something else entirely.
+
+**Test C -- the structural objection, which does not depend on reproducing them.**  Every construction the corpus
+statistics admit is *positional*: an additive cipher with a keystream, or a transposition.  Either way the decode
+covers the page.  A route that recovers ~74 runes of text out of 729 accounts for **10 %** of the material and leaves
+the rest unread -- and the author's own method produced nothing on 55 other pages.  A right key decodes the page; a
+selection of 39 blocks out of ~700 runes decodes a sentence.  With 39 blocks, each taking a position, an order and an
+orientation out of the map, the free choices run to hundreds of bits while 74 letters of chosen English cost about a
+third of that: the text is *manufactured*, not recovered.
+
+**One thing the claim gets right, and it is worth recording.**  "SECUENDI RATIO" obeys the book's own transliteration
+convention (no Q or V: Q written C, V written U), i.e. the proposer read the transliteration rules carefully.  That makes
+the claim superficially credible and is exactly why it needed a numeric audit rather than a dismissal.
+
+**Verdict.**  Not a solve, and specifically not the totient mechanism.  Reopen trigger: the author publishing a
+deterministic procedure that decodes a full page -- or any single page beyond pp. 0-2 -- at a quadgram score near the
+English marker rather than at the null maximum.
