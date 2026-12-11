@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **174** — bounded 47, established 67, open 20, superseded 36, unverified 4
+claims: **175** — bounded 48, established 67, open 20, superseded 36, unverified 4
 
-experiments: **67**
+experiments: **68**
 
 ## Frontier
 
@@ -61,6 +61,8 @@ Drifted:
   * The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream whose start is derived per page (for example from the page's own numbers or from the 256-byte payload), a stream over the Gematria *values* rather than the indices, or a prime stream that is one of two layers. Reopen with any of those, or with a longer prime list.
 * **K-COR-37** — bounded negative: LP2 is not a keyless-stream cipher: no page decodes under a parameter-free transform of its own ciphertext, nor under the digit streams of pi, e, sqrt2, phi, the primes or the prime gaps, from any start.
   * Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from the start of each expansion with every start offset, so a page that starts at a translation of the digits (a fixed skip plus per-page shift), or a two-layer construction, is not excluded.
+* **K-COR-39** — bounded negative: LP2 is not enciphered with the complete AN END generator - c = p + (q_s - 1) mod 29 with a plaintext F written literally and consuming no prime - from any start in the first 20000 primes.
+  * The escape-aware DP of EXP-274-ESCAPE-SWEEP recovers a planted escaped page at -2.7438 and the real AN END page at -2.7712 (EXP-273-ESCAPE-CTRL), while all six unsolved files stay at or below -4.51. Reopen if the start is derived per page rather than taken from the prime list (for example from the page's own numbers or the 256-byte payload), if the generator is a second layer under another cipher, or if the stream is not the primes but another sequence carried with the same escape convention.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -780,7 +782,10 @@ Drifted:
   * evidence: `analysis/lane_269_keyless_constants.py`*
 * **K-COR-38** [established]: The AN END page is fully explained by c = p + (q_s - 1) mod 29 over consecutive primes with one extra rule: a plaintext F is written literally and consumes no prime. With that rule the page enciphers 85 of 85 runes.
   * Stanza 1 (45 runes) takes keys 0..44 with no escapes, because its text contains no F. Stanza 2 (40 runes) takes keys 45..83 and contains exactly one F, the F of OF at position 11: the page writes F there unshifted and the stream does not advance, which reproduces its ciphertext exactly, 40 of 40. The whole page therefore consumes 84 primes for 85 runes, and the single deviating rune left open in K-COR-34 is closed. The rule is the community's 'F-skip' and matches the published totient-cipher description of this page; the evidence here is independent, derived from the ciphertext and the known …
-  * evidence: `analysis/lane_272_escape_lp2.py`*, `analysis/lane_273_escape_control.py`*
+  * evidence: `analysis/lane_272_escape_lp2.py`*, `analysis/lane_273_escape_control.py`*, `analysis/lane_274_escape_sweep.py`*
+* **K-COR-39** [bounded]: LP2 is not enciphered with the complete AN END generator - c = p + (q_s - 1) mod 29 with a plaintext F written literally and consuming no prime - from any start in the first 20000 primes.
+  * The escape-aware DP of EXP-274-ESCAPE-SWEEP recovers a planted escaped page at -2.7438 and the real AN END page at -2.7712 (EXP-273-ESCAPE-CTRL), while all six unsolved files stay at or below -4.51. Reopen if the start is derived per page rather than taken from the prime list (for example from the page's own numbers or the 256-byte payload), if the generator is a second layer under another cipher, or if the stream is not the primes but another sequence carried with the same escape convention.
+  * evidence: `analysis/lane_274_escape_sweep.py`*, `analysis/lane_273_escape_control.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1040,6 +1045,10 @@ Drifted:
   * method: Encipher 1500 runes of English with c = p + (q_s-1) mod 29 and the rule that a plaintext F is written literally and consumes no prime (61 such runes), decode it with the DP of lane 272, then decode the real AN END page from its ciphertext alone with the same code (analysis/lane_273_escape_control.py).
   * result: Planted: English scores -2.7435 and the decoder returns -2.7425, i.e. the page is recovered. Real AN END page: the decoder returns -2.7712 for all 85 runes without being told the plaintext or where the escape is. Both are English level, against -5.2 for uniform noise.
   * artifacts: `analysis/lane_273_escape_control.py`
+* **EXP-274-ESCAPE-SWEEP** [negative] Do the unsolved LP2 pages use the complete AN END generator, with the F-escape rule, from any start in the prime stream?
+  * method: Decode each of the six LP2 files with a vectorised DP over the offset o = s - i: the normal branch consumes one prime, the escape branch is taken only where the ciphertext rune is F and leaves the stream index untouched, so a path drifts backwards by one offset per escape. Every start in 0..19999 is initialised at once and scored with the English rune-bigram table (analysis/lane_274_escape_sweep.py). The same code is run on English enciphered with this rule at prime 12345 as a control.
+  * result: Control: the planted page comes back at -2.7438 against its own -2.7406, i.e. English level, so the sweep sees an escaped page when one is there (the reported offset drifts, as escapes make the offset decrease, which is expected). No LP2 page reaches that level: best scores are p15-22 -4.673, p23-26 -4.621, p27-32 -4.654, p33-39 -4.734, p40-53 -4.663, p54-55 -4.515, against a threshold of -3.5. This is the escape-aware version of EXP-264-PRIMESTREAM-LP2, which was blind to escapes.
+  * artifacts: `analysis/lane_274_escape_sweep.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

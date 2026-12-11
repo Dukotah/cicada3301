@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 20 |
 | ПРОВЕРЕНО | 67 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 47 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 48 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 67 |
-| **всего записей** | **241** |
+| экспериментов всего | 68 |
+| **всего записей** | **243** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -125,6 +125,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-AUD-06` | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5… | `audit_pass2.json` |
 | `K-COR-35` | LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-… | The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream wh… | `lane_265_planted_control.py` |
 | `K-COR-37` | LP2 is not a keyless-stream cipher: no page decodes under a parameter-free transform of its own ciphertext, nor under the digit streams of pi, e, sqrt2, phi, the primes or the prime gaps, from any st… | Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from t… | `lane_269_keyless_constants.py` |
+| `K-COR-39` | LP2 is not enciphered with the complete AN END generator - c = p + (q_s - 1) mod 29 with a plaintext F written literally and consuming no prime - from any start in the first 20000 primes. | The escape-aware DP of EXP-274-ESCAPE-SWEEP recovers a planted escaped page at -2.7438 and the real AN END page at -2.7712 (EXP-273-ESCAPE-CTRL), while all six unsolved files stay at or below -4.51. Reopen if the start is derived per page rather than taken from the prime list (for example from the page's own numbers o… | `lane_274_escape_sweep.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -291,6 +292,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-271-DOTS` | Do the isolated dots on the AN END page index runes of the text, i.e. is there a second channel next to the cipher? | negative | `` |
 | `EXP-272-ESCAPE-LP2` | Do the unsolved LP2 pages use the complete AN END generator, that is with the F-escape rule? | negative | `` |
 | `EXP-273-ESCAPE-CTRL` | Does the F-escape decoder used against LP2 actually recover a page built with that rule? | pass | `` |
+| `EXP-274-ESCAPE-SWEEP` | Do the unsolved LP2 pages use the complete AN END generator, with the F-escape rule, from any start in the prime stream? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
