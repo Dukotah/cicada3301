@@ -78,6 +78,9 @@ def keys_for(family, seeds, m, red):
     if family == "php":
         from lane_gpu_drift_kernel import php_keys_device
         return php_keys_device(seeds, m, red=red)
+    if family == "php_php":
+        from lane_gpu_drift_kernel import php_keys_device
+        return php_keys_device(seeds, m, red=red, mode=1)
     if family == "py27":
         from lane_gpu_drift_kernel import py27_keys_device
         return py27_keys_device(seeds, m)

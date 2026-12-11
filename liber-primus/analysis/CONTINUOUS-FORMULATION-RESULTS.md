@@ -7782,3 +7782,42 @@ lane_driver's own skip-aware model, not the panel's beam.
 So the accurate sentence is: *"PHP `mt_rand` with standard MT seeding, three reductions, both eras, full
 32 bits, is exhausted under the drift decoder with 0 flags; `MT_RAND_PHP` and the beam relations remain
 open."* The earlier line "P-4 is closed by exhaustion" should be read with that scope.
+
+## Lane 188 -- the MT_RAND_PHP twist: validated against a real PHP binary, ported, gated, launched
+
+Lane 186's scope correction left exactly one high-prior PHP cell unswept: `MT_RAND_PHP`, the
+pre-7.1 twist whose mask is selected by the low bit of **u** instead of **v**. Nothing in the
+project generated that stream, and no PHP binary was available to validate one.
+
+**The anchor now exists.** `php-cli` 8.5.4 was installed in WSL and still defines `MT_RAND_PHP`
+(it produces a visibly different stream from `MT_RAND_MT19937` for the same seed). Reference
+dump: 5 seeds (1, 12345, 1399000000, 2147483647, 4294967295) x 2000 raw `mt_rand()` draws x
+2 modes -> `php_ref.json`. `round28/L4/gen28.PhpMT` reproduces **all 20 000 draws bit-exactly in
+both modes** (`gate_php.py`, first mismatch: none) -- so the Python twin is now anchored to the
+real interpreter, not just to the php-src text.
+
+**Port.** `lane_gpu_drift_kernel.py` gains `phpgenphp`, a copy of `phpgen` with one character of
+semantics changed: `mt[j] = v ^ ((mt[j] & 1u) ? 0x9908b0dfu : 0u)`. `php_keys_device(..., mode=1)`
+selects it; `plant_php`/`sweep_php` take `mode`; `lane_driver` gains family `php_php`.
+
+| gate | result |
+|---|---|
+| kernel(mode=1) vs `PhpMT('php')`, red 0/1/2, 32 seeds x 400 draws | **max|delta| = 0** on all three |
+| mode 0 vs mode 1 keystreams | differ on **32/32** seeds (the twist really took effect) |
+| planted end-to-end, red 0, mode 1 | **RECOVERED** (-2.5833 at truth 1357171691) |
+| planted end-to-end, red 2, mode 1 | **RECOVERED** (-4.1218 at truth) |
+
+The first plant run MISSED, and the reason is worth recording: `plant_php` enciphered through a
+separate `php_keys_device` call that had not been given `mode`, so the plant was built with the
+canonical twist while the scan used the buggy one. One-line fix, then RECOVERED. A gate that only
+checks "the kernel runs" would not have caught it; the plant did.
+
+**Launched** (`run_php_php_full.sh`, per-lane checkpoints, resumable): 6 lanes = {red 0,1,2} x
+{2011-2013, 2015-2017}, 63.15M seeds each, 378.9M total, ~80k/s/wave, ETA 1.5 h, drives the same
+drift decoder as lane 186 so the two families differ in **only** the twist.
+
+**Named limits.** (1) `MT_RAND_PHP` semantics come from php-src and are now confirmed against
+8.5.4; a 2013 binary (5.4/5.6) is the historically exact target and is not available
+offline -- the twist is the same code path but this is stated, not assumed away. (2) The
+reductions are the same three as lane 186, so the cell is "PHP mt_rand, three reductions, two
+eras, full 32 bits, under the drift decoder"; the panel relations remain blocked by V1.

@@ -365,6 +365,38 @@ extern "C" __global__ void phpgen(
         }
     }
 }
+
+extern "C" __global__ void phpgenphp(
+    const unsigned int* __restrict__ seeds,
+    signed char* __restrict__ K,
+    int B, int m, int modv, int red)
+{
+    int b = blockIdx.x * blockDim.x + threadIdx.x;
+    if (b >= B) return;
+    unsigned int mt[624];
+    mt[0] = seeds[b];
+    for (int i = 1; i < 624; i++) {
+        unsigned int pv = mt[i - 1];
+        mt[i] = 1812433253u * (pv ^ (pv >> 30)) + (unsigned int)i;
+    }
+    signed char* row = K + (long long)b * m;
+    int filled = 0;
+    while (filled < m) {
+        for (int j = 0; j < 624; j++) {
+            unsigned int y = (mt[j] & 0x80000000u) | (mt[(j + 1) % 624] & 0x7fffffffu);
+            unsigned int v = mt[(j + 397) % 624] ^ (y >> 1);
+            mt[j] = v ^ ((mt[j] & 1u) ? 0x9908b0dfu : 0u);   /* MT_RAND_PHP mask-by-u bug */
+        }
+        for (int j = 0; j < 624 && filled < m; j++) {
+            unsigned int y = py27temper(mt[j]);
+            unsigned int r;
+            if (red == 1) r = (unsigned int)(((unsigned long long)y * (unsigned long long)modv) >> 32);
+            else if (red == 2) r = y % (unsigned int)modv;
+            else r = (y >> 1) % (unsigned int)modv;
+            row[filled++] = (signed char)r;
+        }
+    }
+}
 """
 
 
@@ -400,14 +432,19 @@ def py27_keys_device(seeds, m, modv=N, threads=128):
     return K
 
 
-def php_keys_device(seeds, m, modv=N, red=0, threads=128):
-    """PHP `mt_rand(0, 28)` streams for a batch of seeds, generated on the device (lane 156)."""
+def php_keys_device(seeds, m, modv=N, red=0, threads=128, mode=0):
+    """PHP `mt_rand(0, 28)` streams for a batch of seeds, generated on the device (lane 156).
+
+    mode=0 -- standard MT19937 twist; mode=1 -- the MT_RAND_PHP pre-7.1 twist (mask by the
+    low bit of u), whose Python twin `round28/L4/gen28.PhpMT(seed, "php")` is validated
+    bit-exactly against a real PHP 8.5.4 binary (lane 188, 5 seeds x 2000 draws x 2 modes).
+    """
     import cupy as cp
     seeds = np.asarray(seeds, dtype=np.uint32)
     B = seeds.size
     sg = cp.asarray(seeds)
     K = cp.empty((B, m), dtype=cp.int8)
-    k = _kernel("phpgen")
+    k = _kernel("phpgenphp" if mode else "phpgen")
     k((int((B + threads - 1) // threads),), (threads,),
       (sg, K, np.int32(B), np.int32(m), np.int32(modv), np.int32(red)))
     return K
@@ -748,7 +785,7 @@ def parity_php(n=3000):
     return 0 if ok else 1
 
 
-def plant_php(red=0, half=1 << 12, n=None):
+def plant_php(red=0, half=1 << 12, n=None, mode=0):
     """End-to-end: php keys -> keyskip cipher at book length -> drift-aware kernel must find the seed."""
     import cupy as cp
     import lane_vdelete_markov as VD
@@ -756,7 +793,7 @@ def plant_php(red=0, half=1 << 12, n=None):
     truth = 1357171691
     C_real = [r for pg in lc.pages_unsolved() for r in pg]
     n = n or len(C_real)
-    K = php_keys_device([truth], 3 * n, red=red).get()[0].astype(np.int64).tolist()
+    K = php_keys_device([truth], 3 * n, red=red, mode=mode).get()[0].astype(np.int64).tolist()
     rng = random.Random(1)
     P = VD.english_plain(n, rng)
     C, j, prev = [], 0, None
@@ -777,7 +814,7 @@ def plant_php(red=0, half=1 << 12, n=None):
     t0, best, best_seed, done, ch = time.time(), -1e18, None, 0, 1 << 13
     for lo in range(truth - half, truth + half, ch):
         seeds = np.arange(lo, min(lo + ch, truth + half), dtype=np.uint32)
-        Kg = php_keys_device(seeds, m, red=red)
+        Kg = php_keys_device(seeds, m, red=red, mode=mode)
         sc = score_kernel(C, Kg, L2)
         b = int(np.argmax(sc))
         if float(sc[b]) > best:
@@ -791,13 +828,13 @@ def plant_php(red=0, half=1 << 12, n=None):
     return 0 if best_seed == truth else 1
 
 
-def sweep_php(lo, hi, red=0, chunk=1 << 14, ckpt=None):
+def sweep_php(lo, hi, red=0, chunk=1 << 14, ckpt=None, mode=0):
     """PHP `mt_rand` family (reduction `red`) over a seed range, book length, drift-aware."""
     import cupy as cp
     L2 = KB.model()
     C = [r for pg in lc.pages_unsolved() for r in pg]
     m = len(C) + 1400
-    st = {"lo": lo, "hi": hi, "next": lo, "best": -1e18, "best_seed": None, "family": "php%d" % red,
+    st = {"lo": lo, "hi": hi, "next": lo, "best": -1e18, "best_seed": None, "family": "php%s_%d" % ("php" if mode else "mt", red),
           "width": m, "flags": [], "counts": {}}
     if ckpt and os.path.exists(ckpt):
         st.update(json.load(open(ckpt, encoding="utf-8")))
@@ -807,7 +844,7 @@ def sweep_php(lo, hi, red=0, chunk=1 << 14, ckpt=None):
     thr = (5.0, 5.5, 6.0, 6.5, 7.0)
     while st["next"] < hi:
         seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=np.uint32)
-        Kg = php_keys_device(seeds, m, red=red)
+        Kg = php_keys_device(seeds, m, red=red, mode=mode)
         sc = score_kernel(C, Kg, L2)
         if med is None:
             med, sd = float(np.median(sc)), float(np.std(sc))
