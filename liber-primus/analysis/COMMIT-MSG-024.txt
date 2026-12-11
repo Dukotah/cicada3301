@@ -1,0 +1,20 @@
+analysis/lane_297_lagprofile.py: the repeat deficit is lag 1 only, ratio 0.225, z -16.95.
+analysis/lane_298_repair_simulation.py: a repair at that rate destroys key recovery.
+analysis/lane_299_repair_decoder.py: the repair is invertible; the decoder recovers 0.808.
+analysis/lane_300_repair_search.py: the repair-aware key search over all 58 unsolved pages.
+analysis/lane_301_phrase_certificate.py: adjacency certifies a decode, coverage does not.
+analysis/rec_297_301.py: records EXP-297..301, K-STAT-21, K-COR-53..55, K-OPEN-17.
+
+The mechanism is now measured and modelled. The unsolved block changes about three
+quarters of the runes that would have repeated their predecessor and nothing else -
+lag 1 alone, 104 against 462.9 expected. Simulated on this book's own read text, that
+repair alone drops key recovery from 0.616 of the plaintext to 0.059, which is the
+quantitative explanation of every failed attack on this book. And the repair is
+invertible: at a repaired position the plaintext is what the previous rune implies, so a
+decoder with an honest and a repaired branch recovers the simulated page completely
+(13 of 13 key slots, 0.808 of the text) where the naive decoder got 0.059.
+
+Pointed at the corpus that decoder finds nothing: 58 pages, lengths 11 and 13, and no
+page yields a single adjacent pair of dictionary words, while the koan page yields five.
+The certificate had to be upgraded to adjacency once noise learned to produce isolated
+long words.
