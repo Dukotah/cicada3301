@@ -5790,3 +5790,41 @@ MT stream at that seed scores -4.6908, on the GPU -4.7159 (lanes 135-136: the tw
 about the author's schedule; the corpus had none until lane 130 and the significant one is cryptographically
 authenticated. If any generator call in the puzzle took `time(NULL)`, it took one of these values. It did not -- and,
 with lane 132, it did not take *any* value in the 4 800-second span around them either.
+
+## Lane 138 (2026-12-11) -- the doublet count cannot screen pad candidates, and its arithmetic says exactly why
+
+The corpus prints **86 doublets in 12 955 adjacent pairs** (rate 0.006638). An i.i.d.-uniform key must produce
+`P(doublet) = 1/29 = 0.0345` if nothing else acts on the stream, so the tempting shortcut is: "no uniform pad can be
+the key, dismiss the whole pad family without scoring it." Lane 126-134 then spent real compute on pads that this
+argument claims are impossible. One of the two must be wrong, and it is the argument.
+
+**The algebra.** For `C_i = (P_i + K_i) mod 29`, a printed doublet needs `dK = -dP`, so
+`P(doublet) = sum_d P(dP = d) * P(dK = -d)`. With `dK` uniform that sum is `1/29` **only when the author does not
+filter**. She does: the census parameter `s* = 0.812884` means a proposed doublet is rejected and the next key rune
+consumed with that probability, so the printed rate becomes `(1 - s*)/29 = 0.1871/29 = 0.00645` -- and that is
+what the corpus shows. The doublet count therefore measures **the filter**, not the key, and it cannot separate a pad
+from a generator, because both are uniform as far as this statistic is concerned.
+
+**Measured, four ways, at book length** (corpus-shaped plaintext, `s* = 0.812884`, 6 replicas):
+
+| key | doublets printed (mean of 6) | rate | `(1-s*)/29` |
+|---|---|---|---|
+| `DATA/560.13` (113 MB of uniform bytes) | **85.0** | 0.00656 | 0.00645 |
+| white random | 88.0 | 0.00679 | 0.00645 |
+| MT19937 @ the authenticated second | 87.3 | 0.00674 | 0.00645 |
+| `lrand48` @ the authenticated second | 83.3 | 0.00643 | 0.00645 |
+
+and the control that shows the law is the filter's and not the simulation's: with `s = 0` the same pad prints
+**65 doublets in 1 999 pairs = 0.03252**, against `1/29 = 0.03448`.
+
+**Verdict: the shortcut is dead, and the pads were not wasted compute.** The corpus's doublet deficit is *fully*
+accounted for by the 81% suppression the filter applies, at the level of one part in twenty; there is no residual
+that a key hypothesis would have to explain. This closes a would-be "cheap filter" cleanly, and it is the reason all
+pad lanes had to be run against the scorer rather than against a count.
+
+**Where the same count *does* bite.** Lane 119 applied the identical identity in the other direction and got
+`Q2 = 29 * rate = 0.1925 +- 0.0208` for V-TWOLAYER -- because there the filter sits on the *pre-shift* stream `A`
+(`A_i != A_{i-1}`, guaranteed), so a printed doublet can only come from a **jump in the shift** `s`, and the count
+measures that key-process parameter outright. In the census/DP model simulated here the filter sits on the *output*,
+so the identical number measures `1 - s*` instead. One count, two models, two different parameters -- and only one of
+the two says anything about the key. That is the whole reason lanes 126-134 had to go through the scorer.
