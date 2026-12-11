@@ -182,7 +182,10 @@ def main():
             lo = s["next"]
             hi = min(lo + args.chunk, s["hi"])
             t0 = time.time()
-            seeds = np.arange(lo, hi, dtype=np.uint32)
+            # int64 then cast: a chunk that ends at 2**32 has no uint32 representation for its stop
+            # value, so the naive `np.arange(lo, hi, dtype=np.uint32)` raises on the last chunk of a
+            # full-range sweep.
+            seeds = np.arange(lo, hi, dtype=np.int64).astype(np.uint32)
             Kg = keys_with_gap(s["family"], seeds, m, s.get("red", 0), s.get("gap", 1))
             if args.prefix and args.prefix < len(C) and "null_median" in s:
                 # Screen on the first P runes; survivors queue up and are confirmed in batches, because a single row

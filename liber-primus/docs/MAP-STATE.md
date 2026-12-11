@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **98** — bounded 8, established 6, open 17, superseded 4, unverified 63
+claims: **99** — bounded 9, established 6, open 17, superseded 4, unverified 63
 
-experiments: **4**
+experiments: **5**
 
 ## Frontier
 
@@ -38,6 +38,8 @@ Drifted:
   * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
 * **K-EX-09** — bounded negative: TeX-era timestamp seeds (vdelete era)
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
+* **K-EX-11** — bounded negative: PHP mt_rand under the three standard reductions, both eras, is a completed negative
+  * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -224,6 +226,9 @@ Drifted:
   * evidence: `analysis/run_tex.sh`*, `analysis/lane_206_flag_decode.py`*, `analysis/lane_206_flag_decode.json`*
 * **K-EX-10** [unverified]: Word-level and first-position structure variants (acrostic, per-word keystream reset)
   * K-STAT-06/07 · lane 194a
+* **K-EX-11** [bounded]: PHP mt_rand under the three standard reductions, both eras, is a completed negative
+  * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
+  * evidence: `analysis/lane_driver_php_php.log`*, `analysis/lane_specs_php_php.json`*
 
 ### 5. What is still alive
 
@@ -361,4 +366,8 @@ Drifted:
   * method: three tokenisations of the same 12 956-rune stream (split at every line break, rule A, rule A without the single-rune tokens), each measured against 200 permutations that keep the token lengths and the separator positions and permute only the runes
   * result: word validity 0.8% of tokens longer than 2 runes (null band 0.5-1.4%) and first/interior IoC 0.998 (band 0.995-1.005) are unchanged, so K-STAT-10 and K-STAT-06 stand. The word-internal doublet localisation does not: inside 0.634% against seams 0.767% is a ratio of 1.21, and the permutation null allows 0.83-1.27, so the effect is not distinguishable from the arrangement the corpus already has. The solved PARABLE still reads at 0.750 word validity.
   * artifacts: `analysis/lane_207_word_stats.py`, `analysis/lane_207_word_stats.json`
+* **EXP-211-PHP-SWEEP** [negative] Does PHP's actual mt_rand stream, under the three standard reductions and both eras, produce a readable key?
+  * method: six lanes, 63 150 208 seeds each (378.9 M total), drift decoder, screening prefix 1 500 runes at z > 5 before full scoring
+  * result: all six lanes completed with zero flags and the best score in the -4.78..-4.80 band, which is the wrong-key level of this instrument. Two transcriptions of the corpus and the corrected alphabet do not change that. Recorded as a bounded negative: it covers mt_srand seeding with the three reductions over both eras, not every seeding object PHP could be handed.
+  * artifacts: `analysis/lane_driver_php_php.log`, `analysis/lane_specs_php_php.json`
 
