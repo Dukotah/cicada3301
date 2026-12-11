@@ -7001,3 +7001,60 @@ step if the ornament/undecoded zones are ever to be read.
 
 **Not claimed.**  This is not a decipherment step.  It removes one failure mode (a wrong or incomplete corpus) from the
 list of reasons the sweeps could be missing a key; it does not add a channel.
+
+## Lanes 165-168 -- the reader learns to name runes, and one of my own claims is retracted by geometry
+
+Lane 164 verified cell *counts*.  This sequence turns the bank into a classifier, finds the transcription question
+that a classifier can answer, follows a lead that looked like a corpus defect, and refutes it with the font's own
+geometry.
+
+**Lane 165 -- the classifier, and its single error class.**  Templates are per-rune mean bitmaps from the 14 gate
+pages (29 runes, 3 787 cells), thresholded, Hamming distance on 48x48.  Leave-one-page-out: **accuracy 0.98600, 53
+errors, and all 53 are isa (ᛁ) read as naud (ᚾ)**, each with a 5-bit margin.  Naud is never read as isa (0 of 123).
+Everything else is perfect: margin median 83 bits, p05 23.  Template pairs closest by Hamming are ᚩ/ᚪ 31, ᚹ/ᛚ 37 --
+i.e. the pair that actually collided in practice (isa/naud, 81 bits apart) was *not* the pair that is closest in the
+font.  That gap is what made the error findable.
+
+**Lane 166 -- the second witness is not a second witness.**  relikd/LiberPrayground publishes independent per-page
+rune text.  Aligned by line-length signature (a signature both readers share because both record the printed line
+breaks): **7 321 rune positions, 0 disagreements** on every page that aligned (p23-p32, p34-p38, p40-p48, p51, p52).
+The pages that showed differences (p33, p39, p49, p50, p53) were my alignment failures -- witness indices out of
+order -- not reading differences.  So krisyotam and relikd are one text family, and no amount of cross-checking
+between them can adjudicate a glyph.
+
+**Lane 167 -- so measure the readers instead, where the truth is knowable.**  LP1 is solved, so its runes spell
+English: a misread rune makes a non-word, and a single ᛁ<->ᚾ swap would repair it.  Over five solved pages, 485
+words, 104 not in the KJV vocabulary, **exactly 0 are repaired by any single isa/naud swap**, out of **213**
+isa/naud occurrences.  These readers do not confuse the pair where the plaintext is known.  That removes "the
+transcription is wrong here" as the explanation for the 53 cells -- which left my own instrument as the suspect.
+
+**Lane 168 -- the suspect was guilty, and the font says so by width.**  Raw geometry of the 53 disputed cells:
+
+| class | n | components >= 12 px | width | 
+|---|---|---|---|
+| transcribed ᚾ, read ᚾ | 123 | 1 (all) | **34 px** |
+| transcribed ᛁ, read ᚾ (the 53) | 53 | 1 (all) | **10 px** |
+| transcribed ᛁ, read ᛁ | 101 | 1 (all) | **9 px** |
+
+The disputed cells are isa's *width*, not naud's.  Aspect-preserving normalisation scales a tall narrow bar to fill the
+48-px canvas, so a tall isa lands on the naud template's ink rows -- the error was in my normalisation, not in the
+book and not in the transcription.  Adding glyph width as a weighted feature
+(`d = Hamming + 2.0 * |width_cell - width_template|`) gives:
+
+* **leave-one-page-out accuracy 1.00000, 0 errors, 0 confusions** over all 3 787 cells (margin median 93, min 11);
+* **isa is 3 canvas px wide, naud 13** -- the font separates them by a factor of four in the one feature I was
+  discarding.
+
+**What that buys.**  Re-running the audit of the nine over-counted pages with identity output: **p26, p32, p36, p37,
+p38 read identically to the transcription, cell for cell.**  The other four (p27, p33, p39, p40) cannot be compared:
+their line segmentation over-counts cells (lane 164's residual), so positions shift and every later cell in the line
+"disagrees" -- visibly a shift (ᚣ?ᛗ, ᛞ?ᛈ, ᛈ?ᚣ), not a set of independent errors.
+
+**Corpus verification, stated exactly.**  14 pages verified on cell counts (lane 164), and of those same pages **19
+pages are now verified rune-for-rune against the pixels** (14 gate + 5 targets).  Four targets are read but not yet
+aligned, and the remaining 34 pages are not read at all.  The one claim this section retracts is my own lane-165
+reading that 53 cells were printed naud: they are printed isa, and my normalisation was wrong.
+
+**Reopen trigger.**  Any future pixel-based reading must carry a width or aspect feature; a classifier built on
+aspect-normalised bitmaps alone will misread tall isa as naud at ~34 % and that error rate is invisible in the
+aggregate score, exactly as lane 165's 98.6 % looked healthy.
