@@ -3596,3 +3596,92 @@ garden-variety maximum, and the Gaussian bar of 5.75 was wrong by 1.2 sigma.
 Reading rule, now measured rather than assumed: **HIT = z above the EVT bar at
 the sweep's own multiplicity AND growth > 1.0 per doubling of length.** For the
 running 2**32 sweep that is z > 9.26, and its 59 current flags (top +7.50) sit 1.7 sigma below it.
+
+## Lane 79 (2026-12-11, q6/T7) -- T7 reproduces, and its carrier has an address
+
+`lane_regap.py`. T7 is the project's only structure without a generative
+explanation (gap ac1 +0.380, reproduced externally at p = 0.0006), and the
+external audit reads it as "session generation / a change of state". The
+obvious deflationary candidate is that the segments of the transcription are
+sessions, so gaps that straddle a segment boundary are not samples of the same
+process as gaps inside one. This lane tests that, construction-free: printed
+runes and printed segment boundaries only -- no key, no transition model, no
+register.
+
+### [1] Reproduced
+85 gaps between 86 doublets: **ac1 = +0.3840**; permutation null
+**-0.0116 +- 0.1050**, z **+3.77**, p = 0.0010. Matches upstream's +0.380 and
+njloof's independent p = 0.0006. The corpus handle is right, so the rest of the
+lane means something.
+
+### [2] The boundary split is real but is *not* the anomaly
+41 of the 85 gaps cross a segment boundary. Their mean is **238.7** (sd 158.5)
+against **68.9** (sd 50.1) for the 44 gaps that do not: difference +169.8 +- 25.9.
+That looks like a boundary effect, and it is -- but it is arithmetic, and the
+numbers prove it: a crossing gap is *tail of one segment + head of the next*, so
+its expectation is the mean segment length. Corpus mean segment length is
+**235.6**. 238.7 against 235.6 is not a cipher, it is concatenation.
+
+### [3] Remove the crossing gaps and the autocorrelation dies
+Within-segment gaps only (n = 44): ac1 = **+0.0845**; full permutation z +0.74
+(p = 0.23); permutation within segments (42 blocks) z +0.12 (p = 0.53).
+So every drop of the anomaly lives in the crossing gaps.
+
+### [4]-[6] And yet it is not a geometry artefact
+The decisive null: place iid doublets at the observed rate (p = 0.00664) on the
+**same 55 segment lengths** and recompute. That null reproduces the split almost
+exactly -- inside 63.6 (observed 68.9), crossing 238.5 (observed 238.7) -- but
+its ac1 is **-0.0134 +- 0.1062**. The observed +0.3840 is z **+3.74**,
+p = **0.0013** against it. So segmentation geometry produces the *split* and
+cannot produce the *ordering*.
+
+### [7] What actually carries it
+85.1 % of the ac1 numerator is carried by five adjacent pairs, and the top four
+are all crossing/crossing:
+
+| pair | gaps | share of numerator | segments |
+|---|---|---|---|
+| 18 | 712 then 537 | 33.1 % | 16 / 18 |
+| 17 | 400 then 712 | 21.4 % | 12 / 16 |
+| 8 | 553 then 390 | 14.7 % | 6 / 8 |
+| 63 | 662 then 321 | 13.3 % | 39 / 41 |
+
+Two large crossing gaps in a row means the segments in between contributed
+nothing: they are doublet-poor. The famous 400 / 712 / 537 triple is one such
+run. So T7 is a **localised deficit of doublets**, and it now has an address:
+
+| window | runes | doublets | expected | Poisson p |
+|---|---|---|---|---|
+| segments 12-18 (pre-specified from T7) | 1 650 | 3 | 10.8 | **0.0057** |
+| segments 10-18 (best of 485 windows) | 2 165 | 5 | 14.4 | 0.0043, scan-corrected **1.0** |
+| whole corpus | 12 956 | 86 | 86 | 1.0 |
+
+Doublet-free segments: 13 of 55 (iid expectation 11.5); Wald-Wolfowitz on the
+zero indicator gives 21 runs against 20.9 +- 2.6, z +0.06 -- the empty segments
+do **not** cluster. The deficit is a stretch of *low* counts, not a run of zeros.
+
+### Verdict, and what it settles
+* **T7 stands** as a corpus-level anomaly (3.7 sigma, two nulls, reproduced
+  externally), and it is **not** a segmentation artefact.
+* **Its carrier is a doublet deficit at segments ~10-18** (3 in 1 650 where 10.8
+  are expected). Because that window was chosen after seeing T7, it is a
+  **candidate mechanism, not a result**: corrected for 485 windows, p = 1.0.
+  What is new is the *localisation*, not a new significance claim.
+* **This reconciles the two upstream positions.** The original "doublet-free
+  void" was right about the object and wrong about the unit: there is a
+  doublet-poor *region*, but the unit is segments, not gaps. njloof's correction
+  ("there are doublets at 2740 / 3140 / 3852") is also right -- the region is
+  poor, not empty. Both descriptions are of one thing, measured here.
+* **A hard constraint follows for any construction.** The printed doublet rate
+  is 0.66 % corpus-wide and ~0.23 % in segments 10-18. A single constant
+  suppression mechanism cannot produce both unless suppression varies by
+  segment. So either the filter's parameter changes inside the book, or runes
+  were deleted there -- and that is now a *named, located* prediction rather
+  than a mood. It also means a global-suppression scorer is misspecified for
+  those segments, which is a concrete reason to score them separately.
+
+### Kill criteria (pre-registered, unmet so far)
+q6 closes as "a session boundary" only if the block clears a scan-corrected bar
+or reproduces in a second, independent statistic at the segment level. It does
+neither yet. q6 closes as "nothing" if a per-segment suppression model fitted to
+all 55 segments explains the deficit with no room for a state change.
