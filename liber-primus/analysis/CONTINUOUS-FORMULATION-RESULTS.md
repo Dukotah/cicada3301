@@ -7866,3 +7866,40 @@ constructions can produce such a rate is untouched here.
 **Reopen trigger:** a transcription that preserves word spaces appears, or a page is re-read with word
 boundaries -- then the same split should be recomputed on true adjacency, and only the within-word cells
 used.
+
+## Lane 190 -- what `mt_rand(0,28)` actually reduces, measured on a real binary
+
+Lane 188 made the standard path checkable; this lane checks the *reduction* labels on the swept PHP
+cells, because a mislabelled cell is a coverage claim that reads true and isn't.
+
+PHP 8.5.4, `MT_RAND_MT19937`, two seeds x 2000 draws: the raw 31-bit `mt_rand()` sequence and the
+`mt_rand(0,28)` sequence from the same seed, compared element by element.
+
+| candidate reduction | agreement over 4000 draws |
+|---|---|
+| `rng = (2r) % 29` where `r` is the 31-bit draw | 49.5 % / 50.8 % |
+| `rng = r % 29` | 3.5 % / 3.4 % (chance) |
+| `rng = (r * 29) >> 31` | 2.9 % / 3.3 % (chance) |
+| **`rng ∈ {(2r) % 29, (2r+1) % 29}`** | **2000/2000 and 2000/2000 = 100.0 %** (chance 6.9 %) |
+
+**Conclusion.** `mt_rand(0, 28)` reduces the **full 32-bit tempered word** modulo 29, not the 31-bit
+draw: `mt_rand()` hands back `y >> 1`, and the reader cannot see the parity bit, which is exactly why
+the match lands on 50 % for each parity and 100 % over the pair. So:
+
+- **`red 2 = y % modv` on the full word is the correct modern-PHP model** — the label on that swept cell
+  was right, and it is now backed by 4000/4000 rather than by the php-src text. There is no fourth
+  reduction, and no rejection sampling in this path.
+- **`red 0 = (y >> 1) % 29` and `red 1 = (y * 29) >> 32` are author idioms**, not reductions PHP itself
+  performs — which is how the kernel's own docstring already described them ("author-level
+  `mt_rand() % 29`"). They stay in the sweep as plausible *author* choices; they should not be quoted
+  as "which PHP version did which".
+- **One real discrepancy found:** `round28/L4/gen28.php_stream(..., 'mod')` computes `g.mt_rand() % 29`,
+  i.e. `(y >> 1) % 29`, which is *not* what PHP does. It affects only L4's `php_mt_mod` / `php_php_mod`
+  cells, which are blocked by the V1 gate anyway, but the panel engine's `mod` generator is now known to
+  model a stream PHP never produced.
+
+**Named limits.** PHP 5.x (the 2013-2014 target) is not installable offline, so its `RAND_RANGE_BADSCALING`
+is confirmed analytically (`floor(29 * r31 / 2^31)`, which differs from our `red 1` only when the
+fractional boundary is crossed, ~7e-9 per draw) rather than against a binary. Reopen trigger: a PHP
+5.4/5.6 binary becomes available -> run this same probe against it and, if `mt_rand(0,28)` differs,
+re-label the era.
