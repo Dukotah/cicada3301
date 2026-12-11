@@ -5107,3 +5107,33 @@ from both ends: the *rate* is pinned by the doublets at 0.19, and at that rate t
 parameter were smaller" -- its parameter is measured, and it is ten times above the readable threshold. The
 only regime in which this construction could be read is a regime the corpus's own repetition count rules
 out.
+
+## Lane 120 (2026-12-11) -- the four-construction verdict on the only 114 candidates this project has
+
+With lane 118's scorer, the last of the four admitted constructions stops being a gap for candidate
+adjudication. All 114 py27 seeds that the stopped 2**32 run flagged -- and that lanes 96/100 killed under
+keyskip -- have now been read under every construction in the census, each against its own null at book
+length:
+
+| construction | instrument | corpus null | best of the 114 | z |
+|---|---|---|---|---|
+| keyskip | drift DP (lanes 95-99) | -4.7535 +- 0.003 (wrong-key band) | -4.7489 | ~+1.5 |
+| V-DELETE | two-offset DP (lane 112) | -3.5914 +- 0.0038 | -3.5772 | **+3.74** |
+| V-SILENT | c11 `_dp` (lane 115) | -4.2963 +- 0.0041 | -4.2889 | **+1.79** |
+| V-TWOLAYER | drift x shift DP (lane 118) | -3.6405 +- 0.0029 | -3.6349 | **+1.94** |
+
+Nothing reaches a z of 5 anywhere. The largest is V-DELETE's +3.74, and 114 draws from a standard normal
+put the expected maximum at +2.6 -- with a sample that was *selected* by a fifth instrument, a mild upward
+tilt is exactly what should be expected rather than a warning.
+
+**What the four rows have in common, and what they do not.** They do not share a key stream: keyskip and
+V-DELETE consume the generator mod 29, V-TWOLAYER mod 29 plus a shift layer, V-SILENT mod **36**. So one seed
+is three different key streams, and a verdict that generated one stream and reported four constructions would
+have been wrong in a way nobody would notice from the numbers. They do share the corpus and the length, and
+each null was measured on the same instrument that produced its score.
+
+**The honest limit, stated once.** These are statements about 114 candidates, not about the corpus. The
+corpus has no key, and no instrument here can speak about it without one. What has changed is that the
+statement "these options are exhausted" no longer carries the caveat "under one of four transition models";
+it now carries the number 4/4, with the fourth's ceiling (0.775 rune accuracy, lane 117) and rate (Q2 = 0.1925
+measured from the doublet count, lane 119) both stated in the same breath.
