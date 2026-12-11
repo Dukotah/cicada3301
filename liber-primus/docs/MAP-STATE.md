@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **101** — bounded 8, established 8, open 17, superseded 5, unverified 63
+claims: **102** — bounded 8, established 9, open 17, superseded 5, unverified 63
 
-experiments: **6**
+experiments: **7**
 
 ## Frontier
 
@@ -184,6 +184,9 @@ Drifted:
 * **K-STAT-15** [established]: The ciphertext monogram is uniform to within 0.06%, and the sampling error of that statement is 0.00057 in IoC x 29 units
   * 13 136 runes: IoC x 29 = 1.00197, bias-corrected 0.99984; Monte-Carlo null (4 000 flat corpora of the same length) 1.00213 +- 0.00057. The estimator is biased upward by (N-1)/n, which is why the null is measured instead of assumed: an analytic guess put the sd at 0.0175, thirty times too loose, and would have turned a decisive bound into a shrug.
   * evidence: `analysis/lane_211_monogram_bound.py`*, `analysis/lane_211_monogram_bound.json`*
+* **K-STAT-16** [established]: Every one of the 55 enciphered pages is individually flat: no page uses a different construction
+  * per-page IoC x 29 against a per-page Monte-Carlo null; worst |z| = 2.13 across 55 tests against an expected maximum near 2.83, and the Bonferroni bar for 55 tests is 5.3. A monoalphabetic page would read near 1.5 (|z| in the hundreds). This kills the 'page X was solved with a weaker cipher' family before any page-specific hypothesis is tried, and it does so without assuming the construction.
+  * evidence: `analysis/lane_212_page_uniformity.py`*, `analysis/lane_212_page_uniformity.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -380,4 +383,8 @@ Drifted:
   * method: convolve the plaintext monogram with the key monogram for three registers (KJV, Mabinogion, the book's own solved pages) and compare the predicted IoC x 29 with the measured corpus; the null is 4 000 multinomial corpora of the same length, because the analytic variance of the statistic is degenerate at an exactly flat distribution
   * result: ciphertext IoC x 29 = 1.00197, bias-corrected 0.99984, against a Monte-Carlo null of 1.00213 +- 0.00057, so a uniform keystream fits at -0.28 sigma. An English keytext predicts 1.0181 (KJV against the book register), 1.0192 (Mabinogion) or 1.0130 (the book against itself), which is +23 to +34 sigma away. A monoalphabetic substitution would inherit the plaintext monogram directly, 1.465-1.840, and is excluded by three orders of magnitude more.
   * artifacts: `analysis/lane_211_monogram_bound.py`, `analysis/lane_211_monogram_bound.json`
+* **EXP-213-PAGE-UNIFORMITY** [negative] Is any single page of LP2 internally inconsistent with the construction the rest uses?
+  * method: per-page IoC x 29 for all 55 enciphered pages of the krisyotam transcription, each against 2 000 multinomial corpora of that page's own length (the estimator is biased upward by (N-1)/n, so the null per page is measured too)
+  * result: worst |z| = 2.13 over 55 pages, while the largest of 55 standard normals sits near 2.83, so nothing exceeds chance. A monoalphabetic page would inherit its plaintext monogram and read IoC x 29 near 1.5, i.e. |z| in the hundreds. No page is anomalous.
+  * artifacts: `analysis/lane_212_page_uniformity.py`, `analysis/lane_212_page_uniformity.json`
 
