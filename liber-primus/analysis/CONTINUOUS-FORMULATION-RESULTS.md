@@ -4568,3 +4568,45 @@ quantified as s ≈ 0.95 against 0.80 elsewhere, explaining both the void and it
 autocorrelation of the gaps is not reproduced by any such profile and is not significant after multiplicity
 correction (scan-corrected p = 1.0)."** That is weaker than "the one structure without an explanation" in the
 audit brief and stronger than "a fluctuation" -- it is a measured parameter.
+
+## Lanes 105-106 (2026-12-11) -- the clock block finished under a powered instrument: five of six families, and both candidates die by the growth rule
+
+Lane 101 did glibc and CPython at n = 1200; this lane adds `drand48`, MT19937 `init_genrand` and SHA-256 of
+the epoch second, with reference gates taken from something that runs here rather than from documentation:
+
+| generator | gate | result |
+|---|---|---|
+| `drand48` (48-bit LCG, glibc) | C program compiled here with gcc, `lrand48()` for 5 seeds x 100 draws | **max abs delta 0** |
+| MT19937 `init_genrand` | documented first output for seed 5489 = 3499211612, plus a scalar transcription over 1400 draws (three twists) on 4 seeds | **0**, and `3499211612` |
+| SHA-256 block expansion | `hashlib` directly | **match** |
+
+One transcription bug was caught by the scalar gate and is worth the sentence: the MT twist cannot be done
+in one vectorised shot because `mt[i+397]` is already updated for i >= 227; the first version read the old
+values and diverged after exactly one draw. The corrected version is sequential in i and matches over three
+twists.
+
+### The block, 1 578 240 whole minutes each, n = 1200 (drift ~40)
+| family | best | null (median ± sd) | z of best | above 5.0 | above 4.0 |
+|---|---|---|---|---|---|
+| glibc `random()` TYPE_3 | −4.5795 (1399046940) | −4.8566 ± 0.0567 | +4.89 | 0 | 40 |
+| CPython `random.seed(int)` | −4.5906 (1381994460) | −4.8547 ± 0.0553 | +4.78 | 0 | 55 |
+| **`drand48`** | **−4.5602 (1350826200)** | −4.8541 ± 0.0568 | **+5.17** | **1** | 26 |
+| MT19937 `init_genrand` | −4.5890 (1358577660) | −4.8542 ± 0.0572 | +4.63 | 0 | 26 |
+| SHA-256(epoch second) | −4.5945 (1373757000) | −4.8542 ± 0.0562 | +4.62 | 0 | 41 |
+
+`java.util.Random` is the only family of lane 62's six still untested at this length: there is no JVM on
+this box, and an unvalidated generator is not a generator. Recorded, not claimed.
+
+### Lane 106 -- both candidates above z = 4.5, adjudicated by the growth rule
+The rule was fixed long before this lane: a true key gains with the amount of ciphertext, a fluctuation
+decays, HIT only if z grows by more than 1.0 per doubling. The null is re-measured at every length with the
+same instrument, since the drift kernel's null is length dependent.
+
+| candidate | n=1200 | n=2400 | n=4800 | n=9600 | verdict |
+|---|---|---|---|---|---|
+| `drand48` 1350826200 | +5.31 | +3.23 | +0.59 | **+0.51** | decays; score falls to the null median (−4.8565 against −4.8690) |
+| MT 1358577660 | +4.62 | +4.00 | +2.17 | **−0.31** | decays below the null |
+
+So the block's single exceedance above 5.0 was a fluctuation, and it was killed by the statistic that was
+built for it rather than by a fresh argument. **Five of six families, every whole minute 2012-2015, at a
+length where the drift leaves the S=16 window: nothing.**
