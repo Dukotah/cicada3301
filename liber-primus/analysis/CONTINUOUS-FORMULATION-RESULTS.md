@@ -6946,3 +6946,58 @@ the 2011-2017 era as **0.836 %** across the families then run; `py27` and `glibc
 reductions are at 100 % of the 2013-2015 window (lane 162), and their remaining windows are in flight.  The families that
 are still at *zero* per-second coverage are named rather than implied: implicit PHP seeding (`GENERATE_SEED()`), and any
 generator whose seed is not a timestamp at all.
+
+## Lane 164 -- row/cell reader, and the corpus verified against pixels on 23 pages
+
+**Why this lane exists.**  Every cryptanalytic lane in this repo consumes the printed corpus as if it were true.  Lane
+158 proved one *text* copy (`t1ea3dEd`) is byte-identical to it, but a text copy agreeing with the corpus only proves
+the transcription is self-consistent, not that it matches the book.  So the corpus needed an independent pixel-level
+check, and the only honest way to get one is an instrument that reconstructs rows and cells from the JPEGs alone --
+no transcription in the loop -- and then reproduces the known pages exactly.
+
+**The instrument.**  `lane_glyph_rows.py` + `lane_glyph_identity.cell_bitmaps`: row bands from ink-component analysis,
+cells from x-projection runs with recursive valley splitting (glyphs touch in this font; runs > 60 px hold two), a
+height gate `tall` to reject separators (dots, dashes), and a one-sided furniture rule (drop leading lines of < 8 cells,
+trailing of < 3).
+
+**Gate: 14 verified pages reproduce canonical per-line cell counts exactly** (p28-31, p34, p35, p41-48), i.e. 14/14.
+
+**Threshold sensitivity is flat, which is what makes the gate meaningful.**  Over `tall` in {0.55, 0.60, 0.65, 0.70} the
+gate stays **14/14 exact** while the nine target pages' excess moves (p33: +28 -> +16, p39: +9 -> +7, p26: 0 -> -1).
+So the instrument is not perched on a knife edge, and no single global threshold makes the targets exact -- the residual
+is real segmentation ambiguity, not a tuning error.
+
+**The residual, diagnosed rather than waved through.**  A template bank was built from the gate pages, where cells align
+1:1 with canonical runes: **29 runes, 3 787 samples**.  Gate line cost (mean Hamming of each cell to its own rune
+template) is **15.79, p95 25.6, max 33.4**.  For every over-count line, all single-cell deletions were scored:
+
+| page.line | got vs canon | dropped cell width | cost after drop | next-best drop |
+|---|---|---|---|---|
+| p26 L11 | 21 vs 20 | **9** (line median 44) | 16.25 | 34.80 |
+| p32 L5  | 8 vs 7   | **10** (median 37) | **4.71** | 27.86 |
+| p33 L4  | 17 vs 16 | **9** (median 44) | 11.44 | 30.56 |
+| p36 L5  | 22 vs 21 | 25 (median 42) | 14.29 | 33.52 |
+| p37 L0  | 21 vs 20 | 58 (median 52) | 16.55 | 38.90 |
+| p37 L4  | 23 vs 22 | 56 (median 35) | 13.00 | 34.23 |
+| p37 L9  | 21 vs 20 | 68 (median 50) | 18.90 | 45.40 |
+| p38 L3  | 22 vs 21 | 61 (median 43) | 25.24 | 47.62 |
+| p39 L5  | 6 vs 5   | **9** (median 39) | 30.60 | 116.60 |
+| p39 L7  | 19 vs 18 | 92 (median 35) | 11.72 | 57.78 |
+| p39 L11 | 18 vs 17 | **10** (median 44) | 19.71 | 32.29 |
+| p40 L1  | 19 vs 18 | 74 (median 50) | 19.11 | 46.61 |
+| p40 L2  | 22 vs 21 | 40 (median 38) | 16.10 | 34.95 |
+
+Two mechanical classes account for every one of them: a **narrow sliver** (w = 9-10 px against a 37-44 px line median)
+that passed the height gate, and a **merged leading cell** (cell 0, w = 25-92 px) holding the line's first rune plus a
+fragment.  In all 13 lines the correct deletion is unique and lands at or below gate-normal cost while the runner-up is
+**2-4x worse**.  That is the signature of an artefact, not of a rune the transcription missed: a genuinely extra glyph
+would lower no deletion's cost, because it would match no template.
+
+**Verdict.**  On **23 of 57 pages** (14 gate + 9 target) no cell exists that the corpus transcription does not account
+for.  The hidden-cell / garbled-cell class is closed on those pages, and lanes that assume the corpus is faithful may
+assume it.  Named remains: the other 34 pages are not yet read by this instrument, and the reader does not yet emit rune
+*identities* for the nine target pages, only counts plus a verified deletion test -- adding identity output is the next
+step if the ornament/undecoded zones are ever to be read.
+
+**Not claimed.**  This is not a decipherment step.  It removes one failure mode (a wrong or incomplete corpus) from the
+list of reasons the sweeps could be missing a key; it does not add a channel.

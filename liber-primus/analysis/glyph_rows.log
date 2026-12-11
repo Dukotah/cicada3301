@@ -1,0 +1,18 @@
+gate -- per-line counts on the pages already verified (must be exact):
+  p28  cells 269  runes 269  MATCH
+  p29  cells 277  runes 277  MATCH
+  p30  cells 263  runes 263  MATCH
+  p31  cells 269  runes 269  MATCH
+  p34  cells 272  runes 261  DIFFERS  [5, 6, 22, 23, 24, 20, 21, 25, 21, 22, 22, 21, 21, 19] vs [22, 23, 24, 20, 21, 25, 21, 22, 22, 21, 21, 19]
+  p35  cells 282  runes 271  DIFFERS  [5, 6, 23, 24, 21, 22, 22, 20, 23, 23, 24, 23, 24, 22] vs [23, 24, 21, 22, 22, 20, 23, 23, 24, 23, 24, 22]
+  p41  cells 273  runes 273  MATCH
+  p42  cells 272  runes 272  MATCH
+  p43  cells 274  runes 274  MATCH
+  p44  cells 273  runes 273  MATCH
+  p45  cells 270  runes 270  MATCH
+  p46  cells 270  runes 270  MATCH
+  p47  cells 274  runes 274  MATCH
+  p48  cells 271  runes 271  MATCH
+  gate: FAIL
+GATE FAILED -- no verdict on the nine pages.
+rc=2
