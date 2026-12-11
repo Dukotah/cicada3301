@@ -7565,3 +7565,36 @@ was periodicity.  That is a new, concrete, bounded attack that this channel crea
 rune stream -- the red cells are the same runes, and the ink threshold catches red as ink (luminance ~60) -- but it means
 no lane here has ever tested any colour-dependent hypothesis, and until this lane the repo would have said the book was
 grey if asked.
+
+**Addendum to lanes 179-182 -- the rubricated lines are not clear-text headings (lane 183).**
+
+Rubrication marks a heading, and a heading is the most guessable text in a book, so the rubricated lines are where a
+crib has the best chance.  Tested: the 15 rubricated lines against 24 titles built from the book's own headings
+(A KOAN, AN END, SOME WISDOM, A WARNING, WELCOME PILGRIM, THE LOSS OF DIVINITY, THE PRIMES ARE SACRED, DO FOUR
+UNREASONABLE THINGS, BELIEVE NOTHING FROM THIS BOOK, ...), each title tested in clear, under all 29 Caesar shifts,
+under Atbash, and under the AN END totient keystream both ways -- 34 forms per title -- and by *containment* at every
+offset, since a rubric may share a line with body text.
+
+| quantity | value |
+|---|---|
+| rubricated lines tested | **15** |
+| title/mechanism forms tested per line | 24 x 34 |
+| hits | **0** |
+| control (title planted at the start of a real rubricated line) | **found at offset 0, in clear** |
+| null (200 random titles of the same lengths) | **0** false hits |
+
+**Verdict: the headings are enciphered too.**  No known title fits any rubricated line under any solved mechanism, so
+the "headings might be printed in clear" shortcut -- which would have been a break, since a heading gives a known-plaintext
+anchor at a known position -- does not exist.  That is a negative, but it is the useful kind: it removes an easier world
+before anyone spends a day in it, and it costs 15 lines x 24 titles.
+
+**What the colour channel did and did not give.**  It gave a real property of the book that every lane here had destroyed
+by construction (grey reads), a careful attribution to the original release rather than to a transcriber, a measured
+description of the marking (line-level rubrication, 15 of 364 lines, 323 red cells), a null on reading the red runes as
+text, and this negative on titles.  It gave no plaintext.  The one hypothesis it leaves alive is the harder one: a title
+crib dragged under a *streaming* key, which needs the key generator rather than the crib.
+
+**Data note worth carrying.**  `original-onion7/01.jpg`, `02.jpg` and `05.jpg` in the public repository are **14-byte
+LFS stubs**, not images: the solved-page originals cannot be fetched from that path, which is why the rubrication could
+not be confirmed against a page whose heading is known.  A page whose heading is known AND whose original image is
+fetchable would settle the title reading in one comparison.
