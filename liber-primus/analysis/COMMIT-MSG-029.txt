@@ -1,0 +1,13 @@
+analysis/lane_314_merge_model.py: the merged-glyph reading decoded, with its own price.
+analysis/rec_314.py: records EXP-314, K-COR-61.
+
+The deficit has two readings and only one had ever been decoded. The merge reading - the
+transcriber wrote a doubled glyph once, so the rune is lost and the stream moved past it - now
+has a decoder: plaintext from c(i), stream advanced by two, branch charged log(0.775/29).
+
+Its own round trip is the finding. The AN END plaintext, enciphered and merged twice in 85 runes,
+comes back recognisable and yet shifted by a rune at the merge, scoring 0.229 against the kept
+runes where the re-draw model scores 0.976 on its equivalent test. A merge leaves no trace to be
+found by, so a merge-based attack cannot be certified from the transcription - only the page
+images can settle K-OPEN-14, which is what that claim said before this lane and says more firmly
+now. On the corpus the merge decoder finds nothing beyond the already-solved AN END page.

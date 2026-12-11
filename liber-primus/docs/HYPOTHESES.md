@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 22 |
 | ПРОВЕРЕНО | 83 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 54 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 55 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 106 |
-| **всего записей** | **307** |
+| экспериментов всего | 107 |
+| **всего записей** | **309** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -150,6 +150,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-51` | The unsolved pages are not autokeyed from their own plaintext at any fixed lag from 1 to 30, with a zero seed or a seed from the preceding readable page, under either sign of the shift. | EXP-296-AUTOKEY, with a control that recovers the koan page rune for rune from its own autokeyed ciphertext at lags 7, 13 and 23 (-2.6544), so the decoder and the test are known good. The best of the sixty unsolved pages reaches -4.575, which is page 14 - a page whose cipher is known not to be autokey - and no page co… | `lane_296_autokey.py` |
 | `K-COR-56` | With the repair modelled as a second draw that consumes an extra step of the stream, neither the AN END totient stream nor the prime stream decrypts any unsolved page; the decoder is exact, so this i… | The control is a full round trip: the AN END plaintext re-enciphered by the totient stream and repaired at q = 0.775 is recovered at 0.976 overlap (-2.7939 against -2.8026 for the clean page), where the same code on a shuffled plaintext gives 0.035 (EXP-302-TWO-DRAWS). On the corpus only the already-solved page 72 car… | `lane_302_two_draws.py` |
 | `K-COR-60` | The eight authenticated author timestamps, as MT19937, SHA-256 or drand48 keystreams, decrypt no page even with the repair modelled as a second draw; the whole clock space is still open. | Twenty-four family-and-seed combinations, all 58 unsolved pages, the two-draw decoder validated at 0.982 overlap on its own control: no page yields an adjacent pair of dictionary words, and the best score is -2.7163 (EXP-313-CLOCK-TWO-DRAWS). Bounded, and deliberately so: the map's sweeps cover millions of seconds of… | `lane_313_clock_two_draws.py` |
+| `K-COR-61` | The merged-glyph reading of the repeat deficit, decoded with its own price and the book's own streams, decrypts nothing beyond the already-solved AN END page, and it cannot be certified from the tran… | EXP-314-MERGE-MODEL. Round trip: the AN END plaintext enciphered with the totient stream and merged at q = 0.775 (two merges in 85 runes) comes back recognisable but shifted at the merge, and scores 0.229 against the kept runes where the re-draw model scores 0.976 on its own round trip. On the corpus only page 72 carr… | `lane_314_merge_model.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -357,6 +358,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-311-COLUMN-REPAIR` | Does the estimator that works on unrepaired pages, followed by a repair-aware decode, decrypt anything - the combination nobody ran? | negative | `` |
 | `EXP-312-EM-EXACT` | Does a correct log-sum-exp EM, with true posteriors, search the repair model? | negative | `` |
 | `EXP-313-CLOCK-TWO-DRAWS` | Do the clock-family keystreams of the eight authenticated timestamps decrypt a page once the decoder allows the repair to cost a stream step - the ca… | negative | `` |
+| `EXP-314-MERGE-MODEL` | Does the other reading of the repeat deficit - a merged doubled glyph, which costs the stream a step and loses the plaintext there - decrypt any page… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
