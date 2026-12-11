@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **179** — bounded 48, established 71, open 19, superseded 37, unverified 4
+claims: **180** — bounded 49, established 71, open 19, superseded 37, unverified 4
 
-experiments: **73**
+experiments: **74**
 
 ## Frontier
 
@@ -63,6 +63,8 @@ Drifted:
   * Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from the start of each expansion with every start offset, so a page that starts at a translation of the digits (a fixed skip plus per-page shift), or a two-layer construction, is not excluded.
 * **K-COR-39** — bounded negative: LP2 is not enciphered with the complete AN END generator - c = p + (q_s - 1) mod 29 with a plaintext F written literally and consuming no prime - from any start in the first 20000 primes.
   * The escape-aware DP of EXP-274-ESCAPE-SWEEP recovers a planted escaped page at -2.7438 and the real AN END page at -2.7712 (EXP-273-ESCAPE-CTRL), while all six unsolved files stay at or below -4.51. Reopen if the start is derived per page rather than taken from the prime list (for example from the page's own numbers or the 256-byte payload), if the generator is a second layer under another cipher, or if the stream is not the primes but another sequence carried with the same escape convention.
+* **K-COR-44** — bounded negative: The unsolved pages are not enciphered with a repeating key taken from the book's own short objects: not the AN END hash (128 hex digits, as values 0-15 or as 64 byte values mod 29), not the 25 cells of the 3301 grid, not its 11 distinct residues, not the 25 cells of the 1033 grid - at any rotation, either sign.
+  * This is the in-book half of the pad question, run with the sweep validated in EXP-265-PLANTED-PRIME and EXP-268-PAYLOADROT, where a planted short key is recovered exactly. Every page stays at or below -4.62 while English is -2.74. Bounded, not absolute: a key of one of these objects that is consumed with skips, stretched to one value per word, or combined with a second layer is not excluded, and neither is the same object read in a different representation (base 60, the digit sums, or the grid's 13 values as positions rather than residues).
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -605,7 +607,7 @@ Drifted:
   * evidence: `analysis/lane_279_dvm_rune.py`*
 * **K-OPEN-07** [open]: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
   * purpose never established; not covered by any negative we hold · pointer/value schemes against those two tables
-  * evidence: `analysis/lane_276_magic_square.py`*
+  * evidence: `analysis/lane_276_magic_square.py`*, `analysis/lane_280_book_keys.py`*
 * **K-OPEN-08** [open]: A second layer (two-layer construction)
   * upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone · implement C13
 * **K-OPEN-09** [open]: Recovering the solved pages' skip structure
@@ -791,6 +793,9 @@ Drifted:
 * **K-COR-40** [established]: No unsolved LP2 page uses an F-escape construction: the ciphertext rune frequencies are flat, with F at 3.55 % of 9354 runes against 3.44 % for the other runes, where any escape construction would put F at about 5.9 %.
   * This is the one test of the AN END family that needs no key and no start position, because the escape writes the plaintext rune through unchanged and therefore shows up in the unigram distribution alone. The positive control is the AN END page itself, 5 F in 85 runes = 5.88 %, exactly the predicted 5.9 %. The unsolved corpus shows 332 F where 548 are predicted. Consequence: the escape branch is not in play on those pages, so the negatives of EXP-264-PRIMESTREAM-LP2 and EXP-274-ESCAPE-SWEEP do not need to be re-run for escape variants of other streams, and any future port of the totient cipher…
   * evidence: `analysis/lane_275_escape_fingerprint.py`*
+* **K-COR-44** [bounded]: The unsolved pages are not enciphered with a repeating key taken from the book's own short objects: not the AN END hash (128 hex digits, as values 0-15 or as 64 byte values mod 29), not the 25 cells of the 3301 grid, not its 11 distinct residues, not the 25 cells of the 1033 grid - at any rotation, either sign.
+  * This is the in-book half of the pad question, run with the sweep validated in EXP-265-PLANTED-PRIME and EXP-268-PAYLOADROT, where a planted short key is recovered exactly. Every page stays at or below -4.62 while English is -2.74. Bounded, not absolute: a key of one of these objects that is consumed with skips, stretched to one value per word, or combined with a second layer is not excluded, and neither is the same object read in a different representation (base 60, the digit sums, or the grid's 13 values as positions rather than residues).
+  * evidence: `analysis/lane_280_book_keys.py`*
 
 ### corpus
 
@@ -1086,6 +1091,10 @@ Drifted:
   * method: Page 57 has 12 lines with known rune counts; segment line 1 of its image (58.jpg) into glyphs, note that segments 1 and 17 are merged pairs, and compare normalised bitmaps: the disputed glyph against the three ᛞ glyphs of the same line, those three against each other, and two same-rune controls (ᚣ, ᛋ) as the level that identical runes reach (analysis/lane_279_dvm_rune.py).
   * result: The three ᛞ glyphs agree with each other at 0.98, 0.98 and 1.00, and the controls ᚣ/ᚣ and ᛋ/ᛋ reach 1.00 and 0.982, so identical runes score at least 0.98. The disputed glyph scores 0.730, 0.744 and 0.744 against the three ᛞ, i.e. far below that band, and it has many exact twins elsewhere on the page (0.998, 0.998, 0.99, 0.99, 0.982). It is not a D. The master's M stands and there is no transcription error at that position.
   * artifacts: `analysis/lane_279_dvm_rune.py`
+* **EXP-280-BOOKKEYS** [negative] Is the pad for the unsolved pages one of the book's own short objects: the AN END hash, or either 5x5 grid?
+  * method: Apply each object cyclically as a period-L key at all L rotations and both signs, decode the six unsolved files and score with the validated English rune-bigram table: the 128 hash hex digits as values 0-15, the same digits as 64 byte values mod 29, the 25 cells of the 3301 grid mod 29, its 11 distinct residues, and the 25 cells of the 1033 grid (analysis/lane_280_book_keys.py). Control: English enciphered with the hash key at rotation 37.
+  * result: The control returns rotation 37 at -2.7406, identical to the planted text's own score. No page comes near: best scores -5.043 (p15-22), -4.993 (p23-26), -4.988 (p27-32), -5.032 (p33-39), -5.076 (p40-53), -4.619 (p54-55). The book's own short objects are not the pad, at any rotation and in either sign.
+  * artifacts: `analysis/lane_280_book_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
