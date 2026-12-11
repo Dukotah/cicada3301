@@ -7623,3 +7623,35 @@ vocabulary, at a known position, in a book whose body text gives no anchor at al
 clear, Caesar, Atbash and the totient stream: 0 hits, so they are enciphered by something else.  What the confirmed
 meaning buys is a *constraint*, not a decode: a title crib dragged under a streaming key, with the title vocabulary
 limiting the candidates -- which needs the key generator, not the crib.
+
+## Lane 184 -- no line of LP2 repeats, and no two headings coincide
+
+The confirmed rubrication creates a test that needs no scorer and no key: if the keystream restarts at each page start --
+a natural authoring pattern (seed per page) -- then two pages carrying the same heading print the *same* ciphertext runes
+for it.  And more generally, a position-independent cipher component (Caesar, Atbash) would preserve any repeated
+plaintext line as a repeated ciphertext line.
+
+**Measured over all 599 LP2 lines of 8 runes or more:**
+
+| test | result |
+|---|---|
+| exact duplicate lines | **0 groups** |
+| duplicates up to a constant shift (same length, constant difference) | **0 pairs** |
+| rubricated lines | 15, lengths **4, 9, 14, 17, 18, 18, 19, 19, 20, 20, 20, 20, 21, 22, 24** |
+| rubricated pairs of equal length (the only comparable ones) | **8**, of which coinciding up to a shift: **0** |
+| control: the solved KOAN plaintext, same detector | **1 exact duplicate group found** (a repeated line of 27 runes) |
+
+**What it says, and its power.**  No line of the unsolved book repeats, even up to a constant shift -- so no page in LP2 is
+a repeated line under a position-independent cipher, and no two of the comparable rubricated lines carry the same title
+under a page-restarting stream.  The detector is shown able to find repeats (it finds one in the solved plaintext), so
+this is not an instrument that cannot see.
+
+Its power is limited in one specific way, and that is the honest caveat: the rubricated lines have **15 distinct lengths**,
+so only **8** of the 105 pairs are even comparable.  The negative therefore establishes "no two *comparable* headings
+coincide", not "all headings are distinct".  Under a coincidence the probability of a false match is 29^-18 or smaller,
+so the 8 comparisons are exact rather than statistical.
+
+**Why it was worth running.**  It closes a shortcut in the new heading channel: if titles repeated across pages, a page's
+heading would be a known plaintext at a known position under the page's own key, which would be a decisive crib.  They do
+not repeat, so the heading channel must be attacked with the key genenerator, exactly as lane 183 concluded from the other
+direction.
