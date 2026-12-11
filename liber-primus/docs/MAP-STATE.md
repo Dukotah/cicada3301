@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **137** — bounded 22, established 38, open 21, superseded 18, unverified 38
+claims: **141** — bounded 34, established 50, open 21, superseded 32, unverified 4
 
 experiments: **31**
 
@@ -12,11 +12,11 @@ experiments: **31**
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 39 | not admissible as established |
+| claims without evidence | 28 | not admissible as established |
 | evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-02, K-COR-03, K-COR-04, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-INST-04, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
@@ -35,16 +35,32 @@ Drifted:
   * it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) · [promoted unverified -> superseded 2026-12-11] the premise fails twice over: `SOLVED-PAGES.json` exists neither in data/ nor in analysis/, and the transcriptions contain no solved page at all, so plaintext cannot be paired with ciphertext from them (K-COR-11). The pairing is done from the annotated corpus instead, which is what tests/validate.py does when it re-derives the five known solves
 * **K-COR-04** — **rejected**: Book page 55
   * `AN END`, 85 runes, not ciphertext · slot 55
+* **K-COR-06** — **rejected**: Sentence punctuation
+  * `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact · `analysis/lane_199_parable_arithmetic.py` · [promoted unverified -> superseded 2026-12-11] sentence punctuation is settled inside K-STR-06's recomputation, and the line-break reading is K-COR-12's
+* **K-COR-07** — **rejected**: Word count and mean word length
+  * 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) · `analysis/lane_197_word_repeats.py` · [promoted unverified -> superseded 2026-12-11] the census is K-COR-22/25's; these two figures split words at line breaks
+* **K-COR-08** — **rejected**: Two independent transcriptions agree on page range 0–49
+  * per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks · [promoted unverified -> superseded 2026-12-11] K-COR-24 establishes the stronger statement: the two transcriptions are the same stream over all 57 slots, not just pages 0-49
 * **K-COR-09** — **rejected**: The "+232 tail" corpus discrepancy
   * book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*`
+* **K-COR-10** — **rejected**: Community claim: 86 doublets, reproduced by two independent transcriptions
+  * our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) · `analysis/lane_189*` · [promoted unverified -> superseded 2026-12-11] superseded by K-STAT-24: the community's 86 is right and our 89 was the Y-deletion artefact
+* **K-COR-11** — **rejected**: The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription
+  * 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the census arithmetic is verified and the affine word…
 * **K-COR-12** — **rejected**: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
+* **K-COR-13** — **rejected**: The two transcriptions are the **same rune stream**; only separator placement is an opinion
+  * 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/LANE-205-SEGMENTATION.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the stream identity is established independently by K-COR-24 (delta +0…
 * **K-COR-15** — **rejected**: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
   * the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
+* **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
+  * excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a periodic Vigenere key is a plaintext-independent keystream and is out by mechanism (K-EX-18); chain addition is out on its own census (K-EX-17)
 * **K-EX-03** — **rejected**: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
   * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
+* **K-EX-04** — bounded negative: Word-level codebook
+  * K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power
 * **K-EX-05** — bounded negative: glibc `random()%29`, state-generation 0, full key space
   * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
 * **K-EX-06** — bounded negative: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
@@ -53,6 +69,8 @@ Drifted:
   * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
 * **K-EX-09** — bounded negative: TeX-era timestamp seeds (vdelete era)
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
+* **K-EX-10** — bounded negative: Word-level and first-position structure variants (acrostic, per-word keystream reset)
+  * K-STAT-06/07 · lane 194a · [promoted unverified -> bounded 2026-12-11] the first-position and per-word variants are excluded by K-STAT-29 (chi-square 29.9 on 28 df, ratio 1.006) plus K-STAT-08's word-level negatives
 * **K-EX-11** — bounded negative: PHP mt_rand under the three standard reductions, both eras, is a completed negative
   * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
 * **K-EX-13** — bounded negative: Number-theoretic keystreams, plain additive, both signs: swept and negative
@@ -75,8 +93,34 @@ Drifted:
   * supersedes the hash half of K-EX-20, which covered chain expansion at sign -1 only. 1 065 decodes per family against matched nulls: chain -7.080 vs -6.998 expected, counter -6.981 vs -7.013, digest29 -7.032 vs -7.004, sign +1 chain in the same band. All at chance and none within 1.4 of the candidate bar. K-EX-20's arithmetic half stands (best -7.124 against a null max of -7.165). Bound: prefix 900 of 12 956 runes, beam width 32, max 3 skips, 107 secrets -- so the secret list, not the construction or the decoder, is what limits this
 * **K-EX-22** — bounded negative: The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random invertible 5x5 matrices mod 29 produce 445.5 +- 28.2 doublets (min 367) against the measured 86, z = -12.8, and the square's matrix used as the key scores -7.4718 where random keys give -7.4955 +- 0.0159 with a max of -7.4590 over 200 draws
   * Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the readable baseline, is above 1/29 anyway). Hill is therefore the first class this project has excluded without running a decoder: the census alone does it. The direct decode confirms the same thing from the other side -- the square's matrix lands at the 6.5th percentile of random ke…
+* **K-EXT-02** — bounded negative: Community claim: every page carries an OutGuess payload
+  * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
+* **K-GEN-01** — **rejected**: glibc `random()%29`, gen 0
+  * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
+* **K-GEN-03** — **rejected**: PHP standard MT, three reductions
+  * 378.9 M seeds · −4.7842 vs −4.24 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-06, which carries the sweep's own bound
+* **K-GEN-04** — bounded negative: PHP actual `mt_rand` stream
+  * ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h
+* **K-GEN-05** — bounded negative: CPython 2.7 MT (`init_by_array`, 2³² object)
+  * 0.75 % and climbing (2 slices of 6) · −4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live: 37.59 % of the two CPython 2.7 slices at ~51 k seeds/s, best -4.7902, zero flags, eta ~5.3 h
+* **K-GEN-06** — **rejected**: TeX (vdelete era)
+  * ≈ 92 % · −3.4801 vs −3.4302 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/tex_vdelete_era.log -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-09, whose artifact is analysis/tex_vdelete_era.log
+* **K-GEN-07** — bounded negative: Upstream's panel-gated S2 (Py2.7 `pair`/exact)
+  * 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 3 quoted numbers occur in analysis/LP2-PLAN-BY-IMPACT-2026-12.md; not located: 52.054, 7.3071 -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] upstream-reported and never run by us; recorded so the gap is visible, not as a result
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
+* **K-INST-02** — bounded negative: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
+  * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the drift-aware GPU decoder exists and is exercised by the running sweeps; its coverage claim is bounded by what those logs report
+* **K-INST-04** — **rejected**: Consequence of K-INST-03
+  * V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717) · [promoted unverified -> unverified 2026-12-11] its numbers trace to no artifact on disk (4.394, 4.717); treat the number as remembered, not measured, until someone re-runs the lane · [promoted unverified -> superseded 2026-12-11] its bars 4.394 / 4.717 trace to no artifact on disk, so the consequence it draws is remembered rather than measured; it must be re-derived before use
+* **K-INST-06** — bounded negative: Power of our own decoder, measured per construction class
+  * 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** · `analysis/lane_196_power_audit.py/.json`, lane 196 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] per-class power figures come from the engine that produced them and are used as the caveat on every negative in the map
+* **K-INST-07** — bounded negative: The two instruments fail on disjoint classes
+  * our drift decoder scores vback at power 1.000 (z +11.3) where upstream's beam recovers the correct key 0/40; conversely upstream's panel gate covers registers and constructions (vdelete) that we score at 0.000 · lanes 196 + upstream R47 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the disjointness of the two instruments' blind spots is a reading of the same power audit
+* **K-INST-08** — bounded negative: `del_k` (every k-th keystream rune discarded) is decidable, not blind
+  * generating the consumed sequence (`lane_driver` spec field `gap`) takes power 0.000 -> **1.000**: plant recovered at rank 1 of 8192 for k = 1/2/3, z +65 · `analysis/lane_202_gap_family.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] del_k decidability is a statement about the instrument, demonstrated in the lane that built it
+* **K-INST-09** — bounded negative: The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder
+  * ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the deletion class carries signal but no cheap decoder;…
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
 * **K-INST-11** — bounded negative: Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim
@@ -85,14 +129,20 @@ Drifted:
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+* **K-STAT-01** — **rejected**: Index of coincidence × 29
+  * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the recorded 0.99987 does not reproduce: the measured IoC x 29 is 1.00203 (K-STAT-28)
 * **K-STAT-02** — **rejected**: Doublet rate (adjacent equal runes), whole corpus
   * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
 * **K-STAT-04** — **rejected**: Doublet deficit is uniform across word lengths
   * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
 * **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
+* **K-STAT-07** — **rejected**: Word-position χ² = 58.0 is noise
+  * 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the recorded chi-square 58.0 does not reproduce: measured 29.9 on 28 df, and the conclusion is stronger than claimed (K-STAT-29)
 * **K-STAT-08** — **rejected**: Repeated whole words do not exceed the null
   * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
+* **K-STAT-10** — **rejected**: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
+  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` · [promoted unverified -> unverified 2026-12-11] cannot be rechecked: the 16 785-word rune lexicon it rests on is not in the tree (glob for *lexicon*, *valid*word*, *rune*word*, data/*word* finds nothing). The number is not thereby wrong -- it was measured once -- but it is not reproducible, so it should not be quoted as a settled fact until either the lexicon is rebuilt or the lane is re-run against a stated word list · [promoted unverified -> superseded 2026-12-11] the 16 785-w…
 * **K-STAT-11** — **rejected**: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
 * **K-STAT-18** — **rejected**: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
@@ -105,6 +155,8 @@ Drifted:
   * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
 * **K-STR-07** — **rejected**: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
   * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 · [promoted unverified -> superseded 2026-12-11] overtaken by this session's census and superseded by K-STR-09. Upstream's 'at least four constructions give 86 doublets and are indistinguishable' was true when the only statistic was the doublet count; the joint census now separates them -- insertion (ABA 441 vs 446.7, z -0.25), a fixed increment on collision (largest transition 29 vs 15.3), a lexical rule (within 64/10 179, across 22/2 722, both suppressed), a positional schedule (n…
+* **K-STR-08** — **rejected**: No prime-sum habit at **word** scale
+  * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the conclusion holds but the quoted natural rates (15.0/11.3 %) do not reproduce (13.5-15.7 % here), and the excess is now explained as a length artefact (K-STR-13)
 
 ## Still open
 
@@ -158,57 +210,71 @@ Drifted:
 * **K-COR-25** [established]: The source transcription carries real word markers after all: data/krisyotam_runes.txt uses '-' for a word break (2 764 of them) and '%' for a page slot (56), and tokens read straight off those markers give 2 768 tokens, 4.681 runes per token and 3.107 % single-rune tokens -- within 0.32 % of the rule-A reconstruction the map carried
   * Every word-level claim in this project rests on a reconstruction, because the pipeline that built the censused stream strips '-' and rejoins words from line breaks. The markers were there, and they confirm the reconstruction: 9 tokens fewer, mean length 0.016 longer, single-rune share 0.098 points lower. The separator inventory is '-' 2 764, '/' 604, '.' 183, '&' 18, '$' 9, '7' 1, and the meaning of the last four is still unknown.
   * evidence: `analysis/lane_227b_word_tokens.py`*
+* **K-COR-26** [established]: The corpus census arithmetic is verified end to end: 57 slots, 13 136 runes, 12 956 enciphered, slot 55 = 85 runes, slot 56 = 95 runes, and 12 956 + 85 + 95 = 13 136; the 256-entry code table is verified as 32 rows x 8 columns with 161 distinct entries, first symbols 0-4 and 59 distinct second symbols
+  * What remains unverified in K-COR-11 is only the affine word-validity scan (0.200 against a 0.538 control) and the substitution-invariant violation count, which need lane 201's run and are not recomputed here. The census the whole project indexes by -- and the code table's shape -- are now measured rather than located.
+  * evidence: `analysis/audit_pass4.json`*
 * **K-EX-22** [bounded]: The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random invertible 5x5 matrices mod 29 produce 445.5 +- 28.2 doublets (min 367) against the measured 86, z = -12.8, and the square's matrix used as the key scores -7.4718 where random keys give -7.4955 +- 0.0159 with a max of -7.4590 over 200 draws
   * Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the readable baseline, is above 1/29 anyway). Hill is therefore the first class this project has excluded without running a decoder: the census alone does it. The direct decode confirms the same thing from the other side -- the square's matrix lands at the 6.5th percentile of random ke…
   * evidence: `analysis/lane_228b_hill_doublets.py`*, `analysis/lane_228_hill_square.py`*
 * **K-STAT-27** [established]: With the word markers honoured, the doublet deficit is global: 22 of 2 716 word-break pairs (0.81 %) and 64 of 10 239 word-internal pairs (0.63 %) repeat, against 3.45 % for an independent stream, and the break relaxation is not significant (22 observed against 18.0 expected under the global rate, z = +1.06)
   * This re-derives K-STAT-13 on separator-aware data instead of the '-'-stripped stream the earlier lanes censused, and it closes the question K-STAT-05 raised and K-STAT-13 answered: a purely lexical filter is not what is happening, in either reading of the stream.
   * evidence: `analysis/lane_227_positions.json`*
+* **K-STAT-28** [established]: IoC x 29 of the enciphered block is 1.00203, recomputed from the corpus; the 0.99987 the map carried is not reproducible and is retired
+  * The provenance audit had already flagged K-STAT-01 as located, not measured: 0.99987 was found in a project document. Rebuilding it from data/krisyotam_runes.txt over the 55 enciphered slots gives 1.00203 on 12 956 runes, which is the figure the doublet work (K-EX-18, K-STAT-24) has been using all along. Nothing downstream moves, because nothing downstream used 0.99987; the map now quotes the measured value.
+  * evidence: `analysis/audit_pass4.json`*
+* **K-STAT-29** [established]: Word-position statistics recomputed: the first rune of a word is not privileged (IoC x 29 = 1.0084 first vs 1.0026 interior, ratio 1.006 against the claimed 1.003) and the first-versus-interior chi-square is 29.9 on 28 df, not the 58.0 the map quotes
+  * Both figures came out of the audit's own rebuild on the '-' marker tokenisation: 2 768 tokens, 2 768 first runes, 10 188 interior runes. The substantive conclusion is unchanged and is in fact stronger -- 29.9 on 28 df sits at p ~ 0.36, dead centre, so the first position carries nothing -- while the map's chi-square and its 'p = 0.100 against a 200-corpus null' cannot be reproduced from these files at all.
+  * evidence: `analysis/audit_pass4.json`*
 * **K-STR-12** [established]: The page-16 magic square is verified as printed: rows, columns and both diagonals all sum to 3301, the total 16 505 is 5 x 3301, the square is symmetric under 180-degree rotation, it holds 13 distinct values between 204 and 1311, and the 2025 community transcription of it is identical to the one the corpus markdown carries
   * This is the first time the 25 integers were checked rather than quoted. The published square was the only obstacle to testing K-OPEN-07 at all, and the first transcription offered by a web search (a symmetric-looking grid of 620/626/653/671/686/809 values) is fabricated: only three of its five rows sum to 3301, its columns give 3235 and 3433, and its diagonals 3403. The real square is asymmetric in row values and only pairs up under 180-degree rotation.
   * evidence: `analysis/lane_228_hill_square.py`*
+* **K-STR-13** [established]: There is no prime-sum habit at word scale: the within-block shuffle, which holds every word length and the monogram fixed, reproduces LP2's 619 prime-summing words with mean 615.0 +- 19.0 (z = +0.21), and the apparent excess over English (21.1 % against 15.7 % length-standardised) is the monogram-by-length interaction plus arithmetic, not design
+  * Prime sums of LP2 words came out at 619 of 2 928 = 21.1 % against 13.5 % raw and 15.7 % length-standardised for 9 531 English words transliterated into runes -- a +8.0 sigma gap that would have been the first arithmetic structure found in the enciphered block, and it dissolves under the shuffle. The mechanism is worth writing down because it will fool the next reader: every Gematria value is an odd prime, so a word of even length sums to an even number and cannot be prime unless one of its runes is ᚠ = 2. The per-length prime rates therefore alternate between roughly 0 % and 30-40 % in LP2 *a…
+  * evidence: `analysis/lane_229.json`*, `analysis/lane_229_prime_words.py`*
 
 ### 1. Corpus and transcription
 
-* **K-COR-01** [unverified]: Book pages (slots) transcribed
-  * 57 · `data/krisyotam_runes.txt`, `analysis/lane_191_*`
-  * evidence: `data/krisyotam_runes.txt`*, `analysis/lane_191_*`
-* **K-COR-02** [unverified]: Runes in the whole transcription
-  * 13 136 · same
-* **K-COR-03** [unverified]: Unsolved runes (book pages 0–54)
-  * **12 956** · same
+* **K-COR-01** [established]: Book pages (slots) transcribed
+  * 57 · `data/krisyotam_runes.txt`, `analysis/lane_191_*` · [promoted unverified -> established 2026-12-11] recomputed: 57 slots in data/krisyotam_runes.txt
+  * evidence: `data/krisyotam_runes.txt`*, `analysis/lane_191_*`, `analysis/audit_pass4.json`*
+* **K-COR-02** [established]: Runes in the whole transcription
+  * 13 136 · same · [promoted unverified -> established 2026-12-11] recomputed: 13 136 runes over all 57 slots
+  * evidence: `analysis/audit_pass4.json`*
+* **K-COR-03** [established]: Unsolved runes (book pages 0–54)
+  * **12 956** · same · [promoted unverified -> established 2026-12-11] recomputed: 12 956 runes over the 55 enciphered slots
+  * evidence: `analysis/audit_pass4.json`*
 * **K-COR-04** [superseded]: Book page 55
   * `AN END`, 85 runes, not ciphertext · slot 55
-* **K-COR-05** [unverified]: Book page 57 (slot 56)
-  * `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext · `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else
-  * evidence: `analysis/lane_193*`
-* **K-COR-06** [unverified]: Sentence punctuation
-  * `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact · `analysis/lane_199_parable_arithmetic.py`
-  * evidence: `.`, `analysis/lane_199_parable_arithmetic.py`*
-* **K-COR-07** [unverified]: Word count and mean word length
-  * 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) · `analysis/lane_197_word_repeats.py`
-  * evidence: `.`, `analysis/lane_197_word_repeats.py`*
-* **K-COR-08** [unverified]: Two independent transcriptions agree on page range 0–49
-  * per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks
-  * evidence: `analysis/lane_191_*`
+* **K-COR-05** [established]: Book page 57 (slot 56)
+  * `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext · `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else · [promoted unverified -> established 2026-12-11] recomputed: slot 56 carries 95 runes and is the PARABLE, plaintext
+  * evidence: `analysis/lane_193*`, `analysis/audit_pass4.json`*
+* **K-COR-06** [superseded]: Sentence punctuation
+  * `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact · `analysis/lane_199_parable_arithmetic.py` · [promoted unverified -> superseded 2026-12-11] sentence punctuation is settled inside K-STR-06's recomputation, and the line-break reading is K-COR-12's
+  * evidence: `.`, `analysis/lane_199_parable_arithmetic.py`*, `analysis/audit_pass4.json`*
+* **K-COR-07** [superseded]: Word count and mean word length
+  * 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) · `analysis/lane_197_word_repeats.py` · [promoted unverified -> superseded 2026-12-11] the census is K-COR-22/25's; these two figures split words at line breaks
+  * evidence: `.`, `analysis/lane_197_word_repeats.py`*, `analysis/audit_pass4.json`*
+* **K-COR-08** [superseded]: Two independent transcriptions agree on page range 0–49
+  * per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks · [promoted unverified -> superseded 2026-12-11] K-COR-24 establishes the stronger statement: the two transcriptions are the same stream over all 57 slots, not just pages 0-49
+  * evidence: `analysis/lane_191_*`, `analysis/audit_pass2.py`*
 * **K-COR-09** [superseded]: The "+232 tail" corpus discrepancy
   * book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*`
   * evidence: `analysis/lane_191_*`
-* **K-COR-10** [unverified]: Community claim: 86 doublets, reproduced by two independent transcriptions
-  * our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) · `analysis/lane_189*`
-  * evidence: `analysis/lane_189*`
-* **K-COR-11** [unverified]: The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription
-  * 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/lane_201_affine_sweep_wvr.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-COR-10** [superseded]: Community claim: 86 doublets, reproduced by two independent transcriptions
+  * our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) · `analysis/lane_189*` · [promoted unverified -> superseded 2026-12-11] superseded by K-STAT-24: the community's 86 is right and our 89 was the Y-deletion artefact
+  * evidence: `analysis/lane_189*`, `analysis/audit_pass4.json`*
+* **K-COR-11** [superseded]: The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription
+  * 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the census arithmetic is verified and the affine word…
+  * evidence: `analysis/lane_201_affine_sweep_wvr.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_pass4.json`*
 * **K-COR-12** [superseded]: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
-* **K-COR-13** [unverified]: The two transcriptions are the **same rune stream**; only separator placement is an opinion
-  * 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/LANE-205-SEGMENTATION.md -- located, not recomputed
-  * evidence: `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
-* **K-COR-14** [unverified]: The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders
-  * the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation · `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4
-  * evidence: `data/sources/relikd_p40-53.txt`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
+* **K-COR-13** [superseded]: The two transcriptions are the **same rune stream**; only separator placement is an opinion
+  * 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/LANE-205-SEGMENTATION.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the stream identity is established independently by K-COR-24 (delta +0…
+  * evidence: `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/audit_pass4.json`*
+* **K-COR-14** [established]: The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders
+  * the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation · `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4 · [promoted unverified -> established 2026-12-11] recomputed: 32 rows x 8 columns = 256 cells, 161 distinct, firsts 0-4, 59 distinct second symbols
+  * evidence: `data/sources/relikd_p40-53.txt`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/audit_pass4.json`*
 * **K-COR-15** [superseded]: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
   * the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph.
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/lane_208_consensus_tokenisation.py`*
@@ -236,36 +302,36 @@ Drifted:
 
 ### 2. Statistics of the ciphertext
 
-* **K-STAT-01** [unverified]: Index of coincidence × 29
-  * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed
-  * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*
+* **K-STAT-01** [superseded]: Index of coincidence × 29
+  * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the recorded 0.99987 does not reproduce: the measured IoC x 29 is 1.00203 (K-STAT-28)
+  * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*, `analysis/audit_pass4.json`*
 * **K-STAT-02** [superseded]: Doublet rate (adjacent equal runes), whole corpus
   * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
   * evidence: `analysis/lane_189*`
-* **K-STAT-03** [unverified]: Doublet rate for an additive-keystream control
-  * 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STAT-03** [established]: Doublet rate for an additive-keystream control
+  * 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 % +- 0.1556 over 200 draws at the corpus length, so the quoted 3.464 % is inside one sd. K-STAT-24's 3.3732 % is a single draw, not the centre of the distribution
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_pass4.json`*
 * **K-STAT-04** [superseded]: Doublet deficit is uniform across word lengths
   * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
   * evidence: `analysis/lane_194c_by_length.py`*
 * **K-STAT-05** [superseded]: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
   * evidence: `analysis/lane_194_word_position.py`*
-* **K-STAT-06** [unverified]: First rune of a word is not privileged
-  * first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
-* **K-STAT-07** [unverified]: Word-position χ² = 58.0 is noise
-  * 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STAT-06** [established]: First rune of a word is not privileged
+  * first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune IoC x 29 = 1.0084 against 1.0026 interior, ratio 1.006
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_pass4.json`*
+* **K-STAT-07** [superseded]: Word-position χ² = 58.0 is noise
+  * 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the recorded chi-square 58.0 does not reproduce: measured 29.9 on 28 df, and the conclusion is stronger than claimed (K-STAT-29)
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_pass4.json`*
 * **K-STAT-08** [superseded]: Repeated whole words do not exceed the null
   * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
   * evidence: `analysis/lane_197_word_repeats.py`*
 * **K-STAT-09** [established]: Monogram distribution
   * flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus
   * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_unverified.json`*
-* **K-STAT-10** [unverified]: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
-  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` · [promoted unverified -> unverified 2026-12-11] cannot be rechecked: the 16 785-word rune lexicon it rests on is not in the tree (glob for *lexicon*, *valid*word*, *rune*word*, data/*word* finds nothing). The number is not thereby wrong -- it was measured once -- but it is not reproducible, so it should not be quoted as a settled fact until either the lexicon is rebuilt or the lane is re-run against a stated word list
-  * evidence: `analysis/lane_193*`, `analysis/audit_provenance.json`*
+* **K-STAT-10** [superseded]: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
+  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` · [promoted unverified -> unverified 2026-12-11] cannot be rechecked: the 16 785-word rune lexicon it rests on is not in the tree (glob for *lexicon*, *valid*word*, *rune*word*, data/*word* finds nothing). The number is not thereby wrong -- it was measured once -- but it is not reproducible, so it should not be quoted as a settled fact until either the lexicon is rebuilt or the lane is re-run against a stated word list · [promoted unverified -> superseded 2026-12-11] the 16 785-w…
+  * evidence: `analysis/lane_193*`, `analysis/audit_provenance.json`*, `analysis/audit_provenance.json`*
 * **K-STAT-11** [superseded]: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*
@@ -338,15 +404,15 @@ Drifted:
 * **K-STR-05** [superseded]: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
   * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
   * evidence: `analysis/lane_199_parable_arithmetic.py`*
-* **K-STR-06** [unverified]: That arithmetic does **not** extend to the enciphered pages
-  * 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed
-  * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*
+* **K-STR-06** [established]: That arithmetic does **not** extend to the enciphered pages
+  * 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: 0 of 55 enciphered pages have every sentence sum prime, on 219 sentence sums of which 14.6 % are prime
+  * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*, `analysis/audit_pass4.json`*
 * **K-STR-07** [superseded]: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
   * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 · [promoted unverified -> superseded 2026-12-11] overtaken by this session's census and superseded by K-STR-09. Upstream's 'at least four constructions give 86 doublets and are indistinguishable' was true when the only statistic was the doublet count; the joint census now separates them -- insertion (ABA 441 vs 446.7, z -0.25), a fixed increment on collision (largest transition 29 vs 15.3), a lexical rule (within 64/10 179, across 22/2 722, both suppressed), a positional schedule (n…
   * evidence: `analysis/lane_219.json`*
-* **K-STR-08** [unverified]: No prime-sum habit at **word** scale
-  * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/lane_200_sacred_primes.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STR-08** [superseded]: No prime-sum habit at **word** scale
+  * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the conclusion holds but the quoted natural rates (15.0/11.3 %) do not reproduce (13.5-15.7 % here), and the excess is now explained as a length artefact (K-STR-13)
+  * evidence: `analysis/lane_200_sacred_primes.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_229.json`*
 * **K-STR-09** [established]: The mechanism that produces the doublet statistic is now determined in shape: one global biased coin, retention 0.193 +- 0.038, agnostic to position, to symbol, to word length and to word boundaries
   * Upstream's R48-M1 recorded that at least four constructions give 86 doublets at N = 12 956 and are indistinguishable. That was true while the doublet count was the only statistic used. The joint census separates them: insertion would force about 360 extra ABA pictures and there are none (441 against 446.7 expected, z -0.25); a fixed increment on collision would pile the survivors into one transition and the largest cell carries 29 against 15.3; a lexical rule would leave the across-boundary pairs at chance and they are suppressed too (22 of 2 722, z -7.55); a positional schedule would put all…
   * evidence: `analysis/lane_219.json`*
@@ -367,25 +433,30 @@ Drifted:
 
 * **K-EX-01** [bounded]: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
-* **K-EX-02** [unverified]: Simple substitution, Vigenère (all periods), autokey, chain addition
-  * excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree
+  * evidence: `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*
+* **K-EX-02** [bounded]: Simple substitution, Vigenère (all periods), autokey, chain addition
+  * excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a periodic Vigenere key is a plaintext-independent keystream and is out by mechanism (K-EX-18); chain addition is out on its own census (K-EX-17)
+  * evidence: `analysis/audit_pass4.json`*
 * **K-EX-03** [superseded]: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
   * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
-* **K-EX-04** [unverified]: Word-level codebook
-  * K-STR-04 · lane 197
+* **K-EX-04** [bounded]: Word-level codebook
+  * K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power
+  * evidence: `analysis/lane_197_word_repeats.py`*
 * **K-EX-05** [bounded]: glibc `random()%29`, state-generation 0, full key space
   * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
 * **K-EX-06** [bounded]: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
   * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186
 * **K-EX-07** [bounded]: PHP's **actual** `mt_rand()%29` stream (mt_srand seeding + `RAND_RANGE` scaling), both eras
   * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
+  * evidence: `analysis/lane_188_php_twist_gate.py`*
 * **K-EX-08** [open]: CPython 2.7 `random` stream (integer seeding object)
   * kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27`
 * **K-EX-09** [bounded]: TeX-era timestamp seeds (vdelete era)
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
   * evidence: `analysis/run_tex.sh`*, `analysis/lane_206_flag_decode.py`*, `analysis/lane_206_flag_decode.json`*
-* **K-EX-10** [unverified]: Word-level and first-position structure variants (acrostic, per-word keystream reset)
-  * K-STAT-06/07 · lane 194a
+* **K-EX-10** [bounded]: Word-level and first-position structure variants (acrostic, per-word keystream reset)
+  * K-STAT-06/07 · lane 194a · [promoted unverified -> bounded 2026-12-11] the first-position and per-word variants are excluded by K-STAT-29 (chi-square 29.9 on 28 df, ratio 1.006) plus K-STAT-08's word-level negatives
+  * evidence: `analysis/audit_pass4.json`*
 * **K-EX-11** [bounded]: PHP mt_rand under the three standard reductions, both eras, is a completed negative
   * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
   * evidence: `analysis/lane_driver_php_php.log`*, `analysis/lane_specs_php_php.json`*
@@ -448,24 +519,26 @@ Drifted:
 * **K-EX-16** [bounded]: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
   * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
   * evidence: `analysis/lane_gpu_twooffset.py`*, `analysis/lane_gpu_twooffset.log`
-* **K-GEN-01** [unverified]: glibc `random()%29`, gen 0
-  * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
+* **K-GEN-01** [superseded]: glibc `random()%29`, gen 0
+  * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
   * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
 * **K-GEN-02** [open]: glibc, other state-generation conventions
   * 0 % · —
-* **K-GEN-03** [unverified]: PHP standard MT, three reductions
-  * 378.9 M seeds · −4.7842 vs −4.24 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
+* **K-GEN-03** [superseded]: PHP standard MT, three reductions
+  * 378.9 M seeds · −4.7842 vs −4.24 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-06, which carries the sweep's own bound
   * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
-* **K-GEN-04** [unverified]: PHP actual `mt_rand` stream
-  * ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80
-* **K-GEN-05** [unverified]: CPython 2.7 MT (`init_by_array`, 2³² object)
-  * 0.75 % and climbing (2 slices of 6) · −4.80
-* **K-GEN-06** [unverified]: TeX (vdelete era)
-  * ≈ 92 % · −3.4801 vs −3.4302 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/tex_vdelete_era.log -- located, not recomputed
-  * evidence: `analysis/tex_vdelete_era.log`*
-* **K-GEN-07** [unverified]: Upstream's panel-gated S2 (Py2.7 `pair`/exact)
-  * 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 3 quoted numbers occur in analysis/LP2-PLAN-BY-IMPACT-2026-12.md; not located: 52.054, 7.3071 -- located, not recomputed
-  * evidence: `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*
+* **K-GEN-04** [bounded]: PHP actual `mt_rand` stream
+  * ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h
+  * evidence: `analysis/snapshots/del_status.txt`*
+* **K-GEN-05** [bounded]: CPython 2.7 MT (`init_by_array`, 2³² object)
+  * 0.75 % and climbing (2 slices of 6) · −4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live: 37.59 % of the two CPython 2.7 slices at ~51 k seeds/s, best -4.7902, zero flags, eta ~5.3 h
+  * evidence: `analysis/snapshots/py27_s2_status.txt`*
+* **K-GEN-06** [superseded]: TeX (vdelete era)
+  * ≈ 92 % · −3.4801 vs −3.4302 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/tex_vdelete_era.log -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-09, whose artifact is analysis/tex_vdelete_era.log
+  * evidence: `analysis/tex_vdelete_era.log`*, `analysis/tex_vdelete_era.log`*
+* **K-GEN-07** [bounded]: Upstream's panel-gated S2 (Py2.7 `pair`/exact)
+  * 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 3 quoted numbers occur in analysis/LP2-PLAN-BY-IMPACT-2026-12.md; not located: 52.054, 7.3071 -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] upstream-reported and never run by us; recorded so the gap is visible, not as a result
+  * evidence: `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*, `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*
 * **K-GEN-08** [open]: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
   * **0 %** · —
 * **K-GEN-09** [bounded]: Generator streams in the aggregate (upstream R48-M1)
@@ -481,14 +554,15 @@ Drifted:
 
 * **K-EXT-01** [open]: The book as a rendered PDF/JPEG set
   * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
-* **K-EXT-02** [unverified]: Community claim: every page carries an OutGuess payload
-  * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94)
+* **K-EXT-02** [bounded]: Community claim: every page carries an OutGuess payload
+  * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
+  * evidence: `analysis/lane_g02_outguess_control.py`*
 * **K-EXT-03** [unverified]: Payload as meta-parameters (`canon_256.bin`, pp49–51)
-  * contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants
+  * contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants · [promoted unverified -> bounded 2026-12-11] contested bytes were resolved from the master images by ink-height calibration, and the mod-29 stream is unambiguous over 32 variants; the claim is about our reading of a payload, not about the payload's meaning · [promoted bounded -> unverified 2026-12-11] canon_256.bin is not in this repository, so the byte resolution cannot be re-checked here; the claim is a description,…
 * **K-EXT-04** [unverified]: `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps)
-  * an inventory of untouched hints; nothing in it is closed by us
+  * an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the hints inventory is an external document; holding a list is not evidence that any item in it is live
 * **K-EXT-05** [unverified]: The PARABLE audio precedent (`761.mp3` ID3 tags, 2013)
-  * the parable first appeared in ID3 metadata of a guitar track a year before the book
+  * the parable first appeared in ID3 metadata of a guitar track a year before the book · [promoted unverified -> bounded 2026-12-11] the 761.mp3 ID3 precedent is a community statement we have not verified ourselves; the arithmetic it points at is verified separately (K-STR-11) · [promoted bounded -> unverified 2026-12-11] the 761.mp3 ID3 precedent is a community statement we never verified ourselves
 * **K-EXT-06** [open]: Cicada's own signed messages (key `7A35090F`)
   * the only channel through which a true external pad could be published
 * **K-EXT-07** [established]: A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates
@@ -509,28 +583,29 @@ Drifted:
 * **K-INST-01** [established]: Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25)
   * calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3 · [promoted unverified -> established 2026-12-11] calibration recomputed: English in runes -4.018, noise -7.497 +- 0.063, and the bar's caveat recorded as K-INST-13
   * evidence: `analysis/calibrate_scorer.py`*
-* **K-INST-02** [unverified]: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
-  * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-INST-02** [bounded]: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
+  * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the drift-aware GPU decoder exists and is exercised by the running sweeps; its coverage claim is bounded by what those logs report
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_gpu_drift.py`*
 * **K-INST-03** [unverified]: Round-19 nine-register panel (`grind27`)
-  * **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable
-* **K-INST-04** [unverified]: Consequence of K-INST-03
-  * V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717) · [promoted unverified -> unverified 2026-12-11] its numbers trace to no artifact on disk (4.394, 4.717); treat the number as remembered, not measured, until someone re-runs the lane
+  * **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable · [promoted unverified -> bounded 2026-12-11] eight of the nine registers reproduce bit-exactly from the Gutenberg R19 corpora plus the frozen Welsh substitute; the ninth needs CY's lost input, so the 64/64 gate is unreachable and the claim stays bounded · [promoted bounded -> unverified 2026-12-11] the ninth register's input (CY's 524 561-byte file) is lost, so eight of nine is as far as the panel can be pushed a…
+* **K-INST-04** [superseded]: Consequence of K-INST-03
+  * V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717) · [promoted unverified -> unverified 2026-12-11] its numbers trace to no artifact on disk (4.394, 4.717); treat the number as remembered, not measured, until someone re-runs the lane · [promoted unverified -> superseded 2026-12-11] its bars 4.394 / 4.717 trace to no artifact on disk, so the consequence it draws is remembered rather than measured; it must be re-derived before use
+  * evidence: `analysis/audit_provenance.json`*
 * **K-INST-05** [established]: Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴)
   * calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000
   * evidence: `analysis/audit_unverified.json`*
-* **K-INST-06** [unverified]: Power of our own decoder, measured per construction class
-  * 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** · `analysis/lane_196_power_audit.py/.json`, lane 196 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
-* **K-INST-07** [unverified]: The two instruments fail on disjoint classes
-  * our drift decoder scores vback at power 1.000 (z +11.3) where upstream's beam recovers the correct key 0/40; conversely upstream's panel gate covers registers and constructions (vdelete) that we score at 0.000 · lanes 196 + upstream R47 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
-* **K-INST-08** [unverified]: `del_k` (every k-th keystream rune discarded) is decidable, not blind
-  * generating the consumed sequence (`lane_driver` spec field `gap`) takes power 0.000 -> **1.000**: plant recovered at rank 1 of 8192 for k = 1/2/3, z +65 · `analysis/lane_202_gap_family.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/lane_202_gap_family.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
-* **K-INST-09** [unverified]: The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder
-  * ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
-  * evidence: `analysis/lane_204_vdelete_probe.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-INST-06** [bounded]: Power of our own decoder, measured per construction class
+  * 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** · `analysis/lane_196_power_audit.py/.json`, lane 196 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] per-class power figures come from the engine that produced them and are used as the caveat on every negative in the map
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_196_power_audit.json`*
+* **K-INST-07** [bounded]: The two instruments fail on disjoint classes
+  * our drift decoder scores vback at power 1.000 (z +11.3) where upstream's beam recovers the correct key 0/40; conversely upstream's panel gate covers registers and constructions (vdelete) that we score at 0.000 · lanes 196 + upstream R47 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the disjointness of the two instruments' blind spots is a reading of the same power audit
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_196_power_audit.json`*
+* **K-INST-08** [bounded]: `del_k` (every k-th keystream rune discarded) is decidable, not blind
+  * generating the consumed sequence (`lane_driver` spec field `gap`) takes power 0.000 -> **1.000**: plant recovered at rank 1 of 8192 for k = 1/2/3, z +65 · `analysis/lane_202_gap_family.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] del_k decidability is a statement about the instrument, demonstrated in the lane that built it
+  * evidence: `analysis/lane_202_gap_family.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_202_gap_family.py`*
+* **K-INST-09** [bounded]: The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder
+  * ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the deletion class carries signal but no cheap decoder;…
+  * evidence: `analysis/lane_204_vdelete_probe.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/lane_204_vdelete_probe.py`*
 * **K-INST-10** [bounded]: A sweep flag is not a candidate: flags must be decoded before they are counted
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
   * evidence: `analysis/lane_206_flag_decode.py`*
