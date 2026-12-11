@@ -1,0 +1,198 @@
+"""Lane 148b -- glyph identity vs transcription identity, as a separation test rather than a clustering.
+
+The corpus has one witness: every transcription resolves to one 2015 reader, copied (GAPS-B G-01).  Vision
+re-transcription failed outright (Avenue 1: 0.145 alignment).  But the book is machine-set from a single font, so two
+occurrences of the same rune print the *same bitmap up to JPEG noise*, and two different runes never print the same
+bitmap.  That gives a test of the transcription that reads no runes at all:
+
+    for every pair of cells on a page,  distance(bitmap_i, bitmap_j) small  <=>  canonical rune_i == rune_j
+
+No clustering threshold is needed: the question is whether the two relations agree, and it either separates (all
+same-rune pairs closer than all different-rune pairs, page by page) or it does not.  Over-splitting cannot fake a
+pass, and under-splitting cannot fake one either, because both show up as overlap in the distance distributions.
+
+Cells are segmented by column projection inside each detected text line (the pages are set on a grid, so this is
+exact), cropped to ink, and resampled to 32x32; distance is Hamming on the thresholded bitmaps.
+
+Usage: python3 lane_glyph_identity.py <pages_dir> [page indices...]
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+RUNES = "ᚠᚢᚦᚩᚱᚳᚷᚹᚻᚾᛁᛄᛇᛈᛉᛋᛏᛒᛖᛗᛚᛝᛟᛞᚪᚫᚣᛡᛠ"
+RUNESET = set(RUNES)
+NPIX = 32
+
+
+def canonical_lines(path=None):
+    path = path or os.path.join(HERE, "..", "data", "krisyotam_runes.txt")
+    txt = open(path, encoding="utf-8").read()
+    pages = []
+    for chunk in txt.split("%"):
+        lines = []
+        for line in chunk.strip().splitlines():
+            line = line.strip()
+            if line:
+                lines.append("".join(ch for ch in line if ch in RUNESET))
+        pages.append([l for l in lines if l])
+    return pages
+
+
+def line_bands(ink, min_h=25, min_frac=0.004):
+    rows = ink.sum(axis=1)
+    thr = max(2, ink.shape[1] * min_frac)
+    bands, start = [], None
+    for i, v in enumerate(rows):
+        if v > thr and start is None:
+            start = i
+        elif v <= thr and start is not None:
+            if i - start >= min_h:
+                bands.append((start, i))
+            start = None
+    if start is not None and len(rows) - start >= min_h:
+        bands.append((start, len(rows)))
+    return bands
+
+
+def cell_bitmaps(ink, band, tall=0.55):
+    """Rune cells of one line: (x0, x1) list and their 32x32 bitmaps."""
+    sub = ink[band[0]:band[1], :]
+    cols = sub.sum(axis=0)
+    runs, start = [], None
+    for x, v in enumerate(cols):
+        if v > 0 and start is None:
+            start = x
+        elif v == 0 and start is not None:
+            runs.append((start, x))
+            start = None
+    if start is not None:
+        runs.append((start, len(cols)))
+    band_h = band[1] - band[0]
+    # glyphs in this font touch: a run wider than 60 px holds two of them, so split at the deepest
+    # ink valley inside its middle half, recursively.  Single runes measure 34-53 px here.
+    def split(x0, x1):
+        if x1 - x0 <= 60 or x1 - x0 < 20:
+            return [(x0, x1)]
+        mid0, mid1 = x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 4
+        seg = cols[mid0:mid1]
+        k = int(np.argmin(seg)) + mid0
+        return split(x0, k) + split(k, x1) if k > x0 else [(x0, x1)]
+
+    split_runs = []
+    for r in runs:
+        split_runs.extend(split(*r))
+    out = []
+    for x0, x1 in split_runs:
+        cell = sub[:, x0:x1]
+        ys = np.where(cell.any(axis=1))[0]
+        if not len(ys):
+            continue
+        h = ys[-1] - ys[0] + 1
+        if h < tall * band_h:            # a separator (dot, dash, slash), not a rune
+            continue
+        crop = cell[ys[0]:ys[-1] + 1]
+        im = Image.fromarray((crop * 255).astype(np.uint8)).resize((NPIX, NPIX), Image.LANCZOS)
+        out.append((x0, x1, np.asarray(im) > 96))
+    return out
+
+
+def page_cells(path):
+    img = Image.open(path).convert("L")
+    g = np.asarray(img, dtype=np.uint8)
+    ink = g < 128
+    res = []
+    for band in line_bands(ink):
+        res.append(cell_bitmaps(ink, band))
+    return img.size, res
+
+
+def hamming_matrix(bms):
+    A = np.stack([b.reshape(-1) for b in bms]).astype(np.uint8)     # (n, 1024)
+    n = len(A)
+    D = np.zeros((n, n), dtype=np.int16)
+    for i in range(n):
+        D[i] = np.count_nonzero(A != A[i], axis=1)
+    return D
+
+
+def analyse_page(path, canon, verbose=True):
+    size, lines = page_cells(path)
+    got = [len(c) for c in lines]
+    want = [len(l) for l in canon]
+    msg = {"page": os.path.basename(path), "size": size, "cells": sum(got), "runes": sum(want),
+           "lines_cells": got, "lines_runes": want, "lines_match": got == want}
+    if verbose:
+        print(f"{os.path.basename(path)}  {size}  cells {msg['cells']} vs canon {msg['runes']}"
+              f"  lines {len(got)}/{len(want)}  {'OK' if got == want else 'MISMATCH'}")
+    if not msg["lines_match"]:
+        if verbose:
+            print("   per line cells:", got)
+            print("   per line canon:", want)
+        return msg, lines
+    same, diff = [], []
+    for band, c_line in zip(lines, canon):
+        if len(band) != len(c_line):
+            return msg, lines
+        bms = [c[2] for c in band]
+        D = hamming_matrix(bms)
+        n = len(bms)
+        for i in range(n):
+            for j in range(i + 1, n):
+                r = c_line[i] == c_line[j]
+                (same if r else diff).append(int(D[i, j]))
+    msg["pairs_same"] = len(same)
+    msg["pairs_diff"] = len(diff)
+    if same:
+        msg["same_max"] = int(max(same))
+        msg["same_p99"] = int(np.percentile(same, 99))
+        msg["same_median"] = float(np.median(same))
+    if diff:
+        msg["diff_min"] = int(min(diff))
+        msg["diff_p01"] = int(np.percentile(diff, 1))
+        msg["diff_median"] = float(np.median(diff))
+    if same and diff:
+        msg["separation"] = msg["diff_min"] - msg["same_max"]
+        msg["clean"] = bool(msg["same_max"] < msg["diff_min"])
+    if verbose:
+        print(f"   pairs: same-rune {len(same)} (max {msg.get('same_max')}, median {msg.get('same_median')}), "
+              f"diff-rune {len(diff)} (min {msg.get('diff_min')}, median {msg.get('diff_median')}), "
+              f"separation {msg.get('separation')}")
+    return msg, lines
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    d = sys.argv[1]
+    want = [int(x) for x in sys.argv[2:] if x.isdigit()]
+    pages = canonical_lines()
+    files = sorted(glob.glob(os.path.join(d, "p*.jpg")), key=lambda p: int(''.join(c for c in os.path.basename(p) if c.isdigit()) or -1))
+    out = []
+    for f in files:
+        idx = int(''.join(c for c in os.path.basename(f) if c.isdigit()))
+        if want and idx not in want:
+            continue
+        if idx >= len(pages):
+            continue
+        msg, _ = analyse_page(f, pages[idx])
+        out.append(msg)
+    ok = [m for m in out if m.get("clean")]
+    print(f"\npages analysed {len(out)}; lines match {sum(1 for m in out if m['lines_match'])}; "
+          f"clean separation {len(ok)}")
+    json.dump(out, open(os.path.join(HERE, "glyph_identity.json"), "w"), indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
