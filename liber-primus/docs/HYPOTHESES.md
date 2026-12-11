@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 20 |
 | ПРОВЕРЕНО | 63 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 43 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 44 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 54 |
-| **всего записей** | **220** |
+| экспериментов всего | 55 |
+| **всего записей** | **222** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -142,6 +142,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-25` | The 256-byte payload is no elementary stream: it matches the totient stream that solves AN END at 18 of 256 symbols and the primes mod 29 at 21 of 256, both exactly the expected maximum of a 256-offs… | The reference rate makes this easy to read: two unrelated mod-29 sequences of 256 symbols agree 8.8 times on average with sd 2.9, so 18 and 21 look like signal only until one remembers that the search is over 256 offsets -- the expected maximum of 256 draws is about 18. Both land there, which is what a null maximum lo… | `lane_234.json` |
 | `K-EX-26` | Re-running the payload-as-key test on the three bytes the code pages correct changes nothing: the skip-aware beam gives -6.732 for the corrected payload against -6.744 for the canonical file, both fa… | Campaign XVIII's negative (best -6.756, zero hits over -5.5) was measured on canon_256.bin. Lane 235 established that the book itself reads three of those bytes differently -- the case pairs 1l, 0l, 3I -- so the test was re-run rather than assumed, with the same instrument and the same 55 pages, both signs and both at… | `lane_236.json` |
 | `K-EX-27` | The payload is not an RSA modulus and not any of the three 2048-bit onion objects: as a big integer it is 2048 bits with the top bit set but its low byte is 0x50, so it is even and cannot be a modulu… | The width is the reason this needed doing: 2048 bits is exactly the RSA material the operators published, and three 256-byte files in analysis/armada_osint/onions_ibotpeaches are named for it. Both readings are dead by arithmetic rather than by taste -- a modulus must be odd, and this is even in big-endian and would d… | `lane_238.json` |
+| `K-EX-28` | The 256 bytes of the code table are not a rigid cyclic key: the coincidence rate at lag 256 is 0.98897 where the shuffle null gives 0.99396 (z = -0.10), and every multiple of the payload length is eq… | A periodic key of period L leaves the plaintext's coincidence rate at lag L regardless of what the key is, so K-OPEN-15's 'the payload is the block's own key' can be tested without the key, the alignment or a decoder. The profile was computed exactly for all 13 040 lags by FFT autocorrelation of the 29 symbol indicato… | `lane_256_payload_period.py` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-GEN-04` | PHP actual `mt_rand` stream | ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h | `del_status.txt` |
@@ -270,6 +271,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-252-MARKERADJ` | How many adjacent identical runes do the printed pages hold once adjacency is defined by the printed markers instead of a distance threshold? | inconclusive | `` |
 | `EXP-253-STALL` | How do the GPU sweeps fail, and how much does a checkpointed restart recover? | pass | `` |
 | `EXP-254-LAGS` | Do the two within-word lags another lab reports survive an independent measurement on our transcription with the correct null? | pass | `` |
+| `EXP-256-PERIOD` | Is there a period of 256 (or a multiple) in the enciphered rune stream, as the payload-as-key reading of K-OPEN-15 requires? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
