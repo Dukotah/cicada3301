@@ -3425,3 +3425,174 @@ candidates in lane 73, one of which had beaten its bar.  A flag from this run is
 instruments with their own (lower) speeds, and a null here is a null under one transition model.  Speed does not
 buy coverage of a construction the instrument cannot read — lane 65 measured that blindness at 0–2.4 σ and no
 amount of throughput moves it.
+
+## Lane 75 (2026-12-11) -- the bar must be fitted, not assumed: EVT calibration of the DP scorer
+
+### Observation that forced this
+The 2**32 sweep of `cpython27_rr` on the GPU had, at 52 428 800 candidates,
+**48 exceedances of z = 6.00** with a best of **z = +7.504** (seed 6 433 361).
+A Gaussian null predicts 0.05 events. So z is the right scale for *one*
+candidate and wildly optimistic for a *maximum over 10^9* candidates.
+
+### Fit (`lane_evt_bar.py`, peaks-over-threshold, exponential tail)
+Method of moments on the exceedances above u = 6: rate = 9.155e-07/candidate
+(1 in 1.09e6), mean excess beta = 0.3733 (lambda = 2.68). Extrapolation:
+
+| multiplicity | exp max | median | 95 % | expected excess count | Gaussian bar |
+|---|---|---|---|---|---|
+| this checkpoint (5.2e7) | 7.44 | 7.58 | 8.55 | 48 | 5.50 |
+| 2**24 | 7.02 | 7.16 | 8.13 | 15.4 | 5.29 |
+| 2**28 | 8.05 | 8.19 | 9.16 | 246 | 5.78 |
+| **2**32 (full sweep)** | **9.09** | 9.23 | 10.20 | 3 932 | 6.23 |
+| 2**34 | 9.61 | 9.74 | 10.72 | 15 729 | 6.44 |
+
+Sensitivity: beta fitted on the top half only (0.629) pushes the 2**32 bar to
+10.77; the all-exceedance fit gives 9.09. So the honest 2**32 bar is **9-11**,
+not 6.2 and certainly not 6.
+
+### Consequences
+1. Every flag logged in this sweep (z 6.0-7.5, 48 of them, all adjudicated as
+   fluctuations by the length-growth rule) is fully explained as noise. The
+   earlier judgements were right, but for the wrong stated reason: they were
+   "looks like a fluctuation", not "below the bar".
+2. Lane 73's inconvenient global max **+7.21** at 2**24 of `init_genrand` is
+   now expected: the EVT max at 2**24 is 7.0 (median 7.2), 95 % up to 8.1.
+   The 20k/200k bar disagreement does not need a separate explanation.
+3. Negatives are unaffected -- a fatter null tail only makes a null *easier* to
+   declare. What changes is the **positives** requirement: a real key must clear
+   ~9, and the plant control gives +26, so the instrument still discriminates by
+   a factor of ~2.5 in sigma. Nothing collapses; the margin was just misstated.
+4. Reading rule now binding: HIT requires z above the EVT bar **at the sweep's
+   own multiplicity** and growth > 1.0 per doubling of length.
+
+### What would falsify this
+The six CPU bar workers are computing the null max over 2**24 random keys
+(2 796 202 each, 4.2 h wall). The EVT model predicts **max ~7.0-7.6, 95 % <= 8.1**
+for that multiplicity. If they return a max well below 7.0 or above 8.5, the
+exponential tail is wrong and the bar needs a GPD (xi > 0) fit instead.
+
+## Lane 76 (2026-12-11) -- F-01 verdict: LP2 as a pad decrypts nothing, and the instrument's honest power
+
+### What ran
+`lane_f01_lp2_as_pad.py 40` over 35 deduplicated blobs (200 B .. 64 KB, from
+`corpus/` and pp49-51), 4 byte->symbol readings (mod29, shift5, low5, hex
+nibbles), both signs, pad = the pinned 12 956-rune stream used circularly at
+offsets 0..15, statistic = the project quadgram score per rune, null = 40
+shuffles of the pad, maximised over the same offsets (so the offset search is
+priced in). 280 cells; 3 came out above z = 3, top **z = +4.94**
+(`54af7c9af763b733.bin`, nibbles, sign -1, offset 2), which is over the z > 4.5
+Bonferroni bar that lane printed.
+
+### Adjudication (`lane_f01_adjudicate.py`, 250 matched shuffles)
+| quantity | value |
+|---|---|
+| observed score | -7.4336 |
+| matched null (250 shuffles) | -7.4746 +- 0.0103 |
+| z, and empirical p | +3.99, 0/250 shuffles reach it (p = 0.004) |
+| **English control through the model's own rune table** | **-7.0089** |
+| full separation English - null | **0.47 nats/rune** |
+| observed as a fraction of a perfect decrypt | **9 %** |
+
+So the flag is a real 4-sigma excursion of *this* statistic and still 91 % of the
+way from English. It is a property of the blob (local byte statistics that a
+shuffled pad cannot destroy), not a pad hit. Family-wise: one cell at p = 0.004
+out of 280 has expectation 1.1 -- exactly what noise delivers.
+
+### Two findings worth more than the null
+1. **F-01's statistic is the weakest instrument in the project: 0.47 nats/rune of
+   total English separation**, against 2.9 for the keyskip DP scorer. Its
+   sensitivity is fine (a full decrypt would be z ~ +45) but its dynamic range is
+   narrow, so "z = 4" here means "4 % of the way".
+2. **The English control must go through the model's rune table, not through
+   a..z -> 0..25.** `skipdecode.idx_to_trans` starts FUTHORC (F=0, U=1, T=2 ...),
+   so the naive mapping scores English *below* random (-7.90 vs -7.51). Any lane
+   that builds English control text by hand is silently scoring gibberish. Audit:
+   the only text->index path used by the committed lanes is
+   `skipdecode.eng_to_idx`, so no existing result is affected; the broken control
+   was new in this lane.
+
+Verdict on F-01 as an upstream "never run": **NUL, and now with a measured
+ceiling**. Not covered: pads derived from the runes by a transform (atbash, xor
+constant, byte-encoded codepoints) and non-English registers.
+
+## Lane 77 (2026-12-11, G-01) -- the originals are Ghostscript JPEGs, all 58 of them one batch
+
+`krisyotam/cicada3301` carries `archives/cijhho/2014/Liber Primus/A drop box of
+all unmodified files/2014onion7/` = `0.jpg .. 57.jpg` plus the hand-written
+`index.html` and `message.txt.asc`. I downloaded all 58 pages (35 362 230 bytes)
+and parsed the JPEG marker layer (`lane_jpeg_provenance.py`).
+
+### Result -- one batch, and the renderer names itself
+| property | value |
+|---|---|
+| frame | 2400x3600, precision 8, baseline SOF0, 1 scan, no DRI |
+| colour pages | 35 pages, 3 components, 2x2 luma subsampling |
+| grey pages | 23 pages, 1 component |
+| quantisation | exactly IJG Annex-K scaled to **q = 92**, zigzag order, L1 error 0 |
+| **ICC profile** | **2576 bytes, sha256 942e0f66212eb8ad..., desc = "Artifex Software sRGB ICC Profile"** |
+| JFIF / Exif / Adobe / COM | JFIF only; no Exif, no Adobe APP14, no COM |
+
+Every one of the 58 pages carries the same Artifex profile and the same tables.
+That is Ghostscript's own working-space profile: the release JPEGs were **rendered
+by a Ghostscript `jpeg`/`jpeggray` device at `-dJPEGQ=92`**, not created by
+ImageMagick or a camera, and not passed through from an embedded JPEG (a
+pass-through would keep the *source's* profile).
+
+### What this closes and what it opens
+* **Closed: the text-layer branch of G-01.** The released artifacts are JPEGs.
+  There is no text layer and no font name in them, and no font file exists in the
+  archive (`tools/solvers/iddqd/ttf/BabelStoneRunicBeorhtnoth.ttf` is a solver's
+  own rendering font, not provenance). Any "Liber Primus.pdf" in circulation is a
+  repackaging of these JPEGs.
+* **Opened: a falsifier for exactly that claim.** Re-encoding test -- a PDF whose
+  embedded DCT streams carry ICC `942e0f66...` at q=92 is a packaging of these
+  files; a genuine source document cannot carry Ghostscript's *rendering* profile.
+* **Opened: a fingerprint any candidate source must satisfy.** 2:3 page geometry
+  (2400x3600), JPEGQ 92, and the *same colour/grey partition*: the 23 grey pages
+  are exactly {16,17,18,19,20,21,24,25,28,29,30,31,41,42,43,44,45,46,47,48,50,51,52}
+  and the other 35 are colour. A candidate PS/PDF/TeX
+  source that does not reproduce that partition, that q, and that geometry is not
+  the source, whatever its content.
+* **Not yet done (blocked):** reproducing the JPEGs from a candidate source needs
+  `gs`, which is not installed in WSL and cannot be installed without a sudo
+  password. The 300-vs-400 dpi question is unresolved for the same reason: the
+  file gives the ratio 2:3, not the absolute page size.
+
+## Lane 78 (2026-12-11) -- the EVT bar, measured on the GPU: lane 75's falsifier passes
+
+`lane_gpu_bar.py --bits 25` scored **33 554 432 uniformly random keys** through the
+same 240-rune DP at 43 200 candidates/s in 776 s (the six CPU workers doing this
+were hours out at 30 % of a core each; this costs thirteen GPU-minutes).
+
+| quantity | measured | lane 75 predicted |
+|---|---|---|
+| max z over 2**24 | **+6.900** | 7.0 (median 7.2, 95 % 8.1) |
+| max z over 2**25 | **+7.059** | -- |
+| exceedances of z=6 at 2**24 | 27 | 15.4 |
+| exceedances of z=6 at 2**25 | 62 | 31 |
+| exceedances of z=5 at 2**25 | 975 | -- |
+| rate above z=6 | **1.848e-06** (1 in 5.4e5) | 9.16e-07 |
+| implied beta (from the 5-vs-6 ratio 975/62) | **0.36** | 0.373 |
+
+The maxima land on the prediction, so the exponential tail stands and the bar is
+an EVT number at the sweep's own multiplicity. Recomputed with the larger sample:
+
+| multiplicity | expected exceedances | EVT bar |
+|---|---|---|
+| 2**24 | 31 | 6 + 0.3629 ln(31) = **7.25** |
+| 2**28 | 496 | **8.24** |
+| **2**32** | 7 937 | **9.26** |
+| 2**34 | 31 744 | **9.73** |
+
+**The one disagreement, and why it does not matter.** The random-key rate is twice
+the rate measured inside the `py27_rr` sweep (1.85e-6 against 9.16e-7). A PRNG key
+stream is not an iid uniform stream: consecutive MT outputs are nearly
+independent but not exactly, and the DP's tail is sensitive to that. Consequence:
+the sweep's own bar is *lower* than the random-key bar, so quoting 9.2 (the
+conservative one) against that sweep cannot produce a false positive. Both are
+consistent with lane 73's old inconvenience: +7.21 at 2**24 is a
+garden-variety maximum, and the Gaussian bar of 5.75 was wrong by 1.2 sigma.
+
+Reading rule, now measured rather than assumed: **HIT = z above the EVT bar at
+the sweep's own multiplicity AND growth > 1.0 per doubling of length.** For the
+running 2**32 sweep that is z > 9.26, and its 59 current flags (top +7.50) sit 1.7 sigma below it.

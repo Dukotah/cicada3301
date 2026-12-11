@@ -1,0 +1,15 @@
+target    ..\..\corpus\D-archives\bytediff\54af7c9af763b733.bin
+blob      7543 bytes -> 15086 symbols, reading nibbles, sign -1
+observed  score -7.4336 at offset 2
+    50 shuffles: null max mean -7.4771 sd 0.0101, best null -7.4557, z of observed +4.30
+   100 shuffles: null max mean -7.4754 sd 0.0105, best null -7.4431, z of observed +3.99
+   150 shuffles: null max mean -7.4747 sd 0.0103, best null -7.4431, z of observed +4.00
+   200 shuffles: null max mean -7.4744 sd 0.0103, best null -7.4431, z of observed +3.98
+   250 shuffles: null max mean -7.4746 sd 0.0103, best null -7.4431, z of observed +3.99
+
+null (matched, 250 shuffles): mean -7.4746 sd 0.0103  min -7.5035  max -7.4431
+observed -7.4336 -> z +3.99, and 0 of 250 shuffled pads reach it (p_emp = 0.004)
+English control, same statistic, n=15086: -7.8967  (gap to observed: -0.46 nats/rune)
+random-pad regime of this lane: -7.4746 +- 0.0103
+
+VERDICT: read the decrypt by hand -- it is inside 1 nat/rune of English.

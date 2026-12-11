@@ -1,0 +1,30 @@
+null from 256 keys: -4.6564 +- 0.0774  (n=240)
+       2097152/33554432  42250/s  max z +6.126  above6 1  (50 s)
+       4194304/33554432  42636/s  max z +6.180  above6 4  (98 s)
+       6291456/33554432  42868/s  max z +6.498  above6 7  (147 s)
+       8388608/33554432  42946/s  max z +6.498  above6 11  (195 s)
+      10485760/33554432  42947/s  max z +6.606  above6 15  (244 s)
+      12582912/33554432  42999/s  max z +6.898  above6 22  (293 s)
+      14680064/33554432  43012/s  max z +6.898  above6 22  (341 s)
+      16777216/33554432  43042/s  max z +6.900  above6 27  (390 s)
+      18874368/33554432  43064/s  max z +6.900  above6 35  (438 s)
+      20971520/33554432  43068/s  max z +6.900  above6 41  (487 s)
+      23068672/33554432  43100/s  max z +6.900  above6 45  (535 s)
+      25165824/33554432  43139/s  max z +6.900  above6 49  (583 s)
+      27262976/33554432  43168/s  max z +7.059  above6 58  (632 s)
+      29360128/33554432  43203/s  max z +7.059  above6 59  (680 s)
+      31457280/33554432  43200/s  max z +7.059  above6 61  (728 s)
+      33554432/33554432  43224/s  max z +7.059  above6 62  (776 s)
+
+scanned 33554432 random keys in 776 s
+  max over 2**24: z +6.900   exceedances z>6: 27
+  max over 2**25: z +7.059   exceedances z>6: 62
+  exceedances z>5: 975, largest: 7.06, 6.90, 6.90, 6.83, 6.81, 6.76, 6.71, 6.70, 6.69, 6.67
+
+tail fit at u=6: rate 1.848e-06 (1 in 5.4e+05)
+  predicted exceedances at 2**24: 31.0
+  predicted exceedances at 2**28: 496.0
+  predicted exceedances at 2**32: 7936.0
+
+lane 75 predicted max at 2**24: 7.0 (median 7.2, 95% 8.1); Gaussian bar 5.29
+measured at 2**24: +6.900 -> CONFIRMS the exponential tail
