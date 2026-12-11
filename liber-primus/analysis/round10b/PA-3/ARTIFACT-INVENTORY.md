@@ -89,11 +89,11 @@ This is a genuine, period-correct, hand-scale, never-tried input class. It is pr
 | 22 | `232.jpg` / `gqvvmk.jpg` 4chan image + its book-code payload (Crowley riddle) | **no** image; payload text yes | no |
 | 23 | *Liber AL vel Legis* (Book of the Law) | yes (`data/keys/book_of_the_law.txt`) | **yes** (keytext, dead) |
 | 24 | **`3301.iso` "Cicada OS"** (130 MB, Tiny Core; Dropbox `r7sgeb5dtmzj14s`; also `archive.org/details/3301.iso`) | **NO** | **NO** |
-| 24a | └ `DATA/_560.00` (3,992,970 B) — author's own XOR pad | **NO** | **NO** |
-| 24b | └ `DATA/560.17` (1,183,811 B) — pad, offset-addressed by phone posters | **NO** | **NO** |
-| 24c | └ `DATA/560.13` — pad, offset-addressed by phone posters | **NO** | **NO** |
-| 24d | └ `usr_local_bin/prime_echo` (12,248 B ELF) + `usr_local_bin/cicada` (106 B) | **NO** | **NO** |
-| 24e | └ `tmp/folly`, `tmp/wisdom` (3,368 B, identical) | yes (`armada_osint/artifacts/folly.bin`, `wisdom.bin`) | **no** — hash-compared to AN-END only; never used as keystream |
+| 24a | └ `DATA/_560.00` (3,992,970 B) — author's own XOR pad | **yes** (`krisyotam/cicada3301`) | **yes** (lane 126: 7 cells, best z +2.18 vs -4.7872±0.0174 null — NUL) |
+| 24b | └ `DATA/560.17` (1,183,811 B) — pad, offset-addressed by phone posters | **yes** (mirror) | **yes** (lane 126: -0.52 / -0.82 — NUL) |
+| 24c | └ `DATA/560.13` (118,818,811 B) — pad, offset-addressed by phone posters | pointer only; **real object via the LFS batch API** (lane 126) | no — 113 MB, offset-addressed |
+| 24d | └ `usr_local_bin/prime_echo` (12,248 B — **not an ELF**: `/bin/ash` script echoing primes with sleeps) + `usr_local_bin/cicada` (106 B) | **yes** | **yes** (lane 126: bytes cycled, z +0.19 / +0.34 — NUL; its real channel is *timing*) |
+| 24e | └ `tmp/folly`, `tmp/wisdom` (3,368 B — **byte-identical**, md5 0c7d18e82cdac189d165706db4064a84: one file under two names) | yes (`armada_osint/artifacts/folly.bin`, `wisdom.bin`) | **yes** (lane 126: cycled, z +1.27 — NUL) |
 | 24f | └ `SPLASH.RLE`, `3301.img` filesystem, boot prime sequence (pauses at 1033, 3301) | **NO** | **NO** |
 | 25 | Boot-screen text `@1231507051321 / The key is all around you.` | text | no |
 | 26 | `761.mp3` "The Instar Emergence" (4,010,732 B) + ID3 + hidden parable poem + parable number 1,595,277,641 | **yes** (`puzzles/2013/artifacts/761_The-Instar-Emergence.mp3`) | **partly** — the *poem text* and *1595277641 as a PRNG seed* were fed (`armada20/prng_attack.py`, `campaign18_skip/armada/numeric_skip.py`); the **4 MB of MP3 bytes as a mod-29 keystream: never** |
@@ -160,7 +160,9 @@ Ranking criterion: *did the author demonstrably hide keys/payloads inside artifa
 this type in 2012–2013?* Everything in Tier 1 answers yes.
 
 **Tier 1 — author-authored keystream files (she used these AS PADS herself).**
-1. `DATA/_560.00` (4 MB), `DATA/560.17` (1.18 MB), `DATA/560.13` — never held, never fed.
+1. `DATA/_560.00` (4 MB), `DATA/560.17` (1.18 MB), `DATA/560.13` (113 MB, LFS-only). **TESTED** (lane 126):
+   held via `krisyotam/cicada3301`, mod-29 streams at file start and reversed, best z **+2.18** against a
+   -4.7872 ± 0.0174 null — NUL. Reopen trigger: a published offset (12821 / 77977) recovered from another object.
 2. `761.mp3` raw bytes (held!) as a mod-29 additive stream at offsets — the author XOR'd this
    exact file against the tweet stream to produce the Gematria Primus. **TESTED** (lane 122): official file
    md5 946a3ba94aac53ef30415eaa489bcecb, eight streams null at n = 3000, 7 of 8 below the null.
@@ -170,8 +172,10 @@ this type in 2012–2013?* Everything in Tier 1 answers yes.
 4. `Interconnectedness.mp3` (2014) raw bytes — the OpenPuff carrier. **TESTED** (lane 124): held via the
    community mirror (`tool/storage/interconnected.mp3`, 6 651 873 B; `mp3stego.mp3`, 1 795 542 B), four
    streams, all null at n = 3000.
-5. `tmp/folly` / `tmp/wisdom` (3,368 B, held) — the community's canonical "never used" files.
-6. `prime_echo` ELF / `cicada` script / `SPLASH.RLE` / `3301.img` — never pulled.
+5. `tmp/folly` / `tmp/wisdom` (3,368 B, held; **identical to each other**) — **TESTED** (lane 126): cycled
+   stream, z +1.27 — NUL.
+6. `prime_echo` (a shell script, not an ELF) / `cicada` script — **TESTED** (lane 126), bytes cycled, z +0.19.
+   `SPLASH.RLE` / `3301.img` — still never pulled: the last Tier-1 row whose bytes are absent.
 
 **Tier 2 — published number sequences never used as keystreams.**
 7. The 2012 book-code number list (76 pairs) and the two poster book codes.

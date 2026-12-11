@@ -5325,3 +5325,58 @@ support or refute the PHP-RNG prior for the key -- which remains a prior, not a 
 holds key material" and "the community mirror might hold the author's tooling" -- are both checked and both
 empty, with the artefacts decoded rather than guessed at. The recording is the point: the next person to read
 `other/infotomb/` will know it is five page scans.
+
+## Lane 126 (2026-12-11) -- the Cicada OS `DATA/` pads: the inventory's first Tier-1 row, fed and null
+
+`round10b/PA-3/ARTIFACT-INVENTORY.md` ranks its input classes by one question -- *did the author herself use
+artefacts of this type as pads?* -- and Tier 1 answers it with documents: `telnet hint` XOR `DATA/_560.00` gives
+the "forest/trees" message, and the phone-poster payloads (`Dataset:13 / Offset:12821`, `Dataset:17 /
+Offset:77977`) XOR `560.13` / `560.17` give the per-location onion addresses. That is a published, indexed,
+offset-addressed pad library, written by the same person a year before Liber Primus, on a boot screen that says
+"The key is all around you."  The files live in the community mirror `krisyotam/cicada3301` under
+`puzzles/2013/cicada-os/` and were fetched today.
+
+**Three facts on arrival, all of them corrections to the inventory.**
+
+1. `tmp/folly` and `tmp/wisdom` are **byte-identical** (3 368 B, md5 `0c7d18e82cdac189d165706db4064a84`). The
+   inventory's "the community's canonical never-used files" is one file under two names, so the class has one
+   member, not two.
+2. `DATA/560.13` is a **134-byte Git LFS pointer** in the mirror, not the file: `oid
+   sha256:db79072ce580efa54acf5f31f3ef0eb00aef867871a051d04e27ee5e7fbc112f, size 118818811`. The inventory's
+   "resolve them" is a real instruction: a plain `raw.githubusercontent.com` fetch returns the pointer, and the
+   object *is* retrievable from the LFS batch API (`POST /info/lfs/objects/batch`, operation `download`).
+3. `usr_local_bin/prime_echo` is not an ELF: it is a 12 248-byte `/bin/ash` script that prints primes with
+   sleeps. Its bytes are what a naive "feed the file" test eats, but its channel is *timing*, and the primes
+   themselves are already a swept family (boot sequence pausing at 1033 / 3301).
+
+**The test.** Each file's bytes mod 29 as the additive key stream at the start of the file (and reversed, for the
+two long ones), scored at n = 3000 runes by the length-robust skip-aware DP against `lane_keyspace_batch.model()`
+with `supp = 0.812884`. Files shorter than the book are cycled, and the bar is the maximum over an equal number of
+random streams.
+
+| stream | bytes | score | z |
+|---|---|---|---|
+| `_560.00` @ 0 | 3 992 970 | -4.7494 | **+2.18** |
+| `_560.00` @ rev | 3 992 970 | -4.7754 | +0.68 |
+| `560.17` @ 0 | 1 183 811 | -4.7963 | -0.52 |
+| `560.17` @ rev | 1 183 811 | -4.8015 | -0.82 |
+| `folly` = `wisdom` (cycled) | 3 368 | -4.7651 | +1.27 |
+| `prime_echo` @ 0 (cycled) | 12 248 | -4.7838 | +0.19 |
+| `prime_echo` @ rev (cycled) | 12 248 | -4.7813 | +0.34 |
+
+null (8 random streams, n = 3000): **-4.7872 +- 0.0174**.
+
+**Verdict: NUL.** Seven cells, best z = +2.18, and the expected maximum of seven draws from this null is ~+1.7;
+nothing reaches the z = 5 bar, and `_560.00` -- the one file the author demonstrably used as a pad -- sits inside
+the body of the null. The class is closed *for the operation the cipher family actually uses* (mod-29 additive,
+file byte order, file start), which is also why the community's "XOR all the things" campaign could not have hit
+it: XOR between files is not addition against rune indices.
+
+**Named trigger to reopen.** The three `DATA/` files are only ever addressed *at an offset* in the puzzles they
+come from, and those offsets are published (`12821`, `77977`). This lane used offset 0, because "the key is all
+around you" gives no reason to prefer the poster offsets. If a future lane recovers a numeric offset from an
+unrelated object (book code, server-status field, phone number), re-run this lane at that offset: 1.5 s per cell.
+
+**What is left of Tier 1.** Row 24f: `SPLASH.RLE` and the `3301.img` filesystem inside the 130 MB
+`archive.org/details/3301.iso` -- never pulled, the only Tier-1 row whose bytes are still absent. Tier-1 item 6
+resolves to `prime_echo` (tested here) plus `usr_local_bin/cicada` (106 B wrapper).
