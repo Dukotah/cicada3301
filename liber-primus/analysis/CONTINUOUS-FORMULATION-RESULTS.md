@@ -6062,17 +6062,58 @@ file) and `diff` (key = differences of the file) as well as `id`. All eight pads
 | pad | offsets | `cumsum` best z (bar) | `diff` best z (bar) |
 |---|---|---|---|
 | `560.13` | 118 816 212 | +5.87 (9.40) | +5.42 (9.40) |
-| `interconnected.mp3` | 6 649 274 | +5.11 (8.44) | -- running |
-| `761.mp3` | 4 008 133 | +4.66 (8.27) | -- running |
-| `_560.00` | 3 990 371 | +5.02 (8.27) | -- running |
-| `mp3stego.mp3` | 1 792 943 | +5.31 (8.00) | -- running |
-| `560.17` | 1 181 212 | +4.63 (7.86) | -- running |
-| `prime_echo` | 9 649 | +3.91 (6.26) | -- running |
-| `folly` = `wisdom` | 769 | +2.78 (5.42) | -- running |
+| `interconnected.mp3` | 6 649 274 | +5.11 (8.44) | +5.52 (8.44) |
+| `761.mp3` | 4 008 133 | +4.66 (8.27) | +4.88 (8.27) |
+| `_560.00` | 3 990 371 | +5.02 (8.27) | +4.59 (8.27) |
+| `mp3stego.mp3` | 1 792 943 | +5.31 (8.00) | +4.62 (8.00) |
+| `560.17` | 1 181 212 | +4.63 (7.86) | +4.65 (7.86) |
+| `prime_echo` | 9 649 | +3.91 (6.26) | +2.99 (6.26) |
+| `folly` = `wisdom` | 769 | +2.78 (5.42) | +2.83 (5.42) |
 
-**Verdict: NUL on every cell.** The `cumsum` column alone adds 136 M more cells and moves nothing: the largest z in it
-is +5.87, against a bar of 9.40 for the file that produced it.
+**The four page images held here** (`0.jpg`, `1.jpg`, `20.jpg`, `57.jpg` from the Internet Archive item, 315 k-693 k
+alignments each) were scanned the same way under `id`: best z +4.54, +3.32, +2.98, +2.42 against bars of 7.68, 7.67,
+7.60, 7.42 -- NUL. That is the "the book is its own pad" hypothesis at every alignment for the pages this tree holds.
+
+**Verdict: NUL on every cell.** The two transform columns add ~272 M more cells and move nothing: the largest z
+anywhere in them is +5.87 (`560.13` under `cumsum`), against a bar of 9.40 for the file that produced it.
 
 **What this completes.** The pad family is now closed along *both* axes that a key stream has -- file and operation:
 every held artefact, every byte alignment, and all three of `id`, `cumsum`, `diff`, at n = 1200, with per-file
-extreme-value bars. Nothing in the corpus's artefact inventory remains both held and untested in this family.
+extreme-value bars -- **~409 million cells in total** (136 M `id` + 136 M `cumsum` + 134 M `diff` + 2.2 M page images).
+Nothing in the corpus's artefact inventory remains both held and untested in this family.
+
+## Lane 144 (2026-12-11) -- the V-DELETE instrument calibrated at 2^24: its tail is heavy, its bar is an absolute score, and the running flags are noise
+
+The pdfTeX V-DELETE sweep (`lane_gpu_twooffset.py sweep tex 0 16777216`, in flight) reports "flags at z > 5" against a
+null taken from its *first chunk* of 8 192 seeds. By 3.5 M seeds it had 19 such flags, where a Gaussian null predicts
+zero. That is not a signal; it is the instrument, and it needed measuring before anyone reads those flags.
+
+**The tail, measured.** 40 000 random seeds from the swept range, same kernel, same n = 1200:
+
+| quantity | value |
+|---|---|
+| median | **-3.5827** |
+| sd | 0.0166 |
+| cells above 4 sigma (bulk) | 5 (Gaussian expectation 1.3) |
+| cells above 5 sigma (bulk) | **2** (Gaussian expectation 0.02) |
+| quantile 0.999 / 0.9999 / 0.99999 / max | +3.33 / +4.02 / +5.46 / **+5.68** sigma |
+| **planted-true** (seed 200001, 980 printed / 220 dropped) | **-2.7682** (z **+48.9**) |
+| bar for 16 777 216 cells (median + 8.75 sd) | **-3.4400** |
+
+**What this settles.** The V-DELETE statistic's right tail is roughly two orders of magnitude heavier than a normal's
+in the 5-sigma region -- 2 cells in 40 000 above z = 5, where Gaussian says 0.02 -- because the statistic is a maximum
+over delete patterns. So:
+
+1. **A z bar from the bulk is the wrong threshold for this instrument**, and the sweep's flag list is informational
+   only. Nineteen flags in 3.5 M cells is what this tail produces; it is not a candidate list.
+2. **The correct bar is an absolute score: -3.4400** for 2^24 cells. The sweep's best so far is **-3.4860**, i.e.
+   *below* the bar, and it has not moved in 3.5 M seeds.
+3. **The instrument is strong where it matters**: a planted true key of the same family scores **-2.7682**, which is
+   **+0.81 nats above the null and 49 sigma out** -- four times the bar's distance. So a real key cannot hide here,
+   and that is what makes the tail irrelevant to the verdict rather than dangerous.
+
+**Method note for the ledger.** This is the third instrument in the project whose null had to be measured rather than
+assumed (after the drift DP's CPU/GPU split, lane 135, and the `len(K)` scale, lane 128). The pattern is the same each
+time: a statistic that maximises over something -- paths, delete patterns, alignments -- needs its *own* extreme-value
+calibration, and the calibration must be redone whenever the number of cells changes, because the bar is a function of
+both the tail and N.
