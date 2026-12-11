@@ -5179,3 +5179,39 @@ purchased elsewhere or generated, and neither version carries a clue the census 
 
 The door is closed, and it is closed with a count instead of an impression -- which is the only form of
 closure this project accepts.
+
+## Lane 122 (2026-12-11) -- 761.mp3 as a mod-29 pad: the artifact test the inventory has always marked "never"
+
+`round10b/PA-3/ARTIFACT-INVENTORY.md` item 26 is explicit: the poem text and the number 1595277641 were
+fed as a PRNG seed long ago, but "the 4 MB of MP3 bytes as a mod-29 keystream: **never**", and the inventory's
+own follow-up list repeats it. It is the cheapest test in the whole artifact set -- key material the author
+demonstrably published, shipped alongside the book, never used as a pad.
+
+**The artifact, verified rather than assumed.** Internet Archive item `cicada-761`, file
+`2013_02_761.MP3`: 4 010 732 bytes, md5 **946a3ba94aac53ef30415eaa489bcecb** (matches the item metadata), ID3v2
+tag of 196 bytes, so the audio stream starts at offset **206** -- the alignment an author would use if the
+alignment meant anything.
+
+| stream | score at n = 3000 | z |
+|---|---|---|
+| bytes mod 29 from offset 0 | -4.7897 | -1.52 |
+| from offset 10 | -4.8078 | -2.66 |
+| from offset 206 (audio start) | -4.8065 | -2.58 |
+| from offset 1024 | -4.7846 | -1.20 |
+| from offset 4096 | -4.7888 | -1.46 |
+| reversed from the end | -4.8205 | -3.46 |
+| every 2nd byte from 206 | -4.7906 | -1.58 |
+| every 3rd byte from 206 | -4.7483 | **+1.09** |
+
+null: 8 random byte streams of the same length through the same instrument, **-4.7656 +- 0.0159**.
+
+Nothing is above the bar, and the shape of the table is the reason to believe it: seven of the eight variants
+read *below* the null, which is what a wrong key looks like, and the eighth is +1.09, i.e. the best of eight
+draws. The instrument is the drift-aware one and the length was chosen so the drift (~85 at n = 3000) is five
+times the old window, so this is not the blind version of the test that produced so many of the project's
+earlier false negatives.
+
+A scan of every byte offset in the first 4 KB is running in the background (`scan` mode), judged against the
+extreme-value bar for 4 096 draws rather than against 5 sigma: with that many hypotheses the expected maximum
+of a null is ~3.5, and the block's own median and sd are the null, because one 4 KB slice of MP3 is as
+un-keystream-like as another.
