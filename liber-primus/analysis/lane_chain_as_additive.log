@@ -1,0 +1,17 @@
+GATE  planted chain, cumulative key: true -2.5588  wrong -4.8079 +- 0.0164  (margin +2.2492)
+
+corpus n=3000 len(K)=4400
+null id      -4.7623 +- 0.0203
+null cumsum  -4.7639 +- 0.0187
+null diff    -4.7643 +- 0.0145
+  pad 560.13           cumsum    -4.7580  z  +0.32  
+  pad _560.00          cumsum    -4.7802  z  -0.87  
+  pad 560.17           cumsum    -4.7835  z  -1.05  
+  pad 761.mp3          cumsum    -4.7998  z  -1.92  
+  pad interconnected   cumsum    -4.7618  z  +0.11  
+  glibc(sig)           cumsum    -4.7591  z  +0.26  
+  mt(sig)              cumsum    -4.7319  z  +1.71  
+  cpyth(sig)           cumsum    -4.7389  z  +1.34  
+  sha256(sig)          cumsum    -4.7753  z  -0.61  
+  totient              cumsum    -4.7580  z  +0.32  
+best: cpyth(sig)/diff  z +2.78 -> NUL

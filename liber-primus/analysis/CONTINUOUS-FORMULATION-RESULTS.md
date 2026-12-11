@@ -5828,3 +5828,69 @@ pad lanes had to be run against the scorer rather than against a count.
 measures that key-process parameter outright. In the census/DP model simulated here the filter sits on the *output*,
 so the identical number measures `1 - s*` instead. One count, two models, two different parameters -- and only one of
 the two says anything about the key. That is the whole reason lanes 126-134 had to go through the scorer.
+
+## Lanes 139-140 (2026-12-11) -- the chain (differential) family: a powerless instrument, then the algebra that makes it testable, and a NUL with real power
+
+A parallel analysis (Leo-Y-Zhang, September 2026) reads the same doublet deficit as evidence that LP2 is better
+described as a **chain** than as an additive cipher: `C_i = C_{i-1} + step_i` with `step_i` non-zero from a flat
+aperiodic stream. That description is outside every instrument in this project, because here the plaintext is added
+to a *key*, never to the previous ciphertext. Two lanes: the first shows the obvious way to test it is nearly
+powerless, the second shows the right way and gets a real bound.
+
+**Lane 139, the difference-chain statistic.** Under the chain model `dP_i = dC_i - step_i`, so a candidate stream
+plays the role of `step` and the recovered object is the plaintext's *difference*. Lane 34b's order-2 chain model
+(`lane_diffchain.fit_chain`) scored the recovered differences, gated on a planted chain ciphertext built from English
+with a known step stream:
+
+| order / alpha | true | wrong keys | z |
+|---|---|---|---|
+| 1 / 0.3 | -3.7864 | -3.7797 +- 0.0063 | **-1.07** |
+| 2 / 0.1 | -4.7321 | -4.7726 +- 0.0168 | +2.41 |
+| 2 / 0.3 | -4.2166 | -4.2482 +- 0.0124 | +2.55 |
+| 3 / 1.0 | -3.3930 | -3.3981 +- 0.0016 | **+3.13** |
+
+Best in-sample separation is z = +3.1-3.8 across nine settings, i.e. the statistic that was designed to be blind to a
+shift is nearly blind to a chain as well: English *differences* are not much more likely than uniform under a smoothed
+difference model. On the corpus with a 40-stream null (-4.2517 +- 0.0118) every candidate sat inside noise --
+`560.17` +0.94, `761.mp3` +0.81, `glibc(sig)` +0.70, `560.13` +0.59, totient +0.57, `sha256(sig)` -0.07,
+`_560.00` -0.75, `cpyth(sig)` -0.81, `mt(sig)` -1.62 -- a NUL that means little, because the instrument could not
+have seen a true key either.
+
+**Lane 140, the algebra that fixes it.** A chain cipher is an additive cipher under a cumulative key:
+
+```
+dC_i = dP_i + step_i   =>   C_i = P_i + K_i,   K_i = cumsum(step)_i   (up to a constant)
+```
+
+so the project's *strong* instrument -- the skip-aware drift DP, planted-true margin +2.27 nats -- covers the chain
+family exactly, provided it is handed **running sums** of candidate streams. No lane had ever done that: every pad
+and clock lane fed the stream itself, and a running sum of a uniform stream is a random walk, not white. Gate first,
+on a planted chain ciphertext with a cumulative key: true **-2.5588** against wrong keys **-4.8079 +- 0.0164**, a
+margin of **+2.2492 nats** -- the instrument is back at full strength.
+
+Corpus, n = 3000, `len(K) = 4400`, per-transform null of 10 streams:
+
+| candidate | `cumsum` key | z |
+|---|---|---|
+| `560.13` | -4.7580 | +0.32 |
+| `_560.00` | -4.7802 | -0.87 |
+| `560.17` | -4.7835 | -1.05 |
+| `761.mp3` @206 | -4.7998 | -1.92 |
+| `interconnected.mp3` | -4.7618 | +0.11 |
+| `glibc(sig)` | -4.7591 | +0.26 |
+| `mt(sig)` | -4.7319 | +1.71 |
+| `cpyth(sig)` | -4.7389 | +1.34 |
+| `sha256(sig)` | -4.7753 | -0.61 |
+| totient | -4.7580 | +0.32 |
+
+null: `id` -4.7623 +- 0.0203, **`cumsum` -4.7639 +- 0.0187**, `diff` -4.7643 +- 0.0145.
+
+**Verdict: NUL.** 30 cells (10 candidates x 3 transforms), best z = +2.78 (`cpyth(sig)` under the `diff` transform),
+and the expected maximum of 30 draws is ~2.6. But unlike lane 139 this NUL is *informative*: with a margin of +2.25
+nats, a true chain key drawn from any of these sources would have landed near -2.5 and cleared every bar by ~120 sigma.
+
+**What this settles.** The chain description of LP2 is now testable here and tested: the family is the additive family
+with cumulative keys, the cumulative keys of every artefact and clock seed the project holds are null, and the
+cumulative transform is now part of the standard set (`lane_chain_as_additive.py`). What remains untested in that
+family is a step stream the project does not possess -- which is the same wall as everywhere else, now with one more
+operation that has been ruled out over the material we have.
