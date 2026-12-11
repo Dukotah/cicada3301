@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 |---|---:|
 | ОТКРЫТО | 21 |
 | ПРОВЕРЕНО | 52 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 38 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 40 |
 | ОПРОВЕРГНУТО | 34 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 35 |
-| **всего записей** | **184** |
+| экспериментов всего | 36 |
+| **всего записей** | **187** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -129,6 +129,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-EX-22` | The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random inverti… | Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the re… | `lane_228b_hill_doublets.py` |
 | `K-EX-23` | A prime-indexed self-key is excluded: k_i = book[prime_i mod N] and its three natural variants decode to at best -7.4551 against a matched null of -7.5039 +- 0.0190 whose maximum is -7.4498 | The construction was not covered by anything we held: K-EX-12 is an additive concatenated keytext, K-EX-18 is a plaintext-independent stream and a book-indexed stream is derived from the book, K-COR-19 excludes only the residue stream (prime_i - 1) mod 29 that solves AN END. The null matters here and a naive one would… | `lane_230.json` |
 | `K-EX-24` | The 256-byte payload is opaque to every surface test: no magic number at any offset (the single 0x99 is what one byte of chance looks like in 256 bytes), no text in any of the 512 case-ambiguous tran… | This is what a negative on a payload should look like: the tests are cheap and exhaustive over the transcription freedom we actually have. The nine cells where the transcriber's own decimal rendering disagrees with the notation are all case-ambiguous glyphs (I/i, l/L, O/o, W/w), which bounds the enumeration at 2^9 rat… | `lane_233.json` |
+| `K-EX-25` | The 256-byte payload is no elementary stream: it matches the totient stream that solves AN END at 18 of 256 symbols and the primes mod 29 at 21 of 256, both exactly the expected maximum of a 256-offs… | The reference rate makes this easy to read: two unrelated mod-29 sequences of 256 symbols agree 8.8 times on average with sd 2.9, so 18 and 21 look like signal only until one remembers that the search is over 256 offsets -- the expected maximum of 256 draws is about 18. Both land there, which is what a null maximum lo… | `lane_234.json` |
+| `K-EX-26` | Re-running the payload-as-key test on the three bytes the code pages correct changes nothing: the skip-aware beam gives -6.732 for the corrected payload against -6.744 for the canonical file, both fa… | Campaign XVIII's negative (best -6.756, zero hits over -5.5) was measured on canon_256.bin. Lane 235 established that the book itself reads three of those bytes differently -- the case pairs 1l, 0l, 3I -- so the test was re-run rather than assumed, with the same instrument and the same 55 pages, both signs and both at… | `lane_236.json` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-GEN-04` | PHP actual `mt_rand` stream | ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h | `del_status.txt` |
 | `K-GEN-05` | CPython 2.7 MT (`init_by_array`, 2³² object) | 0.75 % and climbing (2 slices of 6) · −4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live: 37.59 % of the two CPython 2.7 slices at ~51 k seeds/s, best -4.7902, zero flags, eta ~5.3 h | `py27_s2_status.txt` |
@@ -234,6 +236,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-231-CODES` | What is the 256-entry code table, structurally -- and is digit 4's rarity an anomaly or the notation working? | pass | `` |
 | `EXP-232-PAYLOAD` | What are the three code pages: a codebook, or a byte string -- and is it readable? | pass | `` |
 | `EXP-235-PAYLOADID` | Is the payload on the silent code pages the same object as the OutGuess payload of pages 49-51? | pass | `` |
+| `EXP-236-CORRECTED` | Do the three bytes the code pages supply unlock the payload as a keystream? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
