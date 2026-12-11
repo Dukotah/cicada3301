@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **173** — bounded 47, established 66, open 20, superseded 36, unverified 4
+claims: **174** — bounded 47, established 67, open 20, superseded 36, unverified 4
 
-experiments: **65**
+experiments: **67**
 
 ## Frontier
 
@@ -768,7 +768,7 @@ Drifted:
 
 * **K-COR-34** [established]: The AN END page is enciphered rune-wise as c = p + (q_i - 1) mod 29 with q_i the consecutive primes from 2 and both texts in Gematria Primus order (F U TH O R C G W H N I J EO P X S T B E M L NG OE D A AE Y IA EA).
   * Verified on the page's own known English: stanza 1 is 45/45 exact over keys from prime 2, stanza 2 is 39/40 over keys 45..84. The key for a rune is therefore the predecessor of a prime, i.e. phi(q) at primes, which is why the parable of the page is prime-fixed (1259 x 1031 x 1229 = 1595277641). No key material is secret: the stream is fully determined by the primes, so this page carries no key and cannot be evidence for a book-wide key. Open: the one deviating rune of stanza 2, and whether any LP2 page uses the same stream.
-  * evidence: `analysis/lane_263_anend_std.py`*, `analysis/lane_259c_align.py`*, `analysis/lane_260_prime_minus_one.py`*, `analysis/lane_261_anend_decrypt.py`*
+  * evidence: `analysis/lane_263_anend_std.py`*, `analysis/lane_259c_align.py`*, `analysis/lane_260_prime_minus_one.py`*, `analysis/lane_261_anend_decrypt.py`*, `analysis/lane_272_escape_lp2.py`*, `analysis/lane_273_escape_control.py`*
 * **K-COR-35** [bounded]: LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-primes, safe primes or emirps, from any start among the first 1.2M primes, in either sign.
   * The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream whose start is derived per page (for example from the page's own numbers or from the 256-byte payload), a stream over the Gematria *values* rather than the indices, or a prime stream that is one of two layers. Reopen with any of those, or with a longer prime list.
   * evidence: `analysis/lane_265_planted_control.py`*, `analysis/lane_264_lp2_prime_scan.py`*, `analysis/lane_266_prime_family_scan.py`*, `analysis/lane_267_arith_scan.py`*
@@ -778,6 +778,9 @@ Drifted:
 * **K-COR-37** [bounded]: LP2 is not a keyless-stream cipher: no page decodes under a parameter-free transform of its own ciphertext, nor under the digit streams of pi, e, sqrt2, phi, the primes or the prime gaps, from any start.
   * Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from the start of each expansion with every start offset, so a page that starts at a translation of the digits (a fixed skip plus per-page shift), or a two-layer construction, is not excluded.
   * evidence: `analysis/lane_269_keyless_constants.py`*
+* **K-COR-38** [established]: The AN END page is fully explained by c = p + (q_s - 1) mod 29 over consecutive primes with one extra rule: a plaintext F is written literally and consumes no prime. With that rule the page enciphers 85 of 85 runes.
+  * Stanza 1 (45 runes) takes keys 0..44 with no escapes, because its text contains no F. Stanza 2 (40 runes) takes keys 45..83 and contains exactly one F, the F of OF at position 11: the page writes F there unshifted and the stream does not advance, which reproduces its ciphertext exactly, 40 of 40. The whole page therefore consumes 84 primes for 85 runes, and the single deviating rune left open in K-COR-34 is closed. The rule is the community's 'F-skip' and matches the published totient-cipher description of this page; the evidence here is independent, derived from the ciphertext and the known …
+  * evidence: `analysis/lane_272_escape_lp2.py`*, `analysis/lane_273_escape_control.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1029,6 +1032,14 @@ Drifted:
   * method: Page 73 is the one page with fully known plaintext (K-COR-34), so its dots are the place to learn the rule. Segment the page image into text lines and glyph columns, find isolated round blobs by connected components, and compare each dot's x to the nearest glyph centre in every line. Then compare the observed distances with the null distribution obtained by drawing random x positions in the same text block (2000 draws, seed 3301), and test a 29-cell grid whose cells would hold a rune index (analysis/lane_271_dots.py).
   * result: Exactly five dots, all 69 x 70 px at fill 0.74, at normalized positions x = 0.364, 0.384, 0.460, 0.587, 0.668 and y = 0.680, 0.699, 0.746, 0.752, 0.763. Nearest-glyph distances are 1.3, 3.4, 6.6, 8.6, 9.8 px, mean 5.9, while random x positions in the same block give mean 6.0 px (quartiles 1.9 / 4.9 / 8.9), p = 0.57. The 29-cell position fractions are 0.34, 0.59, 0.69, 0.79, 0.87, i.e. no grid either. The dots carry no column information on the known page.
   * artifacts: `analysis/lane_271_dots.py`
+* **EXP-272-ESCAPE-LP2** [negative] Do the unsolved LP2 pages use the complete AN END generator, that is with the F-escape rule?
+  * method: Decode each of the six LP2 files with the escape-aware DP (state = stream offset and previous rune; an escape is the zero-cost branch taken when the ciphertext rune is F), stream started at prime 0 as the AN END page itself does, and score with the English bigram table (analysis/lane_272_escape_lp2.py). The decoder is validated in EXP-273-ESCAPE-CTRL, where it recovers both a planted page and the real AN END page.
+  * result: No page is English. Decoded scores: p15-22 -4.75, p23-26 -4.75, p27-32 -4.79, p33-39 -4.86, p40-53 -4.76, p54-55 -4.97, against -2.74 for the validated English level. The pages are not enciphered with the complete AN END generator from the start of the prime stream.
+  * artifacts: `analysis/lane_272_escape_lp2.py`
+* **EXP-273-ESCAPE-CTRL** [pass] Does the F-escape decoder used against LP2 actually recover a page built with that rule?
+  * method: Encipher 1500 runes of English with c = p + (q_s-1) mod 29 and the rule that a plaintext F is written literally and consumes no prime (61 such runes), decode it with the DP of lane 272, then decode the real AN END page from its ciphertext alone with the same code (analysis/lane_273_escape_control.py).
+  * result: Planted: English scores -2.7435 and the decoder returns -2.7425, i.e. the page is recovered. Real AN END page: the decoder returns -2.7712 for all 85 runes without being told the plaintext or where the escape is. Both are English level, against -5.2 for uniform noise.
+  * artifacts: `analysis/lane_273_escape_control.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 20 |
-| ПРОВЕРЕНО | 66 |
+| ПРОВЕРЕНО | 67 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 47 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 65 |
-| **всего записей** | **238** |
+| экспериментов всего | 67 |
+| **всего записей** | **241** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -71,6 +71,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-33` | The transcription holds roughly half the doubles the pages print: over 21 pages the printed same-word count is 39 in 3 394 pairs (1.15 %) against 19 doublets in the transcription (0.35 %), and the pr… | The sample was doubled because K-COR-32 could only say 10-17. On labels 30-44 the marker-based count gives 3 408 printed glyphs against 3 663 transcribed runes, 2 460 same-word pairs and 28 adjacent identical pairs (1.14 %), while the transcription of the same pages holds 15 doublets (0.41 %). The detector's own effic… | `record_lane257.py` |
 | `K-COR-34` | The AN END page is enciphered rune-wise as c = p + (q_i - 1) mod 29 with q_i the consecutive primes from 2 and both texts in Gematria Primus order (F U TH O R C G W H N I J EO P X S T B E M L NG OE D… | Verified on the page's own known English: stanza 1 is 45/45 exact over keys from prime 2, stanza 2 is 39/40 over keys 45..84. The key for a rune is therefore the predecessor of a prime, i.e. phi(q) at primes, which is why the parable of the page is prime-fixed (1259 x 1031 x 1229 = 1595277641). No key material is secr… | `lane_263_anend_std.py` |
 | `K-COR-36` | The AN END encipherment has no repeat-avoiding filter: repeated runes are written as they come, in both layers. | The page is the only place where plaintext, ciphertext and key are all known exactly. Its plaintext carries adjacent doublets at positions 14 and 23 (E in DEEP and in THERE EXISTS) and the key stream passes through them with the ordinary consecutive-prime steps 13 -> 17 and 24 -> 1, i.e. no prime was redrawn. The ciph… | `lane_270_anend_filter.py` |
+| `K-COR-38` | The AN END page is fully explained by c = p + (q_s - 1) mod 29 over consecutive primes with one extra rule: a plaintext F is written literally and consumes no prime. With that rule the page enciphers… | Stanza 1 (45 runes) takes keys 0..44 with no escapes, because its text contains no F. Stanza 2 (40 runes) takes keys 45..83 and contains exactly one F, the F of OF at position 11: the page writes F there unshifted and the stream does not advance, which reproduces its ciphertext exactly, 40 of 40. The whole page theref… | `lane_272_escape_lp2.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
@@ -288,6 +289,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-269-KEYLESS-CONST` | Does LP2 fall to a keyless transform of its own ciphertext, or to a constant-digit stream? | negative | `` |
 | `EXP-270-ANEND-FILTER` | Does the AN END encipherment avoid adjacent repeated runes, i.e. is there a redraw (F-skip) filter? | negative | `` |
 | `EXP-271-DOTS` | Do the isolated dots on the AN END page index runes of the text, i.e. is there a second channel next to the cipher? | negative | `` |
+| `EXP-272-ESCAPE-LP2` | Do the unsolved LP2 pages use the complete AN END generator, that is with the F-escape rule? | negative | `` |
+| `EXP-273-ESCAPE-CTRL` | Does the F-escape decoder used against LP2 actually recover a page built with that rule? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
