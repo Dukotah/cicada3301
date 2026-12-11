@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **159** — bounded 42, established 56, open 21, superseded 36, unverified 4
 
-experiments: **47**
+experiments: **49**
 
 ## Frontier
 
@@ -904,6 +904,14 @@ Drifted:
   * method: band counting on the row-ink profile with a relative floor, merged bands split by height (lane_246), then peak counting with the minimum distance taken from the profile's own autocorrelation (lane_246b), both at 150 dpi, compared with the runes-per-line vector of every corpus segment
   * result: neither detector calibrates. The band detector returns a single band for the dense pages (PDF 6-14 hold 12 transcribed lines each), while the pages with wide leading separate cleanly (PDF 45-49 give exactly 12 bands of equal height, and 7 of 57 slots reproduce their line count on page i+1). The peak detector overshoots instead: 19-23 peaks for a 12-line page because each glyph carries its own ink structure, 1 087 printed lines against 604 transcribed. So the audit of the '%' slots against printed pages is not decidable with this instrument, and the apparent drift of the segments after slot 48…
   * artifacts: `analysis/lane_246_linecheck.py`, `analysis/lane_246b_peaks.py`
+* **EXP-247-GLYPH300** [negative] Does the glyph counter calibrate at the archive's native 300 dpi, where EXP-242-GLYPH failed on 200 dpi renders?
+  * method: connected components on the published page images 2400x3600 for labels 66/67/68, swept over thresholds 120-180, minimum areas 60-200 and minimum heights 30-50 against the known 160 / 208 / 144 printed glyphs of the code table; then a segmentation-free estimate from the letter pitch measured by autocorrelation of the column-ink profile
+  * result: no. The component count is insensitive to the sweep and lands at 216 / 190 / 225, i.e. +35 %, -9 %, +56 % against the truth, so the errors do not even share a sign. The pitch estimator is worse: its autocorrelation peak carries only 0.15 of the energy and gives pitch 103-163 px, which converts the transcribed lines of five pages into 0.36-0.57 of their rune count. Neither is a counter
+  * artifacts: `analysis/lane_247_counter.py`, `analysis/lane_247_pitch.py`
+* **EXP-248-MARKERS** [inconclusive] Can the printed word markers be counted, to fix the word boundaries of every printed line (K-OPEN-13) and to check that the corpus's '-' markers are the printed ones (K-COR-25)?
+  * method: a printed marker is a small dot of about 9x10 px and 90 px of ink at 300 dpi, measured directly on 45.jpg line 1; count exactly blobs of that signature per printed line on labels 44-51 and compare with the '-' count of the corresponding transcribed lines
+  * result: inconclusive and biased high: 577 printed markers against 359 transcribed over eight pages, ratio 1.61, with single lines reporting 19-26 markers where the transcription records 4-6. Detached strokes of the runes fall inside the same size window, so the counter needs the glyph templates it was meant to replace. The calibration datum is kept: the marker is a dot, not a dash, and its signature is 9x10 px at 300 dpi
+  * artifacts: `analysis/lane_248_markers.py`, `analysis/pageimg/native_45_L1.png`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

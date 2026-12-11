@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 42 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 47 |
-| **всего записей** | **206** |
+| экспериментов всего | 49 |
+| **всего записей** | **208** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -256,6 +256,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-244-FINGERPRINT` | Can the page index be built from line geometry alone, without the community images? | negative | `` |
 | `EXP-245-INDEX` | Which PDF page is which community page label? | pass | `` |
 | `EXP-246-LINES` | With the page index settled, can the transcription be audited against the masters line by line, and does the corpus's '%' segmentation correspond to… | negative | `` |
+| `EXP-247-GLYPH300` | Does the glyph counter calibrate at the archive's native 300 dpi, where EXP-242-GLYPH failed on 200 dpi renders? | negative | `` |
+| `EXP-248-MARKERS` | Can the printed word markers be counted, to fix the word boundaries of every printed line (K-OPEN-13) and to check that the corpus's '-' markers are… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
