@@ -8113,3 +8113,47 @@ constructions, because all four predict the same uniform-keystream doublet rate 
 front of all of them. Reopen trigger: a transcription that splits or joins words differently (relikd's
 own file, or images with the dash separators re-read) -- the 194b ratio depends on where the word
 boundaries are, so it must be recomputed if the boundaries move.
+
+---
+
+# Lane 197 -- whole-word repetition rules out a word-level codebook
+
+Lane 192 established that the `-` separators are word boundaries and that LP2 has 3 226-3 344 words
+of mean length 3.9-4.1, and lane 194a that the first rune of a word carries no structure. Together
+those facts leave two cipher classes with opposite, testable predictions about **repeated words**, and
+no key is needed to separate them:
+
+* **position-wise stream** (any additive keystream): the same plaintext word is enciphered under
+  different keystream each time, so the ciphertext's repeated-word count equals that of a random rune
+  stream with the same word lengths;
+* **word-level codebook** (plaintext word type -> ciphertext word type, read at rune level): the same
+  plaintext word always yields the same ciphertext word, so repeated ciphertext words track English
+  word repetition -- several times the null.
+
+Script `analysis/lane_197_word_repeats.py`; null = 200 corpora with LP2's exact word-length multiset
+and uniform random runes over the 29 (deterministic seeds 4400+s); slot 56 excluded (it is plaintext).
+
+| min word length | LP2 repeated-word extras | null median | null p95 | null max | p | words >= length |
+|---|---|---|---|---|---|---|
+| 1 | 488 | 490 | 506 | 515 | 0.585 | 3 344 |
+| 2 | 197 | 199 | 215 | 224 | 0.585 | 3 024 |
+| 3 | **16** | 12 | 19 | 22 | 0.220 | 2 393 |
+| 4 | 0 | 0 | 1 | 3 | 1.000 | 1 598 |
+
+LP2 sits exactly on the random-rune null at every length. **The power statement is explicit**: a
+planted codebook (same word type -> same fixed random ciphertext word) scores **30** repeats at length
+>= 3 against a null median of 12 and p95 of 19, so this instrument would have seen a codebook of that
+strength, and it does not see one here.
+
+Verdict: **a word-level codebook is excluded.** Combining lanes 192, 194a, 194b and 197, the cipher
+substitutes runes position by position inside words whose boundaries it preserves, and it does not
+carry a word-level lookup table. What survives of the "structural leak" family is the doublet deficit
+(mechanism-side, lane 194c) and nothing else of this kind.
+
+**Named limits.** (i) A codebook applied *under* an additive layer would not show up here -- but such
+a table is not recoverable by this instrument, and it would not change the ciphertext statistics that
+lanes 189-194 measure. (ii) The instrument is only sensitive to repetition of *identical* words; a
+codebook that maps one plaintext word to several ciphertext variants (homophonic) is invisible to it.
+(iii) Tokenisation matters: treating `.` as a separator raises the word count from 3 226 to 3 344 and
+shortens the mean from 4.07 to 3.90; the table above uses the wider tokenisation, and re-running with
+3 226 words does not change any verdict (the repeats are dominated by one-rune words either way).
