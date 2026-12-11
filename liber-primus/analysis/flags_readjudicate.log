@@ -1,0 +1,28 @@
+candidates: 115 seeds from the old and current runs
+corrected scorer, sequences (), (1), (2); null re-measured at every length
+bar at 2**32 = 7.75; HIT requires z to GROW with length
+
+  n =  240: null -4.0208 +- 0.0726 over 64 keys; best candidate z +5.63 (seed 906419)
+  n =  600: null -4.4052 +- 0.0533 over 64 keys; best candidate z +5.45 (seed 103011276)
+  n = 1200: null -4.6150 +- 0.0370 over 64 keys; best candidate z +4.35 (seed 103011276)
+
+  seed          z(240)   z(600)  z(1200)   growth 240->1200  labels
+  906419         +5.63    +0.34    +0.44      -5.18        new-run:best
+  82341131       +4.62    +0.50    +0.11      -4.51        old-run
+  7119974        +4.46    -1.58    -0.42      -4.88        old-run
+  107784426      +4.38    +4.13    +2.18      -2.20        old-run
+  13706442       +4.07    +4.27    +2.94      -1.14        old-run
+  98316117       +3.74    +1.34    +0.50      -3.24        old-run
+  85481490       +3.69    +0.37    +0.50      -3.19        old-run
+  65461571       +3.65    +2.37    +1.09      -2.55        old-run
+  101120630      +3.62    +0.48    +1.21      -2.41        old-run
+  3354983        +3.59    +1.19    +0.98      -2.61        old-run
+  32088871       +3.59    +2.39    +2.63      -0.95        old-run
+  74444197       +3.56    -0.32    -0.06      -3.62        old-run
+  49093222       +3.50    +1.44    +1.33      -2.17        old-run
+  76270507       +3.50    +2.45    +0.78      -2.71        old-run
+  542297         +3.47    +1.23    +0.84      -2.63        old-run
+
+  largest growth: 103011276 (+1.49), 66523015 (+1.37), 109041170 (+0.92), 78771638 (+0.88), 97118256 (+0.87)
+  candidates clearing the 7.75 bar AND growing > 1.0: none
+  => all 115 flags are null samples under the corrected instrument too.

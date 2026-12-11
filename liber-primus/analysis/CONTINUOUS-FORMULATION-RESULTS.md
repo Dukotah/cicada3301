@@ -4103,3 +4103,40 @@ tying d to a measured quantity.
 
 That is how C16 now stands: closed for this instrument family, with four measured
 attempts and a stated reason, rather than parked on one failed test.
+
+## Lane 90 (2026-12-11) -- the 115 flags re-adjudicated: the new instrument finds them weaker, not stronger
+
+Everything in the sweep pipeline changed under the flags, so they had to be
+re-scored rather than inherited: the scorer (both refusal variants), the null
+(-4.1488 +- 0.0820 against -4.6564 +- 0.0774) and the bar (7.75 against 9.26 at
+2**32). `lane_flags_readjudicate.py` takes all 115 distinct seeds from the old
+run's 114 flags plus the current run's best, regenerates each key stream and
+scores it at n = 240, 600 and 1200 against a null measured at every length.
+
+A gate came first, because the length test needs a chained generator: CPython
+2.7's `int(random() * 29)` for n up to 1300 runes, obtained by chaining twists.
+Verified against `random.Random(seed)` itself on 6 seeds (0, 1, 42, 12345, 2**31,
+2**32-1): **0 mismatches in 1300 runes each**.
+
+| seed | z(240) | z(600) | z(1200) | growth | label |
+|---|---|---|---|---|---|
+| 906419 | +5.63 | +0.34 | +0.44 | -5.18 | current run's best |
+| 82341131 | +4.62 | +0.50 | +0.11 | -4.51 | old run |
+| 7119974 | +4.46 | -1.58 | -0.42 | -4.88 | old run |
+| 107784426 | +4.38 | +4.13 | +2.18 | -2.20 | old run |
+| 13706442 | +4.07 | +4.27 | +2.94 | -1.14 | old run |
+
+Nulls at the three lengths: -4.0208 +- 0.0726, -4.4052 +- 0.0533, -4.6150 +- 0.0370.
+
+**Not one candidate clears 7.75, and not one grows.** The largest growth in the
+whole set is +1.49 (seed 103011276) and it starts at z = +2.4, so growth there is a
+fluctuation climbing out of the bulk, not a key rising. The best seed at n = 600
+and at n = 1200 is a *different* seed from the best at 240, which is the signature
+of noise rather than of a candidate.
+
+The informative part is the direction: under the corrected instrument the old flags
+score *lower* (top +5.63 against the +7.50 the same seed family showed under the old
+null). That is what should happen -- they were draws from the old null's tail, and
+the corrected scorer represents more paths, so the same score is less surprising.
+It also means the corrected sweep will flag less often per fixed candidate, which is
+why its bar had to be re-fitted rather than carried over.
