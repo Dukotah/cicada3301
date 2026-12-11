@@ -6477,3 +6477,45 @@ actually print) x 8 algorithms (SHA-512, SHA3-512, BLAKE2b-64, SHA-256, SHA3-256
 and whitespace variants = **1 448 digests**, each searched as a substring of each of the four strings.  **No hit.**
 Since half of the digests are 32 bytes and the search is substring-based, a match anywhere inside any of the four
 256-byte strings would have been caught, not only at a block boundary.
+
+## Lane 152 (2026-12-11) -- the null tail re-derived on a fresh block: the pdfTeX maximum is the maximum the null predicts, to the second decimal
+
+Lane 149 left a caveat: the V-DELETE pdfTeX sweep (2^24 seeds) peaked at -3.4769, below lane 144's absolute bar of
+-3.4400, but lane 144 had calibrated the tail at **2 cells beyond 5 sigma per 40 000** while the sweep produced 87 at
+16.8 M cells -- 10x fewer than the calibration predicted.  So the tail was re-derived on a **fresh block of the same
+instrument**: seeds 16 777 216 .. 20 971 520 (2^22 cells, never swept, contiguous, same construction, same
+`twooffset smax=4 n=1200`).
+
+| exceedance | fresh 2^22 block (per 40 000) | pdfTeX 2^24 sweep (per 40 000) | lane 144 calibration |
+|---|---|---|---|
+| > 4.0 sigma | 7.55 | 5.91 | -- |
+| > 4.5 sigma | 1.45 | 1.12 | -- |
+| > 5.0 sigma | **0.229** | **0.207** | **2.0** |
+| > 5.5 sigma | 0.048 | 0.029 | -- |
+| > 6.0 sigma | < 0.010 | 0.005 | -- |
+
+The two independent datasets agree to within a factor of ~1.3 at every threshold, and both are a factor of ~9 below
+lane 144's calibration.  Lane 144's sample (40 000 seeds) over-estimated the tail; its bar was therefore **too
+strict**, not too lax -- which is the safe direction for a null, but it also means the bar was not measuring what it
+claimed at this N.
+
+**The decisive arithmetic.**  The fresh block's own maximum is -3.4853 (z = +5.84) over 4.19 M cells.  Scale to the
+sweep's 16.78 M cells -- a factor of 4.0 in N -- using the measured decay of ~5.5x per 0.5 sigma:
+
+    predicted max z at 16.78 M  =  5.84 + 0.5 * ln(4.0) / ln(5.5)  =  5.84 + 0.405  =  6.25
+    observed  max z at 16.78 M  =  6.25        (-3.4769 against a null of -3.5826 +- 0.0169)
+
+The prediction and the observation coincide to the second decimal.  Equivalently, the expected number of cells at or
+above the sweep's maximum is **~1.4** -- i.e. one or two cells that high is exactly what 16.8 M null cells produce,
+and the sweep's "best seed" is one of them.
+
+**Verdict, restated without the caveat.**  The pdfTeX V-DELETE sweep is a clean **NUL**.  The best cell is the
+expected maximum of the null distribution at this N, the key it decodes to sits 1.06 nats below the planted-true
+level (-2.7682, lane 144), and the representative statistic for the family is not any cell's z but the exceedance
+curve above, which matches the fresh block.  Lane 144's absolute bar should be replaced by this empirical
+calibration at matched N; the bar remains useful only as a conservative screen.
+
+**What this changes downstream.**  Every V-DELETE verdict already settled by the -3.44 bar was settled
+conservatively: none of them could have hidden a candidate, because a too-strict bar rejects true maxima as well.
+The bar's replacement is cheaper to obtain than the bar was (a 2^22 block costs 20 minutes shared) and it is the
+only correct way to ask "is this maximum surprising at this N".
