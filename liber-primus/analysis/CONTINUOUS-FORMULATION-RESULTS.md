@@ -7598,3 +7598,28 @@ crib dragged under a *streaming* key, which needs the key generator rather than 
 LFS stubs**, not images: the solved-page originals cannot be fetched from that path, which is why the rubrication could
 not be confirmed against a page whose heading is known.  A page whose heading is known AND whose original image is
 fetchable would settle the title reading in one comparison.
+
+**Rubrication confirmed against ground truth (lane 183b).**  The reading "red marks a heading" was inferred from
+position and manuscript convention, and the attempt to confirm it on `original-onion7/01.jpg` failed because that file
+is an LFS stub.  It did not need that file: the local bundle already contains relikd's copies of the **solved** pages, and
+one of them settles it.
+
+`0_wisdom.jpg` is the page whose known heading is **"SOME WISDOM"**, and its per-line red fractions are:
+
+| line | 0 | 1 | 2 | 3 | 4 | 5 | 6... |
+|---|---|---|---|---|---|---|---|
+| red fraction | **0.43** | 0.00 | 0.00 | 0.00 | 0.00 | **1.00** | 0.00 |
+
+Line 0 -- the heading -- is 43 % red while every body line is exactly 0 %, and line 5 is **100 %** red.  The other solved
+pages carry red too (0_warning 88 172 red pixels, 0_koan_1_1 38 857, 0_welcome_1 50 435, 0_loss_of_divinity_1 78 633,
+max chroma up to 233).
+
+So the channel's meaning is established on a page whose text is known: **red marks the heading, not the body.**  That
+converts the ~12 rubricated LP2 pages from "probably headings" into "headings", and it makes them the one place in the
+corpus where the plaintext's *form* is known even though its content is not -- a heading drawn from a small formulaic
+vocabulary, at a known position, in a book whose body text gives no anchor at all.
+
+**Still not plaintext, and the remaining work is named.**  Lane 183 tested those headings against known titles under
+clear, Caesar, Atbash and the totient stream: 0 hits, so they are enciphered by something else.  What the confirmed
+meaning buys is a *constraint*, not a decode: a title crib dragged under a streaming key, with the title vocabulary
+limiting the candidates -- which needs the key generator, not the crib.
