@@ -6900,3 +6900,32 @@ roughly eight missing or suppressed runes) degrades the score without hiding the
 The breaking point was not found inside 30 runes, which is already four times what T7 requires; a deliberate search for
 where the drift model finally fails is the honest follow-up, and it is not on the critical path because nothing in the
 corpus suggests a larger discontinuity.
+
+## Lane 162 (2026-12-11) -- five families swept per-second at book length under one process: three PHP reductions closed, two lanes still walking
+
+The queue after lane 156 was five per-second sweeps at book length with the drift-aware beam, all resumable, all under
+one CuPy context (see `GPU-OPS-2026-12.md` for why that matters).  Coverage is now stated as seconds of the plausible
+authoring era 2011-01-01..2017-01-01 (189 388 800 s), not as "a sweep was run".
+
+| lane | family | window | verdict |
+|---|---|---|---|
+| `php5x_era` | PHP 5.x `mt_rand(0,28)`, RAND_RANGE over `temper>>1` (red 1) | 2013-01-01..2015-01-01, **63 072 000 s, 100 %** | **NUL**: best **-4.7749** at 1 369 353 777, nothing above z 5, null median -4.8703 sd 0.0237 |
+| `php0_era` | author-level `mt_rand() % 29` (red 0) | same window, 100 % | **NUL**: best **-4.7979** at 1 357 002 107 |
+| `php2_era` | PHP >= 7.2 `mt_rand(0,28)` == `raw % 29` (red 2) | same window, 100 % | **NUL**: best **-4.7973** at 1 357 001 137 |
+| `py27_era` | CPython-2.7 integer seed, `int(random()*29)` | in flight, 92.8 % of 189 M | no flag so far |
+| `glibc_era` | glibc `random()` TYPE_3 through `srand()` | in flight, 76.4 % | no flag so far |
+
+**What the three closed lanes mean.**  P-4 was the highest-prior *open* generator in the plan, and after lane 156 it was
+a validated instrument rather than a transcription.  The three reductions it admits are now swept over the plausible
+authoring window at full book length with the drift-aware scorer: 189 216 000 seed-scorings (63 072 000 × 3), every one
+of them a real book-length decode attempt, and the best of them sits **0.10 nats above the null median** -- a
+fluctuation, not a key.
+
+**The screening caveat, stated.**  These lanes ran with prefix screening (P = 1 500, bar 5), so per `GPU-OPS-2026-12.md`
+the sensitivity floor is ~0.33 nats/rune of advantage while a real key shows ~2.3.  Every survivor was confirmed at
+full length: 2-15 per lane out of 33-82 million screened, all of them at null level (-4.79 to -4.84).  So the verdict is
+"I no key in this window produces a score above the null", not "the window was sampled".
+
+Still open and named: the same three reductions over the *full* 2011-2017 era (126 M more seeds, ~10 min at the current
+rate), the pdfTeX V-DELETE era lane parked at 129 400 3840 of 1 483 228 800, and implicit PHP seeding
+(`GENERATE_SEED()` mixes time, pid and an LCG), which no `mt_srand(time())` sweep can reach.

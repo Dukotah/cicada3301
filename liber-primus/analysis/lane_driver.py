@@ -62,6 +62,9 @@ def load_lane(spec):
     # checkpoints written by the older one-process-per-lane sweeps carry no name; the spec is the authority
     st["name"] = spec["name"]
     st["family"] = spec["family"]
+    # the spec owns the window: widening `hi` in the spec extends a lane, and `next` still comes from the checkpoint
+    st["lo"] = spec["lo"]
+    st["hi"] = spec["hi"]
     st["ckpt"] = spec["ckpt"]
     st["red"] = spec.get("red", 0)
     st.setdefault("chunks", 0)
