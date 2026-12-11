@@ -1,0 +1,14 @@
+analysis/lane_293_certificate.py: lexicon coverage, two-letter words let noise in.
+analysis/lane_294_certificate_ngram.py: a four-gram letter model, margin collapses to -0.05.
+analysis/lane_295_word_certificate.py: long-word coverage separates a decode from noise.
+analysis/lane_296_autokey.py: the text is not autokeyed at any lag 1..30; control exact.
+analysis/rec_293_296.py: records EXP-293..296, K-COR-51..52.
+
+The project now has a certificate instead of a score. Of three tried, only words of four
+letters or more, drawn from the corpus's own English, separate a true decode from noise,
+and only on a deep candidate: the recovered koan pages read MASTER, INSIDE, YOUR, HEAD,
+THOUGHT, while the best false positive of the sixty pages carries no long word at all.
+
+Autokey from the page's own plaintext is refuted over every lag 1..30, both signs, with a
+control that recovers the koan rune for rune. That closes the last classical family that
+behaves like the observed text: no word key, no repeating key up to 15, no self-key.

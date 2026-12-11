@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **187** — bounded 51, established 75, open 19, superseded 38, unverified 4
+claims: **189** — bounded 52, established 76, open 19, superseded 38, unverified 4
 
-experiments: **85**
+experiments: **89**
 
 ## Frontier
 
@@ -69,6 +69,8 @@ Drifted:
   * FIRFUMFERENFE, THEPRIMESARESACRED, the grid words, CICADA, INSTAR, THREEZEROONE and the rest, under both signs of the shift, on every LP2 source file, with escape-aware decoding: best -4.66 against -2.74 for a genuine decode (EXP-287-KEYWORD-SWEEP). Bounded rather than established because the search covers words this project chose; a keyword it did not think of is not excluded, and the bound is on the vocabulary, not on the cipher.
 * **K-COR-49** — bounded negative: The unsolved pages of Liber Primus are not Vigenere over the 29 runes with a single repeating key of length 1 to 15 under the book's own convention, while the two pages that are Vigenere are recovered blind by that search.
   * Sixty pages that resist every affine map were attacked with the calibrated escape-aware restart search (EXP-291-PAGE-SEARCH, EXP-292-DEEP-CHECK). The two pages the corpus calls Vigenere - 14.jpg and 15.jpg, master 13 and 14, K-COR-46 - come out first and second of sixty and decode to the koan at -2.9491 and -2.697, recovered without their key being supplied. No other page yields English: the only other page above the threshold, page 71, scores -2.936 with length 15 and reads nothing. Bounded, not established: lengths above 15 and keys that change per section are not excluded by this run, and …
+* **K-COR-51** — bounded negative: The unsolved pages are not autokeyed from their own plaintext at any fixed lag from 1 to 30, with a zero seed or a seed from the preceding readable page, under either sign of the shift.
+  * EXP-296-AUTOKEY, with a control that recovers the koan page rune for rune from its own autokeyed ciphertext at lags 7, 13 and 23 (-2.6544), so the decoder and the test are known good. The best of the sixty unsolved pages reaches -4.575, which is page 14 - a page whose cipher is known not to be autokey - and no page comes near -3.5. Bounded: lags above 30, a keystream seeded from text outside the corpus, and autokey inside a single section rather than per page are not excluded.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -811,6 +813,9 @@ Drifted:
 * **K-COR-49** [bounded]: The unsolved pages of Liber Primus are not Vigenere over the 29 runes with a single repeating key of length 1 to 15 under the book's own convention, while the two pages that are Vigenere are recovered blind by that search.
   * Sixty pages that resist every affine map were attacked with the calibrated escape-aware restart search (EXP-291-PAGE-SEARCH, EXP-292-DEEP-CHECK). The two pages the corpus calls Vigenere - 14.jpg and 15.jpg, master 13 and 14, K-COR-46 - come out first and second of sixty and decode to the koan at -2.9491 and -2.697, recovered without their key being supplied. No other page yields English: the only other page above the threshold, page 71, scores -2.936 with length 15 and reads nothing. Bounded, not established: lengths above 15 and keys that change per section are not excluded by this run, and …
   * evidence: `analysis/lane_291_page_search.py`*, `analysis/lane_292_deep_check.py`*
+* **K-COR-51** [bounded]: The unsolved pages are not autokeyed from their own plaintext at any fixed lag from 1 to 30, with a zero seed or a seed from the preceding readable page, under either sign of the shift.
+  * EXP-296-AUTOKEY, with a control that recovers the koan page rune for rune from its own autokeyed ciphertext at lags 7, 13 and 23 (-2.6544), so the decoder and the test are known good. The best of the sixty unsolved pages reaches -4.575, which is page 14 - a page whose cipher is known not to be autokey - and no page comes near -3.5. Bounded: lags above 30, a keystream seeded from text outside the corpus, and autokey inside a single section rather than per page are not excluded.
+  * evidence: `analysis/lane_296_autokey.py`*, `analysis/lane_296_autokey.json`*
 * **K-OPEN-16** [superseded]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
   * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
   * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*, `analysis/lane_286_vigenere_decode.py`*
@@ -838,6 +843,9 @@ Drifted:
 * **K-COR-50** [established]: The rune-bigram score ranks candidate decodes but cannot certify one: a page with no decipherment at all scores above the book's own Vigenere page.
   * Measured: page 71's best candidate reaches -2.936 while the koan page's best reaches -2.9491, and page 71 reads nothing at all (EXP-292-DEEP-CHECK). The gap between a true decode and the best false positive is about 0.05, not the 0.3 that the control in EXP-290 suggested, so any future search must certify on readable text - word matches against the book's own vocabulary - and use the bigram score only to rank.
   * evidence: `analysis/lane_292_deep_check.py`*, `analysis/lane_292_deep_check.json`*
+* **K-COR-52** [established]: Among three certificates tried, only long-word coverage - the fraction of a decode's letters that fall inside words of four letters or more taken from the corpus's own English - separates a true decode from noise, and only when it is applied to a deep search.
+  * The rune-bigram score does not certify (K-COR-50). Lexicon coverage with two-letter words does not either: a shuffled koan reaches 0.476 and page 71 reaches 0.548 (EXP-293-CERT-LEXICON). A four-gram letter model does not either: 50 363 characters of English give a margin of -0.05 (EXP-294-CERT-NGRAM). Words of four letters and more do: the deep koan candidates score 0.258 and 0.121 and read MASTER, INSIDE, YOUR, HEAD, THOUGHT, while page 71 scores 0.0 (EXP-295-CERT-WORDS). The rule this leaves for the rest of the project: a decode is believed when it carries several long words, never when a s…
+  * evidence: `analysis/lane_295_word_certificate.py`*, `analysis/lane_295_word_certificate.json`*, `analysis/lane_294_certificate_ngram.json`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1169,6 +1177,22 @@ Drifted:
   * method: Forty random restarts and four sweeps per length, lengths 11..15, on pages 13, 14 and 71, the best candidate of each verified by the dynamic program and read out as text (analysis/lane_292_deep_check.py).
   * result: The two known pages hold up and improve: page 13 reaches -2.9491 and reads A KOAN. DURING A LESSON THE MASTER EXPLAINED THE I ... THE VOICE INSIDE YOUR HEAD ... THE MASTER ..., page 14 reaches -2.697 and reads THE STUDENT SAID THE VOICE THAT JUST SAID YOU HAVE NO VOICE IS IN YOUR HEAD ... THE STUDENTS WERE ENLIGHTENED - note that page 14 scores better than page 13 here because the keystream of the pair does not restart at the page break, and the search found the right phase on its own. Page 71 reaches -2.936 with length 15 and reads nothing: CEARALDBERENSUNYPUNTHENWHTHTHYDBYTHETOEGRLMM... So …
   * artifacts: `analysis/lane_292_deep_check.py`
+* **EXP-293-CERT-LEXICON** [negative] Can a decode be certified by how much of it falls inside words of the book's own English?
+  * method: Lexicon of the 602 words that occur at least twice in the corpus's English translations, best segmentation by dynamic program, coverage = fraction of letters inside lexicon words, words of two letters and longer; applied to the book's cleartext page, the two recovered koan pages, page 71 and to shuffled and uniform controls (analysis/lane_293_certificate.py).
+  * result: Not as built: two-letter words let noise inflate. The cleartext page reaches 0.72 and the recovered koan 0.754, but a shuffled copy of the koan reaches 0.476 and page 71 - which reads nothing - 0.548, above the shuffled control and near the true decode. The certificate has to exclude short words.
+  * artifacts: `analysis/lane_293_certificate.py`
+* **EXP-294-CERT-NGRAM** [negative] Can a decode be certified by a character n-gram model of the book's English?
+  * method: Four-gram model over letters and space, trained on the corpus's translations (50 363 n-grams), scoring candidate decodes rendered to letters; the same controls as EXP-293 (analysis/lane_294_certificate_ngram.py).
+  * result: No: the margin collapses. The cleartext page scores -2.907 and the recovered koan page -3.141, but page 71 scores -3.435 against -3.379 for a shuffled koan and -3.330 for uniform letters, and the separation between the best true decode and the worst false positive is -0.05. Fifty thousand letters of English is not enough to build a certificate from.
+  * artifacts: `analysis/lane_294_certificate_ngram.py`
+* **EXP-295-CERT-WORDS** [pass] Does restricting the lexicon coverage to words of four letters or more separate a true decode from noise?
+  * method: Same lexicon and segmentation as EXP-293, but only words of four letters and more count, and every page's best candidate from lane 291 is rescored with it (analysis/lane_295_word_certificate.py).
+  * result: On the deep candidates it separates: the recovered koan pages score 0.258 and 0.121 with the words CIRCU, SAID, WHAT, THAT, MASTER, INSIDE, YOUR, HEAD, THOUGHT, and page 71 scores exactly 0.0 with no long word at all. It is not a strong test on the shallow candidates: page 13's cheap candidate scores 0.099 while noise pages 26 and 62 score 0.065 and 0.055 on one accidental word each (THINGS, GREAT). So the certificate must be applied to a deep search, and it needs a count, not just a fraction.
+  * artifacts: `analysis/lane_295_word_certificate.py`
+* **EXP-296-AUTOKEY** [negative] Is the unsolved text autokeyed from its own plaintext, at a fixed lag, rather than keyed by a word?
+  * method: Decode every unsolved page as p = c - p(lag runes back) mod 29, for all lags 1..30, both signs, and with the previous page's cleartext as the seed where the page follows a readable one; decoded and scored, then certified with long-word coverage (analysis/lane_296_autokey.py). Control: the koan page's own plaintext, autokeyed by the same code at lags 7, 13 and 23, must come back intact.
+  * result: The control is exact - all three lags recover the koan rune for rune at -2.6544 - and nothing in the corpus follows it: the best page of sixty is page 14 at -4.575, which is a page whose cipher is known and is not autokey, and no page clears -3.5. The unsolved pages are not autokeyed with a lag up to 30.
+  * artifacts: `analysis/lane_296_autokey.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
