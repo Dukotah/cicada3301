@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **111** — bounded 13, established 13, open 16, superseded 7, unverified 62
+claims: **117** — bounded 15, established 15, open 17, superseded 8, unverified 62
 
-experiments: **14**
+experiments: **19**
 
 ## Frontier
 
@@ -51,6 +51,10 @@ Drifted:
   * 1 926 streams, best full decode -7.46 against readable -4.24. Bounded in the way that matters: the hash constructions are exhaustive (three standard expansions, three hashes, both signs, unbiased symbol extraction), but the secret list is 107 entries -- this says nothing about a secret that is not a word or number the book itself puts on the page.
 * **K-EX-16** — bounded negative: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
   * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
+* **K-EX-17** — bounded negative: The chain/differential class is refuted: the first difference of LP2 is not a language
+  * if c_i = c_i-1 + p_i then the first difference is the plaintext, so its monogram must look like a language; it measures IoC x 29 = 1.0266 against ~1.7 needed, quadgram score -7.463 which is noise, and the second difference is flatter still (1.0026). The same model also fixes the doublet rate to the plaintext frequency of rune F, demanding 0.0067 against 0.022 for English (~12 sigma). Both signs and both orders are covered
+* **K-EX-18** — bounded negative: Every keystream independent of the plaintext is excluded as the LP2 block's direct keystream: for c = p + k with any plaintext, P(c_i = c_i+1) is exactly 1/29, and the book gives 1/150
+  * this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct…
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -65,6 +69,8 @@ Drifted:
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
 * **K-STAT-11** — **rejected**: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
+* **K-STAT-18** — **rejected**: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
+  * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
 
 ## Still open
 
@@ -100,6 +106,8 @@ Drifted:
   * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
 * **K-OPEN-13**: Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths
   * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
+* **K-OPEN-14**: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
+  * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem
 
 ## All claims, by section
 
@@ -206,12 +214,27 @@ Drifted:
 * **K-STAT-17** [established]: The ciphertext has no repeated 8-gram and no repeat longer than chance, so the key is not reused anywhere in the book and Kasiski is not available
   * longest repeated substring is 6 runes (positions 6555 and 12950), exactly what a rune permutation produces (5-6 across 20 draws); zero 8-grams occur twice. Consequence: methods that need a repeated key fragment or a coincident passage have nothing to work with, and a crib cannot be located by matching repeats.
   * evidence: `analysis/lane_213_repeats.py`*, `analysis/lane_213_repeats.json`*
-* **K-STAT-18** [established]: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
+* **K-STAT-18** [superseded]: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
   * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
   * evidence: `analysis/lane_195_t7_ordering.py`*, `analysis/lane_195_t7_ordering.json`*
 * **K-STAT-19** [established]: No two pages share a keystream, so the key does not restart on every page
   * over all 1 485 page pairs the statistic IoC x 29 of c_A - c_B at equal offsets reads 1.15658, against a uniform null of 1.15632 +- 0.00127 (z = +0.2) and 1.2392 +- 0.1156 for the shared-key prediction measured at the same lengths (standard error of the mean about 0.003, so the observation is ~27 sigma below it). AN END's fresh-stream-at-index-0 is therefore a property of that page, and the unsolved pages use a stream that runs continuously.
   * evidence: `analysis/lane_215_shared_key.py`*, `analysis/lane_215_shared_key.json`*
+
+### 3. Statistics of the enciphered block
+
+* **K-COR-20** [established]: The suppressed pairs were not neutralised by insertion, by a fixed increment, or by a word-level rule
+  * insertion would have to turn each AA into an ABA, but ABA pictures stand at 441 against 446.7 expected (z -0.25); 'on collision step to the next symbol' would pile about 360 into one transition and the largest cell carries 29 against 15.3; and the suppression is not lexical: within-word 64 of 10 179 (z -15.59) with a lexical rule demanding 0, across-boundary 22 of 2 722 (z -7.55) with the lexical rule demanding 93.9. What survives is a re-draw of the colliding symbol from the remaining 28
+  * evidence: `analysis/lane_220.json`*
+* **K-EX-18** [bounded]: Every keystream independent of the plaintext is excluded as the LP2 block's direct keystream: for c = p + k with any plaintext, P(c_i = c_i+1) is exactly 1/29, and the book gives 1/150
+  * this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct…
+  * evidence: `analysis/lane_219.json`*
+* **K-STAT-20** [established]: The LP2 block suppresses an adjacent repeated rune by a factor of 5.2: 86 doublets in 12 901 adjacent pairs where any independent stream gives 446
+  * uniform null 446.3 +- 20.8 (z -17.32) and within-page permutation null 446.9 +- 20.6 (z -17.53), so it is not a frequency artefact; 41 of 55 pages individually below -2 sigma and none above +2; per-page counts fit Poisson(1.56) with a maximum of 5 and no second mode, so it is one homogeneous mechanism and not a mixture of filtered and unfiltered pages; the solved pages of the same book give 49 against 61.9 expected (z -1.65), so the book's own cipher machinery does not do this and the effect is specific to the unsolved block
+  * evidence: `analysis/lane_219.json`*
+* **K-STAT-22** [established]: T7 is not an artefact of null choice: the p-values that retired it were read from the wrong column of the same artifact
+  * lane 195 reports three separate nulls -- uniform, uniform_W (definition W, the 60 within-word doublets) and encoder -- and the retiring numbers (0.126/0.487/0.745/...) are the uniform_W row. The statistic they were compared against is the S definition, ac1 = +0.380, whose p under the encoder null is 0.00398 and under the smooth-spline null 0.002 (df 3/6) to 0.019 (df 12). So T7 stands at 2.2-3.5 sigma, not at p = 0.126, and the earlier 'T7 is dead' reading is withdrawn; the smooth-null caveat survives, because the amplitude needed to reach ac1 = 0.38 is forbidden by the gap counts (disp 145 +…
+  * evidence: `analysis/lane_195_t7_ordering.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -264,6 +287,12 @@ Drifted:
   * c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth fetching or sweeping. The bound does not touch a keystream that is already uniform (a hash or PRNG stream) nor a keytext that is not a human language, and it assumes a fixed alphabet indexing.
   * evidence: `analysis/lane_211_monogram_bound.py`*, `analysis/lane_211_monogram_bound.json`*
 
+### 4. Refuted
+
+* **K-EX-17** [bounded]: The chain/differential class is refuted: the first difference of LP2 is not a language
+  * if c_i = c_i-1 + p_i then the first difference is the plaintext, so its monogram must look like a language; it measures IoC x 29 = 1.0266 against ~1.7 needed, quadgram score -7.463 which is noise, and the second difference is flatter still (1.0026). The same model also fixes the doublet rate to the plaintext frequency of rune F, demanding 0.0067 against 0.022 for English (~12 sigma). Both signs and both orders are covered
+  * evidence: `analysis/lane_222.json`*
+
 ### 5. What is still alive
 
 * **K-OPEN-01** [open]: A pad or key stream generated from something outside the book (external object, event stream, physical source)
@@ -295,6 +324,9 @@ Drifted:
 * **K-OPEN-13** [open]: Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths
   * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
   * evidence: `analysis/lane_208_consensus_tokenisation.py`*, `analysis/lane_209_break_mixture.py`*
+* **K-OPEN-14** [open]: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
+  * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem
+  * evidence: `analysis/lane_219.json`*
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -451,8 +483,28 @@ Drifted:
   * method: solve.find_interrupters, the beam that recovers AN END, unmodified, at beam width 120, over the four prefiltered streams times both signs times all 55 pages with the stream offset equal to each page's cumulative rune index: 440 combinations
   * result: best combination -6.768 (n^3, shift-down, page 50), nothing above -5.5, readable being -4.24. The decoded text is dominated by two-letter transliterations (OE, TH, NG, IA), which is why the score stalls well short of English.
   * artifacts: `analysis/lane_217_interrupter_beam.py`, `analysis/lane_217_interrupter_beam.json`
+* **EXP-219-DOUBLETS** [pass] Does LP2 repeat a rune next to itself as often as an iid stream must?
+  * method: census of adjacent-equal pairs over the 55 enciphered slots, against a uniform null and a within-page permutation null, at the corpus length; the same census on the solved pages of the same book as the control
+  * result: 86 doublets in 12 901 pairs; uniform null 446.3 +- 20.8 (z -17.32), permutation null 446.9 +- 20.6 (z -17.53); 41 of 55 pages below -2 sigma, none above +2; per-page counts fit Poisson(1.56) with max 5, so the suppression is homogeneous and not a mixture of page types; solved pages 49 vs 61.9 expected (z -1.65) show nothing
+  * artifacts: `analysis/lane_219_doublets.py`
 * **EXP-219-HASH** [negative] Is the keystream a hash expansion of a short book-grounded secret?
   * method: 107 candidate secrets (the book's cipher keywords, title and parable words, the famous integers and prime concatenations) x 3 expansions (hash chain, counter KDF, digest as base-29 digits) x 3 hashes x 2 signs = 1 926 streams, symbols taken by rejection so the stream is exactly uniform, screened on the first 400 runes and decoded in full for the top 40
   * result: best screened score -7.002 while the noise level is -7.4 with sd about 0.1, i.e. exactly the maximum expected among 1 926 noise draws; the full decodes sit at -7.46. Nothing.
   * artifacts: `analysis/lane_218_hash_streams.py`, `analysis/lane_218_hash_streams.json`
+* **EXP-220-ABA** [fail] Were the missing doublets neutralised by inserting a symbol between them?
+  * method: census of ABA pictures (positions whose two neighbours are equal) against the same uniform null; insertion turns one AA into one ABA, so it must show up as an excess of about +360
+  * result: 441 ABA pictures against 446.7 expected, z -0.25. No compensating excess, so the repeats were not broken by insertion
+  * artifacts: `analysis/lane_220_aba.py`
+* **EXP-221-TRANSITIONS** [pass] Is the whole 29x29 off-diagonal block flat, and does the collision get resolved by a fixed increment?
+  * method: adjacent-pair count matrix per page; chi-square of the off-diagonal block against 'uniform off-diagonal'; the largest single off-diagonal cell against its expectation; row-normalised successor diversity
+  * result: off-diagonal chi2/df 1.60 with rms residual 1.24 and 32 of 841 cells above 3 sigma; the strongest cell carries 29 against 15.3 expected (z +3.33), so 'on collision step to the next symbol' is refuted by a factor of ten; successor diversity 0.9933 +- 0.0038 across all 29 symbols. Solved pages for comparison: chi2/df 4.01, i.e. their short-key structure is visible and LP2's is not
+  * artifacts: `analysis/lane_221_transitions.py`
+* **EXP-222-CHAIN** [negative] Is the block a chain/differential cipher, where the first difference is the plaintext?
+  * method: first and second differences of the enciphered stream, both signs; monogram IoC and quadgram score of each; the plaintext frequency the doublet rate would demand under the chain model
+  * result: first difference IoC x 29 = 1.0266 (a language needs ~1.7), score -7.463 = noise; the model also requires freq(rune F) = 0.0067 in the plaintext against 0.022 for English, i.e. ~12 sigma. Chain class refuted
+  * artifacts: `analysis/lane_222_chain.py`
+* **EXP-223-BOUNDARY** [fail] Is the no-repeat rule lexical, i.e. does it apply inside words only?
+  * method: doublet census split into within-word and across-boundary pairs under rule A segmentation, each against its own binomial 1/29
+  * result: within-word 64 of 10 179 (z -15.59, lexical model demands 0), across-boundary 22 of 2 722 (z -7.55, lexical model demands 93.9). Both halves are suppressed, so the rule is global and not lexical
+  * artifacts: `analysis/lane_223_boundary.py`
 

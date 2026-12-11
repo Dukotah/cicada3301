@@ -58,20 +58,26 @@ Definitions of a doublet (checked, both reported):
       included).  This is the definition the project's 0.664 % and T7 use.
    W  pairs inside a word only: a printer's word gap is not an adjacent pair of the author's
       rune stream.  60 of 9,640 = 0.622 % within words vs 26 of 3,315 = 0.784 % across
-      separators, i.e. no significant difference (z = 1.0), so W is the same process at 70 %
+      separators, i.e. no significant difference (z = -0.94), so W is the same process at 70 %
       of the sample size -- it costs power and buys nothing.  S is primary; W is reported as a
       robustness row.
 
 No file in the repo is modified.  Usage:
     PYTHONUTF8=1 python3 lane_195_t7_ordering.py [--sims N] [--quick] [--no-encoder]
+    PYTHONUTF8=1 python3 lane_195_t7_ordering.py --only lags [--sims N]
+        the lag profile of [T5] alone (Spearman at lags 1..6 plus the portmanteau Q6), ~1 min
+    PYTHONUTF8=1 python3 lane_195_t7_ordering.py --df 3,6,12,24,48 --tag _df48 --sims 600
+        the smoothness ladder is a parameter: df 48 is the boundary where the "smooth" model
+        becomes an episode model (54 basis functions, ~1 s per refit, so run it apart)
+
+Outputs: stdout tables (keyed [T0]..[T5]) and lane_195_t7_ordering[tag].json.
+The main run at --sims 2000 takes ~20 min on one core (the per-simulation refit dominates).
 """
 from __future__ import annotations
 
 import json
 import math
 import os
-import random
-import statistics
 import sys
 import time
 
@@ -214,6 +220,17 @@ def s_ranks_1(x):
     return s_ac1(r)
 
 
+def s_rho_lag(x, k):
+    """Spearman (mid-rank) correlation between gap i and gap i+k."""
+    r = _ranks(x)
+    if len(r) <= k + 2:
+        return 0.0
+    a, b = r[:-k], r[k:]
+    if a.std() == 0 or b.std() == 0:
+        return 0.0
+    return float(((a - a.mean()) * (b - b.mean())).mean() / (a.std() * b.std()))
+
+
 def s_runs(x, h=5):
     """Wald-Wolfowitz runs of sign(x_i - local median of the 2h neighbours, itself excluded).
 
@@ -325,18 +342,30 @@ def d2_penalty(nbasis):
     return D
 
 
-def fit_smooth(pos, X, D, lam, total=None, iters=40):
-    """Penalised multinomial (Poisson-with-fixed-total) fit of a smooth log rate on the site axis.
+def _loglik(pos_idx, X, beta, total):
+    eta = X @ beta
+    eta -= eta.max()
+    a = np.exp(eta)
+    return float(eta[pos_idx].sum() - total * math.log(a.sum()))
 
-    log p_s = X_s beta - log(sum exp(X beta)) + log(total).  Newton, closed form, ~30 columns.
+
+def fit_smooth(pos, X, D, lam, total=None, iters=60):
+    """Penalised multinomial (Poisson with fixed total) fit of a smooth log rate on the site axis.
+
+    log p_s = X_s beta - log(sum exp(X beta)) + log(total).  Newton with backtracking: the
+    penalised log-likelihood is concave, so a damped step is monotone and the effective df is a
+    monotone function of lambda -- without damping Newton overshoots here and the df(lam) curve
+    stops being monotone, which silently destroys a penalty chosen by bisection.
     """
     nsites = X.shape[0]
     total = float(len(pos)) if total is None else float(total)
+    pos_idx = np.asarray(pos, dtype=int) - 1                  # positions are sites 1..n-1
     y = np.zeros(nsites)
-    np.add.at(y, np.asarray(pos, dtype=int) - 1, 1.0)      # positions are sites 1..n-1
+    np.add.at(y, pos_idx, 1.0)
     Xt = X.T
     DtD = D.T @ D
     beta = np.zeros(X.shape[1])
+    ll = _loglik(pos_idx, X, beta, total)
     for _ in range(iters):
         eta = X @ beta
         eta -= eta.max()
@@ -344,21 +373,35 @@ def fit_smooth(pos, X, D, lam, total=None, iters=40):
         p = a / a.sum()
         g = Xt @ (y - total * p) - lam * (DtD @ beta)
         M = total * (X * p[:, None]).T @ X - total * np.outer(Xt @ p, Xt @ p)
-        H = M + lam * DtD + 1e-9 * np.eye(X.shape[1]) * max(1.0, float(np.trace(M)))
+        H = M + lam * DtD + 1e-10 * np.eye(X.shape[1]) * max(1.0, float(np.trace(M)))
         try:
             step = np.linalg.solve(H, g)
         except np.linalg.LinAlgError:
             step = np.linalg.lstsq(H, g, rcond=None)[0]
-        beta += step
-        if np.abs(step).max() < 1e-10:
+        if not np.all(np.isfinite(step)):
             break
-    # fitted site probabilities and effective degrees of freedom of the *last* iterate
+        t = 1.0
+        improved = False
+        for _ls in range(40):
+            trial = beta + t * step
+            ll_t = _loglik(pos_idx, X, trial, total) - 0.5 * lam * float(trial @ DtD @ trial)
+            ll_c = ll - 0.5 * lam * float(beta @ DtD @ beta)
+            if ll_t >= ll_c - 1e-12 * abs(ll_c):
+                improved = True
+                break
+            t *= 0.5
+        if not improved:
+            break
+        beta = trial
+        ll = _loglik(pos_idx, X, beta, total)
+        if np.abs(t * step).max() < 1e-11:
+            break
     eta = X @ beta
     eta -= eta.max()
     a = np.exp(eta)
     p = a / a.sum()
     M = total * (X * p[:, None]).T @ X - total * np.outer(Xt @ p, Xt @ p)
-    H = M + lam * DtD
+    H = M + lam * DtD + 1e-10 * np.eye(X.shape[1]) * max(1.0, float(np.trace(M)))
     try:
         df = float(np.trace(np.linalg.solve(H, M)))
     except np.linalg.LinAlgError:
@@ -366,19 +409,22 @@ def fit_smooth(pos, X, D, lam, total=None, iters=40):
     return beta, total * p, df
 
 
-def lam_for_df(pos, X, D, target_df, lo=1e-4, hi=1e8):
+def lam_for_df(pos, X, D, target_df, lo=1e-6, hi=1e6):
     """Bisect the smoothness penalty so the fit has ~target_df effective degrees of freedom."""
-    for _ in range(60):
+    dfs_hi = fit_smooth(pos, X, D, hi, iters=40)[2]
+    dfs_lo = fit_smooth(pos, X, D, lo, iters=40)[2]
+    if not (dfs_hi <= target_df <= dfs_lo):
+        return math.sqrt(lo * hi)
+    for _ in range(40):
         mid = math.sqrt(lo * hi)
-        _, _, df = fit_smooth(pos, X, D, mid, iters=25)
+        df = fit_smooth(pos, X, D, mid, iters=40)[2]
         if df > target_df:
             lo = mid
         else:
             hi = mid
-        if hi / lo < 1.02:
+        if hi / lo < 1.01:
             break
-    lam = math.sqrt(lo * hi)
-    return lam
+    return math.sqrt(lo * hi)
 
 
 def smooth_profile(pos, nsites, target_df):
@@ -432,12 +478,72 @@ def sim_field(nsites, ell, tau, ndoublets, rng):
 
 
 # ======================================================================  main
+def _encoder_worker(arg):
+    """One KEYSKIP H0 stream through the whole battery.  Module level: it must be picklable."""
+    segs, seed = arg
+    import lane_t7_session as T7
+    return battery_of(T7.sim_constant(segs, seed), UNSOLVED_RUNES)
+
+
+def stage_lags(sims=2000):
+    """Does the order signal live at lag 1 only, or extend over several gaps?
+
+    Pure shape question.  A smooth rate makes *neighbouring* gaps alike, so it must show up at
+    lags 1..5 with a decaying profile; a 2-3 gap episode shows up at lag 1 and dies at lag 2.
+    Ranks (not values) so the geometric tail does not decide it.
+    """
+    rng = np.random.default_rng(195)
+    pages = load_corpus()
+    S, pos_S, _ = doublet_positions(pages)
+    n, nsites = len(S), len(S) - 1
+    g = gaps(pos_S)
+    ks = list(range(1, 7))
+    obs = {k: s_rho_lag(g, k) for k in ks}
+    q_obs = float(sum(math.sqrt(len(g) - k) * obs[k] for k in ks) / math.sqrt(len(ks)))
+
+    def prof(pos, nrunes):
+        gg = gaps(pos)
+        if len(gg) < 12:
+            return None
+        return {k: s_rho_lag(gg, k) for k in ks}, \
+            float(sum(math.sqrt(len(gg) - k) * s_rho_lag(gg, k) for k in ks) / math.sqrt(len(ks)))
+
+    prof12 = smooth_profile(pos_S, nsites, 12)["p"]
+    cells = {"uniform": plant_uniform(nsites, len(pos_S)), "smooth df12": prof12}
+    print("\n[T5] LAG PROFILE of the 85 gaps (Spearman), and what each null predicts")
+    hdr = "  %-12s" % "null" + "".join("%9s" % ("rho%d" % k) for k in ks) + "%9s" % "Q6"
+    print(hdr)
+    print("  %-12s" % "LP2" + "".join("%+9.3f" % obs[k] for k in ks) + "%+9.3f" % q_obs)
+    res = {"LP2": dict(rho=obs, Q6=q_obs)}
+    for tag, pvec in cells.items():
+        rows = []
+        for _ in range(sims):
+            r = prof(draw_positions(pvec, rng), n)
+            if r:
+                rows.append(r)
+        means = {k: float(np.mean([r[0][k] for r in rows])) for k in ks}
+        sds = {k: float(np.std([r[0][k] for r in rows], ddof=1)) for k in ks}
+        pv = {k: (1.0 + float(sum(1 for r in rows if r[0][k] >= obs[k]))) / (len(rows) + 1.0) for k in ks}
+        qs = [r[1] for r in rows]
+        pq = pvalue(q_obs, qs, "upper")
+        print("  %-12s" % tag + "".join("%+9.3f" % means[k] for k in ks) + "%+9.3f" % float(np.mean(qs)))
+        print("  %-12s" % ("  p(LP2)") + "".join("%9.3f" % pv[k] for k in ks) + "%9.3f" % pq)
+        print("  %-12s" % ("  sd") + "".join("%9.3f" % sds[k] for k in ks) + "%9.3f" % float(np.std(qs, ddof=1)))
+        res[tag] = dict(mean=means, sd=sds, p=pv, q6_mean=float(np.mean(qs)), q6_p=pq)
+    json.dump(res, open(os.path.join(HERE, "lane_195_t7_ordering_lags.json"), "w"), indent=1, default=float)
+    print("  json -> lane_195_t7_ordering_lags.json")
+    return 0
+
+
 def main():
     t_start = time.time()
     args = sys.argv[1:]
     sims = 2000
     quick = False
     do_encoder = True
+    for i, a in enumerate(args):
+        if a == "--only" and args[i + 1] == "lags":
+            return stage_lags(sims)
     dfs = [3, 6, 12, 24]
     tag = ""
     for i, a in enumerate(args):
@@ -525,16 +631,17 @@ def main():
     if do_encoder:
         t0 = time.time()
         try:
+            import multiprocessing as mp
             import lane_t7_session as T7
-            from multiprocessing import Pool
             segs = T7.segments()
-
-            def one(seed):
-                ps = T7.sim_constant(segs, seed)
-                return battery_of(ps, n)
-
-            with Pool(min(16, os.cpu_count() or 4)) as pool:
-                enc = [r for r in pool.map(one, range(4000, 4000 + max(64, sims // 8))) if r]
+            nenc = max(64, sims // 8)
+            jobs = [(segs, 4000 + i) for i in range(nenc)]
+            try:
+                ctx = mp.get_context("fork")
+            except ValueError:
+                ctx = mp.get_context()
+            with ctx.Pool(min(16, os.cpu_count() or 4)) as pool:
+                enc = [r for r in pool.map(_encoder_worker, jobs) if r]
             print("\n[iii-b] encoder-matched null (KEYSKIP at s = 0.8129), %d sims, %.1f s"
                   % (len(enc), time.time() - t0))
             print("  statistic      mean      sd     q95     q99")
@@ -741,16 +848,18 @@ def main():
 
     # ------------------------------------------------------------- summary
     hk = hawkes["0.5/100"]
+    kref = 12 if 12 in smooth else sorted(smooth)[0]
     print("\n" + "=" * 78)
-    print("[T4] THE ASKED TABLE (n = 85 gaps).  p(i) = smooth fitted to LP2 at df 12, refitted")
+    print("[T4] THE ASKED TABLE (n = 85 gaps).  p(i) = smooth fitted to LP2 at df %d, refitted" % kref)
     print("     inside every simulation; p(iii) = uniform site rate; power = threshold from (iii).")
     print("=" * 78)
     print("  %-9s %9s %9s %9s %9s %9s %9s %9s"
           % ("statistic", "LP2", "p(i)", "p(iii)", "pw(i).05", "pw(i).01", "pw(ii).05", "pw(ii).01"))
     for k in BATTERY:
         print("  %-9s %9.3f %9.4f %9.4f %9.2f %9.2f %9.2f %9.2f"
-              % (k, obs[k], smooth[12][k]["p_refit"], pvalue(obs[k], [r[k] for r in uni], BATTERY[k][1]),
-                 smooth[12][k]["power_fixed"][0.05], smooth[12][k]["power_fixed"][0.01],
+              % (k, obs[k], smooth[kref][k]["p_refit"],
+                 pvalue(obs[k], [r[k] for r in uni], BATTERY[k][1]),
+                 smooth[kref][k]["power_fixed"][0.05], smooth[kref][k]["power_fixed"][0.01],
                  hk[k]["power"][0.05], hk[k]["power"][0.01]))
     print("\n  same, with the smooth null at every df of the ladder, and LP2 under (ii):")
     hdr = "  %-9s" % "statistic" + "".join("%9s" % ("p(i)d%d" % d) for d in dfs)
@@ -760,11 +869,12 @@ def main():
         line = "  %-9s" % k + "".join("%9.4f" % smooth[d][k]["p_refit"] for d in dfs)
         line += "%9.4f%9.4f" % (hk[k]["p"], pvalue(obsW[k], [r[k] for r in uniW], BATTERY[k][1]))
         print(line)
-    print("\n  count-profile diagnostic (not a T7 test): LP2 disp %.2f; uniform %.1f +- %.1f;"
+    print("\n  count-profile diagnostic (not a T7 test): LP2 disp %.2f; uniform %.1f +- %.1f"
           % (obs["disp"], out["uniform"]["disp"][0], out["uniform"]["disp"][1]))
-    print("    smooth df12 %.1f +- %.1f (p %.2f); smooth df6 %.1f +- %.1f (p %.2f)"
-          % (smooth[12]["disp"]["mean_fixed"], smooth[12]["disp"]["sd_fixed"], smooth[12]["disp"]["p_fixed"],
-             smooth[6]["disp"]["mean_fixed"], smooth[6]["disp"]["sd_fixed"], smooth[6]["disp"]["p_fixed"]))
+    for d in smooth:
+        print("    smooth df%-3d disp %.1f +- %.1f (p %.2f)"
+              % (d, smooth[d]["disp"]["mean_fixed"], smooth[d]["disp"]["sd_fixed"],
+                 smooth[d]["disp"]["p_fixed"]))
     out["summary_p"] = {k: dict(obs=obs[k],
                                 obs_W=obsW[k],
                                 p_uniform=pvalue(obs[k], [r[k] for r in uni], BATTERY[k][1]),
