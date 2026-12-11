@@ -1,0 +1,100 @@
+{
+ "baseline": 0.034482758620689655,
+ "expected_with_escape": 0.05862068965517241,
+ "pages": {
+  "relikd_p15-22.txt": {
+   "runes": 1903,
+   "F": 72,
+   "F_rate": 0.0378,
+   "mean_other_rate": 0.0344,
+   "ratio_F_to_others": 1.1,
+   "p_value_vs_1_29": 0.227
+  },
+  "relikd_p23-26.txt": {
+   "runes": 1021,
+   "F": 37,
+   "F_rate": 0.0362,
+   "mean_other_rate": 0.0344,
+   "ratio_F_to_others": 1.05,
+   "p_value_vs_1_29": 0.402
+  },
+  "relikd_p27-32.txt": {
+   "runes": 1433,
+   "F": 52,
+   "F_rate": 0.0363,
+   "mean_other_rate": 0.0344,
+   "ratio_F_to_others": 1.05,
+   "p_value_vs_1_29": 0.374
+  },
+  "relikd_p33-39.txt": {
+   "runes": 1680,
+   "F": 40,
+   "F_rate": 0.0238,
+   "mean_other_rate": 0.0349,
+   "ratio_F_to_others": 0.68,
+   "p_value_vs_1_29": 0.995
+  },
+  "relikd_p40-53.txt": {
+   "runes": 3008,
+   "F": 125,
+   "F_rate": 0.0416,
+   "mean_other_rate": 0.0342,
+   "ratio_F_to_others": 1.21,
+   "p_value_vs_1_29": 0.0212
+  },
+  "relikd_p54-55.txt": {
+   "runes": 308,
+   "F": 6,
+   "F_rate": 0.0195,
+   "mean_other_rate": 0.035,
+   "ratio_F_to_others": 0.56,
+   "p_value_vs_1_29": 0.956
+  }
+ },
+ "corpus": {
+  "runes": 9353,
+  "F": 332,
+  "F_rate": 0.0355,
+  "mean_other_rate": 0.0344,
+  "expected_if_escape": 548.3,
+  "p_value_vs_1_29": 0.303,
+  "p_value_vs_escape_model": 1.0,
+  "full_histogram": [
+   332,
+   326,
+   322,
+   347,
+   316,
+   300,
+   308,
+   294,
+   294,
+   312,
+   354,
+   339,
+   281,
+   319,
+   303,
+   316,
+   321,
+   336,
+   327,
+   322,
+   317,
+   325,
+   360,
+   319,
+   364,
+   328,
+   320,
+   333,
+   318
+  ]
+ },
+ "anend_control": {
+  "runes": 85,
+  "F": 5,
+  "F_rate": 0.0588,
+  "note": "known to carry the escape rule; 85 runes is too few to test"
+ }
+}

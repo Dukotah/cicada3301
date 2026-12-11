@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **175** — bounded 48, established 67, open 20, superseded 36, unverified 4
+claims: **176** — bounded 48, established 68, open 20, superseded 36, unverified 4
 
-experiments: **68**
+experiments: **69**
 
 ## Frontier
 
@@ -786,6 +786,9 @@ Drifted:
 * **K-COR-39** [bounded]: LP2 is not enciphered with the complete AN END generator - c = p + (q_s - 1) mod 29 with a plaintext F written literally and consuming no prime - from any start in the first 20000 primes.
   * The escape-aware DP of EXP-274-ESCAPE-SWEEP recovers a planted escaped page at -2.7438 and the real AN END page at -2.7712 (EXP-273-ESCAPE-CTRL), while all six unsolved files stay at or below -4.51. Reopen if the start is derived per page rather than taken from the prime list (for example from the page's own numbers or the 256-byte payload), if the generator is a second layer under another cipher, or if the stream is not the primes but another sequence carried with the same escape convention.
   * evidence: `analysis/lane_274_escape_sweep.py`*, `analysis/lane_273_escape_control.py`*
+* **K-COR-40** [established]: No unsolved LP2 page uses an F-escape construction: the ciphertext rune frequencies are flat, with F at 3.55 % of 9354 runes against 3.44 % for the other runes, where any escape construction would put F at about 5.9 %.
+  * This is the one test of the AN END family that needs no key and no start position, because the escape writes the plaintext rune through unchanged and therefore shows up in the unigram distribution alone. The positive control is the AN END page itself, 5 F in 85 runes = 5.88 %, exactly the predicted 5.9 %. The unsolved corpus shows 332 F where 548 are predicted. Consequence: the escape branch is not in play on those pages, so the negatives of EXP-264-PRIMESTREAM-LP2 and EXP-274-ESCAPE-SWEEP do not need to be re-run for escape variants of other streams, and any future port of the totient cipher…
+  * evidence: `analysis/lane_275_escape_fingerprint.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1049,6 +1052,10 @@ Drifted:
   * method: Decode each of the six LP2 files with a vectorised DP over the offset o = s - i: the normal branch consumes one prime, the escape branch is taken only where the ciphertext rune is F and leaves the stream index untouched, so a path drifts backwards by one offset per escape. Every start in 0..19999 is initialised at once and scored with the English rune-bigram table (analysis/lane_274_escape_sweep.py). The same code is run on English enciphered with this rule at prime 12345 as a control.
   * result: Control: the planted page comes back at -2.7438 against its own -2.7406, i.e. English level, so the sweep sees an escaped page when one is there (the reported offset drifts, as escapes make the offset decrease, which is expected). No LP2 page reaches that level: best scores are p15-22 -4.673, p23-26 -4.621, p27-32 -4.654, p33-39 -4.734, p40-53 -4.663, p54-55 -4.515, against a threshold of -3.5. This is the escape-aware version of EXP-264-PRIMESTREAM-LP2, which was blind to escapes.
   * artifacts: `analysis/lane_274_escape_sweep.py`
+* **EXP-275-ESCAPE-FINGERPRINT** [negative] Does any unsolved page carry the F-escape rule, judged from the ciphertext alone with no key?
+  * method: Under the escape rule a plaintext F is written literally, so the ciphertext gains an extra F on top of the 1/29 that every rune gets by chance: P(c=F) = P(p=F) + P(p!=F)/29, about 5.9 % for English, against about 3.4 % for every other rune. Count the rune histogram of each unsolved file and of the corpus, and test the F count against 1/29 and against the escape model with an exact binomial tail (analysis/lane_275_escape_fingerprint.py).
+  * result: The unsolved corpus holds 9354 runes with 332 F (3.55 %) while the other runes average 3.44 %: no elevation. The escape model predicts 548 F, so the observed count is far below it (p ~ 1 against the model, p = 0.30 against the flat 1/29). The control behaves as the model says: the AN END page, which does carry the rule, has 5 F in 85 runes, i.e. 5.88 % against the predicted 5.9 %. So no unsolved page uses an F-escape construction, whatever its stream.
+  * artifacts: `analysis/lane_275_escape_fingerprint.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
