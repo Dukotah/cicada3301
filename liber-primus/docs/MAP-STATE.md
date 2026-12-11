@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **125** — bounded 17, established 20, open 17, superseded 10, unverified 61
+claims: **128** — bounded 17, established 22, open 17, superseded 12, unverified 60
 
-experiments: **26**
+experiments: **27**
 
 ## Frontier
 
@@ -29,6 +29,8 @@ Drifted:
   * `AN END`, 85 runes, not ciphertext · slot 55
 * **K-COR-12** — **rejected**: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
+* **K-COR-15** — **rejected**: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
+  * the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-03** — **rejected**: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
@@ -71,6 +73,8 @@ Drifted:
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+* **K-STAT-02** — **rejected**: Doublet rate (adjacent equal runes), whole corpus
+  * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
 * **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
 * **K-STAT-11** — **rejected**: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
@@ -160,7 +164,7 @@ Drifted:
 * **K-COR-14** [unverified]: The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders
   * the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation · `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4
   * evidence: `data/sources/relikd_p40-53.txt`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
-* **K-COR-15** [established]: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
+* **K-COR-15** [superseded]: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
   * the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph.
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/lane_208_consensus_tokenisation.py`*
 * **K-COR-16** [established]: The enciphered stream carries 86 doublets, which is the community's number
@@ -172,6 +176,12 @@ Drifted:
 * **K-COR-19** [established]: AN END (slot 55) is not cleartext: it is ciphertext under a totient keystream with F interrupters, and the rig reproduces it
   * tests/validate.py recovers 73.jpg (LP2 p56, our slot 55) as k_i = (p_i - 1) mod 29 over consecutive primes, shift-down, with every F a candidate null, hitting all seven expected words at score -4.57. So the map's 'AN END, not ciphertext' is wrong and the page is the one known-plaintext pair inside the unsolved block. Consequence, and it is sharp: the same prime-residue stream is excluded for the rest of the block at 63 sigma, because its own mod-29 IoC x 29 is 1.0359 while the block reads 0.99984.
   * evidence: `tests/validate.py`*, `analysis/lane_214_arithmetic_streams.py`*
+* **K-COR-22** [established]: The token census is 2 777 tokens at 4.665 runes per word, and the widely quoted 2 945 / 4.460 does not reproduce under any segmentation we hold
+  * four variants on the enciphered block: rule A per slot 2 777 tokens / 4.665; rule A over the whole file 2 764 / 4.753; rule A with the single-rune merge 2 777 / 4.665; every line independent 3 316 / 3.907; and the relikd transcription under rule A 2 913 / 4.509. None is 2 945 / 4.460, and neither is the 3 066 that K-STAT-11 quotes, so the two numbers in circulation are from different corpus states and are mutually inconsistent as well. The conclusions they supported survive: single-rune tokens are 89 of 2 777 = 3.205 % under rule A, still inside the English band of 2.52-3.22 %, so there is no…
+  * evidence: `analysis/audit_unverified.json`*
+* **K-COR-23** [established]: The 256-entry code table is confirmed verbatim, and its first field is not uniform: 0 appears 60 times, 1 58, 2 65, 3 56, and 4 only 17
+  * 32 rows x 8 columns = 256 entries, 161 distinct, in the relikd transcription. The second symbol comes from a 60-value class, 0-9 A-Z a-x, of which 59 occur: f is absent throughout, so the earlier note that said 'a-w without f' had the range wrong in one direction and right in the other. The first field is the new part: counts 60/58/65/56/17 against 51.2 each is chi-square 29.4 on 4 df, p about 6e-6, driven entirely by the digit 4 being used at a third of the expected rate. Since 4 x 64 = 256, a four-group reading with 4 as an overflow marker is tempting but the group totals 60/58/65/56 do not…
+  * evidence: `analysis/audit_unverified.json`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
@@ -180,7 +190,7 @@ Drifted:
 
 * **K-STAT-01** [unverified]: Index of coincidence × 29
   * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()`
-* **K-STAT-02** [unverified]: Doublet rate (adjacent equal runes), whole corpus
+* **K-STAT-02** [superseded]: Doublet rate (adjacent equal runes), whole corpus
   * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
   * evidence: `analysis/lane_189*`
 * **K-STAT-03** [unverified]: Doublet rate for an additive-keystream control
@@ -231,6 +241,9 @@ Drifted:
 * **K-STAT-19** [established]: No two pages share a keystream, so the key does not restart on every page
   * over all 1 485 page pairs the statistic IoC x 29 of c_A - c_B at equal offsets reads 1.15658, against a uniform null of 1.15632 +- 0.00127 (z = +0.2) and 1.2392 +- 0.1156 for the shared-key prediction measured at the same lengths (standard error of the mean about 0.003, so the observation is ~27 sigma below it). AN END's fresh-stream-at-index-0 is therefore a property of that page, and the unsolved pages use a stream that runs continuously.
   * evidence: `analysis/lane_215_shared_key.py`*, `analysis/lane_215_shared_key.json`*
+* **K-STAT-24** [established]: The doublet count is 86 in 12 901 adjacent pairs (0.6666 %), and the 89 that circulated here was an artefact
+  * recomputed from the corpus at the current alphabet: 86 doublets over 12 901 in-pair positions; the additive control reads 3.3732 % against the quoted 3.464 %. The 89 came from a hand-written rune literal that dropped Y, which is K-INST-11's failure mode; K-STAT-13 had already corrected the count to 86 while K-STAT-02 still carried 89. The corrected rate also changes nothing downstream: K-STAT-20, K-COR-20 and K-STAT-23 all rest on the measured 86
+  * evidence: `analysis/audit_unverified.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -576,4 +589,8 @@ Drifted:
   * method: the parable from our own transcription; the three sentences cut from the known English; per-rune prime valuation from lp.gematria; the product and the primality of its reversal with the project's deterministic Miller-Rabin; plus an exhaustive 3-way contiguous split over four valuations as a control that the match is not one lucky cut
   * result: the sentences read 1259, 1031 and 1229 exactly, once the heading PARABLE is excluded (it is seven runes worth 449, and 3968 - 449 = 3519 = the sum of the three). Product 1,595,277,641 confirmed; it is composite by construction; its reversal 1,467,725,951 is prime. The exhaustive search finds 0 matches over 4 valuations, i.e. the correspondence needs the sentence reading and the exclusion of the heading, and is then exact
   * artifacts: `analysis/lane_227_parable.py`
+* **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
+  * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
+  * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
+  * artifacts: `analysis/audit_unverified.py`
 

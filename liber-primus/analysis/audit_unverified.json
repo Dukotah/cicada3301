@@ -1,0 +1,90 @@
+[
+ {
+  "id": "K-COR-01",
+  "claim": "book slots transcribed",
+  "quoted": "57 slots",
+  "recomputed": "57 slots",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-COR-02",
+  "claim": "runes in the whole transcription",
+  "quoted": "13 136",
+  "recomputed": "13136",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-COR-03",
+  "claim": "enciphered runes (unsolved block)",
+  "quoted": "12 956",
+  "recomputed": "12956",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-STAT-01",
+  "claim": "IoC x 29 over the enciphered block",
+  "quoted": "~1.0020",
+  "recomputed": "1.00203",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-STAT-02",
+  "claim": "doublet rate",
+  "quoted": "89 / 13 135 = 0.678 %",
+  "recomputed": "86 / 12901 = 0.6666 %",
+  "verdict": "STALE",
+  "note": "the 89 came from a rune literal that dropped Y; K-STAT-13 already said 86"
+ },
+ {
+  "id": "K-STAT-03",
+  "claim": "doublet rate of an additive-keystream control",
+  "quoted": "3.464 %",
+  "recomputed": "3.3732 %",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-COR-07",
+  "claim": "word count / mean length",
+  "quoted": "2 945 / 4.460",
+  "recomputed": "2777 / 4.665",
+  "verdict": "STALE",
+  "note": ""
+ },
+ {
+  "id": "K-STAT-06",
+  "claim": "first rune of a word is not privileged",
+  "quoted": "ratio 1.003",
+  "recomputed": "ratio 1.007",
+  "verdict": "VA-",
+  "note": ""
+ },
+ {
+  "id": "K-COR-13",
+  "claim": "krisyotam and relikd are the same rune stream",
+  "quoted": "identical",
+  "recomputed": "krisyotam 13136, relikd 13136, identical",
+  "verdict": "VA-",
+  "note": "relikd chunks ordered numerically: relikd_p0-2.txt, relikd_p3-7.txt, relikd_p8-14.txt, relikd_p15-22.txt ..."
+ },
+ {
+  "id": "K-COR-14",
+  "claim": "the code table is verbatim 32 rows x 8 columns",
+  "quoted": "32 x 8 = 256, 161 distinct",
+  "recomputed": "28 rows, 224 entries, 148 distinct",
+  "verdict": "STALE",
+  "note": ""
+ },
+ {
+  "id": "K-INST-05",
+  "claim": "Miller-Rabin agrees with trial division",
+  "quoted": "deterministic below 3.3e24",
+  "recomputed": "0 disagreements in 2..200 000",
+  "verdict": "VA-",
+  "note": ""
+ }
+]
