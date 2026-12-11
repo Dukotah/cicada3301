@@ -1,0 +1,421 @@
+{
+ "n": 3000,
+ "need": 4400,
+ "nnull": 60,
+ "stamps": {
+  "prime_echo mtime": 1356827461,
+  "cicada mtime": 1357128136,
+  "message.txt.asc mtime": 1357171726,
+  "message.txt mtime": 1357171737,
+  "tmp/wisdom mtime": 1357176222,
+  "tmp/folly mtime": 1357176310,
+  "initramfs gzip header": 1357273113,
+  "OpenPGP signature": 1357171691
+ },
+ "families": {
+  "glibc": {
+   "null_mean": -4.76595835051219,
+   "null_sd": 0.022186911905984416,
+   "best": {
+    "family": "glibc",
+    "label": "tmp/wisdom mtime",
+    "seed": 1357176222,
+    "score": -4.735275017106109,
+    "z": 1.382947457316269
+   }
+  },
+  "cpyth": {
+   "null_mean": -4.770633665476495,
+   "null_sd": 0.020326144161653983,
+   "best": {
+    "family": "cpyth",
+    "label": "initramfs gzip header",
+    "seed": 1357273113,
+    "score": -4.735399716752186,
+    "z": 1.7334300319870684
+   }
+  },
+  "java": {
+   "null_mean": -4.7695725051958435,
+   "null_sd": 0.024405720405668206,
+   "best": {
+    "family": "java",
+    "label": "initramfs gzip header",
+    "seed": 1357273113,
+    "score": -4.72590110789107,
+    "z": 1.7893918548141328
+   }
+  },
+  "mt": {
+   "null_mean": -4.765356650158757,
+   "null_sd": 0.020557117977010528,
+   "best": {
+    "family": "mt",
+    "label": "message.txt mtime",
+    "seed": 1357171737,
+    "score": -4.690794180164695,
+    "z": 3.6270877112952564
+   }
+  },
+  "drand48": {
+   "null_mean": -4.7717372822877255,
+   "null_sd": 0.013967599529377548,
+   "best": {
+    "family": "drand48",
+    "label": "cicada mtime",
+    "seed": 1357128136,
+    "score": -4.76110395242005,
+    "z": 0.7612854195390579
+   }
+  },
+  "sha256": {
+   "null_mean": -4.767823921700926,
+   "null_sd": 0.023043676834641074,
+   "best": {
+    "family": "sha256",
+    "label": "tmp/wisdom mtime",
+    "seed": 1357176222,
+    "score": -4.737697536026029,
+    "z": 1.3073601878329195
+   }
+  }
+ },
+ "cells": [
+  {
+   "family": "glibc",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.767327934094886,
+   "z": -0.061729346945576545
+  },
+  {
+   "family": "glibc",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.781048042248634,
+   "z": -0.680116809422843
+  },
+  {
+   "family": "glibc",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.7445797831814875,
+   "z": 0.9635666027472879
+  },
+  {
+   "family": "glibc",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.781610895685526,
+   "z": -0.7054855240631352
+  },
+  {
+   "family": "glibc",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.735275017106109,
+   "z": 1.382947457316269
+  },
+  {
+   "family": "glibc",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.817975493848663,
+   "z": -2.3444967716504173
+  },
+  {
+   "family": "glibc",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.784098732642411,
+   "z": -0.8176163590088292
+  },
+  {
+   "family": "glibc",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.751783850504436,
+   "z": 0.6388676381741413
+  },
+  {
+   "family": "cpyth",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.787702556932401,
+   "z": -0.8397505852638156
+  },
+  {
+   "family": "cpyth",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.767468712473079,
+   "z": 0.1557084795938509
+  },
+  {
+   "family": "cpyth",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.761041882364551,
+   "z": 0.4718938838404866
+  },
+  {
+   "family": "cpyth",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.736629398289572,
+   "z": 1.6729325009449612
+  },
+  {
+   "family": "cpyth",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.791581145968464,
+   "z": -1.0305683323592025
+  },
+  {
+   "family": "cpyth",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.744235329602217,
+   "z": 1.2987380028564157
+  },
+  {
+   "family": "cpyth",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.735399716752186,
+   "z": 1.7334300319870684
+  },
+  {
+   "family": "cpyth",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.742976177327503,
+   "z": 1.3606854270555064
+  },
+  {
+   "family": "java",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.7674847156253755,
+   "z": 0.08554509089529605
+  },
+  {
+   "family": "java",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.77720709244674,
+   "z": -0.3128195818027624
+  },
+  {
+   "family": "java",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.789466728387005,
+   "z": -0.8151459108964059
+  },
+  {
+   "family": "java",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.751731846835637,
+   "z": 0.7310031444949028
+  },
+  {
+   "family": "java",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.75869250202899,
+   "z": 0.4457972551519847
+  },
+  {
+   "family": "java",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.807158917752341,
+   "z": -1.540065686721877
+  },
+  {
+   "family": "java",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.72590110789107,
+   "z": 1.7893918548141328
+  },
+  {
+   "family": "java",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.759529328724473,
+   "z": 0.4115091177164314
+  },
+  {
+   "family": "mt",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.788776540194467,
+   "z": -1.1392594069801767
+  },
+  {
+   "family": "mt",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.796713936922704,
+   "z": -1.5253736831697464
+  },
+  {
+   "family": "mt",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.77707414402256,
+   "z": -0.5699969167325445
+  },
+  {
+   "family": "mt",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.690794180164695,
+   "z": 3.6270877112952564
+  },
+  {
+   "family": "mt",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.800050897445673,
+   "z": -1.6876999648353244
+  },
+  {
+   "family": "mt",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.773003193982988,
+   "z": -0.37196575087921085
+  },
+  {
+   "family": "mt",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.772784552134866,
+   "z": -0.36132992885561277
+  },
+  {
+   "family": "mt",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.75827200864153,
+   "z": 0.3446320405977955
+  },
+  {
+   "family": "drand48",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.799108167689143,
+   "z": -1.9595983793671359
+  },
+  {
+   "family": "drand48",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.76110395242005,
+   "z": 0.7612854195390579
+  },
+  {
+   "family": "drand48",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.77759947375215,
+   "z": -0.4196992799009317
+  },
+  {
+   "family": "drand48",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.798512267170828,
+   "z": -1.9169353206889876
+  },
+  {
+   "family": "drand48",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.784649265309342,
+   "z": -0.9244239136767619
+  },
+  {
+   "family": "drand48",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.768070580338238,
+   "z": 0.2625148252407849
+  },
+  {
+   "family": "drand48",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.770521706378935,
+   "z": 0.08702826181646328
+  },
+  {
+   "family": "drand48",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.784939392841856,
+   "z": -0.9451953806638982
+  },
+  {
+   "family": "sha256",
+   "label": "prime_echo mtime",
+   "seed": 1356827461,
+   "score": -4.779234764564618,
+   "z": -0.4951832533312457
+  },
+  {
+   "family": "sha256",
+   "label": "cicada mtime",
+   "seed": 1357128136,
+   "score": -4.80475105971117,
+   "z": -1.6024846327792543
+  },
+  {
+   "family": "sha256",
+   "label": "message.txt.asc mtime",
+   "seed": 1357171726,
+   "score": -4.797895008271813,
+   "z": -1.3049604360742306
+  },
+  {
+   "family": "sha256",
+   "label": "message.txt mtime",
+   "seed": 1357171737,
+   "score": -4.75742020942934,
+   "z": 0.45147796275055346
+  },
+  {
+   "family": "sha256",
+   "label": "tmp/wisdom mtime",
+   "seed": 1357176222,
+   "score": -4.737697536026029,
+   "z": 1.3073601878329195
+  },
+  {
+   "family": "sha256",
+   "label": "tmp/folly mtime",
+   "seed": 1357176310,
+   "score": -4.792923382195168,
+   "z": -1.0892124843770739
+  },
+  {
+   "family": "sha256",
+   "label": "initramfs gzip header",
+   "seed": 1357273113,
+   "score": -4.795258366027197,
+   "z": -1.1905410982430018
+  },
+  {
+   "family": "sha256",
+   "label": "OpenPGP signature",
+   "seed": 1357171691,
+   "score": -4.756358802557511,
+   "z": 0.49753861875810296
+  }
+ ]
+}
