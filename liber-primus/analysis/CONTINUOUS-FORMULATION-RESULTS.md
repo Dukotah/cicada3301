@@ -7394,3 +7394,44 @@ keyword" -- the sharpest form of the repetition hypothesis, at zero false-positi
 phrase under a *streaming* key, which is the likely case and is the business of the autokey crib work
 (`crib_autokey.py`) and the sweeps.  Its value is not that repetition was a likely answer: it is that the class is now
 excluded by an exact test rather than assumed away, and that the same machinery answers any new phrase in one run.
+
+## Lane 176 -- throughput audit: the lanes are at 96-100 % of their own ceilings, and the stale rule does not apply now
+
+The standing instruction is to measure before optimising, and the printed `rate` field is not the throughput.  Measured
+from the checkpoints instead, twice, 60-76 s apart, while all lanes ran:
+
+| quantity | value |
+|---|---|
+| PHP, six lanes in one driver process | **80 842 seeds/s** aggregate (13 380/s per lane) |
+| same lane's own *printed* rate | **84 641/s** |
+| V-DELETE `twooffset`, second process | **6 791/s** aggregate, printed 6 620/s |
+| both together | **87 633/s** |
+| GPU | 100 % utilisation, 512 MiB of 8 192 MiB used |
+| host processes | 2, each at 87-94 % of *one* core, of 16 cores |
+
+**Three findings.**
+
+1. **There is no overhead bug to fix.**  For PHP the wall rate is 96 % of the internal rate; for V-DELETE the wall rate
+   *equals* the internal one.  The 6.3x gap between "13 380/s per lane" and "84 641/s printed" is not waste: the driver
+   runs the six PHP lanes **sequentially inside one process**, so the process aggregate (80.8 k/s) is what the six shares
+   add up to.  Reading the per-lane figure as the throughput is the mistake, and it is worth stating because it invites
+   exactly the wrong optimisation.
+2. **The GPU, not the CPU, is the ceiling.**  Two processes use two of sixteen cores and the card reports 100 %
+   utilisation with 6 % of its memory.  Neither more processes nor fewer lanes changes the aggregate: the work is
+   kernel-throughput bound.
+3. **The documented "keep five lanes" rule does not apply to this configuration.**  `GPU-OPS` §6 measured 204 k/s for
+   five lanes alone against 78 k/s for six lanes plus the pdfTeX lane in a second process, and concluded "run the pdfTeX
+   sweeps on their own turn".  That rule is about *aggregate*, and aggregate is the wrong objective here: the PHP lanes
+   have 33 % left (about 26 min at the current aggregate, 10 min at 204 k/s) while V-DELETE has 88 % of a 189 M-cell era
+   (about 6.8 h).  Serialising would save roughly 16 minutes on the shorter job and add the same 16 minutes to the
+   longer one.  The long pole is V-DELETE, and its rate is unchanged by sharing.  So the current split is correct *for
+   completion time*, even though the ops note's table says it is the slow configuration.
+
+**What this changes.**  Nothing about the queue: no speedup is available, so the honest move is to leave both lanes
+alone and spend the time on tests rather than on tuning.  The rule to carry forward is the one the ops note states but
+the schedule ignored: **compare configurations by the long pole, not by aggregate.**  Aggregate is the right metric only
+when every lane has the same work left.
+
+**Correction of record.**  `GPU-OPS` §6's recommendation ("keep one process and five lanes") should be read as scoped to
+situations where the CPU-side sweeps are the critical path.  With a long GPU lane running, sharing costs the short job
+some time and the long job nothing, so the recommendation inverts.
