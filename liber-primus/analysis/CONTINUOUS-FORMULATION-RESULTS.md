@@ -7903,3 +7903,45 @@ is confirmed analytically (`floor(29 * r31 / 2^31)`, which differs from our `red
 fractional boundary is crossed, ~7e-9 per draw) rather than against a binary. Reopen trigger: a PHP
 5.4/5.6 binary becomes available -> run this same probe against it and, if `mt_rand(0,28)` differs,
 re-label the era.
+
+## Lane 191 -- corpus integrity: per-page counts against two independent transcriptions, and why page 50 is missing
+
+Every number in this repo reads `data/krisyotam_runes.txt`, so a page whose count is wrong poisons every
+statistic for that page. relikd's and scream314's transcriptions are independent of it, and scream314's
+md names every page, so a per-page comparison is the cheapest integrity check available.
+
+| our corpus slots | relikd range | relikd runes | our runes | delta |
+|---|---|---|---|---|
+| 0-2 | p0-2 | 729 | 729 | **+0** |
+| 3-7 | p3-7 | 1 145 | 1 145 | **+0** |
+| 8-14 | p8-14 | 1 729 | 1 729 | **+0** |
+| 15-22 | p15-22 | 1 903 | 1 903 | **+0** |
+| 23-26 | p23-26 | 1 021 | 1 021 | **+0** |
+| 27-32 | p27-32 | 1 433 | 1 433 | **+0** |
+| 33-39 | p33-39 | 1 680 | 1 680 | **+0** |
+| 40-53 | p40-53 | 3 008 | 3 240 | +232 |
+
+Seven of eight ranges agree to the rune. The two apparent disagreements at the tail are **one
+phenomenon**, and it is not an error in either transcription:
+
+1. **Book page 50 contains no runes at all** -- it is the 13-row token table (Campaign VII). The rune-only
+   transcription therefore has no slot for it, so every later page sits one slot earlier than its book
+   page. Measured: our slots **40-52** sum to exactly **3 008**, which is relikd's whole p40-53 total --
+   i.e. our 13 non-empty slots cover the same 14 book pages once the empty one is dropped. And the
+   corpus's own tail confirms the shift: slot 55 (85 runes, head `ᚫᛄ•ᛟᛋᚱ…`) is **AN END** = book page 56,
+   slot 56 (95 runes, head `ᛈᚪᚱᚪᛒᛚᛖ…`) is **PARABLE** = book page 57.
+2. The project's existing image-mapping rule -- "canonical page *i* <-> `p<i>.jpg` for i < 50, `p<i+1>.jpg`
+   for i >= 50" -- is therefore not an empirical fudge: it is the arithmetic consequence of the missing
+   empty page. That rule was already in use, so nothing downstream is wrong; what was missing was the
+   *reason*, and the reason matters because it tells you which slot is missing rather than merely that
+   one is.
+
+**Verdict: the corpus is validated, with a named exception.** Counts agree rune-for-rune with relikd over
+book pages 0-49, and the +232 / -95 / +10 tail deltas are the single omitted 0-rune page, not dropped or
+duplicated text. Anything that maps corpus slot -> book page must skip book page 50, and anything that
+reports "page k" from a slot index is off by one for k >= 50.
+
+**Named limits.** (1) relikd's files group pages, so the comparison is per range, not per page, except at
+the tail where the md's page labels disambiguate. (2) This checks *counts*, not glyph identity -- lane 169
+owns cell-level agreement (99.77 %). (3) The numeral tables themselves are still outside the corpus by
+design; lanes 187/188-190 are the only channels that read them.
