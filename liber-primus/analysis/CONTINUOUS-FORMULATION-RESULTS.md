@@ -3999,3 +3999,63 @@ chunk (16.5k/s and still ramping), so 2**32 is ~2.5 days rather than 29 h. The o
 run's checkpoint (`gpu_block_py27.json`, 117 964 800 seeds, 114 flags, best
 -4.0754) is kept as a valid partial *single-draw* result; it is not deleted and
 not silently superseded.
+
+## Lane 87 (2026-12-11) -- the corrected scorer vs the other constructions: keyskip only, deletion still blind
+
+Lane 65's matrix re-run with the corrected instrument (`lane_construct_matrix.py`,
+n = 240, S = 20, 100 null keys), same plants, same key:
+
+| construction | printed | corrected scorer, steps {0,1,2} | steps {0,1,2,3} | old keyskip DP |
+|---|---|---|---|---|
+| **keyskip** | 240 | -2.4463, z **+20.42** | +19.30 | +26.02 |
+| V-DELETE | 194 | -3.6007, z **+3.62** | **+4.35** | +2.58 |
+| V-SILENT | 180 | -3.8967, z -0.17 | -0.11 | +0.64 |
+| V-TWOLAYER | 240 | -4.1327, z -1.11 | -1.28 | -0.24 |
+
+The prediction that a scorer allowing advances of 1 and 2 would see V-DELETE was
+half right: it improves from +2.58 to +4.35 when a third advance step is allowed,
+and its true-path score rises to -3.59. But keyskip sits at the English level
+(-2.45) and V-DELETE is still 1.1 nats short, so C16 does not reopen. Silent and
+two-layer are unaffected.
+
+## Lane 88 (2026-12-11) -- two explanations for the deletion blindness, both tested, both wrong
+
+**Explanation 1: the plaintext cursor is missing too.** Under V-DELETE a deletion
+removes a cipher symbol *and* the plaintext that went with it, so the printed
+stream advances two counters unevenly. Building that DP showed the argument is
+vacuous: every scorer here derives the plaintext from the key
+(`P = C[i] - K[i+ko]`), so a plaintext offset `po` cancels out of the derived
+symbol and can only add a cost term, which a cheapest-path DP sets to zero. The
+dimension is not missing from the state -- it is invisible to the statistic.
+
+**Explanation 2: the language model is in the wrong register.** A deletion cipher
+leaves a text with 19 % of its symbols removed, so the model should be trained on
+gapped English. Tested (`lane_lm_registers.py`, 60 nulls):
+
+| construction | plain LM | gapped LM (19 % removed) | skip-mix LM ((1-d)B + d B²) |
+|---|---|---|---|
+| keyskip (control) | -2.4463, z +19.85 | -2.4791, +19.81 | -2.4851, +19.45 |
+| V-DELETE | -3.6007, **+3.52** | -3.4325, **+3.85** | -3.4042, **+3.42** |
+| V-SILENT | -3.8967, +0.08 | -3.6043, +0.37 | -3.5929, +0.65 |
+| V-TWOLAYER | -4.1327, -1.13 | -3.8194, -0.59 | -3.7776, -0.68 |
+
+The register hypothesis moves in the predicted direction -- the gapped LM helps
+V-DELETE and slightly hurts the keyskip control -- but it closes 0.17 of the 1.1-nat
+gap, i.e. 15 %. The transition hypothesis (a mixture in which a printed pair may be
+separated by one unprinted symbol) does nothing at all: -3.4042 against -3.6007.
+So neither is the answer, and the true-path score staying 0.7 nats below the
+gapped-LM English level says the *alignment* is not being found, not that the model
+is mis-trained.
+
+**And a correction to my own reasoning in explanation 1.** The joint DP is needed
+after all, but not for the reason I first gave. The mixture LM failed because the
+model cannot tell, *per printed pair*, whether a deletion happened between them --
+and that is exactly what a plaintext offset would record. So the next instrument
+is a two-offset DP (key offset, plaintext offset) in which the cost of a pair is
+`(1-d)B[pp,pc]` when the plaintext offset is unchanged and `d (B@B)[pp,pc]` when it
+advances. My "po cancels out" argument was wrong because it assumed the LM is
+memoryless across the gap, which the fixed transition matrix is not.
+
+Negative result with a bound: **no instrument in this family sees V-DELETE above
++4.4 sigma**, against +20 for the refusal constructions and ~-2.7 nats of English
+level. C16 stays parked on a named, testable design rather than on a shrug.

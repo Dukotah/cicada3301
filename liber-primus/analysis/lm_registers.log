@@ -1,0 +1,14 @@
+n = 240, 100 nulls, S = 20, deletion rate d = 0.19
+two language models: trained on plain English, and on English with 19 % of
+its symbols removed -- the register a deletion cipher leaves behind
+
+  construction      printed |    plain LM          gapped LM
+                             |  true      z        true      z
+  keyskip              240 |   -2.4463  +20.42    -2.4791  +19.32
+  V-DELETE             194 |   -3.6007   +3.62    -3.4325   +4.15
+  V-SILENT             180 |   -3.8967   -0.17    -3.6043   +0.49
+  V-TWOLAYER           240 |   -4.1327   -1.11    -3.8194   -0.86
+
+  prediction: the V-DELETE row should improve markedly under the gapped LM and
+  the keyskip row should degrade.  If both rows move the same way, the register
+  hypothesis is wrong and the blindness is in the key cursor after all.

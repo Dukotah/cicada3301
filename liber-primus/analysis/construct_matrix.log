@@ -1,0 +1,12 @@
+n = 240, 100 random keys per null; corrected scorer, S = 20
+
+  construction      printed   steps {0,1,2}          steps {0,1,2,3}
+                                true      z            true      z
+  keyskip              240    -2.4463   +20.42      -2.4463   +19.30
+  V-DELETE             194    -3.6007    +3.62      -3.5886    +4.35
+  V-SILENT             180    -3.8967    -0.17      -3.8967    -0.11
+  V-TWOLAYER           240    -4.1327    -1.11      -4.1327    -1.28
+
+  reference: the old keyskip DP gave keyskip +26.0, V-DELETE +2.6,
+  V-SILENT +0.6, V-TWOLAYER -0.2 (lane 65, n = 240, S = 20/64).
+  English level for reference is about -2.72 in this scorer's units.
