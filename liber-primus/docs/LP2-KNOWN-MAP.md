@@ -6,6 +6,14 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 
 ## How to use and extend this map
 
+* **The machine layer is `analysis/map-ledger.jsonl` and it is the source of truth for claims.**
+  `docs/MAP-STATE.md` is generated from it by `analysis/map_ledger.py build`; never edit that file.
+  This document stays the narrative — the reasoning, the confounds, the "why it matters". When the two
+  disagree, the ledger wins and this document is wrong.
+* Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: a claim carries `epistemic`, `provenance`,
+  evidence entries that pin a **source file with its sha256** and a `strength`, and `relations`.
+  An experiment is its own record (`EXP-…`) with question, method, result and a `verdict`, so a
+  negative result is never lost and never silently re-run.
 * Every fact has a stable id (`K-COR-03`, `K-EX-07`, …). Cite the id, not the section number.
 * Columns are `fact | value | evidence | status`. **Evidence must name a script or a ledger, not a
   memory.** If a number has no runnable source, its status is `unverified`.
@@ -32,11 +40,14 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-COR-04 | Book page 55 | `AN END`, 85 runes, not ciphertext | slot 55 | settled |
 | K-COR-05 | Book page 57 (slot 56) | `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext | `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else | settled |
 | K-COR-06 | Sentence punctuation | `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact | `analysis/lane_199_parable_arithmetic.py` | settled |
-| K-COR-07 | Word count and mean word length | 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) | `analysis/lane_197_word_repeats.py` | settled |
+| K-COR-07 | Word count and mean word length | 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) | `analysis/lane_197_word_repeats.py` | **superseded by K-COR-12** — both figures split words at line breaks |
 | K-COR-08 | Two independent transcriptions agree on page range 0–49 | per-range delta **+0** | `analysis/lane_191_*` vs relikd chunks | settled |
 | K-COR-09 | The "+232 tail" corpus discrepancy | book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly | `analysis/lane_191_*` | settled |
 | K-COR-10 | Community claim: 86 doublets, reproduced by two independent transcriptions | our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) | `analysis/lane_189*` | `unverified` — see K-AUD-01 |
 | K-COR-11 | The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription | 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 | `analysis/lane_201_affine_sweep_wvr.py` | settled |
+| K-COR-12 | A line break splits a word and **carries no marker** in either transcription | proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune | `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md` | settled |
+| K-COR-13 | The two transcriptions are the **same rune stream**; only separator placement is an opinion | 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 | same script | settled |
+| K-COR-14 | The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders | the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation | `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4 | settled; feeds K-OPEN-07 |
 
 ## 2. Statistics of the ciphertext
 
@@ -52,6 +63,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-STAT-08 | Repeated whole words do not exceed the null | 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) | `analysis/lane_197_word_repeats.py` | settled |
 | K-STAT-09 | Monogram distribution | flat; no frequency attack | `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 | settled |
 | K-STAT-10 | Word validity of the ciphertext (16 785-word rune lexicon, len > 2) | **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % | `analysis/lane_193*` | settled |
+| K-STAT-11 | **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20** | spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text | `analysis/lane_205_corpus_segmentation.py` | settled |
 
 ## 3. Structural conclusions about the mechanism
 
@@ -95,6 +107,8 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-OPEN-08 | A second layer (two-layer construction) | upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone | implement C13 | open |
 | K-OPEN-09 | Recovering the solved pages' skip structure | they are the only place where plaintext and ciphertext are both known with their skips, i.e. the best direct test of the anti-repeat filter; they are absent from the transcriptions and must be transcribed from the page masters (lane 185's segmentation machinery exists) | named route, not attempted | open |
 | K-OPEN-10 | A global alignment search for the deletion class (upstream C11) | the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU | lane 204 numbers + upstream R48 | open, costed |
+| K-OPEN-11 | What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin | they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) | remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions | open |
+| K-OPEN-12 | The visible tokenisation is **not** the plaintext word division (or the plaintext is not English) | after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not | a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution | open — caveat on every word-level bar we own |
 
 ## 6. Generator coverage ledger (what of the key space has actually been walked)
 

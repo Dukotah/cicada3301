@@ -1,0 +1,314 @@
+# LP2 — map state (generated)
+
+_Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
+_Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
+_Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
+
+claims: **90** — bounded 7, open 17, unverified 66
+
+experiments: **1**
+
+## Frontier
+
+| signal | count | meaning |
+|---|---|---|
+| claims without evidence | 65 | not admissible as established |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| refuted claims still cited | 0 | a live claim leans on a superseded one |
+
+Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06, K-STAT-07, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-06, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-01, K-GEN-02, K-GEN-03, K-GEN-04, K-GEN-05, K-GEN-06, K-GEN-07, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-02, K-INST-03, K-INST-04, K-INST-05, K-INST-06, K-INST-07, K-AUD-01, K-AUD-02, K-AUD-03, K-AUD-04, K-AUD-05, K-AUD-06, K-AUD-07, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+## Do not repeat: rejected or bounded
+
+* **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
+  * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
+* **K-EX-03** — bounded negative: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
+  * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
+* **K-EX-05** — bounded negative: glibc `random()%29`, state-generation 0, full key space
+  * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
+* **K-EX-06** — bounded negative: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
+  * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186
+* **K-EX-07** — bounded negative: PHP's **actual** `mt_rand()%29` stream (mt_srand seeding + `RAND_RANGE` scaling), both eras
+  * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
+* **K-EX-09** — bounded negative: TeX-era timestamp seeds (vdelete era)
+  * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
+* **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
+  * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
+
+## Still open
+
+* **K-EX-08**: CPython 2.7 `random` stream (integer seeding object)
+  * kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27`
+* **K-EXT-01**: The book as a rendered PDF/JPEG set
+  * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
+* **K-EXT-06**: Cicada's own signed messages (key `7A35090F`)
+  * the only channel through which a true external pad could be published
+* **K-GEN-02**: glibc, other state-generation conventions
+  * 0 % · —
+* **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
+  * **0 %** · —
+* **K-OPEN-01**: A pad or key stream generated from something outside the book (external object, event stream, physical source)
+  * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
+* **K-OPEN-02**: A decoder-blind construction: the true key exists but every beam scores it as noise
+  * upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13)
+* **K-OPEN-03**: Running key over texts the ~200-text sweep did not contain
+  * R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus
+* **K-OPEN-04**: The unconsumed part of the PHP/PRNG key space
+  * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
+* **K-OPEN-05**: T7 — clustering of long inter-doublet gaps
+  * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
+* **K-OPEN-06**: A transcription error at gpos 9877
+  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
+* **K-OPEN-07**: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
+  * purpose never established; not covered by any negative we hold · pointer/value schemes against those two tables
+* **K-OPEN-08**: A second layer (two-layer construction)
+  * upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone · implement C13
+* **K-OPEN-09**: Recovering the solved pages' skip structure
+  * they are the only place where plaintext and ciphertext are both known with their skips, i.e. the best direct test of the anti-repeat filter; they are absent from the transcriptions and must be transcribed from the page masters (lane 185's segmentation machinery exists) · named route, not attempted
+* **K-OPEN-10**: A global alignment search for the deletion class (upstream C11)
+  * the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU · lane 204 numbers + upstream R48
+* **K-OPEN-11**: What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin
+  * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
+* **K-OPEN-12**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
+  * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+
+## All claims, by section
+
+### 1. Corpus and transcription
+
+* **K-COR-01** [unverified]: Book pages (slots) transcribed
+  * 57 · `data/krisyotam_runes.txt`, `analysis/lane_191_*`
+  * evidence: `data/krisyotam_runes.txt`*, `analysis/lane_191_*`
+* **K-COR-02** [unverified]: Runes in the whole transcription
+  * 13 136 · same
+* **K-COR-03** [unverified]: Unsolved runes (book pages 0–54)
+  * **12 956** · same
+* **K-COR-04** [unverified]: Book page 55
+  * `AN END`, 85 runes, not ciphertext · slot 55
+* **K-COR-05** [unverified]: Book page 57 (slot 56)
+  * `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext · `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else
+  * evidence: `analysis/lane_193*`
+* **K-COR-06** [unverified]: Sentence punctuation
+  * `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact · `analysis/lane_199_parable_arithmetic.py`
+  * evidence: `.`, `analysis/lane_199_parable_arithmetic.py`*
+* **K-COR-07** [unverified]: Word count and mean word length
+  * 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) · `analysis/lane_197_word_repeats.py`
+  * evidence: `.`, `analysis/lane_197_word_repeats.py`*
+* **K-COR-08** [unverified]: Two independent transcriptions agree on page range 0–49
+  * per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks
+  * evidence: `analysis/lane_191_*`
+* **K-COR-09** [unverified]: The "+232 tail" corpus discrepancy
+  * book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*`
+  * evidence: `analysis/lane_191_*`
+* **K-COR-10** [unverified]: Community claim: 86 doublets, reproduced by two independent transcriptions
+  * our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) · `analysis/lane_189*`
+  * evidence: `analysis/lane_189*`
+* **K-COR-11** [unverified]: The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription
+  * 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py`
+  * evidence: `analysis/lane_201_affine_sweep_wvr.py`*
+* **K-COR-12** [unverified]: A line break splits a word and **carries no marker** in either transcription
+  * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
+  * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
+* **K-COR-13** [unverified]: The two transcriptions are the **same rune stream**; only separator placement is an opinion
+  * 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 · same script
+  * evidence: `analysis/LANE-205-SEGMENTATION.md`*
+* **K-COR-14** [unverified]: The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders
+  * the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation · `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4
+  * evidence: `data/sources/relikd_p40-53.txt`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
+
+### 2. Statistics of the ciphertext
+
+* **K-STAT-01** [unverified]: Index of coincidence × 29
+  * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()`
+* **K-STAT-02** [unverified]: Doublet rate (adjacent equal runes), whole corpus
+  * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
+  * evidence: `analysis/lane_189*`
+* **K-STAT-03** [unverified]: Doublet rate for an additive-keystream control
+  * 3.464 % · same lane, same code path
+* **K-STAT-04** [unverified]: Doublet deficit is uniform across word lengths
+  * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
+  * evidence: `analysis/lane_194c_by_length.py`*
+* **K-STAT-05** [unverified]: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
+  * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
+  * evidence: `analysis/lane_194_word_position.py`*
+* **K-STAT-06** [unverified]: First rune of a word is not privileged
+  * first/IoC interior = **1.003** (1.000 predicted) · same script
+* **K-STAT-07** [unverified]: Word-position χ² = 58.0 is noise
+  * 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script
+* **K-STAT-08** [unverified]: Repeated whole words do not exceed the null
+  * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
+  * evidence: `analysis/lane_197_word_repeats.py`*
+* **K-STAT-09** [unverified]: Monogram distribution
+  * flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STAT-10** [unverified]: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
+  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*`
+  * evidence: `analysis/lane_193*`
+* **K-STAT-11** [unverified]: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
+  * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
+  * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*
+
+### 3. Structural conclusions about the mechanism
+
+* **K-STR-01** [unverified]: Word boundaries are preserved by the cipher
+  * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a
+* **K-STR-02** [unverified]: The cipher substitutes **position by position inside words**
+  * combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197
+* **K-STR-03** [unverified]: The doublet deficit is mechanism-side, not key-side
+  * a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1
+* **K-STR-04** [unverified]: No word-level codebook
+  * K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197
+* **K-STR-05** [unverified]: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
+  * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
+  * evidence: `analysis/lane_199_parable_arithmetic.py`*
+* **K-STR-06** [unverified]: That arithmetic does **not** extend to the enciphered pages
+  * 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 · same script
+* **K-STR-07** [unverified]: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
+  * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48
+* **K-STR-08** [unverified]: No prime-sum habit at **word** scale
+  * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py`
+  * evidence: `analysis/lane_200_sacred_primes.py`*
+
+### 4. Classes excluded, and the bound that comes with each
+
+* **K-EX-01** [bounded]: One-time pad / uniformly random keystream
+  * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
+* **K-EX-02** [unverified]: Simple substitution, Vigenère (all periods), autokey, chain addition
+  * excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree
+* **K-EX-03** [bounded]: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
+  * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
+* **K-EX-04** [unverified]: Word-level codebook
+  * K-STR-04 · lane 197
+* **K-EX-05** [bounded]: glibc `random()%29`, state-generation 0, full key space
+  * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
+* **K-EX-06** [bounded]: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
+  * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186
+* **K-EX-07** [bounded]: PHP's **actual** `mt_rand()%29` stream (mt_srand seeding + `RAND_RANGE` scaling), both eras
+  * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
+* **K-EX-08** [open]: CPython 2.7 `random` stream (integer seeding object)
+  * kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27`
+* **K-EX-09** [bounded]: TeX-era timestamp seeds (vdelete era)
+  * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
+  * evidence: `analysis/run_tex.sh`*
+* **K-EX-10** [unverified]: Word-level and first-position structure variants (acrostic, per-word keystream reset)
+  * K-STAT-06/07 · lane 194a
+
+### 5. What is still alive
+
+* **K-OPEN-01** [open]: A pad or key stream generated from something outside the book (external object, event stream, physical source)
+  * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
+* **K-OPEN-02** [open]: A decoder-blind construction: the true key exists but every beam scores it as noise
+  * upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13)
+* **K-OPEN-03** [open]: Running key over texts the ~200-text sweep did not contain
+  * R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus
+* **K-OPEN-04** [open]: The unconsumed part of the PHP/PRNG key space
+  * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
+* **K-OPEN-05** [open]: T7 — clustering of long inter-doublet gaps
+  * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
+* **K-OPEN-06** [open]: A transcription error at gpos 9877
+  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
+* **K-OPEN-07** [open]: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
+  * purpose never established; not covered by any negative we hold · pointer/value schemes against those two tables
+* **K-OPEN-08** [open]: A second layer (two-layer construction)
+  * upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone · implement C13
+* **K-OPEN-09** [open]: Recovering the solved pages' skip structure
+  * they are the only place where plaintext and ciphertext are both known with their skips, i.e. the best direct test of the anti-repeat filter; they are absent from the transcriptions and must be transcribed from the page masters (lane 185's segmentation machinery exists) · named route, not attempted
+* **K-OPEN-10** [open]: A global alignment search for the deletion class (upstream C11)
+  * the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU · lane 204 numbers + upstream R48
+* **K-OPEN-11** [open]: What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin
+  * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
+  * evidence: `analysis/LANE-205-SEGMENTATION.md`*
+* **K-OPEN-12** [open]: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
+  * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+  * evidence: `analysis/LANE-205-SEGMENTATION.md`*
+
+### 6. Generator coverage ledger (what of the key space has actually been walked)
+
+* **K-GEN-01** [unverified]: glibc `random()%29`, gen 0
+  * **2³² = 100 %** · −13.0298 vs −12.0602
+* **K-GEN-02** [open]: glibc, other state-generation conventions
+  * 0 % · —
+* **K-GEN-03** [unverified]: PHP standard MT, three reductions
+  * 378.9 M seeds · −4.7842 vs −4.24
+* **K-GEN-04** [unverified]: PHP actual `mt_rand` stream
+  * ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80
+* **K-GEN-05** [unverified]: CPython 2.7 MT (`init_by_array`, 2³² object)
+  * 0.75 % and climbing (2 slices of 6) · −4.80
+* **K-GEN-06** [unverified]: TeX (vdelete era)
+  * ≈ 92 % · −3.4801 vs −3.4302
+* **K-GEN-07** [unverified]: Upstream's panel-gated S2 (Py2.7 `pair`/exact)
+  * 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342
+* **K-GEN-08** [open]: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
+  * **0 %** · —
+* **K-GEN-09** [bounded]: Generator streams in the aggregate (upstream R48-M1)
+  * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
+
+### 7. External artifacts and documents
+
+* **K-EXT-01** [open]: The book as a rendered PDF/JPEG set
+  * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
+* **K-EXT-02** [unverified]: Community claim: every page carries an OutGuess payload
+  * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94)
+* **K-EXT-03** [unverified]: Payload as meta-parameters (`canon_256.bin`, pp49–51)
+  * contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants
+* **K-EXT-04** [unverified]: `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps)
+  * an inventory of untouched hints; nothing in it is closed by us
+* **K-EXT-05** [unverified]: The PARABLE audio precedent (`761.mp3` ID3 tags, 2013)
+  * the parable first appeared in ID3 metadata of a guitar track a year before the book
+* **K-EXT-06** [open]: Cicada's own signed messages (key `7A35090F`)
+  * the only channel through which a true external pad could be published
+
+### 8. Instruments, bars and calibration (so a later reader can trust or refute a negative)
+
+* **K-INST-01** [unverified]: Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25)
+  * calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3
+* **K-INST-02** [unverified]: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
+  * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered
+* **K-INST-03** [unverified]: Round-19 nine-register panel (`grind27`)
+  * **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable
+* **K-INST-04** [unverified]: Consequence of K-INST-03
+  * V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717)
+* **K-INST-05** [unverified]: Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴)
+  * calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal
+* **K-INST-06** [unverified]: Power of our own decoder, measured per construction class
+  * 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** · `analysis/lane_196_power_audit.py/.json`, lane 196
+* **K-INST-07** [unverified]: The two instruments fail on disjoint classes
+  * our drift decoder scores vback at power 1.000 (z +11.3) where upstream's beam recovers the correct key 0/40; conversely upstream's panel gate covers registers and constructions (vdelete) that we score at 0.000 · lanes 196 + upstream R47
+* **K-INST-08** [unverified]: `del_k` (every k-th keystream rune discarded) is decidable, not blind
+  * generating the consumed sequence (`lane_driver` spec field `gap`) takes power 0.000 -> **1.000**: plant recovered at rank 1 of 8192 for k = 1/2/3, z +65 · `analysis/lane_202_gap_family.py`
+  * evidence: `analysis/lane_202_gap_family.py`*
+* **K-INST-09** [unverified]: The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder
+  * ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204
+  * evidence: `analysis/lane_204_vdelete_probe.py`*
+
+### 9. Audit flags — where a claim in circulation does not survive our measurements
+
+* **K-AUD-01** [unverified]: "86 doublets, confirmed by two independent transcriptions"
+  * we count 89 in our transcription (85 + 4 + 0)
+* **K-AUD-02** [unverified]: "PRNG and hash-key ciphers are excluded"
+  * not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08)
+* **K-AUD-03** [unverified]: "the big-book running key method gets dumber as the book grows"
+  * true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class
+* **K-AUD-04** [unverified]: "the 0.66 % doublet rate must be designed to suppress repeats"
+  * we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself
+* **K-AUD-05** [unverified]: "AI/ML will crack it" (UC-GAN, CSA transliteration solvers)
+  * those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise
+* **K-AUD-06** [unverified]: "the magic square / code pages are decorative"
+  * not established either way — they are simply unmeasured by us (K-OPEN-07)
+* **K-AUD-07** [unverified]: `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext
+  * it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201)
+
+### 10. Unknowns that gate everything else
+
+* **K-UNK-01** [unverified]: Whether an external pad exists at all
+* **K-UNK-02** [unverified]: The exact construction (additive vs deletion vs silent vs two-layer)
+* **K-UNK-03** [unverified]: The plaintext language/register of the unsolved pages
+* **K-UNK-04** [unverified]: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
+
+## Experiments (every run, including the negatives)
+
+* **EXP-205-SEGMENTATION** [pass] How does the transcription divide words, and does the split bias word-level bars?
+  * method: rule A (join a line unless it ends with a separator) proved on the solved PARABLE page; both transcriptions compared at rune-index level
+  * result: PARABLE: 20 tokens, 0 single-rune artefacts. Corpus: 3066 tokens / 12508 runes / mean 4.080, 7.96% single-rune vs 0% on the solved page; naive line-split gives 3518 / 3.555 / 14.35%. Transcriptions identical rune streams (12508), boundary Jaccard 0.964. Residual: tokens 0.63 runes longer than English-in-runes.
+  * artifacts: `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
+
