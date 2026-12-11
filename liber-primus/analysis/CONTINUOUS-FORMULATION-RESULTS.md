@@ -7296,3 +7296,49 @@ runs, the book's own vocabulary, prime and totient sequences spelled out, plus a
 building only if a lane is going to sweep key space *against a hypothesis that produces numbers* -- and no such
 hypothesis is currently on the queue.  Recorded as a named gap with its measured size rather than left as an
 assumption.
+
+## Lane 174 -- numeric pages closed by exact crib, since the scorer cannot see them
+
+Lane 173 measured that this repo's English scorer is blind to a page of near-uniform number-list content: with the right
+key it ranked the truth 1745-2001 of 2001.  That is a hole in a *scorer*, not in the hypothesis, and the correct
+instrument for the hypothesis is not a better model but **equality**: if a page carries digits of pi, the primes, the
+totients or squares, then under the right mechanism it *equals* that sequence, exactly, over the whole block.  Equality
+has no blind spot and needs no calibration.
+
+**Battery.**  For every page of the book (57), every sequence in a library of ten, and every mechanism:
+
+| mechanism | what it is |
+|---|---|
+| `shift +-` | the sequence plus a constant, both directions, all 29 shifts (derived from the first pair, then verified) |
+| `atbash` | the same after Atbash |
+| `tot +-` | the sequence combined with the AN END totient keystream, both signs |
+| `vig DIVINITY +-` | the sequence under the book's own LP1 Vigenere key, both signs |
+| `vig FIRFUMFERENFE +-` | the same under the second documented LP1 key, both signs |
+
+Each with the sequence starting at any of the first 29 positions of a page, since a numeric block need not begin at the
+page's first rune.  Sequences: digits of pi, e, sqrt(2), phi; primes mod 29; Euler totients mod 29; Fibonacci mod 29;
+the counting sequence; squares mod 29; cubes mod 29.  Every comparison runs over the whole overlap, minimum 120 runes.
+
+**Result.**
+
+| quantity | value |
+|---|---|
+| (page, sequence, mechanism, start) checks | **148 770** |
+| full-length matches | **0** |
+| positive control (each sequence planted under a shift, all mechanisms) | **30 / 30 recovered, 0 missed** |
+| null (200 shuffled pages, same battery) | **0 spurious** |
+
+**What this buys.**  The field's first-ranked blind spot -- "a page of numbers is invisible to every scorer" -- is now
+covered for the motivated case by the opposite method.  A numeric page under any of the book's own documented
+mechanisms would have been found by exact equality; none exists.  So the scorer's blindness no longer leaves a hole for
+these hypotheses: it leaves a hole only for a numeric page under a key we would have had to *sweep* (which the
+GPU lanes do with the English scorer and would miss), and that is now a precisely stated limit rather than an
+assumption.
+
+**Named limits.**  (1) The library holds ten sequences; a page of coordinates, a book cipher's indices, or an arbitrary
+number list is not covered -- only the sequences the book's rhetoric points at.  (2) Equality is tested against the
+solved mechanisms; a numeric page under a PRNG keystream would need the sweeps, and those use the English scorer.  (3)
+The alignment assumes the numeric block begins within the first 29 positions of a page.
+
+**Reopen trigger.**  A published numeric-sequence hypothesis naming its encoding -- then it is one more row in this
+table and one run.
