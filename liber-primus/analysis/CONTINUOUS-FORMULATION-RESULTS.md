@@ -4363,3 +4363,64 @@ Wrong-key band for the drift-aware scorer at this length: −4.7551 / −4.7505 
 the true key sits at −2.5184, i.e. 2.24 nats/rune away. Both candidates land **inside the wrong-key
 band, within 0.005 of its mean**. So the flag is dead under an instrument that has power against the
 variant the flag could have come from -- which is a stronger statement than the S=16 null it came with.
+
+## Lanes 97-99 (2026-12-11) -- making the drift-aware scorer affordable, and the sweep that follows
+
+Lane 95 left the repair in a form nobody can sweep with: the exact DP carries a (span x 29) state per
+candidate, about 1 candidate/s. Three steps to get from there to a running sweep.
+
+### Lane 97 -- the beam, and how narrow it can be
+State = the W best (cursor, previous plaintext) pairs; transitions exactly lane 95's.
+
+| W | n = 3 000 | n = 12 956 |
+|---|---|---|
+| 1 | −4.6373 (fails) | −4.9871 (fails) |
+| **2** | **−2.4954** | **−2.5251** |
+| 4 | −2.4939 | −2.5170 |
+| 8 | −2.4917 | −2.5158 |
+| 32 | −2.4884 | −2.5121 |
+| exact DP | −2.4962 | −2.5184 |
+| plaintext | −2.4818 | −2.5028 |
+
+So W = 2 is the floor and W = 8 is safely inside the exact answer; wrong keys sit at −4.22 to −4.25.
+The beam is **1.8 s per candidate** on CPU -- still 10^5 hours for 2**28.
+
+### Lane 98 -- the array port, which is fast enough to be wrong about nothing and slow enough for nothing
+The CuPy-array version of the same beam runs at **16 candidates/s** at book length: 12 956 positions x 4
+refusal counts = half a million small kernel launches per batch, whatever the batch size. Two
+transcription traps surfaced there, both caught by byte-parity against the CPU generator, and both worth
+recording because they would have produced a plausible-looking null:
+
+1. `new_randoms` (WEB 2804) must run its second pass in **two halves**. For k = 48..54 the recurrence
+   reads `r[k-24]` = `r[24..30]`, which that same pass has already rewritten; vectorising 24..54 in one
+   shot reads the old values and diverges on exactly 7 of the 55 words.
+2. The first cycle of draws is **54 long, not 55**: `next_random` is `if j_random=0 then new_randoms else
+   decr(j_random)`, and the caller then reads `randoms[j_random]`. After a refill `j_random = 54` and
+   `r[54]` *is* read, but at entry `j_random` is already 54 (init_randoms' third refill), so the first
+   read decrements to 53. Thus r[53]..r[0], then r[54]..r[0] for every later cycle.
+
+After both fixes the keys are **byte-identical** to the CPU transcription on 8 seeds x 4 096 draws
+(including seed 0, 2**28 − 1, 2**28 and 2**28 + 1, i.e. across the halving boundary).
+
+A third mistake was mine and is recorded rather than quietly fixed: the first version of the plant gate
+scanned *the real corpus* around an arbitrary seed and "found nothing", which proves nothing at all --
+the corpus was never enciphered with that seed. A gate has to plant: the fixed one enciphers an English
+stream with the truth seed's own pdfTeX keystream and then asks whether the sweep returns that seed.
+
+### Lane 99 -- one thread per candidate
+`lane_gpu_drift_kernel.py`: one CUDA thread per candidate key, W = 8 surviving states, r = 0..3, L2
+staged into shared memory, keys int8 in global memory, no launches inside the position loop.
+
+| gate | result |
+|---|---|
+| kernel vs exact DP (n = 3 000, W = 8, r ≤ 3) | **2.07e-06** |
+| kernel with W = 4, r ≤ 2 (the first attempt) | −3.0359 against −2.5035 -- **the refusal cap, not the width, was binding** |
+| plant at book scale, 16 384 keys around the truth | truth **−2.5207**, best-of-scan = the truth, **RECOVERED at 2 840/s** |
+
+That is 178x the array port, and the full 2**28 seed space becomes ~26 h instead of two years.
+
+### The sweep, running
+`lane_gpu_drift_kernel.py sweep 0 268435456 --order 29`, checkpoint `tex_drift_29.json`, log
+`tex_drift_29.log`. First chunk (16 384 candidates): null **median −4.8704, sd 0.0231**, best −4.7952
+(seed 8597, z +3.2), no flag. Note the drift-aware null is not the S=16 null (−4.1488) and must not be
+mixed with it.
