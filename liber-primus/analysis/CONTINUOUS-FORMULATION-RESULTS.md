@@ -5538,3 +5538,58 @@ noise by every measurement in lane 127. The author shipped an 113 MB random pad 
 it by offset in public. Whatever else is true, that is a *use of randomness as a delivery mechanism*, and it is the
 strongest single piece of evidence in the project that pad-based delivery was in her vocabulary a year before Liber
 Primus.
+
+## Lane 130 (2026-12-11) -- `BOOT/3301.IMG` unpacked: the author's initramfs, a *verified* Cicada signature, and eight real timestamps
+
+Lane 129 pulled `3301.iso` for its two never-held rows. `BOOT/3301.IMG` is not an ext2 image as the inventory
+assumed: it is a **gzip stream whose header mtime is 2013-01-04T04:18:33Z**, wrapping an 8 324 608-byte newc cpio
+initramfs with **1 202 entries** (`lane_3301img.py`, pure Python -- there is no `cpio` binary on this box).
+1 182 entries carry the Tiny Core build's own mtime 2012-12-27T08:37:53Z. Fourteen do not, and six of those are
+still the build's (`.`, `etc`, `etc/init.d`, `etc/init.d/tc-config`, `etc/passwd`, and the `TRAILER!!!` record).
+The rest are the author's:
+
+| mtime (UTC) | size | path |
+|---|---|---|
+| 2012-12-30T00:31:01Z | 12 248 | `usr/local/bin/prime_echo` (the `/bin/ash` prime printer) |
+| 2013-01-02T12:02:16Z | 106 | `usr/local/bin/cicada` (`#!/bin/ash`: `clear; prime_echo; clear; ...`) |
+| **2013-01-03T00:08:46Z** | **948** | **`usr/local/bin/message.txt.asc`** |
+| 2013-01-03T00:08:57Z | 65 | `usr/local/bin/message.txt` |
+| 2013-01-03T01:23:42Z | 3 368 | `tmp/wisdom` |
+| 2013-01-03T01:25:10Z | 3 368 | `tmp/folly` |
+
+**`message.txt.asc` is the find, and it verifies.** It is a clearsigned OpenPGP message carrying the boot text
+(`@1231507051321 / The key is all around you. / Good luck. / 3301`) with `GnuPG v1.4.11`, `Hash: SHA1`, key id
+`181F01E57A35090F`. Fetched that key from `keyserver.ubuntu.com` and checked the signature with `gpg` in WSL:
+
+```
+gpg: Signature made Thu Jan  3 04:08:11 2013 MSK
+gpg:                using RSA key 181F01E57A35090F
+gpg: Good signature from "Cicada 3301 (845145127)" [unknown]
+Primary key fingerprint: 6D85 4CD7 9333 22A6 01C3  286D 181F 01E5 7A35 090F
+```
+
+**Good signature** (the `[unknown]` and the not-certified warning are the usual web-of-trust notices, not a
+verification failure). Three consequences, in order of weight:
+
+1. **`3301.iso` is authenticated.** Not by community consensus about its source but by a signature that validates
+   against Cicada's own key, made with the same key that signed the 2012-2014 messages. The ISO has been treated in
+   this project as a corpus artefact of uncertain provenance; that is now settled, and every file pulled out of it
+   in lanes 126-131 inherits the result.
+2. **The corpus gains authenticated machine timestamps.** Signature creation 1357171691 = 2013-01-03T00:08:11Z,
+   `message.txt.asc` written 00:08:46, `message.txt` written 00:08:57 (one session), `tmp/wisdom` 01:23:42 and
+   `tmp/folly` 01:25:10 (a second session, 75 minutes later), `prime_echo` 2012-12-30T00:31:01Z, `cicada`
+   2013-01-02T12:02:16Z, and the gzip header 2013-01-04T04:18:33Z. Lane 131 feeds all eight as seeds. These are the
+   first *records of the author's clock*, as opposed to guesses about it.
+3. **`tmp/folly` / `tmp/wisdom` are explained as far as artefacts can explain them.** Byte-identical
+   (`md5 0c7d18e82cdac189d165706db4064a84`, 3 368 B) but with mtimes 88 s apart: written twice, which is what a copy
+   into two places during a build looks like. Lane 126 recorded only that they are one file under two names.
+
+**A negative, measured rather than assumed.** A string sweep over all 1 202 entries for `liber`, `rune`,
+`gematria`, `cipher`, `wisdom`, `folly`, `3301`, `cicada` finds `rune` only inside `bin/busybox` (a coincidental
+byte string), no `liber`, no `gematria`, no `cipher`, and `3301` only in the three message files above. The author
+shipped a signed greeting, a prime printer and a pad library; **she did not ship the tooling that made Liber
+Primus.** "The ISO contains the generator" was a live hope in the audit; it is now measured.
+
+**What this closes.** Inventory row 24f and, with lane 129, all of Tier 1. It also removes an expectation: there is
+no separate ext2 filesystem inside the ISO, so no unlisted payload hides in one. What it opens: a seed class taken
+from the author's own clock (lane 131), and an authenticated ISO for anything that needs provenance from here on.

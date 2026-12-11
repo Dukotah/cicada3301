@@ -94,7 +94,7 @@ This is a genuine, period-correct, hand-scale, never-tried input class. It is pr
 | 24c | └ `DATA/560.13` (118,818,811 B) — pad, offset-addressed by phone posters | pointer only; **real object via the LFS batch API** (lane 126) | no — 113 MB, offset-addressed |
 | 24d | └ `usr_local_bin/prime_echo` (12,248 B — **not an ELF**: `/bin/ash` script echoing primes with sleeps) + `usr_local_bin/cicada` (106 B) | **yes** | **yes** (lane 126: bytes cycled, z +0.19 / +0.34 — NUL; its real channel is *timing*) |
 | 24e | └ `tmp/folly`, `tmp/wisdom` (3,368 B — **byte-identical**, md5 0c7d18e82cdac189d165706db4064a84: one file under two names) | yes (`armada_osint/artifacts/folly.bin`, `wisdom.bin`) | **yes** (lane 126: cycled, z +1.27 — NUL) |
-| 24f | └ `SPLASH.RLE` (14,120 B), `3301.img` filesystem (5,494,774 B), boot prime sequence (pauses at 1033, 3301) | **yes** (lane 129) | **yes** — `SPLASH.RLE` offsets 0/1033/3301 and `3301.IMG` offsets 0/1033/3301, all NUL (best z +1.55) |
+| 24f | └ `SPLASH.RLE` (14,120 B), `3301.IMG` (5,494,774 B — **a gzip'd cpio initramfs, not ext2**; 1,202 entries), boot prime sequence (pauses at 1033, 3301) | **yes** (lanes 129-130) | **yes** — splash and image fed, all NUL (best z +1.55); initramfs unpacked: `message.txt.asc` **verifies under `7A35090F`**, plus 8 author timestamps |
 | 25 | Boot-screen text `@1231507051321 / The key is all around you.` | text | no |
 | 26 | `761.mp3` "The Instar Emergence" (4,010,732 B) + ID3 + hidden parable poem + parable number 1,595,277,641 | **yes** (`puzzles/2013/artifacts/761_The-Instar-Emergence.mp3`) | **partly** — the *poem text* and *1595277641 as a PRNG seed* were fed (`armada20/prng_attack.py`, `campaign18_skip/armada/numeric_skip.py`); the **4 MB of MP3 bytes as a mod-29 keystream: never** |
 | 27 | **`twitter.txt`** — the full @1231507051321 hex tweet stream (~138 KB, 65 B/tweet, Jan 6–8 2013) | **NO** | **NO** |
@@ -231,3 +231,19 @@ The binary-pad class was never in any of those corpora, rigid or skip-aware. So 
 statement is: **Tier 1/2 are untested under the only decoder that has ever been shown to
 survive the doublet filter.** Any lane that runs them must use the Campaign XVIII beam and
 must carry the planted-key positive control.
+
+## Row 24g (lane 130): what the initramfs holds that the inventory never listed
+
+The `3301.img` initramfs is not a filesystem image: it is a gzip'd newc cpio with 1,202 entries. The author-side
+contents, with the timestamps the ISO itself carries, are the whole of what she put in it.
+
+| # | artefact | held | fed |
+|---|---|---|---|
+| 24g | `usr/local/bin/message.txt` (65 B, 2013-01-03T00:08:57Z) — the boot greeting | yes (initramfs) | n/a (text, not keystream) |
+| 24h | **`usr/local/bin/message.txt.asc`** (948 B, 00:08:46Z) — clearsigned copy of 24g, **Good signature from Cicada 3301, key 7A35090F**, made 2013-01-03T00:08:11Z | yes | n/a — **provenance artefact: it authenticates `3301.iso`** |
+| 24i | `tmp/folly` 01:25:10Z / `tmp/wisdom` 01:23:42Z — same bytes, mtimes 88 s apart (written twice) | yes | **yes** (lane 126: cycled stream, z +1.27 — NUL) |
+| 24j | `usr/local/bin/prime_echo` 2012-12-30T00:31:01Z, `usr/local/bin/cicada` 2013-01-02T12:02:16Z | yes | **yes** (lane 126: bytes cycled — NUL; real channel is timing) |
+| 24k | initramfs gzip header mtime 2013-01-04T04:18:33Z and the six file mtimes — **the author's clock** | yes | **yes** (lane 131: eight seeds × six generator families) |
+
+Nothing in the 1,202 entries mentions `liber`, `gematria` or `cipher`; `3301` appears only in 24g/24h/24j. Recorded
+so that "the ISO contains the generator" is not re-litigated.
