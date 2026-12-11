@@ -8415,3 +8415,40 @@ by register, and upstream's own numbers moved from 0.72 to 1.000 for the same cl
 changed. (ii) `ideal` is the LM term of the true path, not the best achievable decode. (iii) The bar is
 z>5 on a 1 024-draw null; at 200 trials a power of 1.000 has a Wilson lower bound near 0.98, so the
 "1.000" entries mean "at least 0.98".
+
+---
+
+# Lane 203 -- the word-subsequence metric works, so the `vdelete` route is worth a decoder
+
+Before building anything for the deletion class -- the one the production scorer sees at power 0.000
+(lane 196) and one of the four mechanisms upstream cannot distinguish -- the *metric* had to be shown to
+work, because the metric is the only cheap part. Script `analysis/lane_203_subsequence_power.py`.
+
+Gate: word boundaries are preserved by this cipher (lane 192), so under a deletion construction each
+surviving ciphertext word is a **subsequence** of its plaintext word. For each length, three families,
+700 trials each, lexicon = KJV + Mabinogion + Self-Reliance (16 250 rune-words), match window
+`len .. len*1.35`:
+
+| word length | intact English | English with 18.7 % letters deleted | uniform random runes | separation |
+|---|---|---|---|---|
+| 4 | 1.000 | **0.449** | 0.036 | +0.413 |
+| 5 | 1.000 | **0.764** | 0.004 | +0.760 |
+| 6 | 1.000 | **0.919** | 0.000 | +0.919 |
+| 7 | 1.000 | **0.940** | 0.000 | +0.940 |
+| 8 | 1.000 | **0.910** | 0.000 | +0.910 |
+
+Verdict: **usable.** A deleted English word matches at 0.45-0.94 depending on length while random runes
+sit at 0.00-0.04, so the statistic is an instrument, and its weakest point is exactly where LP2 lives
+(words of 4-5 runes, mean 3.9-4.1), which is the honest cost of the route.
+
+What it does *not* settle: this measures the metric on words whose boundaries and deletion pattern are
+known. Turning it into an instrument needs a decoder that searches over plaintext drift -- the beam has to
+consider, at each ciphertext position, whether the plaintext advanced by one or more -- which is a
+different axis from the key-side drift the current kernel has. That is upstream's C11/V-DELETE family and
+it is the largest build in the plan, so it is costed here rather than started.
+
+**Named limits.** (i) The lexicon is three English books; a different register would shift the intact
+column and the deleted column together. (ii) The deletion rate is fixed at 18.7 % because that is the value
+upstream's M1 uses; the metric degrades at higher rates. (iii) The separation is per word, not per page: a
+page-level statistic needs the distribution of matches over ~230 words, which the table's rates imply but
+do not measure.
