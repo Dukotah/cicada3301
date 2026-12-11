@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **90** — bounded 7, open 17, unverified 66
+claims: **91** — bounded 8, open 17, unverified 66
 
-experiments: **1**
+experiments: **2**
 
 ## Frontier
 
@@ -34,6 +34,8 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
+* **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
+  * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
 
 ## Still open
 
@@ -189,7 +191,7 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27`
 * **K-EX-09** [bounded]: TeX-era timestamp seeds (vdelete era)
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
-  * evidence: `analysis/run_tex.sh`*
+  * evidence: `analysis/run_tex.sh`*, `analysis/lane_206_flag_decode.py`*, `analysis/lane_206_flag_decode.json`*
 * **K-EX-10** [unverified]: Word-level and first-position structure variants (acrostic, per-word keystream reset)
   * K-STAT-06/07 · lane 194a
 
@@ -280,6 +282,9 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-INST-09** [unverified]: The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder
   * ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204
   * evidence: `analysis/lane_204_vdelete_probe.py`*
+* **K-INST-10** [bounded]: A sweep flag is not a candidate: flags must be decoded before they are counted
+  * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
+  * evidence: `analysis/lane_206_flag_decode.py`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -311,4 +316,8 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * method: rule A (join a line unless it ends with a separator) proved on the solved PARABLE page; both transcriptions compared at rune-index level
   * result: PARABLE: 20 tokens, 0 single-rune artefacts. Corpus: 3066 tokens / 12508 runes / mean 4.080, 7.96% single-rune vs 0% on the solved page; naive line-split gives 3518 / 3.555 / 14.35%. Transcriptions identical rune streams (12508), boundary Jaccard 0.964. Residual: tokens 0.63 runes longer than English-in-runes.
   * artifacts: `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
+* **EXP-206-FLAG-DECODE** [negative] Are the 70 screening flags of the tex vdelete-era sweep plaintexts?
+  * method: for each flagged seed, generate the family key stream and run the exact V-DELETE Viterbi with ret_path, then read the plaintext as Latin transliteration and score it with the quadgram model; 12 random same-family seeds decoded the same way as controls
+  * result: 70 flags decoded: readability max -6.188, median -6.333; controls max -6.264, median -6.417; English ~-2.2. DP reproduces the sweep score (-3.4729 vs -3.4801). Median 339 drops out of 1200, as the 18.7% model predicts. Every flag is noise.
+  * artifacts: `analysis/lane_206_flag_decode.py`, `analysis/lane_206_flag_decode.json`
 
