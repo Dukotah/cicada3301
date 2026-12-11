@@ -6691,3 +6691,27 @@ sometimes with the bytes reversed or the hex digits complemented (lane 147's arc
 has been decoded resolves to a page render, an MP3, or a 256-byte string -- three kinds of object, none of them a
 keystream.  The one artifact in this family still not decoded is onion5's "growing string" (3 641 522 B), which
 changes over time and is therefore the only member of the family that could be a channel rather than a delivery.
+
+**Addendum to lane 155 -- onion5's "growing string" does not resolve to media, and that makes it the interesting one.**
+The fifth member of the family is the one the community describes as *changing* (`the growing string`, 3 641 522 B,
+two snapshots both held).  Decoded: 3 641 356 hex characters -> **1 820 678 bytes**, entropy **7.4034**, all 256 byte
+values present, no `ID3`, no `JFIF`, no `PK`, no gzip header, and **not one JPEG SOI in the whole blob**.  It is also
+not a misplaced image under an obfuscation the family has used elsewhere: at every bit shift `0..7` the count of
+`ffd8ff` is zero; byte-reversed, nibble-swapped, and double-hex-decoded readings are all empty too (the decoded blob is
+5.1% hex characters, so it is not a second hex layer).
+
+| reading | result |
+|---|---|
+| `ffd8ff` at shift 0 / 1..7 | 0 / 0 |
+| byte-reversed | 0 |
+| nibble-swapped | 0 |
+| double hex-decode | not hex (5.1%) |
+| length | 1 820 678 = **2 x 29 x 31 391** |
+| entropy | 7.4034 bits/byte |
+
+So this member is *not* a delivery of a page or an MP3 -- it is the only string in the 2014 family whose content does
+not decode to anything the project can identify, and it is also the only one that demonstrably mutated over time.  Two
+facts are recorded and nothing more: the 29 in its factorisation is suggestive given the rune alphabet (1 820 678 / 29
+= 62 782 exactly) and no reading of that structure exists yet.  It is entered as a named open item, not as a lead: the
+snapshots the community kept are of the *string*, not of the moment it changed, so the channel hypothesis cannot be
+tested from what is held.
