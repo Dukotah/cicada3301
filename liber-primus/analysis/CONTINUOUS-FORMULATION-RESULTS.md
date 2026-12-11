@@ -6519,3 +6519,18 @@ calibration at matched N; the bar remains useful only as a conservative screen.
 conservatively: none of them could have hidden a candidate, because a too-strict bar rejects true maxima as well.
 The bar's replacement is cheaper to obtain than the bar was (a 2^22 block costs 20 minutes shared) and it is the
 only correct way to ask "is this maximum surprising at this N".
+
+**Addendum to lane 150 -- the 336 713-byte blob inside `0_wisdom.jpg` is not a pad, at any alignment, under any of
+the three transforms.**  The named next step was "run it as a pad candidate"; `lane_gpu_pad_offsets.py` scanned **all
+332 314 offsets** of the blob (n = 3000) under the three readings the project now standardises:
+
+| transform | cells | null median | null sd | best | best offset | z | EVT bar | verdict |
+|---|---|---|---|---|---|---|---|---|
+| `id` (bytes as the key) | 332 314 | -4.8896 | 0.0993 | -4.7088 | 42 552 | +1.82 | 7.44 | **NUL** |
+| `cumsum` (bytes as steps, chain) | 332 314 | -4.8837 | 0.0856 | -4.7130 | 75 709 | +2.00 | 7.44 | **NUL** |
+| `diff` (bytes as a running sum) | 332 314 | -4.8886 | 0.0997 | -4.7209 | 224 510 | +1.68 | 7.44 | **NUL** |
+
+So the unread region of that file is not key material for the book in any of the senses the project has learned to
+test, and the page-to-file map is the only thing this lane changed.  What remains unknown about it is what it *is*
+(its structure is 362 ASCII characters, 15 204 NULs, then 321 KB at 7.33 bits/byte containing nine SOI markers), and
+that question is now a provenance question with no bearing on the key search.
