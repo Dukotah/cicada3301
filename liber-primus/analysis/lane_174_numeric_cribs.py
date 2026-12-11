@@ -121,6 +121,28 @@ for pi_, page in enumerate(PAGES):
             if r is not None:
                 hits.append((pi_, sname, mech, r, min(len(page), len(expect))))
 
+def period_of(d, maxp=30):
+    """smallest p <= maxp with d[i] == d[i-p] for all i >= p; 0 if none (1 = constant, i.e. a Caesar)"""
+    for p in range(1, maxp + 1):
+        if all(d[i] == d[i - p] for i in range(p, len(d))):
+            return p
+    return 0
+
+# the stronger reading: whatever the sequence, the implied key D = page - expect must be a periodic keyword of
+# period <= 30 (which covers every repeating Vigenere keyword, known or not, and the constant case p = 1)
+periodic = []
+for pi_, page in enumerate(PAGES):
+    for sname, seq in SEQS.items():
+        for start in range(min(29, len(seq) - 120)):
+            s2 = seq[start:]
+            m = min(len(page), len(s2))
+            if m < 120:
+                continue
+            d = [(page[i] - s2[i]) % N for i in range(m)]
+            pr = period_of(d)
+            if pr:
+                periodic.append((pi_, sname, start, pr, m))
+
 print("pages %d, sequences %d, checks %d -> full-length matches: %d"
       % (len(PAGES), len(SEQS), checks, len(hits)))
 for h in hits[:10]:
@@ -134,6 +156,14 @@ for sname, seq in SEQS.items():
         r = match(planted + [0] * 10, seq)
         if r is None or r != k:
             missed += 1
+print("periodic-key reading (any keyword period <= 30): %d hits" % len(periodic))
+for h in periodic[:10]:
+    print("   HIT page %d %s start %d period %d over %d runes" % h)
+# positive control for the periodic reading: a numeric page under an unknown 7-letter keyword must be found
+kw = [3, 11, 0, 25, 7, 14, 22]
+p0 = [(x + kw[i % 7]) % N for i, x in enumerate(SEQS["pi_digits"])]
+d0 = [(p0[i] - SEQS["pi_digits"][i]) % N for i in range(len(p0))]
+print("periodic control (7-letter keyword): period found = %d (expected 7)" % period_of(d0))
 print("positive control: %d of %d plants missed (expected 0)" % (missed, 3 * len(SEQS)))
 
 # null: shuffled pages

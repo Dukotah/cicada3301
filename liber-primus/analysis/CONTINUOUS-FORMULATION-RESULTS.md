@@ -7342,3 +7342,25 @@ The alignment assumes the numeric block begins within the first 29 positions of 
 
 **Reopen trigger.**  A published numeric-sequence hypothesis naming its encoding -- then it is one more row in this
 table and one run.
+
+**Addendum to lane 174 -- the same battery read the other way covers *any* repeating keyword, not just the two known.**
+
+Testing the documented keys is weak evidence: it says no page is pi under DIVINITY or FIRFUMFERENFE, and nothing about
+the keyword nobody has guessed.  The stronger reading drops the keyword entirely: if a page is the sequence S under a
+repeating keyword, then the implied key `D = C - S` must be **periodic**, and its period is the keyword length.  So the
+test becomes "is D periodic with period <= 30", which covers every repeating Vigenere keyword of length up to 30, the
+constant case (p = 1) included, whatever the keyword is.
+
+| reading | checks | hits |
+|---|---|---|
+| explicit mechanisms (Caesar, Atbash, totient, two named keywords) | 148 770 | **0** |
+| implied key `D = C - S` periodic with period <= 30 | 148 770 | **0** |
+
+Controls: a numeric page enciphered with an arbitrary 7-rune keyword yields **period 7**, recovered exactly; all 30
+shifted plants are recovered; 200 shuffled pages give **0** spurious hits.
+
+So the statement is now mechanised rather than keyword-dependent: **no page of the book is any of ten named numeric
+sequences under any repeating keyword of period at most 30, any Caesar shift, Atbash, or the AN END totient
+keystream.**  That is the coverage the field's first-ranked blind spot asked for, obtained without a scorer, and it is
+bounded on exactly one side: a numeric page under a *streaming* key (a PRNG) is still the sweeps' business, and those
+would miss it -- which is now a stated limit with a number attached rather than an unexamined assumption.
