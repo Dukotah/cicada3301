@@ -11,7 +11,12 @@ This lane does that for the pads where the author's own addressing says alignmen
 scored by the same CUDA kernel the sweeps use, judged against the run's own distribution with an extreme-value bar for
 the number of cells scanned.
 
-Usage: python3 lane_gpu_pad_offsets.py <file> [n] [chunk] [limit]
+Usage: python3 lane_gpu_pad_offsets.py <file> [n] [chunk] [limit] [transform]
+
+`transform` is the lane-140 lesson applied to alignments: the pad's bytes are only one hypothesis about the object the
+author fed to the adder. `cumsum` treats the file as a stream of *steps* (a chain cipher, lane 140: `C_i = P_i +
+cumsum(step)_i`), and `diff` treats it as the running sum of a key. Both are single passes over the file, so scanning
+every alignment of a pad under all three transforms costs three times one scan.
 """
 from __future__ import annotations
 
@@ -35,6 +40,7 @@ def main():
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
     chunk = int(sys.argv[3]) if len(sys.argv) > 3 else 1024
     limit = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+    tf = sys.argv[5] if len(sys.argv) > 5 else "id"
     need = n + 1400
     import cupy as cp
     import lane_keyspace_batch as KB
@@ -42,11 +48,17 @@ def main():
     from lane_gpu_drift_kernel import score_kernel
     L2 = KB.model()
     C = [r for pg in lc.pages_unsolved() for r in pg][:n]
-    raw = np.frombuffer(open(path, "rb").read(), dtype=np.uint8).astype(np.int8) % N
+    raw = np.frombuffer(open(path, "rb").read(), dtype=np.uint8).astype(np.int64) % N
+    if tf == "cumsum":
+        raw = np.cumsum(raw) % N
+    elif tf == "diff":
+        raw = np.diff(raw, prepend=0) % N
+    raw = raw.astype(np.int8)
     hi = len(raw) - need
     if limit:
         hi = min(hi, limit)
-    print("%s: %d bytes, offsets 0..%d (n=%d, len(K)=%d)" % (os.path.basename(path), len(raw), hi, n, need))
+    print("%s [%s]: %d bytes, offsets 0..%d (n=%d, len(K)=%d)"
+          % (os.path.basename(path), tf, len(raw), hi, n, need))
     t0 = time.time()
     best, best_o = -1e18, -1
     scores = []
@@ -76,7 +88,7 @@ def main():
           % (len(allsc), med, sd, best, best_o, z, bar, "CANDIDATE" if z > bar else "NUL"))
     json.dump({"file": path, "n": n, "need": need, "offsets": len(allsc), "median": med, "sd": sd,
                "best": best, "best_offset": best_o, "z": z, "bar": float(bar)},
-              open("pad_offsets_%s.json" % os.path.basename(path).replace(".", "_"), "w", encoding="utf-8"), indent=1)
+              open("pad_offsets_%s_%s.json" % (os.path.basename(path).replace(".", "_"), tf), "w", encoding="utf-8"), indent=1)
     return 0
 
 

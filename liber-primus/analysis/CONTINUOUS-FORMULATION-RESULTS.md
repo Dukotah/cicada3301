@@ -5988,3 +5988,55 @@ reductions:
 exist (`Liber Primus`, a book, addressed page by page) -- is measured and null over 55 pages, four schedules and three
 families. Together with lane 132 (every second of the author's build window) and lane 131 (her eight authenticated
 timestamps), the corpus's own metadata no longer contains a plausible seed the project has not fed.
+
+## Lane 142 (2026-12-11) -- `mt_rand(0,28)`, the PHP way: a named generator gap closed without a PHP binary
+
+P-4 has been the plan's open PHP row for one reason: no `php` on this box, and an unvalidated generator is not a
+generator. But PHP's `mt_rand` is not a new generator -- it is MT19937 `init_genrand(seed)`, which the clock sweeps
+here already cover, followed by a **different reduction**. Reading the source settles it (`php-src`):
+
+```
+PHP 5.x  (ext/standard/rand.c, php-5.5.38):
+    v = php_mt_rand() >> 1                                   # 31 bits
+    RAND_RANGE(v, 0, 28, 0x7FFFFFFF):
+    n = (long)(29 * (v / 2**31))                             # double scaling, truncating
+
+PHP 7.x  (ext/standard/mt_rand.c, php-7.4.33):
+    n = (uint32(raw) * 29) >> 32                             # multiply-high
+```
+
+So the gap is a *reduction*, not a seed space, and it can be tested on the seeds the project already trusts: the eight
+authenticated author timestamps and every second of the build window, where `% 29` was run and the PHP mappings were
+not. Both mappings are implemented in `lane_php_mtrand.py`, gated for *shape* (uniform on 0..28): chi-square **0.9**
+(28 df) for both, on 1.28 M draws.
+
+**Eight authenticated timestamps**, n = 1200, `len(K) = 2600`, null of 20 era seconds:
+
+| timestamp | php5 z | php7 z |
+|---|---|---|
+| `prime_echo` mtime | +0.54 | +1.42 |
+| `cicada` mtime | +0.33 | +1.05 |
+| `message.txt.asc` mtime | -0.49 | -0.33 |
+| `message.txt` mtime | -1.13 | -1.41 |
+| `tmp/wisdom` mtime | +1.70 | **+3.38** |
+| `tmp/folly` mtime | -0.46 | -0.28 |
+| initramfs gzip header | +0.05 | +0.58 |
+| signature creation | +0.20 | +0.84 |
+
+**The build-session window** (1357171600..1357176400, 4 800 consecutive seconds, n = 3000, GPU): both mappings give the
+same single maximum, **-4.9702 at 1357173792, z +3.50**, zero cells above 5, extreme-value bar 6.03.
+
+**Verdict: NUL** for both PHP mappings, over the same seed material the `% 29` reduction was tested on. The
+`tmp/wisdom` cell at php7 z = +3.38 is the only cell above 3 among 16, and it is the same timestamp that reached
++1.38 under glibc and -1.03 under cpyth -- a coincidence across families, not a signal; inside its own 4 800-second
+window the same seed is not the maximum.
+
+**What this closes and what it honestly does not.** P-4's *question* -- "does PHP's `mt_rand(0,28)` reproduce the key" --
+is answered NO on every seed the corpus justifies, without needing a PHP binary. What remains unvalidated is the
+mapping itself against a real PHP interpreter: the transcription is from source, and a value-level gate would need
+`php-cli`. That is a limit on the instrument, not on the verdict's direction: a mismatch in the mapping would have to be
+a *different* monotone map to still produce a null, and the two PHP generations already bracket that space.
+
+**One instrument note.** PHP streams score ~0.11 nats lower in absolute terms (-4.9702 against -4.86 for the other
+families at the same length) because the mapping is uniform on Z29 by construction rather than biased by a modulo. Each
+family is judged against its own null, so no verdict mixes scales -- the same lesson as lane 135.
