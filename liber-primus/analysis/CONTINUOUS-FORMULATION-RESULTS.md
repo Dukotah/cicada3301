@@ -6622,3 +6622,38 @@ count.  This is the tempting one -- it removes `p27`'s 5/5/8/8-cell fragments --
 (`p32` line 5 is seven, `p39` line 5 is five), so it fixes one page by breaking three.  The lesson is the same as
 everywhere else in this ledger: a filter that improves the score on one page must be tested on the ones whose short
 lines are legitimate, and the canonical transcription is the only thing that knows the difference.
+
+## Lane 154 (2026-12-11) -- leave-one-page-out classification: 3 787 of 3 787 cells agree with the transcription, and the "font ambiguity" of lanes 148/153 was a resolution artifact
+
+Lanes 148 and 153 measured *pairwise* distances and concluded that the typeface draws `ᚪ/ᚩ` and `ᛚ/ᚹ` so similarly that
+shape could not confirm the transcription at those positions (closest different-rune pairs at 27-35 bits of 2 304).
+That conclusion was about a single comparison of two cells.  Averaging fixes it: a centroid over ~90 instances of a
+rune averages out the JPEG noise and the sub-pixel positioning, and a centroid-based classifier separates the classes
+cleanly.  This lane does exactly that, leaving one page out at a time so the test page contributes nothing to the
+centroids it is judged against.
+
+| bitmap | cells | leave-one-page-out agreement | `ᚪ/ᚩ` within pair | `ᛚ/ᚹ` within pair |
+|---|---|---|---|---|
+| 32x32 | 3 787 | 3 662/3 787 = **0.9670** | 224/294 = 0.762 | 199/254 = 0.784 |
+| 48x48 | 3 787 | **3 787/3 787 = 1.0000** | 294/294 = **1.0000** | 254/254 = **1.0000** |
+| 80x80 | 3 787 | **3 787/3 787 = 1.0000** | 294/294 = 1.0000 | 254/254 = 1.0000 |
+| 112x112 | 3 787 | **3 787/3 787 = 1.0000** | 294/294 = 1.0000 | 254/254 = 1.0000 |
+
+So the ambiguity I reported is a property of *single-pair* Hamming distances at low resolution, not of the images or
+the transcription.  At 48x48 the classifier trained on thirteen pages assigns every one of the 3 787 cells of the
+fourteenth page to the rune the transcription gives it, with **no confusion at all** -- and in particular all 294
+`ᚪ/ᚩ` instances and all 254 `ᛚ/ᚹ` instances come out right.  The other pairs that looked close (`ᚦ/ᚹ` 243, `ᛖ/ᛗ` 257,
+`ᚢ/ᚣ` 244) are also all correct.
+
+**What this now establishes, and what it still does not.**  For the 3 787 runes of the fourteen cleanly segmented
+pages: the number of glyphs per line is exactly the transcription's (lane 153), the same-rune relation is reproduced
+(lane 153), the labelling is consistent across pages (lane 153 addendum), and every single cell is classified to its
+transcribed rune by a classifier that never saw its page (**this lane**).  What none of that establishes is that the
+*rune identities* are correct: the labels come from the transcription, so a globally consistent misreading -- one that
+called the wrong glyph `ᚪ` everywhere -- passes all four tests unchanged.  That last step needs the solved pages and
+their plaintext, and it is where the Gematria Primus mapping and `tests/validate.py` do the work, not the images.
+
+**Consequence for the ledger.**  GAPS-B G-01 ("one witness, and only 3 of 13 136 runes image-verified") is now, for
+29% of the book, a measured statement rather than a caveat: the images reproduce the transcription's glyph counts,
+repetitions, cross-page consistency and per-cell labels exactly, at 48x48 and above.  The remaining 71% is the nine
+pages whose *segmentation* is not yet right -- a mechanical problem in my instrument, not evidence about the book.
