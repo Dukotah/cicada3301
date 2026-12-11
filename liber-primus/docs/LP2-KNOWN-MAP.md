@@ -36,6 +36,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-COR-08 | Two independent transcriptions agree on page range 0–49 | per-range delta **+0** | `analysis/lane_191_*` vs relikd chunks | settled |
 | K-COR-09 | The "+232 tail" corpus discrepancy | book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly | `analysis/lane_191_*` | settled |
 | K-COR-10 | Community claim: 86 doublets, reproduced by two independent transcriptions | our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) | `analysis/lane_189*` | `unverified` — see K-AUD-01 |
+| K-COR-11 | The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription | 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 | `analysis/lane_201_affine_sweep_wvr.py` | settled |
 
 ## 2. Statistics of the ciphertext
 
@@ -92,6 +93,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-OPEN-06 | A transcription error at gpos 9877 | flagged for oracle (D vs M, prior 5.3:1 for D) | re-read the master image at that position | open |
 | K-OPEN-07 | The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104) | purpose never established; not covered by any negative we hold | pointer/value schemes against those two tables | open, low prior |
 | K-OPEN-08 | A second layer (two-layer construction) | upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone | implement C13 | open |
+| K-OPEN-09 | Recovering the solved pages' skip structure | they are the only place where plaintext and ciphertext are both known with their skips, i.e. the best direct test of the anti-repeat filter; they are absent from the transcriptions and must be transcribed from the page masters (lane 185's segmentation machinery exists) | named route, not attempted | open |
 
 ## 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -138,7 +140,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-AUD-04 | "the 0.66 % doublet rate must be designed to suppress repeats" | we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself | strengthen the mechanism claim; do not restate 0.66 % alone |
 | K-AUD-05 | "AI/ML will crack it" (UC-GAN, CSA transliteration solvers) | those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise | no evidence; treat as out of scope until a construction family is identified |
 | K-AUD-06 | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) | `open`, not "silent" |
-| K-AUD-07 | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot: the plaintext rune counts (184 / 157 / 733 / 383 / 312) appear among no slot counts (66-277), and an affine scan over every slot x every offset finds no hit for any recorded prefix (best single-shift overlap 4-5 of 16 = chance) | pairing **blocked**; lanes that use the plaintext as a string are unaffected, lanes needing alignment are not |
+| K-AUD-07 | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) | **superseded by K-COR-11** |
 
 ## 10. Unknowns that gate everything else
 
