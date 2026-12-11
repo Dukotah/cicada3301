@@ -5668,3 +5668,81 @@ this resolution would cost ~1 000 scans (~45 days of one core), which the extrem
 pointless: at 4 x 10^6 cells the bar rises to ~8.5 sigma, and a pad that produces z = 2.65 at 813 will not produce
 z = 8.5 at 2 000 000. The named trigger to reopen is the same as for every pad lane: an offset *published by the
 puzzle* (a book code, a server-status field, a phone number). Absent one, this is finished.
+
+## Lane 134 (2026-12-11) -- the second reduction: `floor(byte * 29 / 256)`, never tried in any pad lane
+
+Every pad lane since 122 turned a file into a key stream with `byte % 29`. That is one of the two reductions a
+programmer actually writes. The other is the scaling one, `floor(byte * 29 / 256)` -- the shape of
+`java.util.Random.nextInt(29)`, of C's `rand() * 29 / RAND_MAX`, and of PHP's `RAND_RANGE`. `% 29` gives residues
+0..23 nine byte values and 24..28 eight; `* 29 >> 8` partitions 0..255 into 29 near-equal bins. They are different
+streams on the same bytes, and no lane in this project had ever tried the second.
+
+Each file scored at its lane-reported offset, against 12 offsets of itself under the **same** reduction at
+`len(K) = 4400` (lane 128's method):
+
+| file | `byte % 29` | z | `byte*29>>8` | z |
+|---|---|---|---|---|
+| `DATA/_560.00` | -4.7494 | +0.97 | -4.7637 | +0.52 |
+| `DATA/560.17` | -4.7963 | -1.08 | -4.7683 | +0.06 |
+| `560.13` | -4.7725 | -0.13 | -4.7650 | 0.00 |
+| `761.mp3` @206 | -4.8065 | -1.61 | -4.8194 | -2.80 |
+| `interconnected.mp3` | -4.7654 | -0.05 | -4.8018 | -2.91 |
+| `tmp/folly` | -4.7651 | +0.12 | -4.7760 | +0.16 |
+
+**Verdict: NUL under both reductions**, and the scaling reduction is not better anywhere -- it is clearly worse on
+the two MP3s, which is what one expects when the source bytes are themselves non-uniform (MPEG frame headers and
+compressed payload): scaling spreads them into bins that the modulo would have folded differently, and neither
+produces a uniform Z29 stream. Twelve cells, best z = +0.97, no candidate.
+
+**What this closes.** "The pads are wrong because the conversion was `% 29` and she wrote a scaler" is now tested and
+dead for the strongest files of the family, with the standard the rest of the pad work uses: null from the same file
+at the same length. The remaining axis for pads is the *offset*, and it needs a number the puzzle published.
+
+## Lanes 135-136 (2026-12-11) -- the drift DP's two implementations disagree on noise, agree exactly on signal
+
+The project scores with two implementations of "the same" DP: `lane_drift_dp.score_drift` (CPU/numpy, used by every
+pad lane) and `lane_gpu_drift_kernel.score_kernel` (CUDA, used by every sweep). Lane 113 gated parity for the
+*twooffset V-DELETE* kernel (max |delta| 4.7e-07), never for the drift DP. Lanes 131 and 132 exposed the gap by
+scoring the same seed differently -- `1357171737` under MT19937: **-4.6908 on the CPU**, **-4.7159 on the GPU**.
+
+**Lane 135, parity on noise.** Eight keys at `n = 3000`, `len(K) = 4400`:
+
+| key | CPU | GPU | CPU - GPU |
+|---|---|---|---|
+| random 0 | -4.7720 | -4.8666 | +0.0946 |
+| random 1 | -4.7104 | -4.8358 | +0.1254 |
+| random 2 | -4.7955 | -4.8386 | +0.0430 |
+| random 3 | -4.7632 | -4.8579 | +0.0947 |
+| random 4 | -4.7776 | -4.9164 | +0.1389 |
+| random 5 | -4.7387 | -4.8718 | +0.1331 |
+| English text % 29 | -4.7915 | -4.8544 | +0.0629 |
+| constant zero stream | -5.1902 | -5.1902 | -0.00001 |
+
+**Lane 136, parity on signal.** The planted corpus from `_plant` (pdfTeX key stream, English plaintext, 0.812 884 skip
+filter, drift 101 runes), true key and 16 random keys through *both* implementations:
+
+| instrument | true key | null band | margin | z |
+|---|---|---|---|---|
+| CPU | **-2.5035** | -4.7710 +- 0.0133 | +2.2675 nats | +169.9 |
+| GPU | **-2.5035** | -4.8750 +- 0.0413 | +2.3715 nats | +57.5 |
+
+**The finding.** On a true key the two implementations agree to five decimal places, and it is the *noise* they
+disagree about: on random keys the GPU finds an optimum ~0.10 nats lower, with three times the spread (sd 0.041 vs
+0.013). So the GPU kernel is not blind to signal -- it reaches the same value when a signal exists -- it is simply
+sloppier on noise, which raises its own null variance and lowers its z for the same margin (57 instead of 170).
+
+**What this means for the ledger, stated precisely.**
+
+1. **No sweep verdict changes.** Every sweep compared cells to a null measured by the same GPU kernel over its own
+   seed range, so its z is on the GPU's scale and the planted-true margin (+2.37 nats) still clears every bar by a
+   wide margin. The 2^28 and 2^24 sweeps in flight are unaffected.
+2. **No pad verdict changes.** Every pad lane measured its null on the CPU with the same function it scored the cell
+   with.
+3. **What *was* wrong** is comparing a raw score from one lane to a bar from the other, which is exactly what would
+   have happened had lanes 131 and 132 been read side by side without this check. The rule from here: **a cell's null
+   must come from the same implementation, not just the same length and the same file.**
+4. **The GPU's null is noisier, so GPU-vs-CPU z's are not interchangeable** -- a factor of ~3 in sd, i.e. a GPU
+   z = 5 corresponds to a CPU z near 15. Recorded so no future table mixes the columns.
+
+`lane_drift_parity.py` and `lane_drift_power_parity.py` are the reference gates; both are cheap enough to run before
+any table that cites a score.
