@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **105** — bounded 9, established 11, open 16, superseded 6, unverified 63
+claims: **107** — bounded 10, established 12, open 16, superseded 7, unverified 62
 
-experiments: **9**
+experiments: **10**
 
 ## Frontier
 
@@ -24,6 +24,8 @@ Drifted:
 
 ## Do not repeat: rejected or bounded
 
+* **K-COR-04** — **rejected**: Book page 55
+  * `AN END`, 85 runes, not ciphertext · slot 55
 * **K-COR-12** — **rejected**: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
@@ -40,6 +42,8 @@ Drifted:
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
 * **K-EX-11** — bounded negative: PHP mt_rand under the three standard reductions, both eras, is a completed negative
   * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
+* **K-EX-13** — bounded negative: Number-theoretic keystreams, plain additive, both signs: swept and negative
+  * 16 generators, 4 survive the flatness prefilter, all decode to noise (-7.47 against a shuffled-stream null of -7.48; readable -4.24). Bounded in two ways: the interrupters the book uses on AN END (every F a candidate null) are not modelled here, and the generator list is finite -- digits of pi/e/sqrt2 are included, OEIS-style sequences are not.
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -101,7 +105,7 @@ Drifted:
   * 13 136 · same
 * **K-COR-03** [unverified]: Unsolved runes (book pages 0–54)
   * **12 956** · same
-* **K-COR-04** [unverified]: Book page 55
+* **K-COR-04** [superseded]: Book page 55
   * `AN END`, 85 runes, not ciphertext · slot 55
 * **K-COR-05** [unverified]: Book page 57 (slot 56)
   * `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext · `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else
@@ -142,6 +146,9 @@ Drifted:
 * **K-COR-17** [established]: LP2 token lengths sit inside the range of English registers, so length is not evidence of a non-English plaintext
   * rune lengths per word: KJV 3.794, Mabinogion 3.845, Emerson 4.094, LP2 with breaks joined 4.460, and the known-plaintext PARABLE 4.750. The earlier 0.63-rune gap was measured against the KJV alone; against the book's own register it disappears. What stays open is which English register the nulls should use, not whether the text is English.
   * evidence: `analysis/lane_210_register.py`*
+* **K-COR-19** [established]: AN END (slot 55) is not cleartext: it is ciphertext under a totient keystream with F interrupters, and the rig reproduces it
+  * tests/validate.py recovers 73.jpg (LP2 p56, our slot 55) as k_i = (p_i - 1) mod 29 over consecutive primes, shift-down, with every F a candidate null, hitting all seven expected words at score -4.57. So the map's 'AN END, not ciphertext' is wrong and the page is the one known-plaintext pair inside the unsolved block. Consequence, and it is sharp: the same prime-residue stream is excluded for the rest of the block at 63 sigma, because its own mod-29 IoC x 29 is 1.0359 while the block reads 0.99984.
+  * evidence: `tests/validate.py`*, `analysis/lane_214_arithmetic_streams.py`*
 
 ### 2. Statistics of the ciphertext
 
@@ -281,6 +288,9 @@ Drifted:
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
+* **K-EX-13** [bounded]: Number-theoretic keystreams, plain additive, both signs: swept and negative
+  * 16 generators, 4 survive the flatness prefilter, all decode to noise (-7.47 against a shuffled-stream null of -7.48; readable -4.24). Bounded in two ways: the interrupters the book uses on AN END (every F a candidate null) are not modelled here, and the generator list is finite -- digits of pi/e/sqrt2 are included, OEIS-style sequences are not.
+  * evidence: `analysis/lane_214_arithmetic_streams.py`*, `analysis/lane_214_arithmetic_streams.json`*
 * **K-GEN-01** [unverified]: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602
 * **K-GEN-02** [open]: glibc, other state-generation conventions
@@ -406,4 +416,8 @@ Drifted:
   * method: lane 195 with six ordering statistics (ac1, SCAN, TAU, RUNS, KUIPER, rho1) over the 86-doublet gap sequence, each against three null families: uniform, a smooth profile fitted at four degrees of freedom, and an encoder null that runs the same encoding machinery
   * result: against the uniform null ac1 = 0.3800 at z = +3.6 and rho1 = 0.267 at z = +2.6, which is where the quoted p = 0.0010 comes from. Against the encoder null every statistic fails: ac1 p = 0.126, SCAN p = 0.487, TAU p = 0.745, RUNS p = 0.347, KUIPER p = 0.068, rho1 p = 0.200. The dispersion statistic that T7 was originally stated on is consistent with the smooth null at p = 0.74. Six statistics times three nulls is eighteen looks, so a single 3.6 sigma becomes about 2 sigma before any correction and 1 sigma after.
   * artifacts: `analysis/lane_195_t7_ordering.py`, `analysis/lane_195_t7_ordering.json`
+* **EXP-215-ARITHMETIC** [negative] Is the unsolved block enciphered with a number-theoretic keystream, the family the book itself demonstrates on AN END?
+  * method: 16 generators (primes, prime-1, prime+1, prime squared, prime gaps, index*prime, phi(n), sigma(n), tau(n), pi(n), n, n^2, n^3, triangular, n!, Fibonacci, digits of pi, e and sqrt2 in base 29), each first passed through lane 211's flatness prefilter, then both signs decoded over the full 12 956-rune block and scored with the quadgram model
+  * result: the prefilter keeps 4 of 16: n, n^3, index*prime (IoC x 29 = 1.0023, z = +4.1) and phi(n) (1.0024, z = +4.2). The other twelve cannot produce a flat ciphertext at all -- the primes themselves read 1.0359 (z = +63), pi(n) 1.0088, sigma(n) 1.0055, n^2 1.9656, prime gaps 3.0282, tau(n) 4.4314, n! 28.8748. The four survivors decode to noise: best -7.471 against -7.476 for the same stream shuffled, with the readable level at -4.24.
+  * artifacts: `analysis/lane_214_arithmetic_streams.py`, `analysis/lane_214_arithmetic_streams.json`
 
