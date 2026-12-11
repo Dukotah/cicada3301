@@ -7508,3 +7508,60 @@ earlier keytext lanes swept is **not in this repo**, so this lane cannot claim t
 remove the "3 of 9 pages, 4 offsets, capped" hole for every keytext present, at full length and full offset range.  The
 class closure still rests on lane 66's mechanism-independent marginal, which is the stronger argument; this is the
 ledger line finally matching the sweep behind it.
+
+## Lanes 179-182 -- the book is not grey: a channel every lane here had destroyed, read to a null but not wasted
+
+**How it was found.**  A colour audit of the page masters, asked for the wrong reason and answering a bigger question.
+Every lane in this repo opens the pages with `Image.convert("L")`, which is right for black-on-white setting and
+silently discards anything else.
+
+| quantity over 58 usable pages | value |
+|---|---|
+| pixels with chroma > 30 | 1 057 634 of 501 120 000 = **0.211 %** |
+| pixels with chroma > 60 | 1 051 978 = 0.210 % |
+| maximum chroma | **210 levels** (JPEG noise in a grey scan is 2-5) |
+| pages carrying an ICC profile | 58 of 58 |
+
+So it is real colour, not compression noise, and the eight pages that carry most of it are p33 (1.54 %), p53 (1.18 %),
+p3 (1.17 %), p27 (1.04 %), p57 (0.85 %), p15, p23, p0.
+
+**Attribution, before interpretation.**  A channel belonging to a transcriber is not a channel.  The masters turned out
+to be the **original onion-7 release** files: `original-onion7/27.jpg` carries **89 256** red pixels, exactly our p27's
+count, while the processed `pages/44.jpg` (krisyotam's numbering is offset by 17) carries **zero** (max chroma 5).
+The red is in the files Cicada published.
+
+**Geometry.**  Mean RGB of the coloured pixels is **(185, 3, 3)** -- pure red at hue 360.  The mask is not a solid block
+(bbox fill 0.07-0.16), it spans the full text width, and it runs in units of one text band (113 px) or a few consecutive
+bands.  So the unit of selection is the **line**, and within the line a subset of cells: 323 red cells across 24 pages,
+10-20 per affected page, 11 % of a page's cells at most.
+
+**Read as a message: null.**  Classifying the 323 red cells with the width-featured bank (leave-one-page-out 1.000) and
+reading them as text gives, for the best of plaintext, Atbash, reversal and 28 Caesar shifts, **-7.027** -- inside the
+noise band (-7.2 to -7.3 measured at this length in lanes 172/177), not the readable band (-4.24).  The red runes do not
+spell English.
+
+**Read as structure: a rubric, and that is worth something.**  Per-line red fractions over 364 lines on 35 colour pages:
+**15 lines above 50 % red, 40 in 5-50 %, 309 black**.  The distribution is bimodal at the extremes (percentiles
+0/0/0/0/0.19/0.36/0.998), and the red line is essentially always the page's **leading** line (pages 0, 3, 8, 23, 27, 33,
+40, 53) or a page's closing lines (page 52, three of three).  The 5-50 % lines are the line *after* a red one, i.e. the
+descender spill of the rubricated line into the next band.
+
+That is manuscript **rubrication**: red used to mark a line, not to encode a bit string.  A bit-string reading confirms
+it -- 15 ones in 364 bits, and 5-, 6- and 7-bit groupings give `?AAABAAAAAIAG...`, no text.
+
+**What this actually buys, and what it does not.**  It does **not** give plaintext.  It gives a structural fact nobody
+here had: **~12 of the book's pages begin with a rubricated line**, which in a manuscript marks a heading, and the
+heading of a page is drawn from a small formulaic vocabulary ("SOME WISDOM", "A KOAN", "AN END", "WELCOME, PILGRIM").
+An honest caveat: the title reading is inferred from position and convention, not proven -- the first-line lengths of
+rubricated pages are only mildly shorter than their pages' medians (ratios 0.87, 1.00, 0.77, 0.41, 0.91, 0.91, 0.97,
+0.90, 1.00, 0.88 against a book-wide median of 1.00), not the abrupt short line a heading usually is, and the attempt to
+confirm against a solved LP1 page failed because `original-onion7/01.jpg`, `02.jpg` and `05.jpg` are 14-byte LFS stubs.
+
+**Named next step.**  If a rubricated leading line is a heading, then a *title crib* can be dragged over the first line
+of those ~12 pages under **streaming** keys -- the case lane 175 explicitly does not cover, because its implied-key test
+was periodicity.  That is a new, concrete, bounded attack that this channel created.
+
+**Corrective note for the ledger.**  Every negative in this repo was computed on greyscale reads.  That is sound for the
+rune stream -- the red cells are the same runes, and the ink threshold catches red as ink (luminance ~60) -- but it means
+no lane here has ever tested any colour-dependent hypothesis, and until this lane the repo would have said the book was
+grey if asked.
