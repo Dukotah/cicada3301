@@ -4523,3 +4523,48 @@ the void to ~0 doublets, which the corpus does not show.
    z between −0.17 and +0.20), so lane 79's "5 adjacent crossing/crossing pairs carry 85 % of the
    numerator" is a property of *this realisation* of the statistic, not a construction imprint. It also
    means ac1's numerator here rests on five pairs, which is why every null for it is wide.
+
+## Lane 104 (2026-12-11) -- no suppression profile reproduces the void count and the clustering together
+
+Lane 103 fitted a *step* in s across segments 10-18. A step is the wrong shape if the anomaly is narrow, so
+this lane fits *windows*: s held at 0.80 everywhere except a window of consecutive segments, which runs at
+0.93-0.999, at three widths and two offsets. All twenty-eight cells, 30 replicates each, three statistics.
+
+**What the profile has to satisfy** (all three from the corpus): 86 doublets total, **7** of them inside
+segments 10-18, and **ac1 = +0.3840**.
+
+| window | s_win | total | in void | ac1 | z(ac1) | z(void) |
+|---|---|---|---|---|---|---|
+| 1-3 segments, any strength | 0.99-0.999 | 88-97 | 9.3-14.6 | −0.05 … +0.01 | **+2.9 … +5.0** | −0.8 … −2.6 |
+| 5 @ seg 10 | 0.950 | 86.4 | **7.9** | +0.069 | +2.36 | −0.36 |
+| 7 @ seg 10 | 0.950 | 84.5 | **6.5** | +0.096 | +2.40 | **+0.20** |
+| 7 @ seg 11 | 0.970 | 85.6 | 6.7 | +0.119 | +2.46 | +0.12 |
+| 9 @ seg 10 | 0.950 | 81.9 | 3.9 | +0.162 | +1.86 | +1.76 |
+| 9 @ seg 10 | 0.970 | 80.7 | 2.8 | +0.164 | +1.86 | +3.23 |
+| **observed** | -- | **86** | **7** | **+0.384** | -- | -- |
+
+**Three findings, in order of how much they should change the file.**
+
+1. **The void count now has a generative explanation.** A window of ~7 segments starting at segment 10 with
+   s = 0.95 (against 0.80 elsewhere) produces 6.5 ± 1.9 doublets in that region against the observed 7 --
+   z = +0.20. That is the first model in this project that reproduces the T7-void from a mechanism rather
+   than from a permutation of the data, and it is the same direction lane 80 measured directly (suppression
+   3.1x stronger in segments 10-18). The three long gaps the void is made of (400/712/537 against a typical
+   151) are what a 4x local suppression *is*: 151 x 4 = 604.
+2. **The clustering is not a suppression phenomenon.** No window reaches ac1 with the count intact: at the
+   settings that match the count, ac1 sits at +0.07 … +0.10, i.e. **2.4 sigma** below the observation, and
+   every setting that pushes ac1 up (wider window, stronger s) either empties the void (9 segments at 0.97
+   gives 2.8 doublets, z +3.2) or overshoots the total. Narrow strong bursts are worse than useless here:
+   ac1 stays at 0 because a single long gap carries almost none of the lag-1 correlation -- ac1 is a
+   correlation, and one outlier gap contributes one adjacent pair to a denominator it also inflates.
+3. **Therefore T7's ac1 should not carry weight, and lane 79 already said so in a number I had not
+   connected**: its scan-corrected p is 1.0 (raw p 0.0013-0.0066). With 85 gaps whose numerator rests on
+   five adjacent crossing/crossing pairs, a raw z of 3.8 and a corrected p of 1.0 are the same fact. The
+   *deficit* is the durable structure, and it now has a parameterized explanation; the *autocorrelation* is
+   the fragile statistic, and the model in this lane cannot reach it either.
+
+Net effect on the ledger: T7 should be re-stated as **"a local suppression increase around segments 10-17,
+quantified as s ≈ 0.95 against 0.80 elsewhere, explaining both the void and its three long gaps; the lag-1
+autocorrelation of the gaps is not reproduced by any such profile and is not significant after multiplicity
+correction (scan-corrected p = 1.0)."** That is weaker than "the one structure without an explanation" in the
+audit brief and stronger than "a fluctuation" -- it is a measured parameter.
