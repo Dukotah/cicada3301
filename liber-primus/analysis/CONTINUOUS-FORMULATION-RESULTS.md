@@ -4897,3 +4897,32 @@ shape (5, 841) as a kernel parameter", which looks like a CuPy invocation bug an
 answer `hasattr(a, "device")` (reporting `"cpu"`), so the duck-typed test that was supposed to convert the
 table to the device passed it straight through. The test has to be `isinstance(a, cp.ndarray)`. Nothing
 subtle in the arithmetic, and a half hour in the wrong file if taken at face value.
+
+## Lane 114 (2026-12-11) -- the 114 py27 flags, read under the second construction: null, and now for the right reason
+
+Lanes 96 and 100 killed 114 seeds that the stopped 2**32 py27 run had flagged, and they killed them with
+the keyskip instrument. That verdict was correct and incomplete: the same seeds had never been read under a
+construction that *drops* runes, so "no key here" was being asserted by an instrument that cannot see one of
+the four admitted constructions (lane 65 measured that blindness; lane 87 put it at +4.35 against a +20.42
+control).
+
+All 114 were re-read with the corrected two-offset DP (lane 112) against the corpus at book length, with the
+matched null measured on the same instrument and the same length:
+
+```
+null (12 wrong py27 keys):  -3.5914 +- 0.0038
+114 flags:                  best -3.5772   worst -3.5969   mean -3.5894
+flag bar at z > 5:          -3.5724
+```
+
+Nothing is above the bar; the best seed sits at **z = +3.7**, which is what the best of 114 draws from a
+null looks like (the expected maximum of 114 standard normals is about +2.6, and the selection that produced
+these 114 was made by a *different* instrument, so a small upward tilt is expected). The flags' mean,
+-3.5894, is 0.002 *above* the null mean and 0.000 of that survives the standard error.
+
+**Why this is worth more than the number.** The ledger rows B-05, B-21 and R16-PRNG were blocked on the
+transition model -- the only three rows in the census that genuinely are (lane 65 corrected the count from 17
+to 3). For the key-stream decode rows, the honest statement is no longer "re-scoring cannot move them" but
+"they have now been read under V-DELETE as well, and they are null there too". That is the first
+construction-complete verdict this project has on any of its candidates, and it is the shape every future
+verdict should take.
