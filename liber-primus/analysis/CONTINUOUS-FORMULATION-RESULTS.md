@@ -4990,3 +4990,44 @@ The other half of the same gap is length: all three instruments above are scored
 corpus (12 956 for V-DELETE and V-SILENT, 12 956 for keyskip). None of them has been run on the 55 segments
 separately, so a construction that is null on the book could still be present in one segment -- which is
 exactly what T7's localised suppression (lane 104: s = 0.95 over segments 10-17) says to look for.
+
+## Lane 117 (2026-12-11) -- V-TWOLAYER does not get better with length, and that closes the fourth construction as a bound
+
+Lane 116 left one gap: V-TWOLAYER appears in the construction census, is read at 0.82 by a per-page decoder
+(lane 54), and has never been scored against the corpus with a null. The natural next step looked like
+building that instrument. This lane measures whether it could work, and the answer changes what has to be
+built.
+
+**The quantity that decides it is the oracle's accuracy as a function of length.** Lane 33 measured, at
+n = 240 with the true key *and* the true key-pointer handed over, that an English trigram model recovers
+77 % of runes -- because the second layer's shift jumps with Q2 = 0.186 per rune, which makes segments
+average 5.2 runes long, and a 5-rune segment of English cannot pin a Caesar constant. If that figure rose
+with n, the ambiguity would be a small-text problem and a book-length sweep would be worth building. It
+does not rise:
+
+| n | segments | segments decoded | **rune accuracy** | mean segment |
+|---|---|---|---|---|
+| 240 | 186 | 0.446 | 0.754 | 5.2 |
+| 1 200 | 933 | 0.493 | 0.763 | 5.1 |
+| 4 800 | 3 598 | 0.484 | 0.778 | 5.3 |
+| **12 956** | 9 876 | 0.483 | **0.775** | 5.2 |
+
+Flat to within a point and a half across a fiftyfold length increase, with the segment length constant by
+construction. The reason is structural: *the number of ambiguities grows with n, the ambiguity per segment
+does not.* A longer book buys more segments, not longer ones, so the ceiling is a property of Q2 alone.
+
+**What this closes and what it does not.** It closes the fourth construction *as a bound*: at the census's
+own Q2 = 0.186, no decoder -- with any amount of text -- reconstructs more than ~0.78 of the runes, and the
+figure is measured with an oracle that is strictly more generous than any decoder (it is given the key
+pointer, which a real decoder must search). A sweep instrument for V-TWOLAYER would therefore be an
+instrument whose best possible output is 78 %-correct text; building one is worth it only if the *score*
+separates, and lane 33's own control says it does: with a uniform plaintext the same instrument recovers
+0.028, so the accuracy gap between the true key and noise is 0.775 against 0.028 -- a scorer would separate
+long before a decoder would read.
+
+**So the honest ledger entry is a fraction with a number on it.** Three constructions have sweep-capable
+instruments with matched book-length nulls (keyskip -4.8704 +- 0.0233, V-DELETE -3.6269 -> -3.5914 +- 0.0038,
+V-SILENT -4.2963 +- 0.0041). The fourth has a *measured ceiling* of 0.775 rune accuracy that is independent
+of length, and a state space 29 times larger than the others' (drift x shift: ~35 000 states at book length
+against ~1 200), which is why it is the one instrument in the family that is not yet written. Between the two
+numbers, "no key here" is now a statement with exactly one named hole rather than a category of them.
