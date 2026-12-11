@@ -8187,3 +8187,59 @@ result (lane 196 audits exactly that). (ii) Only the `% 29` reduction is swept; 
 `y>>1 % 29` variants are separate lanes and were swept elsewhere (P-4 covered the Python/PHP ones).
 (iii) `gen=0` is one state-generation convention out of three in use for glibc; the others are
 separate cells and remain open.
+
+---
+
+# Lane 199 -- the PARABLE's prime arithmetic, calibrated on the plaintext page, is absent from every enciphered page
+
+Book page 57 (corpus slot 56) is the one PLAINTEXT page, and it carries a fan-known arithmetic
+property: its three sentences sum, under the Gematria-Primus primes, to 1259, 1031 and 1229, whose
+product is 1 595 277 641 and whose decimal reversal 1 467 725 951 is prime. That is a **calibration
+target**, and it is the reason this lane exists: an instrument that computes rune sums either
+reproduces those four numbers from the corpus file alone or its mapping is wrong.
+
+It reproduced them exactly: `analysis/lane_199_parable_arithmetic.py` prints
+
+    page 57 sentence sums: [449, 1259, 1031, 1229]      # 449 is the label "PARABLE" itself
+    product 1595277641 (composite by construction: False), reversal 1467725951 prime: True
+    each sum prime: [True, True, True]
+    CALIBRATION ... : PASS
+
+Two corrections worth recording, both found by running the thing rather than reading it. First,
+segmenting by *printed lines* fails: the transcribed page breaks mid-word (`...-ᛏ / ᚢᚾᚾᛖᛚᛝ-...`), so
+line sums are a page-layout artefact (1044/664/593/594/1073). Sentences are the unit. Second, the
+product of three primes is composite by construction, so the claim to check is the *reversal* being
+prime, not the product -- the fans' formulation is correct and my first test was not.
+
+**The productive residue is on the plaintext side.** All three sentence sums being prime is a
+1-in-352 event for prose of that size (`prod 1/ln(sum_i) = 0.0028`). So the arithmetic looks
+deliberate rather than lucky: the author composed the parable so that its sentence sums are prime and
+the product's reversal is prime. That is a fact about how this author uses numbers, and it is the
+kind of habit that could appear elsewhere in the book.
+
+**On the enciphered pages it appears nowhere.** All 53 pages with at least two sentences were scored
+the same way:
+
+| quantity | value |
+|---|---|
+| pages with every sentence sum prime | **0 / 53** |
+| pages with at least two prime sentence sums | 6 (pages 3, 12, 33, 38, 39, 47) |
+| distribution of (#prime sums), pages with >=3 sentences | 0:23, 1:17, 2:5, 3:1 (n=46) |
+| null (200 within-page rune shuffles, sentence lengths preserved) | median 0, p95 1, max 1 |
+| p for 0 observed | **1.000** |
+
+So the property does not extend, and the natural reading is that it was never meant to: under an
+additive keystream a page's sentence sums are `P + K mod 29` in the restricted sense and unstructured
+in the unrestricted sense, so a book-wide prime-sum construction would have to be a property of the
+keystream. This null therefore closes the hypothesis "the author wove prime-sum arithmetic into every
+page" and leaves the plaintext-side habit as the only survivor.
+
+**Named limits.** (i) The statistic is a *shape* probe, not a key probe: it cannot distinguish the
+four admissible constructions, because all four leave the sums unstructured. (ii) The 1-in-352 figure
+is post-hoc -- the fan community found the property by searching, so it is not a pre-registered
+p-value, and with 57 pages x a handful of statistic variants the corrected evidence for "deliberate"
+is weaker than 0.0028, though still suggestive. (iii) Two pages have fewer than two sentences and are
+excluded from the table. (iv) Reopen trigger: if any candidate decryption of an enciphered page is
+proposed, this instrument is a cheap independent check on it -- the plaintext of a *parable-style*
+page in this book plausibly has prime sentence sums, and a candidate that does not may still be right,
+so it is a weak filter rather than a test.
