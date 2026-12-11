@@ -4424,3 +4424,21 @@ That is 178x the array port, and the full 2**28 seed space becomes ~26 h instead
 `tex_drift_29.log`. First chunk (16 384 candidates): null **median −4.8704, sd 0.0231**, best −4.7952
 (seed 8597, z +3.2), no flag. Note the drift-aware null is not the S=16 null (−4.1488) and must not be
 mixed with it.
+
+### Lane 100 -- all 116 flags re-scored by the powered instrument: none survives
+
+`gpu_block_py27.json` (114 flags from 117 964 800 py27 seeds) and `gpu_v2b_py27.json` (2 flags, plus its
+best seed) = **116 candidates** that the S=16 scorer could not test. Scored by the drift-aware kernel
+(`flags_drift_rejudge.json`):
+
+| statistic | value |
+|---|---|
+| best of 116, drift-aware | **−4.8134** (seed 19350995; S=16 had −4.1873) |
+| drift-aware null at this length | −4.8704 ± 0.0231 |
+| candidates above −4.5 | **0** |
+| candidates above −3.5 | **0** |
+| English level | ≈ −2.5 |
+
+So the best flag sits 2.4 sigma above a null it was partly selected against, and **1.3 nats/rune** below
+anything readable. The flag population of the S=16 sweeps is closed, not by argument but by an instrument
+with power against the variant those flags could have come from.
