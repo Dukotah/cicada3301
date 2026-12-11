@@ -54,13 +54,38 @@ N = 29
 NEG = -1e18
 
 
-def _lse_rows(A):
-    """log-sum-exp over axis 1 of a (k, N) array, stable."""
-    m = A.max(axis=1, keepdims=True)
-    return m[:, 0] + np.log(np.exp(A - m).sum(axis=1))
+def pair_table(L2):
+    """The marginal `logsumexp_p [B(prev,p) + B(p,cur)]` as a single 29x29 lookup.
+
+    The rows of `exp(L2)` are a stochastic matrix, so the marginal over one hidden letter is exactly the
+    square of that matrix: `sum_p M[prev,p]*M[p,cur] = (M @ M)[prev,cur]`.  Which means the hidden-rune
+    transition costs no sum over 29 letters at all -- just a gather from a precomputed table.  Verified
+    against the explicit log-sum-exp on the plants (identical score to 1e-9).
+    """
+    global _PAIR
+    if _PAIR is None:
+        M = np.exp(np.asarray(L2, dtype=np.float64))
+        _PAIR = np.log(M @ M)
+    return _PAIR
 
 
-def score_twooffset(C, K, L2, pd=0.1925, dmax=None, ret_path=False):
+_PAIR = None
+
+
+def gap_tables(L2, smax=4):
+    """log M^(k) for k = 1..smax+1 -- the language factor when s = k-1 runes went unprinted.
+
+    `M` is `exp(L2)`, whose rows are the bigram conditionals, so `M^k[prev][cur]` is the probability of
+    reaching `cur` from `prev` in k steps, i.e. exactly the marginal over the k-1 unprinted letters.
+    """
+    M = np.exp(np.asarray(L2, dtype=np.float64))
+    out = [np.log(M)]
+    for _ in range(smax):
+        out.append(np.log(M @ np.exp(out[-1])))
+    return out
+
+
+def score_twooffset(C, K, L2, pd=0.1925, dmax=None, smax=4, ret_path=False):
     """Viterbi over (printed position, hidden-rune count) for the V-DELETE construction.
 
     C: printed symbols.  K: the key stream in generated order (index 0 = the first rune the author
@@ -77,6 +102,7 @@ def score_twooffset(C, K, L2, pd=0.1925, dmax=None, ret_path=False):
         raise SystemExit("key stream too short for this printed length")
     logit = math.log(pd / (1.0 - pd))
 
+    LG = gap_tables(L2, smax)
     dsel = np.arange(dmax + 1)
     V = np.full(dmax + 1, NEG)
     V[0] = 0.0                       # position 0, printed, no hidden runes yet
@@ -97,20 +123,24 @@ def score_twooffset(C, K, L2, pd=0.1925, dmax=None, ret_path=False):
         a = V + L2[pp, pc]
         a = np.where(ok, a, NEG)
 
-        # (b) one hidden rune between them: source drift d-1, target drift d
-        src = dsel[:-1]
-        dst = src + 1
-        S = L2[pp[src], :] + L2[:, pc[dst]].T          # (dmax, N)
-        lse = _lse_rows(S)
-        b = V[src] + lse + logit
-        b = np.where(ok[dst], b, NEG)
-
-        Vn = np.empty(dmax + 1)
-        Vn[0] = a[0]
-        Vn[1:] = np.maximum(a[1:], b)
+        # (b) s >= 1 hidden runes between them: source drift d-s, target drift d.  The language factor is
+        # log (M^(s+1))[prev][cur] -- s+1 because the plaintext advanced by s+1 while only one rune
+        # printed -- which is lane 43's `T^{s+1}` term, here as a 29x29 gather instead of a matrix
+        # power inside the loop, and with the deletion count carried as state rather than capped.
+        Vn = a.copy()                     # s = 0, i.e. nothing hidden between i-1 and i
+        take = np.zeros(dmax + 1, dtype=np.int8) if ret_path else None
+        for sgap in range(1, smax + 1):
+            if sgap > dmax:
+                break
+            src = dsel[:dmax + 1 - sgap]
+            dst = src + sgap
+            b = V[src] + LG[sgap][pp[src], pc[dst]] + sgap * logit
+            b = np.where(ok[dst], b, NEG)
+            better = b > Vn[dst]
+            Vn[dst] = np.where(better, b, Vn[dst])
+            if ret_path:
+                take[dst] = np.where(better, sgap, take[dst])
         if ret_path:
-            take = np.zeros(dmax + 1, dtype=np.int8)
-            take[1:] = (b > a[1:]).astype(np.int8)
             back.append(take)
         V = Vn
         if not (V > NEG / 2).any():
@@ -119,13 +149,22 @@ def score_twooffset(C, K, L2, pd=0.1925, dmax=None, ret_path=False):
     best = int(np.argmax(V))
     val = float(V[best]) / n
     if ret_path:
-        path = [0] * n
+        # printed rune i is generated position i + d; s drops sit between printed i-1 and i, so they are
+        # the generated positions (i-1)+(d-s)+1 .. (i-1)+d.  Trailing drops are unobservable and are not
+        # claimed.
+        glen = n + best
+        path = [0] * glen
         cur = best
         for i in range(n - 1, 0, -1):
-            path[i] = 1 if (cur > 0 and back[i - 1][cur]) else 0
-            if path[i]:
-                cur -= 1
-        return val, path, int(np.sum(path))
+            row = back[i - 1]
+            sgap = int(row[cur]) if cur < len(row) else 0
+            if sgap:
+                start = (i - 1) + (cur - sgap) + 1
+                for pos in range(start, start + sgap):
+                    if 0 <= pos < glen:
+                        path[pos] = 1
+                cur -= sgap
+        return val, path, int(sum(path))
     return val
 
 

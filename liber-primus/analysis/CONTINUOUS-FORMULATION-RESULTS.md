@@ -4832,3 +4832,37 @@ pd = 0.187: **-3.6269 +- 0.0036**. The null is two and a half times tighter at b
 n = 3 000 plant (sd 0.0036 against 0.0087), so the 0.78-nat gap that separates a V-DELETE text from a
 wrong key is worth about 200 sigma here. A candidate key that is *right* under V-DELETE would stand near
 -2.85; the first 26 of the 114 py27 flags read between -3.6296 and -3.6164, i.e. z between -0.7 and +2.9.
+
+## Lane 112 (2026-12-11) -- the two-offset DP, corrected: runs of unprinted runes, and two identities that remove the inner sum
+
+Lane 111 built the instrument with one hidden rune per step, which cannot express what the construction
+actually does 3.4 % of the time: with delta = 0.187, three consecutive generated runes go unprinted with
+probability 0.0065, which at book length happens about 150 times. Allowing s >= 1 unprinted runes between
+two printed ones is not a refinement, it is the difference between a scorer and a decoder:
+
+| plant | instrument | score | level vs English | drops recovered | path agreement |
+|---|---|---|---|---|---|
+| n = 3 000 | one hidden rune per step (lane 111) | -2.8112 | -0.33 | 102 of 548 (19 %) | 0.677 |
+| n = 3 000 | **s <= 4** | **-2.7659** | **-0.28** | **346 of 548 (63 %)** | **0.866** |
+| n = 8 000 | **s <= 4** | **-2.7975** | **-0.31** | **960 of 1 478 (65 %)** | **0.872** |
+
+Chance agreement is 0.82 at an 18 % drop rate, so agreement alone says little -- but the recovered fraction
+is 63 % against a chance 18 %, and it is the *drops* the instrument now finds, which is what a decoder has
+to do. Nulls, re-measured because the instrument changed: -3.5752 +- 0.0080 at n = 3 000 (**+0.81 nat =
+101 sigma**) and -3.5843 +- 0.0028 at n = 8 000 (**+0.79 nat = 281 sigma**); at book length on the corpus,
+-3.5903 +- 0.0025.
+
+**Two identities carry the cost down, and both were checked rather than assumed.** First, if `M = exp(L2)`
+then the marginal over one hidden letter is a matrix entry: `sum_p M[prev,p] M[p,cur] = (M@M)[prev,cur]`.
+With `smax = 1` the identity-based code reproduces the explicit log-sum-exp version *exactly* -- same score
+-2.8112, same 546 deletions found, same null -3.6192 +- 0.0087, same agreement 0.677 -- so the equivalence
+is measured, not argued. Second, with s unprinted runes between two printed ones the language factor is
+`log M^(s+1)[prev][cur]`, because the plaintext advanced s+1 while one rune printed. That is precisely
+lane 43's `T^{s+1}` term, which that decoder computed as a matrix power inside its inner loop; here it is
+five 29x29 table gathers, and -- the part lane 43 could not have -- the **number of deletions is DP state
+rather than a drift cap**, so the book-length 18.7 % (about 2 400 dropped runes) needs no window at all.
+
+**What changes in the record.** The nulls of lane 111 are superseded by these: -3.6269 +- 0.0036 belonged
+to the one-rune instrument and must not be mixed with -3.5903 +- 0.0025. The 114 py27 flags were re-read
+under the corrected instrument (the one-rune pass had reached 36 of 114 at a best of -3.6164); the first
+flag of the corrected pass reads -3.5900, i.e. z = +0.1 against its own null.
