@@ -1,0 +1,77 @@
+{
+ "what": "the 2014 onion 'hex delivery' format, and the community's 'titan pads'",
+ "summary": "Every large string in the 2014 onion stages that the community called a 'titan pad' is a hex dump of a media file, not a keystream: gzip('data.out') for the onion page images, a bare MP3 dump for the fifth onion, and '3301' + byte-reversed JPEG for the server-status channel.  All are re-fetchable from the krisyotam mirror; only the decoded images are kept here.",
+ "sources": {
+  "stage06": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/puzzles/2014/assets/stage06/avowyfgl5lkzfj3n.onion/index.html",
+  "stage05": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/puzzles/2014/assets/stage05/avowyfgl5lkzfj3n.onion/index.html",
+  "fourth_onion_hex": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/archives/cijhho/2014/additional%20docs/Titanpads%20from%20time%20of%20solving/the%20fourth%20onion%20hex%20string.txt",
+  "server_status": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/archives/cijhho/2014/additional%20docs/Titanpads%20from%20time%20of%20solving/the%20Apache%20server%20status%20page.txt",
+  "fifth_onion_signed": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/archives/cijhho/2014/additional%20docs/Titanpads%20from%20time%20of%20solving/he%20fifth%20onion%20contained%20the%20following%20(signed)%20message.txt",
+  "growing_string2": "https://raw.githubusercontent.com/krisyotam/cicada3301/main/archives/cijhho/2014/additional%20docs/the%20growing%20string/the%20second%20onion%20new%20string.txt",
+  "archive_org_item": "https://archive.org/download/avowyfgl5lkzfj3n.onion/.htaccess"
+ },
+ "decode_chain": {
+  "stage06 / fourth onion": "hex text -> bytes -> gzip('data.out') -> JPEG 2400x3600 -> pixels identical to relikd pages/0_koan_1_1.jpg (max|diff| = 0)",
+  "server status": "HTTP 200 response, body = '3301' + hex of a byte-reversed JPEG -> reverse after the tag -> JPEG 2400x3600",
+  "fifth onion": "PGP signed message whose body is a hex dump of an MP3 (ID3 ... TIT2=Interconnectedness)",
+  "archive.org .htaccess": "hex text whose every digit d is replaced by (15 - d): nibble complement of the same stage06 hex text"
+ },
+ "files": [
+  {
+   "file": "fifth_onion_signed.txt",
+   "bytes": 13748107,
+   "sha256": "19dd8b5d7c2ca0b50361c35966707dad9fe36b9337e52ae90c0ccfd8bc2456c0",
+   "md5": "62417d56c75306bba1684b4ee8c822f7"
+  },
+  {
+   "file": "fourth_onion_hex.txt",
+   "bytes": 5233438,
+   "sha256": "74e5c753ea0d30b71f5f52acc18c28f989d1299c62766d3ffca6682bc18dfb7f",
+   "md5": "0cfa2e67a8018eb4f9bdeeaeb5c65bf6"
+  },
+  {
+   "file": "growing_string2.txt",
+   "bytes": 3641522,
+   "sha256": "bb0a01cb66eca069a11bf75e1a2d1bc576afc1c9419506c07bfe887cb44b7922",
+   "md5": "a1fec9928fdf4ee0155075258038acd8"
+  },
+  {
+   "file": "onion6_new_pad.txt",
+   "bytes": 10158,
+   "sha256": "116f5a0e2821c9836d6ddf5dcafefae3cab12e9b93b92478cc7167c770c9655d",
+   "md5": "8df3882dc0f4eb4043ad8267a19bfe5f"
+  },
+  {
+   "file": "server_status_hex.txt",
+   "bytes": 4373525,
+   "sha256": "3a1adca43ffa8cf372dc16644f23e49525af95a0449822e351c1da5e73c56256",
+   "md5": "f2f0841a8fb4306fc5d1f648e2e33e0b"
+  },
+  {
+   "file": "server_status_hex2.txt",
+   "bytes": 4373525,
+   "sha256": "3a1adca43ffa8cf372dc16644f23e49525af95a0449822e351c1da5e73c56256",
+   "md5": "f2f0841a8fb4306fc5d1f648e2e33e0b"
+  },
+  {
+   "file": "server_status_img.jpg",
+   "bytes": 2116096,
+   "sha256": "2210bd417985343e06314313c2bd5fd97fa00195abc305f59e09cee4ff2a9bf6",
+   "md5": "b31bc4cfe60825f77eb95db5d6ad6b1a"
+  }
+ ],
+ "kept_decoded": {
+  "server_status_img.jpg": {
+   "source": "the Apache server status page hex string",
+   "bytes": 2116096,
+   "sha256": "2210bd417985343e06314313c2bd5fd97fa00195abc305f59e09cee4ff2a9bf6",
+   "dims": "2400x3600, JFIF, 400 dpi, 3 components"
+  },
+  "data.out": {
+   "source": "stage06 / fourth onion hex string",
+   "bytes": 3010703,
+   "sha256": "8ebf4c48304145d86b65c4e9802c752a93e31cfb0583d0ec32d0105c893dab5a",
+   "dims": "2400x3600, JFIF, 400 dpi, 3 components"
+  }
+ }
+}

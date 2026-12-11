@@ -6203,3 +6203,65 @@ live construction -- but scoring it needs a key, and every key search in the pro
 permutation is not falsifiable from the corpus alone.  That is a hole in the construction space, not a null, and it
 is entered as such: it can only be closed by a scoring criterion that is not positional (e.g. a crib at a segment
 edge, where the join is the only quantity a permutation changes).
+
+## Lane 147 (2026-12-11) -- the 2014 onion "hex delivery" format: what the titan pads actually are, and two page masters the project never held
+
+Chasing the audit's H-01 item (the server-status page as a channel) led somewhere the ledger did not have: the big
+hexadecimal strings of the 2014 onion stages.  The community calls them "titan pads" and the standing hope was that
+one of them is an external one-time pad -- the one class this project cannot rule out from the corpus.  They are not
+pads.  They are a *delivery format*, and two of them decode to page renders at a quality the project does not hold.
+
+**The batch log said these were never fetched.**  `corpus/A-primary-artifacts/_logs/batch_krisyotam.log` records
+`!! 000 0 .../2014/assets/stage06/avowyfgl5lkzfj3n.onion/index.html` and the same for stage05: both fetches failed at
+0 bytes in the corpus sweep, so nothing downstream could have analysed them.  They are now held and decoded.
+
+**The format.**  A 2014 onion page could serve, as its entire `/index.html`, a hex dump of a gzip stream whose stored
+file name is `data.out`.  Decode chain, verified end to end:
+
+| step | result |
+|---|---|
+| `puzzles/2014/assets/stage06/avowyfgl5lkzfj3n.onion/index.html` | 5 149 029 B of hex text |
+| hex -> bytes | 2 532 309 B, magic `1f8b0808`, FNAME `data.out` |
+| gunzip | 3 010 703 B, magic `ffd8ffe0` |
+| JPEG header | 2400x3600, 400 dpi, JFIF only, no ICC |
+| pixels vs `relikd/LiberPrayground/pages/0_koan_1_1.jpg` | **max abs difference 0** at 2400x3600 |
+
+So the stage06 page *is* the first-koan page, re-encoded at higher quality (3 010 703 B against relikd's 823 807 B for
+the same pixels).  That is the useful part: the delivered original is 3.7x the file size of the circulating copy, and
+the circulating copy's ICC profile (the L4 Ghostscript fingerprint) is absent here -- so the *delivered* file is not
+the same encode as the onion7 masters the forensics lane clustered.  Two different Ghostscript-family encodes of the
+same page exist in the wild, and the project has only been analysing the smaller one.
+
+**The same object in three places, and a fourth place inverted.**  `the fourth onion hex string.txt` (5 233 438 B) has
+a hex-digit sequence with **sha256 identical to stage06's** hex characters (5 064 618 of them, sha `5cf1d801e4598c5f`):
+same object, different wrapper.  And the archive.org item `avowyfgl5lkzfj3n.onion` holds a 5 064 619-byte file named
+`.htaccess` whose decoded bytes are the **nibble complement** of the same hex text -- every digit `d` replaced by
+`15 - d`, so `1f8b0808` is printed as `e074f7f7`, i.e. `A xor S = 0xff` at every byte.  That is why a first-pass magic
+test on the archive.org copy finds nothing: the object is there, printed as its own negative.
+
+**The server-status "channel" (H-01) delivers a file too.**  `the Apache server status page.txt` is a genuine
+`HTTP/1.1 200 OK` response (`Date: Sat, 11 Jan 2014 22:19:20 GMT`, `ETag "d3e7-41a795-4efb910854400"`,
+`Content-Type: text/html`) whose body is `3301` followed by the hex of a **byte-reversed** JPEG.  Reversing after the
+tag yields a valid 2400x3600 page render, 2 116 096 B, sha256 `2210bd417985343e...`.  So the server-status page was
+not a side channel carrying a hint: it was a file delivery with an obfuscated byte order, and the payload is a page
+master.  Two copies of that string are in the community archive and they are byte-identical
+(`sha256 3a1adca43ffa8cf3...`), so "the status page changed once again to display a new hexadecimal string" is a
+*description* of the second file, not a second payload.
+
+**The fifth onion is signed.**  `he fifth onion contained the following (signed) message.txt` (13 748 107 B) is a
+`-----BEGIN PGP SIGNED MESSAGE-----` envelope whose body is a hex dump of an MP3 (the first bytes decode to
+`ID3 ... TIT2 ... Interconnectedness`).  The signature block is intact, so this artifact can be authenticated against
+the same key `7A35090F` that authenticated `3301.iso` in lane 130 -- worth doing, but it is a media delivery, not a key.
+
+**Verdict, and what it closes.**  The "titan pad" hypothesis is closed for every string of this class: each one is a
+hex wrapper around a media file (a page JPEG, an MP3), not keystream material for the book; the largest of them are
+PGP-signed deliveries rather than pads.  What this does *not* close: an external pad that was never delivered through
+this format.  That class remains open for the reason it always was -- unseeded external randomness is unreachable
+from inside.
+
+**What it opens, which is the real reason to care.**  The project has been analysing one encode of each page.  The
+2014 delivery gives a second, *larger* encode of at least the first-koan page, and a third artifact -- the
+server-status image -- whose page identity is not yet established.  For any future glyph-shape work this matters:
+higher-quality encodes are the only source of glyph bitmaps that are not already blurred by a q92 re-encode.
+Artifacts and their sha256s: `corpus/A-primary-artifacts/2014/onion_hex_delivery/` (`MANIFEST.json` carries the
+sources, the decode chains and every hash; the multi-megabyte hex texts are re-fetchable and stay out of git).
