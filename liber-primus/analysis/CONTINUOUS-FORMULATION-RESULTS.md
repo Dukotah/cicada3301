@@ -7821,3 +7821,48 @@ drift decoder as lane 186 so the two families differ in **only** the twist.
 offline -- the twist is the same code path but this is stated, not assumed away. (2) The
 reductions are the same three as lane 186, so the cell is "PHP mt_rand, three reductions, two
 eras, full 32 bits, under the drift decoder"; the panel relations remain blocked by V1.
+
+## Lane 189 -- tried to break the doublet deficit on layout, and could not: the suppression is inside the stream
+
+The project's strongest mechanistic claim is that 0.664 % doublets against 3.45 % at random excludes
+every plaintext-independent additive keystream (Campaign IV). That statistic has always been computed on
+a page's lines *concatenated*. A concatenated stream contains pairs no printer would ever put next to
+each other: the last rune of a line with the first of the next. If the deficit lived there, the claim
+would be a layout artifact -- the exact failure class this repo has caught four times (glyph width 168,
+line-initial 169, colour 179, Latin/digit case 185). So the statistic was split by where the pair sits.
+
+| category of pair | doublets / pairs | rate |
+|---|---|---|
+| **within a line** (the author's own adjacency) | 85 / 12 532 | **0.678 %** |
+| across a line break | 4 / 547 | 0.731 % |
+| across a page break | 0 / 56 | 0.000 % |
+| concatenated (the historical statistic) | 89 / 13 135 | 0.678 % |
+| control: additive uniform keystream over English-like plaintext | -- | within **3.464 %**, across-break 3.176 % |
+
+**The deficit survives.** Within-line is 0.678 %, statistically the same as the concatenated 0.678 %
+(85 observed against 432 expected at 1/29; the across-break categories are too small to carry any of it,
+and 0/56 across page breaks is unremarkable at p ~ 0.68 under the same rate). The control shows the
+instrument reports ~3.45 % whenever nothing suppresses anything, so it is not blind to the effect.
+
+**Robustness, three ways.**
+1. **Every page carries it**: 57 of 57 pages with >= 40 pairs sit below the random rate; the per-page
+   median is 0.521 %, and 8 pages are at exactly 0.000 %.
+2. **No single page drives it**: leave-one-page-out moves the concatenated rate by at most 0.026 pp
+   (dropping page 27 -> 0.651 %, page 24 -> 0.653 %, page 19 -> 0.653 %).
+3. **Not the non-prose pages**: removing pp49-51 (the token tables) and p56 (the AN END anchor) changes
+   the concatenated rate from 0.678 % to 0.682 % and the within-line rate to 0.681 %.
+
+**What this buys.** The mechanistic exclusion of additive keystreams now rests on the subset that print
+layout cannot explain, and on a page-by-page distribution rather than a corpus average. That is strictly
+stronger than the form it was published in: an objection that "your stat is really about line breaks"
+is now measured and refuted rather than unaddressed.
+
+**Named limits.** (1) The transcription drops word spaces, so a pair at a line end may not be adjacent in
+the original -- which is why within-line is the category that matters, and it is the one that shows the
+deficit. (2) The across-page-break cell has 56 pairs and can confirm nothing either way; it is reported
+for completeness, not as evidence. (3) The claim tested is the *rate*; the campaign's derivation of which
+constructions can produce such a rate is untouched here.
+
+**Reopen trigger:** a transcription that preserves word spaces appears, or a page is re-read with word
+boundaries -- then the same split should be recomputed on true adjacency, and only the within-word cells
+used.
