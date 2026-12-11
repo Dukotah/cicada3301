@@ -4,19 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **132** — bounded 21, established 31, open 17, superseded 18, unverified 45
+claims: **133** — bounded 21, established 35, open 21, superseded 18, unverified 38
 
-experiments: **28**
+experiments: **29**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 41 | not admissible as established |
+| claims without evidence | 39 | not admissible as established |
 | evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-02, K-COR-03, K-COR-04, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-03, K-INST-04, K-INST-05, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-02, K-COR-03, K-COR-04, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-INST-04, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
@@ -140,6 +140,14 @@ Drifted:
   * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
 * **K-OPEN-14**: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
   * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem
+* **K-UNK-01**: Whether an external pad exists at all
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
+* **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search)
+* **K-UNK-03**: The plaintext language/register of the unsolved pages
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged)
+* **K-UNK-04**: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
+  * [promoted unverified -> open 2026-12-11] a question, not a claim, and it is live again: T7 was restored by K-STAT-22 after K-STAT-18 retired it on a misread null
 
 ## All claims, by section
 
@@ -235,12 +243,12 @@ Drifted:
 * **K-STAT-08** [superseded]: Repeated whole words do not exceed the null
   * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
   * evidence: `analysis/lane_197_word_repeats.py`*
-* **K-STAT-09** [unverified]: Monogram distribution
-  * flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4
-  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STAT-09** [established]: Monogram distribution
+  * flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus
+  * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*, `analysis/audit_unverified.json`*
 * **K-STAT-10** [unverified]: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
-  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*`
-  * evidence: `analysis/lane_193*`
+  * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` · [promoted unverified -> unverified 2026-12-11] cannot be rechecked: the 16 785-word rune lexicon it rests on is not in the tree (glob for *lexicon*, *valid*word*, *rune*word*, data/*word* finds nothing). The number is not thereby wrong -- it was measured once -- but it is not reproducible, so it should not be quoted as a settled fact until either the lexicon is rebuilt or the lane is re-run against a stated word list
+  * evidence: `analysis/lane_193*`, `analysis/audit_provenance.json`*
 * **K-STAT-11** [superseded]: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*
@@ -475,11 +483,15 @@ Drifted:
 * **K-INST-12** [established]: An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator
   * judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019 / 0.38. The apparent excess was the tail of a 30-draw maximum, not a shift in the family. Rule: any family whose members share a generator gets a matched null, and a 30-draw maximum is not a tail estimate
   * evidence: `analysis/_mn_chain.json`*
+* **K-INST-13** [established]: The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own
+  * measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this project quotes as 'readable', because such a cipher leaves the letter structure that the quadgram model reads. Every lane that uses a bar must therefore compare score distributions rather than trust the bar, which is what the better lanes already do
+  * evidence: `analysis/calibrate_scorer.py`*
 
 ### 8. Instruments, bars and calibration (so a later reader can trust or refute a negative)
 
-* **K-INST-01** [unverified]: Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25)
-  * calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3
+* **K-INST-01** [established]: Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25)
+  * calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3 · [promoted unverified -> established 2026-12-11] calibration recomputed: English in runes -4.018, noise -7.497 +- 0.063, and the bar's caveat recorded as K-INST-13
+  * evidence: `analysis/calibrate_scorer.py`*
 * **K-INST-02** [unverified]: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
   * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
   * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
@@ -487,8 +499,9 @@ Drifted:
   * **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable
 * **K-INST-04** [unverified]: Consequence of K-INST-03
   * V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717) · [promoted unverified -> unverified 2026-12-11] its numbers trace to no artifact on disk (4.394, 4.717); treat the number as remembered, not measured, until someone re-runs the lane
-* **K-INST-05** [unverified]: Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴)
-  * calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal
+* **K-INST-05** [established]: Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴)
+  * calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000
+  * evidence: `analysis/audit_unverified.json`*
 * **K-INST-06** [unverified]: Power of our own decoder, measured per construction class
   * 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** · `analysis/lane_196_power_audit.py/.json`, lane 196 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 4 of 4 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
   * evidence: `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
@@ -534,10 +547,14 @@ Drifted:
 
 ### 10. Unknowns that gate everything else
 
-* **K-UNK-01** [unverified]: Whether an external pad exists at all
-* **K-UNK-02** [unverified]: The exact construction (additive vs deletion vs silent vs two-layer)
-* **K-UNK-03** [unverified]: The plaintext language/register of the unsolved pages
-* **K-UNK-04** [unverified]: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
+* **K-UNK-01** [open]: Whether an external pad exists at all
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
+* **K-UNK-02** [open]: The exact construction (additive vs deletion vs silent vs two-layer)
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search)
+* **K-UNK-03** [open]: The plaintext language/register of the unsolved pages
+  * [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged)
+* **K-UNK-04** [open]: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
+  * [promoted unverified -> open 2026-12-11] a question, not a claim, and it is live again: T7 was restored by K-STAT-22 after K-STAT-18 retired it on a misread null
 
 ## Experiments (every run, including the negatives)
 
@@ -653,4 +670,8 @@ Drifted:
   * method: the two transcriptions compared as rune streams with the relikd chunks ordered numerically; the doublet deficit recomputed per word-length bucket and tested for homogeneity against the pooled share (not against 1/29, which only re-states the deficit); repeated whole words against a within-word shuffle null
   * result: the transcriptions are identical rune for rune, so the '+232 tail' of the map is gone (delta +0). The deficit is uniform: per-bucket rates 0.24-0.89 % and a homogeneity chi-square of 4.4 on 10 df -- the first pass of this test used 1/29 as the reference and produced 235.5 on 10 df, which measured the deficit it was supposed to hold constant, not heterogeneity. Repeated words 260/175/20/0 against null means 267.9/184.3/17.0/0.5, so the null reading holds
   * artifacts: `analysis/audit_pass2.py`
+* **EXP-AUDIT-3** [pass] Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all?
+  * method: score_norm on KJV transliterated into runes; on forty random rune streams of the same length; on the ciphertext of the solved pages; and a glob for the lexicon K-STAT-10 names
+  * result: calibration holds: KJV in runes -4.018, random streams -7.497 +- 0.063 (max -7.367). But the ciphertext of page 05 scores -4.979, above the -4.24 readable bar, because a shift/atbash page keeps the letter structure the quadgram model reads -- so the bar alone is not a decryption test. And no word lexicon exists anywhere in the tree, so K-STAT-10 cannot be rechecked
+  * artifacts: `analysis/calibrate_scorer.py`
 
