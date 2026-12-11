@@ -5215,3 +5215,47 @@ A scan of every byte offset in the first 4 KB is running in the background (`sca
 extreme-value bar for 4 096 draws rather than against 5 sigma: with that many hypotheses the expected maximum
 of a null is ~3.5, and the block's own median and sd are the null, because one 4 KB slice of MP3 is as
 un-keystream-like as another.
+
+## Lane 123 (2026-12-11) -- the held 256-byte onion blobs as periodic pads: one looked like +4.8 and died twice
+
+The inventory's Tier 1-2 list names "the three 2014 onion 256-byte RSA hex blobs (held, characterized, never
+fed)". They are held here as `armada_osint/onions_ibotpeaches/rsahex_*.bin`, and a 256-byte blob can only act
+as a pad **periodically** -- which is exactly why the project's old "no periodic key to period 200" negative
+does not cover them: that test stopped at 200, and these are 256.
+
+Levels first, with the matched null (12 random 256-byte blobs, cycled the same way) at n = 1 200:
+
+| stream | score | z |
+|---|---|---|
+| rsahex_avowy_3301 | -4.7755 | +0.45 |
+| rsahex_cu343_761 | -4.7468 | +1.62 |
+| **rsahex_fv7ly_1033** | **-4.6718** | **+4.67** |
+| fv7ly, phase shifted by 1 | -4.6684 | +4.81 |
+| fv7ly, phase shifted by 2 | -4.6953 | +3.72 |
+| null | -4.7864 +- 0.0245 | -- |
+
+One blob of nine looked interesting, and it died twice over, which is the useful part of the result.
+
+**First death: the null's sd was too small.** With 12 null streams the sd is 0.0245 and fv7ly reads +4.67. With
+20 null streams through the same instrument at the same length the sd is 0.0378 and the *same score* reads
+**+3.18**. A z computed against a dozen draws is not a z -- the sd's own sampling error is ~20 %, and that is
+larger than the gap being reported.
+
+**Second death: the growth rule.** The null re-drawn at every length (20 fresh blobs each), the leader goes
+
+```
+z = +3.18 (n=1200) -> +3.84 (n=2400) -> +0.90 (n=4800)   COLLAPSES
+```
+
+with the null itself moving (-4.7921 +- 0.0378, -4.7763 +- 0.0210, -4.7570 +- 0.0159 -- periodic-stream nulls
+drift with length, so re-measuring per length is not optional). The control blob does the same thing more
+quietly (+0.44, +0.83, -0.29).
+
+**And the level, which settles it without statistics.** A key that is right scores about **-2.50** at book
+length. The best periodic blob scores -4.67 to -4.74, i.e. two nats short of readable text. A candidate two
+nats from English is not a weak key, it is not a key: at that distance the decoded plaintext is noise, and no
+amount of z would make it something else.
+
+`DATA/_560.00`, `560.13`, `560.17`, `twitter.txt`, `Interconnectedness.mp3`, `tmp/folly` and `tmp/wisdom` --
+the rest of Tier 1 -- are either already fed or not held here; that incompleteness is recorded rather than
+papered over, and the held blobs are now closed.
