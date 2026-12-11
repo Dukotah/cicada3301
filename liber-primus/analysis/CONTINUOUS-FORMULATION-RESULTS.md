@@ -8358,3 +8358,60 @@ but a cipher has no reason to start matching at rune 25 only, and the affine tes
 (ii) The plaintexts are excerpts, so a full alignment would also need the untruncated text. (iii)
 Absence from the transcription says nothing about whether the recorded plaintexts are correct -- they
 are community-verified against the page images, and this lane did not re-verify them.
+
+---
+
+# Lane 196 -- the power table: exactly which construction classes our own negatives speak for
+
+Every sweep in this project decodes with one transition relation (`lane_gpu_drift_kernel.score_kernel`:
+drift window W=4, soft anti-repeat suppression 0.8129, at most r=2 extra key advances). Nobody had
+measured what that relation can and cannot see, so every "0 flags" result carried an unstated
+assumption. This lane measures it: 200 trials per class on one plaintext (Mabinogion at offset 5 000),
+glibc seeds 1000..1199, z against 1 024 nulls, bar at z>5, and an `ideal` column = the LM term the true
+plaintext path would reach, so a class can be scored by how far its truth falls short of readable.
+
+| class | power, L=120 | power, L=400 | z (L=120) | true score | gap to ideal |
+|---|---|---|---|---|---|
+| keyskip1 (single skip, the class every sweep so far has been in) | **1.000** | **1.000** | +11.3 | −2.684 | −0.01 |
+| keyskip2 (skip by two) | 0.265 | 0.195 | +3.2 | −4.236 | +1.54 |
+| del2 (delete every 2nd key rune) | **0.000** | **0.000** | +0.08 | −4.878 | +2.19 |
+| del3 (delete every 3rd key rune) | **0.000** | **0.000** | −0.10 | −4.912 | +2.22 |
+| free012 (silent key advance) | 0.005 | — | +0.47 | −4.803 | +2.11 |
+| layer_sum (two additive layers, summed) | 1.000 | — | +11.3 | −2.724 | +0.03 |
+| layer_k1 (two layers, key on layer 1) | **0.000** | — | −0.02 | −4.898 | +2.21 |
+| vback / vback_pt (rejection loop, anti-repeat skip) | **1.000** | — | +11.3 | −2.683 | −0.01 |
+| vdelete (18.7 % of material deleted) | **0.000** | — | +0.19 | −4.818 | +2.13 |
+
+Three things follow, and the first two are good news that had to be earned.
+
+**1. Our own nulls are not weak where they were aimed.** keyskip1 is the class a soft anti-repeat
+filter produces, it is the class the drift decoder was built for, and its power is 1.000 with the truth
+landing at −2.68 against a null median of −4.85 (z +11). Every "0 flags" in lanes 186, 188, 190, 198
+and the tex lane was produced by an instrument that would have caught the key in that class with
+certainty. Those negatives stand as bounded, not as blind.
+
+**2. We cover the class upstream's beam does not.** Upstream R47 measured beam recovery of the correct
+key under `vback` at **0/40** -- their decoder scores the truth as noise, which is why they call it a
+"named, closable hole". This instrument scores vback at power **1.000**, z +11.3, gap −0.01. The drift
+decoder's transition relation *is* the rejection loop, so the class upstream cannot see is the class we
+were built on. Worth stating plainly, because it means our nulls cover something theirs do not, and vice
+versa.
+
+**3. Four classes are invisible and had to be named.** del2, del3, layer_k1, vdelete and free012 sit at
+power 0.000-0.005: a construction from any of them would look exactly like a null. That is not a
+property of those classes being hard -- it is the scan not generating those keystreams (lane 202 fixes
+the del_k ones, whose deletion pattern is fixed and therefore decidable: power 0.000 → 1.000, plant rank
+1 of 8 192, z +65). What remains genuinely uncovered after lane 202 is:
+
+* `vdelete` / plaintext-deletion (0.000) -- the decoded stream would be English with ~19 % of its
+  letters missing, which the LM score punishes and the beam cannot repair. Covering it needs a
+  deletion-tolerant scorer (allow the decoded stream to skip letters), not a bigger sweep;
+* `layer_k1` (0.000) -- two layers where the recognizable key sits on the inner one;
+* `keyskip2` at 0.20-0.27 -- partially covered only, so a double-skip construction would be caught one
+  time in four.
+
+**Named limits.** (i) The table is measured at one plaintext and one generator family; power can differ
+by register, and upstream's own numbers moved from 0.72 to 1.000 for the same class when the beam
+changed. (ii) `ideal` is the LM term of the true path, not the best achievable decode. (iii) The bar is
+z>5 on a 1 024-draw null; at 200 trials a power of 1.000 has a Wilson lower bound near 0.98, so the
+"1.000" entries mean "at least 0.98".
