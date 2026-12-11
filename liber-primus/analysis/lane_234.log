@@ -1,0 +1,35 @@
+payload 256 bytes, 161 distinct
+
+reference: for 256 mod-29 symbols, unrelated sequences agree 256/29 = 8.83 times (sd 2.92)
+
+== A. payload mod 29 against the totient stream (the AN END key) ==
+  best agreement 18 of 256 at offset 17 -- chance 8.8, and a real match is 256
+
+== B. payload against prime and totient bytes ==
+  prime_i mod 256                    best 4 of 256 at offset 52 (chance 1 per offset, so 1 is nothing)
+  (prime_i - 1) mod 256              best 4 of 256 at offset 236 (chance 1 per offset, so 1 is nothing)
+  prime_i mod 256 (primes 257..512)  best 5 of 256 at offset 3 (chance 1 per offset, so 1 is nothing)
+
+== C. payload mod 29 against primes mod 29 ==
+  best 21 of 256 at offset 14 -- expected 8.8
+
+== D. constants ==
+  pi   digit pairs as bytes     best 3 of 256 at offset 254
+  pi   single digits as bytes   best 2 of 256 at offset 240
+  pi   digit pairs mod 29       best 17 of 256 at offset 231
+  e    digit pairs as bytes     best 4 of 256 at offset 164
+  e    single digits as bytes   best 3 of 256 at offset 235
+  e    digit pairs mod 29       best 19 of 256 at offset 163
+  phi  digit pairs as bytes     best 4 of 256 at offset 224
+  phi  single digits as bytes   best 3 of 256 at offset 248
+  phi  digit pairs mod 29       best 15 of 256 at offset 219
+
+== E. the book's own first 256 runes ==
+  page 01 carries 184 runes, too few for a 256 comparison
+
+== F. 16-bit readings ==
+  big-endian     range 155..65142, first eight [52199, 42938, 25069, 32439, 23801, 40158, 63236, 47060]
+  little-endian  range 144..65402, first eight [59339, 47783, 60769, 46974, 63836, 56988, 1271, 54455]
+  no 16-bit length field lands on a plausible 256 (a header would read 0x00ff or 0x0100 near the front; the first shorts are [203, 231, 167, 186])
+
+wrote analysis/lane_234.json

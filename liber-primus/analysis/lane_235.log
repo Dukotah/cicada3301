@@ -1,0 +1,26 @@
+code-page payload 256 bytes; outguess variants {'canon_256.bin': 256, 'canon_256_decpref.bin': 256}
+
+canon_256.bin: 3 of 256 bytes differ (98.83 % agreement)
+   offset  45: code pages 107 (cell 1l), outguess  81, delta +26
+   offset  50: code pages  47 (cell 0l), outguess  21, delta +26
+   offset 246: code pages 198 (cell 3I), outguess 224, delta -26
+
+canon_256.bin reversed: 256 of 256 bytes differ (0.00 % agreement)
+
+canon_256_decpref.bin: 9 of 256 bytes differ (96.48 % agreement)
+   offset  25: code pages 198 (cell 3I), outguess 224, delta -26
+   offset  45: code pages 107 (cell 1l), outguess  81, delta +26
+   offset  50: code pages  47 (cell 0l), outguess  21, delta +26
+   offset 175: code pages  18 (cell 0I), outguess  44, delta -26
+   offset 182: code pages 167 (cell 2l), outguess 141, delta +26
+   offset 199: code pages  47 (cell 0l), outguess  21, delta +26
+   offset 215: code pages  84 (cell 1O), outguess   5, delta +79
+   offset 237: code pages  32 (cell 0W), outguess  58, delta -26
+   offset 246: code pages 198 (cell 3I), outguess 224, delta -26
+
+canon_256_decpref.bin reversed: 256 of 256 bytes differ (0.00 % agreement)
+
+== the best match: canon_256.bin, 3 mismatches ==
+chance agreement for 256 independent bytes is 1/256 per byte, so 253 agreements out of 256 is not a coincidence: p ~ 256^-253
+
+wrote analysis/lane_235.json
