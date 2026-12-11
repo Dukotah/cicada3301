@@ -322,3 +322,53 @@ What would put primes back on the table is not a new scan but a different object
 **pointer scheme** into the code pages (K-OPEN-07), or as a seed for a second-stage expansion
 rather than a residue stream — and the second of those is already bounded by K-EX-15 and K-EX-21
 for every book-grounded secret we have.
+
+## 13. The repeat deficit: what it is, what it costs, and what can and cannot be decoded
+
+Section 2 records that the block suppresses adjacent repeated runes by a factor of five (K-STAT-20).
+That suppression turned out to be the most informative single fact in the book, and this section is
+the working summary so that a later reader does not have to rediscover it.
+
+**Shape.** It is lag 1 and nothing else: 104 adjacent equal runes against 462.9 expected from
+shuffling each page's own runes (ratio 0.225, z = −16.95), while every lag from 2 to 25 sits at ratio
+1.00 and the book's own Vigenère pages are flat (ratio 0.719, z = −1.06). So about three quarters of
+the runes that would have repeated their predecessor were replaced, and nothing else about the
+stream was touched (K-STAT-21).
+
+**Cost.** A repair is not a cosmetic detail. On 1 096 runes of this book's own decrypted text,
+encrypted with a 13-rune key and then repaired at the observed rate, key recovery falls from 0.616 of
+the plaintext to 0.059, and the key from 8 of 13 slots to none (K-COR-53). That is the quantitative
+reason the twelve-year public record, and this map's own earlier negatives, contain no solve: every
+keyed attack searched a landscape the encoder had already scrambled.
+
+**The repair is invertible.** If the encoder wrote something else instead of a rune equal to its
+predecessor, then the plaintext at that position is what the *previous* written rune implies:
+p = c(i−1) − k(i). A decoder offering both branches recovers a repaired page completely - 13 of 13
+key slots and 0.808 of the plaintext on the simulation above, where the naive decoder recovered 0.059
+(K-COR-54). If the mechanism is instead a *transcription* merge, the plaintext there is lost and the
+stream has still moved on; that decoder exists too and its own round trip drifts by a rune at each
+merge, scoring 0.229 against the kept runes, which is why the text alone cannot decide between them
+(K-COR-61; K-OPEN-14, which wants the page images).
+
+**What the model closes, and what it does not.** With the repair inside the decoder: the AN END
+totient stream and the prime stream decrypt nothing, at any number of draws eaten per repair (0 to 3),
+any phase, either sign (K-COR-56, EXP-303); the eight authenticated clock timestamps, as MT19937,
+SHA-256 and drand48, decrypt nothing (K-COR-60). What it *does not* close is any repeated key: six
+local searches, including exact log-sum-exp EM, fail to recover ciphertexts this model itself
+generated, because a repair shifts the key phase and a free repair branch lets a decode out-score the
+true key (K-COR-57, K-COR-59). So "page X is not Vigenère" from lane 291 is a statement about that
+search, not about the book - the map marks it bounded and this section is why.
+
+**Certificates, because scores lie.** The rune-bigram score ranks but does not certify: a page with no
+decipherment outscores the book's own Vigenère page (K-COR-50). Lexicon coverage with two-letter words
+does not certify either, and a four-gram letter model has a margin of −0.05 (EXP-293, EXP-294). What
+certifies is a decode carrying *adjacent* dictionary words from the corpus's own English: the koan
+page gives five adjacent pairs and a fourteen-rune phrase, and every noise candidate in fifty-eight
+pages gives zero (K-COR-55).
+
+**What is left, in this order.** (1) Sweep the build window with the two-draw decoder instead of the
+straight scan the earlier sweeps used - the pipeline exists and costs one dynamic program per seed per
+page (K-OPEN-18). (2) Exhaustive search over keys of length four to six, where the repair makes local
+ascent useless but enumeration is still finite (K-OPEN-19). (3) A crib: any phrase known to sit on a
+page turns the repair into a nuisance parameter instead of the central unknown. (4) The page images,
+for K-OPEN-14 and for the whole glyph-census chain (K-OPEN-09, K-OPEN-13).
