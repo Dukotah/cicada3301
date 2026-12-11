@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **160** — bounded 43, established 57, open 20, superseded 36, unverified 4
+claims: **161** — bounded 43, established 58, open 20, superseded 36, unverified 4
 
-experiments: **50**
+experiments: **51**
 
 ## Frontier
 
@@ -252,6 +252,9 @@ Drifted:
 * **K-COR-31** [established]: The printed pages themselves almost never show two identical runes side by side: 10 such pairs in 1 236 runes over six pages (0.81 %), against the 3.45 % a random rune stream carries and against 0.32 % in the transcription of the same pages -- so the doublet deficit is in the book, not in the transcription
   * Measured without OCR: segment each printed line into glyph components, compare every pair of neighbours by normalised bitmap correlation, and require the pair to sit on one baseline with a letter-sized gap. The same comparison on non-adjacent pairs of the same pages finds 73-108 same-rune pairs per page, i.e. 3.4 % of all pairs, which is exactly the 1/29 a rune stream carries -- the detector therefore does see identical runes when they exist, and it does not see them where the deficit is. This settles the branch of K-OPEN-14 that a transcriber merging doubled glyphs would explain: such a merg…
   * evidence: `analysis/lane_249b_pairs_null.py`*, `analysis/lane_249c_control.py`*
+* **K-COR-32** [established]: The printed-pair detector's false positives are word crossings, not split glyphs: every pair it fires on is two complete glyphs, but five of the ten sit 67-118 px apart, which is a word space whose marker dot was filtered out, so the last rune of one word and the same rune opening the next were counted as neighbours
+  * Rendered all ten hits as a montage and looked: both halves of every pair are full-height glyphs of the same width (33-54 px, heights 113-115 px at 300 dpi), so the 'one glyph cut in two' explanation that K-COR-31 raised is dead. The real error is the gap: a letter gap on these pages is 6-23 px and a word gap is 67-118 px, and the marker dot that separates words is filtered out with the small components. Re-counted with gap <= 30 px, the printed same-word pairs are 12 in 1 236 runes (0.97 %) against 4 in the transcription (0.32 %), and with the montage's slightly stricter filter 10, so the num…
+  * evidence: `analysis/lane_251_pairs_montage.py`*, `analysis/pageimg/pairs_10.png`*
 * **K-EX-22** [bounded]: The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random invertible 5x5 matrices mod 29 produce 445.5 +- 28.2 doublets (min 367) against the measured 86, z = -12.8, and the square's matrix used as the key scores -7.4718 where random keys give -7.4955 +- 0.0159 with a max of -7.4590 over 200 draws
   * Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the readable baseline, is above 1/29 anyway). Hill is therefore the first class this project has excluded without running a decoder: the census alone does it. The direct decode confirms the same thing from the other side -- the square's matrix lands at the 6.5th percentile of random ke…
   * evidence: `analysis/lane_228b_hill_doublets.py`*, `analysis/lane_228_hill_square.py`*
@@ -919,6 +922,10 @@ Drifted:
   * method: connected components per printed line on labels 45-50 at the archive's 300 dpi, normalised 32x24 bitmap correlation for every neighbouring pair with a baseline check and a letter-sized gap, plus the same correlation on all non-adjacent pairs as the sensitivity control
   * result: adjacent pairs above 0.95 similarity: 1, 1, 4, 1, 2, 1 over the six pages = 10 in 1 236 runes = 0.81 %, where a random stream gives 3.45 % and the transcription of the same pages records 4 doublets = 0.32 %. The control finds 73-108 same-rune non-adjacent pairs per page (3.4 % of pairs), so the detector is sensitive. The merge branch of K-OPEN-14 is dead; the printed text is the thing that avoids repeats
   * artifacts: `analysis/lane_249b_pairs_null.py`, `analysis/lane_249c_control.py`
+* **EXP-250-GLYPHREAD** [negative] Can a page be read glyph by glyph from the masters, without OCR and without the transcription?
+  * method: greedy clustering of every glyph component on label 45.jpg by normalised bitmap correlation (threshold 0.90), a montage of the resulting medoids, and a reading of the page as a sequence of cluster ids
+  * result: the inventory itself is plausible - 27 clusters, sizes 20 down to 1, 276 components against 270 transcribed runes - but the reading is not yet a transcription: multi-stroke runes split into several components, and narrow full-height strokes (the stems of ᛁ) pass the small-width test that was meant for word markers, so the page yields 18 'markers' where the masters print 57. Both defects are in grouping, not in the correlation, which has a working sensitivity control
+  * artifacts: `analysis/lane_250_glyphs.py`, `analysis/pageimg/clusters_45.png`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
