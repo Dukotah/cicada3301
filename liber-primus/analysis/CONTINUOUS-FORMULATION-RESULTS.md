@@ -3910,3 +3910,92 @@ accident. Nothing transfers: a sweep on this instrument needs its own EVT fit at
 its own multiplicity. The plant sits at -2.72, i.e. **+14.9 sigma** above the new
 null (19.2 with the wider sequence set, whose sd was 0.0744), so the discrimination
 is intact but the numbers are new numbers.
+
+## Lane 85 (2026-12-11, q27e) -- the corrected scorer is not more expensive: on the GPU it is faster
+
+The numpy timings that made the correction look expensive (534 candidates/s) were
+Python loop overhead, not the model. With the pruned sequence set the model
+collapses further: every refusal is a *single* attempt at the defining index, so
+the legality condition `K[j] == K[i+o]` is vacuous. What is left is
+
+    advance the key cursor by 0, 1 or 2; each advance costs log(supp);
+    printing a repeat without advancing costs log(1 - supp);
+    the printed symbol uses key index i + fin.
+
+Three transitions per offset, no masks. `lane_gpu_v2.py`:
+
+| quantity | measured |
+|---|---|
+| parity with the gated numpy scorer (16 candidates per plant, n = 240, S = 16) | **max abs delta 0.000e+00** |
+| two-draw true-path score | -2.7184 |
+| single-draw true-path score | -2.7186 |
+| throughput, B = 65 536 | 13 197 candidates/s |
+| **throughput, B = 262 144** | **41 126 candidates/s** |
+| for comparison, the old scorer in its sweep | 24 794 candidates/s |
+
+So the corrected instrument is **1.66x faster than the one it replaces** while
+covering both refusal variants, and a 2**32 sweep on it costs ~29 h rather than
+the week I estimated from numpy. The `(`q27e`)` scheduling question is answered
+by measurement: restart on the corrected scorer, do not settle for 2**28.
+
+One practical note for anyone re-running the bar: the first version stalled for
+six minutes with the GPU at 0 % inside `default_rng.integers(..., dtype=int64)`
+for a (262144, 258) block. Drawing `uint8` and casting fixes it; it costs speed
+(20k/s rather than 53k/s) but it does not hang.
+
+## Lane 86 (2026-12-11, q27e) -- the harness, and the null the corrected scorer needs
+
+`lane_gpu_v2_block.py` is `lane_gpu_block.py` with the corrected scorer: same
+per-chunk checkpointing, same flag storage, same in-process 256-key null. The
+substantive difference is what the space now contains -- under the old scorer a
+genuine two-draw solution scored +9.4 against a bar of 9.26, i.e. invisible; under
+this one it sits at the English level.
+
+**The null does not transfer.** Corrected-scorer null at n = 240: **-4.1411 +- 0.0776**
+against -4.6564 +- 0.0774 for `KB.score_batch`. A permissive advance structure
+raises the mean, as it must, because it can reach better paths by accident. The
+exceedance rate above z = 5 on uniform random keys is **1.14e-5** (3 in 262 144,
+and 128 in 11.0e6 in an earlier partial run at 1.16e-5 -- the two agree), against
+2.9e-5 for the old scorer. So the corrected instrument has a *lower* tail rate at
+the same threshold: it is simultaneously more permissive in the mean and less
+prone to lucky extremes, which is the behaviour you want from a scorer whose
+advantage comes from representing more paths rather than from noise.
+
+Bar fitting, henceforth, is per instrument: the 2**32 number from lane 78 (9.26)
+belongs to the old null and must not be quoted against this one.
+
+### Lane 86, the numbers -- and the corrected bar is *lower* than the old one
+
+16 777 216 uniform random keys through the corrected scorer, 668 s (25 123/s),
+null -4.1488 +- 0.0820 from 256 keys:
+
+| threshold | exceedances | rate |
+|---|---|---|
+| z > 4.0 | 4 942 | 2.946e-04 |
+| z > 4.5 | 1 129 | 6.729e-05 |
+| z > 5.0 | 212 | 1.264e-05 |
+| z > 5.5 | 26 | 1.550e-06 |
+| z > 6.0 | 4 | 2.384e-07 |
+
+Max score -3.6223 -> **z +6.689** at 2**24, and an exponential tail fit
+(rate(5) = 1.264e-05, implied beta = 0.252) gives:
+
+| multiplicity | corrected bar | old bar (lane 78) |
+|---|---|---|
+| 2**24 | 6.35 | 7.25 |
+| 2**28 | 7.05 | 8.25 |
+| **2**32** | **7.75** | 9.26 |
+
+So the corrected instrument is better on all three axes at once: it searches both
+refusal variants instead of one, its bar at the same multiplicity is **1.5 sigma
+lower** (7.75 against 9.26), and it is faster per candidate (41 126 against
+24 794 score-only). A two-draw solution that the old scorer priced at +9.4 -- just
+under its own bar -- now sits at the English level against a bar of 7.75.
+
+**Sweep restarted** on the corrected scorer: `lane_gpu_v2_block.py py27_rr 0 2**32`,
+checkpoint `gpu_v2_py27.json`, log `gpu_v2_full.log`. End-to-end throughput is
+lower than the scorer-only figure because the MT stream generation dominates the
+chunk (16.5k/s and still ramping), so 2**32 is ~2.5 days rather than 29 h. The old
+run's checkpoint (`gpu_block_py27.json`, 117 964 800 seeds, 114 flags, best
+-4.0754) is kept as a valid partial *single-draw* result; it is not deleted and
+not silently superseded.
