@@ -4826,3 +4826,9 @@ catching in others.
 model (B-05, B-21, R16-PRNG) and of the 114 py27 seeds that lanes 96 and 100 killed under the keyskip
 instrument: those seeds have never been read under V-DELETE. `py -3 lane_twooffset_dp.py nullcy 20` gives
 the matched null on the corpus itself; `flags` re-reads all 114. Both are running.
+
+**The corpus null, measured.** 20 wrong py27 keys, corpus at 12 956 runes, same instrument and same
+pd = 0.187: **-3.6269 +- 0.0036**. The null is two and a half times tighter at book length than at the
+n = 3 000 plant (sd 0.0036 against 0.0087), so the 0.78-nat gap that separates a V-DELETE text from a
+wrong key is worth about 200 sigma here. A candidate key that is *right* under V-DELETE would stand near
+-2.85; the first 26 of the 114 py27 flags read between -3.6296 and -3.6164, i.e. z between -0.7 and +2.9.
