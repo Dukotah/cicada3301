@@ -4140,3 +4140,31 @@ null). That is what should happen -- they were draws from the old null's tail, a
 the corrected scorer represents more paths, so the same score is less surprising.
 It also means the corrected sweep will flag less often per fixed candidate, which is
 why its bar had to be re-fitted rather than carried over.
+
+## Lane 91 (2026-12-11) -- two harness caveats found while watching the corrected sweep's flag rate
+
+The corrected sweep showed **0 flags in 23.3 M candidates** where the iid exceedance
+rate (2.384e-07 above z = 6) predicts 5.6 -- a 0.4 % event, so the pipeline was
+inspected rather than trusted. Two discrepancies, both real, both conservative:
+
+1. **The key matrix is filled only for the first `n` columns.** In
+   `lane_gpu_v2_block.py` (and, identically, in `lane_gpu_block.py`) the stream is
+   generated for `n` runes and copied into `Kb[:, :n]`, leaving the `n .. n+S`
+   window as zeros. Paths that use skips near the end of the window therefore see
+   key symbols that are not key symbols. The null, by contrast, is measured on a
+   fully random matrix, so the two are not the same kind of object. Effect bounded:
+   only the last 16 positions with a large cumulative skip are distorted, and they
+   can only lose score, never gain it.
+2. **The null is iid while the candidates are PRNG streams.** Lane 78 measured that
+   this matters: a stream's exceedance rate above z = 6 is 9.2e-07 against 1.85e-06
+   for iid, a factor of two. So z on stream candidates is computed against a null
+   with a fatter tail, which *understates* their z -- conservative in the direction
+   that matters, and it explains part of the missing flags: at the stream rate the
+   expectation over 23.3 M is ~2.8, and P(0) = 6 %, which is no longer alarming.
+
+Neither is worth a third restart of a 2.5-day run: both push the same way, and the
+run's own flags will re-measure the stream rate empirically as it goes (the
+threshold is stored per flag). They are recorded here so that a later reader does
+not mistake the flag count for a property of the corpus. The clean version -- fill
+`n + S + 2` columns and measure the null on the same generator -- is a three-line
+change and belongs in the next harness, with its own gate.
