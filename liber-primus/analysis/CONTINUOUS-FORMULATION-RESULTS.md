@@ -7256,3 +7256,43 @@ message.
 
 **Reopen trigger.**  A named selection rule with a published motivation that yields a subsequence scoring above
 -5.0 (halfway from the null band to readable) or any full-length decode at that level.
+
+## Lane 173 -- how far the English scorer sees a non-English page: a power test on our own instrument
+
+Source: same peer document, blind spot 1, which they rank **first** because it is "the one assumption shared by every
+negative in every lab": every decoder scores candidates with an English rune model, so a page of numbers, coordinates,
+runic numerals or digits cannot be seen even if the key is right.
+
+That is a claim about *this repo's* instrument, so it was measured against it rather than argued.  Plant-and-recover at
+the standard here: encipher a plant P with a known key K (C = P + K mod 29), then decode with 2 000 impostor keys and
+ask where the true key ranks.
+
+| plant (240 runes) | key | truth score | best impostor | gap | rank of truth |
+|---|---|---|---|---|---|
+| english (solved-page register) | glibc | -4.557 | -6.889 | **+2.33** | **1** |
+| pi digits as rune-numerals | glibc | -5.907 | -6.913 | **+1.01** | **1** |
+| primes mod 29 as a list | glibc | -7.719 | -6.930 | -0.79 | **1831** |
+| hex nibbles of a 512-bit hash | glibc | -8.366 | -6.959 | -1.41 | **2001** |
+| Euler totients mod 29 as data | glibc | -7.687 | -6.938 | -0.75 | **1745** |
+
+**What this says.**  The blind spot is real but **narrower than stated**.  A page of digits is recovered at gap +1.0 --
+because digit-runes occupy only 10 of 29 symbols, and the model rewards that deviation from uniform, not because it
+understands numbers.  But a page whose content is a near-uniform list over the full alphabet -- primes mod 29,
+totients, hex nibbles -- is invisible: the true key ranks in the bottom 15 % of 2 001 candidates, i.e. *worse than
+random keys*.  So the scorer does not merely fail to prefer the truth; it actively prefers the wrong answer.
+
+**Scope of the implication, stated narrowly.**  Every key sweep in this repo ranks candidates with this model.  The
+negatives are therefore statements about **English plaintext**, and they do not cover a page of prime/hex/number-list
+content at the lengths swept.  They are not weakened for the solved-page register, which is what LP1 reads as, and the
+ciphertext-only argument (the OTP-class closure) does not depend on the scorer at all -- but any *decoder* lane does.
+
+**Honest defect in this lane.**  The impostor generator for the totient key produced only seven distinct streams
+(offsets of one stream), so the three totient-key rows are not 2 000 independent draws and their ranks are inflated in
+the truth's favour; the glibc rows are the usable ones and the table above reports those.  Stated because a null that
+is not a null is exactly the error this ledger exists to catch.
+
+**What a fix would cost, and whether it is worth it.**  A non-prose scorer is a day: number-word spellings, rune-numeral
+runs, the book's own vocabulary, prime and totient sequences spelled out, plus a mixture over them.  It is worth
+building only if a lane is going to sweep key space *against a hypothesis that produces numbers* -- and no such
+hypothesis is currently on the queue.  Recorded as a named gap with its measured size rather than left as an
+assumption.
