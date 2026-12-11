@@ -5932,3 +5932,59 @@ now: **closed at every byte alignment, for every artefact, at n = 1200**. The on
 alignment at all -- they concern material the corpus does not hold. It also sets the cost figure for the future: a
 113 MB pad costs 22 GPU-minutes, so "the alignment space is too large" is no longer an acceptable reason to leave a
 pad untested.
+
+## Lane 137 (2026-12-11) -- the key as a function of the page number, and the author's own signed bytes as a pad
+
+Two hypotheses that every sweep in this project structurally cannot see, because all of them assume one continuous key
+stream starting at corpus position 0.
+
+**(a) Per-page key.** Liber Primus is a book: 55 segments, each a page. A program that encrypts page by page --
+`foreach page: srand(page_no); ...` -- produces a key stream that is a **concatenation of 55 independently seeded
+blocks**, and no global seed sweep will ever generate it, because the seed changes at every page boundary. This lane
+builds exactly that stream: four seed schedules (seed = page index; page*3301; the authenticated signature second plus
+the page index; a 2013 epoch plus the page index), three families, each block `len(page) + 26` runes long to give the
+drift DP room, scored at book length against a null of 12 draws in which **every page's seed is random** -- same block
+structure, wrong seeds, so the test asks "does the page number drive the key", not "is this a stream".
+
+| family | schedule | score | null | z |
+|---|---|---|---|---|
+| glibc | page | -4.7717 | -4.7551 +- 0.0080 | -2.10 |
+| glibc | page*3301 | -4.7477 | | +0.93 |
+| glibc | **sig+page** | -4.7384 | | **+2.10** |
+| glibc | 2013epoch+page | -4.7646 | | -1.20 |
+| mt | page | -4.7666 | -4.7560 +- 0.0052 | -2.05 |
+| mt | page*3301 | -4.7479 | | +1.58 |
+| mt | sig+page | -4.7497 | | +1.24 |
+| mt | 2013epoch+page | -4.7583 | | -0.43 |
+| cpyth | page | -4.7573 | -4.7549 +- 0.0057 | -0.41 |
+| cpyth | page*3301 | -4.7590 | | -0.71 |
+| cpyth | sig+page | -4.7584 | | -0.62 |
+| cpyth | 2013epoch+page | -4.7691 | | -2.48 |
+
+**Verdict: NUL**, best z = +2.10 (glibc, signature second + page). Twelve cells, and the maximum of twelve draws from
+these nulls is expected near +1.6.
+
+**An instrument note that matters more than the verdict.** The per-page nulls are *extremely* tight: sd 0.005-0.008,
+against 0.019 for a single continuous random stream at the same `len(K)`. Concatenating 55 restarted blocks removes
+most of the between-draw variability, so this construction is the most sensitive cell in the project -- z = +2.10 here
+is a **0.017-nat** effect, where the same z on a pad lane would be a 0.04-nat effect. That is why the verdict is a NUL
+despite the small numbers: a real per-page key would move the score to roughly -2.5, i.e. z ~ +350.
+
+**(b) The author's own signed bytes as a pad.** Lane 130 recovered `message.txt` (65 B) and `message.txt.asc` (948 B,
+clearsigned) from the authenticated initramfs, and the binary OpenPGP signature packet behind them. These are the only
+bytes in the corpus that the author both wrote and signed; if any artefact were a pad, the one she carried inside her
+own operating system is the candidate nobody had fed. Cycled, n = 3000, `len(K) = 4400`, 12 self-offset nulls, both
+reductions:
+
+| stream | `% 29` | z | `*29>>8` | z |
+|---|---|---|---|---|
+| `message.txt` | -4.7557 | +0.54 | -4.7567 | -1.64 |
+| `message.txt.asc` | -4.7597 | +1.36 | -4.8018 | -2.56 |
+| signature packet (binary) | -4.7786 | -0.23 | -4.7648 | -0.25 |
+
+**Verdict: NUL.** Six cells, best z = +1.36.
+
+**What this closes.** The "page number is the seed" family -- the last clock/seed family that has a textual reason to
+exist (`Liber Primus`, a book, addressed page by page) -- is measured and null over 55 pages, four schedules and three
+families. Together with lane 132 (every second of the author's build window) and lane 131 (her eight authenticated
+timestamps), the corpus's own metadata no longer contains a plausible seed the project has not fed.
