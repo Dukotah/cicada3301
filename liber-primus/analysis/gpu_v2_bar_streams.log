@@ -1,0 +1,19 @@
+stream null (256 seeds, full width 258): -4.1471 +- 0.0817
+    2097152/16777216  25289/s  max z +5.739  above5 6  (83 s)
+    4194304/16777216  25200/s  max z +5.774  above5 10  (166 s)
+    6291456/16777216  24747/s  max z +5.774  above5 14  (254 s)
+    8388608/16777216  24722/s  max z +5.789  above5 17  (339 s)
+   10485760/16777216  24341/s  max z +5.789  above5 23  (431 s)
+   12582912/16777216  24362/s  max z +5.789  above5 32  (516 s)
+   14680064/16777216  21824/s  max z +5.789  above5 44  (673 s)
+   16777216/16777216  22007/s  max z +5.789  above5 47  (762 s)
+
+scanned 16777216 py27 streams in 762 s; max score -3.6741 -> z +5.789
+  exceedances z > 4.0:    1959  (rate 1.168e-04)
+  exceedances z > 4.5:     344  (rate 2.050e-05)
+  exceedances z > 5.0:      47  (rate 2.801e-06)
+  exceedances z > 5.5:       6  (rate 3.576e-07)
+  exceedances z > 6.0:       0  (rate 0.000e+00)
+
+  too few exceedances above 6 to fit a tail at this multiplicity --
+  the harness should then use a Gaussian bar as a placeholder and refit later.

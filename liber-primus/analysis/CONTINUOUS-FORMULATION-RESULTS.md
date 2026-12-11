@@ -4168,3 +4168,56 @@ threshold is stored per flag). They are recorded here so that a later reader doe
 not mistake the flag count for a property of the corpus. The clean version -- fill
 `n + S + 2` columns and measure the null on the same generator -- is a three-line
 change and belongs in the next harness, with its own gate.
+
+## Lane 92 (2026-12-11) -- the bar measured on the keys the sweep actually walks: 9.4-9.7, not 7.75
+
+Lane 86 fitted the corrected scorer's bar on **iid** random keys. The sweep walks
+**MT streams**, and lane 91 recorded (on lane 78's evidence) that this makes a
+factor-two difference in the tail -- while asserting that the iid bar was therefore
+conservative. That assertion was wrong, and this lane measures it properly rather
+than reasoning from it. `lane_gpu_v2_bar_streams.py`, 16 777 216 py27 streams, full
+width 258:
+
+| threshold | streams | iid (lane 86) | ratio |
+|---|---|---|---|
+| z > 4.0 | 1.959 (1.168e-04) | 4 942 (2.946e-04) | 2.5x rarer |
+| z > 4.5 | 344 (2.050e-05) | 1 129 (6.729e-05) | 3.3x |
+| z > 5.0 | 47 (2.801e-06) | 212 (1.264e-05) | 4.5x |
+| z > 5.5 | 6 (3.576e-07) | 26 (1.550e-06) | 4.3x |
+| **z > 6.0** | **0** | 4 (2.384e-07) | -- |
+| **max z at 2**24** | **+5.789** | +6.689 | -- |
+| null | -4.1471 +- 0.0817 | -4.1488 +- 0.0820 | same |
+
+The null is the same; the **tail is 3-5x thinner**. Fitting the exponential slope
+from the counts (344/47 gives beta 0.506, 47/6 gives 0.487, so beta ~ 0.50 against
+0.252 for iid) and extrapolating with rate(5) = 2.801e-06 gives a bar at 2**32 of
+**5 + 0.50 ln(2.801e-06 * 2**32) = 9.70**. The zero count above z = 6 over 16.8 M
+independently bounds the same quantity: rate(6) < 2.2e-07 at 95 %, so the bar is at
+most 6 + 0.50 ln(2.2e-07 * 2**32) = **9.4**. Self-consistency check: the same fit
+predicts a maximum of 6.93 at 2**24, but the *measured* maximum there is 5.789, so
+the exponential slope over-predicts at low multiplicity and 9.4 is the safer of the
+two numbers.
+
+**So the bar for the stream sweep is 9.4-9.7, and the iid bar of 7.75 was
+optimistic by 1.7-2 sigma -- quoting it against stream candidates would have
+manufactured flags.** This also explains the flag drought that started lane 91
+without needing either harness defect: at the stream rate, 23.3 M candidates yield
+0.1 expected exceedances above z = 6, so zero was the likely answer all along.
+
+## Lane 93 (2026-12-11) -- the corrected harness, restarted
+
+`lane_gpu_v2_block2.py` fixes both lane-91 defects and adds the fitting data:
+
+* keys generated to the **full width** (`n + S + 2` = 258, still inside one CPython
+  twist, so the generator is unchanged) instead of leaving the drift window zeros;
+* the null measured **from the same generator** the sweep walks, printed beside the
+  iid value so the offset stays visible: `-4.1510 +- 0.0804 (iid reference
+  -4.1488 +- 0.0820)`;
+* **exceedance counters** at z = 5.5, 6.0, 6.5, 7.0, 7.5 stored in the checkpoint,
+  so the tail can be refitted from the run itself rather than from a separate bar
+  run -- which matters because 2**32 is one sample of the maximum.
+
+Restarted from zero (`gpu_v2b_py27.json`, log `gpu_v2b_full.log`); the previous
+checkpoint is kept as `gpu_v2_py27_badtail.json` rather than deleted. Cost of the
+restart: 0.1 % of the space, against carrying a null of the wrong kind and a bar
+1.8 sigma off for two days.
