@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **102** — bounded 8, established 9, open 17, superseded 5, unverified 63
+claims: **104** — bounded 9, established 10, open 17, superseded 5, unverified 63
 
-experiments: **7**
+experiments: **8**
 
 ## Frontier
 
@@ -44,6 +44,8 @@ Drifted:
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
+* **K-INST-11** — bounded negative: Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim
+  * audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
 * **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
 * **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
@@ -187,6 +189,9 @@ Drifted:
 * **K-STAT-16** [established]: Every one of the 55 enciphered pages is individually flat: no page uses a different construction
   * per-page IoC x 29 against a per-page Monte-Carlo null; worst |z| = 2.13 across 55 tests against an expected maximum near 2.83, and the Bonferroni bar for 55 tests is 5.3. A monoalphabetic page would read near 1.5 (|z| in the hundreds). This kills the 'page X was solved with a weaker cipher' family before any page-specific hypothesis is tried, and it does so without assuming the construction.
   * evidence: `analysis/lane_212_page_uniformity.py`*, `analysis/lane_212_page_uniformity.json`*
+* **K-STAT-17** [established]: The ciphertext has no repeated 8-gram and no repeat longer than chance, so the key is not reused anywhere in the book and Kasiski is not available
+  * longest repeated substring is 6 runes (positions 6555 and 12950), exactly what a rune permutation produces (5-6 across 20 draws); zero 8-grams occur twice. Consequence: methods that need a repeated key fragment or a coincident passage have nothing to work with, and a crib cannot be located by matching repeats.
+  * evidence: `analysis/lane_213_repeats.py`*, `analysis/lane_213_repeats.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -332,6 +337,9 @@ Drifted:
 * **K-INST-10** [bounded]: A sweep flag is not a candidate: flags must be decoded before they are counted
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
   * evidence: `analysis/lane_206_flag_decode.py`*
+* **K-INST-11** [bounded]: Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim
+  * audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
+  * evidence: `analysis/lane_205_corpus_segmentation.py`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -387,4 +395,8 @@ Drifted:
   * method: per-page IoC x 29 for all 55 enciphered pages of the krisyotam transcription, each against 2 000 multinomial corpora of that page's own length (the estimator is biased upward by (N-1)/n, so the null per page is measured too)
   * result: worst |z| = 2.13 over 55 pages, while the largest of 55 standard normals sits near 2.83, so nothing exceeds chance. A monoalphabetic page would inherit its plaintext monogram and read IoC x 29 near 1.5, i.e. |z| in the hundreds. No page is anomalous.
   * artifacts: `analysis/lane_212_page_uniformity.py`, `analysis/lane_212_page_uniformity.json`
+* **EXP-213-REPEATS** [negative] Are there repeated substrings long enough to betray a reused key, a duplicated passage or a Kasiski-style period?
+  * method: longest repeated substring by binary search over 12 956 runes, doubled 8-grams, and repeats at a fixed offset inside a page; the null is 20 rune permutations of the same stream
+  * result: longest repeat is 6 runes, and the null produces 5 or 6; doubled 8-grams are 0, the null's 0. So the stream is random at segment scale as it is at monogram scale: no reused key, no page transcribed twice, no Kasiski period to find.
+  * artifacts: `analysis/lane_213_repeats.py`, `analysis/lane_213_repeats.json`
 
