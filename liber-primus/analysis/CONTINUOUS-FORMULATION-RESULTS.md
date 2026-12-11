@@ -5894,3 +5894,41 @@ with cumulative keys, the cumulative keys of every artefact and clock seed the p
 cumulative transform is now part of the standard set (`lane_chain_as_additive.py`). What remains untested in that
 family is a step stream the project does not possess -- which is the same wall as everywhere else, now with one more
 operation that has been ruled out over the material we have.
+
+## Lane 141 (2026-12-11) -- every byte alignment of every held pad: 136 million cells, all null
+
+Lane 133 closed `761.mp3` over its first 4 KiB and then computed the rest of the alignment space out of reach: 4 M
+offsets at 3.5 s/cell is 160 days on one core. That was a *cost* bound, and the cost was in the wrong place. The
+drift DP's per-cell cost is set by the ciphertext length, not by how long the key handed to it is, so the CUDA kernel
+scores an *offset* as cheaply as it scores a *seed*: measured here at **90 900 cells/s**. The whole alignment space of
+a 4 MB pad is then 45 seconds, and the whole alignment space of the 113 MB `DATA/560.13` is 22 minutes.
+
+So this lane does the obvious thing that cost alone had prevented: it scans **every byte offset** of every pad this
+project holds, at n = 1200 (`len(K) = 2600`), judging each file's maximum against an extreme-value bar computed for the
+number of cells actually scanned.
+
+| pad | bytes | offsets scanned | median | sd | best score | at offset | z | EVT bar | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| `DATA/560.13` | 118 818 811 | **118 816 212** | -4.8550 | 0.0564 | -4.5511 | 83 369 178 | +5.38 | 9.40 | **NUL** |
+| `DATA/_560.00` | 3 992 970 | **3 990 371** | -4.8549 | 0.0564 | -4.5958 | 3 779 890 | +4.59 | 8.27 | **NUL** |
+| `761.mp3` (official) | 4 010 732 | **4 008 133** | -4.8556 | 0.0565 | -4.5870 | 2 578 557 | +4.75 | 8.27 | **NUL** |
+| `interconnected.mp3` | 6 651 873 | **6 649 274** | -4.8556 | 0.0564 | -4.5831 | 4 069 291 | +4.83 | 8.44 | **NUL** |
+| `DATA/560.17` | 1 183 811 | **1 181 212** | -4.8551 | 0.0566 | -4.5950 | 702 477 | +4.60 | 7.86 | **NUL** |
+| `mp3stego.mp3` | 1 795 542 | **1 792 943** | -4.8561 | 0.0567 | -4.5873 | 296 231 | +4.74 | 8.00 | **NUL** |
+| `usr/local/bin/prime_echo` | 12 248 | **9 649** | -4.8286 | 0.0526 | -4.6800 | 1 420 | +2.83 | 6.26 | **NUL** |
+| `tmp/folly` = `tmp/wisdom` | 3 368 | **769** | -4.8547 | 0.0517 | -4.6985 | 223 | +3.02 | 5.42 | **NUL** |
+
+**136 449 163 cells.** Every alignment of every pad in the corpus, scored by the same instrument the sweeps use, with
+each file's bar set by how many cells it actually contributes.
+
+**Verdict: NUL, and this is the strongest form the pad hypothesis can be dismissed in.** The maxima cluster where noise
+says they must: for 10^8 cells the expected maximum of the null is ~6 sigma before accounting for the strong
+correlation between adjacent offsets (neighbours share 2 599 of 2 600 key values), and the observed maxima are
+4.6-5.4 -- i.e. *below* the uncorrelated prediction, which is what correlated draws look like. Nothing approaches its
+bar; the largest single z in 136 million alignments is +5.38 against a bar of 9.40.
+
+**What this changes in the record.** Lane 133's honest bound ("closed at one-byte alignment over the first 4 KiB") is
+now: **closed at every byte alignment, for every artefact, at n = 1200**. The only pad hypotheses left are not about
+alignment at all -- they concern material the corpus does not hold. It also sets the cost figure for the future: a
+113 MB pad costs 22 GPU-minutes, so "the alignment space is too large" is no longer an acceptable reason to leave a
+pad untested.
