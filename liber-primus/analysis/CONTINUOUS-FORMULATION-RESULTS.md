@@ -7471,3 +7471,40 @@ channel, and because a stronger version of the same test on a different page set
 
 **Scope.**  This reads the interrupter placements of the whole unsolved stream as one sequence.  It does not test
 per-page placement rules, and it does not read the ᚠ *values* under a key -- both are elsewhere in the ledger.
+
+## Lane 178 -- the running-keytext hole is now swept, not just argued
+
+The ledger's running-keytext row was rewritten in lane 66 from "closed by mechanism" to "closed by exhaustion plus a
+mechanism-independent IoC marginal", because an external reading showed the soft anti-repeat **rewrite** keeps the key
+synced and the beam decoder therefore does recover a rewrite-enciphered running key.  Lane 66 added the arithmetic
+(29·IoC = 1.0494 rewrite / 1.0559 skip against the corpus's 0.9999 = +124σ / +140σ), which does close the class.  What
+remained open was the sweep itself: **R26-B had run 3 of 9 pages at 4 offsets, large pages capped.**  A hole named in
+the ledger stays named until it is swept, so this lane swept the material the repo actually holds.
+
+**Coverage now.**  **57 segments, offsets 0-64, 8 keytexts = 29 640 cells**, all at full segment length (no capping).
+Keytexts and their rune counts after transliteration: Mabinogion 423 237, Self-Reliance 41 393, the book's own solved
+plaintext 8 985, Welsh Mabinogion 11 382, words-expanded 4 078, rune poem (translit) 2 517, rune poem (OE) 2 311,
+thematic 332.  Decoding is rigid (`P = C - K`), which is the right instrument for a sweep of this size: a rewrite
+touches 0.6-0.7 % of positions, so a rigid decode retains ~99.3 % of the signal, and round12/D1_redteam measured a
+correct key at -4.45..-4.70 that way against a null near -4.87.
+
+**Result.**
+
+| quantity | value |
+|---|---|
+| best real cell | **-6.4231** (segment 49, rune poem, offset 54) |
+| positive control: 438-rune plaintext planted under Mabinogion @ 7 | **-4.3430, recovered as the top cell at exactly (mabinogion, offset 7)** |
+| null, 100 shuffled keytexts (max over a sampled battery) | mean **-6.8886 +- 0.1405**, max **-6.4153** |
+| z of the best real cell against the null mean | +3.31 |
+| expected maximum of 29 640 draws from that null | about **-6.33** |
+
+**Verdict: NUL, and the instrument is proved able to find the alternative.**  A real running key sits **2.08 nats**
+above the best of all 29 640 wrong cells -- the control was recovered exactly, at the right keytext and the right
+offset, and no real cell comes near it.  The best real cell is below the null's own sampled maximum, and below the
+expected maximum for its own multiplicity, so the +3.31 sigma is multiplicity, not signal.
+
+**Scope, stated.**  This is the corpus the repo holds (8 texts, ~494 000 rune keys).  The ~200-text corpus that the
+earlier keytext lanes swept is **not in this repo**, so this lane cannot claim to repeat their sweep; what it does is
+remove the "3 of 9 pages, 4 offsets, capped" hole for every keytext present, at full length and full offset range.  The
+class closure still rests on lane 66's mechanism-independent marginal, which is the stronger argument; this is the
+ledger line finally matching the sweep behind it.
