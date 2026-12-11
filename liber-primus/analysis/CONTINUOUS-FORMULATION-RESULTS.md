@@ -7751,3 +7751,34 @@ the method the project already trusts (equality + planted control + its own null
 one thing a scorer alone would have got wrong: the digit reading's false win. It also fixes a
 corpus-blind spot in writing: the parser discards every printed numeral, so future lanes must not
 assume the rune stream is the whole page.
+
+### Addendum to lane 186 -- what the PHP sweep does and does not cover (scope correction)
+
+Checked the kernel after writing the entry above, because "P-4 closed" and "the L4 PHP cells are closed"
+are not the same statement, and the difference is material.
+
+**Covered** by `lane_gpu_drift_kernel.phpgen` (red 0/1/2, both eras, full 2^32, 378.9M seeds):
+standard MT19937 `init_genrand(seed)` under three *reductions* of the tempered word `y` —
+
+| red | stream | which PHP |
+|---|---|---|
+| 0 | `(y >> 1) % 29` | author-level `mt_rand() % 29` on the 31-bit draw |
+| 1 | `(y * 29) >> 32` | 5.x/7.x `mt_rand(0, 28)` RAND_RANGE double scaling |
+| 2 | `y % 29` | PHP >= 7.2 `mt_rand(0, 28)` |
+
+and all of it under the **drift decoder** (W = 4, supp = 0.812884, refusal branches r = 0..2), which is the
+lane_driver's own skip-aware model, not the panel's beam.
+
+**Not covered, and therefore still open:**
+1. **`MT_RAND_PHP`** — the pre-7.1 seeding/generation twist that a real 2013 PHP actually shipped. The
+   kernel reuses standard `init_genrand` + standard block twist (checked against a real binary for the
+   *standard* path only), so it does **not** generate the `MT_RAND_PHP` stream. That is L4 items 5–8
+   (`php_php_scale`, `php_php_mod`), i.e. **2 of the 8 PHP cells remain unswept**, and they are the two
+   with the highest historical prior for 2013-2014.
+2. **The panel-based `pair`/`exact` relations** (L4 items 1–4 and 7–8): every L4 PHP cell is defined in the
+   beam relations, and those cannot run on this host until V1 passes (see
+   `round27/P1-engine/V1-GATE-FAILURE-2026-12-11.md`).
+
+So the accurate sentence is: *"PHP `mt_rand` with standard MT seeding, three reductions, both eras, full
+32 bits, is exhausted under the drift decoder with 0 flags; `MT_RAND_PHP` and the beam relations remain
+open."* The earlier line "P-4 is closed by exhaustion" should be read with that scope.
