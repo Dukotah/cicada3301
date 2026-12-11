@@ -94,6 +94,10 @@ def main():
                     help="prefix z a seed must reach to be full-scored")
     ap.add_argument("--flush", type=int, default=512,
                     help="how many screened survivors to accumulate before a full-scoring batch")
+    ap.add_argument("--flushmin", type=int, default=4,
+                    help="also confirm a pending batch this small, so a single real survivor is never stranded")
+    ap.add_argument("--flushchunks", type=int, default=64,
+                    help="and confirm at least every this many chunks, however few survivors queued")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--budget", type=float, default=None, help="stop after this many seconds (default: run to completion)")
     args = ap.parse_args()
@@ -178,9 +182,17 @@ def main():
                 if float(z.max()) > 5.0:
                     j = int(np.argmax(z))
                     s["flags"].append({"seed": int(seeds[j]), "score": float(sc[j]), "z": float(z[j])})
-            if len(s.get("pending", [])) >= args.flush:
+            s["since_flush"] = s.get("since_flush", 0) + 1
+            pend_n = len(s.get("pending", []))
+            # A real detection produces *one* survivor, so a flush rule that waits for 512 would strand it forever --
+            # measured: 5 survivors in 14.3 M screened seeds, i.e. a 512-batch would never form.  Hence three triggers:
+            # a full batch, a small non-empty batch, or a bounded number of chunks.  A 4-row confirmation costs ~0.45 s,
+            # which at one per ~350 chunks is 0.6 % of the lane.
+            if pend_n and (pend_n >= args.flush or pend_n >= args.flushmin
+                           or s["since_flush"] >= args.flushchunks or s["next"] >= s["hi"]):
                 pend = np.asarray(s["pending"], dtype=np.uint32)
                 s["pending"] = []
+                s["since_flush"] = 0
                 Kgp = keys_for(s["family"], pend, m, s.get("red", 0))
                 scp = np.asarray(score_kernel(C, Kgp, L2))
                 del Kgp

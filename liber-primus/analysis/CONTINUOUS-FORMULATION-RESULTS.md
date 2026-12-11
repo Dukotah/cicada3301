@@ -6870,3 +6870,33 @@ checking the transcription against the page images rather than against other cop
 Open from this lane: 26 pastebin ids with no snapshot, and four unidentified blobs (`PyK69UXg`, `HujYhwFJ`,
 `jg43u3SD`, `drrnsPqw`) which are held but unnamed.  None of them is long enough to serve as a pad for a 12 956-rune
 manifest, so they enter the ledger as content, not as candidate keys.
+
+## Lane 163 (2026-12-11) -- T7's alternative explanation, planted: deletions up to 30 runes do not blind the sweeps
+
+T7 -- segments 12-18 carrying 3 doublets where 10.8 are expected -- has stood since lane 28 with two possible
+mechanisms: a filter whose suppression varies, or **runes deleted from the text**.  Lane 157 killed the first as a
+threat to the scorer (0.0006 nats).  The second is worse if true, because a deletion in the middle of the book shifts
+the key alignment for every rune after it: a sweep that assumes one continuous alignment would then be searching a
+space that does not contain the answer, and seed coverage would not help.
+
+The beam does allow skips (1..3 extra key runes per position) but a skip is legal only if the intervening key runes
+reproduce the rune that would otherwise have been a suppressed repeat.  Whether that filter-shaped legality permits a
+*deletion*-shaped resync is a measurement:
+
+| deleted runes | position | truth's score | null | z | rank of 4 096 | recovered |
+|---|---|---|---|---|---|---|
+| 3 | 3 100 | -4.2935 | -4.8662 | **+22.4** | **1** | yes |
+| 8 | 3 100 | -4.3089 | -- | **+22.2** | **1** | yes |
+| 30 | 3 100 | -4.2926 | -- | **+22.9** | **1** | yes |
+| 8 | 8 000 | -3.4167 | -- | **+44.7** | **1** | yes |
+| 30 | 8 000 | -3.4102 | -- | **+44.2** | **1** | yes |
+| 0 (control) | -- | -2.5199 | -- | **+53.8** | **1** | yes |
+
+The cost is real -- about **1.6-1.8 nats** for a mid-book deletion -- but the detection margin stays above +22 sigma,
+because the null width at book length is only 0.023.  So a deletion of the size T7 implies (the deficit corresponds to
+roughly eight missing or suppressed runes) degrades the score without hiding the key.
+
+**Verdict: the sweeps are not blind to deletions, and T7's deletion explanation does not invalidate the negatives.**
+The breaking point was not found inside 30 runes, which is already four times what T7 requires; a deliberate search for
+where the drift model finally fails is the honest follow-up, and it is not on the critical path because nothing in the
+corpus suggests a larger discontinuity.
