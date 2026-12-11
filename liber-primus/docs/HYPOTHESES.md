@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 19 |
-| ПРОВЕРЕНО | 71 |
+| ОТКРЫТО | 20 |
+| ПРОВЕРЕНО | 72 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 49 |
 | ОПРОВЕРГНУТО | 37 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 74 |
-| **всего записей** | **254** |
+| экспериментов всего | 77 |
+| **всего записей** | **259** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -35,6 +35,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-10` | A global alignment search for the deletion class (upstream C11) | the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU · lane 204 numbers + upstream R48 | — |
 | `K-OPEN-11` | What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin | they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, l… | `LANE-205-SEGMENTATION.md` |
 | `K-OPEN-13` | Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths | lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page maste… | `lane_208_consensus_tokenisation.py` |
+| `K-OPEN-16` | Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65). | They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 start… | `lane_282_page_census.py` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -75,6 +76,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-41` | The per-page transcription is the master from rune 2798 onward, rune for rune: the two in-tree lineages are identical over all 13136 shared runes, and the per-page file labels are offset by exactly 1… | Verified by a full longest-common-subsequence diff, which returns one block and zero substitutions, and by summing the master's per-page rune counts against every per-page file: 9 of 9 exact. Master pages 1-15 hold 2797 runes, so relikd_p0-2 is master pages 16-18, relikd_p40-53 is pages 56-69 (3008 runes both sides),… | `lane_278_transcription_diff.py` |
 | `K-COR-42` | The 256-entry code table's skewed first field is not an anomaly: it is exactly the base-60 shadow of 256 bytes. The payload itself has the same first-field counts, 60 / 58 / 65 / 56 / 17, which is wh… | K-COR-23 tested those counts against a flat 51.2 per class and got chi-square 29.4, p about 6e-6, which made the table look non-arbitrary and kept K-AUD-06 alive. The right null for a base-60 rendering of 256 bytes is 60 / 60 / 60 / 60 / 16, and against it the observed counts give chi-square 0.81 on 4 df, p = 0.94. Co… | `lane_275_escape_fingerprint.py` |
 | `K-COR-43` | There is no transcription error at the rune K-OPEN-06 flags: at per-page position 9877 (master page 57, line 1, rune 6) the page image shows M, not D. The M/D pair in the claim is the adjacent M-D at… | Located only after K-COR-41 fixed the numbering, then settled from the page itself rather than from either transcription: the three D glyphs of that line agree with each other at 0.98 to 1.00, same-rune controls reach 0.98 to 1.00, and the disputed glyph scores 0.73 against them while having exact twins elsewhere on t… | `lane_279_dvm_rune.py` |
+| `K-COR-45` | The book carries two 5x5 grids, and their constants are digit reversals of each other: page 05.jpg's table of words and numbers has every line at 1033, and page 16's table of numbers has every line a… | This corrects what the corpus note and lane 276 assumed: the second grid is not another silent-page square, it is the table on the page that states the principles - SOME WISDOM, THE PRIMES ARE SACRED, THE TOTIENT FUNCTION IS SACRED, ALL THINGS SHOULD BE ENCRYPTED, KNOW THIS. Its cells are words (SHADOWS 341, AETHEREAL… | `lane_284_grids_mirror.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
@@ -304,6 +306,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-278-TRANSCRIPTION` | Do the master and the per-page lineage disagree on any rune at all? | pass | `` |
 | `EXP-279-DVM` | Is the rune at the disputed position D or M, judged from the page image? | pass | `` |
 | `EXP-280-BOOKKEYS` | Is the pad for the unsolved pages one of the book's own short objects: the AN END hash, or either 5x5 grid? | negative | `` |
+| `EXP-282-PAGECENSUS` | Which of the 73 pages are readable by a simple map of the rune alphabet, under exact page numbers? | pass | `` |
+| `EXP-283-REPEATS` | Do any pages carry repeated segments beyond what their own rune frequencies allow? | pass | `` |
+| `EXP-284-GRIDMIRROR` | Do the two 5x5 grids read as text, alone or through the digit reversal that ties 1033 to 3301? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

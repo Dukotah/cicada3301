@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **180** — bounded 49, established 71, open 19, superseded 37, unverified 4
+claims: **182** — bounded 49, established 72, open 20, superseded 37, unverified 4
 
-experiments: **74**
+experiments: **77**
 
 ## Frontier
 
@@ -230,6 +230,8 @@ Drifted:
   * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
 * **K-OPEN-13**: Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths
   * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
+* **K-OPEN-16**: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
+  * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
 * **K-UNK-01**: Whether an external pad exists at all
   * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
 * **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
@@ -796,6 +798,9 @@ Drifted:
 * **K-COR-44** [bounded]: The unsolved pages are not enciphered with a repeating key taken from the book's own short objects: not the AN END hash (128 hex digits, as values 0-15 or as 64 byte values mod 29), not the 25 cells of the 3301 grid, not its 11 distinct residues, not the 25 cells of the 1033 grid - at any rotation, either sign.
   * This is the in-book half of the pad question, run with the sweep validated in EXP-265-PLANTED-PRIME and EXP-268-PAYLOADROT, where a planted short key is recovered exactly. Every page stays at or below -4.62 while English is -2.74. Bounded, not absolute: a key of one of these objects that is consumed with skips, stretched to one value per word, or combined with a second layer is not excluded, and neither is the same object read in a different representation (base 60, the digit sums, or the grid's 13 values as positions rather than residues).
   * evidence: `analysis/lane_280_book_keys.py`*
+* **K-OPEN-16** [open]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
+  * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
+  * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*
 
 ### corpus
 
@@ -804,10 +809,13 @@ Drifted:
   * evidence: `analysis/lane_278_transcription_diff.py`*, `analysis/lane_277_master_gpos.py`*
 * **K-COR-42** [established]: The 256-entry code table's skewed first field is not an anomaly: it is exactly the base-60 shadow of 256 bytes. The payload itself has the same first-field counts, 60 / 58 / 65 / 56 / 17, which is what byte // 60 must give.
   * K-COR-23 tested those counts against a flat 51.2 per class and got chi-square 29.4, p about 6e-6, which made the table look non-arbitrary and kept K-AUD-06 alive. The right null for a base-60 rendering of 256 bytes is 60 / 60 / 60 / 60 / 16, and against it the observed counts give chi-square 0.81 on 4 df, p = 0.94. Confirmation from the other side: canon_256.bin's own byte // 60 counts are 60 / 58 / 65 / 56 / 17, identical to the printed table, and its byte % 60 uses 59 of 60 symbols with exactly f missing, matching what the table shows. So the code pages are the payload published in the book…
-  * evidence: `analysis/lane_275_escape_fingerprint.py`*, `analysis/lane_276_magic_square.py`*
+  * evidence: `analysis/lane_275_escape_fingerprint.py`*, `analysis/lane_276_magic_square.py`*, `analysis/lane_284_grids_mirror.py`*
 * **K-COR-43** [established]: There is no transcription error at the rune K-OPEN-06 flags: at per-page position 9877 (master page 57, line 1, rune 6) the page image shows M, not D. The M/D pair in the claim is the adjacent M-D at that point.
   * Located only after K-COR-41 fixed the numbering, then settled from the page itself rather than from either transcription: the three D glyphs of that line agree with each other at 0.98 to 1.00, same-rune controls reach 0.98 to 1.00, and the disputed glyph scores 0.73 against them while having exact twins elsewhere on the page (0.998). The master's reading stands, the per-page lineage has no error there, and the D-vs-M prior of 5.3:1 for D was therefore the wrong way round for the wrong reason - the glyph was never in doubt on the page.
   * evidence: `analysis/lane_279_dvm_rune.py`*
+* **K-COR-45** [established]: The book carries two 5x5 grids, and their constants are digit reversals of each other: page 05.jpg's table of words and numbers has every line at 1033, and page 16's table of numbers has every line at 3301, with 3301 reversed = 1033 and both constants prime.
+  * This corrects what the corpus note and lane 276 assumed: the second grid is not another silent-page square, it is the table on the page that states the principles - SOME WISDOM, THE PRIMES ARE SACRED, THE TOTIENT FUNCTION IS SACRED, ALL THINGS SHOULD BE ENCRYPTED, KNOW THIS. Its cells are words (SHADOWS 341, AETHEREAL 366, BUFFERS 199, VOID 130, CARNAL 320, OBSCURA 226, FORM 91, MOBIUS 245, ANALOG 18, MOURNFUL 320, CABAL 341) mixed with numbers, and the corpus says this value matrix is the same one that appears in the OOB data. Both grids are 180-degree symmetric. The pairing matters for the …
+  * evidence: `analysis/lane_284_grids_mirror.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1095,6 +1103,18 @@ Drifted:
   * method: Apply each object cyclically as a period-L key at all L rotations and both signs, decode the six unsolved files and score with the validated English rune-bigram table: the 128 hash hex digits as values 0-15, the same digits as 64 byte values mod 29, the 25 cells of the 3301 grid mod 29, its 11 distinct residues, and the 25 cells of the 1033 grid (analysis/lane_280_book_keys.py). Control: English enciphered with the hash key at rotation 37.
   * result: The control returns rotation 37 at -2.7406, identical to the planted text's own score. No page comes near: best scores -5.043 (p15-22), -4.993 (p23-26), -4.988 (p27-32), -5.032 (p33-39), -5.076 (p40-53), -4.619 (p54-55). The book's own short objects are not the pad, at any rotation and in either sign.
   * artifacts: `analysis/lane_280_book_keys.py`
+* **EXP-282-PAGECENSUS** [pass] Which of the 73 pages are readable by a simple map of the rune alphabet, under exact page numbers?
+  * method: For every master page take the best of identity, all 29 Caesar shifts, atbash, and atbash plus all 29 shifts (an affine map of the 29-rune alphabet onto itself, which is what the book's early pages use), scored with the English rune-bigram table (analysis/lane_282_page_census.py). The reference level is the parable page measured in this lane at -2.707 with no cipher at all.
+  * result: Twelve pages read: page 1 under plain atbash (A WARNING BELIEVE...), pages 4, 9, 10, 11, 12, 15 and 73 as cleartext (page 4 opens SOME WISDOM THE PRIMES ARE SACRED THE TOTIENT FUNCTION..., page 15 AN INSTRUCTION... WEST ANAL L THINGS, page 73 THE PARABLE...), and pages 5, 6, 7, 8 under atbash plus shift 3 (the parable of the master). The other 60 pages score no better than -4.29. Inside the first fifteen pages exactly two resist: page 13 (226 runes, best -4.69) and page 14 (93 runes, best -4.41).
+  * artifacts: `analysis/lane_282_page_census.py`
+* **EXP-283-REPEATS** [pass] Do any pages carry repeated segments beyond what their own rune frequencies allow?
+  * method: For every page find the longest repeated substring (>= 6 runes), its gap and its text, and compare with the longest repeat of 400 shuffles of the same page (fewer for long pages), same rune frequencies (analysis/lane_283_repeats.py).
+  * result: The cleartext pages repeat naturally and longest - page 5 has a 29-rune repeat (its grid repeats AETHEREAL and VOID), page 7 27, page 10 22, page 11 20, page 9 16. The two pages that resist every affine map also carry long internal repeats: page 13 has 9 runes at gap 104, and page 14 has 10 runes at gap 65, both far beyond the largest repeat any shuffle of the same page produces (0 for every simulated page). Page 14's repeat begins at rune 2, so it covers the page opening.
+  * artifacts: `analysis/lane_283_repeats.py`
+* **EXP-284-GRIDMIRROR** [negative] Do the two 5x5 grids read as text, alone or through the digit reversal that ties 1033 to 3301?
+  * method: Verify both grids' arithmetic, then read each grid in three traversals with values as printed and with every value's digits reversed, taken mod 29 and as quotient/remainder mod 29, scored with the English rune-bigram table (analysis/lane_284_grids_mirror.py).
+  * result: Both grids are exact: page 5's ten lines sum to 1033 and page 16's to 3301. The mirror is real (3301 reversed is 1033 and both are prime) but it does not carry the grids into each other: no cell value of one appears in the other after digit reversal. No reading is English: page 5's best is -4.42 and page 16's best with reversal is -4.26, against -2.707 for the book's own cleartext page 73.
+  * artifacts: `analysis/lane_284_grids_mirror.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
