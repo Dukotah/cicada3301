@@ -7058,3 +7058,58 @@ reading that 53 cells were printed naud: they are printed isa, and my normalisat
 **Reopen trigger.**  Any future pixel-based reading must carry a width or aspect feature; a classifier built on
 aspect-normalised bitmaps alone will misread tall isa as naud at ~34 % and that error rate is invisible in the
 aggregate score, exactly as lane 165's 98.6 % looked healthy.
+
+## Lane 169 -- the whole corpus read against the paper: 57 pages, 12 458 cells, 99.77 % agreement
+
+Lane 168 left a reader at 1.00000 leave-one-page-out accuracy.  This runs it over every page of the book and asks the
+only question that matters for every downstream attack: **does the corpus survive contact with the paper?**
+
+**Coverage.**  All **57** corpus pages (13 136 runes) were read.  Two image-mapping defects had to be fixed first, and
+both were mine, not the book's: the image bundle carries an extra image at position 50 (so corpus page i >= 50 lives at
+`p<i+1>.jpg`), and the last two pages are separate named files -- `p56.jpg` in the bundle is a **14-byte stub** and
+`p57.jpg` is absent.  `an_end` and `parable` were fetched (389 813 / 318 076 bytes) and read.
+
+**Result.**
+
+| status | pages | meaning |
+|---|---|---|
+| `exact` | **39** | every cell on the page classified as the transcribed rune |
+| `line-skipped` | **10** | read, but at least one line's cell count differs from the transcription, so that line is skipped; **every compared cell on the page agrees** |
+| `differs` | **8** | at least one cell disagrees |
+| `ERROR` | **0** | -- |
+
+**12 458 cells compared, 12 429 agree = 0.99767.**  29 cells disagree, and they are not 29 independent findings:
+
+* **21 of them are one line** -- page 6, line 8, at margins 29-335.  A margin of 335 bits means the paper shows one
+  rune and my sequence is offset by one cell; the artefact deletion rule removed the wrong cell on that line.  That is
+  an alignment failure, and it is the same over-count mechanism lane 164 measured.
+* **8 are isolated**, and they share a signature:
+
+| page | line | read | transcribed | margin | width |
+|---|---|---|---|---|---|
+| 0 | 0 | ᚱ | ᛋ | 17 | 14 px |
+| 3 | 0 | ᚣ | ᛚ | 21 | 27 px |
+| 3 | 6 | ᚣ | ᛈ | 43 | 28 px |
+| 15 | 1 | ᚣ | ᛚ | 41 | 28 px |
+| 23 | 0 | ᚣ | ᚢ | 45 | 28 px |
+| 53 | 0 | ᚳ | ᚪ | 55 | 33 px |
+| 55 | 0 | ᚣ | ᚫ | 21 | 27 px |
+| 56 | 0 | ᚣ | ᛈ | 23 | 27 px |
+
+Six of the eight sit at the **first cell of a line**, and six are **27-28 px wide** against a body-cell median of 13-20.
+So the reader's remaining blind spot is the same kind as lane 168's: the template bank is built from body-size cells,
+and line-initial enlarged glyphs do not match it.  That is a named instrument limitation, not evidence that the
+transcription is wrong -- and it is the third time in this stretch that an apparent corpus defect turned out to be a
+feature I had dropped from the feature vector.
+
+**What this settles.**  The corpus that every sweep in this repo consumes is confirmed against the printed page at
+**99.77 % of 12 458 cell positions**, with the residue explained mechanically (one misaligned line, six line-initial
+enlarged glyphs, one narrow cell, one 33-px cell).  No page shows a pattern of disagreement, so there is no evidence of
+a systematically misread page, a wrong page order inside a segment, or a rune class the transcription omits.  Attacks
+that assume the corpus is faithful may assume it; the assumption is now a measurement.
+
+**What it does not settle.**  Nothing here deciphers anything, and it does not touch the four additive constructions or
+the key space.  It removes one failure mode -- "the sweeps might be running against a wrong text" -- from the list.
+
+**Reopen trigger.**  A page with three or more *isolated* disagreements, or any disagreement at a margin above ~120
+outside a known misaligned line, would mean a genuine transcription difference rather than an instrument artefact.
