@@ -1,0 +1,112 @@
+{
+ "image": "58.jpg",
+ "bands_found": 12,
+ "band_rune_counts": [
+  20,
+  22,
+  25,
+  22,
+  21,
+  21,
+  21,
+  22,
+  23,
+  21,
+  21,
+  22
+ ],
+ "expected": [
+  22,
+  22,
+  26,
+  24,
+  21,
+  23,
+  21,
+  22,
+  24,
+  21,
+  23,
+  24
+ ],
+ "text_bands": 12,
+ "glyphs": 261,
+ "line1_segments": 20,
+ "note": "line 1 segment count differs from the transcription",
+ "target": {
+  "line": 1,
+  "pos": 6,
+  "master_reads": "ᛗ",
+  "next_rune_master": "ᛞ",
+  "most_similar": [
+   {
+    "pos": 6,
+    "rune": "ᛗ",
+    "sim": 1.0000001192092896
+   },
+   {
+    "pos": 10,
+    "rune": "ᛒ",
+    "sim": 0.9795469045639038
+   },
+   {
+    "pos": 12,
+    "rune": "ᛄ",
+    "sim": 0.9795469045639038
+   },
+   {
+    "pos": 5,
+    "rune": "ᚣ",
+    "sim": 0.7299284934997559
+   },
+   {
+    "pos": 8,
+    "rune": "ᚣ",
+    "sim": 0.46017733216285706
+   },
+   {
+    "pos": 3,
+    "rune": "ᚪ",
+    "sim": 0.4457339644432068
+   },
+   {
+    "pos": 4,
+    "rune": "ᛋ",
+    "sim": 0.39634469151496887
+   },
+   {
+    "pos": 7,
+    "rune": "ᛞ",
+    "sim": 0.39634469151496887
+   }
+  ],
+  "similarity_to_M_positions": [
+   {
+    "pos": 6,
+    "rune": "ᛗ",
+    "sim": 1.0000001192092896
+   }
+  ],
+  "similarity_to_D_positions": [
+   {
+    "pos": 7,
+    "rune": "ᛞ",
+    "sim": 0.39634469151496887
+   },
+   {
+    "pos": 11,
+    "rune": "ᛞ",
+    "sim": -0.28396013379096985
+   },
+   {
+    "pos": 13,
+    "rune": "ᛞ",
+    "sim": 0.3555103540420532
+   }
+  ],
+  "sim_to_pos7": 0.39634469151496887,
+  "mean_sim_M": 1.0,
+  "mean_sim_D": 0.156,
+  "mean_pairwise_sim_among_D": 0.0408
+ }
+}

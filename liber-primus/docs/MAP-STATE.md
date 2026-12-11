@@ -4,19 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **176** — bounded 48, established 68, open 20, superseded 36, unverified 4
+claims: **179** — bounded 48, established 71, open 19, superseded 37, unverified 4
 
-experiments: **69**
+experiments: **73**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 28 | not admissible as established |
+| claims without evidence | 26 | not admissible as established |
 | evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
@@ -157,6 +157,8 @@ Drifted:
   * audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
+* **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
+  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position · [promoted open -> superseded 2026-12-12] Resolved: the position is per-page 9877 = master page 57 line 1 rune 6, and the page image shows M there, so no transcription error exists at it (K-COR-43, EXP-279-DVM). The claim is superseded rather than established because it asserted an error that the evidence refutes.
 * **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
 * **K-OPEN-14** — bounded negative: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
@@ -214,8 +216,6 @@ Drifted:
   * R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus
 * **K-OPEN-04**: The unconsumed part of the PHP/PRNG key space
   * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
-* **K-OPEN-06**: A transcription error at gpos 9877
-  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
 * **K-OPEN-07**: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
   * purpose never established; not covered by any negative we hold · pointer/value schemes against those two tables
 * **K-OPEN-08**: A second layer (two-layer construction)
@@ -258,7 +258,7 @@ Drifted:
   * evidence: `analysis/lane_235.json`*, `analysis/lane_232.json`*
 * **K-COR-30** [established]: No in-tree transcription of the Liber Primus merged doubled glyphs against another: the three sources are identical at every doublet position (89 doublets in 13 135 pairs, Jaccard 1.000, zero discordant positions), so the deficit is not the signature of one careless reading
   * This is a provenance result rather than a cipher result, and it is worth recording because it removes the cheapest escape hatch from K-OPEN-14. Canon (data/krisyotam_runes.txt) and relikd (data/sources/relikd_p*.txt) both hold exactly 13 136 runes and 89 doublets and differ only in their delimiter alphabet, so they are one lineage; scream314 (data/scream314_lp.md) yields 15 934 runes because it also carries material the corpus drops, and inside the 13 118 aligned rune pairs it too has all 89 doublets and none of its own. The alignment, not the totals, is the evidence: difflib matched blocks w…
-  * evidence: `analysis/lane_242_243.json`*
+  * evidence: `analysis/lane_242_243.json`*, `analysis/lane_278_transcription_diff.py`*
 * **K-COR-31** [established]: The printed pages themselves almost never show two identical runes side by side: 10 such pairs in 1 236 runes over six pages (0.81 %), against the 3.45 % a random rune stream carries and against 0.32 % in the transcription of the same pages -- so the doublet deficit is in the book, not in the transcription
   * Measured without OCR: segment each printed line into glyph components, compare every pair of neighbours by normalised bitmap correlation, and require the pair to sit on one baseline with a letter-sized gap. The same comparison on non-adjacent pairs of the same pages finds 73-108 same-rune pairs per page, i.e. 3.4 % of all pairs, which is exactly the 1/29 a rune stream carries -- the detector therefore does see identical runes when they exist, and it does not see them where the deficit is. This settles the branch of K-OPEN-14 that a transcriber merging doubled glyphs would explain: such a merg…
   * evidence: `analysis/lane_249b_pairs_null.py`*, `analysis/lane_249c_control.py`*
@@ -407,7 +407,7 @@ Drifted:
   * evidence: `analysis/audit_unverified.json`*
 * **K-COR-23** [superseded]: The 256-entry code table is confirmed verbatim, and its first field is not uniform: 0 appears 60 times, 1 58, 2 65, 3 56, and 4 only 17
   * 32 rows x 8 columns = 256 entries, 161 distinct, in the relikd transcription. The second symbol comes from a 60-value class, 0-9 A-Z a-x, of which 59 occur: f is absent throughout, so the earlier note that said 'a-w without f' had the range wrong in one direction and right in the other. The first field is the new part: counts 60/58/65/56/17 against 51.2 each is chi-square 29.4 on 4 df, p about 6e-6, driven entirely by the digit 4 being used at a third of the expected rate. Since 4 x 64 = 256, a four-group reading with 4 as an overflow marker is tempting but the group totals 60/58/65/56 do not…
-  * evidence: `analysis/audit_unverified.json`*, `analysis/lane_231b.json`*
+  * evidence: `analysis/audit_unverified.json`*, `analysis/lane_231b.json`*, `analysis/lane_276_magic_square.py`*
 * **K-COR-24** [established]: The two transcriptions coincide rune for rune, so the '+232 tail' discrepancy no longer exists and K-COR-08's page-range caveat is superseded by the stronger statement
   * krisyotam 13 136 runes and relikd 13 136 runes, delta +0, streams identical, with the relikd chunks ordered by numeric first page (p0-2, p3-7, p8-14, p15-22, p23-26, p27-32, p33-39, p40-53, p54-55, p56, p57). K-COR-09 described a +232 difference; it is zero at the current files, so that record described an older state and its number should not be quoted. The only remaining freedom is separator placement, which is K-COR-13
   * evidence: `analysis/audit_pass2.json`*
@@ -600,10 +600,12 @@ Drifted:
   * upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² · GPU sweep of the L4 queue
 * **K-OPEN-05** [superseded]: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
-* **K-OPEN-06** [open]: A transcription error at gpos 9877
-  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position
+* **K-OPEN-06** [superseded]: A transcription error at gpos 9877
+  * flagged for oracle (D vs M, prior 5.3:1 for D) · re-read the master image at that position · [promoted open -> superseded 2026-12-12] Resolved: the position is per-page 9877 = master page 57 line 1 rune 6, and the page image shows M there, so no transcription error exists at it (K-COR-43, EXP-279-DVM). The claim is superseded rather than established because it asserted an error that the evidence refutes.
+  * evidence: `analysis/lane_279_dvm_rune.py`*
 * **K-OPEN-07** [open]: The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104)
   * purpose never established; not covered by any negative we hold · pointer/value schemes against those two tables
+  * evidence: `analysis/lane_276_magic_square.py`*
 * **K-OPEN-08** [open]: A second layer (two-layer construction)
   * upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone · implement C13
 * **K-OPEN-09** [open]: Recovering the solved pages' skip structure
@@ -789,6 +791,18 @@ Drifted:
 * **K-COR-40** [established]: No unsolved LP2 page uses an F-escape construction: the ciphertext rune frequencies are flat, with F at 3.55 % of 9354 runes against 3.44 % for the other runes, where any escape construction would put F at about 5.9 %.
   * This is the one test of the AN END family that needs no key and no start position, because the escape writes the plaintext rune through unchanged and therefore shows up in the unigram distribution alone. The positive control is the AN END page itself, 5 F in 85 runes = 5.88 %, exactly the predicted 5.9 %. The unsolved corpus shows 332 F where 548 are predicted. Consequence: the escape branch is not in play on those pages, so the negatives of EXP-264-PRIMESTREAM-LP2 and EXP-274-ESCAPE-SWEEP do not need to be re-run for escape variants of other streams, and any future port of the totient cipher…
   * evidence: `analysis/lane_275_escape_fingerprint.py`*
+
+### corpus
+
+* **K-COR-41** [established]: The per-page transcription is the master from rune 2798 onward, rune for rune: the two in-tree lineages are identical over all 13136 shared runes, and the per-page file labels are offset by exactly 16 pages (2797 runes).
+  * Verified by a full longest-common-subsequence diff, which returns one block and zero substitutions, and by summing the master's per-page rune counts against every per-page file: 9 of 9 exact. Master pages 1-15 hold 2797 runes, so relikd_p0-2 is master pages 16-18, relikd_p40-53 is pages 56-69 (3008 runes both sides), and relikd_p56_an_end, the AN END page, is master page 72, the page whose 85 runes K-COR-34 and K-COR-38 decode. Any future position must say which numbering it uses; the two differ by 2797 runes.
+  * evidence: `analysis/lane_278_transcription_diff.py`*, `analysis/lane_277_master_gpos.py`*
+* **K-COR-42** [established]: The 256-entry code table's skewed first field is not an anomaly: it is exactly the base-60 shadow of 256 bytes. The payload itself has the same first-field counts, 60 / 58 / 65 / 56 / 17, which is what byte // 60 must give.
+  * K-COR-23 tested those counts against a flat 51.2 per class and got chi-square 29.4, p about 6e-6, which made the table look non-arbitrary and kept K-AUD-06 alive. The right null for a base-60 rendering of 256 bytes is 60 / 60 / 60 / 60 / 16, and against it the observed counts give chi-square 0.81 on 4 df, p = 0.94. Confirmation from the other side: canon_256.bin's own byte // 60 counts are 60 / 58 / 65 / 56 / 17, identical to the printed table, and its byte % 60 uses 59 of 60 symbols with exactly f missing, matching what the table shows. So the code pages are the payload published in the book…
+  * evidence: `analysis/lane_275_escape_fingerprint.py`*, `analysis/lane_276_magic_square.py`*
+* **K-COR-43** [established]: There is no transcription error at the rune K-OPEN-06 flags: at per-page position 9877 (master page 57, line 1, rune 6) the page image shows M, not D. The M/D pair in the claim is the adjacent M-D at that point.
+  * Located only after K-COR-41 fixed the numbering, then settled from the page itself rather than from either transcription: the three D glyphs of that line agree with each other at 0.98 to 1.00, same-rune controls reach 0.98 to 1.00, and the disputed glyph scores 0.73 against them while having exact twins elsewhere on the page (0.998). The master's reading stands, the per-page lineage has no error there, and the D-vs-M prior of 5.3:1 for D was therefore the wrong way round for the wrong reason - the glyph was never in doubt on the page.
+  * evidence: `analysis/lane_279_dvm_rune.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1056,6 +1070,22 @@ Drifted:
   * method: Under the escape rule a plaintext F is written literally, so the ciphertext gains an extra F on top of the 1/29 that every rune gets by chance: P(c=F) = P(p=F) + P(p!=F)/29, about 5.9 % for English, against about 3.4 % for every other rune. Count the rune histogram of each unsolved file and of the corpus, and test the F count against 1/29 and against the escape model with an exact binomial tail (analysis/lane_275_escape_fingerprint.py).
   * result: The unsolved corpus holds 9354 runes with 332 F (3.55 %) while the other runes average 3.44 %: no elevation. The escape model predicts 548 F, so the observed count is far below it (p ~ 1 against the model, p = 0.30 against the flat 1/29). The control behaves as the model says: the AN END page, which does carry the rule, has 5 F in 85 runes, i.e. 5.88 % against the predicted 5.9 %. So no unsolved page uses an F-escape construction, whatever its stream.
   * artifacts: `analysis/lane_275_escape_fingerprint.py`
+* **EXP-276-MAGICSQUARE** [negative] Can the page-16 magic square be read as text?
+  * method: Parse both 5x5 blocks the corpus markdown carries, verify their arithmetic, then read each grid five ways through five traversals: value mod 29, digit sum mod 29, quotient/remainder mod 29, and the table's own base-60 notation, scoring every rune sequence with the English bigram table (analysis/lane_276_magic_square.py).
+  * result: Both grids are real: the 3301 square has all ten lines at 3301, and the corpus also carries a second 5x5 whose ten lines are all 1033, which the map did not record. No reading is English: the best of all forty readings is -4.42 (the 1033 grid transposed mod 29) and the 3301 grid's best is -5.09, against -2.74 for the planted English control. The mod-29 readings merely mirror the grids' own symmetry.
+  * artifacts: `analysis/lane_276_magic_square.py`
+* **EXP-277-MASTER-GPOS** [pass] What does a global rune position mean in this tree, and what sits at gpos 9877?
+  * method: Parse data/sources/rtkd_master.txt by its own delimiters (page %, line /, word -, clause ., paragraph &, segment $, chapter §) into pages and number every rune, then read the master and the per-page lineage at the disputed position (analysis/lane_277_master_gpos.py).
+  * result: The master is 73 pages and 15933 runes, and page 66 is correctly empty (the silent page). Under the master's own numbering gpos 9877 is page 45, rune 50 of that page, and it is ᚷ with ᛞ (D) at 9876 - not a D/M position. Under the per-page lineage's numbering gpos 9877 is ᛗ (M) with ᛞ immediately after it at 9878, which is exactly the D/M pair K-OPEN-06 describes. The claim's position is therefore in the per-page numbering, not the master's.
+  * artifacts: `analysis/lane_277_master_gpos.py`
+* **EXP-278-TRANSCRIPTION** [pass] Do the master and the per-page lineage disagree on any rune at all?
+  * method: Concatenate the per-page files in printed order, align the full 15933-rune master against the 13136-rune per-page stream with a longest-common-subsequence diff, and test the page mapping by summing the master's per-page rune counts against each file (analysis/lane_278_transcription_diff.py).
+  * result: One diff block and zero substitutions: the per-page stream is the master from rune 2798 onward, 13136 of 13136 runes identical in order. The master's first 2797 runes are pages 1-15, so the per-page file labels are offset by exactly 16 pages, and all 9 page ranges match the master's rune sums exactly. The two in-tree lineages never disagree on a rune.
+  * artifacts: `analysis/lane_278_transcription_diff.py`
+* **EXP-279-DVM** [pass] Is the rune at the disputed position D or M, judged from the page image?
+  * method: Page 57 has 12 lines with known rune counts; segment line 1 of its image (58.jpg) into glyphs, note that segments 1 and 17 are merged pairs, and compare normalised bitmaps: the disputed glyph against the three ᛞ glyphs of the same line, those three against each other, and two same-rune controls (ᚣ, ᛋ) as the level that identical runes reach (analysis/lane_279_dvm_rune.py).
+  * result: The three ᛞ glyphs agree with each other at 0.98, 0.98 and 1.00, and the controls ᚣ/ᚣ and ᛋ/ᛋ reach 1.00 and 0.982, so identical runes score at least 0.98. The disputed glyph scores 0.730, 0.744 and 0.744 against the three ᛞ, i.e. far below that band, and it has many exact twins elsewhere on the page (0.998, 0.998, 0.99, 0.99, 0.982). It is not a D. The master's M stands and there is no transcription error at that position.
+  * artifacts: `analysis/lane_279_dvm_rune.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
