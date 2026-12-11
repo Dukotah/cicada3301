@@ -4282,3 +4282,84 @@ template changes. The 2025 community claim "all pages carry outguess" is the sam
 without a control. What this does not cover: an outguess payload embedded *with* one of the 16
 passphrases tried so far -- but a payload would have to survive the same extraction that returns
 identical bytes for three different pages, which it cannot.
+
+## Lane 95 (2026-12-11) -- the sweep scorer is blind at book scale, and every sweep negative is conditional
+
+This is a defect in the instrument that produced the nulls, found by asking a gate question that the
+gates never asked: *how far can the true path drift away from "one key symbol per ciphertext symbol"*?
+
+### The measurement
+A `keyskip` plant at the corpus length (n = 12 956, English plaintext, `english_plain`), scored by the
+scorer every sweep uses (`score_batch_v2` / `score_gpu_v2`, S = 16):
+
+| suppression planted | refusals | key drift | score from the S=16 scorer | verdict |
+|---|---|---|---|---|
+| 0.000 | 0 | 0 | **−2.5027** | recovered (plaintext bigram mean −2.5028) |
+| 0.018 | 10 | 10 | **−2.5056** | recovered |
+| 0.100 | 49 | 49 | −4.3362 | blind |
+| **0.813 (= the corpus' own s\*)** | **351** | **351** | **−4.9725** | **blind** |
+
+The window `S` is the *accumulated* offset, not a per-position one, so 49 refusals anywhere in the book
+already exhaust it. The corpus' own doublet statistics require 2·(447 − 86) = 722 key symbols of drift
+under the resample rule, or 351 refusals -- 22 times the window. **A true key would have scored at null
+level, and 3.5 × 10^13 candidates were screened with this scorer.**
+
+Why the gates passed anyway: `lane_gpu_v2._plants` builds plants at **n = 240**, where the same
+parameters give 7-14 key symbols of drift, comfortably inside 16. A gate whose plant cannot drift is not
+a gate on drift.
+
+### The two models the corpus cannot tell apart -- and only one is visible
+Same plaintext, same key, same s, n = 12 956, two ways to suppress a doublet:
+
+| model | how | doublet rate | key drift | S=16 score |
+|---|---|---|---|---|
+| **resample** (`skipdecode`, `enc_book`, the project's plants) | refuse the attempt, consume the key symbol again | 90 (0.00695) | 351 | **−4.9725** |
+| **rewrite** (R12-D1 "soft anti-repeat rewrite") | drop the *plaintext* letter instead | 87 (0.00672) | 0 | **−2.5418** |
+
+The corpus is 86/12 956 = 0.00664. **Both models sit on the corpus rate and are indistinguishable by it**
+-- which is precisely upstream's withdrawn mechanism argument -- but the sweep scorer sees one and is
+blind to the other. So every sweep null in the ledger reads:
+
+> "no candidate key in this space produces English **under the no-drift variant**",
+
+and not the stronger claim it has been quoted as.
+
+### The repair, and it is available
+`lane_drift_dp.py` makes the **cursor** (the key index actually consumed) the state instead of the
+offset, with a refusal legal only where the refused attempts really reproduce the previous ciphertext:
+
+    C[i] - K[j+r] + K[j+t] == C[i-1]   for all t < r
+
+which bounds r by a run of equal key values, so R = 4 is effectively exact. Measured:
+
+| test | result |
+|---|---|
+| n = 2 000, drift 44, true key | **−2.4988** (plaintext −2.4877); three wrong keys −4.7672 / −4.7567 / −4.7809 |
+| n = 12 956, drift 359, true key | **−2.5184** (plaintext −2.5028) |
+| n = 12 956, S = 16 scorer, same key | −4.9725 |
+
+So the truth is recoverable at book scale once the cursor is the state; the instrument was the only
+obstacle. `round19/I1/driftbeam.py` is the same repair in beam form and already exists in the tree, which
+means the project *knew* about drift and did not carry it into the sweeps.
+
+### Consequence for the ledger, stated exactly
+* Not affected: everything construction-free (IoC, lag spectrum, F share, T7, lane 80's suppression
+  variation) and everything that does not rely on decoding candidate keys.
+* Void under the resample variant: the sweep nulls (lanes 78, 86, 91, 92, 93) and the re-adjudications
+  that used the same scorer (lane 90's 115 flags, lane 91's 23.3 M). The bars themselves remain correct
+  *as nulls* -- the null is measured on random keys with the same scorer -- but the test has **zero power
+  against the alternative** it is meant to detect. That is the failure mode the fourth audit named twice
+  (lanes 41 and 54) and this is its book-scale instance.
+* Still valid: the rewrite-variant statement, which is what "no candidate in 3.5 × 10^13" now means.
+
+### Lane 96 -- the two flagged candidates, re-scored by the powered instrument
+
+| candidate | S=16 score (swept with) | drift-aware score |
+|---|---|---|
+| seed 23498553 (the one flag of the 32.2 M run, z +6.05) | −3.6642 | **−4.7573** |
+| seed 674628 (the earlier best, z +5.96) | −3.6714 | **−4.7489** |
+
+Wrong-key band for the drift-aware scorer at this length: −4.7551 / −4.7505 / −4.7548, mean −4.7535;
+the true key sits at −2.5184, i.e. 2.24 nats/rune away. Both candidates land **inside the wrong-key
+band, within 0.005 of its mean**. So the flag is dead under an instrument that has power against the
+variant the flag could have come from -- which is a stronger statement than the S=16 null it came with.
