@@ -58,6 +58,8 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-COR-15 | Correct corpus, after fixing the alphabet | **13 136 runes, 12 956 enciphered, 2 945 tokens, mean 4.460 runes/word, 2.99 % single-rune** | `analysis/lane_205_corpus_segmentation.py` | **superseded by K-COR-22** — the rune counts hold, but 2 945 / 4.460 does not reproduce under any of four segmentations; rule A gives 2 777 / 4.665, and the K-STAT-11 figure of 3 066 is a third, mutually inconsistent value |
 | K-COR-16 | Doublet count | **86** of 12 955 adjacent pairs = 0.664 % — the community's number. Our earlier 89 came from positional counting over a stream missing `ᚣ`, so K-COR-10 and K-AUD-01 close in the community's favour | `analysis/lane_205_corpus_segmentation.py` | settled |
 | K-COR-17 | Token lengths against English **registers**, not just the KJV | rune lengths per word: KJV 3.794, Mabinogion 3.845, Emerson 4.094, LP2 (breaks joined) 4.460, the known-plaintext PARABLE 4.750. Length is therefore not evidence of a non-English plaintext; what stays open is which register the nulls should use | `analysis/lane_210_register.py`, `analysis/lane_208_consensus_tokenisation.py` | settled |
+| K-COR-25 | **The word markers are in the source, and the reconstruction matches them** | `data/krisyotam_runes.txt` uses `-` for a word break (**2 764**) and `%` for a slot (56); tokens read straight off the markers give **2 768 tokens / 4.681 runes / 3.107 % single-rune**, within 0.32 % of the rule-A reconstruction (2 777 / 4.665 / 3.205 %). So every word-level claim rests on a reconstruction that is now checked against measurement rather than assumed. Separator inventory: `-` 2 764, `/` 604, `.` 183, `&` 18, `$` 9, `7` 1 — the last four are still unidentified | `analysis/lane_227b_word_tokens.py` | settled |
+| K-STAT-27 | **The doublet deficit is global, measured on separator-aware data** | 22 of 2 716 word-break pairs (0.81 %) and 64 of 10 239 word-internal pairs (0.63 %) repeat, against 3.45 % for an independent stream; the break relaxation is not significant (22 observed against 18.0 expected under the global rate, z = +1.06). This re-derives K-STAT-13 on the stream that keeps the `-` markers, which the earlier census did not | `analysis/lane_227_positions.json` | settled |
 
 ## 2. Statistics of the ciphertext
 
@@ -123,6 +125,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 
 | K-EX-19 | **Any statistic computed on pointwise alignment, once the skip rule is real** | Their measurement: a tableau/transition-table statistic reads z 34-42 on a planted stream and falls to **z 1.2** with the 81 % skip rule applied. So power, not the key space, is what the rule destroys — and the same argument runs backwards on our side: negatives from decoders that assume pointwise `c = p + k` (plain and drift screens) do not bound the key space while the skip rule is unmodelled. Only skip-aware instruments (keyskip, V-DELETE) carry information, and their silence is consistent with a wrong key *or* a wrong model | `data/sources/EXTERNAL-pnotisdev-2026-12-11.md` | bounded |
 | K-EX-20 | Arithmetic and hash keystreams **with** the skip mechanism | The first two families closed with 1:1 alignment (K-EX-13/15) were unsound in principle once K-EX-19 landed. A planted control fixes the scale: the *same* ciphertext made with a hash stream and the 0.807 filter reads **−6.69/−6.88** under the rigid decoder and **−3.995** under the skip-aware beam — exact recovery — with a foreign stream at −7.37. Re-decoded with that beam: 16 arithmetic generators × 2 signs give best **−7.124** against a null max of −7.165; 1 065 hash decodes give best **−7.080** against an *expected* noise maximum of −7.063. Both at chance. Bound: the hash patch covers chain expansion, sign −1, first 900 runes — counter/digest29 at full length and sign +1 are still only covered by the unsound rigid nulls | `analysis/lane_226_skip_strict.py`, `analysis/lane_226_hash.json` | bounded |
+| K-EX-22 | **The block-linear (Hill) class, and the page-16 square as its key** | the first class excluded **without running a decoder**. For a fixed 5×5 matrix over Z29 on non-overlapping blocks, every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key: encrypting KJV-in-runes (12 956 runes) with 200 random invertible matrices gives **445.5 ± 28.2** doublets (min 367) against the measured **86**, z = −12.8. The direct decode agrees: the square mod 29 (det 10, invertible) scores **−7.4718** at its best orientation against a random-key null of −7.4955 ± 0.0159 whose max is −7.4590, i.e. an ordinary key. Bound: `c = M·p` with one fixed matrix over the whole block; a per-page key, or a keyed *permutation* of the alphabet, is not covered | `analysis/lane_228b_hill_doublets.py`, `analysis/lane_228_hill_square.py` | bounded |
 | K-EX-17 | The chain / differential class | if c_i = c_i−1 + p_i then the first difference *is* the plaintext. Its monogram reads IoC × 29 = **1.0266** against the ~1.7 a language needs, its quadgram score is −7.463 (noise), and the second difference is flatter still (1.0026). The model also fixes the doublet rate to the plaintext frequency of rune F, demanding **0.0067 against 0.022** for English (~12σ). Both signs, both orders | `analysis/lane_222_chain.py` | bounded |
 | K-EX-18 | **Any keystream independent of the plaintext, as the block's direct keystream** | for c = p + k with *any* plaintext, P(c_i = c_i+1) is exactly 1/29; the book gives 1/150. So glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families are excluded **by mechanism, not by search**, and no choice of seed inside them can move the doublet rate (K-STAT-20). Two escapes and they are not equivalent: (a) an output step that depends on the plaintext and consumes the stream, which desynchronises a fixed-seed scan after ≈ 29 runes — the mean of the geometric(1/29) waiting time to the first collision — so a straight scan can never show more than a few dozen correct runes, and its silence is *explained* rather than unlucky; (b) a mechanism where the ciphertext depends on its own previous symbol. Additive sweeps stay meaningful only if the filter turns out not to consume | `analysis/lane_219_doublets.py`, `analysis/lane_219.json` | bounded |
 
@@ -136,7 +139,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-OPEN-04 | The unconsumed part of the PHP/PRNG key space | upstream: R28-L4's 25 cells were **never run**; PHP tier coverage ≈ 0.06 % of 2³² | GPU sweep of the L4 queue | open |
 | K-OPEN-05 | T7 — clustering of long inter-doublet gaps | r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation | ordering-sensitive statistic with a smooth-heterogeneity plant | **reopened as K-OPEN-14** — superseded by K-STAT-18, which K-STAT-22 in turn withdraws |
 | K-OPEN-06 | A transcription error at gpos 9877 | flagged for oracle (D vs M, prior 5.3:1 for D) | re-read the master image at that position | open |
-| K-OPEN-07 | The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104) | purpose never established; not covered by any negative we hold | pointer/value schemes against those two tables | open, low prior |
+| K-OPEN-07 | The silent pages: 5 × 5 magic square on page 16 (rows/cols/diagonals = 3301), code pages (page 66: 256 two-digit codes, page 67: 104) | purpose never established. **The square is now measured** (K-STR-12) and its one cryptographic reading is dead: as a Hill key it decodes to noise and the class it belongs to is excluded by the doublet census (K-EX-22). What survives is the non-linear reading — the 25 numbers as a code, a pointer table or an instruction — and the two code pages | pointer/value schemes against those two tables | open, low prior (narrowed) |
 | K-OPEN-08 | A second layer (two-layer construction) | upstream R48 keeps `V-TWOLAYER` (C13) explicitly undone | implement C13 | open |
 | K-OPEN-09 | Recovering the solved pages' skip structure | they are the only place where plaintext and ciphertext are both known with their skips, i.e. the best direct test of the anti-repeat filter; they are absent from the transcriptions and must be transcribed from the page masters (lane 185's segmentation machinery exists) | named route, not attempted | open |
 | K-OPEN-10 | A global alignment search for the deletion class (upstream C11) | the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU | lane 204 numbers + upstream R48 | open, costed |
@@ -205,7 +208,7 @@ it names does not exist in this repository.
 | K-AUD-03 | "the big-book running key method gets dumber as the book grows" | **true, but it is not an exclusion** | the maximum of wrong-key scores rises with the number of offsets, which is why bars must grow with the corpus. The running-key class is closed by mechanism instead (K-EX-12, ≥ 23σ) |
 | K-AUD-04 | "the 0.66 % doublet rate must be designed to suppress repeats" | **confirmed, with two corrections** | rate 0.667 % (K-STAT-24), homogeneous across word lengths (K-STAT-25), agnostic to position and symbol (K-STAT-23). The suppression is **global, not word-internal** (K-STAT-05 → K-STAT-13), and the transcription-merge alternative gets no support (K-EXT-08) |
 | K-AUD-05 | "AI/ML will crack it" | **withdrawn as unfalsifiable** | it predicts nothing that could fail, and what it assumes is absent: an ML search needs structure to optimise, and the OTP bound (K-EX-01) with flat monogram and flat bigrams (K-STAT-15, K-STAT-23) leaves none at first or second order |
-| K-AUD-06 | "the magic square / code pages are decorative" | **split verdict** | the code table is not obviously arbitrary — its first field reads 60/58/65/56/**17**, χ² 29.4 on 4 df, p ≈ 6 × 10⁻⁶ (K-COR-23); the 5 × 5 square is still unmeasured by us. Both stay under K-OPEN-07 |
+| K-AUD-06 | "the magic square / code pages are decorative" | **split verdict, and the square is no longer unmeasured** | the code table is not obviously arbitrary — its first field reads 60/58/65/56/**17**, χ² 29.4 on 4 df, p ≈ 6 × 10⁻⁶ (K-COR-23). The 5 × 5 square is now verified as printed (K-STR-12) and its Hill reading is excluded at every key (K-EX-22), which leaves "decorative or non-cryptographic" as the surviving reading without proving it. Both stay under K-OPEN-07 |
 | K-AUD-07 | "`SOLVED-PAGES.json` records each solved page's plaintext *and* its method" | **premise fails twice** | the file exists in neither `data/` nor `analysis/`, and the transcriptions contain no solved page at all (K-COR-11). The pairing is done from the annotated corpus, which is what `tests/validate.py` does when it re-derives the five known solves |
 
 ## 10. Unknowns that gate everything else
@@ -216,3 +219,41 @@ it names does not exist in this repository.
 | K-UNK-02 | The exact construction (additive vs deletion vs silent vs two-layer) | it decides which decoder is even powered; upstream measures 0/40 for a correct key under the wrong decoder |
 | K-UNK-03 | The plaintext language/register of the unsolved pages | all our nulls are English-register; a non-English plaintext would weaken them (upstream R36 added GREEK/HEBREW/NORSE registers for this reason) |
 | K-UNK-04 | Whether T7 (K-OPEN-05) reflects the generator or the book's typography | it is the only structure left with no explanation, so it is also the only internal lead |
+
+## 11. The page-16 square, measured — and the class it kills
+
+The square had been quoted for a decade and never checked. It is now read out of the corpus
+markdown (the source of record) and cross-checked against the 2025 community transcription,
+which is **identical**:
+
+    434 1311  312  278  966
+    204  812  934  280 1071
+    626  620  809  620  626
+   1071  280  934  812  204
+    966  278  312 1311  434
+
+Every row, column and both diagonals sum to **3301**; the total is **16 505 = 5 × 3301**; the
+grid is symmetric under 180-degree rotation; it holds **13 distinct values** between 204 and
+1311. The layout as printed is *not* the symmetric grid that circulates in secondary sources:
+one web summary offered a square of 620/626/653/671/686/809 values whose columns give 3235 and
+3433 and whose diagonals give 3403 — it is fabricated, and it would have poisoned any test built
+on it (K-STR-12).
+
+**The one cryptographic reading, and why it is dead.** Twenty-five integers over a 29-symbol
+alphabet is a 5×5 Hill key, and Hill was in none of the excluded lists. Reduced mod 29 the
+matrix has determinant 10, so it is invertible and usable. Two measurements:
+
+1. **Without a key.** For a fixed matrix on non-overlapping 5-blocks, every output symbol is a
+   non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key is.
+   Enciphering KJV-in-runes at corpus length with 200 random invertible matrices gives
+   **445.5 ± 28.2** doublets (min 367, max 515) against the measured **86**: z = −12.8, and no
+   key in 200 lands near 86. The class is excluded by the census alone — the first class in the
+   project killed without running a decoder.
+2. **With the key.** Four orientations (M, Mᵀ, M⁻¹, (Mᵀ)⁻¹) at five block phases: best
+   **−7.4718**, against a 200-key null of −7.4955 ± 0.0159 whose **maximum** is −7.4590. Readable
+   is −4.018 and noise −7.497, so the square's matrix reads as an ordinary random key, and 13 of
+   200 random keys do better.
+
+What that leaves: the square is not the block's Hill key, and no block-linear map can be. The
+non-linear readings — the 25 numbers as a code, a pointer table, a keystream selector, an
+instruction — are untouched by this and remain under **K-OPEN-07**.
