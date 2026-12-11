@@ -1,0 +1,58 @@
+G-02: the outguess control, run 2026-12-11 under WSL (outguess 0.2 built from upstream tarball, gcc)
+
+== lanes: lane_g02_outguess_control.py (blank/noise), lane_g02b_outguess_region.py (region noise), lane_g02c_outguess_shift_keys.py (1px shift + 3 keys)
+
+== provenance gate
+  page 0   2400x3600 mode RGB  bytes 695525
+  page 4   2400x3600 mode RGB  bytes 676634
+  page 26  2400x3600 mode RGB  bytes 677224
+== controls
+  ctl_white  2400x3600 mode RGB  bytes 135627
+  ctl_grey   2400x3600 mode L    bytes 101580
+  ctl_black  2400x3600 mode L    bytes 101582
+  ctl_noise  2400x3600 mode L    bytes 7285287
+== outguess -r
+  page0      58152 bytes  sha cbf1ccddc6c4  sha[0:1417] b597c2a6809c
+  page4      58152 bytes  sha 21e26fbcfd0f  sha[0:1417] b597c2a6809c
+  page26     58152 bytes  sha 0a318b3e9e19  sha[0:1417] b597c2a6809c
+  ctl_white  0 bytes  sha e3b0c44298fc  sha[0:1417] e3b0c44298fc
+  ctl_grey   0 bytes  sha e3b0c44298fc  sha[0:1417] e3b0c44298fc
+  ctl_black  0 bytes  sha e3b0c44298fc  sha[0:1417] e3b0c44298fc
+  ctl_noise  65030 bytes  sha a96c21943cae  sha[0:1417] 135a651ce06d
+== prefix equality
+  page0 vs page4      shared leading bytes 1417
+  page0 vs page26     shared leading bytes 1417
+  page0 vs ctl_white  shared leading bytes 0
+  page0 vs ctl_grey   shared leading bytes 0
+  page0 vs ctl_black  shared leading bytes 0
+  page0 vs ctl_noise  shared leading bytes 0
+
+ink bbox (sampled): x 60..2340  y 620..2980  of 2400x3600
+== outguess -r
+  page0         58152 B sha cbf1ccddc6c4 Steg retrieve: seed: 41408, len: 58152 | 
+                 first 32 bytes hex c0a128e346d23572fe62822e50f70d8aed61d93bc607ca31e7c6f64ed9d3c20f
+  ctl_reenc     58152 B sha 9a268ed95d03 Steg retrieve: seed: 41408, len: 58152 | 
+                 first 32 bytes hex c0a128e346d23572fe62822e50f70d8aed61d93bc607ca31e7c6f64ed9d3c20f
+  A_noise_text  58152 B sha 8018c42905b1 Steg retrieve: seed: 41408, len: 58152 | 
+                 first 32 bytes hex c0a128e346d23572fe62822e50f70d8aed61d93bc607ca31e7c6f64ed9d3c20f
+  B_noise_marg  44896 B sha 3e49b3617497 Steg retrieve: seed: 20892, len: 44896 | 
+                 first 32 bytes hex 1c2f4b269a30df2807133407fb1905cfdd11e8e6a9f2ef4067bb373c50a95257
+== shared leading bytes with page 0
+  ctl_reenc     1417
+  A_noise_text  256
+  B_noise_marg  0
+
+page0        58152 B  Steg retrieve: seed: 41408, len: 58152
+D_shift1px   58152 B  Steg retrieve: seed: 41408, len: 58152
+shared leading bytes: 1417
+
+== passphrases never tried (13-key sweep stopped short of these)
+  page 0  key 33011033         24438 B sha 7dd5131a0441 Steg retrieve: seed: 42487, len: 24438
+  page 4  key 33011033         24438 B sha d6c42069827a Steg retrieve: seed: 42487, len: 24438
+  page 26 key 33011033         24438 B sha b91bb1630888 Steg retrieve: seed: 42487, len: 24438
+  page 0  key firfumferenfe    53874 B sha 98d276f84b88 Steg retrieve: seed: 6384, len: 53874
+  page 4  key firfumferenfe    53874 B sha c314f083596a Steg retrieve: seed: 6384, len: 53874
+  page 26 key firfumferenfe    53874 B sha 25dbd7d458ed Steg retrieve: seed: 6384, len: 53874
+  page 0  key pilgrim          0 B sha e3b0c44298fc   Steg retrieve: seed: 16215, len: 64808
+  page 4  key pilgrim          0 B sha e3b0c44298fc   Steg retrieve: seed: 16215, len: 64808
+  page 26 key pilgrim          0 B sha e3b0c44298fc   Steg retrieve: seed: 16215, len: 64808

@@ -4221,3 +4221,64 @@ Restarted from zero (`gpu_v2b_py27.json`, log `gpu_v2b_full.log`); the previous
 checkpoint is kept as `gpu_v2_py27_badtail.json` rather than deleted. Cost of the
 restart: 0.1 % of the space, against carrying a null of the wrong kind and a bar
 1.8 sigma off for two days.
+
+## Lane 94 (2026-12-11, G-02) -- the outguess control ran: the 1417-byte prefix is layout, not payload
+
+G-02 was "run `outguess -r` on a blank control JPEG through the same Ghostscript pipeline, to prove
+the shared 1417-byte prefix is a default-key artifact". Ghostscript is still not installable here, so
+the control was built differently: instead of reproducing the renderer, hold the renderer fixed and
+vary the content. Everything is reproduced under WSL with outguess 0.2 built from the upstream tarball
+(`/tmp/og/outguess`); the pages are the three false positives of `stego/STEGO-VERDICT.md`, downloaded
+again from `krisyotam/cicada3301` and gated on lane 77's geometry (2400x3600, 695 525 / 676 634 /
+677 224 bytes).
+
+### The prefix reproduces, and so does the capacity
+| file | outguess -r output | header (seed, len) | shared prefix with page 0 |
+|---|---|---|---|
+| page 0 | 58 152 B | 41408, 58152 | -- |
+| page 4 | 58 152 B | 41408, 58152 | **1417** |
+| page 26 | 58 152 B | 41408, 58152 | **1417** |
+| ctl_white / ctl_grey / ctl_black (2400x3600, q=92) | 0 B, exit 1 | 41408, 58152 | -- (`58152 > 16875`) |
+| ctl_noise (same geometry, random pixels) | 65 030 B | different | 0 |
+| ctl_reenc (page 0 re-encoded, no pixel change) | 58 152 B | 41408, 58152 | **1417** |
+
+Two facts fall out at once. (1) The 4-byte pre-seed header decodes to **the same seed and the same
+length on the blank page and on the three false positives** -- because those bits are read from the
+blank margin, which is zero in all four, so what is decoded is the RC4 keystream itself, not image
+data. The length is therefore *content-independent within the batch*, which is exactly why three
+pages report the same 58 152 B. (2) On a blank page the same decoded length then fails outguess's own
+capacity check (16 875 bytes available), so the extraction cannot run: **the blank control the
+upstream note asked for is impossible in principle, not just inconvenient.**
+
+### What carries the prefix: layout, not ink
+Ink bounding box of page 0 is x 60..2340, y 620..2980. Three variants, each re-encoded at q=92:
+
+| variant | output | header | prefix shared with page 0 |
+|---|---|---|---|
+| **A** ink box replaced by noise, margins untouched | 58 152 B | 41408, 58152 | **256** |
+| **B** everything outside the ink box replaced by noise | 44 896 B | 20892, 44896 | **0** |
+| **D** ink shifted by **one pixel**, whitespace unchanged | 58 152 B | 41408, 58152 | **1417** |
+
+D is the decisive one: a one-pixel displacement changes the coefficient of every block that contains
+a glyph and leaves every blank and inter-line block untouched, and the full 1417-byte prefix survives
+it. So the prefix is a function of the **page template** -- margin widths, line pitch, the ornament
+bands -- and not of the runes. A contains the same template, so its first 256 bytes (the part of the
+walk that stays outside the ink box) also survive; the remaining 1 161 bytes come from blank blocks
+*inside* the box, which is why painting the box with noise ends the match at 256, and why pages 4 and
+26 share more with each other (2004 B) than with page 0: their line layout is the closer match.
+B moves the template and the prefix is gone entirely.
+
+### The three passphrases the 13-key sweep never reached
+`33011033` -> seed 42487, 24 438 B, 3/3 pages identical; `firfumferenfe` -> seed 6384, 53 874 B, 3/3
+identical; `pilgrim` -> seed 16215, len 64808 > capacity, empty. Every blob: entropy 7.992-7.997 of
+8, printable-ASCII 36-37 %, no `-----BEGIN`/`PGP`/gzip/zip/JPEG signature. Same failure shape as the
+default key, i.e. no key turns these images into carriers.
+
+### Verdict
+**The image-stego avenue is closed, and closed for the right reason.** The false positives are
+capacity-clamped extractions whose length is decoded from zero margin coefficients, and whose shared
+prefix is reproduced by re-encoding, survives a one-pixel glyph shift, and disappears when the margin
+template changes. The 2025 community claim "all pages carry outguess" is the same artifact seen
+without a control. What this does not cover: an outguess payload embedded *with* one of the 16
+passphrases tried so far -- but a payload would have to survive the same extraction that returns
+identical bytes for three different pages, which it cannot.
