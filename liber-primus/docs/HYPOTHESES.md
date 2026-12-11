@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 21 |
-| ПРОВЕРЕНО | 64 |
+| ПРОВЕРЕНО | 65 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 44 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 56 |
-| **всего записей** | **225** |
+| экспериментов всего | 57 |
+| **всего записей** | **227** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -70,6 +70,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-31` | The printed pages themselves almost never show two identical runes side by side: 10 such pairs in 1 236 runes over six pages (0.81 %), against the 3.45 % a random rune stream carries and against 0.32… | Measured without OCR: segment each printed line into glyph components, compare every pair of neighbours by normalised bitmap correlation, and require the pair to sit on one baseline with a letter-sized gap. The same comparison on non-adjacent pairs of the same pages finds 73-108 same-rune pairs per page, i.e. 3.4 % of… | `lane_249b_pairs_null.py` |
 | `K-COR-32` | The printed-pair detector's false positives are word crossings, not split glyphs: every pair it fires on is two complete glyphs, but five of the ten sit 67-118 px apart, which is a word space whose m… | Rendered all ten hits as a montage and looked: both halves of every pair are full-height glyphs of the same width (33-54 px, heights 113-115 px at 300 dpi), so the 'one glyph cut in two' explanation that K-COR-31 raised is dead. The real error is the gap: a letter gap on these pages is 6-23 px and a word gap is 67-118… | `lane_252_marker_pairs.py` |
 | `K-COR-33` | The transcription holds roughly half the doubles the pages print: over 21 pages the printed same-word count is 39 in 3 394 pairs (1.15 %) against 19 doublets in the transcription (0.35 %), and the pr… | The sample was doubled because K-COR-32 could only say 10-17. On labels 30-44 the marker-based count gives 3 408 printed glyphs against 3 663 transcribed runes, 2 460 same-word pairs and 28 adjacent identical pairs (1.14 %), while the transcription of the same pages holds 15 doublets (0.41 %). The detector's own effic… | `record_lane257.py` |
+| `K-COR-34` | The AN END page is enciphered rune-wise as c = p + (q_i - 1) mod 29 with q_i the consecutive primes from 2 and both texts in Gematria Primus order (F U TH O R C G W H N I J EO P X S T B E M L NG OE D… | Verified on the page's own known English: stanza 1 is 45/45 exact over keys from prime 2, stanza 2 is 39/40 over keys 45..84. The key for a rune is therefore the predecessor of a prime, i.e. phi(q) at primes, which is why the parable of the page is prime-fixed (1259 x 1031 x 1229 = 1595277641). No key material is secr… | `lane_263_anend_std.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
@@ -275,6 +276,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-254-LAGS` | Do the two within-word lags another lab reports survive an independent measurement on our transcription with the correct null? | pass | `` |
 | `EXP-256-PERIOD` | Is there a period of 256 (or a multiple) in the enciphered rune stream, as the payload-as-key reading of K-OPEN-15 requires? | negative | `` |
 | `EXP-257-WIDE` | Is the print/transcription doublet gap stable on a larger sample, and how big is it? | pass | `` |
+| `EXP-259-TOTIENT` | Is the AN END page (relikd p56 / printed 73) enciphered with the keystream (prime_i - 1) mod 29 over consecutive primes? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

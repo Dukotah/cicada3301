@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **169** — bounded 44, established 64, open 21, superseded 36, unverified 4
+claims: **170** — bounded 44, established 65, open 21, superseded 36, unverified 4
 
-experiments: **56**
+experiments: **57**
 
 ## Frontier
 
@@ -760,6 +760,12 @@ Drifted:
 * **K-UNK-04** [open]: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
   * [promoted unverified -> open 2026-12-11] a question, not a claim, and it is live again: T7 was restored by K-STAT-22 after K-STAT-18 retired it on a misread null
 
+### cipher mechanism
+
+* **K-COR-34** [established]: The AN END page is enciphered rune-wise as c = p + (q_i - 1) mod 29 with q_i the consecutive primes from 2 and both texts in Gematria Primus order (F U TH O R C G W H N I J EO P X S T B E M L NG OE D A AE Y IA EA).
+  * Verified on the page's own known English: stanza 1 is 45/45 exact over keys from prime 2, stanza 2 is 39/40 over keys 45..84. The key for a rune is therefore the predecessor of a prime, i.e. phi(q) at primes, which is why the parable of the page is prime-fixed (1259 x 1031 x 1229 = 1595277641). No key material is secret: the stream is fully determined by the primes, so this page carries no key and cannot be evidence for a book-wide key. Open: the one deviating rune of stanza 2, and whether any LP2 page uses the same stream.
+  * evidence: `analysis/lane_263_anend_std.py`*, `analysis/lane_259c_align.py`*, `analysis/lane_260_prime_minus_one.py`*, `analysis/lane_261_anend_decrypt.py`*
+
 ## Experiments (every run, including the negatives)
 
 * **EXP-205-SEGMENTATION** [pass] How does the transcription divide words, and does the split bias word-level bars?
@@ -974,6 +980,10 @@ Drifted:
   * method: the lane 252 machinery (markers of 5-26 px, components within 2 px grouped, words as the glyph runs between markers, adjacent pairs compared by normalised bitmap correlation, same-rune rate at distance as the efficiency control) run on 15 further pages, labels 30-44, and pooled with the six pages of labels 45-50
   * result: 1.14 % adjacent identical on the new pages against 0.41 % in the transcription of the same pages; pooled with the earlier sample, 39 printed in 3 394 pairs (1.15 %) against 19 transcribed (0.35 %). The printed rate reproduces across disjoint pages; the detector over-fires at distance by 1.19, so the corrected ratio is about 2.3. Printed glyph counts run from -7 % to +5 % of the transcribed rune count depending on the page, which is why the rate is quoted and not an absolute count
   * artifacts: `analysis/lane_257_wide.py`, `analysis/lane_252_pairs.json`
+* **EXP-259-TOTIENT** [pass] Is the AN END page (relikd p56 / printed 73) enciphered with the keystream (prime_i - 1) mod 29 over consecutive primes?
+  * method: From data/sources/relikd_p56_an_end.txt take the two rune blocks (45 and 40 runes) and the known English of the page. Compute the required key k_i = c_i - p_i mod 29 under the known plaintext, build KEY = (q-1) mod 29 for consecutive primes q and compare; then decode with KEY alone, sweeping the stream start to test stanza 2 independently (analysis/lane_259c_align.py, lane_260_prime_minus_one.py, lane_261_anend_decrypt.py, lane_263_anend_std.py). The alphabet order matters: the published Gematria Primus puts ior (IA) before ear (EA); with the opposite order one rune of stanza 1 fails and with…
+  * result: Stanza 1 (45 runes) decodes 45/45 exactly, in order, with keys 0..44, to AN END WITHIN THE DEEP WEB THERE EXISTS A PAGE THAT HASHES TO; the required key stream equals (prime-1) mod 29 for q = 2..197 with no deviations, so the chance of the match being accidental is 29^-45. Stanza 2 under the continued stream (keys 45..84) decodes 39/40 to IT IS THE DUTY OF EVERY PILGRIM TO SEEK OUT THIS PAGE, with EVERY spelt EUERY as on the page; the single failing position (11, the F of OF) needs key 0 where the stream supplies 7, i.e. either a prime whose value is 1 mod 29 was drawn there or the transcribe…
+  * artifacts: `analysis/lane_263_anend_std.py`, `analysis/lane_259c_align.py`, `analysis/lane_260_prime_minus_one.py`, `analysis/lane_261_anend_decrypt.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
