@@ -3685,3 +3685,50 @@ q6 closes as "a session boundary" only if the block clears a scan-corrected bar
 or reproduces in a second, independent statistic at the segment level. It does
 neither yet. q6 closes as "nothing" if a per-segment suppression model fitted to
 all 55 segments explains the deficit with no room for a state change.
+
+## Lane 80 (2026-12-11, q6a) -- the doublet deficit is a change of filter strength, not a dry patch
+
+Lane 79 left two readings of the segments-10-18 deficit: the suppression mechanism
+is different there, or the stretch is an ordinary Poisson fluctuation that T7's
+composite statistic amplified. `lane_blockstats.py` separates them on the fact
+that **the filter acts on lag 1**: a strength change moves lag 1 and leaves lags
+3-6 and the marginals alone; a general "this stretch is different" moves several.
+
+Block A = segments 10-18 (2 165 runes), the rest = 10 791 runes. Ratio test on
+Poisson counts, and within-segment permutation nulls (exact for "no positional
+structure beyond the marginals"):
+
+| lag | A count | A rate | rest rate | ratio | z (ratio) | A vs perm null |
+|---|---|---|---|---|---|---|
+| **1** | 5 | **0.00232** | **0.00754** | **0.31** | **-3.92** | z -8.37 |
+| 2 | 58 | 0.02701 | 0.03524 | 0.77 | -2.06 | z -1.79 |
+| 3 | 74 | 0.03461 | 0.03379 | 1.02 | +0.19 | z +0.16 |
+| 4 | 69 | 0.03241 | 0.03601 | 0.90 | -0.84 | z -0.40 |
+| 5 | 86 | 0.04057 | 0.03570 | 1.14 | +1.03 | z +1.86 |
+| 6 | 77 | 0.03648 | 0.03462 | 1.05 | +0.41 | z +0.66 |
+
+Marginals, against a multinomial null (a permutation null is degenerate here --
+it preserves the marginal exactly, which was a bug in the first version of this
+lane): A 29*IoC = 1.0180 against 1.0128 +- 0.0034 (z +1.51); rest 1.0017 against
+1.0026 +- 0.0007 (z -1.18). Both uniform.
+
+**The pre-registered rule is met**: lag 1 is depressed 3.1-fold in A while lags
+3-6 are flat, lag 2 is mildly depressed (z -2.06, below the 2.5 threshold, and
+coherent with a filter that acts on adjacent pairs), and neither block deviates
+from uniformity. So the lag-1 suppression parameter is **not constant across the
+book**: segments 10-18 are filtered about three times harder than the rest.
+
+What this rules out: additional *deletion* in that stretch, which would raise the
+lag-1 rate rather than lower it, because deleting from an already-suppressed
+stream creates new adjacent pairs at 1/29 per deletion. Plaintext readings are
+excluded for the same reason -- English has ~2-3 % adjacent identical letters,
+against 0.23 % here. What is left is an explicitly stronger anti-repeat rule in
+those segments.
+
+**Why this matters for the key rather than only for the description.** Under a
+strict filter the key pointer advances further wherever a repeat is refused, so a
+region with stronger suppression consumes more key and constrains the pointer
+harder: the printed positions are *less* ambiguous there. Segments 10-18 are
+therefore the natural place to test keyskip pointer inference, and the natural
+place where a scorer built on a global skip rate of 0.807-0.813 is
+misspecified. That is a located, falsifiable next experiment rather than a mood.
