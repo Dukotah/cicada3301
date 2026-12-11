@@ -6158,3 +6158,48 @@ retired the alignment bound.
 (`lane_gpu_drift_kernel.py py27 1293840000 1483228800`, 13 278 cells/s, ETA 3.9 h): it is the family with the *least*
 existing coverage (its 60-s grid is the only thing it had) and the only one whose seeding path is not plain
 `init_genrand`. glibc and pdfTeX follow in the same form, and each of them replaces a 1-in-60 grid with a complete one.
+
+## Lane 146 (2026-12-11) -- E-02, the payload as meta-parameters: closed, and a textbook case of a bar that would have lied
+
+E-02 was on the upstream `never-run` list as the cheapest item on it, and it was the one item that could break every
+additive construction at once: the pp49-51 payload (`canon_256.bin`, 256 B) sits *inside* the corpus, so any
+construction keyed by the rune index cannot see it, and if it encodes the segment order then printed order is not
+plaintext order.  Four readings, all arithmetic.
+
+**(a) A window that is a transposition key.**  Slide a 56-byte window over the payload and ask whether it is a
+permutation of `0..55` -- one value per segment, i.e. a segment ordering.  Per-window chance `56!/56^56 = 9.0e-24`;
+there are 201 windows.  Repeated at the other natural cardinalities (`0..28` for a rune alphabet, `0..54` for the
+segments) and under four readings of the bytes (`u8`, `u8 mod 29`, low six bits, and the decimal-prefix payload
+variant `P2`).  **No hit anywhere**; the largest expected count in any of the 30 cells is `7.9e-10`.  The
+transposition hypothesis is not merely unsupported, it had a decisive test and failed it.
+
+**(b) The payload as the filter's parameter list.**  85 inter-doublet gaps, or 55 segment lengths -- both are
+measurable, and the payload would have to correlate with one of them if it were the generator's parameter block.
+Reading the payload as 85 gaps, seven readings, 2000-draw null each: best `p = 0.0515` (`nibbles`, `rho = -0.2162`),
+Bonferroni bar over seven readings `p < 0.0071`, so nothing survives; the expected minimum of seven null p-values is
+0.31, which is about what 0.0515 is.
+
+Reading the payload as 55 segment lengths (`lane_e02b_payload_segments.py`) is where the discipline pays.  The
+family is 2 424 cells (two payload variants x six readings x 201 offsets), and:
+
+| statistic | value |
+|---|---|
+| real payload, max abs Spearman over the family | **0.4375** (`P/u8 mod29`, offset 62, rho -0.4375) |
+| naive single-cell 2-sigma bar | 0.2722 -- **the real value clears it** |
+| surrogate family-maximum over 400 random payloads | mean **0.4822**, sd 0.0393, max 0.6587 |
+| family-wise p for the real payload | **0.9025** |
+
+So the honest answer is the opposite of the naive one: 0.4375 beats a 55-point 2-sigma bar, and it is *less* extreme
+than the typical maximum of the same scan run on a random 256-byte string.  A payload that scored 0.44 on this test
+would have been written up as "the payload encodes the segment lengths" by any single-test protocol.  The same
+calibration point that lane 144 forced on V-DELETE applies to every correlational reading of a fixed object: the bar
+is the maximum of the same maximisation under the null, not the marginal tail of one cell.
+
+**Gate.**  The vectorised rank-Spearman used for the family was checked against an independent `O(n^2)` implementation
+on 200 deliberately tie-heavy rows: `max |delta| = 0.00e+00`.  The family statistic is exact.
+
+**What stays open, named.**  The rank decode of a 55-value window *is* a permutation of the segments, and that is a
+live construction -- but scoring it needs a key, and every key search in the project is positional, so a segment
+permutation is not falsifiable from the corpus alone.  That is a hole in the construction space, not a null, and it
+is entered as such: it can only be closed by a scoring criterion that is not positional (e.g. a crib at a segment
+edge, where the join is the only quantity a permutation changes).

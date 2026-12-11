@@ -1,0 +1,46 @@
+payload 256 B (variant 2: 256 B); corpus 55 segments, lengths 66..277, mean 235.6
+total 12956 runes; 256 / 55 = 4.655
+
+gate: vectorised vs independent Spearman, max |delta| = 0.00e+00 over 200 tied rows
+(a) window-permutation scans (a hit is decisive; per-window chance given)
+    29 as a permutation of 0..28         P u8         228 windows  expect 7.9e-10  -> none
+    29 as a permutation of 0..28         P u8 mod29   228 windows  expect 7.9e-10  -> none
+    29 as a permutation of 0..28         P low6       228 windows  expect 7.9e-10  -> none
+    29 as a permutation of 0..28         P2 u8         228 windows  expect 7.9e-10  -> none
+    29 as a permutation of 0..28         P2 u8 mod29   228 windows  expect 7.9e-10  -> none
+    29 as a permutation of 0..28         P2 low6       228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P u8         228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P u8 mod29   228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P low6       228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P2 u8         228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P2 u8 mod29   228 windows  expect 7.9e-10  -> none
+    29 mod 29 as a permutation of 0..28  P2 low6       228 windows  expect 7.9e-10  -> none
+    55 as a permutation of 0..54         P u8         202 windows  expect 4.9e-21  -> none
+    55 as a permutation of 0..54         P u8 mod29   202 windows  expect 4.9e-21  -> none
+    55 as a permutation of 0..54         P low6       202 windows  expect 4.9e-21  -> none
+    55 as a permutation of 0..54         P2 u8         202 windows  expect 4.9e-21  -> none
+    55 as a permutation of 0..54         P2 u8 mod29   202 windows  expect 4.9e-21  -> none
+    55 as a permutation of 0..54         P2 low6       202 windows  expect 4.9e-21  -> none
+    56 as a permutation of 0..55         P u8         201 windows  expect 1.8e-21  -> none
+    56 as a permutation of 0..55         P u8 mod29   201 windows  expect 1.8e-21  -> none
+    56 as a permutation of 0..55         P low6       201 windows  expect 1.8e-21  -> none
+    56 as a permutation of 0..55         P2 u8         201 windows  expect 1.8e-21  -> none
+    56 as a permutation of 0..55         P2 u8 mod29   201 windows  expect 1.8e-21  -> none
+    56 as a permutation of 0..55         P2 low6       201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P u8         201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P u8 mod29   201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P low6       201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P2 u8         201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P2 u8 mod29   201 windows  expect 1.8e-21  -> none
+    56 low 6 bits, 56 distinct           P2 low6       201 windows  expect 1.8e-21  -> none
+
+(b) payload as 55 segment lengths: family of windows x readings, with a surrogate maximum-null
+    2424 cells (readings x offsets); Spearman vs the real segment lengths
+    max |rho| = 0.4375 at P/u8 mod29 offset 62 (rho -0.4375)
+    surrogate maximum-|rho| over 400 random payloads: mean 0.4822 sd 0.0393 max 0.6587
+    family-wise p for the real payload: 0.9025   (bar: p < 0.05)
+    single-cell 2-sigma would have been |rho| > 0.2722 -- the surrogate bar is 0.4822, 1.77x looser
+
+(c) not tested, with reason: the rank decode of a 55-value window *is* a permutation of the
+    segments, and that is a live construction -- but scoring it needs a key, and every key search
+    here is positional, so a segment permutation is not falsifiable from the corpus alone.

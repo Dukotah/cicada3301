@@ -1,0 +1,24 @@
+payload 256 bytes; corpus doublets 86 -> 85 gaps
+  first gaps: [85, 249, 197, 129, 127, 23, 47, 59]   (the audit's list starts [122, 85, 249, 197, 129, ...])
+  positions : [122, 207, 456, 653, 782, 909, 932, 979]
+
+(a) 56-byte windows that are a permutation of 0..55
+    201 windows tested, per-window chance 8.98e-24 -> expected hits 1.81e-21
+    hits: none
+    hits after a constant shift: none
+    windows that are 56 distinct values in 0..63 (a 6-bit transposition key): none
+
+(b) rank correlation of payload readings against the 85 real gaps
+    u8                     rho +0.0426   null +0.0012 +- 0.1082   z +0.38   p 0.6945
+    u8 reversed            rho -0.0364   null -0.0048 +- 0.1081   z -0.29   p 0.7440
+    u16 LE                 rho -0.0175   null -0.0007 +- 0.1078   z -0.16   p 0.8680
+    u16 BE                 rho -0.0262   null +0.0034 +- 0.1083   z -0.27   p 0.8040
+    nibbles                rho -0.2162   null -0.0017 +- 0.1113   z -1.93   p 0.0515
+    varint LE              rho -0.0266   null -0.0014 +- 0.1090   z -0.23   p 0.8160
+    codes-1..56 repeated   rho -0.0569   null -0.0007 +- 0.1097   z -0.51   p 0.6095
+
+    7 representations tried; best p = 0.0515 (nibbles).
+    A Bonferroni bar at 0.05 over 7 representations is p < 0.0071.
+    No reading survives it, so the payload is not a parameter list for the doublet gaps as
+    read here.  What that does not cover: a different pairing of payload to gaps (e.g. gaps of
+    a different filter parameter), and the 56-window as a key for a construction not tested.
