@@ -154,6 +154,42 @@ extern "C" __global__ void texgen(
         }
     }
 }
+
+extern "C" __global__ void glibcgen(
+    const unsigned int* __restrict__ seeds,
+    signed char* __restrict__ K,
+    int B, int m, int modv)
+{
+    int b = blockIdx.x * blockDim.x + threadIdx.x;
+    if (b >= B) return;
+    unsigned int st[31];
+    unsigned int seed = seeds[b];
+    if (seed == 0u) seed = 1u;
+    int s0 = (int)seed;
+    st[0] = (unsigned int)s0;
+    for (int i = 1; i < 31; i++) {
+        int prev = (int)st[i - 1];
+        int hi = prev / 127773;
+        int lo = prev % 127773;
+        int word = 16807 * lo - 2836 * hi;
+        if (word < 0) word += 2147483647;
+        st[i] = (unsigned int)word;
+    }
+    int f = 3, r = 0;
+    for (int t = 0; t < 310; t++) {              /* srand()'s discard */
+        st[f] += st[r];
+        f = (f + 1) % 31;
+        r = (r + 1) % 31;
+    }
+    signed char* row = K + (long long)b * m;
+    for (int t = 0; t < m; t++) {
+        st[f] += st[r];
+        unsigned int v = (st[f] >> 1) & 0x7fffffffu;
+        f = (f + 1) % 31;
+        r = (r + 1) % 31;
+        row[t] = (signed char)(v % (unsigned)modv);
+    }
+}
 """
 
 
@@ -163,6 +199,18 @@ def _kernel(name="beam"):
     if name not in cache:
         cache[name] = cp.RawKernel(SRC, name)
     return cache[name]
+
+
+def glibc_keys_device(seeds, m, modv=N, threads=128):
+    """glibc random() TYPE_3 streams for a batch of seeds, generated on the device."""
+    import cupy as cp
+    seeds = np.asarray(seeds, dtype=np.uint32)
+    B = seeds.size
+    sg = cp.asarray(seeds)
+    K = cp.empty((B, m), dtype=cp.int8)
+    k = _kernel("glibcgen")
+    k((int((B + threads - 1) // threads),), (threads,), (sg, K, np.int32(B), np.int32(m), np.int32(modv)))
+    return K
 
 
 def keys_device(seeds, m, order=N, threads=128):
@@ -315,6 +363,51 @@ def sweep(lo, hi, chunk=1 << 14, ckpt=None, order=29):
     return 0
 
 
+
+def sweep_glibc(lo, hi, chunk=1 << 14, ckpt=None):
+    """glibc random() TYPE_3 over a seed range, scored at book length by the drift-aware kernel."""
+    import cupy as cp
+    L2 = KB.model()
+    C = [r for pg in lc.pages_unsolved() for r in pg]
+    m = len(C) + 1400
+    st = {"lo": lo, "hi": hi, "next": lo, "best": -1e18, "best_seed": None, "family": "glibc",
+          "width": m, "flags": [], "counts": {}}
+    if ckpt and os.path.exists(ckpt):
+        st.update(json.load(open(ckpt, encoding="utf-8")))
+        print("resuming at %d of %d, best %.4f" % (st["next"], hi, st["best"]))
+    t0 = time.time()
+    med = None
+    thr = (5.0, 5.5, 6.0, 6.5, 7.0)
+    while st["next"] < hi:
+        seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=np.uint32)
+        Kg = glibc_keys_device(seeds, m)
+        sc = score_kernel(C, Kg, L2)
+        if med is None:
+            med, sd = float(np.median(sc)), float(np.std(sc))
+            st["null_median"], st["null_sd"] = med, sd
+            print("null from first chunk: median %.4f sd %.4f" % (med, sd))
+        b = int(np.argmax(sc))
+        if float(sc[b]) > st["best"]:
+            st["best"], st["best_seed"] = float(sc[b]), int(seeds[b])
+        z = (sc - med) / max(sd, 1e-9)
+        for t in thr:
+            key = "%.1f" % t
+            st["counts"][key] = st["counts"].get(key, 0) + int((z > t).sum())
+        if z.max() > 5.0:
+            j = int(np.argmax(z))
+            st["flags"].append({"seed": int(seeds[j]), "score": float(sc[j]), "z": float(z[j])})
+        st["next"] = int(seeds[-1]) + 1
+        if ckpt:
+            json.dump(st, open(ckpt, "w", encoding="utf-8"))
+        print("%12d/%d  %.0f/s  best %.4f (%s)  flags %d  %s"
+              % (st["next"], hi, (st["next"] - lo) / max(time.time() - t0, 1e-9), st["best"],
+                 st["best_seed"], len(st["flags"]), st["counts"]))
+        sys.stdout.flush()
+        del Kg
+        cp.get_default_memory_pool().free_all_blocks()
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "parity"
     if mode == "parity":
@@ -322,6 +415,16 @@ def main():
     if mode == "plant":
         half = int(sys.argv[2]) if len(sys.argv) > 2 else (1 << 13)
         return plant(half)
+    if mode == "glibc":
+        lo, hi = int(sys.argv[2]), int(sys.argv[3])
+        ck, ch = None, 1 << 14
+        a = sys.argv[4:]
+        for i, x in enumerate(a):
+            if x == "--ckpt":
+                ck = a[i + 1]
+            elif x == "--chunk":
+                ch = int(a[i + 1])
+        return sweep_glibc(lo, hi, chunk=ch, ckpt=ck)
     if mode == "sweep":
         lo, hi = int(sys.argv[2]), int(sys.argv[3])
         ck, ch, order = None, 1 << 14, 29

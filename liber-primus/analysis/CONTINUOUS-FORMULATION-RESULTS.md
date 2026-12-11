@@ -4643,3 +4643,39 @@ measured above.
 One consequence for the queue: the same 2 830/s was the reason several families were called unaffordable.
 At 39 000/s a 2³² family is ~30 h, not 17 days, provided its generator can be written as a kernel too --
 which is a day's work per generator, not a research question.
+
+## Lane 108 (2026-12-11) -- a second device generator (glibc), a trap in the reference, and a queue
+
+Two device generators now live in `lane_gpu_drift_kernel.py`, each gated byte-exactly before use:
+
+| kernel | what | gate | measured |
+|---|---|---|---|
+| `texgen` | pdfTeX `\pdfuniformdeviate` subtract-with-borrow | CPU transcription, worst abs delta **0** over 4 096 draws on seeds 0, 1, 777, 20260101, 2²⁸−1, 2²⁸, 2²⁸+1 | **39 321/s** end-to-end (14x the host path) |
+| `glibcgen` | glibc `random()` TYPE_3 | **real glibc**, compiled and run inside WSL, 5 seeds x 10 draws incl. 2³¹−1, 2³²−1, 3·10⁹ | worst abs delta **0**; 222 000/s for generation alone, ~14 000/s end-to-end while sharing the card |
+
+### The trap: where the C reference is compiled decides what it measures
+The first glibc reference was built with `gcc` from the *Git Bash* shell, which links the MSVC runtime, so
+`rand()` returned 18467 (the MSVC sequence) instead of glibc's 1804289383. Both of my implementations then
+"disagreed with the reference" -- and the fault was the reference, not them. What caught it was a number
+that should have matched a documented value and did not: `srand(1)` must produce 1804289383, and the first
+output did not. **All C references in this project must be compiled and run inside WSL**; a reference taken
+from the wrong libc is a gate that fails open.
+
+The same episode produced a real caveat for the CPU generator: `glibc_raws_vec` is only faithful for seeds
+< 2³¹, because glibc's `srandom` takes the seed as a *signed* 32-bit word and the failure appears at
+2³²−1. Lane 101's clock block used seeds 1 325 376 000-1 420 070 400, all below 2³¹, so that sweep is
+unaffected -- but the caveat is now recorded rather than waiting to bite a larger sweep.
+
+### The queue
+`run_after.sh <pid> <command>` waits for a sweep to exit and then starts the next one, so a night of compute
+does not need a human in the loop. It is running two jobs at once right now:
+
+| job | range | rate | checkpoint |
+|---|---|---|---|
+| pdfTeX `order 29` (complete 2²⁸ coverage of all pdfTeX clock seeds) | 10.5 M / 268.4 M | ~14 000/s shared | `tex_drift_29.json` |
+| glibc `random()` TYPE_3 | 49 k / 268.4 M (0..2²⁸) | ~14 000/s shared | `glibc_drift_28.json` |
+
+They share one card, so each runs at about 14 000/s instead of 24 000-39 000/s alone; running them
+sequentially would take about the same wall clock (1.8 h + 3.1 h against 5.3 h together), and this way both
+progress. The glibc range is 0..2²⁸ first because that covers every small seed an author might type; the
+checkpoint format takes a larger `hi` on resume, so extending to 2³² is a restart, not a rewrite.
