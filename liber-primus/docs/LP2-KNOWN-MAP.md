@@ -62,6 +62,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-STR-04 | No word-level codebook | K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) | lane 197 | settled |
 | K-STR-05 | The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime | product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size | `analysis/lane_199_parable_arithmetic.py` | settled (arithmetic) / suggestive (deliberate) |
 | K-STR-06 | That arithmetic does **not** extend to the enciphered pages | 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 | same script | settled |
+| K-STR-08 | No prime-sum habit at **word** scale | natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) | `analysis/lane_200_sacred_primes.py` | settled as a null at word scale; the sentence scale stays as K-STR-05 |
 | K-STR-07 | ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data | upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable | upstream round 48 | settled upstream, not reproduced here |
 
 ## 4. Classes excluded, and the bound that comes with each
@@ -137,6 +138,7 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-AUD-04 | "the 0.66 % doublet rate must be designed to suppress repeats" | we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself | strengthen the mechanism claim; do not restate 0.66 % alone |
 | K-AUD-05 | "AI/ML will crack it" (UC-GAN, CSA transliteration solvers) | those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise | no evidence; treat as out of scope until a construction family is identified |
 | K-AUD-06 | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) | `open`, not "silent" |
+| K-AUD-07 | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot: the plaintext rune counts (184 / 157 / 733 / 383 / 312) appear among no slot counts (66-277), and an affine scan over every slot x every offset finds no hit for any recorded prefix (best single-shift overlap 4-5 of 16 = chance) | pairing **blocked**; lanes that use the plaintext as a string are unaffected, lanes needing alignment are not |
 
 ## 10. Unknowns that gate everything else
 
