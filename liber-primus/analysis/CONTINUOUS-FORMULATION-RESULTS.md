@@ -8452,3 +8452,61 @@ column and the deleted column together. (ii) The deletion rate is fixed at 18.7 
 upstream's M1 uses; the metric degrades at higher rates. (iii) The separation is per word, not per page: a
 page-level statistic needs the distribution of matches over ~230 words, which the table's rates imply but
 do not measure.
+
+---
+
+# Lane 204 -- the deletion class carries a strong signal, and the cheap decoder for it is dead
+
+The class at power 0.000 (lane 196) -- ~18.7 % of the material deleted, one of the four mechanisms
+upstream's round 48 cannot tell apart -- now has two measured numbers instead of an assumption. Script
+`analysis/lane_204_vdelete_probe.py`.
+
+Under this construction a dropped rune takes its plaintext rune **and** its key symbol, so one keystream
+index serves both and the ciphertext is the same stream with holes. Word boundaries survive (lane 192), so
+a surviving word is a *subsequence* of its original: "TH", "PRMS", "R", "SCRD".
+
+**Ceiling (true alignment known).** Decoding with the deletion mask and scoring each recovered word as a
+subsequence of a length-consistent lexicon word (index: 291 705 precomputed subsequences over 14 160
+target words):
+
+| quantity | value |
+|---|---|
+| words that read as English subsequences under the true alignment | **177 / 300 = 0.590** |
+
+So the class carries a *strong* signal: 59 % of words are identifiable if the alignment is known. That is
+the number that says a proper decoder is worth building, and it agrees with lane 203's per-word rates
+(0.449 at length 4 rising to 0.94 at 7).
+
+**The cheap route, measured and rejected.** The obvious cash-in would be per-word independent search: let
+each word pick its own advance pattern (0-2 skipped keystream runes, 11-22 patterns per word) and score it
+the same way. Against 120 wrong keys:
+
+| quantity | value |
+|---|---|
+| per-word search, true key | 30 / 300 = **0.100** |
+| per-word search, null keys | median **0.113**, p95 0.150, max 0.157 |
+| nulls reaching the true key's rate | **91 / 120** |
+
+The true key scores *below* the null median. That is not noise: freeing each word to choose its own
+alignment multiplies the null's opportunities (11-22 patterns per word) faster than it helps the truth,
+which needs one *global* alignment. The cheap version destroys the very information the ceiling measures.
+
+**What follows, stated as a costed plan rather than a hope.** The deletion class needs a global search: a
+beam or DP over (ciphertext position, keystream position) that carries one alignment across the whole page
+and accumulates the subsequence score at word boundaries. The numbers above fix its expected return --
+0.590 per word against a null that stays near 0.03 when the alignment is global -- and they also fix its
+cost: it is a per-seed sequential search, so unlike the `del_k` families (lane 202) it cannot be turned into
+a keystream re-map and swept at GPU speed. Upstream reaches the same conclusion and calls it C11.
+
+**Methodological note worth keeping.** Two bugs in this lane both looked like physics for a few minutes:
+scoring recovered words by *exact* lexicon match returns structurally zero (19 % of letters are missing by
+construction), and forgetting the trailing deletions at a word boundary desynchronises the cursor so every
+later word decodes at the wrong offset. Both were caught by a ceiling that should have been ~0.6 and read
+0.010. A ceiling measurement is cheap and it is the only thing that distinguishes "the class has no signal"
+from "my alignment bookkeeping is wrong".
+
+**Named limits.** (i) One plaintext, one deletion rate (18.7 %, upstream's value), 300 words; the ceiling
+moves with word-length distribution, which for LP2 is 3.9-4.1. (ii) The subsequence metric is permissive by
+design, so the ceiling is an upper bound on what a decoder could reach, not a prediction of what it will.
+(iii) The null used for the cheap route is the same search procedure, which is the fair comparison; the
+fixed-alignment null (lane 203: 0.036 at length 4) is lower by construction and would be the wrong bar.
