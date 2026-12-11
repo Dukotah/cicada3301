@@ -6593,3 +6593,23 @@ at a median of ~6 bits of 2 304.  It does not establish the *labels* -- a permut
 test unchanged.  The labels are pinned instead by the solved pages, which reproduce their plaintext through the
 committed decoders; the remaining work is the template table (labels taken from those pages at full resolution),
 which also separates `ᚪ/ᚩ` and would close the six pages whose band structure still needs manual attention.
+
+**Addendum to lane 153 -- the labels are consistent across pages, at 1.0000.**  Position counts alone would pass a
+renamed alphabet, so the label question was asked separately (`lane_glyph_labels.py`), without a clustering threshold:
+for each of the 14 verified pages build one mean bitmap per canonical rune (at least 3 instances on the page), then for
+every page pair and every rune ask whether the nearest centroid on the other page is the centroid of the *same* rune.
+
+| quantity | value |
+|---|---|
+| pages with usable centroids | 14 (28-29 of the 29 runes each) |
+| page pairs | 91 |
+| cross-page nearest-centroid comparisons | 2 613 |
+| agreement | **2 613 / 2 613 = 1.0000** |
+
+So the transcription does not use a different symbol for the same letter on different pages, and does not swap two
+runes between pages: every rune's mean glyph on one page is nearest to its own mean glyph on every other page, with no
+exception in 2 613 comparisons.  What this does **not** say is that the labels are the correct runes -- a consistent
+permutation of the alphabet would pass identically.  The labels are pinned by the solved pages (which reproduce their
+plaintext through the committed decoders) and by nothing in this test; that is the honest division of labour, and it is
+the reason the transcription check is now two separate claims (positions: lane 153; consistency: this addendum) rather
+than one overstated one.
