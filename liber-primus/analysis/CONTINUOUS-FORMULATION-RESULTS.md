@@ -7705,3 +7705,49 @@ eras are 2011-2013 and 2015-2017 with the full 2^32 each.
 generator hole that our own MT could not reach; what remains open is R27-S2 (Py2.7 `init_by_array`,
 parked at 44.14 %), R28-L4 (25 cells, never fired) and the P-2 glibc `gen=0` full-32 defect in
 `run_full32.sh`.
+
+## Lane 187 -- the page-15 numeral table, read as a channel: NUL, and its one apparent winner is a digit artefact
+
+Page 15 prints a heading and a 4x4 table of four-digit numbers -- 3258 3222 3152 3038 / 3278 **3299**
+3298 2838 / 3288 3294 3296 2472 / 4516 1206 708 1820 -- with **3299 printed in red**. Both
+transcriptions carry it verbatim and the master image confirms it, so it is printed content; but the
+corpus parser keeps runes only, so all sixteen numbers were dropped, and no file in `analysis/` had
+ever touched them (`grep 4516 / 1820`: nothing). Lane 174's library of ten numeric sequences does not
+include a table of this shape, and Campaign VII covers pp49-51 only.
+
+**Battery.** Twelve motivated readings x three orders (row-major, column-major, reversed) = 36, each
+transliterated through Gematria and scored with the repo's quadgram model: the numbers as character
+offsets into the book's own 12 956-rune stream (forward and reversed), n mod 29, consecutive
+differences mod 29, every decimal digit as a rune index, n mod 26 as letters (A=0 and A=1), the red
+number used as a key ((n - red) mod 29, (n - red) mod 26, (n + red) mod 29), and the row and column
+sums mod 29.
+
+| quantity | value |
+|---|---|
+| readings scored | 36 |
+| best score | **-6.4480** ("digits as rune indices", row-major) |
+| readable reference on this scale | **-4.24**; noise ~ -7.25 |
+| best vs readable band | **far below it** |
+| table-shuffle null (200) | min -8.8613, median -8.0010, p99 -6.8616 |
+| **control 1** (offsets chosen to spell WELCOMEPILGRIMTO) | recovered **exactly**, -4.8207 -> the instrument can see |
+
+**The one reading above the table null is an artefact, and the control says so.** "Digits as rune
+indices" beats the table-shuffle null (p99 -6.86) at -6.4480, but digit `2` maps to rune index 2 =
+`TH`, so the string is mostly TH digrams -- which any quadgram model rewards. Against the correct null
+(200 permutations of the *digits*, which is what shuffling the table does anyway) the real string sits
+at the **24th percentile**: p99 -6.1422, median -6.6099, so **24 % of permutations score at least as
+high**. That is an artefact measured as one, not a lucky reading waved off.
+
+**Verdict: NUL.** No motivated reading of the page-15 table produces rune text or letters anywhere near
+the readable band, and the one near-null survivor is explained by digit frequency under its own null.
+
+**Named residual (not run).** The table as page/line/word coordinates in a *book cipher* sense -- each
+four-digit number indexing a word of some external text -- is not covered: it needs a word-segmented
+reference corpus and an assumed format, and lane 174's equality method does not apply to it. Reopen
+trigger: a published claim naming the reference text and the coordinate convention.
+
+**Why it was worth an hour.** It closes the second non-textual object in the book (after pp49-51) with
+the method the project already trusts (equality + planted control + its own null), and it records the
+one thing a scorer alone would have got wrong: the digit reading's false win. It also fixes a
+corpus-blind spot in writing: the parser discards every printed numeral, so future lanes must not
+assume the rune stream is the whole page.
