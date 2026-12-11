@@ -6929,3 +6929,20 @@ full length: 2-15 per lane out of 33-82 million screened, all of them at null le
 Still open and named: the same three reductions over the *full* 2011-2017 era (126 M more seeds, ~10 min at the current
 rate), the pdfTeX V-DELETE era lane parked at 129 400 3840 of 1 483 228 800, and implicit PHP seeding
 (`GENERATE_SEED()` mixes time, pid and an LCG), which no `mt_srand(time())` sweep can reach.
+
+**Addendum to lane 162 -- the two era lanes finished, and both are 100 % of the plausible era**
+
+| lane | coverage | best | null median / sd | survivors confirmed | verdict |
+|---|---|---|---|---|---|
+| `py27_era` | **189 388 800 / 189 388 800 s (100 %)**, 2011-01-01..2017-01-01 | **-4.7681** at 1 298 858 871 | -4.8700 / 0.0228 | 18, all at null level | **NUL** |
+| `glibc_era` | **189 388 800 / 189 388 800 s (100 %)** | **-4.7643** at 1 344 006 268 | -4.8702 / 0.0233 | 20, all at null level | **NUL** |
+
+This is the item the plan carried as "R27-S2 / py27 2^32 — 83 h on GPU, 1.5 % covered, open choice whether to run it at
+all".  It is now **100 % of the plausible per-second seed era, at book length, drift-aware**, and the answer is a null:
+the best seed in 189 million sits 0.10 nats above the null median, which is the size of a fluctuation.
+
+With this, the coverage ledger's headline figure changes for the first time.  Lane 145 measured per-second coverage of
+the 2011-2017 era as **0.836 %** across the families then run; `py27` and `glibc` are now at **100 %** each, three PHP
+reductions are at 100 % of the 2013-2015 window (lane 162), and their remaining windows are in flight.  The families that
+are still at *zero* per-second coverage are named rather than implied: implicit PHP seeding (`GENERATE_SEED()`), and any
+generator whose seed is not a timestamp at all.
