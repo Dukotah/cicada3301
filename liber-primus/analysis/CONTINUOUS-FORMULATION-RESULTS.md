@@ -6469,3 +6469,11 @@ this project has been made about one of four samples.  Three of them were sittin
 time.  The conclusion does not change -- all four are uniformly random-looking and unrelated to each other -- but
 the sample size of the argument just went from one to four, and the three new ones had never been tested against a
 single hypothesis.
+
+**Addendum to lane 151 -- the preimage hunt for onions 2, 3, 4 is run and null.**  Campaign IX ran this for the
+pp49-51 payload only; `lane_payload_preimage.py` runs it for the whole family: 39 Cicada-shaped strings (koan lines,
+chapter titles, `welcomepilgrimtothegreat`, `845145127`, `761`, `1033`, the sacred-book phrases the solved pages
+actually print) x 8 algorithms (SHA-512, SHA3-512, BLAKE2b-64, SHA-256, SHA3-256, BLAKE2b-32, SHA-1, MD5) x 8 case
+and whitespace variants = **1 448 digests**, each searched as a substring of each of the four strings.  **No hit.**
+Since half of the digests are 32 bytes and the search is substring-based, a match anywhere inside any of the four
+256-byte strings would have been caught, not only at a block boundary.
