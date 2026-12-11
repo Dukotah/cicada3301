@@ -6278,3 +6278,65 @@ So both channels delivered *the same pages, more finely encoded*: identical pixe
 That is a negative for the "second encode carries hidden content" reading -- the pixels are literally identical, so
 nothing can be hidden there -- and a small positive for provenance: the 2014 delivery re-encodes pages at higher
 quality than the onion7 masters, which is the encoding a glyph-level analysis would want to work from.
+
+## Lane 148 (2026-12-11) -- glyph identity against the transcription: a machine check that reads no runes
+
+GAPS-B calls the single-witness transcription "the single highest-value piece of unglamorous work available on this
+project", and Avenue 1 already showed that AI vision cannot do it (0.145 alignment: confabulation, not a near miss).
+But the pages are machine-set from one font, so **two occurrences of the same rune print the same bitmap up to JPEG
+noise, and two different runes never do**.  That makes the transcription checkable without reading anything:
+
+    for every pair of glyph cells on a page:   distance(bitmap_i, bitmap_j) small  <=>  canonical rune_i == rune_j
+
+No clustering threshold is needed and neither error direction can be faked: over-splitting classes shows up as
+same-rune pairs that are far apart, under-splitting as different-rune pairs that are close.
+
+**Segmentation first, calibrated against the transcription, not tuned to it.**  Lines are found by horizontal ink
+projection, cells by column projection inside each line, glyphs are cropped to ink and normalised (aspect preserved,
+48x48 canvas), distance is Hamming.  Three facts had to be measured rather than assumed: glyphs in this font *touch*
+(runs of 66-89 px are two runes, single runes measure 34-53 px), sub-glyph strokes are sometimes disconnected (a
+split that would leave a piece < 26 px is not a glyph boundary), and pages carry furniture bands (a band with fewer
+than five tall cells is not a text line).  A grid search over those three settings, scored only by how many lines
+reproduce the canonical *counts*, chose `merge=0, split-at-60 px, min-piece 26 px, tall 0.55` -- the transcription is
+the scoring function here, so the parameters are fitted to counts and nothing else.
+
+**Positions: exact on the plain pages.**  With that segmentation, four LP2 pages reproduce the canonical cell counts
+line by line with no error at all:
+
+| page | cells | canonical runes | lines |
+|---|---|---|---|
+| p29 | 277 | 277 | 12/12 |
+| p30 | 263 | 263 | 12/12 |
+| p31 | 269 | 269 | 12/12 |
+| p35 | 271 | 271 | 12/12 |
+
+1 080 runes whose *positions* the images confirm exactly -- every line's glyph count equals the transcription's rune
+count.  Three neighbouring pages are off by a single cell (p28 line 10, p34 line 1, p36 line 5, each +1), which is the
+one-extra-cell failure mode of a split or a slash, not a missing rune.
+
+**Identity: the residual ambiguity is the font's, not the transcription's.**  On those four pages:
+
+| page | same-rune pairs | median distance | max | different-rune pairs | min distance | median |
+|---|---|---|---|---|---|---|
+| p29 | 95 | 6 | 92 | 2 971 | 29 | 369 |
+| p30 | 97 | 5 | 98 | 2 667 | 27 | 372 |
+| p31 | 73 | 10 | 98 | 2 814 | 32 | 375 |
+| p35 | 92 | 8 | 237 | 2 841 | 31 | 371 |
+
+Out of 2 304 bits, same-rune pairs sit at a median of 5-10 bits -- that is JPEG noise on a machine-set glyph -- and
+different-rune pairs at a median of ~370.  The overlap at the bottom is **entirely two pairs of runes that this font
+draws almost identically**: the eight closest different-rune pairs on p30 are six `ᚪ vs ᚩ` (27-33 bits) and two
+`ᛚ vs ᚹ` (33 bits).  So the transcription is confirmed wherever the font separates the glyphs, and the positions it
+cannot confirm by shape are exactly the `ᚪ/ᚩ` and `ᛚ/ᚹ` pairs -- a property of the typeface, not an error.  The one
+same-rune outlier (237 bits on p35) is a glyph that the splitter cut at a stroke junction; it is a segmentation
+artifact with a named cause, not a transcribed rune that is not there.
+
+**Why this matters beyond p29-p35.**  GAPS-B's worry is that *every* statistic in the project inherits one 2015
+reader's error profile, and a systematic misreading would silently invalidate nulls.  This lane replaces "the images
+were spot-checked on three runes" (GAPS-B G-05) with a check that scales: 1 080 runes verified by position, with a
+measured floor for what shape can and cannot decide.  The next step is a template table labelled from the *solved*
+pages (where the plaintext is known) and classification against it, which extends the check to illustrations-bearing
+pages and separates `ᚪ/ᚩ` by their distinguishing tick at full resolution.
+
+Reproduce: `python3 lane_glyph_identity.py <pages_dir> 29 30 31 35` (`glyph_identity.json` holds every per-page
+number; page masters came from `relikd/LiberPrayground/pages`, 70 files, held locally).

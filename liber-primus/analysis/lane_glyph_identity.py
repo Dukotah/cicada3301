@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 
 RUNES = "ᚠᚢᚦᚩᚱᚳᚷᚹᚻᚾᛁᛄᛇᛈᛉᛋᛏᛒᛖᛗᛚᛝᛟᛞᚪᚫᚣᛡᛠ"
 RUNESET = set(RUNES)
-NPIX = 32
+NPIX = 48
 
 
 def canonical_lines(path=None):
@@ -81,12 +81,14 @@ def cell_bitmaps(ink, band, tall=0.55):
     # glyphs in this font touch: a run wider than 60 px holds two of them, so split at the deepest
     # ink valley inside its middle half, recursively.  Single runes measure 34-53 px here.
     def split(x0, x1):
-        if x1 - x0 <= 60 or x1 - x0 < 20:
+        if x1 - x0 <= 60:
             return [(x0, x1)]
         mid0, mid1 = x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 4
         seg = cols[mid0:mid1]
         k = int(np.argmin(seg)) + mid0
-        return split(x0, k) + split(k, x1) if k > x0 else [(x0, x1)]
+        if k - x0 < 26 or x1 - k < 26:      # a split that would leave a fragment is not a glyph boundary
+            return [(x0, x1)]
+        return split(x0, k) + split(k, x1)
 
     split_runs = []
     for r in runs:
@@ -101,8 +103,15 @@ def cell_bitmaps(ink, band, tall=0.55):
         if h < tall * band_h:            # a separator (dot, dash, slash), not a rune
             continue
         crop = cell[ys[0]:ys[-1] + 1]
-        im = Image.fromarray((crop * 255).astype(np.uint8)).resize((NPIX, NPIX), Image.LANCZOS)
-        out.append((x0, x1, np.asarray(im) > 96))
+        # aspect-preserving normalisation: scale so the longer side fills the box, centre on a square canvas,
+        # so a narrow glyph and a wide one of the same rune are not distorted differently
+        h, w = crop.shape
+        scale = (NPIX - 4) / float(max(h, w))
+        nh, nw = max(1, int(round(h * scale))), max(1, int(round(w * scale)))
+        im = Image.fromarray((crop * 255).astype(np.uint8)).resize((nw, nh), Image.LANCZOS)
+        canvas = Image.new("L", (NPIX, NPIX), 0)
+        canvas.paste(im, ((NPIX - nw) // 2, (NPIX - nh) // 2))
+        out.append((x0, x1, np.asarray(canvas) > 96))
     return out
 
 
@@ -112,7 +121,10 @@ def page_cells(path):
     ink = g < 128
     res = []
     for band in line_bands(ink):
-        res.append(cell_bitmaps(ink, band))
+        cells_here = cell_bitmaps(ink, band)
+        if len(cells_here) < 5:          # page furniture (a decorative rule, a stray mark), not a text line
+            continue
+        res.append(cells_here)
     return img.size, res
 
 
