@@ -6265,3 +6265,16 @@ server-status image -- whose page identity is not yet established.  For any futu
 higher-quality encodes are the only source of glyph bitmaps that are not already blurred by a q92 re-encode.
 Artifacts and their sha256s: `corpus/A-primary-artifacts/2014/onion_hex_delivery/` (`MANIFEST.json` carries the
 sources, the decode chains and every hash; the multi-megabyte hex texts are re-fetchable and stay out of git).
+
+**Addendum to lane 147 -- both delivered pages identified.**  The delivered encodes were matched against the 70 page
+masters held locally (`relikd/LiberPrayground/pages`), by 200x300 grayscale correlation:
+
+| delivered artifact | page | correlation | pixels | file size vs the circulating copy |
+|---|---|---|---|---|
+| stage06 / fourth onion `data.out` | `0_koan_1_1` | **+1.0000** | max abs diff **0** | 3 010 703 B vs 823 807 B (3.7x) |
+| server-status `3301`+reversed JPEG | `0_welcome_2` | **+1.0000** | max abs diff **0** | 2 116 096 B vs 1 223 337 B (1.7x) |
+
+So both channels delivered *the same pages, more finely encoded*: identical pixels, larger files, no ICC profile.
+That is a negative for the "second encode carries hidden content" reading -- the pixels are literally identical, so
+nothing can be hidden there -- and a small positive for provenance: the 2014 delivery re-encodes pages at higher
+quality than the onion7 masters, which is the encoding a glyph-level analysis would want to work from.
