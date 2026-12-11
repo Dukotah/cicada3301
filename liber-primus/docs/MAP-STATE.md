@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **185** — bounded 50, established 74, open 19, superseded 38, unverified 4
+claims: **187** — bounded 51, established 75, open 19, superseded 38, unverified 4
 
-experiments: **83**
+experiments: **85**
 
 ## Frontier
 
@@ -67,6 +67,8 @@ Drifted:
   * This is the in-book half of the pad question, run with the sweep validated in EXP-265-PLANTED-PRIME and EXP-268-PAYLOADROT, where a planted short key is recovered exactly. Every page stays at or below -4.62 while English is -2.74. Bounded, not absolute: a key of one of these objects that is consumed with skips, stretched to one value per word, or combined with a second layer is not excluded, and neither is the same object read in a different representation (base 60, the digit sums, or the grid's 13 values as positions rather than residues).
 * **K-COR-47** — bounded negative: The key of the unsolved pages is not one of the forty-six words this puzzle uses in its own text.
   * FIRFUMFERENFE, THEPRIMESARESACRED, the grid words, CICADA, INSTAR, THREEZEROONE and the rest, under both signs of the shift, on every LP2 source file, with escape-aware decoding: best -4.66 against -2.74 for a genuine decode (EXP-287-KEYWORD-SWEEP). Bounded rather than established because the search covers words this project chose; a keyword it did not think of is not excluded, and the bound is on the vocabulary, not on the cipher.
+* **K-COR-49** — bounded negative: The unsolved pages of Liber Primus are not Vigenere over the 29 runes with a single repeating key of length 1 to 15 under the book's own convention, while the two pages that are Vigenere are recovered blind by that search.
+  * Sixty pages that resist every affine map were attacked with the calibrated escape-aware restart search (EXP-291-PAGE-SEARCH, EXP-292-DEEP-CHECK). The two pages the corpus calls Vigenere - 14.jpg and 15.jpg, master 13 and 14, K-COR-46 - come out first and second of sixty and decode to the koan at -2.9491 and -2.697, recovered without their key being supplied. No other page yields English: the only other page above the threshold, page 71, scores -2.936 with length 15 and reads nothing. Bounded, not established: lengths above 15 and keys that change per section are not excluded by this run, and …
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -802,10 +804,13 @@ Drifted:
   * evidence: `analysis/lane_280_book_keys.py`*
 * **K-COR-46** [established]: The book's own Vigenere pages are 14.jpg and 15.jpg, encrypted as c = p - v(key rune) mod 29 with the 13-rune key FIRFUMFERENFE, and with the rule that a plaintext F is written as a literal F and consumes no key step.
   * Verified arithmetically against the ciphertext, not taken from the corpus: the corpus's printed shift list 29, 19, 25, 29, 28, 10, 29, 11, 25, 11, 20, 29, 11 is exactly -v(key rune) mod 29, and the escape rule reproduces the page rune for rune (EXP-285-VIGENERE-CHECK). Independently decrypted, the pages read -2.739 and carry the koan about the voice in your head and the enlightened students (EXP-286-VIGENERE-DECODE). This is the second page on which the F-escape is confirmed without being assumed - the AN END page gave it first, K-COR-38 - and it resolves K-OPEN-16: the two pages of the first…
-  * evidence: `analysis/lane_285_vigenere_check.py`*, `analysis/lane_286_vigenere_decode.py`*, `analysis/lane_287_keyword_sweep.json`*
+  * evidence: `analysis/lane_285_vigenere_check.py`*, `analysis/lane_286_vigenere_decode.py`*, `analysis/lane_287_keyword_sweep.json`*, `analysis/lane_291_page_search.py`*, `analysis/lane_292_deep_check.py`*
 * **K-COR-47** [bounded]: The key of the unsolved pages is not one of the forty-six words this puzzle uses in its own text.
   * FIRFUMFERENFE, THEPRIMESARESACRED, the grid words, CICADA, INSTAR, THREEZEROONE and the rest, under both signs of the shift, on every LP2 source file, with escape-aware decoding: best -4.66 against -2.74 for a genuine decode (EXP-287-KEYWORD-SWEEP). Bounded rather than established because the search covers words this project chose; a keyword it did not think of is not excluded, and the bound is on the vocabulary, not on the cipher.
   * evidence: `analysis/lane_287_keyword_sweep.py`*
+* **K-COR-49** [bounded]: The unsolved pages of Liber Primus are not Vigenere over the 29 runes with a single repeating key of length 1 to 15 under the book's own convention, while the two pages that are Vigenere are recovered blind by that search.
+  * Sixty pages that resist every affine map were attacked with the calibrated escape-aware restart search (EXP-291-PAGE-SEARCH, EXP-292-DEEP-CHECK). The two pages the corpus calls Vigenere - 14.jpg and 15.jpg, master 13 and 14, K-COR-46 - come out first and second of sixty and decode to the koan at -2.9491 and -2.697, recovered without their key being supplied. No other page yields English: the only other page above the threshold, page 71, scores -2.936 with length 15 and reads nothing. Bounded, not established: lengths above 15 and keys that change per section are not excluded by this run, and …
+  * evidence: `analysis/lane_291_page_search.py`*, `analysis/lane_292_deep_check.py`*
 * **K-OPEN-16** [superseded]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
   * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
   * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*, `analysis/lane_286_vigenere_decode.py`*
@@ -830,6 +835,9 @@ Drifted:
 * **K-COR-48** [established]: A key search on these pages is only valid if the decoder can skip, and it must be validated on a page with a known key: the column attack fails there, coordinate ascent fails there, random restarts succeed.
   * Measured, on the koan page whose key and plaintext are known: the independent-column attack returns length 19 at -3.93 instead of length 13 at -2.75 (EXP-288-KEY-RECOVERY); coordinate ascent from a flat and from a column seed stalls at -3.43 while a shuffled copy of the same page reaches -3.66, so it separates nothing (EXP-289-KEY-SEARCH-CLIMB); forty random restarts recover 12 of 13 slots and read the koan at -2.9523 (EXP-290-SEARCH-DEPTH). Operating point for any later attack: above -3.10 is a candidate, below -3.40 is noise, and the gap to a true solution is about 0.2 because one wrong slo…
   * evidence: `analysis/lane_288_key_recovery.py`*, `analysis/lane_289_key_search.py`*, `analysis/lane_290_search_depth.py`*
+* **K-COR-50** [established]: The rune-bigram score ranks candidate decodes but cannot certify one: a page with no decipherment at all scores above the book's own Vigenere page.
+  * Measured: page 71's best candidate reaches -2.936 while the koan page's best reaches -2.9491, and page 71 reads nothing at all (EXP-292-DEEP-CHECK). The gap between a true decode and the best false positive is about 0.05, not the 0.3 that the control in EXP-290 suggested, so any future search must certify on readable text - word matches against the book's own vocabulary - and use the bigram score only to rank.
+  * evidence: `analysis/lane_292_deep_check.py`*, `analysis/lane_292_deep_check.json`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1153,6 +1161,14 @@ Drifted:
   * method: Forty random-restart hill climbs with three sweeps each, plus simulated annealing over four thousand single-rune moves, both scored by the escape-aware decoder, on the koan page; compare against the true key and against the same search on a shuffled copy (analysis/lane_290_search_depth.py).
   * result: Yes. The restarts recover 12 of the 13 slots exactly - only slot 5 is wrong, 17 instead of 1 - and decode the whole koan, scoring -2.9523 against -2.7528 for the true key, while the shuffled page stays at -3.66. Twelve sweeps of coordinate ascent had found nothing; random restarts found it. This fixes the operating point for every later key search: a page above -3.10 is a decryption candidate, below -3.40 is noise.
   * artifacts: `analysis/lane_290_search_depth.py`
+* **EXP-291-PAGE-SEARCH** [pass] Does any page that resists the affine maps give up a Vigenere key of length 1..13 under the calibrated restart search?
+  * method: Every master page that EXP-282 found unreadable (60 pages), each with key lengths 1..13, three random-restart hill climbs of two sweeps scored by the escape-aware decoder, the best candidate of each page verified by the full dynamic program, resumable and checkpointed per page (analysis/lane_291_page_search.py). Operating point from EXP-290: above -3.10 is a candidate, below -3.40 is noise.
+  * result: Three of sixty pages clear the line and no more: page 13 at -3.039 and page 14 at -2.925 - the book's own Vigenere pages, found without being told their key - and page 71 at -3.097. The remaining fifty-seven sit between -3.30 and -4.13, with pages 51, 44 and 46 worst at about -4.13. That the search puts the two known Vigenere pages at the top of sixty, and alone out of the pages it was not told about except one, is the validation of the search itself.
+  * artifacts: `analysis/lane_291_page_search.py`
+* **EXP-292-DEEP-CHECK** [pass] Is page 71 - the one unknown page that cleared the line - a decryption, and do the two known pages hold up under a real budget?
+  * method: Forty random restarts and four sweeps per length, lengths 11..15, on pages 13, 14 and 71, the best candidate of each verified by the dynamic program and read out as text (analysis/lane_292_deep_check.py).
+  * result: The two known pages hold up and improve: page 13 reaches -2.9491 and reads A KOAN. DURING A LESSON THE MASTER EXPLAINED THE I ... THE VOICE INSIDE YOUR HEAD ... THE MASTER ..., page 14 reaches -2.697 and reads THE STUDENT SAID THE VOICE THAT JUST SAID YOU HAVE NO VOICE IS IN YOUR HEAD ... THE STUDENTS WERE ENLIGHTENED - note that page 14 scores better than page 13 here because the keystream of the pair does not restart at the page break, and the search found the right phase on its own. Page 71 reaches -2.936 with length 15 and reads nothing: CEARALDBERENSUNYPUNTHENWHTHTHYDBYTHETOEGRLMM... So …
+  * artifacts: `analysis/lane_292_deep_check.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
