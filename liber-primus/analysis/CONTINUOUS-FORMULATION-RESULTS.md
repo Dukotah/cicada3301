@@ -6613,3 +6613,12 @@ permutation of the alphabet would pass identically.  The labels are pinned by th
 plaintext through the committed decoders) and by nothing in this test; that is the honest division of labour, and it is
 the reason the transcription check is now two separate claims (positions: lane 153; consistency: this addendum) rather
 than one overstated one.
+
+**Tried and rejected in lane 153.**  Two further band filters were implemented and measured, and both are worse than
+what the lane keeps.  (1) *Span filter*: drop a band whose ink spans less than 35% of the text block.  It does not
+help `p27` (whose four illustration fragments span wide) and it deletes the canonical short lines of `p36`/`p37`,
+which are genuinely narrow.  (2) *Median-count filter*: drop a band with fewer than half the page's median cell
+count.  This is the tempting one -- it removes `p27`'s 5/5/8/8-cell fragments -- but a real line can have five runes
+(`p32` line 5 is seven, `p39` line 5 is five), so it fixes one page by breaking three.  The lesson is the same as
+everywhere else in this ledger: a filter that improves the score on one page must be tested on the ones whose short
+lines are legitimate, and the canonical transcription is the only thing that knows the difference.
