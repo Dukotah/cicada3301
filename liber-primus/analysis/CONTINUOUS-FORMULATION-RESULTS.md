@@ -6340,3 +6340,41 @@ pages and separates `ᚪ/ᚩ` by their distinguishing tick at full resolution.
 
 Reproduce: `python3 lane_glyph_identity.py <pages_dir> 29 30 31 35` (`glyph_identity.json` holds every per-page
 number; page masters came from `relikd/LiberPrayground/pages`, 70 files, held locally).
+
+## Lane 149 (2026-12-11) -- V-DELETE over pdfTeX: 2^24 seeds, none clears the absolute bar, and a tail-model inconsistency to resolve before calling it a clean null
+
+The two-offset V-DELETE sweep over the pdfTeX family is complete.
+
+| quantity | value |
+|---|---|
+| seeds | 16 777 216 (0 .. 2^24-1), `twooffset smax=4 n=1200`, chunk 16 384 |
+| best score | **-3.4769** at seed **5 886 230** |
+| null of the same instrument | median -3.5826, sd 0.0169 (re-derived at n = 1200 in this run) |
+| marginal z of the best | **+6.25** |
+| cells above 4.0 / 4.5 / 5.0 / 5.5 / 6.0 sigma | 2 478 / 469 / 87 / 12 / 2 |
+| absolute bar for 2^24 from lane 144 | **-3.4400** |
+| verdict by that bar | **NUL** (best is 0.037 nats below the bar) |
+
+So the bar decides it, and that is the one thing lane 144 was built for: the marginal z of 6.25 is exactly the
+statistic that must not be read, because 16.8 million cells produce a large maximum whatever the key is.
+
+**But the exceedance counts contradict the calibration, and that has to be said rather than smoothed.**  Lane 144
+measured this instrument's null tail at **2 cells beyond 5 sigma per 40 000** -- a heavy tail, deliberately measured
+because the Gaussian expectation (0.02 per 40 000) would have been wrong by two orders of magnitude.  Scaled to
+2^24 cells that predicts ~840 cells beyond 5 sigma.  This run produced **87**.  Ten times fewer.  Two readings are
+possible and they have opposite implications:
+
+- the calibration sample (40 000 seeds) over-estimated the tail, so the bar -3.4400 is conservative, and the
+  sweep's maximum at +6.25 sigma deserves one matched check rather than an automatic dismissal;
+- the sweep's own null is not exchangeable with the calibration sample (different chunking, a different draw of
+  seeds), and the bar is the right one.
+
+The two are distinguishable cheaply, and that is queued rather than asserted: re-run the same kernel over a
+2^22-seed random block (not timestamps), record its empirical maximum and its exceedance counts, and compare both
+with the lane-144 numbers at matched N.  If the 2^22 block reproduces ~2-per-40-000 beyond 5 sigma, the calibration
+stands and this lane's null is clean; if it reproduces 0.2-per-40 000, the bar must be re-derived and the pdfTeX
+maximum goes back on the table.
+
+**What is not in question.**  No seed in the covered range decodes the book to English: the best is 1.06 nats short
+of the planted-true level measured in lane 144 (-2.7682), which is where a real key would sit.  The seed that won,
+5 886 230, is 1970-03-08T05:03:50Z as a timestamp, which is outside the era the clock family covers anyway.
