@@ -4610,3 +4610,36 @@ same instrument, since the drift kernel's null is length dependent.
 So the block's single exceedance above 5.0 was a fluctuation, and it was killed by the statistic that was
 built for it rather than by a fresh argument. **Five of six families, every whole minute 2012-2015, at a
 length where the drift leaves the S=16 window: nothing.**
+
+## Lane 107 (2026-12-11) -- the key generation moves onto the device: 2 830/s -> 39 300/s
+
+The running sweep was spending almost all of its time *generating* keys on the host and uploading them:
+6.27 s of generation against 0.63 s of scoring for a batch of 16 384 candidates, i.e. 238 MB of keys per
+batch pushed over the bus, produced by ~14 500 small CuPy calls (265 blocks x 55 draws).
+
+`texgen`, a second kernel in the same module, generates the pdfTeX stream entirely in device code: one
+thread per seed, the 55-word state in local memory, the same recurrence and the same two cycle quirks that
+lane 98 had to discover (`new_randoms` in two halves; the first draw cycle 54 long, later ones 55).
+
+Gates before the switch:
+* **byte-parity**: `keys_device` against the CPU transcription, worst |Δ| = **0** over 4 096 draws for seeds
+  0, 1, 777, 20260101, 2²⁸−1, 2²⁸, 2²⁸+1 (i.e. across the halving boundary);
+* **plant**: the book-length plant is still recovered -- best-of-scan is the truth at **−2.5207**, and the
+  scan now runs at **23 021/s** instead of 2 840/s;
+* **null continuity**: the first chunk after the switch gives −4.8705 ± 0.0233 against the earlier run's
+  −4.8704 ± 0.0231, so the keys really are the same keys and the resumed checkpoint is valid.
+
+| path | generation | scoring | end-to-end |
+|---|---|---|---|
+| host generation (old) | 6.27 s / batch | 0.63 s | **2 830/s** |
+| device generation | 0.50 s / batch | 0.63 s | **23 760/s** (benchmark) |
+| device generation, measured on the live sweep | -- | -- | **39 321/s** (786 432 candidates in 20 s) |
+
+So the 2²⁸ pdfTeX space goes from ~26 h to **under two hours**, and the sweep resumed from its checkpoint at
+5 685 248 rather than restarting. The log's rate column for the resumed run is inflated (it divides the
+total by the time since *resume*); the script is fixed for future runs, and the honest number is the 39 321
+measured above.
+
+One consequence for the queue: the same 2 830/s was the reason several families were called unaffordable.
+At 39 000/s a 2³² family is ~30 h, not 17 days, provided its generator can be written as a kernel too --
+which is a day's work per generator, not a research question.

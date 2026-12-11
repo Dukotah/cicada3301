@@ -106,14 +106,75 @@ extern "C" __global__ void beam(
     for (int w = 1; w < cnt; w++) if (val[w] > best) best = val[w];
     out[b] = best / (float)n;
 }
+
+extern "C" __global__ void texgen(
+    const long long* __restrict__ seeds,   /* B seeds                     */
+    signed char* __restrict__ K,           /* B x m out                   */
+    int B, int m, int order)
+{
+    const long long F1 = 1LL << 28;
+    const long long FH = 1LL << 27;
+    int b = blockIdx.x * blockDim.x + threadIdx.x;
+    if (b >= B) return;
+    long long j = seeds[b];
+    if (j < 0) j = -j;
+    while (j >= F1) j >>= 1;
+    long long st[55];
+    long long k = 1, jj;
+    for (int i = 0; i < 55; i++) {
+        jj = k; k = j - k; j = jj;
+        if (k < 0) k += F1;
+        st[(i * 21) % 55] = j;
+    }
+    for (int w = 0; w < 3; w++) {                     /* warm-up, WEB 2804 */
+        long long x;
+        for (int t = 0; t < 24; t++) { x = st[t] - st[t + 31]; if (x < 0) x += F1; st[t] = x; }
+        for (int t = 24; t < 48; t++) { x = st[t] - st[t - 24]; if (x < 0) x += F1; st[t] = x; }
+        for (int t = 48; t < 55; t++) { x = st[t] - st[t - 24]; if (x < 0) x += F1; st[t] = x; }
+    }
+    signed char* row = K + (long long)b * m;
+    int filled = 0;
+    int first = 1;
+    while (filled < m) {
+        int top = first ? 53 : 54;                    /* see lane 98 on why the first cycle is short */
+        int take = top + 1;
+        if (take > m - filled) take = m - filled;
+        for (int t = 0; t < take; t++) {
+            long long f = st[top - t];
+            long long p = (((f + F1) * (long long)order + FH) / F1) - (long long)order;
+            row[filled + t] = (signed char)((p == order) ? 0 : p);
+        }
+        filled += take;
+        first = 0;
+        if (filled < m) {
+            long long x;
+            for (int t = 0; t < 24; t++) { x = st[t] - st[t + 31]; if (x < 0) x += F1; st[t] = x; }
+            for (int t = 24; t < 48; t++) { x = st[t] - st[t - 24]; if (x < 0) x += F1; st[t] = x; }
+            for (int t = 48; t < 55; t++) { x = st[t] - st[t - 24]; if (x < 0) x += F1; st[t] = x; }
+        }
+    }
+}
 """
 
 
-def _kernel():
+def _kernel(name="beam"):
     import cupy as cp
-    if not hasattr(_kernel, "k"):
-        _kernel.k = cp.RawKernel(SRC, "beam", options=("--ptxas-options=-O3",))
-    return _kernel.k
+    cache = _kernel.__dict__.setdefault("ks", {})
+    if name not in cache:
+        cache[name] = cp.RawKernel(SRC, name)
+    return cache[name]
+
+
+def keys_device(seeds, m, order=N, threads=128):
+    """pdfTeX streams for a batch of seeds, generated on the device (no host upload of keys)."""
+    import cupy as cp
+    seeds = np.asarray(seeds, dtype=np.int64)
+    B = seeds.size
+    sg = cp.asarray(seeds)
+    K = cp.empty((B, m), dtype=cp.int8)
+    k = _kernel("texgen")
+    k((int((B + threads - 1) // threads),), (threads,), (sg, K, np.int32(B), np.int32(m), np.int32(order)))
+    return K
 
 
 def score_kernel(C, Kg, L2, supp=0.812884, W=4):
@@ -192,12 +253,12 @@ def plant(half=1 << 13, n=None):
     done = 0
     for lo in range(truth - half, truth + half, ch):
         seeds = np.arange(lo, min(lo + ch, truth + half), dtype=np.int64)
-        Kg = tex_streams_gpu(seeds, m)
+        Kg = keys_device(seeds, m)
         sc = score_kernel(C, Kg, L2)
         b = int(np.argmax(sc))
         if sc[b] > best:
             best, best_seed = float(sc[b]), int(seeds[b])
-        done += len(seeds)
+        done = st["next"] - lo
         del Kg
         cp.get_default_memory_pool().free_all_blocks()
         print("   %8d/%d  %.0f/s  best %.4f at %s" % (done, 2 * half, done / max(time.time() - t0, 1e-9),
@@ -225,7 +286,7 @@ def sweep(lo, hi, chunk=1 << 14, ckpt=None, order=29):
     nm = None
     while st["next"] < hi:
         seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=np.int64)
-        Kg = tex_streams_gpu(seeds, m, order=order)
+        Kg = keys_device(seeds, m, order=order)
         sc = score_kernel(C, Kg, L2)
         if nm is None:
             nm, nsd = float(np.median(sc)), float(np.std(sc))
@@ -242,7 +303,7 @@ def sweep(lo, hi, chunk=1 << 14, ckpt=None, order=29):
             j = int(np.argmax(z))
             st["flags"].append({"seed": int(seeds[j]), "score": float(sc[j]), "z": float(z[j])})
         st["next"] = int(seeds[-1]) + 1
-        done += len(seeds)
+        done = st["next"] - lo
         if ckpt:
             json.dump(st, open(ckpt, "w", encoding="utf-8"))
         print("%12d/%d  %.0f/s  best %.4f (%s)  flags %d  %s"
