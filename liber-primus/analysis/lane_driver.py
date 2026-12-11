@@ -90,6 +90,36 @@ def keys_for(family, seeds, m, red):
     raise SystemExit("unknown family %r" % family)
 
 
+# ---------------------------------------------------------------- periodic keystream deletion families
+# The power audit (lane 196) measured this instrument at power 1.000 for the keyskip1 class it was
+# built for, 0.265 for keyskip2, and 0.000 for `del2`/`del3` -- that is, a construction that throws
+# away every k-th keystream rune is invisible here, not because it is undecidable but because the
+# scan never generated that keystream. It is decidable: the deletion pattern is fixed, so the used
+# sequence is just a fixed gather out of the generated one, and the same scan covers it at full
+# power. A spec may carry "gap": k >= 2 to sweep the family "keystream minus every k-th rune".
+_GAP_CACHE = {}
+
+
+def _gap_columns(m, k):
+    """Column indices of the keystream this family actually consumes (0-based, length m)."""
+    key = (m, k)
+    idx = _GAP_CACHE.get(key)
+    if idx is None:
+        idx = np.array([i + i // k for i in range(m)], dtype=np.int64)
+        _GAP_CACHE[key] = idx
+    return idx
+
+
+def keys_with_gap(family, seeds, m, red, gap):
+    if not gap or gap <= 1:
+        return keys_for(family, seeds, m, red)
+    idx = _gap_columns(m, gap)
+    need = int(idx[-1]) + 4
+    K = keys_for(family, seeds, need, red)
+    return K[:, idx]
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--specs", required=True)
@@ -153,7 +183,7 @@ def main():
             hi = min(lo + args.chunk, s["hi"])
             t0 = time.time()
             seeds = np.arange(lo, hi, dtype=np.uint32)
-            Kg = keys_for(s["family"], seeds, m, s.get("red", 0))
+            Kg = keys_with_gap(s["family"], seeds, m, s.get("red", 0), s.get("gap", 1))
             if args.prefix and args.prefix < len(C) and "null_median" in s:
                 # Screen on the first P runes; survivors queue up and are confirmed in batches, because a single row
                 # costs 0.42 s (one GPU thread carries the whole 12 956-position chain alone) while 512 rows cost 0.60 s.
@@ -199,7 +229,7 @@ def main():
                 pend = np.asarray(s["pending"], dtype=np.uint32)
                 s["pending"] = []
                 s["since_flush"] = 0
-                Kgp = keys_for(s["family"], pend, m, s.get("red", 0))
+                Kgp = keys_with_gap(s["family"], pend, m, s.get("red", 0), s.get("gap", 1))
                 scp = np.asarray(score_kernel(C, Kgp, L2))
                 del Kgp
                 bp = int(np.argmax(scp))
