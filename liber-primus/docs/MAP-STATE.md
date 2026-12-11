@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **151** — bounded 40, established 52, open 21, superseded 34, unverified 4
+claims: **152** — bounded 40, established 53, open 21, superseded 34, unverified 4
 
-experiments: **36**
+experiments: **37**
 
 ## Frontier
 
@@ -253,6 +253,9 @@ Drifted:
 * **K-EX-26** [bounded]: Re-running the payload-as-key test on the three bytes the code pages correct changes nothing: the skip-aware beam gives -6.732 for the corrected payload against -6.744 for the canonical file, both far below the -5.5 confirm bar, and the period-256 corpus reading gives -7.242 against -7.232 at beam width 64
   * Campaign XVIII's negative (best -6.756, zero hits over -5.5) was measured on canon_256.bin. Lane 235 established that the book itself reads three of those bytes differently -- the case pairs 1l, 0l, 3I -- so the test was re-run rather than assumed, with the same instrument and the same 55 pages, both signs and both atbash states. Three symbols of 256 move the best score by 0.012 in the corrected direction and in the same place (page 15, sign -1, atbash on), which is what a key difference of three positions should do. The bound is the reduced beam width on the whole-corpus reading.
   * evidence: `analysis/lane_236.json`*
+* **K-EXT-09** [established]: The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the seven non-case offsets loses one to five more matches, and the only three surviving differences are the case pairs 1l, 0l, 3I where the code pages read lowercase l, lowercase l and uppercase I
+  * `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the agreement spectrum is a test and not a vote: the mismatch counts run 3, 4, 5, 6, 7, 8, 9 in strict order of how many of those offsets a variant flips, with canon_256.bin alone at 3. That confirms the ink-height resolution at every contested offset except the three case pairs -- a…
+  * evidence: `analysis/lane_237.json`*, `analysis/lane_235.json`*
 * **K-OPEN-15** [bounded]: The 256-byte payload may be the block's own key material: a periodic key with a consuming filter is precisely the escape K-EX-18 leaves open, and the book would then carry its pad internally
   * K-EX-18 excludes every plaintext-independent keystream by the doublet census, but its escape (a) is an output step that depends on the plaintext and consumes the stream -- and a 256-byte cyclic key under the measured 0.807 filter is that. A rigid decode cannot test it (it desynchronises at the first collision, mean wait 29 runes), which is exactly K-OPEN-02's decoder-blindness. The decisive cheap route is the known-plaintext pair: 73.jpg is solved by the totient stream, so its alignment can be reconstructed exactly, and then c - p mod 29 at the aligned positions is the true key, which can be …
   * evidence: `analysis/lane_233.json`*, `analysis/lane_232.json`*, `analysis/campaign18_skip/RUN-payload-skip.log`*, `analysis/lane_236.json`*
@@ -828,6 +831,10 @@ Drifted:
   * method: Campaign XVIII's skip-aware beam, same 55 pages, both signs and both atbash states, run for the code-page payload and for canon_256.bin side by side; plus the period-256 reading over 2 048 runes at beam width 64
   * result: corrected -6.732 / canonical -6.744 (difference +0.012, same page, sign and atbash); period-256 -7.242 / -7.232. Confirm bar -5.5, noise maximum -6.82: neither reads, as before
   * artifacts: `analysis/lane_236.json`
+* **EXP-237-ARBITER** [pass] Which rendering of the contested payload bytes does the book's own notation support?
+  * method: compare the 256 values read out of the code pages against all 34 renderings in analysis/pp49_51 (32 variants plus canon and canon_decpref), byte by byte, and order them by mismatch count
+  * result: canon_256.bin and p256_00.bin (byte-identical files) are closest at 3 mismatches, at offsets 45, 50 and 246, all case pairs of 26; the other 32 renderings sit at 4-9 mismatches, losing matches exactly in proportion to how many contested offsets they flip; canon_256_decpref.bin is last at 9
+  * artifacts: `analysis/lane_237.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

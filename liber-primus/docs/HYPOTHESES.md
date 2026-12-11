@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 21 |
-| ПРОВЕРЕНО | 52 |
+| ПРОВЕРЕНО | 53 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 40 |
 | ОПРОВЕРГНУТО | 34 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 36 |
-| **всего записей** | **187** |
+| экспериментов всего | 37 |
+| **всего записей** | **189** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -69,6 +69,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
+| `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-INST-01` | Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25) | calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3 · [promoted unverified -> established 2026-12-11] calibration recomputed: English in runes -4.018, noise -7.497 +- 0.063, and the bar's caveat recorded as K-INST-13 | `calibrate_scorer.py` |
 | `K-INST-05` | Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴) | calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000 | `audit_unverified.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
@@ -237,6 +238,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-232-PAYLOAD` | What are the three code pages: a codebook, or a byte string -- and is it readable? | pass | `` |
 | `EXP-235-PAYLOADID` | Is the payload on the silent code pages the same object as the OutGuess payload of pages 49-51? | pass | `` |
 | `EXP-236-CORRECTED` | Do the three bytes the code pages supply unlock the payload as a keystream? | negative | `` |
+| `EXP-237-ARBITER` | Which rendering of the contested payload bytes does the book's own notation support? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
