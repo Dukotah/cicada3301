@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **99** — bounded 9, established 6, open 17, superseded 4, unverified 63
+claims: **101** — bounded 8, established 8, open 17, superseded 5, unverified 63
 
-experiments: **5**
+experiments: **6**
 
 ## Frontier
 
@@ -28,7 +28,7 @@ Drifted:
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
-* **K-EX-03** — bounded negative: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
+* **K-EX-03** — **rejected**: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
   * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
 * **K-EX-05** — bounded negative: glibc `random()%29`, state-generation 0, full key space
   * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
@@ -181,6 +181,9 @@ Drifted:
 * **K-STAT-14** [established]: Word validity and the first-rune IoC ratio are unaffected by the segmentation repair
   * validity of tokens longer than two runes is 0.8% (null band 0.5-1.4%, solved-page control 0.750); first/interior IoC 0.998 (band 0.995-1.005). Together with K-STAT-10 and K-STAT-06 this is a reproduction under a corrected corpus, not a new finding.
   * evidence: `analysis/lane_207_word_stats.py`*
+* **K-STAT-15** [established]: The ciphertext monogram is uniform to within 0.06%, and the sampling error of that statement is 0.00057 in IoC x 29 units
+  * 13 136 runes: IoC x 29 = 1.00197, bias-corrected 0.99984; Monte-Carlo null (4 000 flat corpora of the same length) 1.00213 +- 0.00057. The estimator is biased upward by (N-1)/n, which is why the null is measured instead of assumed: an analytic guess put the sd at 0.0175, thirty times too loose, and would have turned a decisive bound into a shrug.
+  * evidence: `analysis/lane_211_monogram_bound.py`*, `analysis/lane_211_monogram_bound.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -209,7 +212,7 @@ Drifted:
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** [unverified]: Simple substitution, Vigenère (all periods), autokey, chain addition
   * excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree
-* **K-EX-03** [bounded]: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
+* **K-EX-03** [superseded]: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
   * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
 * **K-EX-04** [unverified]: Word-level codebook
   * K-STR-04 · lane 197
@@ -229,6 +232,9 @@ Drifted:
 * **K-EX-11** [bounded]: PHP mt_rand under the three standard reductions, both eras, is a completed negative
   * 378.9 M seeds (six lanes of 63.15 M), best -4.78..-4.80 against the readable level, zero flags. Bounded: the sweep covers the three document reductions of mt_srand seeding and not an arbitrary seeding object, so an exotic pre-hash is not excluded.
   * evidence: `analysis/lane_driver_php_php.log`*, `analysis/lane_specs_php_php.json`*
+* **K-EX-12** [established]: Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better
+  * c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth fetching or sweeping. The bound does not touch a keystream that is already uniform (a hash or PRNG stream) nor a keytext that is not a human language, and it assumes a fixed alphabet indexing.
+  * evidence: `analysis/lane_211_monogram_bound.py`*, `analysis/lane_211_monogram_bound.json`*
 
 ### 5. What is still alive
 
@@ -370,4 +376,8 @@ Drifted:
   * method: six lanes, 63 150 208 seeds each (378.9 M total), drift decoder, screening prefix 1 500 runes at z > 5 before full scoring
   * result: all six lanes completed with zero flags and the best score in the -4.78..-4.80 band, which is the wrong-key level of this instrument. Two transcriptions of the corpus and the corrected alphabet do not change that. Recorded as a bounded negative: it covers mt_srand seeding with the three reductions over both eras, not every seeding object PHP could be handed.
   * artifacts: `analysis/lane_driver_php_php.log`, `analysis/lane_specs_php_php.json`
+* **EXP-212-MONOGRAM-BOUND** [pass] Can the monogram distribution separate a uniform keystream from an English-text one, without sweeping any key?
+  * method: convolve the plaintext monogram with the key monogram for three registers (KJV, Mabinogion, the book's own solved pages) and compare the predicted IoC x 29 with the measured corpus; the null is 4 000 multinomial corpora of the same length, because the analytic variance of the statistic is degenerate at an exactly flat distribution
+  * result: ciphertext IoC x 29 = 1.00197, bias-corrected 0.99984, against a Monte-Carlo null of 1.00213 +- 0.00057, so a uniform keystream fits at -0.28 sigma. An English keytext predicts 1.0181 (KJV against the book register), 1.0192 (Mabinogion) or 1.0130 (the book against itself), which is +23 to +34 sigma away. A monoalphabetic substitution would inherit the plaintext monogram directly, 1.465-1.840, and is excluded by three orders of magnitude more.
+  * artifacts: `analysis/lane_211_monogram_bound.py`, `analysis/lane_211_monogram_bound.json`
 
