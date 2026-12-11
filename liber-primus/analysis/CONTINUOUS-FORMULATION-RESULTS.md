@@ -4059,3 +4059,47 @@ memoryless across the gap, which the fixed transition matrix is not.
 Negative result with a bound: **no instrument in this family sees V-DELETE above
 +4.4 sigma**, against +20 for the refusal constructions and ~-2.7 nats of English
 level. C16 stays parked on a named, testable design rather than on a shrug.
+
+## Lane 89 (q1c, 2026-12-11) -- the two-offset DP, and why the deletion dimension is closed
+
+The last instrument worth trying, and it fails in an informative way
+(`lane_pair_dp.py`, n = 240, 40 nulls, d = 0.19, key offset <= 6, plaintext offset
+<= 60, pair cost `log B` when nothing was deleted between the two printed runes,
+`log(B@B)` when one symbol was, `log(B@B@B)` when two, plus `a log d`):
+
+| construction | two-offset DP | single-offset corrected scorer |
+|---|---|---|
+| keyskip (control) | -2.4474, z **+18.90** | -2.4463, +20.42 |
+| **V-DELETE** | -4.0834, z **+1.22** | -3.6007, **+3.62** |
+| V-SILENT | -4.2798, -1.69 | -3.8967, -0.17 |
+| V-TWOLAYER | -4.2950, -1.04 | -4.1327, -1.11 |
+
+**Worse, not better**, and the reason is structural rather than a coding slip. For a
+null key the DP sets `a = 0` everywhere and pays `log B`; for the true key it must
+set `a > 0` at ~37 positions, where it pays `log(B@B)` (a strictly lower number,
+because the squared matrix spreads mass) plus `log d` per deletion. So the model
+*penalises the truth and rewards the null*, and the z collapses. The alternative --
+marginalise over the unknown gap pattern instead of conditioning on it -- is exactly
+the skip-mix LM of lane 88, which gave +3.42.
+
+So all three formulations of the deletion dimension are now measured:
+
+| formulation | V-DELETE z | true-path score |
+|---|---|---|
+| single offset, refusal scorer | +3.62 (+4.35 with three advance steps) | -3.60 |
+| register-matched LM (gapped training text) | +3.85 | -3.43 |
+| marginalsed over gaps (skip-mix LM) | +3.42 | -3.40 |
+| conditioned on gaps (two-offset DP) | +1.22 | -4.08 |
+
+**Bound, stated as a result: no instrument in the key-derived family sees V-DELETE
+above +4.4 sigma**, against +20 for the refusal constructions. And the reason is not
+a missing state dimension -- it is that the gap pattern is unidentifiable from a
+key-derived plaintext: marginalising destroys the signal, conditioning penalises the
+truth, and the training register closes 15 % of the gap. Any instrument that could
+see it must stop deriving the plaintext from the key and search the plaintext
+directly (the beam family, which upstream already reports at 0/40), or the deletion
+must be pinned by something outside the cipher, like the 0.66 % printed doublet rate
+tying d to a measured quantity.
+
+That is how C16 now stands: closed for this instrument family, with four measured
+attempts and a stated reason, rather than parked on one failed test.

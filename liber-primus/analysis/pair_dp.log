@@ -1,0 +1,10 @@
+n = 240, 40 nulls, d = 0.19, two-offset DP (ko <= 6, po <= 60)
+
+  construction      printed    true      null +- sd        z
+  keyskip              240   -2.4474   -4.2315 +- 0.0944   +18.90
+  V-DELETE             194   -4.0834   -4.1879 +- 0.0859    +1.22
+  V-SILENT             180   -4.2798   -4.1346 +- 0.0861    -1.69
+  V-TWOLAYER           240   -4.2950   -4.2101 +- 0.0820    -1.04
+
+  reference: single-offset corrected scorer gives keyskip -2.45 / +20.4 and
+  V-DELETE -3.60 / +3.5.  The registration-free English level is ~ -2.7.
