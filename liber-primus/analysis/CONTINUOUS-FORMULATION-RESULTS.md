@@ -8157,3 +8157,33 @@ codebook that maps one plaintext word to several ciphertext variants (homophonic
 (iii) Tokenisation matters: treating `.` as a separator raises the word count from 3 226 to 3 344 and
 shortens the mean from 4.07 to 3.90; the table above uses the wider tokenisation, and re-running with
 3 226 words does not change any verdict (the repeats are dominated by one-rune words either way).
+
+---
+
+# Lane 198 -- glibc `random() % 29` at gen=0, full 32 bits: closed
+
+The fork's `run_full32.sh` had a defect that left glibc `srandom(t); random()` at state-generation
+zero unswept, which was the highest-prior open generator cell in the P-2 family. It is now swept end
+to end: **16 chunks x 2^28 = 4 294 967 296 seeds = 1.0000 of 2^32**, in 0.84 h wall on the RTX 3070
+(~1.4 M seeds/s pooled), with a checkpoint per chunk (`analysis/seed_sweep/run_gen0_chunks.sh`, raw
+ledger `analysis/seed_sweep/results_gen0_full32.txt`, gitignored).
+
+| quantity | value |
+|---|---|
+| seeds | 4 294 967 296 (all of 2^32) |
+| best score | **-13.0298** |
+| bar (FWER 0.01, re-derived for full-32) | -12.0602 |
+| margin | **+0.9696 below the bar** |
+| hits above -12.1 | **0** |
+| wall | 0.84 h |
+
+Verdict: **NULL, complete coverage.** glibc `random()%29` at gen=0 cannot carry the keystream for
+LP2 on this instrument. Note the margin is large (0.97) and the whole key space was covered, so this
+is a bounded negative rather than a sampled one -- the strongest form available for a generator lane.
+
+**Named limits.** (i) The instrument is the project's own scorer at book length with the drift-aware
+decoder (W=4, supp 0.8129, r<=2); a construction outside that decoder family is not covered by this
+result (lane 196 audits exactly that). (ii) Only the `% 29` reduction is swept; `(y*29)>>32` and
+`y>>1 % 29` variants are separate lanes and were swept elsewhere (P-4 covered the Python/PHP ones).
+(iii) `gen=0` is one state-generation convention out of three in use for glibc; the others are
+separate cells and remain open.
