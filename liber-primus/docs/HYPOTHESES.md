@@ -7,10 +7,10 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 17 |
-| ПРОВЕРЕНО | 25 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 17 |
-| ОПРОВЕРГНУТО | 15 |
-| НЕ ПРОВЕРЕНО | 57 |
+| ПРОВЕРЕНО | 28 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 19 |
+| ОПРОВЕРГНУТО | 17 |
+| НЕ ПРОВЕРЕНО | 50 |
 | экспериментов всего | 28 |
 | **всего записей** | **159** |
 
@@ -44,6 +44,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 
 | id | утверждение | детали, число, граница | пин |
 |---|---|---|---|
+| `K-AUD-01` | "86 doublets, confirmed by two independent transcriptions" | we count 89 in our transcription (85 + 4 + 0) · [promoted unverified -> established 2026-12-11] confirmed, and the folklore was right where we were wrong: the count is 86 in 12 901 pairs (K-STAT-24) and both transcriptions carry the same stream (K-COR-24). Our recorded 89 was the Y-deletion artefact, so the community… | `audit_pass2.json` |
+| `K-AUD-03` | "the big-book running key method gets dumber as the book grows" | true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class · [promoted unverified -> established 2026-12-11] true as a statement about multiplicity, and it is the reason the bars must grow with the corpus: the maxim… | `audit_pass2.json` |
+| `K-AUD-04` | "the 0.66 % doublet rate must be designed to suppress repeats" | we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself · [promoted unverified -> established 2026-12-11] the rate and the suppression are confirmed and now characterised: 86 in 12 901 (K-STAT-24), homogen… | `audit_pass2.json` |
 | `K-COR-16` | The enciphered stream carries 86 doublets, which is the community's number | 86 of 12 955 adjacent pairs = 0.664%. The 89 we had been quoting came from positional counting over a stream that was missing Y. K-COR-10 and K-AUD-01 therefore close in the community's favour: the manuscript figure was right and our 89 was the artefact. | `lane_205_corpus_segmentation.py` |
 | `K-COR-17` | LP2 token lengths sit inside the range of English registers, so length is not evidence of a non-English plaintext | rune lengths per word: KJV 3.794, Mabinogion 3.845, Emerson 4.094, LP2 with breaks joined 4.460, and the known-plaintext PARABLE 4.750. The earlier 0.63-rune gap was measured against the KJV alone; against the book's own register it disappears. What stays open is which English register the nulls should use, not whethe… | `lane_210_register.py` |
 | `K-COR-19` | AN END (slot 55) is not cleartext: it is ciphertext under a totient keystream with F interrupters, and the rig reproduces it | tests/validate.py recovers 73.jpg (LP2 p56, our slot 55) as k_i = (p_i - 1) mod 29 over consecutive primes, shift-down, with every F a candidate null, hitting all seven expected words at score -4.57. So the map's 'AN END, not ciphertext' is wrong and the page is the one known-plaintext pair inside the unsolved block.… | `validate.py` |
@@ -76,6 +79,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 
 | id | утверждение | детали, число, граница | пин |
 |---|---|---|---|
+| `K-AUD-02` | "PRNG and hash-key ciphers are excluded" | not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) · [promoted unverified -> bounded 2026-12-11] true only in the narrow reading. As a *direct* keystream every plaintext-independent source is excluded by mechanism (K-EX-18): P(c_i = c_i+1) is exactly 1/29 for any of them and the book read… | `audit_pass2.json` |
+| `K-AUD-06` | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5… | `audit_pass2.json` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | — |
 | `K-EX-05` | glibc `random()%29`, state-generation 0, full key space | 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198 | — |
 | `K-EX-06` | PHP `mt_rand` under three reductions of standard MT seeding (drift decoder) | 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186 | — |
@@ -100,6 +105,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 
 | id | утверждение | детали, число, граница | пин |
 |---|---|---|---|
+| `K-AUD-05` | "AI/ML will crack it" (UC-GAN, CSA transliteration solvers) | those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise · [promoted unverified -> superseded 2026-12-11] withdrawn as unfalsifiable rather than refuted. It makes no prediction that could fail, and the thing it assu… | `audit_pass2.json` |
+| `K-AUD-07` | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) · [promoted unverified -> superseded 2026-12-11] the premise fails twice over: `SOLVED-PAGES.json` exists neither in data/ nor in analysis/, and the transcriptions contain no solved page at all, so plaintext canno… | `validate.py` |
 | `K-COR-04` | Book page 55 | `AN END`, 85 runes, not ciphertext · slot 55 | — |
 | `K-COR-09` | The "+232 tail" corpus discrepancy | book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*` | `lane_191_*` |
 | `K-COR-12` | A line break splits a word and **carries no marker** in either transcription | proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956,… | `lane_205_corpus_segmentation.py` |
@@ -122,13 +129,6 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 
 | id | утверждение | детали, число, граница | пин |
 |---|---|---|---|
-| `K-AUD-01` | "86 doublets, confirmed by two independent transcriptions" | we count 89 in our transcription (85 + 4 + 0) | — |
-| `K-AUD-02` | "PRNG and hash-key ciphers are excluded" | not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) | — |
-| `K-AUD-03` | "the big-book running key method gets dumber as the book grows" | true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class | — |
-| `K-AUD-04` | "the 0.66 % doublet rate must be designed to suppress repeats" | we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself | — |
-| `K-AUD-05` | "AI/ML will crack it" (UC-GAN, CSA transliteration solvers) | those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise | — |
-| `K-AUD-06` | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) | — |
-| `K-AUD-07` | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) | — |
 | `K-COR-01` | Book pages (slots) transcribed | 57 · `data/krisyotam_runes.txt`, `analysis/lane_191_*` | `krisyotam_runes.txt` |
 | `K-COR-02` | Runes in the whole transcription | 13 136 · same | — |
 | `K-COR-03` | Unsolved runes (book pages 0–54) | **12 956** · same | — |

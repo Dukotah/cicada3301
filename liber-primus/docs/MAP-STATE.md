@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **131** — bounded 17, established 25, open 17, superseded 15, unverified 57
+claims: **131** — bounded 19, established 28, open 17, superseded 17, unverified 50
 
 experiments: **28**
 
@@ -12,11 +12,11 @@ experiments: **28**
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 53 | not admissible as established |
+| claims without evidence | 46 | not admissible as established |
 | evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-03, K-INST-04, K-INST-05, K-AUD-01, K-AUD-02, K-AUD-03, K-AUD-04, K-AUD-05, K-AUD-06, K-AUD-07, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-03, K-INST-04, K-INST-05, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
@@ -25,6 +25,14 @@ Drifted:
 
 ## Do not repeat: rejected or bounded
 
+* **K-AUD-02** — bounded negative: "PRNG and hash-key ciphers are excluded"
+  * not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) · [promoted unverified -> bounded 2026-12-11] true only in the narrow reading. As a *direct* keystream every plaintext-independent source is excluded by mechanism (K-EX-18): P(c_i = c_i+1) is exactly 1/29 for any of them and the book reads 1/150. As a *coverage* statement it is false: glibc gen 0 (K-GEN-01), PHP (K-GEN-03/04), CPython (K-GEN-05), TeX (K-GEN-06) and the hash expansions under the skip-aware beam (K-EX-21) are swept, but glibc's other state conventions (K-GEN-02) and upstream's 25-cell queue (K-GEN-…
+* **K-AUD-05** — **rejected**: "AI/ML will crack it" (UC-GAN, CSA transliteration solvers)
+  * those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise · [promoted unverified -> superseded 2026-12-11] withdrawn as unfalsifiable rather than refuted. It makes no prediction that could fail, and the thing it assumes is absent: an ML search needs structure to optimise, and the OTP bound (K-EX-01) together with the flat monogram and flat bigrams (K-STAT-15, K-STAT-20's off-diagonal, K-STAT-23) leaves nothing at first or second order. The published attempts need a known cipher family or a k…
+* **K-AUD-06** — bounded negative: "the magic square / code pages are decorative"
+  * not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5 square on page 16 remains unmeasured by us, so 'decorative' is unsupported for the table and undecided for the square; both stay under K-OPEN-07
+* **K-AUD-07** — **rejected**: `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext
+  * it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) · [promoted unverified -> superseded 2026-12-11] the premise fails twice over: `SOLVED-PAGES.json` exists neither in data/ nor in analysis/, and the transcriptions contain no solved page at all, so plaintext cannot be paired with ciphertext from them (K-COR-11). The pairing is done from the annotated corpus instead, which is what tests/validate.py does when it re-derives the five known solves
 * **K-COR-04** — **rejected**: Book page 55
   * `AN END`, 85 runes, not ciphertext · slot 55
 * **K-COR-09** — **rejected**: The "+232 tail" corpus discrepancy
@@ -488,20 +496,27 @@ Drifted:
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
-* **K-AUD-01** [unverified]: "86 doublets, confirmed by two independent transcriptions"
-  * we count 89 in our transcription (85 + 4 + 0)
-* **K-AUD-02** [unverified]: "PRNG and hash-key ciphers are excluded"
-  * not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08)
-* **K-AUD-03** [unverified]: "the big-book running key method gets dumber as the book grows"
-  * true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class
-* **K-AUD-04** [unverified]: "the 0.66 % doublet rate must be designed to suppress repeats"
-  * we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself
-* **K-AUD-05** [unverified]: "AI/ML will crack it" (UC-GAN, CSA transliteration solvers)
-  * those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise
-* **K-AUD-06** [unverified]: "the magic square / code pages are decorative"
-  * not established either way — they are simply unmeasured by us (K-OPEN-07)
-* **K-AUD-07** [unverified]: `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext
-  * it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201)
+* **K-AUD-01** [established]: "86 doublets, confirmed by two independent transcriptions"
+  * we count 89 in our transcription (85 + 4 + 0) · [promoted unverified -> established 2026-12-11] confirmed, and the folklore was right where we were wrong: the count is 86 in 12 901 pairs (K-STAT-24) and both transcriptions carry the same stream (K-COR-24). Our recorded 89 was the Y-deletion artefact, so the community number should have been trusted over the local one
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-02** [bounded]: "PRNG and hash-key ciphers are excluded"
+  * not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) · [promoted unverified -> bounded 2026-12-11] true only in the narrow reading. As a *direct* keystream every plaintext-independent source is excluded by mechanism (K-EX-18): P(c_i = c_i+1) is exactly 1/29 for any of them and the book reads 1/150. As a *coverage* statement it is false: glibc gen 0 (K-GEN-01), PHP (K-GEN-03/04), CPython (K-GEN-05), TeX (K-GEN-06) and the hash expansions under the skip-aware beam (K-EX-21) are swept, but glibc's other state conventions (K-GEN-02) and upstream's 25-cell queue (K-GEN-…
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-03** [established]: "the big-book running key method gets dumber as the book grows"
+  * true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class · [promoted unverified -> established 2026-12-11] true as a statement about multiplicity, and it is the reason the bars must grow with the corpus: the maximum of wrong-key scores rises with the number of offsets tried, so a fixed bar is not a test. It is *not* an exclusion of the running-key class; that class is closed by mechanism instead (K-EX-12, >= 23 sigma against any human-language keytext)
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-04** [established]: "the 0.66 % doublet rate must be designed to suppress repeats"
+  * we agree on the rate (0.678 %) and we can now also say **where**: suppression is word-internal (K-STAT-05), which a naive "skip the key" story does not predict by itself · [promoted unverified -> established 2026-12-11] the rate and the suppression are confirmed and now characterised: 86 in 12 901 (K-STAT-24), homogeneous across word lengths (K-STAT-25), and agnostic to both position and symbol (K-STAT-23). Two corrections to the version in circulation: the suppression is global, not word-internal (K-STAT-05 was superseded by K-STAT-13), and the alternative explanation -- a transcription that…
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-05** [superseded]: "AI/ML will crack it" (UC-GAN, CSA transliteration solvers)
+  * those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise · [promoted unverified -> superseded 2026-12-11] withdrawn as unfalsifiable rather than refuted. It makes no prediction that could fail, and the thing it assumes is absent: an ML search needs structure to optimise, and the OTP bound (K-EX-01) together with the flat monogram and flat bigrams (K-STAT-15, K-STAT-20's off-diagonal, K-STAT-23) leaves nothing at first or second order. The published attempts need a known cipher family or a k…
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-06** [bounded]: "the magic square / code pages are decorative"
+  * not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5 square on page 16 remains unmeasured by us, so 'decorative' is unsupported for the table and undecided for the square; both stay under K-OPEN-07
+  * evidence: `analysis/audit_pass2.json`*
+* **K-AUD-07** [superseded]: `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext
+  * it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) · [promoted unverified -> superseded 2026-12-11] the premise fails twice over: `SOLVED-PAGES.json` exists neither in data/ nor in analysis/, and the transcriptions contain no solved page at all, so plaintext cannot be paired with ciphertext from them (K-COR-11). The pairing is done from the annotated corpus instead, which is what tests/validate.py does when it re-derives the five known solves
+  * evidence: `tests/validate.py`*
 
 ### 10. Unknowns that gate everything else
 

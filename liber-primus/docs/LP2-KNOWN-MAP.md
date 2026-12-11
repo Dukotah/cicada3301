@@ -188,17 +188,23 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-INST-10 | A sweep flag is not a candidate: flags must be decoded before they are counted | the tex vdelete-era sweep raised **70** screening flags and its best raw score (−3.4801) sits above the plain scorer's readable level, yet decoding all 70 gives readability **−6.188** against **−6.264** for random same-family keys (English ≈ −2.2; the DP reproduces the sweep score at −3.4729). The trap is that the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance | `analysis/lane_206_flag_decode.py`, `analysis/lane_206_flag_decode.json` | settled |
 | K-INST-11 | Six scripts still carry rune literals that drop Y, none feeding a recorded claim | `lane_172`, `lane_175`, `lane_178`, `lane_183`, `round20/N1/control`, `structure_analysis` omit U+16A3; the ledger cites none of them, so no recorded verdict depends on the defect, but a rerun would repeat it — new lanes take the alphabet from `lp.gematria` only | audit | bounded |
 
-## 9. Audit flags — where a claim in circulation does not survive our measurements
+## 9. Audit flags — community claims, adjudicated
 
-| id | claim in circulation | what we measure | verdict |
+Seven statements were in circulation and quoted here without ever being settled. They are now
+decided against a specific measurement each, and the adjudication lives in the ledger with its
+reason. Two of them matter more than the others: **K-AUD-01 is a case where the folklore was
+right and we were wrong** (86 doublets, not our 89), and **K-AUD-07's premise fails** — the file
+it names does not exist in this repository.
+
+| id | claim in circulation | verdict | why |
 |---|---|---|---|
-| K-AUD-01 | "86 doublets, confirmed by two independent transcriptions" | we count 89 in our transcription (85 + 4 + 0) | reconcile before quoting 86; a 3-doublet difference is a transcription-boundary artefact |
-| K-AUD-02 | "PRNG and hash-key ciphers are excluded" | not excluded — they are a **live** lane with partial coverage only (K-GEN-02…08) | community claim is out of date; ours: `bounded`, not `settled` |
-| K-AUD-03 | "the big-book running key method gets dumber as the book grows" | true as a power statement (more offsets ⇒ higher wrong-key maximum), and it is exactly why bars must grow with the corpus; it is **not** an exclusion of the class | keep the class `bounded` (K-EX-03) |
-| K-AUD-04 | "the 0.66 % doublet rate must be designed to suppress repeats" | the rate is right — **0.664 %**, 86 doublets, and it now matches the community figure exactly (K-COR-16). The *where* is not: the word-internal localisation K-STAT-05 reported fails a permutation null (K-STAT-13), so the deficit is global and the 'filter acts at word boundaries' mechanism has no measurement behind it | K-COR-16 + K-STAT-13 | rate kept, mechanism retracted |
-| K-AUD-05 | "AI/ML will crack it" (UC-GAN, CSA transliteration solvers) | those systems need a *known* cipher family or a *known* language pair; the OTP bound (K-EX-01) plus the flat monogram (K-STAT-09) gives them nothing to optimise | no evidence; treat as out of scope until a construction family is identified |
-| K-AUD-06 | "the magic square / code pages are decorative" | not established either way — they are simply unmeasured by us (K-OPEN-07) | `open`, not "silent" |
-| K-AUD-07 | `SOLVED-PAGES.json` records each solved page's plaintext *and* its method, so plaintext can be paired with its ciphertext | it cannot, and the reason is now settled: the transcriptions contain **no solved page at all** (lane 201) | **superseded by K-COR-11** |
+| K-AUD-01 | "86 doublets, confirmed by two independent transcriptions" | **confirmed** | 86 in 12 901 pairs (K-STAT-24) and both transcriptions carry the same stream (K-COR-24). Our recorded 89 was the Y-deletion artefact — the community number should have been trusted over the local one |
+| K-AUD-02 | "PRNG and hash-key ciphers are excluded" | **true only in the narrow reading** | as a *direct* keystream every plaintext-independent source is excluded by mechanism (K-EX-18); as a *coverage* claim it is false — glibc's other state conventions (K-GEN-02) and upstream's 25-cell queue (K-GEN-08) are unswept |
+| K-AUD-03 | "the big-book running key method gets dumber as the book grows" | **true, but it is not an exclusion** | the maximum of wrong-key scores rises with the number of offsets, which is why bars must grow with the corpus. The running-key class is closed by mechanism instead (K-EX-12, ≥ 23σ) |
+| K-AUD-04 | "the 0.66 % doublet rate must be designed to suppress repeats" | **confirmed, with two corrections** | rate 0.667 % (K-STAT-24), homogeneous across word lengths (K-STAT-25), agnostic to position and symbol (K-STAT-23). The suppression is **global, not word-internal** (K-STAT-05 → K-STAT-13), and the transcription-merge alternative gets no support (K-EXT-08) |
+| K-AUD-05 | "AI/ML will crack it" | **withdrawn as unfalsifiable** | it predicts nothing that could fail, and what it assumes is absent: an ML search needs structure to optimise, and the OTP bound (K-EX-01) with flat monogram and flat bigrams (K-STAT-15, K-STAT-23) leaves none at first or second order |
+| K-AUD-06 | "the magic square / code pages are decorative" | **split verdict** | the code table is not obviously arbitrary — its first field reads 60/58/65/56/**17**, χ² 29.4 on 4 df, p ≈ 6 × 10⁻⁶ (K-COR-23); the 5 × 5 square is still unmeasured by us. Both stay under K-OPEN-07 |
+| K-AUD-07 | "`SOLVED-PAGES.json` records each solved page's plaintext *and* its method" | **premise fails twice** | the file exists in neither `data/` nor `analysis/`, and the transcriptions contain no solved page at all (K-COR-11). The pairing is done from the annotated corpus, which is what `tests/validate.py` does when it re-derives the five known solves |
 
 ## 10. Unknowns that gate everything else
 
