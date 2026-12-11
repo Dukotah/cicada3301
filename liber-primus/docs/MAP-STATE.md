@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **120** — bounded 16, established 17, open 17, superseded 8, unverified 62
+claims: **121** — bounded 16, established 18, open 17, superseded 8, unverified 62
 
-experiments: **19**
+experiments: **21**
 
 ## Frontier
 
@@ -240,6 +240,9 @@ Drifted:
 * **K-STAT-22** [established]: T7 is not an artefact of null choice: the p-values that retired it were read from the wrong column of the same artifact
   * lane 195 reports three separate nulls -- uniform, uniform_W (definition W, the 60 within-word doublets) and encoder -- and the retiring numbers (0.126/0.487/0.745/...) are the uniform_W row. The statistic they were compared against is the S definition, ac1 = +0.380, whose p under the encoder null is 0.00398 and under the smooth-spline null 0.002 (df 3/6) to 0.019 (df 12). So T7 stands at 2.2-3.5 sigma, not at p = 0.126, and the earlier 'T7 is dead' reading is withdrawn; the smooth-null caveat survives, because the amplitude needed to reach ac1 = 0.38 is forbidden by the gap counts (disp 145 +…
   * evidence: `analysis/lane_195_t7_ordering.json`*
+* **K-STAT-23** [established]: The anti-repeat filter is a single global biased coin: agnostic to position and to symbol, with retention 0.193 +- 0.038 (skip 0.807 +- 0.038)
+  * position: no residue class mod 2..12 carries the survivors (m=5: 18/20/22/15/11, p=0.378; best of the sweep m=11 at p=0.033 uncorrected over 11 tests), and the word-start and distance-from-word-start profiles are at expectation. Symbol: the 86 survivors spread over the 29 runes exactly as random placement by row share does (max 7 vs 7.0 +- 1.1, p=0.635; chi-square p=0.540). Combined with K-COR-20 (not insertion, not an increment, not lexical) and K-EX-17, this is the complete description of the rule available from the ciphertext. Two consequences: it validates the soft-suppression model Campa…
+  * evidence: `analysis/lane_225.json`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -521,4 +524,12 @@ Drifted:
   * method: doublet census split into within-word and across-boundary pairs under rule A segmentation, each against its own binomial 1/29
   * result: within-word 64 of 10 179 (z -15.59, lexical model demands 0), across-boundary 22 of 2 722 (z -7.55, lexical model demands 93.9). Both halves are suppressed, so the rule is global and not lexical
   * artifacts: `analysis/lane_223_boundary.py`
+* **EXP-224-SCHEDULE** [negative] Are the surviving doublets at a periodic position, i.e. is the filter a schedule rather than a coin?
+  * method: residue class of every doublet position mod 2..12 against a Monte-Carlo null that resamples positions from the same page, plus word-start and distance-from-word-start structure
+  * result: no period: m=5 gives counts 18/20/22/15/11 (p=0.378), and the largest chi2 in the sweep is m=11 at p=0.033 uncorrected over 11 tests. Word-start doublets 22 against 18.1 expected, distance profile flat. The 1/(5*29)=0.00690 coincidence with the observed 0.00667 is chance
+  * artifacts: `analysis/lane_224_doublet_positions.py`
+* **EXP-225-SYMBOLS** [fail] Does the filter exempt some runes, which would put the survivors on a few symbols?
+  * method: the diagonal of the 29x29 transition matrix: each rune's self-transition count against its own row total, with a null that places the 86 survivors by row share, and the solved pages as the control
+  * result: uniform: largest count 7 (rune ᚫ) against a null of 7.0 +- 1.1 (p=0.635), runes with zero survivors 1 against 1.4 +- 1.1 (p=0.801), chi-square 26.6 against 28.1 +- 7.5 (p=0.540). Solved pages: 49 self-transitions against 61.8 expected, i.e. the same statistic is at chance where the mechanism is absent
+  * artifacts: `analysis/lane_225_self_transitions.py`
 
