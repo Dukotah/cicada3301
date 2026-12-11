@@ -74,7 +74,30 @@ draws. The relation `c = 24 − 2c′` is one of that family and is not distingu
 * Operational note: their §11 "prior work" treats other labs' statements as dated
   snapshots; the same courtesy applies here, and this file is one.
 
-## Open at the time of writing
+## The global-shuffle null, run
+
+`lane_254c_null.py` was run after WSL recovered. It reshuffles the whole corpus and
+re-splits it by the original word lengths, which keeps the multiset, the word-length
+distribution and the absence of replacement, and destroys only the order:
+
+| lag | pairs | observed | observed % | global null | z |
+|---|---|---|---|---|---|
+| 2 | 6990 | 241 | 3.45 | 241.1 +- 15.7 | -0.01 |
+| 3 | 4655 | 169 | 3.63 | 160.8 +- 12.5 | +0.65 |
+| 4 | 3058 | 117 | 3.83 | 105.0 +- 9.9 | +1.21 |
+| 5 | 1975 | 82 | 4.15 | 68.7 +- 8.2 | **+1.63** |
+| 6 | 1228 | 33 | 2.69 | 42.3 +- 6.2 | -1.51 |
+| 7 | 732 | 28 | 3.83 | 25.5 +- 4.9 | +0.51 |
+| 8 | 424 | 15 | 3.54 | 14.3 +- 3.6 | +0.18 |
+| 9 | 248 | 5 | 2.02 | 8.7 +- 2.9 | -1.26 |
+| 10 | 138 | 6 | 4.35 | 4.8 +- 2.1 | +0.58 |
+| 11 | 76 | 5 | 6.58 | 2.8 +- 1.7 | +1.30 |
+| 12 | 44 | 3 | 6.82 | 1.6 +- 1.2 | +1.19 |
+
+No lag reaches 2 sigma against the correct null and lag 5 stands at +1.63, so the
+external lag-5 law is a property of its null, not of the book.
+
+## Note written before the null could be run
 
 `lane_254c_null.py` (the global-shuffle null that preserves word lengths) was
 written but not run: WSL stopped answering to `wsl -e` (WSAETIMEDOUT, distro state
