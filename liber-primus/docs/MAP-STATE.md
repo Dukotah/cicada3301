@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **131** — bounded 19, established 28, open 17, superseded 17, unverified 50
+claims: **132** — bounded 21, established 31, open 17, superseded 18, unverified 45
 
 experiments: **28**
 
@@ -12,11 +12,11 @@ experiments: **28**
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 46 | not admissible as established |
+| claims without evidence | 41 | not admissible as established |
 | evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-03, K-INST-04, K-INST-05, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-02, K-COR-03, K-COR-04, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-04, K-GEN-05, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-03, K-INST-04, K-INST-05, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
@@ -95,8 +95,14 @@ Drifted:
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
 * **K-STAT-18** — **rejected**: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
   * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
+* **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
+  * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
+* **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
+  * combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197 · [promoted unverified -> bounded 2026-12-11] a conjunction of K-STR-01, K-STAT-06 and K-STAT-26, all of which now recompute cleanly, so the composition stands as well as its parts. It is still an inference rather than a measurement: the one direct test of 'position by position' would be that ciphertext word lengths equal plaintext word lengths, and that test is blocked by the same length excess (K-COR-17, K-OPEN-12). Anything that preserves adjacency passes this pair of nulls
 * **K-STR-05** — **rejected**: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
   * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
+* **K-STR-07** — **rejected**: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
+  * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 · [promoted unverified -> superseded 2026-12-11] overtaken by this session's census and superseded by K-STR-09. Upstream's 'at least four constructions give 86 doublets and are indistinguishable' was true when the only statistic was the doublet count; the joint census now separates them -- insertion (ABA 441 vs 446.7, z -0.25), a fixed increment on collision (largest transition 29 vs 15.3), a lexical rule (within 64/10 179, across 22/2 722, both suppressed), a positional schedule (n…
 
 ## Still open
 
@@ -292,25 +298,33 @@ Drifted:
 
 ### 3. Structural conclusions about the mechanism
 
-* **K-STR-01** [unverified]: Word boundaries are preserved by the cipher
-  * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a
-* **K-STR-02** [unverified]: The cipher substitutes **position by position inside words**
-  * combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197
-* **K-STR-03** [unverified]: The doublet deficit is mechanism-side, not key-side
-  * a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1
-* **K-STR-04** [unverified]: No word-level codebook
-  * K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197
+* **K-STR-01** [bounded]: Word boundaries are preserved by the cipher
+  * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
+  * evidence: `analysis/audit_pass2.json`*
+* **K-STR-02** [bounded]: The cipher substitutes **position by position inside words**
+  * combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197 · [promoted unverified -> bounded 2026-12-11] a conjunction of K-STR-01, K-STAT-06 and K-STAT-26, all of which now recompute cleanly, so the composition stands as well as its parts. It is still an inference rather than a measurement: the one direct test of 'position by position' would be that ciphertext word lengths equal plaintext word lengths, and that test is blocked by the same length excess (K-COR-17, K-OPEN-12). Anything that preserves adjacency passes this pair of nulls
+  * evidence: `analysis/audit_pass2.json`*
+* **K-STR-03** [established]: The doublet deficit is mechanism-side, not key-side
+  * a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1 · [promoted unverified -> established 2026-12-11] and it is stronger than the claim: this is arithmetic, not a measurement. With c = p + k for k independent of p, P(c_i = c_i+1) = 1/29 exactly, for any plaintext and any distribution on k, because k_i - k_i+1 must hit one fixed value. No key-side property can produce the observed 1/150, so the deficit cannot be on the key side. K-EX-18 is the same argument stated a…
+  * evidence: `analysis/lane_219.json`*
+* **K-STR-04** [established]: No word-level codebook
+  * K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197 · [promoted unverified -> established 2026-12-11] holds with its power control located: whole-word repeats sit under the null at every minimum length (K-STAT-26), and lane 197 carries the planted codebook that shows the instrument would have seen one (planted score 30 against a null p95 of 19). The bound is the one the lane states: this rules out a codebook over the *observed tokens*, not a codebook that changes the tokenisation itself
+  * evidence: `analysis/lane_197_word_repeats.py`*
 * **K-STR-05** [superseded]: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
   * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
   * evidence: `analysis/lane_199_parable_arithmetic.py`*
 * **K-STR-06** [unverified]: That arithmetic does **not** extend to the enciphered pages
   * 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed
   * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*
-* **K-STR-07** [unverified]: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
-  * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48
+* **K-STR-07** [superseded]: ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data
+  * upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 · [promoted unverified -> superseded 2026-12-11] overtaken by this session's census and superseded by K-STR-09. Upstream's 'at least four constructions give 86 doublets and are indistinguishable' was true when the only statistic was the doublet count; the joint census now separates them -- insertion (ABA 441 vs 446.7, z -0.25), a fixed increment on collision (largest transition 29 vs 15.3), a lexical rule (within 64/10 179, across 22/2 722, both suppressed), a positional schedule (n…
+  * evidence: `analysis/lane_219.json`*
 * **K-STR-08** [unverified]: No prime-sum habit at **word** scale
   * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed
   * evidence: `analysis/lane_200_sacred_primes.py`*, `analysis/CONTINUOUS-FORMULATION-RESULTS.md`*
+* **K-STR-09** [established]: The mechanism that produces the doublet statistic is now determined in shape: one global biased coin, retention 0.193 +- 0.038, agnostic to position, to symbol, to word length and to word boundaries
+  * Upstream's R48-M1 recorded that at least four constructions give 86 doublets at N = 12 956 and are indistinguishable. That was true while the doublet count was the only statistic used. The joint census separates them: insertion would force about 360 extra ABA pictures and there are none (441 against 446.7 expected, z -0.25); a fixed increment on collision would pile the survivors into one transition and the largest cell carries 29 against 15.3; a lexical rule would leave the across-boundary pairs at chance and they are suppressed too (22 of 2 722, z -7.55); a positional schedule would put all…
+  * evidence: `analysis/lane_219.json`*
 
 ### 4. Classes excluded
 

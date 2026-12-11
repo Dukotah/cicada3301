@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 17 |
-| ПРОВЕРЕНО | 28 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 19 |
-| ОПРОВЕРГНУТО | 17 |
-| НЕ ПРОВЕРЕНО | 50 |
+| ПРОВЕРЕНО | 31 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 21 |
+| ОПРОВЕРГНУТО | 18 |
+| НЕ ПРОВЕРЕНО | 45 |
 | экспериментов всего | 28 |
-| **всего записей** | **159** |
+| **всего записей** | **160** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -71,6 +71,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-STAT-24` | The doublet count is 86 in 12 901 adjacent pairs (0.6666 %), and the 89 that circulated here was an artefact | recomputed from the corpus at the current alphabet: 86 doublets over 12 901 in-pair positions; the additive control reads 3.3732 % against the quoted 3.464 %. The 89 came from a hand-written rune literal that dropped Y, which is K-INST-11's failure mode; K-STAT-13 had already corrected the count to 86 while K-STAT-02… | `audit_unverified.json` |
 | `K-STAT-25` | The doublet deficit is homogeneous across word lengths: per-bucket rates 0.24-0.89 %, homogeneity chi-square 4.4 on 10 df | within-word pairs grouped by word length, doublets against the pooled share (0.00629) rather than against 1/29. Rates by length 2..12: 0.24, 0.69, 0.71, 0.60, 0.41, 0.65, 0.85, 0.57, 0.54, 0.33, 0.89 %. The distinction matters methodologically: testing each bucket against 1/29 gives chi-square 235.5 on 10 df and would… | `audit_pass2.json` |
 | `K-STAT-26` | Repeated whole words do not exceed a within-word shuffle null at any minimum length | recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmenta… | `audit_pass2.json` |
+| `K-STR-03` | The doublet deficit is mechanism-side, not key-side | a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1 · [promoted unverified -> established 2026-12-11] and it is stronger than the claim: this is arithmetic, not a measurement. With c = p +… | `lane_219.json` |
+| `K-STR-04` | No word-level codebook | K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197 · [promoted unverified -> established 2026-12-11] holds with its power control located: whole-word repeats sit under the null at every minimum length (K-STAT-26), and lane 197 carries the planted codebook that shows the instru… | `lane_197_word_repeats.py` |
+| `K-STR-09` | The mechanism that produces the doublet statistic is now determined in shape: one global biased coin, retention 0.193 +- 0.038, agnostic to position, to symbol, to word length and to word boundaries | Upstream's R48-M1 recorded that at least four constructions give 86 doublets at N = 12 956 and are indistinguishable. That was true while the doublet count was the only statistic used. The joint census separates them: insertion would force about 360 extra ABA pictures and there are none (441 against 446.7 expected, z… | `lane_219.json` |
 | `K-STR-11` | The Parable arithmetic is verified from our own corpus: 1259 + 1031 + 1229 are the three sentence sums, their product is 1,595,277,641, and its reversal is prime | the three sentences of the PARABLE sum under the Gematria prime valuation to 1259 (LIKE THE INSTAR TUNNELING TO THE SURFACE), 1031 (WE MUST SHED OUR OWN CIRCUMFERENCES) and 1229 (FIND THE DIVINITY WITHIN AND EMERGE). Two traps sit in the derivation and both are load-bearing: the heading PARABLE is not part of any sent… | `lane_227.json` |
 
 ## ЗАКРЫТО С ГРАНИЦЕЙ — опровергнуто, но только в указанных пределах
@@ -98,6 +101,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-GEN-09` | Generator streams in the aggregate (upstream R48-M1) | ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · — | — |
 | `K-INST-10` | A sweep flag is not a candidate: flags must be decoded before they are counted | the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decod… | `lane_206_flag_decode.py` |
 | `K-INST-11` | Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim | audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among th… | `lane_205_corpus_segmentation.py` |
+| `K-STR-01` | Word boundaries are preserved by the cipher | `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against… | `audit_pass2.json` |
+| `K-STR-02` | The cipher substitutes **position by position inside words** | combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197 · [promoted unverified -> bounded 2026-12-11] a conjunction of K-STR-01, K-STAT-06 and K-STAT-26, all of which now recompute cleanly, so the composition stands as well as its parts. It is still an inference rather than a measurement: the one direct test of… | `audit_pass2.json` |
 
 ## ОПРОВЕРГНУТО — было в обороте, потом снято
 
@@ -122,6 +127,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-STAT-11` | **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20** | spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py` | `lane_205_corpus_segmentation.py` |
 | `K-STAT-18` | T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null | ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches t… | `lane_195_t7_ordering.py` |
 | `K-STR-05` | The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime | product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py` | `lane_199_parable_arithmetic.py` |
+| `K-STR-07` | ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data | upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 · [promoted unverified -> superseded 2026-12-11] overtaken by this session's census and superseded by K-STR-09. Upstream's 'at least four constructions give 86 doublets and are indistinguishable' was true wh… | `lane_219.json` |
 
 ## НЕ ПРОВЕРЕНО — в обороте, но здесь не аудировано
 
@@ -168,12 +174,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-STAT-07` | Word-position χ² = 58.0 is noise | 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-10` | Word validity of the ciphertext (16 785-word rune lexicon, len > 2) | **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` | `lane_193*` |
-| `K-STR-01` | Word boundaries are preserved by the cipher | `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a | — |
-| `K-STR-02` | The cipher substitutes **position by position inside words** | combination of K-STR-01, K-STAT-06, K-STAT-08 · lanes 192–197 | — |
-| `K-STR-03` | The doublet deficit is mechanism-side, not key-side | a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1 | — |
-| `K-STR-04` | No word-level codebook | K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197 | — |
 | `K-STR-06` | That arithmetic does **not** extend to the enciphered pages | 0 / 53 pages have all sentence sums prime; within-page-shuffle null median 0, p95 1 → p = 1.000 · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed | `CAMPAIGN-X-FINDINGS.md` |
-| `K-STR-07` | ≥ 4 mechanisms reproduce the doublet statistic equally well, and none is preferred by the data | upstream R48-M1: ≥ 4 constructions give 86 doublets at N = 12 956 and are indistinguishable · upstream round 48 | — |
 | `K-STR-08` | No prime-sum habit at **word** scale | natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located,… | `lane_200_sacred_primes.py` |
 | `K-UNK-01` | Whether an external pad exists at all |  | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) |  | — |
