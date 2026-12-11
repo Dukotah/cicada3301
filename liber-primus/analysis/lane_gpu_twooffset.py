@@ -256,7 +256,9 @@ def sweep(family, lo, hi, n=1200, chunk=8192, ckpt=None):
     thr = (4.0, 4.5, 5.0, 5.5, 6.0)
     allsc = []                     # every score of this session, for an empirical (not assumed) null
     while st["next"] < hi:
-        seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=dt)
+        # int64 then cast: a chunk whose stop value is 2**32 has no uint32 representation, which is
+        # exactly the last chunk of a full-range sweep (the same bug lane_driver had).
+        seeds = np.arange(st["next"], min(st["next"] + chunk, hi), dtype=np.int64).astype(dt)
         sc = score_gpu(C, _keys_for(family, seeds, m), TAB, logit)
         if med is None:
             med, sd = float(np.median(sc)), float(np.std(sc))

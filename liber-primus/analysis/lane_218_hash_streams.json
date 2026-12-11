@@ -1,0 +1,586 @@
+{
+ "prefix": [
+  {
+   "secret": "TUNNELING",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.00153893106753
+  },
+  {
+   "secret": "208",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.09763031061024
+  },
+  {
+   "secret": "35",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.099333047187711
+  },
+  {
+   "secret": "241",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.122024042617561
+  },
+  {
+   "secret": "237",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.125518983607279
+  },
+  {
+   "secret": "220",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.129738415261637
+  },
+  {
+   "secret": "236",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.132229216519915
+  },
+  {
+   "secret": "WARN",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.132952614540232
+  },
+  {
+   "secret": "146",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.134778855406859
+  },
+  {
+   "secret": "ENDOFALLTHINGS",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.137215176335127
+  },
+  {
+   "secret": "180",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.142062976194537
+  },
+  {
+   "secret": "262",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.147061829897097
+  },
+  {
+   "secret": "7",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.156895959321509
+  },
+  {
+   "secret": "78",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.159598670158769
+  },
+  {
+   "secret": "35",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.161353771905611
+  },
+  {
+   "secret": "2014",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.1689985798272655
+  },
+  {
+   "secret": "191",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.169344332962771
+  },
+  {
+   "secret": "186",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.173816013041171
+  },
+  {
+   "secret": "NECESSARY",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.181008606825684
+  },
+  {
+   "secret": "32",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.1816713322025825
+  },
+  {
+   "secret": "INTUS",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.182166195223186
+  },
+  {
+   "secret": "134",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.182645925607035
+  },
+  {
+   "secret": "90",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.184013480102708
+  },
+  {
+   "secret": "32",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.186808693126405
+  },
+  {
+   "secret": "39",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.187364710072334
+  },
+  {
+   "secret": "151",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.18740623465549
+  },
+  {
+   "secret": "95",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.187894991197454
+  },
+  {
+   "secret": "187",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.192683969195072
+  },
+  {
+   "secret": "146",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.193436760467202
+  },
+  {
+   "secret": "34",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.1934978425141205
+  },
+  {
+   "secret": "282",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.193663173151706
+  },
+  {
+   "secret": "291",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.193730932743561
+  },
+  {
+   "secret": "75",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.1937658645719535
+  },
+  {
+   "secret": "284",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.194005036683494
+  },
+  {
+   "secret": "EMERGE",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.1952182586377
+  },
+  {
+   "secret": "243",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.195277684875015
+  },
+  {
+   "secret": "147",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.19741176329245
+  },
+  {
+   "secret": "32",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.197622615161311
+  },
+  {
+   "secret": "1033",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.198236939209701
+  },
+  {
+   "secret": "265",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.202844397580915
+  },
+  {
+   "secret": "289",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.204640368117091
+  },
+  {
+   "secret": "252",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.207371865080155
+  },
+  {
+   "secret": "148",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.209822159387174
+  },
+  {
+   "secret": "122",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.210151942605528
+  },
+  {
+   "secret": "104",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.210650660063226
+  },
+  {
+   "secret": "20",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.211288002426122
+  },
+  {
+   "secret": "273",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.211823723437644
+  },
+  {
+   "secret": "TRUTH",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.212538347649082
+  },
+  {
+   "secret": "184",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.214564208425676
+  },
+  {
+   "secret": "23571113",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.217136545186292
+  },
+  {
+   "secret": "211",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.217258662422088
+  },
+  {
+   "secret": "160",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": 1,
+   "prefix_score": -7.217281950789222
+  },
+  {
+   "secret": "9",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.21735959437947
+  },
+  {
+   "secret": "43",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.217775310204289
+  },
+  {
+   "secret": "10",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.218526018276641
+  },
+  {
+   "secret": "35",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": -1,
+   "prefix_score": -7.2203246857442185
+  },
+  {
+   "secret": "263",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "prefix_score": -7.22154467702333
+  },
+  {
+   "secret": "27",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": 1,
+   "prefix_score": -7.22226236755078
+  },
+  {
+   "secret": "157",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "prefix_score": -7.223235083147838
+  },
+  {
+   "secret": "22",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": -1,
+   "prefix_score": -7.223801510635317
+  }
+ ],
+ "full": [
+  {
+   "secret": "151",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "full_score": -7.458412600357481,
+   "text": "EOEWYPBSITDLEAREATHMIEORLCIAXPAEXSGUNLAEBYPTHEBBAEXAEOEDNGNNSESRTHOELWEOEAPBLAEYTHEILTHAATORTDPEFGTO"
+  },
+  {
+   "secret": "220",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": 1,
+   "full_score": -7.4608905564422585,
+   "text": "RDMIUBPFAEITHFIUFOEAEAESAEXBMSMTOEFEATNGTHABCJBPLNGBAEDXEEOSTEONXXEOTHRIIAWDLPHHBGOETHFEOITHEAELBGJS"
+  },
+  {
+   "secret": "39",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "full_score": -7.4616312021368865,
+   "text": "YBJNAEUJEJLOEYARDYNLNAUUIATHLOETOAWWNGCTHESILCTYINAERLSYTUICESEOEPOEAOIWENGXNGPHAIAEAFTHBMDEAIAWIABW"
+  },
+  {
+   "secret": "284",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "full_score": -7.461678009863513,
+   "text": "YOAEEOJTDWARDHBOENGAIAGEOGRHTTHAEEUDEGEAFIOENEAYWDFNNGONYPIAEAPEOPRXEACOTHFROAWPEAWSUILITHTHSWEIARCI"
+  },
+  {
+   "secret": "TUNNELING",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "full_score": -7.462161591162712,
+   "text": "FHOSCOTEATHPDOEAAEIJXUUYJIEOEDNCEAGYLGOMXNBGNGEIAOHTHPGAEHEADEPSFNTHIACBAEEDRSYEAOEWEOGUAEOFEONIOEOM"
+  },
+  {
+   "secret": "NECESSARY",
+   "mode": "digest29",
+   "algo": "sha256",
+   "sign": -1,
+   "full_score": -7.4644908496838065,
+   "text": "USMULWLCAEOEJGHEAOOOOECHASOEWHOENGIONGDNGNGIAIAETHXIRPJGHYMOERTHEEORTHJGGAIAEOEBTHAEESXPNEOTHTCTHMNG"
+  },
+  {
+   "secret": "7",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "full_score": -7.46488733232906,
+   "text": "TDFUMEAFEAPNADDNGEOCFYPWAENGREIASSOEINGWINAOEEANXEARULOCIEAEAAAENGXILNGREAIXEFIGLYEACDWPTHLOEIAAEOSJ"
+  },
+  {
+   "secret": "90",
+   "mode": "digest29",
+   "algo": "sha1",
+   "sign": -1,
+   "full_score": -7.465113921502933,
+   "text": "EAAEAEAEANGRUOIACGOERPWUPYXRJUNIAEOOEXJSSOAEIAOEPFRSYOEIBMEAMTHMEBTHEFTRALIAOTHOEOTOEFHONWAELEEDEAIA"
+  },
+  {
+   "secret": "243",
+   "mode": "counter",
+   "algo": "sha256",
+   "sign": -1,
+   "full_score": -7.469115442245605,
+   "text": "RETMHGSTHEOIPNGXBWAFYEAEEONGIHTHLTOOFSIATNGNEASLUWTHNMEOFOEREALAMDCUNGGOEFEAOEOXNGRSEOEOAERIJYAERXFC"
+  },
+  {
+   "secret": "78",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": -1,
+   "full_score": -7.478615578066748,
+   "text": "NGAPXTHMJODEBRENGXYPUEALNGSAAIWHYFJURTHSEARNGYGOTAEAEMICHTAEIAYSNGGOPOSEALSUEAUIGOIANNBOENANIAPJAEWG"
+  },
+  {
+   "secret": "35",
+   "mode": "counter",
+   "algo": "md5",
+   "sign": -1,
+   "full_score": -7.482685705522319,
+   "text": "OIEOJEAPESNEAXOEMFXTHJAEJXIDSTHYNFEEANUAOSTXNFTHLULDDWDYIAMDAETHEOUMLSTEYRAEAEUUNITHPEATFGOIAHDHEOXR"
+  },
+  {
+   "secret": "32",
+   "mode": "chain",
+   "algo": "sha256",
+   "sign": 1,
+   "full_score": -7.483638549066304,
+   "text": "NMFIAEUOTHBIRJFOWATHXSWYIAEOCHUATPNAEULEATHSOENEABJXCWEOAOEYBTCUMAEPIAAWYJATUBHSHEYGEOWILXNGHYBBWIMA"
+  },
+  {
+   "secret": "187",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "full_score": -7.483659705400195,
+   "text": "ADELUUEOTOENLYMESHTHUUUEOXEASGEASJOENGOSEANUDYEALISXUCDLWCGTOEXNGAEEAFNOEJOEPATHEAOFTAEAEROOCUCCIAXW"
+  },
+  {
+   "secret": "237",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "full_score": -7.492535274172331,
+   "text": "BUJOEDXDPIASOOBHCPFABOUGALLLMAMESSSMGYTHTPRBYJREAMEAPEMTHEIAFSTTHUDYUNTTBPMLAEWWNGUPTTXCEOEHUSHCUEON"
+  },
+  {
+   "secret": "186",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "full_score": -7.493118416130617,
+   "text": "CETTHGEALOPEOEAHBEAATHEGDFNHIAAOYXDEATHBYREATYAGWAEFIASRNGMSNNGHAELOXOEHPMATHEBTHNIAJFRGCRNGNGIAIJFX"
+  },
+  {
+   "secret": "180",
+   "mode": "chain",
+   "algo": "sha1",
+   "sign": 1,
+   "full_score": -7.4934959295979615,
+   "text": "YIONOEATHSTHDHXFWIADOEBGEIANEEOUXGIAGWJLOEOEAEYEOBEAUXYFXLYAEYIOEIMJTHNGSWXYSEATHECDIBOUCEALOGEOPPWW"
+  },
+  {
+   "secret": "146",
+   "mode": "chain",
+   "algo": "md5",
+   "sign": -1,
+   "full_score": -7.494360882236939,
+   "text": "ATBJNMTHNSJRTHTRRMWMSEAYRCEOREAPICTOERUSAUTHGITHTHEBBFDICLETHLIAEEAOEEONGWIACTASUCNGOOEOECITHEONGEOF"
+  },
+  {
+   "secret": "WARN",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "full_score": -7.495505490663862,
+   "text": "WDJOIFAUTHAENGWSLSNIAAESIINGIAYIAYEAHGJEPPOECTTHAIMBTHMOHEOFOIJXDPEAWEAMMRCCTHMPHTNEALXPAYBUCXBBGAEU"
+  },
+  {
+   "secret": "236",
+   "mode": "counter",
+   "algo": "sha1",
+   "sign": -1,
+   "full_score": -7.496967480420427,
+   "text": "MMEOFAYOEYUPRNGFLOEOHOEOEEAEOIAHEARIIAITHTHPTAPBCNGGJSBGXGYWPNGIRSLFDHEOTEAOETTDASLEARXJEIEAIJGEANGD"
+  },
+  {
+   "secret": "75",
+   "mode": "digest29",
+   "algo": "md5",
+   "sign": 1,
+   "full_score": -7.498232535629808,
+   "text": "LEIPASUEOPREACEOYOWRNGDTHEYLDUDDUEONGSWOETHUFODNGONGJDAEUEOYRESHTYBJOOIMUAHLOHTHEAEAAERHEAHATAEYENUG"
+  }
+ ]
+}

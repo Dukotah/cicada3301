@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **109** — bounded 11, established 13, open 16, superseded 7, unverified 62
+claims: **111** — bounded 13, established 13, open 16, superseded 7, unverified 62
 
-experiments: **12**
+experiments: **14**
 
 ## Frontier
 
@@ -47,6 +47,10 @@ Drifted:
   * 16 generators, 4 survive the flatness prefilter, all decode to noise (-7.47 against a shuffled-stream null of -7.48; readable -4.24). Bounded in two ways: the interrupters the book uses on AN END (every F a candidate null) are not modelled here, and the generator list is finite -- digits of pi/e/sqrt2 are included, OEIS-style sequences are not.
 * **K-EX-14** — bounded negative: Arithmetic keystreams with the interrupter mechanism: no page decodes
   * four prefiltered streams times both signs times 55 pages, greedy F-null decisions: best page -6.877, median -7.51, readable -4.24, nothing above -5.5. Bounded: the decisions are greedy, not a beam, so this says 'greedy finds nothing', not 'no decision set works' -- the honest next step is a beam on the few pages where greedy lifted the score most.
+* **K-EX-15** — bounded negative: Hash-expanded keystreams from book-grounded secrets: negative, and the bound is the secret list
+  * 1 926 streams, best full decode -7.46 against readable -4.24. Bounded in the way that matters: the hash constructions are exhaustive (three standard expansions, three hashes, both signs, unbiased symbol extraction), but the secret list is 107 entries -- this says nothing about a secret that is not a word or number the book itself puts on the page.
+* **K-EX-16** — bounded negative: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
+  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -300,6 +304,12 @@ Drifted:
 * **K-EX-14** [bounded]: Arithmetic keystreams with the interrupter mechanism: no page decodes
   * four prefiltered streams times both signs times 55 pages, greedy F-null decisions: best page -6.877, median -7.51, readable -4.24, nothing above -5.5. Bounded: the decisions are greedy, not a beam, so this says 'greedy finds nothing', not 'no decision set works' -- the honest next step is a beam on the few pages where greedy lifted the score most.
   * evidence: `analysis/lane_216_interrupters.py`*, `analysis/lane_216_interrupters.json`*
+* **K-EX-15** [bounded]: Hash-expanded keystreams from book-grounded secrets: negative, and the bound is the secret list
+  * 1 926 streams, best full decode -7.46 against readable -4.24. Bounded in the way that matters: the hash constructions are exhaustive (three standard expansions, three hashes, both signs, unbiased symbol extraction), but the secret list is 107 entries -- this says nothing about a secret that is not a word or number the book itself puts on the page.
+  * evidence: `analysis/lane_218_hash_streams.py`*, `analysis/lane_218_hash_streams.json`*
+* **K-EX-16** [bounded]: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
+  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
+  * evidence: `analysis/lane_gpu_twooffset.py`*, `analysis/lane_gpu_twooffset.log`
 * **K-GEN-01** [unverified]: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602
 * **K-GEN-02** [open]: glibc, other state-generation conventions
@@ -437,4 +447,12 @@ Drifted:
   * method: for all 1 485 page pairs, the statistic IoC x 29 of c_A - c_B at equal offsets; if the key were the same on every page this difference would be a difference of two English texts and would read high. Null: uniform differences at the same lengths. Prediction computed at the same lengths, not on one long sample
   * result: observed 1.15658 against a uniform null of 1.15632 +- 0.00127, i.e. z = +0.2, and against 1.2392 +- 0.1156 for the shared-key prediction at these lengths. So pages do not share a fixed keystream: the per-page restart reading of AN END does not generalise, which leaves only a stream that runs continuously through the book.
   * artifacts: `analysis/lane_215_shared_key.py`, `analysis/lane_215_shared_key.json`
+* **EXP-218-BEAM** [negative] Point the rig's own interrupter beam at the arithmetic streams, so the family is closed by search instead of by a greedy pass
+  * method: solve.find_interrupters, the beam that recovers AN END, unmodified, at beam width 120, over the four prefiltered streams times both signs times all 55 pages with the stream offset equal to each page's cumulative rune index: 440 combinations
+  * result: best combination -6.768 (n^3, shift-down, page 50), nothing above -5.5, readable being -4.24. The decoded text is dominated by two-letter transliterations (OE, TH, NG, IA), which is why the score stalls well short of English.
+  * artifacts: `analysis/lane_217_interrupter_beam.py`, `analysis/lane_217_interrupter_beam.json`
+* **EXP-219-HASH** [negative] Is the keystream a hash expansion of a short book-grounded secret?
+  * method: 107 candidate secrets (the book's cipher keywords, title and parable words, the famous integers and prime concatenations) x 3 expansions (hash chain, counter KDF, digest as base-29 digits) x 3 hashes x 2 signs = 1 926 streams, symbols taken by rejection so the stream is exactly uniform, screened on the first 400 runes and decoded in full for the top 40
+  * result: best screened score -7.002 while the noise level is -7.4 with sd about 0.1, i.e. exactly the maximum expected among 1 926 noise draws; the full decodes sit at -7.46. Nothing.
+  * artifacts: `analysis/lane_218_hash_streams.py`, `analysis/lane_218_hash_streams.json`
 
