@@ -129,6 +129,9 @@ Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/ci
 | K-INST-03 | Round-19 nine-register panel (`grind27`) | **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable | `analysis/round27/P1-engine/PANEL-RECOVERY-2026-12-11.md` |
 | K-INST-04 | Consequence of K-INST-03 | V1 = 55/64, V2 planted = bit-exact; R27-S2 must **not** be resumed from its parked checkpoint; adopt panel-R36 (bars 4.394 / 4.717) | same document + upstream `round36/GATE-CHANGE.md` |
 | K-INST-05 | Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴) | calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal | lane 199 |
+| K-INST-06 | Power of our own decoder, measured per construction class | 200 trials, z vs 1024 nulls, bar z>5: **keyskip1 1.000**, keyskip2 0.265, **del2/del3 0.000**, free012 0.005, layer_sum 1.000, **layer_k1 0.000**, **vback 1.000**, **vdelete 0.000** | `analysis/lane_196_power_audit.py/.json`, lane 196 | settled |
+| K-INST-07 | The two instruments fail on disjoint classes | our drift decoder scores vback at power 1.000 (z +11.3) where upstream's beam recovers the correct key 0/40; conversely upstream's panel gate covers registers and constructions (vdelete) that we score at 0.000 | lanes 196 + upstream R47 | settled |
+| K-INST-08 | `del_k` (every k-th keystream rune discarded) is decidable, not blind | generating the consumed sequence (`lane_driver` spec field `gap`) takes power 0.000 -> **1.000**: plant recovered at rank 1 of 8192 for k = 1/2/3, z +65 | `analysis/lane_202_gap_family.py` | settled |
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
