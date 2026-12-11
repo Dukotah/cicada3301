@@ -7203,3 +7203,56 @@ two-line congruence rather than a search: no compute was needed, and none should
 **Not claimed.**  This closes the *combine*.  It says nothing about using Gematria values as a **feedback term** (which
 the peer record's phase 9 did and pnotisdev's `prime-value` rows do), nor about a per-position key whose value is a
 prime -- both are index ciphers with a prime-derived key, and are covered by the existing sweeps.
+
+## Lane 172 -- rule-selected subsequences: the sparse-message world, closed with a calibrated instrument
+
+Source: same peer document, blind spot 3.  Every negative in every ledger -- this repo's included -- asks whether the
+**whole** rune stream decodes to English under a positional key.  A message carried by a *selection* of positions
+("the numbers are the direction", read literally) leaves the full-length statistics untouched: the stream stays uniform
+at IoC = 1/29 whether or not a subsequence spells something.  That is a genuine hole in the negatives, and unlike most
+of the queue it is deterministic and cheap, so it was closed today.
+
+**Instrument calibration first**, because a lane without controls cannot be read:
+
+| control | runes | quadgram score |
+|---|---|---|
+| A. readable rune text (solved-page vocabulary, repeated) | 620 | **-4.240** |
+| B. the unsolved ciphertext itself | 13 136 | -7.424 |
+| C. random runes over 29 symbols | 600 | -7.299 |
+
+The scorer separates readable text from noise by **3.06 nats**.  A real selection would be unmissable.
+
+**The rule library (82 usable rules).**  Positions that are prime / composite / square / Fibonacci; totient classes
+(PHI % 29 == 0, PHI even); the ᚠ runes (the interrupter positions); cumulative-Gematria multiples of 29, 1033 and 3301;
+every n-th rune for n = 2..12 with every offset; and every rune identity (positions holding each of the 29 runes).
+Selections under 120 runes are dropped (the scorer cannot separate at that length), and constant-rune selections are
+dropped as non-messages.  Each selection is read six ways -- plaintext, Atbash, reversed, the totient keystream in both
+directions -- plus all 28 Caesar shifts, and the best cell is kept.
+
+**Result.**
+
+| quantity | value |
+|---|---|
+| best real cell | **-7.163** (`cumG % 29 == 0`, n = 422, Caesar 21) |
+| shuffled null (40 draws, *same* rule functions, same readings) | **-7.228 +- 0.043**, max -7.067 |
+| z of the best cell | **+1.51** |
+
+The best of 82 rules sits 1.5 sigma above its own null, and the null's maximum over 40 shuffles (-7.067) is *itself
+better* than the best real cell.  Read against the calibrated instrument, the best selection is **2.9 nats** below
+readable text.  **NUL** -- no rule in this library selects a message.
+
+**Two discipline notes, both from failures in this lane.**  My first version precomputed index lists and applied them
+to a shuffled corpus, so content-dependent rules (positions holding a given rune, cumulative-Gematria multiples) were
+tested against positions selected from the *unshuffled* stream -- a null for a different rule.  The second version's
+top cells were all constant-rune selections (all ᛇ, all ᚻ), which score at a repetition artefact; excluding selections
+with fewer than 8 distinct runes removed them and also removed a spurious +63 sigma.  Both are the same class of error
+this repo keeps catching in others: a scorer asked a question it was not designed to answer.
+
+**Scope, stated honestly.**  This closes the 82 rules named in the peer document and their obvious extensions.  It does
+not close "any selection rule whatsoever" -- the space of functions on 13 136 positions is not enumerable, and a rule
+outside this library (for example one keyed on the solved pages' numbers, or on layout) is not excluded by a NUL here.
+What is now true is that the *motivated* selection rules -- the ones the book's own rhetoric points at -- select no
+message.
+
+**Reopen trigger.**  A named selection rule with a published motivation that yields a subsequence scoring above
+-5.0 (halfway from the null band to readable) or any full-length decode at that level.
