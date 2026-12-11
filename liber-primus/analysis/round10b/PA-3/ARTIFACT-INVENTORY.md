@@ -88,13 +88,13 @@ This is a genuine, period-correct, hand-scale, never-tried input class. It is pr
 |---|----------|-------|-------------|
 | 22 | `232.jpg` / `gqvvmk.jpg` 4chan image + its book-code payload (Crowley riddle) | **no** image; payload text yes | no |
 | 23 | *Liber AL vel Legis* (Book of the Law) | yes (`data/keys/book_of_the_law.txt`) | **yes** (keytext, dead) |
-| 24 | **`3301.iso` "Cicada OS"** (130 MB, Tiny Core; Dropbox `r7sgeb5dtmzj14s`; also `archive.org/details/3301.iso`) | **NO** | **NO** |
+| 24 | **`3301.iso` "Cicada OS"** (136,398,848 B, md5 `74062dee4093c6ca0340cda23f0e994b`; `archive.org/details/3301.iso`) | **yes** — pulled, 11 files, all hash-recorded (lane 129) | **yes** — ISO9660 walk; `DATA/` pads hash-identical to the mirror, `AUDIO/761.MP3` identical to the IA official file |
 | 24a | └ `DATA/_560.00` (3,992,970 B) — author's own XOR pad | **yes** (`krisyotam/cicada3301`) | **yes** (lane 126: 7 cells, best z +2.18 vs -4.7872±0.0174 null — NUL) |
 | 24b | └ `DATA/560.17` (1,183,811 B) — pad, offset-addressed by phone posters | **yes** (mirror) | **yes** (lane 126: -0.52 / -0.82 — NUL) |
 | 24c | └ `DATA/560.13` (118,818,811 B) — pad, offset-addressed by phone posters | pointer only; **real object via the LFS batch API** (lane 126) | no — 113 MB, offset-addressed |
 | 24d | └ `usr_local_bin/prime_echo` (12,248 B — **not an ELF**: `/bin/ash` script echoing primes with sleeps) + `usr_local_bin/cicada` (106 B) | **yes** | **yes** (lane 126: bytes cycled, z +0.19 / +0.34 — NUL; its real channel is *timing*) |
 | 24e | └ `tmp/folly`, `tmp/wisdom` (3,368 B — **byte-identical**, md5 0c7d18e82cdac189d165706db4064a84: one file under two names) | yes (`armada_osint/artifacts/folly.bin`, `wisdom.bin`) | **yes** (lane 126: cycled, z +1.27 — NUL) |
-| 24f | └ `SPLASH.RLE`, `3301.img` filesystem, boot prime sequence (pauses at 1033, 3301) | **NO** | **NO** |
+| 24f | └ `SPLASH.RLE` (14,120 B), `3301.img` filesystem (5,494,774 B), boot prime sequence (pauses at 1033, 3301) | **yes** (lane 129) | **yes** — `SPLASH.RLE` offsets 0/1033/3301 and `3301.IMG` offsets 0/1033/3301, all NUL (best z +1.55) |
 | 25 | Boot-screen text `@1231507051321 / The key is all around you.` | text | no |
 | 26 | `761.mp3` "The Instar Emergence" (4,010,732 B) + ID3 + hidden parable poem + parable number 1,595,277,641 | **yes** (`puzzles/2013/artifacts/761_The-Instar-Emergence.mp3`) | **partly** — the *poem text* and *1595277641 as a PRNG seed* were fed (`armada20/prng_attack.py`, `campaign18_skip/armada/numeric_skip.py`); the **4 MB of MP3 bytes as a mod-29 keystream: never** |
 | 27 | **`twitter.txt`** — the full @1231507051321 hex tweet stream (~138 KB, 65 B/tweet, Jan 6–8 2013) | **NO** | **NO** |

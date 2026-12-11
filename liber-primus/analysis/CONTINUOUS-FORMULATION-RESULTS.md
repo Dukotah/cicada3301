@@ -5380,3 +5380,161 @@ unrelated object (book code, server-status field, phone number), re-run this lan
 **What is left of Tier 1.** Row 24f: `SPLASH.RLE` and the `3301.img` filesystem inside the 130 MB
 `archive.org/details/3301.iso` -- never pulled, the only Tier-1 row whose bytes are still absent. Tier-1 item 6
 resolves to `prime_echo` (tested here) plus `usr_local_bin/cicada` (106 B wrapper).
+
+## Lane 127 (2026-12-11) -- `DATA/560.13` resolved and fed at its own published offsets
+
+Lane 126 recorded that the community mirror holds `560.13` only as a 134-byte Git LFS pointer. The pointer is
+enough: the object is world-readable through the LFS batch API, and a `POST /info/lfs/objects/batch`
+(`operation: download`) returns a signed S3 URL. Downloaded in 39 s, **118 818 811 bytes, sha256
+`db79072ce580efa54acf5f31f3ef0eb00aef867871a051d04e27ee5e7fbc112f`** -- byte-for-byte the pointer's claim.
+
+**What the file is.** Byte entropy **8.0000 bits**, byte histogram flat to four decimal places
+(3.89e-3 .. 3.92e-3 per value against a uniform 3.906e-3), adjacent-equal-byte count 464 502 against a uniform
+expectation of 464 136. This is the cleanest uniform blob in the whole corpus of Cicada artefacts -- unlike
+`_560.00` and `560.17`, which are compressed text and therefore structured. `560.13` is a random pad in the literal
+sense: no internal structure to exploit, nothing to invert.
+
+**Why it still had to be fed.** These are the only bytes the author ever addressed *by offset in public*:
+`Dataset:13 / Offset:12821` and `Dataset:17 / Offset:77977` are the poster instructions. "Read the pad at the stated
+offset" is the author's own addressing mode, so it is the one form of the pad hypothesis that needed running, and it
+could not run before today because the file was not held.
+
+| stream | score | z |
+|---|---|---|
+| offset 0, fwd | -5.0880 | +1.22 |
+| offset 0, rev | -5.0865 | +1.25 |
+| offset 12821, fwd | -5.1434 | +0.02 |
+| offset 12821, rev | -5.1311 | +0.29 |
+| offset 77977, fwd | -5.1736 | -0.63 |
+| offset 77977, rev | -5.0861 | +1.26 |
+
+null (4 random offsets of `560.13` + 4 white streams, len(K) = 3000): **-5.1443 +- 0.0464**.
+
+**Verdict: NUL**, best z = +1.26 at 77977 reversed, no cell above the bar.
+
+**An instrument fact this lane forced, and one it ruled out.** The null here (-5.1443) sits 0.36 nats below the
+white-stream null of lanes 122-126 (-4.7872 +- 0.0174) for the same n, which at first looks like the `byte % 29`
+bias (residues 0..23 receive nine byte values, 24..28 eight -- a 12.5% relative bias) poisoning every earlier pad
+verdict. It is not the bias. Handing the *same* stream to the DP as 3000 runes of key scores -5.1497 and as 4400
+runes scores -4.7897; white noise moves by the same amount (-5.1436 vs -4.7991). **The drift budget of the DP
+scales with `len(K)`, so the score level is a function of the key length handed in, and a null must be built at the
+same `len(K)` as the cell it judges.** Lanes 122-126 satisfied that implicitly (`need = n + 1400` for both stream
+and null); this lane satisfied it at `len(K) = n`. At equal length the `% 29` bias is worth **0.0007 nats**
+(-5.1443 file vs -5.1436 white), i.e. nothing. Both earlier verdicts stand, and lane 128 re-checks the one part of
+the null that is still questionable -- its *species*, not its length.
+
+**Named trigger to reopen.** `560.13` is 113 MB, so an exhaustive offset sweep at 1.5 s/cell over 10^5 offsets is
+~2 days of one core, and the published offsets are the only ones with a reason attached. Any object yielding a
+numeric offset (book code, server-status field, phone number, `1595277641` reduced mod the file length) re-enters
+here.
+
+## Lane 128 (2026-12-11) -- every pad verdict re-judged against a null from its own file, at its own key length
+
+Lanes 122-127 judged pad streams (a file's bytes mod 29) against nulls made of white random bytes. Two things can
+be wrong with that: the null may have the wrong *length*, or the wrong *species*. This lane settles both by
+re-scoring every reported pad cell against 16 random offsets of **the same file**, at the same `len(K)`.
+
+**The length question, settled first (and it was a real trap).** The instrument's score level is a function of
+`len(K)`, not only of the ciphertext length: the same stream scores **-5.1497** when the DP is handed 3000 runes of
+key and **-4.7897** when handed 4400, and white noise moves by exactly the same amount (-5.1436 vs -4.7991). The
+drift budget scales with the key handed in. Lanes 122-126 satisfied the rule implicitly (`need = n + 1400` for both
+stream and null); lane 127 satisfied it at `len(K) = n`. What is **not** an effect is the `byte % 29` bias
+(residues 0..23 receive nine byte values, 24..28 eight -- a 12.5% relative bias): at equal length a uniform file
+stream and white noise score -5.1443 and -5.1436, a **0.0007 nat** difference. So no earlier verdict was poisoned by
+the reduction.
+
+**The species question, settled second.** Each cell below is `file_byte % 29` from its reported offset, judged
+against 16 offsets of the same file, `len(K) = n + 1400`.
+
+| file | offset | score | matched null | z_file | z_white (as reported) |
+|---|---|---|---|---|---|
+| `761.mp3` | 0 | -4.7897 | -4.7712 +- 0.0199 | -0.93 | -0.14 |
+| `761.mp3` | 10 | -4.8078 | -4.7712 +- 0.0199 | -1.84 | -1.19 |
+| `761.mp3` | 206 | -4.8065 | -4.7712 +- 0.0199 | -1.77 | -1.11 |
+| `761.mp3` | 1024 | -4.7846 | -4.7712 +- 0.0199 | -0.67 | +0.15 |
+| `761.mp3` | 4096 | -4.7888 | -4.7712 +- 0.0199 | -0.88 | -0.09 |
+| `interconnected.mp3` | 0 | -4.7654 | -4.7671 +- 0.0236 | +0.07 | +1.25 |
+| `mp3stego.mp3` | 0 | -4.7744 | -4.7817 +- 0.0172 | +0.43 | +0.74 |
+| `DATA/_560.00` | 0 | -4.7494 | -4.7719 +- 0.0209 | **+1.08** | **+2.17** |
+| `DATA/560.17` | 0 | -4.7963 | -4.7711 +- 0.0194 | -1.30 | -0.52 |
+| `560.13` | 0 | -4.7725 | -4.7748 +- 0.0199 | +0.11 | +0.84 |
+| `560.13` | 12821 | -4.8010 | -4.7748 +- 0.0199 | -1.32 | -0.79 |
+| `560.13` | 77977 | -4.7886 | -4.7748 +- 0.0199 | -0.69 | -0.08 |
+| `tmp/folly` = `tmp/wisdom` | 0 | -4.7651 | -4.7562 +- 0.0121 | -0.73 | +1.27 |
+| `prime_echo` | 0 | -4.7549 | -4.7549 +- 0.0223 | -1.30 | +0.19 |
+
+**Verdict: every pad cell stays NUL, and the strongest cell gets weaker.** The matched nulls sit within 0.02 nats
+and the same spread as the white nulls for all eight files, so the species was not the problem either; what changes
+is the top of the list -- `DATA/_560.00`, the one file the author demonstrably used as a pad, drops from **+2.17 to
++1.08**, i.e. from "the largest z in the pad family" to "one noise draw among seven". The pad hypothesis is now
+closed with a null that is correct in both length and species, which is the only form of closure worth recording.
+
+**What this lane changes for the future.** Any pad or keystream test in this project must report `len(K)` alongside
+its score, because the same stream moves 0.36 nats between `len(K) = n` and `len(K) = n + 1400`; and its null must
+be built from the same file at the same `len(K)`. `lane_pad_matched_null.py` is the reference implementation.
+
+## Lane 129 (2026-12-11) -- `3301.iso` pulled: Tier 1 closed, and every pad used in lanes 122-128 re-provenanced
+
+Row 24f was the last Tier-1 entry whose bytes this project had never held: `SPLASH.RLE` and the `3301.img`
+filesystem inside the Cicada OS image. The image is on the Internet Archive as item `3301.iso`
+(`3301.iso`, 136 398 848 B, `md5 74062dee4093c6ca0340cda23f0e994b`), downloaded here in 6 m 31 s and verified
+against that md5. It is a plain ISO9660 image with **11 files** and it is small enough to read whole with a
+dependency-free reader (`lane_iso3301.py`; no `pycdlib`, no root, no loop mount):
+
+| size | path | md5 |
+|---|---|---|
+| 4 010 732 | `AUDIO/761.MP3` | `946a3ba94aac53ef30415eaa489bcecb` |
+| 5 494 774 | `BOOT/3301.IMG` | `7b0a838c1fb3944987a8575ec31fc9ee` |
+| 2 048 | `BOOT/ISOLINUX/BOOT.CAT` | `dbae40340e87d017ed9603bf30d1a80a` |
+| 14 336 | `BOOT/ISOLINUX/ISOLINUX.BIN` | `b4517407bc64c32512186471516f101f` |
+| 214 | `BOOT/ISOLINUX/ISOLINUX.CFG` | `f6ab8379cef6a214b599261ccbda28a5` |
+| 12 | `BOOT/ISOLINUX/ISOLINUX.TXT` | `203103eedf90cdc010b93b7d14aa86f3` |
+| 14 120 | `BOOT/ISOLINUX/SPLASH.RLE` | `b24275fa489dcc8556897e62475fae39` |
+| 2 491 968 | `BOOT/VMLINUZ.` | `ff666714e537dca1cc1b8bfea044497f` |
+| 118 818 811 | `DATA/560.13` | `9e8fa7bbbf76d8212552cfd6bf4c7a2d` |
+| 1 183 811 | `DATA/560.17` | `69416398e9d3038f2aa5dab93c1debb8` |
+| 3 992 970 | `DATA/_560.00` | `914936255ba0a5e5be17f30b381a7a5f` |
+
+**Provenance: every pad fed in lanes 122-128 is now known to be the author's own bytes.**
+
+- `DATA/_560.00` from the ISO is `md5 914936255ba0a5e5be17f30b381a7a5f`, **byte-identical** to the copy the
+  community mirror served (lane 126).
+- `DATA/560.17` from the ISO is `69416398e9d3038f2aa5dab93c1debb8`, **byte-identical** to the mirror copy.
+- `DATA/560.13` from the ISO is **sha256 `db79072ce580efa54acf5f31f3ef0eb00aef867871a051d04e27ee5e7fbc112f`**,
+  i.e. exactly the LFS object lane 127 fetched, and the ISO is where the size 118 818 811 comes from.
+- `AUDIO/761.MP3` in the ISO is `946a3ba94aac53ef30415eaa489bcecb`, **byte-identical** to the Internet Archive item
+  `cicada-761` that lanes 122 and 128 fed.
+
+So the mirror is faithful for this family, and the pad lanes were never scoring a substitute file. That was worth
+checking: `560.13` in the mirror exists only as a pointer, and a lane reading a pointer's 134 bytes as a pad would
+have produced a null that meant nothing.
+
+**The two never-held rows, fed** (`lane_iso_feed.py`; per-file null of 16 offsets, `len(K) = 4400`, lane-128 method):
+
+| stream | offset | score | matched null | z |
+|---|---|---|---|---|
+| `SPLASH.RLE` | 0 | -4.8286 | -4.7807 +- 0.0192 | -2.49 |
+| `SPLASH.RLE` | 1033 | -4.7509 | -4.7807 +- 0.0192 | +1.55 |
+| `SPLASH.RLE` | 3301 | -4.7509 | -4.7807 +- 0.0192 | +1.55 |
+| `3301.IMG` | 0 | -4.7920 | -4.7612 +- 0.0242 | -1.27 |
+| `3301.IMG` | 1033 | -4.7968 | -4.7612 +- 0.0242 | -1.47 |
+| `3301.IMG` | 3301 | -4.7794 | -4.7612 +- 0.0242 | -0.75 |
+| `761.MP3` (ISO copy) | 0 | -4.7897 | -4.7676 +- 0.0203 | -1.09 |
+| `761.MP3` (ISO copy) | 206 | -4.8065 | -4.7676 +- 0.0203 | -1.92 |
+
+Offsets 1033 and 3301 are the boot sequence's own pause points, so they are the only numbers the artefact itself
+nominates. **Verdict: NUL** -- best z = +1.55, and the rarities cancel: two independent offsets of `SPLASH.RLE` agree
+to 1e-5 in score (`-4.7508813478` vs `-4.7508893732`) not through a bug but because the RLE strip is 29-valued and
+highly repetitive, so its windows are structurally alike. `3301.IMG` is below its own null at all three offsets.
+
+**Tier 1 is now empty.** Every row of the inventory's list of "author-authored keystream files" has been held,
+hash-verified and fed at its published addressing mode; the class is closed with nulls built from the same files.
+`BOOT/VMLINUZ.` (the kernel) and `ISOLINUX.BIN` are boot plumbing, not payloads, and are recorded as held-but-untested
+with that justification rather than left silent.
+
+**One asymmetry worth naming for whoever comes next.** The ISO is the *only* Cicada artefact that arrived with a
+complete file manifest. It lists `DATA/560.13` at 118 MB -- 87% of the image's payload -- and that file is uniform
+noise by every measurement in lane 127. The author shipped an 113 MB random pad inside a 130 MB CD image and addressed
+it by offset in public. Whatever else is true, that is a *use of randomness as a delivery mechanism*, and it is the
+strongest single piece of evidence in the project that pad-based delivery was in her vocabulary a year before Liber
+Primus.
