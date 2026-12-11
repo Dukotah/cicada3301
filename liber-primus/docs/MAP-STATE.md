@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **205** — bounded 57, established 84, open 22, superseded 38, unverified 4
+claims: **206** — bounded 58, established 84, open 22, superseded 38, unverified 4
 
-experiments: **111**
+experiments: **112**
 
 ## Frontier
 
@@ -81,6 +81,8 @@ Drifted:
   * 160 016 seeds screened by a repair-tolerant window screen, the best 300 per timestamp decoded by the two-draw dynamic program, 4 800 decodes in all: the best score is -3.8879 and no candidate carries an adjacent pair of dictionary words, where a genuine decode scores about -2.70 and the koan page produces five such pairs. The power is measured, not assumed: the same screen puts the seed that made the control ciphertext 161st of 10 001 (gap -1.71 to the top, inside the retained 300), and the dynamic program then recovers that page at 0.901 overlap (EXP-316-WINDOW-PIECEWISE). Bounded: ten thous…
 * **K-COR-64** — bounded negative: No unsolved page is a repeating four-rune key under the repair model, and this time the search is an enumeration: all 707 281 keys were tried, with a control that recovers its own page from rank 1.
   * EXP-318-FOUR-KEYS. The screen keeps the true key at rank 1 of 707 281 on a page generated from a known four-rune key (0.956 of the plaintext recovered, -3.0549) and the shuffled control reaches only -3.8144; on the sixty unsolved pages every candidate is below -3.52 and none carries an adjacent pair of dictionary words. This is the first key length where the map can say 'tried them all' instead of 'the search did not find it', which is the distinction K-COR-57 said the earlier negatives lacked.
+* **K-COR-65** — bounded negative: No unsolved page is a repeating key of one, two or three runes under the repair model: every such key was tried, and with four runes (K-COR-64) that closes the whole range from one to four.
+  * EXP-320-SHORT-KEYS, controls at rank 1, 2 and 1 of 29, 841 and 24 389 keys with 0.948, 0.937 and 0.968 of the plaintext recovered on generated pages, and no candidate on the sixty unsolved pages carrying an adjacent pair of dictionary words (best -3.6801). Together with K-COR-64 this is the range the map can state as enumerated rather than as searched; five runes is the run in progress, and six is out of reach at 594 million keys without a coarser screen.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -850,6 +852,9 @@ Drifted:
 * **K-COR-64** [bounded]: No unsolved page is a repeating four-rune key under the repair model, and this time the search is an enumeration: all 707 281 keys were tried, with a control that recovers its own page from rank 1.
   * EXP-318-FOUR-KEYS. The screen keeps the true key at rank 1 of 707 281 on a page generated from a known four-rune key (0.956 of the plaintext recovered, -3.0549) and the shuffled control reaches only -3.8144; on the sixty unsolved pages every candidate is below -3.52 and none carries an adjacent pair of dictionary words. This is the first key length where the map can say 'tried them all' instead of 'the search did not find it', which is the distinction K-COR-57 said the earlier negatives lacked.
   * evidence: `analysis/lane_318_four_keys.py`*, `analysis/lane_318_four_keys.json`*
+* **K-COR-65** [bounded]: No unsolved page is a repeating key of one, two or three runes under the repair model: every such key was tried, and with four runes (K-COR-64) that closes the whole range from one to four.
+  * EXP-320-SHORT-KEYS, controls at rank 1, 2 and 1 of 29, 841 and 24 389 keys with 0.948, 0.937 and 0.968 of the plaintext recovered on generated pages, and no candidate on the sixty unsolved pages carrying an adjacent pair of dictionary words (best -3.6801). Together with K-COR-64 this is the range the map can state as enumerated rather than as searched; five runes is the run in progress, and six is out of reach at 594 million keys without a coarser screen.
+  * evidence: `analysis/lane_320_short_keys.py`*, `analysis/lane_320_short_keys.json`*
 * **K-OPEN-16** [superseded]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
   * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
   * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*, `analysis/lane_286_vigenere_decode.py`*
@@ -1348,6 +1353,10 @@ Drifted:
   * method: All 707 281 four-rune keys, screened on each page by the piecewise window screen of lane 316 (best of four constant phase shifts per twenty-five-rune window, summed), the best 400 per page decoded by the two-draw dynamic program and judged by adjacency; controls are a page generated by this model from a known four-rune key, and a shuffled copy of that page (analysis/lane_318_four_keys.py).
   * result: The control is perfect and the corpus is empty. On the generated page the true key comes out at rank 1 of 707 281, scores -3.0549 and returns 0.956 of the plaintext (SOMEWISDOMTHEPRIMESARESACRED...), while the shuffled copy tops out at -3.8144 with nothing readable. On the sixty unsolved pages no candidate carries a single adjacent pair of dictionary words; the best of all is page 2 at -3.5245, and a genuine decode of this book scores about -2.7 to -3.05.
   * artifacts: `analysis/lane_318_four_keys.py`
+* **EXP-320-SHORT-KEYS** [negative] Are keys of one, two or three runes the answer, under the repair model - the lengths the map had never tried and could try completely?
+  * method: All 29 keys of length one, all 841 of length two and all 24 389 of length three, screened per page by the piecewise window screen and the best 150 decoded by the two-draw dynamic program, judged by adjacency; controls are pages generated by this model from a known key of each length (analysis/lane_320_short_keys.py).
+  * result: Empty, with power demonstrated at every length: the true key comes back at rank 1, 2 and 1 of 29, 841 and 24 389, returning 0.948, 0.937 and 0.968 of the plaintext. On the sixty unsolved pages no candidate carries an adjacent pair of dictionary words and the best of all lengths and pages is -3.6801 on page 71, against about -2.7 to -3.05 for a real decode.
+  * artifacts: `analysis/lane_320_short_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

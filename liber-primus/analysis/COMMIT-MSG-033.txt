@@ -1,0 +1,10 @@
+analysis/lane_320_short_keys.py: keys of one, two and three runes, all of them.
+analysis/rec_320.py: records EXP-320, K-COR-65.
+
+With lane 318's four-rune enumeration this closes the range the map can state as enumerated rather
+than as searched: 29 + 841 + 24 389 + 707 281 keys, every one tried against every unsolved page
+under the repair model, and no page yields a candidate with an adjacent pair of dictionary words.
+
+The controls are at every length: rank 1, 2 and 1 of 29, 841 and 24 389, recovering 0.948, 0.937 and
+0.968 of the generated plaintext. Five runes is running now (lane 319, its control also at rank 1
+with 1.000 recovery); six is out of reach at 594 million keys without a coarser screen.
