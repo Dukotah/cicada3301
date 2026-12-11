@@ -4442,3 +4442,37 @@ best seed) = **116 candidates** that the S=16 scorer could not test. Scored by t
 So the best flag sits 2.4 sigma above a null it was partly selected against, and **1.3 nats/rune** below
 anything readable. The flag population of the S=16 sweeps is closed, not by argument but by an instrument
 with power against the variant those flags could have come from.
+
+## Lane 101 (2026-12-11) -- the clock block re-scored by a powered instrument: two of six families done
+
+Lane 62 closed "every whole minute 2012-01-01..2015-01-01 through six generator families" with the
+batched S=16 scorer **at n = 240**. At that length the drift is ~7, inside the window, so lane 62 is not
+guilty of lane 95's defect -- but the corpus is 12 956 runes, and the honest test needs a length where
+the drift can leave the window. This lane takes **n = 1 200**, where the corpus' own refusal rate puts
+the drift at ~40, i.e. two and a half times the window.
+
+### Gates (both families)
+* glibc: the scalar transcription reproduces glibc's documented `srand(1)` draws 1804289383, 846930886,
+  1681692777; the vectorised generator agrees with it **exactly** (max |Δ| = 0) on 8 seeds x 5 000 draws.
+* plant at n = 1 200, drift 40: the truth seed 1374181080 is **recovered** (−2.5271) out of 4 096
+  candidates in 0.9 s. The chain generator → reduction → kernel is therefore live at this length.
+
+### The block, 1 578 240 whole minutes per family
+| family | rate | best | null (median ± sd) | z of best | above 5.0 | above 4.0 |
+|---|---|---|---|---|---|---|
+| glibc `random()` TYPE_3, `raw % 29` | 14 500/s (109 s) | −4.5795 (seed 1399046940) | −4.8566 ± 0.0567 | +4.9 | **0** | 40 |
+| CPython `random.seed(int)`, chained twist | 3 833/s (412 s) | −4.5906 (seed 1381994460) | −4.8547 ± 0.0553 | +4.8 | **0** | 55 |
+
+Calibration check, done before interpreting: for 1.58 M draws of a Gaussian tail, P(z > 4) predicts 48
+(observed 40 and 55) and P(z > 5) predicts 0.46 (observed 0 and 0). Both nulls behave, so "nothing above
+5.0" is a statement about the corpus, not about a broken tail.
+
+**Verdict for these two families: the negative survives, now under an instrument with power.** This is
+the first time a lane-62 family has been tested at a length where the drift can leave the window, and the
+answer did not change -- which is what a properly powered re-test is for.
+
+### Still blind in the same block
+`drand48`, `java.util.Random`, MT19937 `init_genrand`, SHA-256 of the epoch second: same block, same
+instrument now available, each needs its generator plus a reference gate (WSL has gcc, so the reference
+for the two libc families and the 48-bit LCGs can be taken from the running system rather than from
+documentation). Recorded as the next item rather than claimed.
