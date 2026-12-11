@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 45 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 60 |
-| **всего записей** | **231** |
+| экспериментов всего | 61 |
+| **всего записей** | **232** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -281,6 +281,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-264-PRIMESTREAM-LP2` | Do the unsolved LP2 pages use the AN END keystream c = p + (q_i-1) mod 29 from any start? | negative | `` |
 | `EXP-265-PLANTED-PRIME` | Does the sweep in lanes 264/266 actually recover a page enciphered with the AN END generator? | pass | `` |
 | `EXP-266-PRIME-FAMILY` | Does any prime sub-sequence drive LP2, beyond the consecutive primes? | negative | `` |
+| `EXP-267-ARITH-STREAMS` | Is LP2 enciphered with a keyless arithmetic stream other than the primes? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

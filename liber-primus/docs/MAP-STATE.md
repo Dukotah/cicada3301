@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **171** — bounded 45, established 65, open 21, superseded 36, unverified 4
 
-experiments: **60**
+experiments: **61**
 
 ## Frontier
 
@@ -769,7 +769,7 @@ Drifted:
   * evidence: `analysis/lane_263_anend_std.py`*, `analysis/lane_259c_align.py`*, `analysis/lane_260_prime_minus_one.py`*, `analysis/lane_261_anend_decrypt.py`*
 * **K-COR-35** [bounded]: LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-primes, safe primes or emirps, from any start among the first 1.2M primes, in either sign.
   * The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream whose start is derived per page (for example from the page's own numbers or from the 256-byte payload), a stream over the Gematria *values* rather than the indices, or a prime stream that is one of two layers. Reopen with any of those, or with a longer prime list.
-  * evidence: `analysis/lane_265_planted_control.py`*, `analysis/lane_264_lp2_prime_scan.py`*, `analysis/lane_266_prime_family_scan.py`*
+  * evidence: `analysis/lane_265_planted_control.py`*, `analysis/lane_264_lp2_prime_scan.py`*, `analysis/lane_266_prime_family_scan.py`*, `analysis/lane_267_arith_scan.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1001,6 +1001,10 @@ Drifted:
   * method: Same validated sweep over seven prime families (consecutive, 1 mod 4, 3 mod 4, twin lower members, super-primes, safe primes, emirps) with key (p-d) mod 29 for d = 0..3 and both signs, i.e. 56 streams per page (analysis/lane_266_prime_family_scan.py). A page counts as a hit only above -3.5, the level English reaches.
   * result: No hit. Best per file: -4.948, -4.825, -4.889, -4.914, -4.998, -4.463, all near the -5.2 noise level and far from -2.74. The whole prime-stream family is therefore excluded for LP2 within the first 1.2M primes.
   * artifacts: `analysis/lane_266_prime_family_scan.py`
+* **EXP-267-ARITH-STREAMS** [negative] Is LP2 enciphered with a keyless arithmetic stream other than the primes?
+  * method: Same validated sweep as lane 264 (sliding-window key, English rune-bigram score, all starts) over ten streams reduced mod 29: phi(n), sigma(n), tau(n), pi(n), mu(n), n^2, n^3, 2^n, Fibonacci, triangular numbers, n = 0..300000, both signs (analysis/lane_267_arith_scan.py).
+  * result: No page reaches English. Best per file: p15-22 tau -4.982 (z 3.66), p23-26 pi -4.786 (z 3.59), p27-32 sigma -4.929 (z 3.65), p33-39 sigma -4.944 (z 3.71), p40-53 tau -5.023 (z 3.56), p54-55 tau -4.485 (z 4.57). The threshold for a real decode is -3.5, since the planted control reaches -2.741 and noise is -5.2. No hits.
+  * artifacts: `analysis/lane_267_arith_scan.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
