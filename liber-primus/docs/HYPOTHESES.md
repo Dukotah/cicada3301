@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 17 |
-| ПРОВЕРЕНО | 22 |
+| ПРОВЕРЕНО | 25 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 17 |
-| ОПРОВЕРГНУТО | 12 |
-| НЕ ПРОВЕРЕНО | 60 |
-| экспериментов всего | 27 |
-| **всего записей** | **155** |
+| ОПРОВЕРГНУТО | 15 |
+| НЕ ПРОВЕРЕНО | 57 |
+| экспериментов всего | 28 |
+| **всего записей** | **159** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -50,6 +50,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-COR-20` | The suppressed pairs were not neutralised by insertion, by a fixed increment, or by a word-level rule | insertion would have to turn each AA into an ABA, but ABA pictures stand at 441 against 446.7 expected (z -0.25); 'on collision step to the next symbol' would pile about 360 into one transition and the largest cell carries 29 against 15.3; and the suppression is not lexical: within-word 64 of 10 179 (z -15.59) with a… |
 | `K-COR-22` | The token census is 2 777 tokens at 4.665 runes per word, and the widely quoted 2 945 / 4.460 does not reproduce under any segmentation we hold | four variants on the enciphered block: rule A per slot 2 777 tokens / 4.665; rule A over the whole file 2 764 / 4.753; rule A with the single-rune merge 2 777 / 4.665; every line independent 3 316 / 3.907; and the relikd transcription under rule A 2 913 / 4.509. None is 2 945 / 4.460, and neither is the 3 066 that K-S… |
 | `K-COR-23` | The 256-entry code table is confirmed verbatim, and its first field is not uniform: 0 appears 60 times, 1 58, 2 65, 3 56, and 4 only 17 | 32 rows x 8 columns = 256 entries, 161 distinct, in the relikd transcription. The second symbol comes from a 60-value class, 0-9 A-Z a-x, of which 59 occur: f is absent throughout, so the earlier note that said 'a-w without f' had the range wrong in one direction and right in the other. The first field is the new part… |
+| `K-COR-24` | The two transcriptions coincide rune for rune, so the '+232 tail' discrepancy no longer exists and K-COR-08's page-range caveat is superseded by the stronger statement | krisyotam 13 136 runes and relikd 13 136 runes, delta +0, streams identical, with the relikd chunks ordered by numeric first page (p0-2, p3-7, p8-14, p15-22, p23-26, p27-32, p33-39, p40-53, p54-55, p56, p57). K-COR-09 described a +232 difference; it is zero at the current files, so that record described an older state… |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… |
@@ -65,6 +66,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-STAT-22` | T7 is not an artefact of null choice: the p-values that retired it were read from the wrong column of the same artifact | lane 195 reports three separate nulls -- uniform, uniform_W (definition W, the 60 within-word doublets) and encoder -- and the retiring numbers (0.126/0.487/0.745/...) are the uniform_W row. The statistic they were compared against is the S definition, ac1 = +0.380, whose p under the encoder null is 0.00398 and under… |
 | `K-STAT-23` | The anti-repeat filter is a single global biased coin: agnostic to position and to symbol, with retention 0.193 +- 0.038 (skip 0.807 +- 0.038) | position: no residue class mod 2..12 carries the survivors (m=5: 18/20/22/15/11, p=0.378; best of the sweep m=11 at p=0.033 uncorrected over 11 tests), and the word-start and distance-from-word-start profiles are at expectation. Symbol: the 86 survivors spread over the 29 runes exactly as random placement by row share… |
 | `K-STAT-24` | The doublet count is 86 in 12 901 adjacent pairs (0.6666 %), and the 89 that circulated here was an artefact | recomputed from the corpus at the current alphabet: 86 doublets over 12 901 in-pair positions; the additive control reads 3.3732 % against the quoted 3.464 %. The 89 came from a hand-written rune literal that dropped Y, which is K-INST-11's failure mode; K-STAT-13 had already corrected the count to 86 while K-STAT-02… |
+| `K-STAT-25` | The doublet deficit is homogeneous across word lengths: per-bucket rates 0.24-0.89 %, homogeneity chi-square 4.4 on 10 df | within-word pairs grouped by word length, doublets against the pooled share (0.00629) rather than against 1/29. Rates by length 2..12: 0.24, 0.69, 0.71, 0.60, 0.41, 0.65, 0.85, 0.57, 0.54, 0.33, 0.89 %. The distinction matters methodologically: testing each bucket against 1/29 gives chi-square 235.5 on 10 df and would… |
+| `K-STAT-26` | Repeated whole words do not exceed a within-word shuffle null at any minimum length | recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmenta… |
 | `K-STR-11` | The Parable arithmetic is verified from our own corpus: 1259 + 1031 + 1229 are the three sentence sums, their product is 1,595,277,641, and its reversal is prime | the three sentences of the PARABLE sum under the Gematria prime valuation to 1259 (LIKE THE INSTAR TUNNELING TO THE SURFACE), 1031 (WE MUST SHED OUR OWN CIRCUMFERENCES) and 1229 (FIND THE DIVINITY WITHIN AND EMERGE). Two traps sit in the derivation and both are load-bearing: the heading PARABLE is not part of any sent… |
 
 ## ЗАКРЫТО С ГРАНИЦЕЙ — опровергнуто, но только в указанных пределах
@@ -98,6 +101,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | id | утверждение | детали, число, граница |
 |---|---|---|
 | `K-COR-04` | Book page 55 | `AN END`, 85 runes, not ciphertext · slot 55 |
+| `K-COR-09` | The "+232 tail" corpus discrepancy | book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*` |
 | `K-COR-12` | A line break splits a word and **carries no marker** in either transcription | proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956,… |
 | `K-COR-15` | Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens | the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph. |
 | `K-EX-03` | Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets | closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run) |
@@ -105,7 +109,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-OPEN-05` | T7 — clustering of long inter-doublet gaps | r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant |
 | `K-OPEN-12` | The visible tokenisation is **not** the plaintext word division (or the plaintext is not English) | after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inser… |
 | `K-STAT-02` | Doublet rate (adjacent equal runes), whole corpus | **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*` |
+| `K-STAT-04` | Doublet deficit is uniform across word lengths | 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py` |
 | `K-STAT-05` | Doublet deficit is **word-internal**, with only a mild relaxation at word seams | inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py` |
+| `K-STAT-08` | Repeated whole words do not exceed the null | 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py` |
 | `K-STAT-11` | **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20** | spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py` |
 | `K-STAT-18` | T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null | ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches t… |
 | `K-STR-05` | The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime | product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py` |
@@ -130,7 +136,6 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-COR-06` | Sentence punctuation | `.` separates sentences; printed lines break mid-word, so line-based grouping is a layout artefact · `analysis/lane_199_parable_arithmetic.py` |
 | `K-COR-07` | Word count and mean word length | 3 226 words / 4.07 runes (`-` only) or 3 344 / 3.90 (`.` also a separator) · `analysis/lane_197_word_repeats.py` |
 | `K-COR-08` | Two independent transcriptions agree on page range 0–49 | per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks |
-| `K-COR-09` | The "+232 tail" corpus discrepancy | book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*` |
 | `K-COR-10` | Community claim: 86 doublets, reproduced by two independent transcriptions | our count is **89** (85 inside lines + 4 across line breaks + 0 across page breaks) · `analysis/lane_189*` |
 | `K-COR-11` | The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription | 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py` |
 | `K-COR-13` | The two transcriptions are the **same rune stream**; only separator placement is an opinion | 12 508 runes in both, byte-identical (after ordering the relikd chunks by numeric page — lexicographic order puts `p15-22` before `p3-7` and misaligns everything downstream); token starts 3 066 vs 2 956, shared 2 956, Jaccard 0.964; single-rune positions 244 vs 230, shared 230, Jaccard 0.943 · same script |
@@ -159,10 +164,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-INST-09` | The deletion class (`vdelete`, power 0.000) carries a strong signal but no cheap decoder | ceiling with the true alignment **0.590** of words read as English subsequences; the per-word shortcut scores the true key 0.100 against a null median 0.113 (91/120 nulls at or above truth), because per-word freedom multiplies the null faster than it helps the truth · `analysis/lane_204_vdelete_probe.py`, lane 204 |
 | `K-STAT-01` | Index of coincidence × 29 | **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path |
-| `K-STAT-04` | Doublet deficit is uniform across word lengths | 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script |
 | `K-STAT-07` | Word-position χ² = 58.0 is noise | 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script |
-| `K-STAT-08` | Repeated whole words do not exceed the null | 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 |
 | `K-STAT-10` | Word validity of the ciphertext (16 785-word rune lexicon, len > 2) | **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*` |
 | `K-STR-01` | Word boundaries are preserved by the cipher | `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a |
@@ -208,4 +211,5 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-226-HASH-ALL` | Do all three hash expansions decode under the skip mechanism, judged against a null matched to the family? | negative | `` |
 | `EXP-227-PARABLE` | Do the three sentences of the PARABLE really sum to 1259 / 1031 / 1229 under Gematria Primus, and is 1,595,277,641 what their product is? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
+| `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 

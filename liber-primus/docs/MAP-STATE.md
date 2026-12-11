@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **128** — bounded 17, established 22, open 17, superseded 12, unverified 60
+claims: **131** — bounded 17, established 25, open 17, superseded 15, unverified 57
 
-experiments: **27**
+experiments: **28**
 
 ## Frontier
 
@@ -27,6 +27,8 @@ Drifted:
 
 * **K-COR-04** — **rejected**: Book page 55
   * `AN END`, 85 runes, not ciphertext · slot 55
+* **K-COR-09** — **rejected**: The "+232 tail" corpus discrepancy
+  * book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*`
 * **K-COR-12** — **rejected**: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
 * **K-COR-15** — **rejected**: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
@@ -75,8 +77,12 @@ Drifted:
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
 * **K-STAT-02** — **rejected**: Doublet rate (adjacent equal runes), whole corpus
   * **0.678 %** (89 / 13 135 pairs) · `analysis/lane_189*`
+* **K-STAT-04** — **rejected**: Doublet deficit is uniform across word lengths
+  * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
 * **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
+* **K-STAT-08** — **rejected**: Repeated whole words do not exceed the null
+  * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
 * **K-STAT-11** — **rejected**: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
 * **K-STAT-18** — **rejected**: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
@@ -146,7 +152,7 @@ Drifted:
 * **K-COR-08** [unverified]: Two independent transcriptions agree on page range 0–49
   * per-range delta **+0** · `analysis/lane_191_*` vs relikd chunks
   * evidence: `analysis/lane_191_*`
-* **K-COR-09** [unverified]: The "+232 tail" corpus discrepancy
+* **K-COR-09** [superseded]: The "+232 tail" corpus discrepancy
   * book page 50 has no runes (numeral table), so later pages shift one slot; slots 40–52 = relikd's 3 008 exactly · `analysis/lane_191_*`
   * evidence: `analysis/lane_191_*`
 * **K-COR-10** [unverified]: Community claim: 86 doublets, reproduced by two independent transcriptions
@@ -182,6 +188,9 @@ Drifted:
 * **K-COR-23** [established]: The 256-entry code table is confirmed verbatim, and its first field is not uniform: 0 appears 60 times, 1 58, 2 65, 3 56, and 4 only 17
   * 32 rows x 8 columns = 256 entries, 161 distinct, in the relikd transcription. The second symbol comes from a 60-value class, 0-9 A-Z a-x, of which 59 occur: f is absent throughout, so the earlier note that said 'a-w without f' had the range wrong in one direction and right in the other. The first field is the new part: counts 60/58/65/56/17 against 51.2 each is chi-square 29.4 on 4 df, p about 6e-6, driven entirely by the digit 4 being used at a third of the expected rate. Since 4 x 64 = 256, a four-group reading with 4 as an overflow marker is tempting but the group totals 60/58/65/56 do not…
   * evidence: `analysis/audit_unverified.json`*
+* **K-COR-24** [established]: The two transcriptions coincide rune for rune, so the '+232 tail' discrepancy no longer exists and K-COR-08's page-range caveat is superseded by the stronger statement
+  * krisyotam 13 136 runes and relikd 13 136 runes, delta +0, streams identical, with the relikd chunks ordered by numeric first page (p0-2, p3-7, p8-14, p15-22, p23-26, p27-32, p33-39, p40-53, p54-55, p56, p57). K-COR-09 described a +232 difference; it is zero at the current files, so that record described an older state and its number should not be quoted. The only remaining freedom is separator placement, which is K-COR-13
+  * evidence: `analysis/audit_pass2.json`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
@@ -195,7 +204,7 @@ Drifted:
   * evidence: `analysis/lane_189*`
 * **K-STAT-03** [unverified]: Doublet rate for an additive-keystream control
   * 3.464 % · same lane, same code path
-* **K-STAT-04** [unverified]: Doublet deficit is uniform across word lengths
+* **K-STAT-04** [superseded]: Doublet deficit is uniform across word lengths
   * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
   * evidence: `analysis/lane_194c_by_length.py`*
 * **K-STAT-05** [superseded]: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
@@ -205,7 +214,7 @@ Drifted:
   * first/IoC interior = **1.003** (1.000 predicted) · same script
 * **K-STAT-07** [unverified]: Word-position χ² = 58.0 is noise
   * 200-corpus null: median 41.4, p95 65.6 → p = 0.100 · same script
-* **K-STAT-08** [unverified]: Repeated whole words do not exceed the null
+* **K-STAT-08** [superseded]: Repeated whole words do not exceed the null
   * 488 (minlen 1, null 490), 197 (2, null 199), 16 (3, null 12, p95 19), 0 (4, null 0) · `analysis/lane_197_word_repeats.py`
   * evidence: `analysis/lane_197_word_repeats.py`*
 * **K-STAT-09** [unverified]: Monogram distribution
@@ -244,6 +253,12 @@ Drifted:
 * **K-STAT-24** [established]: The doublet count is 86 in 12 901 adjacent pairs (0.6666 %), and the 89 that circulated here was an artefact
   * recomputed from the corpus at the current alphabet: 86 doublets over 12 901 in-pair positions; the additive control reads 3.3732 % against the quoted 3.464 %. The 89 came from a hand-written rune literal that dropped Y, which is K-INST-11's failure mode; K-STAT-13 had already corrected the count to 86 while K-STAT-02 still carried 89. The corrected rate also changes nothing downstream: K-STAT-20, K-COR-20 and K-STAT-23 all rest on the measured 86
   * evidence: `analysis/audit_unverified.json`*
+* **K-STAT-25** [established]: The doublet deficit is homogeneous across word lengths: per-bucket rates 0.24-0.89 %, homogeneity chi-square 4.4 on 10 df
+  * within-word pairs grouped by word length, doublets against the pooled share (0.00629) rather than against 1/29. Rates by length 2..12: 0.24, 0.69, 0.71, 0.60, 0.41, 0.65, 0.85, 0.57, 0.54, 0.33, 0.89 %. The distinction matters methodologically: testing each bucket against 1/29 gives chi-square 235.5 on 10 df and would have been read as heterogeneity, but 1/29 is the very rate the filter removes, so that statistic measures the deficit instead of its constancy. The filter therefore has one strength at every word length, which fits K-STAT-23's global-coin reading and rules out a length-dependent…
+  * evidence: `analysis/audit_pass2.json`*
+* **K-STAT-26** [established]: Repeated whole words do not exceed a within-word shuffle null at any minimum length
+  * recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmentation behind them did; the conclusion is unchanged in both. A codebook or repeated-passage construction would have to beat these nulls, and does not
+  * evidence: `analysis/audit_pass2.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -593,4 +608,8 @@ Drifted:
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
   * artifacts: `analysis/audit_unverified.py`
+* **EXP-AUDIT-2** [pass] Do the corpus-comparison and word-level claims survive recomputation?
+  * method: the two transcriptions compared as rune streams with the relikd chunks ordered numerically; the doublet deficit recomputed per word-length bucket and tested for homogeneity against the pooled share (not against 1/29, which only re-states the deficit); repeated whole words against a within-word shuffle null
+  * result: the transcriptions are identical rune for rune, so the '+232 tail' of the map is gone (delta +0). The deficit is uniform: per-bucket rates 0.24-0.89 % and a homogeneity chi-square of 4.4 on 10 df -- the first pass of this test used 1/29 as the reference and produced 235.5 on 10 df, which measured the deficit it was supposed to hold constant, not heterogeneity. Repeated words 260/175/20/0 against null means 267.9/184.3/17.0/0.5, so the null reading holds
+  * artifacts: `analysis/audit_pass2.py`
 
