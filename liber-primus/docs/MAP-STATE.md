@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **122** — bounded 17, established 18, open 17, superseded 8, unverified 62
+claims: **125** — bounded 17, established 20, open 17, superseded 10, unverified 61
 
-experiments: **24**
+experiments: **26**
 
 ## Frontier
 
@@ -57,8 +57,10 @@ Drifted:
   * this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct…
 * **K-EX-19** — bounded negative: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
   * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
-* **K-EX-20** — bounded negative: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
+* **K-EX-20** — **rejected**: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
   * lane 214 and lane 218 closed both families with decoders that assume 1:1 key alignment; the block refutes that assumption, and a rigid decode of a correctly enciphered page reads -6.69 to -6.88 where the skip-aware beam returns -3.995, so those nulls were unsound in principle. Re-decoded with the validated skip-aware beam: 16 arithmetic generators x 2 signs give best -7.124 against a null max of -7.165, and 1065 hash decodes (107 secrets x 3 hashes, chain expansion) give best -7.080 against an expected noise maximum of -7.063. Both at chance. Bound: the hash patch covers chain expansion, sign…
+* **K-EX-21** — bounded negative: The hash-expanded keystream family is closed under the skip mechanism for all three expansions and both signs
+  * supersedes the hash half of K-EX-20, which covered chain expansion at sign -1 only. 1 065 decodes per family against matched nulls: chain -7.080 vs -6.998 expected, counter -6.981 vs -7.013, digest29 -7.032 vs -7.004, sign +1 chain in the same band. All at chance and none within 1.4 of the candidate bar. K-EX-20's arithmetic half stands (best -7.124 against a null max of -7.165). Bound: prefix 900 of 12 956 runes, beam width 32, max 3 skips, 107 secrets -- so the secret list, not the construction or the decoder, is what limits this
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -75,6 +77,8 @@ Drifted:
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
 * **K-STAT-18** — **rejected**: T7 is a null-choice artefact: it lives against the uniform null and dies against the encoder null
   * ac1 = 0.3800 (uniform null -0.0100 +- 0.1077, z = +3.6) and rho1 = 0.267 (z = +2.6) are the whole of the evidence; under the encoder null that runs the same encoding machinery the six statistics give p = 0.126, 0.487, 0.745, 0.347, 0.068, 0.200, and the dispersion statistic the claim was originally stated on matches the smooth null at p = 0.74. With eighteen looks (six statistics, three nulls) nothing survives. Consequence: T7 stops being the book's only unexplained structure and stops justifying further spend unless a single statistic and a single null are pre-registered first.
+* **K-STR-05** — **rejected**: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
+  * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
 
 ## Still open
 
@@ -256,7 +260,7 @@ Drifted:
   * a soft anti-repeat rewrite sets the doublet rate regardless of how the keystream was built; the same conclusion is upstream's R10/R12-D1 retraction · lane 194c + upstream R10/R12-D1
 * **K-STR-04** [unverified]: No word-level codebook
   * K-STAT-08, with a planted codebook scoring 30 vs null p95 19 (power demonstrated) · lane 197
-* **K-STR-05** [unverified]: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
+* **K-STR-05** [superseded]: The plaintext PARABLE's three sentence sums are prime (1259 / 1031 / 1229) and the product's reversal is prime
   * product = 1 595 277 641; all-prime triple is 1-in-352 for prose of that size · `analysis/lane_199_parable_arithmetic.py`
   * evidence: `analysis/lane_199_parable_arithmetic.py`*
 * **K-STR-06** [unverified]: That arithmetic does **not** extend to the enciphered pages
@@ -272,9 +276,12 @@ Drifted:
 * **K-EX-19** [bounded]: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
   * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
-* **K-EX-20** [bounded]: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
+* **K-EX-20** [superseded]: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
   * lane 214 and lane 218 closed both families with decoders that assume 1:1 key alignment; the block refutes that assumption, and a rigid decode of a correctly enciphered page reads -6.69 to -6.88 where the skip-aware beam returns -3.995, so those nulls were unsound in principle. Re-decoded with the validated skip-aware beam: 16 arithmetic generators x 2 signs give best -7.124 against a null max of -7.165, and 1065 hash decodes (107 secrets x 3 hashes, chain expansion) give best -7.080 against an expected noise maximum of -7.063. Both at chance. Bound: the hash patch covers chain expansion, sign…
   * evidence: `analysis/lane_226_hash.json`*
+* **K-EX-21** [bounded]: The hash-expanded keystream family is closed under the skip mechanism for all three expansions and both signs
+  * supersedes the hash half of K-EX-20, which covered chain expansion at sign -1 only. 1 065 decodes per family against matched nulls: chain -7.080 vs -6.998 expected, counter -6.981 vs -7.013, digest29 -7.032 vs -7.004, sign +1 chain in the same band. All at chance and none within 1.4 of the candidate bar. K-EX-20's arithmetic half stands (best -7.124 against a null max of -7.165). Bound: prefix 900 of 12 956 runes, beam width 32, max 3 skips, 107 secrets -- so the secret list, not the construction or the decoder, is what limits this
+  * evidence: `analysis/lane_226_hash_counter.json`*
 
 ### 4. Classes excluded, and the bound that comes with each
 
@@ -380,6 +387,12 @@ Drifted:
 * **K-GEN-09** [bounded]: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 
+### 6. The Parable
+
+* **K-STR-11** [established]: The Parable arithmetic is verified from our own corpus: 1259 + 1031 + 1229 are the three sentence sums, their product is 1,595,277,641, and its reversal is prime
+  * the three sentences of the PARABLE sum under the Gematria prime valuation to 1259 (LIKE THE INSTAR TUNNELING TO THE SURFACE), 1031 (WE MUST SHED OUR OWN CIRCUMFERENCES) and 1229 (FIND THE DIVINITY WITHIN AND EMERGE). Two traps sit in the derivation and both are load-bearing: the heading PARABLE is not part of any sentence and is worth exactly 449, which is the whole difference between the page total 3968 and the target 3519; and CIRCUMFERENCES is thirteen runes, so a twelve-rune cut moves a 53-valued S into the last sentence and gives 978/1282. With both fixed the match is exact. The product …
+  * evidence: `analysis/lane_227.json`*
+
 ### 7. External artifacts and documents
 
 * **K-EXT-01** [open]: The book as a rendered PDF/JPEG set
@@ -397,6 +410,12 @@ Drifted:
 * **K-EXT-07** [established]: A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates
   * `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)', which is ours. Its skip model is the same 81% we measured as 80.7%, and its Rust `kscreen` engine is described as measuring 'IoC under both anti-repeat models'. Consequence for us: K-STAT-20 and K-EX-18 are independent re-derivations of a known effect, not discoveries, and no lan…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
+
+### 8. Instruments, bars and calibration
+
+* **K-INST-12** [established]: An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator
+  * judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019 / 0.38. The apparent excess was the tail of a 30-draw maximum, not a shift in the family. Rule: any family whose members share a generator gets a matched null, and a 30-draw maximum is not a tail estimate
+  * evidence: `analysis/_mn_chain.json`*
 
 ### 8. Instruments, bars and calibration (so a later reader can trust or refute a negative)
 
@@ -549,4 +568,12 @@ Drifted:
   * method: 107 secrets x 3 hashes x chain expansion, first 900 runes, same beam, against 30 random streams
   * result: 1065 decodes, best -7.080 and second -7.090 (a tight cluster, the signature of a noise maximum); null mean -7.318 +- 0.075 with a max of -7.193 over 30 draws, so the expected maximum of 1065 draws is about -7.063 -- the observed best is at chance, and readable is -4.24
   * artifacts: `analysis/lane_226_hash.json`
+* **EXP-226-HASH-ALL** [negative] Do all three hash expansions decode under the skip mechanism, judged against a null matched to the family?
+  * method: 107 secrets x 3 hashes x {chain, counter, digest29} on the first 900 runes with the skip-aware beam (width 32, max 3 skips); each family judged against 40 hash streams built from random secrets of the same shape
+  * result: chain -7.080 vs an expected noise maximum of -6.998 (family p = 1.0); counter -6.981 vs -7.013 (p = 0.019, about 0.06 after correcting for three families and two signs, and 1.4 units short of the -5.5 candidate bar); digest29 -7.032 vs -7.004 (p = 0.38). sign +1 chain: best -7.021. No candidate
+  * artifacts: `analysis/lane_226_hash_counter.json`
+* **EXP-227-PARABLE** [pass] Do the three sentences of the PARABLE really sum to 1259 / 1031 / 1229 under Gematria Primus, and is 1,595,277,641 what their product is?
+  * method: the parable from our own transcription; the three sentences cut from the known English; per-rune prime valuation from lp.gematria; the product and the primality of its reversal with the project's deterministic Miller-Rabin; plus an exhaustive 3-way contiguous split over four valuations as a control that the match is not one lucky cut
+  * result: the sentences read 1259, 1031 and 1229 exactly, once the heading PARABLE is excluded (it is seven runes worth 449, and 3968 - 449 = 3519 = the sum of the three). Product 1,595,277,641 confirmed; it is composite by construction; its reversal 1,467,725,951 is prime. The exhaustive search finds 0 matches over 4 valuations, i.e. the correspondence needs the sentence reading and the exclusion of the heading, and is then exact
+  * artifacts: `analysis/lane_227_parable.py`
 

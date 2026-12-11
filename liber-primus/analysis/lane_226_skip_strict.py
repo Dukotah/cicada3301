@@ -76,6 +76,9 @@ def main():
     ap.add_argument("--beam", type=int, default=40)
     ap.add_argument("--maxskip", type=int, default=3)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--mode", default="chain")
+    ap.add_argument("--matched", action="store_true")
+    ap.add_argument("--sign", type=int, default=-1)
     ap.add_argument("--nulls", type=int, default=12)
     ap.add_argument("--seed", type=int, default=1337)
     ap.add_argument("--out", default=os.path.join(HERE, "lane_226.json"))
@@ -138,8 +141,8 @@ def main():
         rows = []
         for i, secret in enumerate(cands):
             for algo in ("sha1", "sha256", "md5"):
-                K = L218.stream(secret, "chain", algo, len(C) * 5 + 16)
-                s = beam(C, K, -1)
+                K = L218.stream(secret, args.mode, algo, len(C) * 5 + 16)
+                s = beam(C, K, args.sign)
                 rows.append({"secret": secret, "algo": algo, "score": s})
             print("  %3d/%d %-28s best so far %7.3f"
                   % (i + 1, len(cands), secret,
@@ -154,9 +157,20 @@ def main():
     if args.arith or args.hash:
         C = real_cipher(args.prefix)
         null = []
-        for _ in range(args.nulls):
-            K = [int(v) for v in rng.integers(0, N, size=len(C) * 5 + 16)]
-            null.append(beam(C, K, -1))
+        if args.matched:
+            # matched null: the same instrument on hash streams from RANDOM secrets, so the
+            # comparison is hash family against hash family rather than against iid draws
+            alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            for j in range(args.nulls):
+                n = int(rng.integers(1, 14))
+                sec = "".join(alphabet[int(v)] for v in rng.integers(0, len(alphabet), size=n))
+                algo = ("sha1", "sha256", "md5")[j % 3]
+                K = L218.stream(sec, args.mode, algo, len(C) * 5 + 16)
+                null.append(beam(C, K, args.sign))
+        else:
+            for _ in range(args.nulls):
+                K = [int(v) for v in rng.integers(0, N, size=len(C) * 5 + 16)]
+                null.append(beam(C, K, args.sign))
         print("\nnull (random streams, same beam): mean %.3f  max %.3f  over %d draws"
               % (float(np.mean(null)), float(np.max(null)), len(null)))
         results["null"] = {"mean": float(np.mean(null)), "max": float(np.max(null)),
