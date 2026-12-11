@@ -5064,3 +5064,46 @@ ceiling biting harder as more segments accumulate, and it is why this instrument
 must always be read against its own matched null, never against a plaintext level. A candidate at the
 corpus's null (-3.640 +- 0.003) would have to reach about -3.62 to be worth a second look; a true V-TWOLAYER
 key would sit near -3.38, i.e. 400 sigma away.
+
+## Lane 119 (2026-12-11) -- the corpus's doublet count measures V-TWOLAYER's shift rate, and that excludes the readable regime
+
+Lane 33 measured V-TWOLAYER's readability curve and named its own follow-up: test the readable regime
+(Q2 <= 0.02, where the oracle recovers 0.986 of runes). This lane shows the corpus answered that question
+before any instrument was built, because under V-TWOLAYER the shift rate is visible in a **single count**.
+
+**The algebra.** The author's stream is strict-filtered (`A_i != A_{i-1}`) and then shifted,
+`C_i = (A_i + s_i) mod 29`, with `s` jumping to a fresh uniform value with probability Q2. A printed doublet
+therefore requires a jump *and* the new shift to land on exactly the value that cancels the change in A:
+
+```
+P(C_i = C_{i-1}) = Q2 * (1/29)
+```
+
+with no other term -- a non-jump cannot produce a doublet, since `A_i != A_{i-1}`. Simulated over six
+rates and sixteen replicas at book length, the law holds to within sampling noise:
+
+| Q2 | simulated doublet rate | Q2/29 |
+|---|---|---|
+| 0.005 | 0.000203 | 0.000172 |
+| 0.020 | 0.000627 | 0.000690 |
+| 0.050 | 0.001790 | 0.001724 |
+| 0.100 | 0.003411 | 0.003448 |
+| 0.186 | 0.006474 | 0.006414 |
+| 0.300 | 0.010696 | 0.010345 |
+
+**The application.** The corpus prints 86 doublets in 12 955 adjacent pairs, rate 0.006638 +- 0.000716, so
+
+```
+Q2 = 29 * 0.006638 = 0.1925 +- 0.0208,   95% interval [0.151, 0.234]
+```
+
+This is a *measurement* of the census parameter, not a fit: no key, no instrument, no sweep, one count. And
+it closes the readable regime by arithmetic -- Q2 = 0.02 would have printed 8.9 doublets where the corpus
+prints 86, **25.8 sigma**; Q2 = 0.005 would have printed 2.2, **56 sigma**.
+
+**Why this is worth more than the arithmetic.** Together with lane 117 it closes the fourth construction
+from both ends: the *rate* is pinned by the doublets at 0.19, and at that rate the *decoding ceiling* is
+0.775 (length-independent). So V-TWOLAYER is not the construction that "might still be readable if its
+parameter were smaller" -- its parameter is measured, and it is ten times above the readable threshold. The
+only regime in which this construction could be read is a regime the corpus's own repetition count rules
+out.
