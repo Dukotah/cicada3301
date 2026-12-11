@@ -8243,3 +8243,58 @@ excluded from the table. (iv) Reopen trigger: if any candidate decryption of an 
 proposed, this instrument is a cheap independent check on it -- the plaintext of a *parable-style*
 page in this book plausibly has prime sentence sums, and a candidate that does not may still be right,
 so it is a weak filter rather than a test.
+
+---
+
+# Lane 200 -- "the primes are sacred": no prime-sum habit at word level, and the solved pages cannot be paired with corpus slots
+
+Page 05 says it in the clear: `SOME WISDOM THE PRIMES ARE SACRED THE TOTIENT FUNCTIAN IS SACRED ALL
+THNGS SHOULD BE ENCRYPTED`. Taken seriously, that is a testable claim about the author's own
+plaintext, and lane 199 gave it one confirmation (the parable's three sentence sums 1259 / 1031 / 1229
+are all prime). Lane 200 asks whether the habit appears at the smaller scale of words, where the
+statistics are much better.
+
+Script `analysis/lane_200_sacred_primes.py`.
+
+**Natural rate.** English prose transliterated rune by rune, split by its own word lengths, and
+summed under the Gematria primes:
+
+| corpus | words with prime sum |
+|---|---|
+| Self-Reliance (600 words) | 90 / 600 = **15.0 %** |
+| Mabinogion, Guest translation (600 words) | 68 / 600 = **11.3 %** |
+
+**The parable (page 57, the only plaintext whose word boundaries we have):** 23 words, **6** with
+prime sums = 26.1 %. Against 15.0 % that is `P(X>=6) = 0.119`; against 11.3 % it is `0.039`. So the
+word-level habit is *suggested but not established* -- one number in the noise of one page, and the
+baseline itself is uncertain by a third. The sentence-level result of lane 199 (1 in 352) remains the
+only prime structure that survives.
+
+**Why the five solved pages could not be scored, which is itself the finding.** They carry no
+interrupters and their cipher should be a bijection, so their plaintext word lengths should be
+readable straight off the corpus slot. They are not, and the reason is measurable three ways:
+
+| check | result |
+|---|---|
+| plaintext lengths from `SOLVED-PAGES.json` (184 / 157 / 733 / 383 / 312 runes) vs corpus slot counts | **absent** -- no slot has any of those counts (slots run 66-277) |
+| rune count of the paired slot | page 1 pairs with a 262-rune slot for a 184-rune plaintext |
+| affine scan (atbash x shift, **every** slot x **every** offset) for the recorded plaintext prefix | **no hit anywhere**; best overlap at any single shift is 5/16, i.e. chance |
+
+The plaintext fields are excerpts (page 1 stops mid-word at `...FINDYOURTRUTHEXPE`), which explains the
+length mismatch, but not the third row: a truncated plaintext still has to match its ciphertext under
+*its own* recorded method, and it does not. Corpus slot 0 begins `SHEOGMIAFSYENGCTHJGAEFJOE…`, which is
+not an atbash-and-shift of `AWARNNGBELIEUENOTHNGFROM…` under any of the 58 affine maps.
+
+Consequence, recorded rather than papered over: **`SOLVED-PAGES.json` and the 57-slot transcription
+cannot currently be paired.** Every earlier lane that used the solved pages as controls (word validity
+in lane 193, scorer calibration elsewhere) used the plaintext *strings* directly and is unaffected.
+But any lane that needs plaintext-to-ciphertext alignment for a solved page -- interrupter counts,
+skip-position statistics, per-page keystream recovery, and this word-level prime test -- is blocked
+until the mapping is established. Two candidate explanations, neither yet tested: the transcriptions
+order the early pages differently, or the method labels in `SOLVED-PAGES.json` describe a different
+rune-to-letter convention than `lp.gematria`.
+
+**Named limits.** (i) The 26.1 % figure rests on 23 words, so its confidence interval spans most of the
+plausible baseline range. (ii) The control baselines are two English books, not this author. (iii) A
+prime-sum habit at *sentence* scale is not excluded by a null at *word* scale: the two live at
+different granularities, and only the sentence scale is confirmed.
