@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 21 |
-| ПРОВЕРЕНО | 53 |
+| ПРОВЕРЕНО | 54 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 42 |
 | ОПРОВЕРГНУТО | 34 |
 | НЕ ПРОВЕРЕНО | 4 |
 | экспериментов всего | 39 |
-| **всего записей** | **193** |
+| **всего записей** | **194** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -70,6 +70,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-10` | The contested-cell list is ten, not seven, and the three extra cells are undecidable from the masters: offsets 45, 50 and 246 (cells 1l, 0l, 3I) were never adjudicated, all three differ by exactly 26… | This is a correction to K-EXT-09, which is the claim I made one lane earlier. The evidence that fixed it is the campaign's own sentence: CONTESTED-BYTES-RESOLVED.md adjudicates 25, 165, 175, 182, 199, 215 and 237, and states that capital I and lowercase l are drawn with identical ink — 'a property of the printed page,… | `lane_239.json` |
+| `K-EXT-11` | The page masters refute canon_256.bin at all three contested cells: at offsets 45, 50 and 246 the glyph is a bare vertical bar with no foot (so not capital L) and no dot (so not lowercase i), while t… | Read by eye from the masters at 400 dpi, which is the only way this could be settled because the campaign's classifier had already found that capital I and lowercase l are drawn identically (8 px wide, 67-68 px tall). The discriminator that does work is the foot: row 3 prints both '3l' (bare) and '2L' (footed) in one… | `lane_239.json` |
 | `K-INST-01` | Book-length scorer (`lp.score`, readable ≈ −4.24, noise ≈ −7.25) | calibrated: plants recover at −2.5…−4.8; a wrong-key sweep sits at −7.3 · [promoted unverified -> established 2026-12-11] calibration recomputed: English in runes -4.018, noise -7.497 +- 0.063, and the bar's caveat recorded as K-INST-13 | `calibrate_scorer.py` |
 | `K-INST-05` | Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴) | calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000 | `audit_unverified.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
