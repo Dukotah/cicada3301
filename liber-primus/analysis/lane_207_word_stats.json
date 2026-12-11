@@ -1,0 +1,44 @@
+{
+ "variants": {
+  "naive (old)": {
+   "tokens": 3320,
+   "runes": 12956,
+   "wvr": 0.07666767280410504,
+   "wvr_long": 0.009162303664921465,
+   "ioc_ratio": 1.0027877970639896,
+   "doublet_inside": 0.0062266500622665,
+   "doublet_seam": 0.00783368484483278,
+   "doublet_ratio": 0.7948558291024045,
+   "null_doublet_ratio_max": 1.424191118511574,
+   "null_wvr_max": 0.09667673716012085,
+   "null_wvr_long_max": 0.01532399299474606
+  },
+  "rule A": {
+   "tokens": 2868,
+   "runes": 12956,
+   "wvr": 0.042901988140913845,
+   "wvr_long": 0.00794351279788173,
+   "ioc_ratio": 0.9982434383815401,
+   "doublet_inside": 0.006344171292624901,
+   "doublet_seam": 0.0076735263341471925,
+   "doublet_ratio": 0.8267608679979813,
+   "null_doublet_ratio_max": 1.4025407582108613,
+   "null_wvr_max": 0.05788005578800558,
+   "null_wvr_long_max": 0.013771657041314972
+  },
+  "rule A minus single-rune tokens": {
+   "tokens": 2783,
+   "runes": 12871,
+   "wvr": 0.02874595759971254,
+   "wvr_long": 0.00794351279788173,
+   "ioc_ratio": 0.9989112934489897,
+   "doublet_inside": 0.006344171292624901,
+   "doublet_seam": 0.00826743350107836,
+   "doublet_ratio": 0.7673688928731511,
+   "null_doublet_ratio_max": 1.3485981895901433,
+   "null_wvr_max": 0.04383758533956163,
+   "null_wvr_long_max": 0.013280212483399735
+  }
+ },
+ "parable_wvr": 0.75
+}

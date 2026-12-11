@@ -4,22 +4,28 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **91** — bounded 8, open 17, unverified 66
+claims: **98** — bounded 8, established 6, open 17, superseded 4, unverified 63
 
-experiments: **2**
+experiments: **4**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 65 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06, K-STAT-07, K-STR-01, K-STR-02, K-STR-03, K-STR-04, K-STR-06, K-STR-07, K-EX-01, K-EX-02, K-EX-03, K-EX-04, K-EX-05, K-EX-06, K-EX-07, K-EX-08, K-EX-10, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-06, K-OPEN-07, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-01, K-GEN-02, K-GEN-03, K-GEN-04, K-GEN-05, K-GEN-06, K-GEN-07, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-02, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-01, K-INST-02, K-INST-03, K-INST-04, K-INST-05, K-INST-06, K-INST-07, K-AUD-01, K-AUD-02, K-AUD-03, K-AUD-04, K-AUD-05, K-AUD-06, K-AUD-07, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
+Drifted:
+* K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
+* K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
+
 ## Do not repeat: rejected or bounded
 
+* **K-COR-12** — **rejected**: A line break splits a word and **carries no marker** in either transcription
+  * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-03** — bounded negative: Additive running key over ~200 texts, skip-aware, both signs, both atbash, all offsets
@@ -36,6 +42,12 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
   * the tex vdelete-era sweep raised 70 screening flags and its best raw score (-3.4801) sits above the readable level of the plain scorer, yet decoding all 70 gives readability max -6.188 against -6.264 for random same-family keys (English ~-2.2). The trap: the bigram DP manufactures TH/THE-shaped fragments, so the decoded noise reads plausible at a glance. Rule: a flag enters the queue only after its text is produced, and its bar is the decoded control, not the raw score.
+* **K-OPEN-12** — **rejected**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
+  * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+* **K-STAT-05** — **rejected**: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
+  * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
+* **K-STAT-11** — **rejected**: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
+  * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
 
 ## Still open
 
@@ -71,8 +83,8 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * the only route for a mechanism upstream cannot rule out; ceiling 0.590 per word, but it needs a beam/DP over (ciphertext position, keystream position) and cannot be turned into a keystream re-map, so it runs at CPU speed rather than GPU · lane 204 numbers + upstream R48
 * **K-OPEN-11**: What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin
   * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
-* **K-OPEN-12**: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
-  * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
+* **K-OPEN-13**: Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths
+  * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
 
 ## All claims, by section
 
@@ -108,7 +120,7 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-COR-11** [unverified]: The 57 slots are the 55 enciphered pages + `AN END` + `PARABLE`; the five solved pages are absent from every transcription
   * 12 956 + 85 + 95 = 13 136 = the whole corpus; word validity under all 58 affine maps over all slots peaks at 0.200 against a 0.538 control; a substitution-invariant scan finds minimum 5-8 violations of 24 positions across ~26 000 windows per page, with zero windows at <=2 · `analysis/lane_201_affine_sweep_wvr.py`
   * evidence: `analysis/lane_201_affine_sweep_wvr.py`*
-* **K-COR-12** [unverified]: A line break splits a word and **carries no marker** in either transcription
+* **K-COR-12** [superseded]: A line break splits a word and **carries no marker** in either transcription
   * proof is the solved page: `INSTAR T` + `UNNELING`, `OWN C` + `IRCUMFERENCES`, `TH` + `E`. Rule A (a line joins the previous line unless that line ends with a separator) returns the PARABLE's 20 tokens with **zero** single-rune artefacts. Corpus under rule A: **3 066 tokens, 12 508 runes, mean 4.080** (relikd) / 2 956, 4.231 (krisyotam). A tokeniser that breaks at every line break gives 3 518 tokens, mean 3.555, 14.35 % single-rune · `analysis/lane_205_corpus_segmentation.py`, `analysis/LANE-205-SEGMENTATION.md`
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
 * **K-COR-13** [unverified]: The two transcriptions are the **same rune stream**; only separator placement is an opinion
@@ -117,6 +129,15 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-COR-14** [unverified]: The 256-entry code table is present **verbatim** in the relikd transcription (32 rows × 8 columns) and is what krisyotam replaced with its 18 `&` and 9 `$` placeholders
   * the entries are not decimal: first symbol ∈ {0,1,2,3,4}, second from a 60-symbol alphanumeric set (`0-9 A-Z` plus `a-w` without `f`); 161 distinct of 256, so not a permutation · `data/sources/relikd_p40-53.txt`, `analysis/LANE-205-SEGMENTATION.md` §4
   * evidence: `data/sources/relikd_p40-53.txt`*, `analysis/LANE-205-SEGMENTATION.md`*, `analysis/LANE-205-SEGMENTATION.md`*
+* **K-COR-15** [established]: Correct corpus: 13 136 runes, 12 956 of them enciphered, 2 945 tokens, mean 4.460 runes per word, 2.99% single-rune tokens
+  * the alphabet is lp.gematria.GEMATRIA, 29 runes including Y = U+16A3. A hand-written literal that dropped Y deleted 452 runes and produced the earlier 12 508 / 3 066 / 4.080 / 7.96% figures. Both transcriptions hold exactly the 29 Gematria runes and no other glyph.
+  * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/lane_208_consensus_tokenisation.py`*
+* **K-COR-16** [established]: The enciphered stream carries 86 doublets, which is the community's number
+  * 86 of 12 955 adjacent pairs = 0.664%. The 89 we had been quoting came from positional counting over a stream that was missing Y. K-COR-10 and K-AUD-01 therefore close in the community's favour: the manuscript figure was right and our 89 was the artefact.
+  * evidence: `analysis/lane_205_corpus_segmentation.py`*
+* **K-COR-17** [established]: LP2 token lengths sit inside the range of English registers, so length is not evidence of a non-English plaintext
+  * rune lengths per word: KJV 3.794, Mabinogion 3.845, Emerson 4.094, LP2 with breaks joined 4.460, and the known-plaintext PARABLE 4.750. The earlier 0.63-rune gap was measured against the KJV alone; against the book's own register it disappears. What stays open is which English register the nulls should use, not whether the text is English.
+  * evidence: `analysis/lane_210_register.py`*
 
 ### 2. Statistics of the ciphertext
 
@@ -130,7 +151,7 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-STAT-04** [unverified]: Doublet deficit is uniform across word lengths
   * 0.39–1.21 % in every bucket (lengths 3–9) against ≈3.4 % per-bucket nulls · `analysis/lane_194c_by_length.py`
   * evidence: `analysis/lane_194c_by_length.py`*
-* **K-STAT-05** [unverified]: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
+* **K-STAT-05** [superseded]: Doublet deficit is **word-internal**, with only a mild relaxation at word seams
   * inside words 0.693 %, across a boundary 1.001 %, ratio 1.44, null median 1.00 / p95 1.17 / max 1.30 → p < 0.005 · `analysis/lane_194_word_position.py`
   * evidence: `analysis/lane_194_word_position.py`*
 * **K-STAT-06** [unverified]: First rune of a word is not privileged
@@ -146,9 +167,18 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-STAT-10** [unverified]: Word validity of the ciphertext (16 785-word rune lexicon, len > 2)
   * **1.1 %** vs random-stream null median 0.9 % / max 1.3 %; solved plaintext controls 52–88 % · `analysis/lane_193*`
   * evidence: `analysis/lane_193*`
-* **K-STAT-11** [unverified]: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
+* **K-STAT-11** [superseded]: **7.96 % of ciphertext tokens are a single rune** (244 of 3 066); the solved PARABLE page has **0 of 20**
   * spread over the alphabet in proportion to the monogram: observed/expected 0.54–1.61, χ² = **28.0 on 28 df** exactly, i.e. *no* privileged null rune; positions are identical in both transcriptions (K-COR-13), so it is a property of the text · `analysis/lane_205_corpus_segmentation.py`
   * evidence: `analysis/lane_205_corpus_segmentation.py`*, `analysis/LANE-205-SEGMENTATION.md`*
+* **K-STAT-12** [established]: Single-rune tokens are 2.99% of LP2 tokens, indistinguishable from English prose, so there is no population of null runes
+  * KJV 2.52%, Emerson 3.22%, Mabinogion 3.17%. The 7.96% figure was the Y-deletion artefact; with it goes the question K-OPEN-11 was asking, because the single-rune tokens were never a property of the text.
+  * evidence: `analysis/lane_210_register.py`*, `analysis/lane_205_corpus_segmentation.py`*
+* **K-STAT-13** [established]: The doublet deficit is global, not localised at word boundaries: the word-internal claim does not survive a permutation null
+  * inside words 0.634% against 0.767% at seams, ratio 1.21, while 200 permutations that keep token lengths and separator positions and permute only the runes give a ratio band of 0.83-1.27. K-STAT-05 compared against random text instead of against the corpus's own arrangement, which makes a global deficit look localised. The global deficit itself (86 doublets against ~3.4% chance) is untouched. Consequence: the 'the anti-repeat filter acts at word boundaries' mechanism (K-AUD-04) loses its only measurement.
+  * evidence: `analysis/lane_207_word_stats.py`*, `analysis/lane_207_word_stats.json`*
+* **K-STAT-14** [established]: Word validity and the first-rune IoC ratio are unaffected by the segmentation repair
+  * validity of tokens longer than two runes is 0.8% (null band 0.5-1.4%, solved-page control 0.750); first/interior IoC 0.998 (band 0.995-1.005). Together with K-STAT-10 and K-STAT-06 this is a reproduction under a corrected corpus, not a new finding.
+  * evidence: `analysis/lane_207_word_stats.py`*
 
 ### 3. Structural conclusions about the mechanism
 
@@ -220,9 +250,12 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
 * **K-OPEN-11** [open]: What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin
   * they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, lane 204 ceiling) to see whether any bar moves; or read the page masters at a handful of the agreed positions
   * evidence: `analysis/LANE-205-SEGMENTATION.md`*
-* **K-OPEN-12** [open]: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
+* **K-OPEN-12** [superseded]: The visible tokenisation is **not** the plaintext word division (or the plaintext is not English)
   * after the segmentation repair the tokens are still **0.63 runes longer** per word than English encoded into runes (4.346 vs 3.721), with a systematic excess from length 6 upward. Under a boundary-preserving substitution the token lengths *would* be the plaintext word lengths, and they are not · a second class of inserted material exactly two runes long; or a non-English register check (upstream R36 registers) against the corrected distribution
   * evidence: `analysis/LANE-205-SEGMENTATION.md`*
+* **K-OPEN-13** [open]: Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths
+  * lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page masters or a decoder-side criterion, not a length fit.
+  * evidence: `analysis/lane_208_consensus_tokenisation.py`*, `analysis/lane_209_break_mixture.py`*
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -320,4 +353,12 @@ Without evidence: K-COR-02, K-COR-03, K-COR-04, K-STAT-01, K-STAT-03, K-STAT-06,
   * method: for each flagged seed, generate the family key stream and run the exact V-DELETE Viterbi with ret_path, then read the plaintext as Latin transliteration and score it with the quadgram model; 12 random same-family seeds decoded the same way as controls
   * result: 70 flags decoded: readability max -6.188, median -6.333; controls max -6.264, median -6.417; English ~-2.2. DP reproduces the sweep score (-3.4729 vs -3.4801). Median 339 drops out of 1200, as the 18.7% model predicts. Every flag is noise.
   * artifacts: `analysis/lane_206_flag_decode.py`, `analysis/lane_206_flag_decode.json`
+* **EXP-208-ALPHABET** [pass] Is the corpus alphabet the 29 Gematria runes, and what did a wrong rune list cost?
+  * method: inventory every Runic-block codepoint in both transcriptions and compare with lp.gematria.GEMATRIA; rebuild the stream from the table instead of a hand-typed literal
+  * result: both transcriptions contain exactly the 29 Gematria runes and nothing else. A hand-written list that carried ST (U+16E5, zero occurrences) and omitted Y (U+16A3) had been silently deleting 452 runes, 3.46% of the corpus. Corrected: 13136 runes total, 12956 enciphered, 86 doublets (0.664%, the community count), 2945 tokens, mean 4.460 runes/word, and single-rune tokens 2.99% instead of 7.96%.
+  * artifacts: `analysis/lane_205_corpus_segmentation.py`, `analysis/lane_208_consensus_tokenisation.py`
+* **EXP-209-WORD-STATS** [negative] Do the word-level instruments move once the tokenisation and the alphabet are repaired?
+  * method: three tokenisations of the same 12 956-rune stream (split at every line break, rule A, rule A without the single-rune tokens), each measured against 200 permutations that keep the token lengths and the separator positions and permute only the runes
+  * result: word validity 0.8% of tokens longer than 2 runes (null band 0.5-1.4%) and first/interior IoC 0.998 (band 0.995-1.005) are unchanged, so K-STAT-10 and K-STAT-06 stand. The word-internal doublet localisation does not: inside 0.634% against seams 0.767% is a ratio of 1.21, and the permutation null allows 0.83-1.27, so the effect is not distinguishable from the arrangement the corpus already has. The solved PARABLE still reads at 0.750 word validity.
+  * artifacts: `analysis/lane_207_word_stats.py`, `analysis/lane_207_word_stats.json`
 

@@ -41,12 +41,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LP = os.path.dirname(HERE)
 
-RUNES = [
-    "\u16a0", "\u16a2", "\u16a6", "\u16a9", "\u16b1", "\u16b3", "\u16b7", "\u16b9",
-    "\u16bb", "\u16be", "\u16c1", "\u16c4", "\u16c7", "\u16c8", "\u16c9", "\u16cb",
-    "\u16cf", "\u16d2", "\u16d6", "\u16d7", "\u16da", "\u16dd", "\u16df", "\u16de",
-    "\u16aa", "\u16ab", "\u16e0", "\u16e1", "\u16e5",
-]
+sys.path.insert(0, os.path.join(LP, "src"))
+
+from lp.gematria import RUNES as _GEMATRIA_RUNES  # noqa: E402
+
+# The alphabet is taken from the rig's own table, never typed out again. A hand-written 29-rune
+# literal that carried `ᛥ` and dropped `ᚣ` silently deleted the 452 occurrences of Y (3.4 % of the
+# corpus) and turned every statistic in this lane into a measurement of a mutilated stream.
+RUNES = list(_GEMATRIA_RUNES)
 RUNESET = "".join(RUNES)
 SEPARATORS = "\u2022\u205c\u2058\u205a.;,"
 # krisyotam uses two line breaks: '/' and newline. relikd uses newline only.

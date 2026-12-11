@@ -66,6 +66,9 @@ MAP = os.path.join(ROOT, "docs", "LP2-KNOWN-MAP.md")
 STATE = os.path.join(ROOT, "docs", "MAP-STATE.md")
 
 EPISTEMIC = ("established", "bounded", "open", "superseded", "unverified")
+# The hand-written map says `settled` for what the graph convention calls `established`; accept both
+# so a lane can quote the map's own word instead of translating it in its head.
+EPISTEMIC_ALIAS = {"settled": "established"}
 VERDICTS = ("pass", "fail", "inconclusive", "negative")
 ID_RE = re.compile(r"^(K-[A-Z]{2,4}-\d{2}|EXP-[A-Z0-9-]+)$")
 DEFAULT_SECTION = "0. Recorded by experiments"
@@ -142,6 +145,7 @@ def record_claim(claim_id, text, detail="", epistemic="established", evidence=()
     """Append one claim. Evidence entries are pinned to a file hash at record time."""
     if not claim_id.startswith("K-"):
         raise ValueError("claim id must look like K-XXX-00, got %r" % claim_id)
+    epistemic = EPISTEMIC_ALIAS.get(epistemic, epistemic)
     if epistemic not in EPISTEMIC:
         raise ValueError("epistemic %r not in %s" % (epistemic, ", ".join(EPISTEMIC)))
     if claim_id in _ids():
