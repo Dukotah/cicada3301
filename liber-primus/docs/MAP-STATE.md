@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **171** — bounded 45, established 65, open 21, superseded 36, unverified 4
+claims: **173** — bounded 46, established 66, open 21, superseded 36, unverified 4
 
-experiments: **61**
+experiments: **64**
 
 ## Frontier
 
@@ -59,6 +59,8 @@ Drifted:
   * K-COR-23 called digit 4 an anomaly on the strength of chi-square 29.4 on 4 df (p ~ 6e-6) against 51.2 per digit, and that null was wrong: the notation is four groups of sixty over a 60-symbol alphabet plus a sixteen-tail, so 4*60 + 16 = 256 and the expected census is what the table actually shows. The restriction is not a habit but arithmetic -- 60*4 = 240, so digit 4 may only take indices 0..15 -- and it holds in every one of the 17 digit-4 cells, which is the independent confirmation that the reading is the intended one. The table is therefore a 256-code rendition of the bytes 0..255, and i…
 * **K-COR-35** — bounded negative: LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-primes, safe primes or emirps, from any start among the first 1.2M primes, in either sign.
   * The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream whose start is derived per page (for example from the page's own numbers or from the 256-byte payload), a stream over the Gematria *values* rather than the indices, or a prime stream that is one of two layers. Reopen with any of those, or with a longer prime list.
+* **K-COR-37** — bounded negative: LP2 is not a keyless-stream cipher: no page decodes under a parameter-free transform of its own ciphertext, nor under the digit streams of pi, e, sqrt2, phi, the primes or the prime gaps, from any start.
+  * Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from the start of each expansion with every start offset, so a page that starts at a translation of the digits (a fixed skip plus per-page shift), or a two-layer construction, is not excluded.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -311,7 +313,7 @@ Drifted:
   * evidence: `analysis/record_lane253.py`*
 * **K-OPEN-15** [bounded]: The 256-byte payload may be the block's own key material: a periodic key with a consuming filter is precisely the escape K-EX-18 leaves open, and the book would then carry its pad internally
   * K-EX-18 excludes every plaintext-independent keystream by the doublet census, but its escape (a) is an output step that depends on the plaintext and consumes the stream -- and a 256-byte cyclic key under the measured 0.807 filter is that. A rigid decode cannot test it (it desynchronises at the first collision, mean wait 29 runes), which is exactly K-OPEN-02's decoder-blindness. The decisive cheap route is the known-plaintext pair: 73.jpg is solved by the totient stream, so its alignment can be reconstructed exactly, and then c - p mod 29 at the aligned positions is the true key, which can be …
-  * evidence: `analysis/lane_233.json`*, `analysis/lane_232.json`*, `analysis/campaign18_skip/RUN-payload-skip.log`*, `analysis/lane_236.json`*
+  * evidence: `analysis/lane_233.json`*, `analysis/lane_232.json`*, `analysis/campaign18_skip/RUN-payload-skip.log`*, `analysis/lane_236.json`*, `analysis/lane_268_payload_key_scan.py`*
 * **K-STAT-27** [established]: With the word markers honoured, the doublet deficit is global: 22 of 2 716 word-break pairs (0.81 %) and 64 of 10 239 word-internal pairs (0.63 %) repeat, against 3.45 % for an independent stream, and the break relaxation is not significant (22 observed against 18.0 expected under the global rate, z = +1.06)
   * This re-derives K-STAT-13 on separator-aware data instead of the '-'-stripped stream the earlier lanes censused, and it closes the question K-STAT-05 raised and K-STAT-13 answered: a purely lexical filter is not what is happening, in either reading of the stream.
   * evidence: `analysis/lane_227_positions.json`*
@@ -770,6 +772,12 @@ Drifted:
 * **K-COR-35** [bounded]: LP2 is not enciphered with a prime stream of the AN END kind: no page decodes to English under (p - d) mod 29 for d = 0..3 over consecutive primes, 1 mod 4 primes, 3 mod 4 primes, twin primes, super-primes, safe primes or emirps, from any start among the first 1.2M primes, in either sign.
   * The sweep was validated first: a planted page enciphered with the AN END generator is recovered at z = 16.7 while English scores -2.74 and uniform rune noise -5.2, and every LP2 page stays at or below -4.46. Bounded, not absolute: it covers start positions and key offsets only, so it does not exclude a prime stream whose start is derived per page (for example from the page's own numbers or from the 256-byte payload), a stream over the Gematria *values* rather than the indices, or a prime stream that is one of two layers. Reopen with any of those, or with a longer prime list.
   * evidence: `analysis/lane_265_planted_control.py`*, `analysis/lane_264_lp2_prime_scan.py`*, `analysis/lane_266_prime_family_scan.py`*, `analysis/lane_267_arith_scan.py`*
+* **K-COR-36** [established]: The AN END encipherment has no repeat-avoiding filter: repeated runes are written as they come, in both layers.
+  * The page is the only place where plaintext, ciphertext and key are all known exactly. Its plaintext carries adjacent doublets at positions 14 and 23 (E in DEEP and in THERE EXISTS) and the key stream passes through them with the ordinary consecutive-prime steps 13 -> 17 and 24 -> 1, i.e. no prime was redrawn. The ciphertext carries adjacent doublets of its own (W W at 16, D D at 25), so a filter on the written runes is excluded as well. The 'F-skip' reading of LP2 therefore cannot be the source of the book's low doublet rate; that deficit must come from the source and from transcription, whic…
+  * evidence: `analysis/lane_270_anend_filter.py`*
+* **K-COR-37** [bounded]: LP2 is not a keyless-stream cipher: no page decodes under a parameter-free transform of its own ciphertext, nor under the digit streams of pi, e, sqrt2, phi, the primes or the prime gaps, from any start.
+  * Seven parameter-free transforms (differences, running sum, index offsets) and twelve digit streams of about 24000 positions each were swept with the detector validated in EXP-265-PLANTED-PRIME, where the planted page scores -2.74 and noise -5.2. Everything stays at or below -4.73. Bounded: the streams are taken from the start of each expansion with every start offset, so a page that starts at a translation of the digits (a fixed skip plus per-page shift), or a two-layer construction, is not excluded.
+  * evidence: `analysis/lane_269_keyless_constants.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1005,6 +1013,18 @@ Drifted:
   * method: Same validated sweep as lane 264 (sliding-window key, English rune-bigram score, all starts) over ten streams reduced mod 29: phi(n), sigma(n), tau(n), pi(n), mu(n), n^2, n^3, 2^n, Fibonacci, triangular numbers, n = 0..300000, both signs (analysis/lane_267_arith_scan.py).
   * result: No page reaches English. Best per file: p15-22 tau -4.982 (z 3.66), p23-26 pi -4.786 (z 3.59), p27-32 sigma -4.929 (z 3.65), p33-39 sigma -4.944 (z 3.71), p40-53 tau -5.023 (z 3.56), p54-55 tau -4.485 (z 4.57). The threshold for a real decode is -3.5, since the planted control reaches -2.741 and noise is -5.2. No hits.
   * artifacts: `analysis/lane_267_arith_scan.py`
+* **EXP-268-PAYLOADROT** [negative] Is the 256-byte payload the repeating key of LP2, at some rotation?
+  * method: Apply analysis/pp49_51/canon_256.bin mod 29 as a period-256 key at every one of its 256 rotations, both signs, to each of the six unsolved LP2 files, scoring with the validated English rune-bigram table; then repeat the whole sweep on English enciphered with the same key at rotation 137 (analysis/lane_268_payload_key_scan.py). This replaces the lag-256 autocorrelation test of K-EX-28, which cannot detect a periodic key.
+  * result: The control recovers rotation 137 exactly (score -2.743, sign -1). No LP2 page comes close: best scores -5.014 (p15-22), -4.954 (p23-26), -5.017 (p27-32), -5.017 (p33-39), -5.079 (p40-53), -4.731 (p54-55), all at the noise level. The payload is not the block's repeating key.
+  * artifacts: `analysis/lane_268_payload_key_scan.py`
+* **EXP-269-KEYLESS-CONST** [negative] Does LP2 fall to a keyless transform of its own ciphertext, or to a constant-digit stream?
+  * method: Seven parameter-free transforms scored directly (first differences, second differences, running sum, lag-1 sum, c +- index, c - index^2), then twelve streams from pi, e, sqrt2, phi and the digits of the primes and of the prime gaps in single-digit and digit-pair encodings, swept over every start with both signs (analysis/lane_269_keyless_constants.py).
+  * result: No keyless transform and no constant stream gives English. Best per file -4.82 to -5.02 for the constant streams (largest z 5.13 on the 308-rune p54-55, i.e. small-sample noise), and the best keyless transform per file is -5.04 to -5.15. Against the -2.74 of the planted English control, nothing is a decode.
+  * artifacts: `analysis/lane_269_keyless_constants.py`
+* **EXP-270-ANEND-FILTER** [negative] Does the AN END encipherment avoid adjacent repeated runes, i.e. is there a redraw (F-skip) filter?
+  * method: Use the one page with exact plaintext, ciphertext and key (K-COR-34) and look for adjacent equal runes in each layer, and for a skipped prime at those positions (analysis/lane_270_anend_filter.py).
+  * result: The plaintext has two adjacent doublets (E at positions 14 and 23, from DEEP and THERE EXISTS) and the key stream steps normally there (13 -> 17 and 24 -> 1, ordinary steps of the prime-residue sequence, no redraw). The ciphertext has adjacent doublets of its own (W W at 16, D D at 25). So neither a plaintext-repeat filter nor a ciphertext-repeat filter operates on this page. The stream over stanza 1 is strictly consecutive, 45 of 45.
+  * artifacts: `analysis/lane_270_anend_filter.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
