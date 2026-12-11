@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **159** — bounded 42, established 56, open 21, superseded 36, unverified 4
 
-experiments: **46**
+experiments: **47**
 
 ## Frontier
 
@@ -900,6 +900,10 @@ Drifted:
   * method: download the 75 page images of scream314/cicada3301 assets/2014/liber-primus-complete, render the same 75 pages from the project PDF at 110 dpi, normalise both to a 48x48 zero-mean unit-variance signature, solve the assignment with scipy's Hungarian method, then check the contested pages against band-height signatures
   * result: 68 of 75 assignments are the identity, with similarity 0.89-0.995 and a positive margin over the runner-up that exceeds 0.12 for every page outside the front matter; the seven deviations are PDF 2-9 (front matter) and form a permutation of that block. Structure confirms the identity on two anchors: PDF 58 = 57.jpg and PDF 67 = 66.jpg
   * artifacts: `analysis/lane_245_pageindex.json`, `analysis/lane_245_pageindex.py`
+* **EXP-246-LINES** [negative] With the page index settled, can the transcription be audited against the masters line by line, and does the corpus's '%' segmentation correspond to printed pages?
+  * method: band counting on the row-ink profile with a relative floor, merged bands split by height (lane_246), then peak counting with the minimum distance taken from the profile's own autocorrelation (lane_246b), both at 150 dpi, compared with the runes-per-line vector of every corpus segment
+  * result: neither detector calibrates. The band detector returns a single band for the dense pages (PDF 6-14 hold 12 transcribed lines each), while the pages with wide leading separate cleanly (PDF 45-49 give exactly 12 bands of equal height, and 7 of 57 slots reproduce their line count on page i+1). The peak detector overshoots instead: 19-23 peaks for a 12-line page because each glyph carries its own ink structure, 1 087 printed lines against 604 transcribed. So the audit of the '%' slots against printed pages is not decidable with this instrument, and the apparent drift of the segments after slot 48…
+  * artifacts: `analysis/lane_246_linecheck.py`, `analysis/lane_246b_peaks.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

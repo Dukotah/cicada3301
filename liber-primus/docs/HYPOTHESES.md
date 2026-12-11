@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 42 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 46 |
-| **всего записей** | **205** |
+| экспериментов всего | 47 |
+| **всего записей** | **206** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -255,6 +255,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-243B-CLEARTEXT` | On the only page of the corpus that is direct English, does the transcription keep the double letters the plaintext has? | pass | `` |
 | `EXP-244-FINGERPRINT` | Can the page index be built from line geometry alone, without the community images? | negative | `` |
 | `EXP-245-INDEX` | Which PDF page is which community page label? | pass | `` |
+| `EXP-246-LINES` | With the page index settled, can the transcription be audited against the masters line by line, and does the corpus's '%' segmentation correspond to… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
