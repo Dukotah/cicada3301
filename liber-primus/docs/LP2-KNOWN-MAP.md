@@ -258,3 +258,41 @@ matrix has determinant 10, so it is invertible and usable. Two measurements:
 What that leaves: the square is not the block's Hill key, and no block-linear map can be. The
 non-linear readings — the 25 numbers as a code, a pointer table, a keystream selector, an
 instruction — are untouched by this and remain under **K-OPEN-07**.
+
+## 12. What the sacred-prime theme does and does not buy
+
+The theme is not folklore: the author demonstrably computes with the valuation. The PARABLE's
+three sentences sum to **1259 / 1031 / 1229**, their product is **1 595 277 641**, and the
+product's reversal is prime — exact to the digit, with two traps in the derivation (K-STR-11).
+So the question is not whether primes matter to this book, but where, and that is now a
+measured list rather than an opinion.
+
+| scale or construction | measurement | verdict |
+|---|---|---|
+| sentence sums per page | 0 of 55 pages have every sentence sum prime; 219 sentence sums, 14.6 % prime | nothing (K-STR-06) |
+| word sums | 619 of 2 928 = 21.1 % against 15.7 % length-standardised English, but the within-block shuffle reproduces it at 615.0 ± 19.0, z = +0.21 | nothing — it is a length/parity artefact (K-STR-13) |
+| page rune counts | 14 of 55 prime against 10.2 expected, z = +1.20 | nothing (K-STR-14) |
+| page total valuations | 5 of 55 prime against 5.9 expected, z = −0.41; 695 of 1 000 length-preserving shuffles at or above the observed 5 | nothing (K-STR-14) |
+| prime-indexed self-key, four constructions × two signs | best −7.4551 against a matched null (same primes, random phase) of −7.5039 ± 0.0190 whose max is −7.4498 | excluded (K-EX-23) |
+| prime-residue keystream, `(prime_i − 1) mod 29` | it is the **solve of AN END / 73.jpg**, and its own IoC × 29 = 1.0359 against the block's 1.00203 | excluded for the rest at 63σ (K-COR-19) |
+| prime-step transposition | a permutation keeps the text's own adjacency statistics, and a permuted stream measures 446.9 ± 20.6 doublets against the observed 86 | excluded by the census, no experiment needed (K-STAT-20) |
+| doublet positions / gaps | 3 prime positions of 86 against 10.2 expected (z = −2.4); gaps prime 21 of 85 against 20.1 | noted, not claimed — that is the expected maximum over eight prime statistics (K-STAT-30) |
+
+What it *does* give, and this is the part worth keeping:
+
+1. **A proven property of the author's toolkit.** Valuation arithmetic is in the book, verified.
+2. **One confirmed use of primes as key material**, and it is on the only page whose plaintext we
+   hold: AN END is enciphered with consecutive-prime residues mod 29. The open question is
+   therefore not "are primes used" but "why there, and what stream does the other 55 pages use",
+   which points at the external-pad branch (K-OPEN-01), not at a second arithmetic scan.
+3. **A warning instrument that generates false positives by construction.** Every Gematria value
+   is an odd prime, so a word of even length sums to an even number and cannot be prime unless it
+   contains the rune worth 2. Any statistic on sums therefore has hard parity structure, and any
+   "sacred prime" finding that does not standardise by length is measuring the length
+   distribution. That is how the folklore around this theme survives, and it is now written down
+   where the next reader will trip over it.
+
+What would put primes back on the table is not a new scan but a different object: primes as a
+**pointer scheme** into the code pages (K-OPEN-07), or as a seed for a second-stage expansion
+rather than a residue stream — and the second of those is already bounded by K-EX-15 and K-EX-21
+for every book-grounded secret we have.
