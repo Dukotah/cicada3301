@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **173** — bounded 46, established 66, open 21, superseded 36, unverified 4
+claims: **173** — bounded 47, established 66, open 20, superseded 36, unverified 4
 
-experiments: **64**
+experiments: **65**
 
 ## Frontier
 
@@ -121,6 +121,8 @@ Drifted:
   * This is a correction to K-EXT-09, which is the claim I made one lane earlier. The evidence that fixed it is the campaign's own sentence: CONTESTED-BYTES-RESOLVED.md adjudicates 25, 165, 175, 182, 199, 215 and 237, and states that capital I and lowercase l are drawn with identical ink — 'a property of the printed page, not a limit of the classifier'. None of 45, 50 or 246 is in that list, so the code-page reading there is a transcriber convention competing with another transcriber convention. All eight readings are valid byte strings, all have 161 distinct values (the birthday expectation), so…
 * **K-EXT-12** — **rejected**: The PDF page index is not an address for a book page: identity has to be established by content each time. PDF page 67 is the code table (community 66.jpg), but PDF 58 is not the long rune page the label 57.jpg describes and PDF 34 is not the magic-square page, so no constant offset relates the two numbering schemes
   * This closes a route before anyone spends a session on it. The obvious plan for the 86 doublets is to render the page a doublet sits on and look at whether the glyph is drawn once or twice -- but that needs the address, and the address does not exist yet. Line-count heuristics do not rescue it either: at 200 dpi a dense rune page collapses into one dark band under any threshold that keeps the glyph strokes, so the printed line structure has to be segmented properly rather than inferred. The way forward is a content-based index (segmentation plus glyph counting, or the page index of a project t…
+* **K-EXT-15** — bounded negative: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
+  * Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. I…
 * **K-GEN-01** — **rejected**: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
 * **K-GEN-03** — **rejected**: PHP standard MT, three reductions
@@ -198,8 +200,6 @@ Drifted:
   * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
 * **K-EXT-06**: Cicada's own signed messages (key `7A35090F`)
   * the only channel through which a true external pad could be published
-* **K-EXT-15**: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
-  * Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. I…
 * **K-GEN-02**: glibc, other state-generation conventions
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
@@ -585,9 +585,9 @@ Drifted:
 
 ### 5. What is still alive
 
-* **K-EXT-15** [open]: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
+* **K-EXT-15** [bounded]: Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at different heights, so the mark group is a repeated figure rather than an accident
   * Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. I…
-  * evidence: `analysis/lane_258c_dots2.py`*
+  * evidence: `analysis/lane_258c_dots2.py`*, `analysis/lane_271_dots.py`*
 * **K-OPEN-01** [open]: A pad or key stream generated from something outside the book (external object, event stream, physical source)
   * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
 * **K-OPEN-02** [open]: A decoder-blind construction: the true key exists but every beam scores it as noise
@@ -1025,6 +1025,10 @@ Drifted:
   * method: Use the one page with exact plaintext, ciphertext and key (K-COR-34) and look for adjacent equal runes in each layer, and for a skipped prime at those positions (analysis/lane_270_anend_filter.py).
   * result: The plaintext has two adjacent doublets (E at positions 14 and 23, from DEEP and THERE EXISTS) and the key stream steps normally there (13 -> 17 and 24 -> 1, ordinary steps of the prime-residue sequence, no redraw). The ciphertext has adjacent doublets of its own (W W at 16, D D at 25). So neither a plaintext-repeat filter nor a ciphertext-repeat filter operates on this page. The stream over stanza 1 is strictly consecutive, 45 of 45.
   * artifacts: `analysis/lane_270_anend_filter.py`
+* **EXP-271-DOTS** [negative] Do the isolated dots on the AN END page index runes of the text, i.e. is there a second channel next to the cipher?
+  * method: Page 73 is the one page with fully known plaintext (K-COR-34), so its dots are the place to learn the rule. Segment the page image into text lines and glyph columns, find isolated round blobs by connected components, and compare each dot's x to the nearest glyph centre in every line. Then compare the observed distances with the null distribution obtained by drawing random x positions in the same text block (2000 draws, seed 3301), and test a 29-cell grid whose cells would hold a rune index (analysis/lane_271_dots.py).
+  * result: Exactly five dots, all 69 x 70 px at fill 0.74, at normalized positions x = 0.364, 0.384, 0.460, 0.587, 0.668 and y = 0.680, 0.699, 0.746, 0.752, 0.763. Nearest-glyph distances are 1.3, 3.4, 6.6, 8.6, 9.8 px, mean 5.9, while random x positions in the same block give mean 6.0 px (quartiles 1.9 / 4.9 / 8.9), p = 0.57. The 29-cell position fractions are 0.34, 0.59, 0.69, 0.79, 0.87, i.e. no grid either. The dots carry no column information on the known page.
+  * artifacts: `analysis/lane_271_dots.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

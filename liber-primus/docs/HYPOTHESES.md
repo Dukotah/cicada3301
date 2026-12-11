@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 21 |
+| ОТКРЫТО | 20 |
 | ПРОВЕРЕНО | 66 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 46 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 47 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 64 |
-| **всего записей** | **237** |
+| экспериментов всего | 65 |
+| **всего записей** | **238** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -23,7 +23,6 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-08` | CPython 2.7 `random` stream (integer seeding object) | kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27` | — |
 | `K-EXT-01` | The book as a rendered PDF/JPEG set | machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door | — |
 | `K-EXT-06` | Cicada's own signed messages (key `7A35090F`) | the only channel through which a true external pad could be published | — |
-| `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
 | `K-GEN-02` | glibc, other state-generation conventions | 0 % · — | — |
 | `K-GEN-08` | Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails) | **0 %** · — | — |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
@@ -151,6 +150,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-28` | The 256 bytes of the code table are not a rigid cyclic key: the coincidence rate at lag 256 is 0.98897 where the shuffle null gives 0.99396 (z = -0.10), and every multiple of the payload length is eq… | A periodic key of period L leaves the plaintext's coincidence rate at lag L regardless of what the key is, so K-OPEN-15's 'the payload is the block's own key' can be tested without the key, the alignment or a decoder. The profile was computed exactly for all 13 040 lags by FFT autocorrelation of the 29 symbol indicato… | `lane_256_payload_period.py` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
+| `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
 | `K-GEN-04` | PHP actual `mt_rand` stream | ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h | `del_status.txt` |
 | `K-GEN-05` | CPython 2.7 MT (`init_by_array`, 2³² object) | 0.75 % and climbing (2 slices of 6) · −4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live: 37.59 % of the two CPython 2.7 slices at ~51 k seeds/s, best -4.7902, zero flags, eta ~5.3 h | `py27_s2_status.txt` |
 | `K-GEN-07` | Upstream's panel-gated S2 (Py2.7 `pair`/exact) | 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 3 quoted numbers occur in analysis/LP2-PLAN-BY-IMPACT-2026-12.md; not located: 52.054, 7.3071 -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] up… | `LP2-PLAN-BY-IMPACT-2026-12.md` |
@@ -287,6 +287,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-268-PAYLOADROT` | Is the 256-byte payload the repeating key of LP2, at some rotation? | negative | `` |
 | `EXP-269-KEYLESS-CONST` | Does LP2 fall to a keyless transform of its own ciphertext, or to a constant-digit stream? | negative | `` |
 | `EXP-270-ANEND-FILTER` | Does the AN END encipherment avoid adjacent repeated runes, i.e. is there a redraw (F-skip) filter? | negative | `` |
+| `EXP-271-DOTS` | Do the isolated dots on the AN END page index runes of the text, i.e. is there a second channel next to the cipher? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
