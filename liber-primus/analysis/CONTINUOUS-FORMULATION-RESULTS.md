@@ -7160,3 +7160,46 @@ the claim superficially credible and is exactly why it needed a numeric audit ra
 **Verdict.**  Not a solve, and specifically not the totient mechanism.  Reopen trigger: the author publishing a
 deterministic procedure that decodes a full page -- or any single page beyond pp. 0-2 -- at a quadgram score near the
 English marker rather than at the null maximum.
+
+## Lane 171 -- value arithmetic on the Gematria primes: the blind spot is not a cipher
+
+Source: `RiskAverseTech/cicada-ioc` (pre-registered, 1.24 B decoder tests, paused 2026-11-01), `docs/blind-spots.md`,
+blind spot 2, written from the designers' side: *every lane in every public lab adds or subtracts rune **indices**
+mod 29, while the Gematria Primus is a table of primes, so a cipher whose arithmetic is on the values is invisible to
+all the ledgers.*  Their recommended lane is "value-arithmetic combine operations as a small family (a handful of
+reductions and back-maps)".  Written 2026-10-29; not run in their record, and not run here.
+
+**The test does not need a sweep.**  A combine `C = f(P, K)` is a cipher only if, for every fixed key rune K, `P -> C`
+is a **bijection** on the 29 runes.  If two plaintext runes collide, the author could not have written the text and no
+decode is well defined.  So: build the 29x29 table for each family, count the key-columns that are permutations.
+
+**The structural fact, in one line:** the 29 primes are not distinct mod 29.
+
+| colliding pair | values | residue |
+|---|---|---|
+| ᚠ / ᛁ | 2 / 31 | 2 |
+| ᚠ / ᛞ | 2 / 89 | 2 |
+| ᚢ / ᛒ | 3 / 61 | 3 |
+| ᚳ / ᛗ | 13 / 71 | 13 |
+| ᛁ / ᛞ | 31 / 89 | 2 |
+| ᛈ / ᚫ | 43 / 101 | 14 |
+
+**24 distinct residues among 29 runes.**  Measured over the full family (value addition and subtraction; reductions
+mod 29, 1033, 3301; back-maps index, nearest prime, ceiling, floor = 24 families):
+
+**0 of 24 families is injective in P for every key rune.**  Not one column, in not one reduction, under not one
+back-map.
+
+**Why the other reading does not rescue it.**  A value sum spans 4..218, so any "value -> rune" back-map is 215 -> 29
+by construction -- it collapses 90 % of the result space.  The only reading that stays injective routes through mod 29
+*on the primes*, and that is exactly the arithmetic that collides on 2/31, 3/61, 7/73, 13/71, 43/101.  So the blind spot
+resolves cleanly into a dilemma: either the combine is not injective (not a cipher, and a sweep over it would be
+sweeping an unreadable rule), or it *is* index arithmetic, which every ledger already covers.
+
+**What this costs the field vs what it was assumed to cost.**  The blind-spot document ranks value arithmetic second
+"because it is small and it is theirs", at a cost of a day.  It is closed here in minutes, and the argument is a
+two-line congruence rather than a search: no compute was needed, and none should have been spent.
+
+**Not claimed.**  This closes the *combine*.  It says nothing about using Gematria values as a **feedback term** (which
+the peer record's phase 9 did and pnotisdev's `prime-value` rows do), nor about a per-position key whose value is a
+prime -- both are index ciphers with a prime-derived key, and are covered by the existing sweeps.
