@@ -7435,3 +7435,39 @@ when every lane has the same work left.
 **Correction of record.**  `GPU-OPS` §6's recommendation ("keep one process and five lanes") should be read as scoped to
 situations where the CPU-side sweeps are the critical path.  With a long GPU lane running, sharing costs the short job
 some time and the long job nothing, so the recommendation inverts.
+
+## Lane 177 -- the interrupter positions as a channel: no message, one weak residual in the placement
+
+Every lane here models the ᚠ interrupter as a skip *inside* the cipher.  What was never read is the placement: if the
+author put 466 interrupters where they are rather than sprinkling them, the gaps between them are numbers, and "the
+numbers are the direction" points at exactly that.  The gaps are a derived sequence of 465 values, long enough for the
+scorer to separate readable from noise with the margin lane 172 calibrated (-4.24 against -7.30).
+
+**The observed structure.**  466 interrupters in 13 136 runes, 465 gaps: min 1, median 20, mean 28.2, max 218 -- close
+to the λ = 466/13 136 ≈ 1/28 geometric expectation, i.e. one interrupter per line of text.
+
+| channel | length | score | z vs random placement | z vs shuffled gaps |
+|---|---|---|---|---|
+| gaps `p(i+1) - p(i)` | 465 | **-7.231** | -0.29 | +0.32 |
+| gaps - 1 (runes between) | 465 | **-7.231** | -0.29 | +0.32 |
+| positions `p mod 29` | 466 | -7.316 | -- | -- |
+| second differences | 464 | -7.235 | -0.36 | +0.24 |
+| gaps mod 10 | 465 | -6.779 | -- | -- |
+
+Nulls: 200 random placements of the same count (mean **-7.215 +- 0.058**) and 200 shuffles of the observed gaps
+(mean **-7.249 +- 0.054**).
+
+**Verdict: no channel.**  Every reading is at the null, and the best of them sits *below* the null means; the
+`gaps mod 10` row scores higher only because it uses 10 of 29 symbols -- the restricted-alphabet artefact measured in
+lane 173, not English.  So the interrupters are not carrying a number message in their spacing, their positions, their
+differences, or their residues.
+
+**The one residual worth naming.**  The placement is *marginally* non-uniform against a geometric expectation:
+chi-square **18.4 on 8 df** (p ≈ 0.018, uncorrected, with λ estimated from the same data), with an excess in the
+8-20 gap bins (observed [0, 4, 19, 37, 47, 43, 83, 91, 77, 64]).  That is what a placement rule which *suppresses
+adjacent repeats* would look like -- the corpus-wide doublet deficit already known here -- and it is far too weak to
+carry a phrase, as the reading scores show.  Recorded rather than dropped because it is the only structure in this
+channel, and because a stronger version of the same test on a different page set would be a real signal.
+
+**Scope.**  This reads the interrupter placements of the whole unsolved stream as one sequence.  It does not test
+per-page placement rules, and it does not read the ᚠ *values* under a key -- both are elsewhere in the ledger.
