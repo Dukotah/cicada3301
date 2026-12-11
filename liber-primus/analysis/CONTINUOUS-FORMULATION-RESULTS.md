@@ -4866,3 +4866,34 @@ rather than a drift cap**, so the book-length 18.7 % (about 2 400 dropped runes)
 to the one-rune instrument and must not be mixed with -3.5903 +- 0.0025. The 114 py27 flags were re-read
 under the corrected instrument (the one-rune pass had reached 36 of 114 at a best of -3.6164); the first
 flag of the corrected pass reads -3.5900, i.e. z = +0.1 against its own null.
+
+## Lane 113 (2026-12-11) -- the V-DELETE DP on the device: 2 357 candidates/s, so a sweep can be construction-complete
+
+Every sweep in this project scores candidates with a keyskip instrument, so every null it produces speaks
+about one construction out of four. Lane 112 built the exact V-DELETE DP, but at ~9 s a candidate on the
+CPU that instrument cannot be swept: 2**28 would take 76 years.
+
+The DP is a bad CPU job and a good GPU one for one reason: inside a candidate, position i depends only on
+i-1, but across candidates there is no dependency at all. So one thread per candidate, the drift vector in
+that thread's local memory, the five tables in shared memory, and no synchronisation inside the text loop.
+**Writing V descending, in place, is exact** -- every transition reads `V[d - s]` with s >= 0, i.e. strictly
+smaller indices, which a descending pass has not yet overwritten -- so one buffer of 341 floats per thread
+suffices instead of two.
+
+| gate | result |
+|---|---|
+| kernel vs the CPU DP, V-DELETE plant n = 300 (dmax 113) | kernel -2.672670, CPU -2.672669, **abs delta 4.7e-07** |
+| a **real pdfTeX key** planted at the window length (seed 200001, n = 1 200) | best -2.7682 **at the truth seed**, 4 096 seeds scanned in 2.1 s |
+| throughput at n = 1 200, two other sweeps sharing the GPU | **2 357 candidates/s** (4 096 in 1.7 s) |
+| null at that window, matched keys | -3.5826 +- 0.0167 |
+
+So 2**24 is about two hours and 2**28 about thirty with the card shared. That changes the plan's compute
+queue: `lane_gpu_twooffset.py sweep tex 0 16777216` is queued behind the glibc sweep, and the claim it will
+support is the one this project has never been able to make -- *a family is null under two constructions*,
+not under one.
+
+**A trap worth the line it takes.** The first run died with "you are trying to pass a numpy.ndarray of
+shape (5, 841) as a kernel parameter", which looks like a CuPy invocation bug and was not: numpy 2.x arrays
+answer `hasattr(a, "device")` (reporting `"cpu"`), so the duck-typed test that was supposed to convert the
+table to the device passed it straight through. The test has to be `isinstance(a, cp.ndarray)`. Nothing
+subtle in the arithmetic, and a half hour in the wrong file if taken at face value.
