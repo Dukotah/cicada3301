@@ -6420,3 +6420,52 @@ the container's members 1-3 are duplicates of files already in the stream, and m
 named after -- but the page-to-file map did double-count, and the second file hides a region that has never been
 looked at.  The check itself is now mechanical: SOI/EOI counting on every held image, which costs milliseconds and
 would have caught this at any point in the last year.
+
+## Lane 151 (2026-12-11) -- the 256-byte payload family: three strings the ledger never had, and no relation among the four
+
+E-02 treated the pp49-51 payload as *the* 256-byte object of the 2014 puzzle.  It is not unique.  The community
+document `The 256 byte strings aren't magic squares.txt` carries three more, printed as 16x16 tables of bytes:
+
+| string | bytes | entropy | sha256 | where it lives |
+|---|---|---|---|---|
+| onion2 | 256 | 7.123 | 05acf0d8... | community table, never in this ledger |
+| onion3 | 256 | 7.133 | d8c0f83c... | community table, never in this ledger |
+| onion4 | 256 | 7.279 | 4f1cef87... | community table **and** the archive.org file `3301` |
+| pp49-51 payload | 256 | 7.170 | 4c8dc855... | the book's pages 49-51 (campaigns VII/IX/XX) |
+
+The mapping to the archive.org item is exact: that item's file named `3301` (512 hex characters) starts
+`bf1d5574ca36efd524e6c34c26cbd628...`, which is onion4's first sixteen bytes.  So the item `avowyfgl5lkzfj3n.onion`
+is onion4's served content -- the hex-gzip page (`.htaccess`, lane 147) plus the 256-byte string in a file named
+`3301`.
+
+**Tests run now, all negative.**  Each string measures 7.12-7.28 bits/byte: seven bits of entropy across 256 bytes,
+i.e. indistinguishable from uniform at this length by the usual statistics -- the same conclusion Campaign VII
+reached for the payload, now for its three siblings.
+
+| pair | XOR entropy | XOR zero bytes | printable fraction |
+|---|---|---|---|
+| onion2 ^ onion3 | 7.165 | 2 | 0.320 |
+| onion2 ^ onion4 | 7.085 | 0 | 0.301 |
+| onion3 ^ onion4 | 7.253 | 1 | 0.340 |
+| onion2 ^ payload | 7.122 | 1 | 0.379 |
+| onion3 ^ payload | 7.317 | 1 | 0.391 |
+| onion4 ^ payload | 7.189 | 3 | 0.316 |
+
+No pair cancels: if two were the same pad over different plaintexts, or if one were the other plus a short delta, a
+zero run or an entropy drop would appear.  None does.
+
+E-02's window-permutation scan was then applied to all four strings (widths 29, 55, 56; readings raw, `mod 29`, low
+six bits): **no window in any of them is a permutation of `0..w-1`**, against an expected total of 2.4e-9 hits at
+width 29 and 5.4e-21 at 56.  So none of the four encodes a rune-alphabet or segment transposition, which is the one
+reading that could have broken the additive constructions.
+
+**What is still open, named.**  The preimage hunt (Campaign IX's list of 19 obvious Cicada strings x SHA-512 /
+SHA3-512 / BLAKE2b / SHAKE-256, plus the AN END hash comparison) was run for the pp49-51 payload and has never been
+run for onions 2, 3, 4 -- that is cheap and is queued.  The other open class is the four strings as mutual pads,
+which can only touch 256-byte objects and not the book.
+
+**Why it matters that these three were missing.**  Every "the payload is uniform, therefore OTP-class" argument in
+this project has been made about one of four samples.  Three of them were sitting in a community text file the whole
+time.  The conclusion does not change -- all four are uniformly random-looking and unrelated to each other -- but
+the sample size of the argument just went from one to four, and the three new ones had never been tested against a
+single hypothesis.
