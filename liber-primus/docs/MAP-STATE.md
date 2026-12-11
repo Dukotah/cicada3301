@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **167** — bounded 44, established 63, open 20, superseded 36, unverified 4
+claims: **168** — bounded 44, established 64, open 20, superseded 36, unverified 4
 
-experiments: **55**
+experiments: **56**
 
 ## Frontier
 
@@ -256,7 +256,10 @@ Drifted:
   * evidence: `analysis/lane_249b_pairs_null.py`*, `analysis/lane_249c_control.py`*
 * **K-COR-32** [established]: The printed-pair detector's false positives are word crossings, not split glyphs: every pair it fires on is two complete glyphs, but five of the ten sit 67-118 px apart, which is a word space whose marker dot was filtered out, so the last rune of one word and the same rune opening the next were counted as neighbours
   * Rendered all ten hits as a montage and looked: both halves of every pair are full-height glyphs of the same width (33-54 px, heights 113-115 px at 300 dpi), so the 'one glyph cut in two' explanation that K-COR-31 raised is dead. The real error is the gap: a letter gap on these pages is 6-23 px and a word gap is 67-118 px, and the marker dot that separates words is filtered out with the small components. Re-counted with gap <= 30 px, the printed same-word pairs are 12 in 1 236 runes (0.97 %) against 4 in the transcription (0.32 %), and with the montage's slightly stricter filter 10, so the num…
-  * evidence: `analysis/lane_251_pairs_montage.py`*, `analysis/pageimg/pairs_10.png`*, `analysis/lane_252_pairs.json`*
+  * evidence: `analysis/lane_252_marker_pairs.py`*
+* **K-COR-33** [established]: The transcription holds roughly half the doubles the pages print: over 21 pages the printed same-word count is 39 in 3 394 pairs (1.15 %) against 19 doublets in the transcription (0.35 %), and the printed rate is stable across two disjoint samples (0.97 % on 6 pages, 1.14 % on 15)
+  * The sample was doubled because K-COR-32 could only say 10-17. On labels 30-44 the marker-based count gives 3 408 printed glyphs against 3 663 transcribed runes, 2 460 same-word pairs and 28 adjacent identical pairs (1.14 %), while the transcription of the same pages holds 15 doublets (0.41 %). The detector's own efficiency control reads 4.09 % identical at distance against the 3.45 % a rune stream carries, so it over-fires by 1.19: corrected, the printed rate is 0.96 % and the ratio to the transcription is about 2.3. The gap is therefore real in direction and roughly twofold in size, and it m…
+  * evidence: `analysis/record_lane257.py`*
 * **K-EX-22** [bounded]: The block-linear (Hill) class is excluded at every key by the doublet census, and the page-16 square's matrix is not a Hill key for the block: on KJV-in-runes at the corpus length, 200 random invertible 5x5 matrices mod 29 produce 445.5 +- 28.2 doublets (min 367) against the measured 86, z = -12.8, and the square's matrix used as the key scores -7.4718 where random keys give -7.4955 +- 0.0159 with a max of -7.4590 over 200 draws
   * Two independent measurements, one of which needs no key search. The doublet argument is structural: for a fixed matrix on non-overlapping 5-blocks every output symbol is a non-zero linear functional of the block, so P(repeat) is 1/29 whatever the key and whatever the plaintext (the empirical ceiling, 3.33 % for the readable baseline, is above 1/29 anyway). Hill is therefore the first class this project has excluded without running a decoder: the census alone does it. The direct decode confirms the same thing from the other side -- the square's matrix lands at the 6.5th percentile of random ke…
   * evidence: `analysis/lane_228b_hill_doublets.py`*, `analysis/lane_228_hill_square.py`*
@@ -962,6 +965,10 @@ Drifted:
   * method: exact coincidence profile for every lag 1..13040 by FFT autocorrelation of the 29 symbol indicators, normalised to IoC x 29, against 40 global shuffles of the same stream; report the lags the payload implies (29, 58, 116, 232, 256, 257, 512, 1024, 2048, 4096) and the whole spectrum
   * result: no period anywhere. Lag 256 gives IoC x 29 = 0.98897 against a null of 0.99396 (z = -0.10); 512 -0.69, 1024 +1.82, 2048 -0.33, 4096 -1.64; lag 29 +0.41 and 58 +1.62. Across all 13 040 lags 42 exceed z = 3 and 3 exceed z = 4 with none above 5, and the largest values sit at long lags where the tests are correlated, so nothing stands out. A separate check found no repeated 8-, 12-, 20- or 30-rune window in the stream at all, so the absence of long repeats is not an artefact of the profile
   * artifacts: `analysis/lane_256_payload_period.py`, `analysis/lane_256_period.json`
+* **EXP-257-WIDE** [pass] Is the print/transcription doublet gap stable on a larger sample, and how big is it?
+  * method: the lane 252 machinery (markers of 5-26 px, components within 2 px grouped, words as the glyph runs between markers, adjacent pairs compared by normalised bitmap correlation, same-rune rate at distance as the efficiency control) run on 15 further pages, labels 30-44, and pooled with the six pages of labels 45-50
+  * result: 1.14 % adjacent identical on the new pages against 0.41 % in the transcription of the same pages; pooled with the earlier sample, 39 printed in 3 394 pairs (1.15 %) against 19 transcribed (0.35 %). The printed rate reproduces across disjoint pages; the detector over-fires at distance by 1.19, so the corrected ratio is about 2.3. Printed glyph counts run from -7 % to +5 % of the transcribed rune count depending on the page, which is why the rate is quoted and not an absolute count
+  * artifacts: `analysis/lane_257_wide.py`, `analysis/lane_252_pairs.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
