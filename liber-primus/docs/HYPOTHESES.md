@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 20 |
+| ОТКРЫТО | 21 |
 | ПРОВЕРЕНО | 80 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 52 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 53 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 94 |
-| **всего записей** | **288** |
+| экспериментов всего | 95 |
+| **всего записей** | **291** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -36,6 +36,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-11` | What the 244 single-rune tokens (K-STAT-11) are: inserted filler, or spurious separators left by the margin | they cannot be plaintext one-letter words — English has 1.5 % of tokens of one letter and the solved page has none; they carry no rune preference (χ² = 28.0 on 28 df); dropping them is the better repair (TVD 0.1065 vs 0.1192 for merging them forward) · remove them and re-run the word-level instruments (lane 193 WVR, l… | `LANE-205-SEGMENTATION.md` |
 | `K-OPEN-13` | Of the 492 bare line ends, which are word boundaries cannot be decided from token lengths | lane 208: the two transcriptions place separators almost identically (the union adds four boundaries over 2 941), so consensus cannot recover them. lane 209: no mixing fraction alpha in 0..1 makes LP2's length distribution look like English, while the PARABLE control demands alpha near 0. Deciding needs the page maste… | `lane_208_consensus_tokenisation.py` |
 | `K-OPEN-17` | Does the adjacent-repeat suppression sit in the cipher as a re-draw, or in the transcription as a merged doubled glyph? The repair model is now implemented and it works, which makes the cipher readin… | K-OPEN-14 asked this and named the page masters as the only decider. Two new facts change the balance without settling it. First, the deficit is at lag 1 and nowhere else (K-STAT-21), so the mechanism is a local rule on the previous rune, which is what a re-draw is. Second, the re-draw reading is now a working decoder… | `lane_297_lagprofile.json` |
+| `K-OPEN-18` | Under the re-draw mechanism, K-EX-18's exclusion of every plaintext-independent keystream by the doublet rate no longer holds, and those families have to be re-scanned with a decoder that lets a repa… | K-EX-18's argument is that c = p + k with k independent of p gives P(c(i) = c(i+1)) = 1/29 exactly, whatever the key law, while the block reads 1/130. That argument is sound only while the written rune is a pure function of plaintext and stream. With a re-draw the doublet rate is a property of the filter, and the enco… | `lane_302_two_draws.py` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -143,6 +144,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-47` | The key of the unsolved pages is not one of the forty-six words this puzzle uses in its own text. | FIRFUMFERENFE, THEPRIMESARESACRED, the grid words, CICADA, INSTAR, THREEZEROONE and the rest, under both signs of the shift, on every LP2 source file, with escape-aware decoding: best -4.66 against -2.74 for a genuine decode (EXP-287-KEYWORD-SWEEP). Bounded rather than established because the search covers words this… | `lane_287_keyword_sweep.py` |
 | `K-COR-49` | The unsolved pages of Liber Primus are not Vigenere over the 29 runes with a single repeating key of length 1 to 15 under the book's own convention, while the two pages that are Vigenere are recovere… | Sixty pages that resist every affine map were attacked with the calibrated escape-aware restart search (EXP-291-PAGE-SEARCH, EXP-292-DEEP-CHECK). The two pages the corpus calls Vigenere - 14.jpg and 15.jpg, master 13 and 14, K-COR-46 - come out first and second of sixty and decode to the koan at -2.9491 and -2.697, re… | `lane_291_page_search.py` |
 | `K-COR-51` | The unsolved pages are not autokeyed from their own plaintext at any fixed lag from 1 to 30, with a zero seed or a seed from the preceding readable page, under either sign of the shift. | EXP-296-AUTOKEY, with a control that recovers the koan page rune for rune from its own autokeyed ciphertext at lags 7, 13 and 23 (-2.6544), so the decoder and the test are known good. The best of the sixty unsolved pages reaches -4.575, which is page 14 - a page whose cipher is known not to be autokey - and no page co… | `lane_296_autokey.py` |
+| `K-COR-56` | With the repair modelled as a second draw that consumes an extra step of the stream, neither the AN END totient stream nor the prime stream decrypts any unsolved page; the decoder is exact, so this i… | The control is a full round trip: the AN END plaintext re-enciphered by the totient stream and repaired at q = 0.775 is recovered at 0.976 overlap (-2.7939 against -2.8026 for the clean page), where the same code on a shuffled plaintext gives 0.035 (EXP-302-TWO-DRAWS). On the corpus only the already-solved page 72 car… | `lane_302_two_draws.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -338,6 +340,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-299-REPAIR-DECODER` | Can a decoder that knows the repair rule read a repaired page anyway? | pass | `` |
 | `EXP-300-REPAIR-SEARCH` | Does any page give up a repeating Vigenere key once the decoder is allowed to repair? | negative | `` |
 | `EXP-301-PHRASE-CERT` | Can a decode be certified by words standing next to each other, rather than by counting long words? | pass | `` |
+| `EXP-302-TWO-DRAWS` | Does a re-draw that consumes an extra step of a fixed keystream - the case the map says was never scanned - decrypt any page? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

@@ -1,0 +1,17 @@
+analysis/lane_302_two_draws.py: the stream scan where a repair eats a draw.
+analysis/rec_302.py: records EXP-302, K-COR-56, and reopens K-EX-18's class as K-OPEN-18.
+
+The decoder now models what the map said was never modelled: at a re-draw the encoder
+draws twice, so a fixed keystream loses a step and every later rune of a straight scan is
+wrong. The dynamic program carries the stream offset as state and spans all start offsets
+at once. Its round trip is exact - the AN END plaintext, re-enciphered with the totient
+stream and repaired at the block's own rate, comes back at 0.976 overlap against 0.035 for
+a shuffled plaintext.
+
+On the corpus: nothing. The totient and prime streams decrypt no unsolved page, and the
+only candidate with adjacent dictionary words is the page that was already solved.
+
+The consequence is filed as K-OPEN-18: K-EX-18 excluded every plaintext-independent
+keystream on the doublet rate, and that argument depends on the written rune being a pure
+function of plaintext and stream, which the re-draw violates. Those families have to be
+re-scanned through this decoder, not through a straight scan.

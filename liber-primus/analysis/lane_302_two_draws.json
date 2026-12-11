@@ -1,0 +1,94 @@
+{
+ "q": 0.775,
+ "beam": 4,
+ "omax": 34,
+ "controls": {
+  "anend_unrepaired": {
+   "score": -2.8026,
+   "text": "ANENDWITHINTHEDEEPWEBTHEREEXISTSAPAGETHATHASHESTOITISTHEDUTYLLIGH"
+  },
+  "anend_repaired": {
+   "runes": 85,
+   "repaired": 7,
+   "score": -2.7939,
+   "overlap": 0.976,
+   "text": "ANENDWITHINTHEDEEPWEBTHEREETUSTSAPAGETHATHASHESTOITISTHEDUTYLLIGH"
+  },
+  "shuffled_anend_repaired": {
+   "score": -3.0179,
+   "overlap": 0.035,
+   "text": "HINOUDBRSRWOYTYOCOUSOWESAPOMPHBACCUNANEEOFSNHORTHYYCONELTOUIFA"
+  }
+ },
+ "scan": {
+  "combinations": 4,
+  "best": [
+   [
+    "totient_+1",
+    [
+     72,
+     -2.8026,
+     {
+      "longest_phrase": 12,
+      "longest_word": 6,
+      "pairs": 2,
+      "words": 6,
+      "covered": 0.297
+     },
+     "ANENDWITHINTHEDEEPWEBTHEREEXISTSAPAGETHATHASHESTOITISTHEDUTY"
+    ]
+   ],
+   [
+    "prime_-1",
+    [
+     71,
+     -2.8615,
+     {
+      "longest_phrase": 4,
+      "longest_word": 4,
+      "pairs": 0,
+      "words": 1,
+      "covered": 0.049
+     },
+     "FHIXITONTRGOBSFTHEYACEANTHEGHITLIRYGRINGDSFGHOUDHILYSTHRHAUT"
+    ]
+   ],
+   [
+    "totient_-1",
+    [
+     14,
+     -2.8852,
+     {
+      "longest_phrase": 0,
+      "pairs": 0,
+      "words": 0,
+      "covered": 0.0
+     },
+     "FTHELLAMEGHTHEXELSMBRSEWHICCEHAUECATYSMREEWNATHHOFRSFTHGUCAS"
+    ]
+   ],
+   [
+    "prime_+1",
+    [
+     65,
+     -2.9727,
+     {
+      "longest_phrase": 0,
+      "pairs": 0,
+      "words": 0,
+      "covered": 0.0
+     },
+     "ANCHALFLDMATISOOMBNDYOMSEOFDDFRHALMEATTIEMSILEIRCSOSUEREFXHI"
+    ]
+   ]
+  ],
+  "adjacent_pair_hits": [
+   [
+    "totient_+1",
+    72,
+    2,
+    12
+   ]
+  ]
+ }
+}
