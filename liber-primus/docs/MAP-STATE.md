@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **117** — bounded 15, established 15, open 17, superseded 8, unverified 62
+claims: **120** — bounded 16, established 17, open 17, superseded 8, unverified 62
 
 experiments: **19**
 
@@ -55,6 +55,8 @@ Drifted:
   * if c_i = c_i-1 + p_i then the first difference is the plaintext, so its monogram must look like a language; it measures IoC x 29 = 1.0266 against ~1.7 needed, quadgram score -7.463 which is noise, and the second difference is flatter still (1.0026). The same model also fixes the doublet rate to the plaintext frequency of rune F, demanding 0.0067 against 0.022 for English (~12 sigma). Both signs and both orders are covered
 * **K-EX-18** — bounded negative: Every keystream independent of the plaintext is excluded as the LP2 block's direct keystream: for c = p + k with any plaintext, P(c_i = c_i+1) is exactly 1/29, and the book gives 1/150
   * this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct…
+* **K-EX-19** — bounded negative: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
+  * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -164,6 +166,9 @@ Drifted:
 * **K-COR-19** [established]: AN END (slot 55) is not cleartext: it is ciphertext under a totient keystream with F interrupters, and the rig reproduces it
   * tests/validate.py recovers 73.jpg (LP2 p56, our slot 55) as k_i = (p_i - 1) mod 29 over consecutive primes, shift-down, with every F a candidate null, hitting all seven expected words at score -4.57. So the map's 'AN END, not ciphertext' is wrong and the page is the one known-plaintext pair inside the unsolved block. Consequence, and it is sharp: the same prime-residue stream is excluded for the rest of the block at 63 sigma, because its own mod-29 IoC x 29 is 1.0359 while the block reads 0.99984.
   * evidence: `tests/validate.py`*, `analysis/lane_214_arithmetic_streams.py`*
+* **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
+  * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
+  * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
 
 ### 2. Statistics of the ciphertext
 
@@ -257,6 +262,12 @@ Drifted:
   * natural rate 15.0 % (Self-Reliance) and 11.3 % (Mabinogion); the parable gives 6/23 = 26.1 % (P = 0.119 / 0.039) · `analysis/lane_200_sacred_primes.py`
   * evidence: `analysis/lane_200_sacred_primes.py`*
 
+### 4. Classes excluded
+
+* **K-EX-19** [bounded]: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
+  * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
+  * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
+
 ### 4. Classes excluded, and the bound that comes with each
 
 * **K-EX-01** [bounded]: One-time pad / uniformly random keystream
@@ -326,7 +337,7 @@ Drifted:
   * evidence: `analysis/lane_208_consensus_tokenisation.py`*, `analysis/lane_209_break_mixture.py`*
 * **K-OPEN-14** [open]: What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription?
   * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem
-  * evidence: `analysis/lane_219.json`*
+  * evidence: `analysis/lane_219.json`*, `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -375,6 +386,9 @@ Drifted:
   * the parable first appeared in ID3 metadata of a guitar track a year before the book
 * **K-EXT-06** [open]: Cicada's own signed messages (key `7A35090F`)
   * the only channel through which a true external pad could be published
+* **K-EXT-07** [established]: A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates
+  * `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)', which is ours. Its skip model is the same 81% we measured as 80.7%, and its Rust `kscreen` engine is described as measuring 'IoC under both anti-repeat models'. Consequence for us: K-STAT-20 and K-EX-18 are independent re-derivations of a known effect, not discoveries, and no lan…
+  * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
 
 ### 8. Instruments, bars and calibration (so a later reader can trust or refute a negative)
 
