@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 43 |
 | ОПРОВЕРГНУТО | 36 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 51 |
-| **всего записей** | **212** |
+| экспериментов всего | 52 |
+| **всего записей** | **213** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -262,6 +262,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-11 из `a
 | `EXP-248-MARKERS` | Can the printed word markers be counted, to fix the word boundaries of every printed line (K-OPEN-13) and to check that the corpus's '-' markers are… | inconclusive | `` |
 | `EXP-249-PRINTDOUBLETS` | Do the printed pages carry adjacent identical runes at the rate the transcription says, or at the random 3.45 %? | pass | `` |
 | `EXP-250-GLYPHREAD` | Can a page be read glyph by glyph from the masters, without OCR and without the transcription? | negative | `` |
+| `EXP-252-MARKERADJ` | How many adjacent identical runes do the printed pages hold once adjacency is defined by the printed markers instead of a distance threshold? | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
