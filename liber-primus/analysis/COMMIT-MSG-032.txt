@@ -1,0 +1,11 @@
+analysis/lane_318_four_keys.py: all 707 281 four-rune keys, under the repair model.
+analysis/rec_318.py: records EXP-318, K-COR-64.
+
+K-OPEN-19 asked for enumeration over short keys, because a repair shifts the key phase and local
+ascent cannot follow it. Four runes are enumerated here in full, screened by the piecewise window
+screen and verified by the two-draw decoder: no page of the block carries an adjacent pair of
+dictionary words, and the best candidate is -3.5245 against about -2.7 to -3.05 for a real decode.
+
+The control is what makes this the first key result in the map that can say "tried them all": on a
+page generated from a known four-rune key the true key comes out at rank 1 of 707 281 and returns
+0.956 of the plaintext, and a shuffled copy of the same page tops out at -3.8144.
