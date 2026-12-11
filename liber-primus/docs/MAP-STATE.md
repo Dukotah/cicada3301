@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **121** — bounded 16, established 18, open 17, superseded 8, unverified 62
+claims: **122** — bounded 17, established 18, open 17, superseded 8, unverified 62
 
-experiments: **21**
+experiments: **24**
 
 ## Frontier
 
@@ -57,6 +57,8 @@ Drifted:
   * this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct…
 * **K-EX-19** — bounded negative: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
   * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
+* **K-EX-20** — bounded negative: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
+  * lane 214 and lane 218 closed both families with decoders that assume 1:1 key alignment; the block refutes that assumption, and a rigid decode of a correctly enciphered page reads -6.69 to -6.88 where the skip-aware beam returns -3.995, so those nulls were unsound in principle. Re-decoded with the validated skip-aware beam: 16 arithmetic generators x 2 signs give best -7.124 against a null max of -7.165, and 1065 hash decodes (107 secrets x 3 hashes, chain expansion) give best -7.080 against an expected noise maximum of -7.063. Both at chance. Bound: the hash patch covers chain expansion, sign…
 * **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-10** — bounded negative: A sweep flag is not a candidate: flags must be decoded before they are counted
@@ -270,6 +272,9 @@ Drifted:
 * **K-EX-19** [bounded]: Under a skip-on-repeat mechanism every statistic computed on pointwise alignment loses its power, so a plain keystream sweep is uninformative about the key space, not evidence about it
   * their measurement: a tableau/transition-table statistic that gives z 34-42 on a planted stream falls to z 1.2 once the 81% skip rule is applied. The mirror of it on the decoding side: with a skip-on-repeat cipher even the correct key admits two valid readings wherever k[j+1] - k[j] = c[i] - c[i-1], about 6-7% of positions on English, and a greedy reader without a language check loses sync after 21-125 runes. This is K-EX-18's desynchronisation seen from the other end. Practical consequence for the rig: negatives from decoders that assume pointwise c = p + k (the plain and drift screens) do no…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*
+* **K-EX-20** [bounded]: The arithmetic and hash families are closed under the skip mechanism as well, so the soundness hole K-EX-19 opened for them is now patched
+  * lane 214 and lane 218 closed both families with decoders that assume 1:1 key alignment; the block refutes that assumption, and a rigid decode of a correctly enciphered page reads -6.69 to -6.88 where the skip-aware beam returns -3.995, so those nulls were unsound in principle. Re-decoded with the validated skip-aware beam: 16 arithmetic generators x 2 signs give best -7.124 against a null max of -7.165, and 1065 hash decodes (107 secrets x 3 hashes, chain expansion) give best -7.080 against an expected noise maximum of -7.063. Both at chance. Bound: the hash patch covers chain expansion, sign…
+  * evidence: `analysis/lane_226_hash.json`*
 
 ### 4. Classes excluded, and the bound that comes with each
 
@@ -532,4 +537,16 @@ Drifted:
   * method: the diagonal of the 29x29 transition matrix: each rune's self-transition count against its own row total, with a null that places the 86 survivors by row share, and the solved pages as the control
   * result: uniform: largest count 7 (rune ᚫ) against a null of 7.0 +- 1.1 (p=0.635), runes with zero survivors 1 against 1.4 +- 1.1 (p=0.801), chi-square 26.6 against 28.1 +- 7.5 (p=0.540). Solved pages: 49 self-transitions against 61.8 expected, i.e. the same statistic is at chance where the mechanism is absent
   * artifacts: `analysis/lane_225_self_transitions.py`
+* **EXP-226-ARITH** [negative] Do the arithmetic keystreams of lane 214 decode under the skip mechanism, where the rigid decoder was blind?
+  * method: 16 generators x 2 signs over the first 1200 runes, skip-aware beam (width 40, max 3 skips), against 12 random streams of the same length
+  * result: best -7.124 (tau(n), sign -1) against a null of -7.281 mean and -7.165 as the max of 12 draws. Noise, as at chance
+  * artifacts: `analysis/lane_226.json`
+* **EXP-226-CONTROL** [pass] Under the measured skip mechanism, does the skip-aware beam still have the power its negatives claim?
+  * method: encipher a real English plaintext (KJV slice, eng_to_idx) with a candidate hash stream and the 0.807 soft filter; then decode the same ciphertext with the rigid decoder, with the skip-aware beam on the true stream, and with the skip-aware beam on a stream it was not made from
+  * result: plaintext's own score -3.995; rigid -6.685 (sha256) and -6.879 (md5) = noise; skip-aware beam on the true stream -3.995, i.e. exact recovery; the same beam on a foreign stream -7.365 / -7.389. The instrument separates all three cases
+  * artifacts: `analysis/lane_226_skip_strict.py`
+* **EXP-226-HASH** [negative] Do the book-grounded hash streams of lane 218 decode under the skip mechanism?
+  * method: 107 secrets x 3 hashes x chain expansion, first 900 runes, same beam, against 30 random streams
+  * result: 1065 decodes, best -7.080 and second -7.090 (a tight cluster, the signature of a noise maximum); null mean -7.318 +- 0.075 with a max of -7.193 over 30 draws, so the expected maximum of 1065 draws is about -7.063 -- the observed best is at chance, and readable is -4.24
+  * artifacts: `analysis/lane_226_hash.json`
 
