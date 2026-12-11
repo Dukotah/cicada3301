@@ -48,7 +48,12 @@ def canonical_lines(path=None):
     return pages
 
 
-def line_bands(ink, min_h=25, min_frac=0.08):
+LINE_FRAC = 0.08          # fraction of page width a row must carry to count as text; tunable for sweeps
+
+
+def line_bands(ink, min_h=25, min_frac=None):
+    if min_frac is None:
+        min_frac = LINE_FRAC
     # a text line carries ~500-800 ink pixels per row at 2400 px wide; illustrations carry 100-200.  A threshold of
     # 8% of the page width separates them, which a 0.4% threshold does not: the side illustrations then bridge every
     # row and the whole page becomes one band (measured on p42: 2 bands at 0.4%, 12 at 8%).

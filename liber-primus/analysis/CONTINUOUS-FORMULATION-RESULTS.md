@@ -6657,3 +6657,37 @@ their plaintext, and it is where the Gematria Primus mapping and `tests/validate
 29% of the book, a measured statement rather than a caveat: the images reproduce the transcription's glyph counts,
 repetitions, cross-page consistency and per-cell labels exactly, at 48x48 and above.  The remaining 71% is the nine
 pages whose *segmentation* is not yet right -- a mechanical problem in my instrument, not evidence about the book.
+
+## Lane 155 (2026-12-11) -- the two remaining 2014 hex deliveries decoded: both are duplicates of held artifacts
+
+Lane 147 decoded stage06 and the server-status string; stage07 (13 526 359 B) and stage09 (8 623 291 B) were left.
+Both are now decoded by stripping the wrapper first -- an HTML comment `<!--761-->` in one case, PGP armour in the
+other -- and hex-decoding the body only.  (Decoding the raw file instead of the body shifts everything by a nibble
+and produces a blob with no magic; that is what a first pass does, and it is worth writing down because the wrapper is
+where the cheap mistake lives.)
+
+| artifact | raw | body hex | decoded | magic | identity |
+|---|---|---|---|---|---|
+| stage07 `q4utgdi2n4m4uim5.onion` | 13 526 359 B, PGP-signed | 13 303 746 chars | 6 651 873 B | `ID3\x03` | **byte-identical to the held `interconnected.mp3`** (`sha256 1ce3839b...`) |
+| stage09 `ut3qtzbrvs7dtvzp.onion` | 8 623 291 B, `<!--761-->` wrapper | 8 481 914 chars | 4 240 957 B | `\xff\xd8\xff\xe0` | **byte-identical to `0_loss_of_divinity_1.jpg`** (`sha256 12ebfe42...`), i.e. the onion6 container |
+
+The stage09 split reproduces lane 150's container boundaries exactly -- members `(0, 754662)`, `(754662, 1467395)`,
+`(1467395, 2170823)`, `(2170823, 4240957)` -- which closes that lane's identification from the delivery side rather
+than from the circulating copy: relikd's file with the four images in it *is* what the onion served, and the community
+note (`DetectJPG_v2.py`, "Begin 0 End 754662 / Begin 754662 End 1467395") was reporting the same thing.
+
+**The 2014 delivery format is now decoded on five instances, and none of them carries a key:**
+
+| # | artifact | payload | relation to something held |
+|---|---|---|---|
+| 1 | stage05 `index.html` (615 B) | 512 hex chars = the onion4 256-byte string | = the archive.org file `3301` (lane 151) |
+| 2 | stage06 / "fourth onion hex string" | hex(gzip(`data.out`)) -> JPEG 2400x3600 | page `0_koan_1_1`, pixels identical, 3.7x larger file (lane 147) |
+| 3 | stage07 | PGP-signed hex of an MP3 | `interconnected.mp3`, byte-identical (this lane) |
+| 4 | stage09 | hex of the onion6 container | `0_loss_of_divinity_1.jpg`, byte-identical (this lane) |
+| 5 | server-status response | `3301` + byte-reversed JPEG | page `0_welcome_2`, pixels identical (lane 147) |
+
+So the format is: one hex-encoded media blob per onion, sometimes wrapped in an HTML comment or a PGP signature,
+sometimes with the bytes reversed or the hex digits complemented (lane 147's archive.org copy).  Every instance that
+has been decoded resolves to a page render, an MP3, or a 256-byte string -- three kinds of object, none of them a
+keystream.  The one artifact in this family still not decoded is onion5's "growing string" (3 641 522 B), which
+changes over time and is therefore the only member of the family that could be a channel rather than a delivery.
