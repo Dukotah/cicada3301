@@ -7364,3 +7364,33 @@ sequences under any repeating keyword of period at most 30, any Caesar shift, At
 keystream.**  That is the coverage the field's first-ranked blind spot asked for, obtained without a scorer, and it is
 bounded on exactly one side: a numeric page under a *streaming* key (a PRNG) is still the sweeps' business, and those
 would miss it -- which is now a stated limit with a number attached rather than an unexamined assumption.
+
+## Lane 175 -- crib drag with an implied-key test: no known phrase of the book appears anywhere in it
+
+Lane 174's method generalised into a known-plaintext attack.  If a page carries a known phrase P at position t, then
+`D = C - P` over that window is the key that was used there, and a key is not free text: it is constant (a Caesar) or
+periodic with a small period (a repeating-keyword Vigenere, keyword unknown).  So the test needs no scorer and therefore
+cannot suffer lane 173's blindness:
+
+    for every page, every known phrase, every position t:  is  D = C - P  periodic with p <= min(30, m/3)?
+
+Cribs: 39 phrases of 45-150 runes built from the book's *own* solved plaintext (every 10-word window of the solved
+pages) plus the message vocabulary (WELCOME PILGRIM..., BELIEVE NOTHING FROM THIS BOOK, THE PRIMES ARE SACRED, DO FOUR
+UNREASONABLE THINGS, THE INSTAR TUNNELING TO THE SURFACE, ...), transliterated with the book's own substitutions
+(K/Q -> C, V -> U, Z -> S) and its seven digraphs.
+
+**Result: 0 hits.**  Controls: a crib planted at t = 40 under an arbitrary 9-rune keyword is found at exactly (40, 9);
+200 random cribs of the same lengths produce **0** false hits.
+
+**Two of my errors, both caught by the controls and both instructive.**  The first version bounded the period at 30
+regardless of window length, so any crib shorter than 31 satisfied the test *vacuously* -- the verification loop is empty
+when p >= len(d) -- and it reported 41 344 "hits", including a period-29 hit at every offset of page 0.  A test that
+passes because it verified nothing is the exact failure this ledger exists to catch; the fix is a period bound that is a
+fraction of the window (m/3), so at least two periods are actually checked.  The second version built cribs with a
+keyword encoder that rejects K/Q/V/Z, leaving 4 phrases out of 39.
+
+**What it does and does not say.**  It closes "a page of LP2 repeats a phrase we already know, under any repeating
+keyword" -- the sharpest form of the repetition hypothesis, at zero false-positive rate.  It says nothing about a known
+phrase under a *streaming* key, which is the likely case and is the business of the autokey crib work
+(`crib_autokey.py`) and the sweeps.  Its value is not that repetition was a likely answer: it is that the class is now
+excluded by an exact test rather than assumed away, and that the same machinery answers any new phrase in one run.
