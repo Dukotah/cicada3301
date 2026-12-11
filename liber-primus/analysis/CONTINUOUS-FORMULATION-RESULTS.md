@@ -6730,3 +6730,45 @@ The largest z in 5.4 million cells is +4.81 against a bar of 8.00, and the three
 the "best" alignment is -- which is what a null looks like.  So onion5's string is not the pad in any of the three
 senses the project can test, and the family's only non-media member is now excluded as key material as well as
 unexplained as content.  Its status in the ledger: **content unidentified, key use excluded.**
+
+## Lane 156 (2026-12-11) -- P-4 is no longer a transcription: PHP `mt_rand` measured against a real binary, and the measurement corrects the record
+
+P-4 (PHP `mt_rand`) is the highest-prior **open** generator in the queue, and for three rounds it has been parked on
+one sentence: *"this box has no `php`, and `sudo` needs a password"*.  The sentence was true and the conclusion was
+wrong.  A static PHP build needs neither root nor apt -- `dl.static-php.dev` serves single-file CLI builds (~26 MB,
+unpacked and run as an ordinary user).  PHP 8.2.25 was installed that way in about a minute, and lane 142's two
+transcribed reductions could finally be *measured* instead of remembered.
+
+**What was measured, and what each result is worth.**
+
+| claim | how | result |
+|---|---|---|
+| C1 `mt_rand()` (no args) == `temper(mt[j]) >> 1` | 8 seeds x 2 000 draws, engine `MT_RAND_MT19937` | **16 000 / 16 000 exact** -- the seeding convention (`init_genrand`), the block twist and the 31-bit draw are all validated |
+| C2 `mt_rand(0, 28)` behaviour in PHP >= 7.2 | same grid | **`raw % 29`, 16 000 / 16 000 exact** -- measured, not transcribed |
+| C3 PHP 5.x `RAND_RANGE` over `php_mt_rand() >> 1` | macro lifted verbatim from `ext/standard/php_rand.h` @ tag PHP-5.6, compiled with `gcc`, run over 200 000 real draws | **identical to lane 142's `php5_keys` on every cell** (`max |diff| = 0`) -- the floating-point step was the risk and it is now executed, not trusted |
+| C4 engine `MT_RAND_PHP` (PHP 7.1's emulation of pre-7.1 sequences) | 16 000 draws | **does not reproduce the 5.6 stream** (3 288 / 16 000); it must not be used as an era oracle |
+
+C4 is a correction to the record and not a problem for the sweep.  PHP 5.6's own source, fetched at tag `PHP-5.6`,
+computes `number = (long)(php_mt_rand() >> 1)` and then applies the macro above, and C1 already validated that
+stream; so the 2013-era mapping is C3, and the deprecated mode in a 2024 binary is simply a different sequence.
+
+**One economy found by measuring.** The two transcribed range forms -- 5.x double scaling `floor(29 * (raw >> 1) / 2**31)`
+and 7.x multiply-high `(raw * 29) >> 32` -- agree on **200 000 / 200 000** draws (they can differ only where a
+fractional part lands within 7 x 10^-9 of an integer), so one sweep covers both, and the distinct PHP reductions drop
+from four to **three**: `(y >> 1) % 29` (author-level `%`), the 5.x/7.x range form, and `y % 29` (PHP >= 7.2).
+
+**The instrument.** `lane_gpu_drift_kernel.py` gained a `phpgen` kernel with `red` selecting one of those three
+reductions, plus `php parity` / `php plant` / `php <lo> <hi> <red>` entry points in the same shape as the `py27` lane.
+Gates, in the project's order:
+
+* parity, device against lane 142's numpy model, 8 seeds x 3 000 draws, **all three reductions `|delta| = 0`**;
+* planted self-test through the drift-aware scorer at book length: a keyskip ciphertext built from the true seed
+  `1 357 171 691` is recovered exactly -- red 0: best **-2.5188** at the truth; red 1: best **-2.5199** at the truth
+  (2 048 and 1 024 seeds scanned, ~2 000-9 500 seeds/s while three other GPU lanes were running).
+
+**What this changes.** P-4 moves from *blocked* to *instrumented*, and its cost is now arithmetic rather than
+rhetoric: the plausible authoring window 2013-01-01 .. 2015-01-01 is 63 072 000 seconds, i.e. **~1.5 h per reduction**
+at the measured sweep rate -- not the 34 h a full 2011-2017 era would cost.  The lane is queued behind the two era
+sweeps already on the device.  What remains unaddressed by any of this is the family this reduction does *not* touch:
+implicit PHP seeding (`GENERATE_SEED()`, which mixes time, pid and address), which is a different construction and
+still unnamed in the coverage ledger.
