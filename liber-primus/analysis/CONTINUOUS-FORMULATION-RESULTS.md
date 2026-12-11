@@ -4961,3 +4961,32 @@ scoring the wrong keys and reporting the result as a property of the constructio
 
 The 114 py27 seeds are being read under this third instrument now; the first reads -4.3009, inside its own
 null.
+
+## Lane 116 (2026-12-11) -- the 114 py27 seeds under a third construction, and the shape of the remaining gap
+
+The same 114 seeds, read under V-SILENT with mod-36 key streams, at book length, against the null measured
+in lane 115 on the same instrument and the same length:
+
+```
+null (10 wrong py27 keys, mod 36):   -4.2963 +- 0.0041
+114 flags:                           best -4.2889   worst -4.3143   mean -4.2985
+bar at z > 5:                        -4.2757        best seed z = +1.79
+```
+
+Nothing. So those seeds are now null under **keyskip** (lanes 96/100, values -4.75 to -4.81 against a
+-4.8704 null), under **V-DELETE** (lane 114, best z +3.7 against -3.5914) and under **V-SILENT** (this lane,
+best z +1.8 against -4.2963). Three instruments, three nulls, three key alphabets -- mod 29 twice and mod 36
+once -- and the same answer from all three.
+
+**What that is and is not.** It is not a statement about the corpus, which has no key. It is a statement
+about the only 114 candidates this project ever produced, and it is the first such statement that is not
+conditional on a single transition model. It also sharpens the remaining gap to exactly one item: of the
+four admitted constructions, **V-TWOLAYER has no sweep-capable instrument at all** -- it appears in the
+census, it is read at 0.82 by a per-page decoder (lane 54), and it has never been scored against the corpus
+with a null. Until that exists, "no key here" is a three-quarters statement, and the honest way to write it
+in the ledger is with the fraction attached.
+
+The other half of the same gap is length: all three instruments above are scored on the first n runes of the
+corpus (12 956 for V-DELETE and V-SILENT, 12 956 for keyskip). None of them has been run on the 55 segments
+separately, so a construction that is null on the book could still be present in one segment -- which is
+exactly what T7's localised suppression (lane 104: s = 0.95 over segments 10-17) says to look for.
