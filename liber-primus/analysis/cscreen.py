@@ -99,6 +99,32 @@ def scores(ct, keys, QLOG, windows=4, spans=((0, 2), (2, 4)), window=W):
     return out
 
 
+def scores_min(ct, keys, QLOG, windows=4, window=W):
+    """the same per-window scores, aggregated by the worst window a key touches
+
+    K-INST-55 showed the mean-aggregated maximum is set by keys that fit part of a window; requiring every window to read
+    well removes that class, so the maximum over a key space should fall much further than a real key's score does.
+    """
+    import qscreen
+    qm, qs = qscreen.QUAD_NULL
+    segs = segments(ct, window, windows)
+    keys = _i32(keys)
+    n, L = keys.shape
+    flat = np.concatenate(segs) if segs else np.zeros(0, np.int64)
+    seg_off = np.cumsum([0] + [len(s) for s in segs[:-1]]).astype(np.int32)
+    seg_len = np.array([len(s) for s in segs], dtype=np.int32)
+    out = np.empty(n, dtype=np.float32)
+    f = lib().coarse_scores_min
+    i, fp = ctypes.c_int, ctypes.POINTER(ctypes.c_float)
+    ip = ctypes.POINTER(ctypes.c_int)
+    f.argtypes = [ip, i, i, ip, ip, ip, i, fp, ctypes.c_float, ctypes.c_float, fp]
+    f(keys.ctypes.data_as(ip), n, L,
+      _i32(flat).ctypes.data_as(ip), _i32(seg_off).ctypes.data_as(ip), _i32(seg_len).ctypes.data_as(ip), len(segs),
+      np.ascontiguousarray(QLOG, dtype=np.float32).ctypes.data_as(fp), float(qm), float(qs),
+      out.ctypes.data_as(fp))
+    return out
+
+
 def threads():
     return os.environ.get("OMP_NUM_THREADS", str(os.cpu_count()))
 

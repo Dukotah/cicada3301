@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **278** — bounded 70, established 138, open 23, superseded 43, unverified 4
+claims: **279** — bounded 70, established 139, open 23, superseded 43, unverified 4
 
-experiments: **189**
+experiments: **190**
 
 ## Frontier
 
@@ -606,10 +606,13 @@ Drifted:
   * evidence: `analysis/lane_423_power.json`*
 * **K-INST-55** [established]: The maximum of the four-window score over 594 823 321 keys sits at 10.45 to 11.55 sd above the score mean on a body page and at 23.76 on a page that really carries a six-rune key; the Gaussian extreme-value reference of 5.92 is refuted, so the space's maximum is set by correlated near-English windows, not by independent draws.
   * Mean and sd over a hundred thousand random keys a page (mean -24.37, sd 0.43 to 0.51), then the pool's maximum in those units. Seven body blocks: 11.05, 11.15, 11.13, 10.45, 11.55, 11.09, 10.72. The plant, whose maximum is its planted key: 23.76 at the same score that gave -12.164 raw. A z of eleven is unreachable for six hundred million independent draws (tail 1e-27), so the maximum is a structure-driven one - keys that fix part of a window buy most of its score - and the empirical band is the reference the campaign is judged against. What it gives the map: a per-page monitor in which any bl…
-  * evidence: `analysis/lane_426_extremal.json`*, `analysis/lane_426_extremal.py`*
+  * evidence: `analysis/lane_426_extremal_7pages.json`*, `analysis/lane_426_extremal.py`*
 * **K-INST-56** [established]: Window count is a fault-tolerance setting, not a power setting: the gap between a real key and the best of eight million random keys is flat from four windows up (4.7, 3.8, 5.6, 4.7 at four, six, eight and ten), and only collapses at two windows where a random key can fit half a window.
   * Three-hundred-rune plant, key OWJBDC, four interrupters, re-draws: true key -14.777, -14.047, -14.411, -13.297, -14.263 at two, four, six, eight and ten windows against random maxima -15.965, -18.769, -18.218, -18.913, -18.952. The two-window gap of 1.188 is the partial-fit effect K-INST-55 described, and four windows is where it stops. What this settles for the map: a finer screen is not a stronger screen - the reason to run eight windows (K-INST-54) is dropped runes, and no amount of extra reading would help against an additive key that carries no fault.
   * evidence: `analysis/lane_427_windowpower.json`*, `analysis/lane_427_windowpower.py`*
+* **K-INST-57** [established]: Aggregating the windows by their worst rather than their mean does not widen the gap between a real key and the space's noise (4.93 against 4.20 at four windows, 4.59 against 5.23 at eight): the noise falls, but the real key falls with it, because a correct key still loses whole windows to interrupters and re-draws.
+  * Same statistic, two aggregations, same pages: plant with key OWJBDC and body page 16, four million random keys a cell. Mean aggregation: plant key -14.047 and random maximum -18.242 at four windows, -13.297 and -18.526 at eight. Minimum aggregation: -16.974 and -21.904, then -16.974 and -21.565. The point for the map is that K-INST-55's partial-fit maximum is not a defect to be engineered away: it is the same fault tolerance that makes the screen survive a page's interrupters, and any aggregation that punishes a badly-reading window punishes a good key on a faulted page just as hard.
+  * evidence: `analysis/lane_428_minagg.json`*, `analysis/lane_428_minagg.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1938,6 +1941,10 @@ Drifted:
   * method: A three-hundred-rune plant carrying the key OWJBDC with four interrupters and the body's re-draws is scored at two, four, six, eight and ten windows, each window taking its own phase and each half of the page scored separately; at every setting the true key's score is read beside the best of eight million random keys on the same page, so the gap is measured against the noise the setting produces (analysis/lane_427_windowpower.py).
   * result: No trend, and one clean exception. The gaps are 1.188 at two windows, 4.722 at four, 3.807 at six, 5.616 at eight and 4.689 at ten - flat inside the scatter of a single eight-million-key maximum, with one clear lesson at the bottom: with only two windows a random key can fit half a window and reach within 1.2 units of a real one, which is the partial-fit mechanism K-INST-55 identified, and four windows already removes it. So the window count is a fault-tolerance setting (K-INST-54), not a power setting, and the four-window sweep's negative is not weakened by how much of the page it reads.
   * artifacts: `analysis/lane_427_windowpower.json`
+* **EXP-428-MINAGG** [negative] If the space's maximum is set by keys that fit part of a window (K-INST-55), does scoring a key by its worst window suppress the noise faster than the signal?
+  * method: The compiled screen gained a second aggregation: the same per-window, per-phase standardised quadgram scores, but the key's score is the minimum over the windows instead of the best mean over the spans (analysis/coarse_kernel.c, coarse_scores_min). Both aggregations are then applied to the same two pages - a three-hundred-rune plant carrying a key, and body page 16 - at four and eight windows, with the true key's score read beside the best of four million random keys (analysis/lane_428_minagg.py).
+  * result: It does not. At four windows the mean gap is 4.195 and the min gap 4.930; at eight windows the mean gap is 5.229 and the min gap 4.591. The min does move the noise down - the plant's four-million-key maximum falls from -18.242 to -21.904 - but it moves the real key's score down by almost as much (-14.047 to -16.974), because a key that is right still loses whole windows to interrupters and re-draws. So the partial-fit advantage is not what limits the screen, and the mean over windows stays.
+  * artifacts: `analysis/lane_428_minagg.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

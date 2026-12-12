@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 138 |
+| ПРОВЕРЕНО | 139 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 189 |
-| **всего записей** | **467** |
+| экспериментов всего | 190 |
+| **всего записей** | **469** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -155,8 +155,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-52` | The sweep's statistic is calibrated against a planted English page: the best of 594 823 321 keys reaches -12.164 there and only -18.767 to -19.874 on the six body pages measured, a 6.6-unit margin, w… | Both numbers are maxima over the same space, so the comparison is between extremes, not between typical draws: the plant (cleartext of block 9 under a six-rune key with interrupters and re-draws) tops out at -12.164 coarse and -11.727 qforward; the body pages 16 to 21 top out at -18.767, -19.315, -19.392, -19.304, -19… | `lane_422_page_table.json` |
 | `K-INST-53` | The full-space sweep would find a six-rune key on a page carrying the body's measured 1.8 per cent interrupters with six units to spare, stays visible up to about five per cent dropped runes, and goe… | Planted cleartext scored by the sweep's own screen against the ceiling a complete sweep reaches on a real body page (-18.767). Interrupters: -12.164 clean, -12.731 at four, -14.851 at eight, -18.574 at twenty (10.7 per cent) - nearly free because each window picks its own phase. Deletions: -16.227 at two per cent with… | `lane_423_power.json` |
 | `K-INST-54` | Eight windows instead of four cuts the deletion penalty from 7.0 quadgram units to 1.1 at ten per cent dropped runes, while costing nothing on a clean page - so the cure for a deletion fault is finer… | Window ladder on the eight-hundred-rune plant: clean scores -13.144, -12.164, -13.081 and -12.902 at two, four, eight and ten windows; at five per cent dropped runes -15.929, -16.227, -14.229, -15.705; at ten per cent -16.525, -19.193, -16.602, -17.063. Eight windows is the best setting at both fault levels and is lev… | `lane_423_power.json` |
-| `K-INST-55` | The maximum of the four-window score over 594 823 321 keys sits at 10.45 to 11.55 sd above the score mean on a body page and at 23.76 on a page that really carries a six-rune key; the Gaussian extrem… | Mean and sd over a hundred thousand random keys a page (mean -24.37, sd 0.43 to 0.51), then the pool's maximum in those units. Seven body blocks: 11.05, 11.15, 11.13, 10.45, 11.55, 11.09, 10.72. The plant, whose maximum is its planted key: 23.76 at the same score that gave -12.164 raw. A z of eleven is unreachable for… | `lane_426_extremal.json` |
+| `K-INST-55` | The maximum of the four-window score over 594 823 321 keys sits at 10.45 to 11.55 sd above the score mean on a body page and at 23.76 on a page that really carries a six-rune key; the Gaussian extrem… | Mean and sd over a hundred thousand random keys a page (mean -24.37, sd 0.43 to 0.51), then the pool's maximum in those units. Seven body blocks: 11.05, 11.15, 11.13, 10.45, 11.55, 11.09, 10.72. The plant, whose maximum is its planted key: 23.76 at the same score that gave -12.164 raw. A z of eleven is unreachable for… | `lane_426_extremal_7pages.json` |
 | `K-INST-56` | Window count is a fault-tolerance setting, not a power setting: the gap between a real key and the best of eight million random keys is flat from four windows up (4.7, 3.8, 5.6, 4.7 at four, six, eig… | Three-hundred-rune plant, key OWJBDC, four interrupters, re-draws: true key -14.777, -14.047, -14.411, -13.297, -14.263 at two, four, six, eight and ten windows against random maxima -15.965, -18.769, -18.218, -18.913, -18.952. The two-window gap of 1.188 is the partial-fit effect K-INST-55 described, and four windows… | `lane_427_windowpower.json` |
+| `K-INST-57` | Aggregating the windows by their worst rather than their mean does not widen the gap between a real key and the space's noise (4.93 against 4.20 at four windows, 4.59 against 5.23 at eight): the nois… | Same statistic, two aggregations, same pages: plant with key OWJBDC and body page 16, four million random keys a cell. Mean aggregation: plant key -14.047 and random maximum -18.242 at four windows, -13.297 and -18.526 at eight. Minimum aggregation: -16.974 and -21.904, then -16.974 and -21.565. The point for the map… | `lane_428_minagg.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -517,6 +518,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-424-WINDOWLADDER` | Does reading the page in more, shorter windows buy back what deletions cost the screen? | pass | `` |
 | `EXP-426-EXTREMAL` | How far above the noise does a page's best-of-space actually sit, and how far is a real key from it? | pass | `` |
 | `EXP-427-WINDOWPOWER` | Does reading more windows widen the gap between a real key and the space's noise, i.e. should the sweep screen more of each page? | negative | `` |
+| `EXP-428-MINAGG` | If the space's maximum is set by keys that fit part of a window (K-INST-55), does scoring a key by its worst window suppress the noise faster than th… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
