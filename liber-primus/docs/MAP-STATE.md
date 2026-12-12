@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **210** — bounded 61, established 85, open 22, superseded 38, unverified 4
+claims: **211** — bounded 61, established 85, open 23, superseded 38, unverified 4
 
-experiments: **116**
+experiments: **117**
 
 ## Frontier
 
@@ -262,6 +262,8 @@ Drifted:
   * K-EX-18's argument is that c = p + k with k independent of p gives P(c(i) = c(i+1)) = 1/29 exactly, whatever the key law, while the block reads 1/130. That argument is sound only while the written rune is a pure function of plaintext and stream. With a re-draw the doublet rate is a property of the filter, and the encoder's second draw advances the stream by two, which is exactly the desynchronisation that made straight scans useless (K-COR-53 measures it: 0.616 of the text falls to 0.059). The map's own escape route (a) says this; what is new is that the decoder now exists and is validated (E…
 * **K-OPEN-19**: What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib.
   * Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restart sweep of that EM rather than of coordinate ascent; exhaustive search over keys of length 4 to 6, where 29^6 = 594 million decodes is out of reach but 29^4 = 707 281 is not; and a crib - a phrase known to be on a page - which converts the problem into a phase alignment and makes…
+* **K-OPEN-20**: A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses its power when pages are pooled, so the route waits on a phase-free screen, not on more compute.
+  * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
 * **K-UNK-01**: Whether an external pad exists at all
   * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
 * **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
@@ -937,6 +939,12 @@ Drifted:
   * Measured with a null that shuffles each page's own runes, so page length and page frequencies are held fixed, over the 58 unsolved pages (13 556 runes): EXP-297-LAGPROFILE. The two Vigenere pages of the same book are flat at lag 1 (ratio 0.719, z -1.06), which agrees with K-COR-36. About three-quarters (1 - 0.225) of the runes that would have repeated their predecessor were replaced, and the replacement left no trace at any other lag, which rules out a window rule, a transposition and any filter that would touch pairs further apart.
   * evidence: `analysis/lane_297_lagprofile.py`*, `analysis/lane_297_lagprofile.json`*
 
+### what is still alive
+
+* **K-OPEN-20** [open]: A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses its power when pages are pooled, so the route waits on a phase-free screen, not on more compute.
+  * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
+  * evidence: `analysis/lane_326_six_keys.py`*, `analysis/lane_326_six_keys.json`*
+
 ## Experiments (every run, including the negatives)
 
 * **EXP-205-SEGMENTATION** [pass] How does the transcription divide words, and does the split bias word-level bars?
@@ -1391,6 +1399,10 @@ Drifted:
   * method: For every lag d = 2..300 the pairs (c_i, c_i+d) inside a page give the distribution of c_i - c_i+d mod 29, and its chi-square against uniform is the statistic; a periodic key of period L makes that difference equal to p_i - p_i+L at d = kL, which is far from uniform because the plaintext is English. Calibration is a permutation null that keeps every page's own monogram and length (400 shuffles), and the power is measured by the same statistic on a repaired Vigenere stream with a known period at corpus length (analysis/lane_325_difference_spectrum.py).
   * result: The spectrum is flat where a periodic key would be unmistakable. A period-13 key over the book's own cleartext, put through the same repair and cut to the corpus's own length, reaches chi-square 574.8 at d = 13 and 182.7 at 26, while the permutation null over the same 299 lags has median 53.4, 95th percentile 62.8 and maximum 79.0 in 400 shuffles; the same control at the cleartext's own length still puts the true lag first (114.7 at d = 8 for period 8, 73.4 at d = 13). The corpus's largest value is 59.9 at d = 11, family-wise p = 0.125, and the lags around it are 49.7, 48.2, 46.3, 46.0, 45.2 …
   * artifacts: `analysis/lane_325_difference_spectrum.py`
+* **EXP-326-SIXCOST** [inconclusive] Is a six-rune key enumerable - 594 823 381 candidates - with a coarse screen, and what does that screen cost in power and in time?
+  * method: One pass over the key space is made to screen windows taken from the whole corpus at once, each window judged under the best of six constant phase shifts (a page's key phase is unknown, so every rotation has to be allowed for). The power is measured before the run: a page generated from a known six-rune key is screened by the same code against 200 000 random keys, once using only that page's windows and once with windows mixed from six pages (analysis/lane_326_six_keys.py).
+  * result: Power is adequate only page by page, and time is not. On its own page the true key ranks 1 of 200 000, which projects to about the top 3 000 of 594 million; mixed with five unrelated pages it drops to rank 731 of 200 000, a projection of 2.2 million, far outside any keep-list. The measured throughput is 16 million element-operations a second, so one page of twenty windows at six shifts costs about 31 hours of hand-wired numpy, and the corpus is fifty-eight pages. The run was therefore not started: six-rune keys stay outside the map's reach until a screen exists that is both phase-free and fas…
+  * artifacts: `analysis/lane_326_six_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

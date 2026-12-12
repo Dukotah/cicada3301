@@ -1,0 +1,38 @@
+{
+ "L": 6,
+ "nwin": 20,
+ "shifts": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "batch": 1000000,
+ "keep": 4000,
+ "control": {
+  "key": [
+   3,
+   11,
+   20,
+   7,
+   25,
+   2
+  ],
+  "page_len": 223,
+  "score_true": -85.8273,
+  "own_page": {
+   "windows": 20,
+   "rank_among_sample": 1,
+   "score_true": -71.335
+  },
+  "mixed_pages": {
+   "windows": 20,
+   "rank_among_sample": 731
+  },
+  "sample": 200000,
+  "projected_rank_in_594M_own_page": 2974,
+  "seconds": 36.5
+ }
+}
