@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **307** — bounded 69, established 162, open 23, superseded 46, unverified 7
+claims: **308** — bounded 69, established 163, open 23, superseded 46, unverified 7
 
-experiments: **216**
+experiments: **217**
 
 ## Frontier
 
@@ -641,7 +641,7 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 
 * **K-EX-43** [bounded]: The fourth-order linear-filter family - 707 281 filters, which K-INST-73 called out of reach - is now testable: a histogram pre-rank keeps a planted filter (3, 11, 0, 27) on top at z = -17.83, and the corpus scan costs about a minute a block. Page 16 is finished at -24.31; the other fifty-five are running, so the corner is bounded and not yet excluded.
   * The pre-rank is the point of the lane: a decode's unigram score depends only on its histogram, so all 29^4 filters can be ranked by best shift in one vectorised pass and only two hundred decodes need the quadgram table. The same trick would reach order five (20.5 million filters, half an hour a block) if the fourth order comes back clean and anyone wants the corner closed further.
-  * evidence: `analysis/lane_460_order4_filter.json`*
+  * evidence: `analysis/lane_460_order4_snapshot.json`*
 * **K-INST-66** [established]: No unsolved block is the ciphertext of a ten-symbol plaintext under an additive keystream of period 2 to 14, taking the runes in the book's order. The alphabet-collapse signature - a residue class that uses ten runes where a rune text would use fourteen or more - is absent from all 56 blocks: best z -3.89, and -3.33 on the period-consistency statistic, against -20.76 and -17.9 for a synthetic control that carries it.
   * This closes the objective side of K-OPEN-21 for the periodic additive class: a reading that collapses to ten or twelve runes, the signature of a number list, cannot be hiding behind a short repeating key in these blocks, so there is no low-entropy decode for a register-aware objective to re-rank here. What it does not touch: a running key, which leaves no period to collapse; any repair that skips or drops runes, which destroys the alignment the test needs; and plaintexts of more than ten symbols, which need more runes per class than a 240-rune block provides. The test costs no key search at a…
   * evidence: `analysis/lane_449_collapse.json`*
@@ -675,6 +675,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-76** [established]: The short pages are ordinary ciphertext at their own length: against two hundred real windows of the same length, pages 16, 65, 67, 71 and 72 sit between the 22nd and 89th percentile of the quadgram scale and between the 0th and 89th of a repeat-trigram count. No hint page, code table or half-plaintext signature is visible in the rune stream of any of them.
   * This retires the two loose ends left by EXP-452 and closes the question of whether the short pages are worth attacking differently: measured against material of their own length they are ordinary. It does not touch pages 66 and 67's code tables as tables - page 66 carries no runes at all in this transcription, so its 256 two-digit codes live only in the markdown and are invisible to every rune-stream instrument in the map. That is a data gap, not a cipher result, and it is now stated where the next lane will meet it.
   * evidence: `analysis/lane_459_structure_null.json`*
+* **K-INST-77** [established]: No decode of a swept key collapses the alphabet: over 22 blocks, 4 000 keys per block and all six rotations - about 528 000 decodes - the fewest distinct runes any decode uses is 26 to 28, against matched coupon-collector nulls whose minima average 26.9 to 28.6. The low-entropy decode K-OPEN-21 warned a lexical screen would miss does not exist in the pools the sweep has produced.
+  * This is the decode side of K-INST-66: the ciphertext side showed no block can be the image of a ten-symbol plaintext under a periodic key, and this shows that no key the sweep has tried produces one either, with the repair and rotation machinery included. The statistic needs no plaintext model, which is why it was worth running before any further search. It does not cover the 34 blocks whose pools do not exist yet (the test extends to them automatically) and it cannot see structure that keeps the full alphabet while being non-prose - for that a real register objective would have to be built, …
+  * evidence: `analysis/lane_461_pool_register.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2141,6 +2144,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The unigram score of a decode is a histogram dot product, so every fourth-order filter c_i = p_i + a1 c_{i-1} + a2 c_{i-2} + a3 c_{i-3} + a4 c_{i-4} + b is ranked by its best shift in a single pass: the decode is vectorised across filters in chunks of twenty thousand, one bincount per chunk gives the histograms, and a 29x29 product gives the best constant. The best two hundred filters are then re-scored with the rune quadgram table. Power: a Markov passage enciphered with the filter (3, 11, 0, 27) at b = 0 has to survive the pre-rank.
   * result: The instrument works and the plant survives the pre-rank: the true filter (3, 11, 0, 27) comes back first at z = -17.83 with lexicon coverage 0.065, so the histogram pre-rank keeps the truth. One block is finished - page 16 at -24.31 - and the remaining fifty-five are running; at about a minute a block the whole corpus costs an hour of machine time. Until it finishes, the fourth-order corner is bounded rather than excluded, and this record is what the campaign will be measured against.
   * artifacts: `analysis/lane_460_order4_filter.json`
+* **EXP-456-POOL-REGISTER** [negative] K-INST-58 read the swept key pools with the lexicon and found nothing readable. K-OPEN-21's other half asks whether a decode could be low-entropy rather than English - a number list, a code list, a table - which a lexical screen would score as noise. Is such a decode sitting in a pool?
+  * method: Every finished block's four thousand swept keys were decoded at all six rotations - about 528 000 decodes over 22 blocks - and each decode was reduced to one register statistic that needs no plaintext model: how many distinct runes it uses. A decode drawn with a wrong key uses nearly every rune the block has room for; a number list uses ten or twelve. The null is coupon-collector arithmetic with the same number of draws, not a shuffle, because the question is about a minimum over many decodes.
+  * result: Empty. The fewest distinct runes any pool decode uses is 26 to 28 on every block, while the matched null's minimum averages 26.9 to 28.6 per block and dips to 25 in its worst realisations - so every block's best decode is inside the null, and none is remotely near the ten or twelve a list would show. The largest single-rune share in any decode is 0.08, which is uniform for a 240-rune block.
+  * artifacts: `analysis/lane_461_pool_register.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
