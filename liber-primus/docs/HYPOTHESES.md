@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 165 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 46 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 219 |
-| **всего записей** | **529** |
+| экспериментов всего | 220 |
+| **всего записей** | **531** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -269,6 +269,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-EX-28` | The 256 bytes of the code table are not a rigid cyclic key: the coincidence rate at lag 256 is 0.98897 where the shuffle null gives 0.99396 (z = -0.10), and every multiple of the payload length is eq… | A periodic key of period L leaves the plaintext's coincidence rate at lag L regardless of what the key is, so K-OPEN-15's 'the payload is the block's own key' can be tested without the key, the alignment or a decoder. The profile was computed exactly for all 13 040 lags by FFT autocorrelation of the 29 symbol indicato… | `lane_256_payload_period.py` |
 | `K-EX-38` | None of the eleven unsolved blocks swept so far carries a six-rune repeating key: each page's best of 594 823 321 keys sits at extremal z 9.89 to 11.55, twelve units below the 23.76 a page with a rea… | Running record, updated as the sweep advances: pages 16 to 26 with -18.767 to -19.931, z 9.89 to 11.55 against the empirical noise band and the plant's 23.76, qforward -13.68 to -13.77, repaired coverage 0.000 to 0.025, pool lexicon coverage 0.039 to 0.065. The exhaustive five-rune sweep agrees on the pages it has rea… | `lane_422_page_table.py` |
 | `K-EX-43` | The fourth-order linear-filter family - 707 281 filters, which K-INST-73 called out of reach - is now testable: a histogram pre-rank keeps a planted filter (3, 11, 0, 27) on top at z = -17.83, and th… | The pre-rank is the point of the lane: a decode's unigram score depends only on its histogram, so all 29^4 filters can be ranked by best shift in one vectorised pass and only two hundred decodes need the quadgram table. The same trick would reach order five (20.5 million filters, half an hour a block) if the fourth or… | `lane_460_order4_snapshot.json` |
+| `K-EX-44` | The transposition search now carries a free key period: with a unigram shortlist of twenty-five (width, period, order) triples refined by quadgram coordinate ascent, a passage enciphered at period fi… | The design lesson is worth keeping: separating the shortlist from the decider is what makes a nine-in-ten key estimate usable. The first version asked unigram to do both jobs and failed its own plant at 48 runes per class, which is exactly where K-INST-67 says it should fail. A single unigram stage would also have to… | `lane_465_transposition_snapshot.json` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
@@ -579,6 +580,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-456-POOL-REGISTER` | K-INST-58 read the swept key pools with the lexicon and found nothing readable. K-OPEN-21's other half asks whether a decode could be low-entropy rat… | negative | `` |
 | `EXP-457-TRANSPOSITION-DETECTOR` | K-INST-77 rules out a decode that is a short list, but not one that keeps the whole alphabet: a decode that is a transposition of English, with Engli… | negative | `` |
 | `EXP-458-TRANSPOSITION-SEARCH` | K-INST-78 could only test a decode for English frequencies, and a transposition placed outside the additive layer leaves a uniform histogram, so no d… | negative | `` |
+| `EXP-459-TRANSPOSITION-LAGS` | K-INST-79 excluded columnar transpositions whose key period equals the width. Can the same search carry a free key period, so that a width of four wi… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
