@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 24 |
-| ПРОВЕРЕНО | 102 |
+| ПРОВЕРЕНО | 104 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 65 |
 | ОПРОВЕРГНУТО | 39 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 144 |
-| **всего записей** | **378** |
+| экспериментов всего | 147 |
+| **всего записей** | **383** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -122,6 +122,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-22` | The blind spot on number lists cannot be repaired by measuring the decode: entropy and alphabet size, applied after a decoder that optimises English, rank a true number-list key 34 to 240 of 299 wher… | EXP-347-REGISTER. The mechanism is measurable rather than argued: a wrong key decoded by the English-optimising dynamic program produces manufactured, degenerate text, so the true decode of a number list is less extreme than the fakes - entropy 3.237 against 3.103 for primes, 29 distinct runes against 25. One register… | `lane_347_register.py` |
 | `K-INST-23` | Monogram skew against the enciphered body's own frequency is a calibrated short-period screen - 105-255 for a simple alphabet, 44-90 for a period of eight to twelve, 12.8-38.4 for the unsolved body -… | Calibration and bar: unsolved body (blocks 16-72, 13 041 runes) mean 24.5, sd 6.6, max 38.4; 03.jpg (period 8) 89.5; 14.jpg (period 12) 55.0 and 44.0; simple-alphabet pages 105-255. Sensitivity from 569 runes of known English under 40 random keys per period: probability of clearing 38.4 is 1.0 at periods 2-6 and 12, 0… | `lane_356_monogram_calibration.py` |
 | `K-INST-24` | The ladder's decoder recovers real solved pages at their true keys - 0.856 and 0.959 of the plaintext against 0.198 and 0.254 for a wrong key of the same length - so its negatives do not rest on the… | 03.jpg under DIVINITY: 0.856 overlap and score -3.0851, control -4.1235; 14.jpg under FIRFUMFERENFE: 0.959 and -2.8557, control -4.0752. The decode is exact up to the page's first interrupter and drifts after it, because dp_key models a repeat that suppresses a draw and not a rune that carries nothing, so the gap is t… | `lane_365_decoder_on_real.py` |
+| `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
+| `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -428,6 +430,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-368-FRATE` | Does the body use the same bare-F rule? If it does, its F rate must sit above the flat term the arithmetic alone produces. | negative | `` |
 | `EXP-369-RESTORE` | What does it cost a scorer that the rig's decodes omit the bare F, and are its scores comparable across decodes of different length? | pass | `` |
 | `EXP-370-DOUBLETS` | Is the adjacent-repeat suppression a property of the body's cipher or of the book's writing system and its transcription? | pass | `` |
+| `EXP-371-QUADSCREEN` | Would the repo's four-register quadgram model find keys that the ladder's KJV-bigram screen misses? | pass | `` |
+| `EXP-373-SCREENPOWER` | Measured as the search actually uses it - score summed over the prefix's windows - how much power does each channel give the L = 6 pool, and does the… | pass | `` |
+| `EXP-375-REBASE` | Does the re-based pipeline still recover a six-rune key, at usable speed, before seven shards are pointed at it? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

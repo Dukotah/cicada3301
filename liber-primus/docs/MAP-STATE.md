@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **234** — bounded 65, established 102, open 24, superseded 39, unverified 4
+claims: **236** — bounded 65, established 104, open 24, superseded 39, unverified 4
 
-experiments: **144**
+experiments: **147**
 
 ## Frontier
 
@@ -980,6 +980,12 @@ Drifted:
 * **K-INST-25** [bounded]: The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes cost -0.050, so a decode that omits runes is favoured by a few thousandths.
   * 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must compare equal-length texts, or normalise by the same count, otherwise the ladder's few-thousandths gaps between neighbours (K-INST-19's repair insensitivity, the keep-300 pools) are inside this artefact.
   * evidence: `analysis/lane_369_restore_f.py`*
+* **K-INST-26** [established]: A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key bigram pool re-ranked by quadgrams, at unchanged cost.
+  * The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviation - marginal, and a body page carrying repairs would spend part of it - while the quadgram margin is thirteen. The two-stage design keeps stage one at 250 000 keys/s per shard, so nothing is lost in wall-clock: this is the seventh instance of the pattern K-INST-19 and K-INST-22 e…
+  * evidence: `analysis/qscreen.py`*, `analysis/lane_373_screen_power.py`*, `analysis/lane_375_pipeline_smoke.py`*
+* **K-INST-27** [established]: Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were backed up and re-run under the re-based screen.
+  * The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane_340_six_keys_shard<N>.bigram.json and the run now covers all sixty blocks under the pool-plus-quadgram pipeline. Recorded because a completed page in a checkpoint looks like a result and is not one.
+  * evidence: `analysis/rebased_340.py`*
 
 ### method
 
@@ -1598,6 +1604,18 @@ Drifted:
   * method: Count adjacent equal runes in the 56 unsolved master blocks and in each of the six solved pages, and compare both with the count a flat stream gives (one in twenty-nine pairs). The solved pages are the decisive sample because they went through the same transcription and their plaintext is known: a merged-glyph artefact in transcription would suppress their doublets too, and a cipher-side rule would not (analysis/lane_370_bookwide_doublets.py).
   * result: Body: 88 doublets in 13 040 pairs, ratio 0.196 of flat. Solved pages: 5, 14, 7, 14, 9 and 2 doublets in 184, 394, 157, 742, 319 and 85 runes - ratios 0.79, 1.03, 1.30, 0.55, 0.82 and 0.69, pooled 51 of 1881 pairs = 0.786, which is English's own doublet rate and not a suppression. Reading the atbash pages through their key leaves the counts unchanged, as it must. So the deficit is four times larger in the body than anywhere else in the book, and the transcription explanation is refuted: the rule is in the body's cipher.
   * artifacts: `analysis/lane_370_bookwide_doublets.py`
+* **EXP-371-QUADSCREEN** [pass] Would the repo's four-register quadgram model find keys that the ladder's KJV-bigram screen misses?
+  * method: On the two pages whose key is known (03.jpg / DIVINITY, 14.jpg / FIRFUMFERENFE), score the hundred-rune prefix decode of 20 000 random keys of the true key's length with both instruments and measure how far the true key stands above the random mean under each (analysis/lane_371_quadgram_screen.py).
+  * result: The true key stands at z = 4.40 (03.jpg) and 4.49 (14.jpg) under bigrams and z = 5.23 and 5.24 under the quadgram model, and the two instruments are only 0.48-correlated, so they measure partly different things. Both put the true key above all 20 000 sampled keys. The gain is real but the decisive step is the one lane 373 takes: summing the score over the prefix's windows and using a quadgram over runes.
+  * artifacts: `analysis/lane_371_quadgram_screen.py`
+* **EXP-373-SCREENPOWER** [pass] Measured as the search actually uses it - score summed over the prefix's windows - how much power does each channel give the L = 6 pool, and does the pool of 300 hold a true key?
+  * method: Rebuild the screen as a 29^4 rune-quadgram table plus the existing KJV bigram table, score the hundred-rune prefix in three windows with the best of shifts 0/1 per window, and measure the true key of each solved page against 20 000 random keys of the same length (analysis/qscreen.py, analysis/lane_373_screen_power.py). The bar a keep of 300 out of 29^6 = 5.9e8 imposes is the 300th largest of that many draws, i.e. z = 4.89.
+  * result: 03.jpg: bigram z 5.95, quadgram z 18.2, standardised sum 11.8. 14.jpg: 5.40, 25.4, 13.7. Correlations 0.44 and 0.36, so the channels are not redundant; but the sum is dominated by the weaker channel's scale, which is why the quadgram channel alone is the right screen. Against the 4.89 bar the bigram channel clears by about one standard deviation and the quadgram channel by thirteen, and the observed null maxima stay below the Gaussian bar, so the tail is lighter than the bar assumes.
+  * artifacts: `analysis/lane_373_screen_power.py`
+* **EXP-375-REBASE** [pass] Does the re-based pipeline still recover a six-rune key, at usable speed, before seven shards are pointed at it?
+  * method: Smoke-test lane 340's new two-stage search_page - a bigram pre-screen keeping 200 000 keys per page, then a quadgram re-rank to 300 and the two-draw decode - over a slice of the control page's key space chosen to contain the batch holding the planted key (analysis/lane_374_screen_sanity.py, analysis/lane_375_pipeline_smoke.py).
+  * result: The planted key comes back at rank 1 with score -3.0214 and the decode reads SOMEWISDOMTHEPRIMESARE... and on its own the quadgram screen puts that key at z = 22.9 against 200 000 random six-rune keys and above all of them. Stage one runs at 250 000 keys/s per shard, so a page costs about 39 minutes, which is the cost it already had. The seven pages completed under the bigram-only screen were cleared and backed up as non-evidence.
+  * artifacts: `analysis/lane_375_pipeline_smoke.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

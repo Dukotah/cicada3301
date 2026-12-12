@@ -1,0 +1,52 @@
+[
+ {
+  "page": "03.jpg",
+  "key": "DIVINITY",
+  "key_len": 8,
+  "prefix": 100,
+  "samples": 20000,
+  "bigram": {
+   "true": -3.8978,
+   "null_mean": -5.2087,
+   "null_sd": 0.2977,
+   "z": 4.4,
+   "null_max": -4.1319,
+   "true_beats_all_null": true
+  },
+  "quadgram": {
+   "true": -6.1985,
+   "null_mean": -7.5098,
+   "null_sd": 0.251,
+   "z": 5.23,
+   "null_max": -6.2574,
+   "true_beats_all_null": true
+  },
+  "seconds_quadgram": 1.9,
+  "corr": 0.48
+ },
+ {
+  "page": "14.jpg",
+  "key": "FIRFUMFERENFE",
+  "key_len": 13,
+  "prefix": 100,
+  "samples": 20000,
+  "bigram": {
+   "true": -3.9143,
+   "null_mean": -5.2026,
+   "null_sd": 0.2868,
+   "z": 4.49,
+   "null_max": -4.145,
+   "true_beats_all_null": true
+  },
+  "quadgram": {
+   "true": -6.3174,
+   "null_mean": -7.5046,
+   "null_sd": 0.2503,
+   "z": 4.74,
+   "null_max": -6.529,
+   "true_beats_all_null": true
+  },
+  "seconds_quadgram": 1.9,
+  "corr": 0.473
+ }
+]

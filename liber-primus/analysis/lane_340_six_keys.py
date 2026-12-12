@@ -34,6 +34,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lane_264_lp2_prime_scan as m264  # noqa: E402
 import lane_277_master_gpos as m277  # noqa: E402
+import qscreen  # noqa: E402
 from lane_289_key_search import render  # noqa: E402
 from lane_293_certificate import lexicon  # noqa: E402
 from lane_301_phrase_certificate import phrase_score  # noqa: E402
@@ -46,6 +47,7 @@ PREFIX = 100
 SHIFTS = (0, 1)
 BATCH_PREFIX = 36000          # 36 000 prefixes x 29 = 1 044 000 keys per batch
 KEEP = 300
+POOL = 200000                # wide first-stage pool, re-ranked by the quadgram channel
 Q = 0.775
 CLEARTEXT = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 73}
 OUT_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lane_340_six_keys_shard%d.json")
@@ -67,7 +69,33 @@ def batches(batch=BATCH_PREFIX * L):
 
 
 def screen(c, ext, LOG):
-    """piecewise window score, best of the allowed shifts per window"""
+    """piecewise window score, best of the allowed shifts per window.
+
+    The screen scores rune quadgrams rather than KJV bigrams.  Measured on the two pages whose key is known
+    (analysis/lane_373_screen_power.json) the true key stands at z = 18.2 and 25.4 under quadgrams against 6.0 and 5.4
+    under bigrams, and the pool of KEEP = 300 out of 29^6 needs the true key above the 300th of 5.9e8 chance draws,
+    which is z about 4.9: the bigram screen clears that by half a sigma and the quadgram screen by an order of
+    magnitude.  See analysis/qscreen.py for the table and the null constants.
+    """
+    QLOG = qscreen.quad_table()
+    qm, qs = qscreen.QUAD_NULL
+    n = min(len(c), PREFIX)
+    total = np.zeros(ext.shape[0])
+    for start in range(0, n - W, W):
+        seg = c[start:start + W]
+        best = np.full(ext.shape[0], -1e18)
+        for sh in SHIFTS:
+            a = start + sh
+            p = (seg[None, :] - ext[:, a:a + W]).astype(np.int32) % N
+            qg = QLOG[p[:, :-3] * N ** 3 + p[:, 1:-2] * N ** 2 + p[:, 2:-1] * N + p[:, 3:]].mean(axis=1)
+            best = np.maximum(best, (qg - qm) / qs)
+        total += best
+    return total
+
+
+
+def screen_bigram(c, ext, LOG):
+    """fast first stage: piecewise window score on KJV bigrams, best of the allowed shifts per window"""
     n = min(len(c), PREFIX)
     total = np.zeros(ext.shape[0])
     for start in range(0, n - W, W):
@@ -82,13 +110,19 @@ def screen(c, ext, LOG):
     return total
 
 
-def search_page(c, LOG, keep=KEEP, log_every=40):
+def search_page(c, LOG, keep=KEEP, log_every=40, pool_size=POOL, batch=20000):
+    """two stages: a fast bigram screen keeps a wide pool, then the quadgram channel ranks it.
+
+    With keep alone the pool has to hold the true key against 5.9e8 chance draws, which needs z about 4.9 and a bigram
+    true key reaches only 5.4-6.0 (analysis/lane_373_screen_power.json); wide pool plus quadgram gets the same
+    selectivity at the same cost, because the quadgram ranking runs on 200 000 keys and not on 5.9e8.
+    """
     pool_idx, pool_sc = [], []
     t0 = time.time()
     done = 0
     for start, keys in batches():
-        sc = screen(c, tile(keys, PREFIX + max(SHIFTS) + 2), LOG)
-        k = min(keep, sc.shape[0])
+        sc = screen_bigram(c, tile(keys, PREFIX + max(SHIFTS) + 2), LOG)
+        k = min(pool_size, sc.shape[0])
         order = np.argpartition(-sc, k - 1)[:k]
         pool_idx.append(start + order)
         pool_sc.append(sc[order])
@@ -98,14 +132,27 @@ def search_page(c, LOG, keep=KEEP, log_every=40):
                                                             float(np.max(pool_sc[-1]))), flush=True)
     idx = np.concatenate(pool_idx)
     scs = np.concatenate(pool_sc)
-    keepn = min(keep, idx.shape[0])
-    top = np.argpartition(-scs, keepn - 1)[:keepn]
+    take = min(pool_size, idx.shape[0])
+    top = np.argpartition(-scs, take - 1)[:take]
     top = top[np.argsort(-scs[top])]
+    pool_idx = idx[top]
+    del scs, idx, top
+
+    # stage two: quadgram ranking of the pool
+    qs = np.full(pool_idx.shape[0], -1e18)
+    for s in range(0, pool_idx.shape[0], batch):
+        chunk = pool_idx[s:s + batch]
+        keys = np.stack(np.unravel_index(chunk, (N,) * L), axis=1).astype(np.int16)
+        qs[s:s + chunk.shape[0]] = screen(c, tile(keys, PREFIX + max(SHIFTS) + 2), LOG)
+    keepn = min(keep, qs.shape[0])
+    bestq = np.argpartition(-qs, keepn - 1)[:keepn]
+    bestq = bestq[np.argsort(-qs[bestq])]
     rows = []
-    for j in top:
-        key = [int(v) for v in np.array(np.unravel_index(int(idx[j]), (N,) * L), dtype=np.int16)]
+    for j in bestq:
+        key = [int(v) for v in np.array(np.unravel_index(int(pool_idx[j]), (N,) * L), dtype=np.int16)]
         s2, path = dp_key(c, key, LOG)
-        rows.append({"key": key, "score": round(float(s2), 4), "text": render(path[:60])})
+        rows.append({"key": key, "score": round(float(s2), 4), "quad": round(float(qs[j]), 3),
+                     "text": render(path[:60])})
     rows.sort(key=lambda r: -r["score"])
     return rows
 

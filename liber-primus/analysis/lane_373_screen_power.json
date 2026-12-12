@@ -1,0 +1,70 @@
+[
+ {
+  "page": "03.jpg",
+  "key": "DIVINITY",
+  "key_len": 8,
+  "samples": 20000,
+  "bigram": {
+   "true": -9.5569,
+   "null_mean": -14.796,
+   "null_sd": 0.881,
+   "z": 5.95,
+   "null_max": -12.706,
+   "bar_300_of_29e6": -10.487,
+   "clears_bar": true
+  },
+  "quadgram": {
+   "true": -36.561,
+   "null_mean": -44.287,
+   "null_sd": 0.425,
+   "z": 18.2,
+   "null_max": -43.764,
+   "bar_300_of_29e6": -42.211,
+   "clears_bar": true
+  },
+  "combined": {
+   "true": -35.988,
+   "null_mean": -84.378,
+   "null_sd": 4.096,
+   "z": 11.81,
+   "null_max": -74.834,
+   "bar_300_of_29e6": -64.346,
+   "clears_bar": true
+  },
+  "corr_bigram_quadgram": 0.436
+ },
+ {
+  "page": "14.jpg",
+  "key": "FIRFUMFERENFE",
+  "key_len": 13,
+  "samples": 20000,
+  "bigram": {
+   "true": -10.5204,
+   "null_mean": -14.691,
+   "null_sd": 0.772,
+   "z": 5.4,
+   "null_max": -13.613,
+   "bar_300_of_29e6": -10.914,
+   "clears_bar": true
+  },
+  "quadgram": {
+   "true": -36.2939,
+   "null_mean": -44.52,
+   "null_sd": 0.324,
+   "z": 25.43,
+   "null_max": -43.968,
+   "bar_300_of_29e6": -42.938,
+   "clears_bar": true
+  },
+  "combined": {
+   "true": -37.688,
+   "null_mean": -84.744,
+   "null_sd": 3.446,
+   "z": 13.65,
+   "null_max": -78.85,
+   "bar_300_of_29e6": -67.892,
+   "clears_bar": true
+  },
+  "corr_bigram_quadgram": 0.357
+ }
+]
