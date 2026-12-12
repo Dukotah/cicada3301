@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **291** — bounded 71, established 149, open 23, superseded 44, unverified 4
+claims: **293** — bounded 71, established 151, open 23, superseded 44, unverified 4
 
-experiments: **201**
+experiments: **203**
 
 ## Frontier
 
@@ -638,6 +638,9 @@ Drifted:
 * **K-INST-64** [established]: Reading a page in shorter windows does not tighten the bar: against the twenty-five-by-four setting in use, twelve-by-six loses 1.5 units of signal to gain half a unit of floor and eight-by-eight loses the margin altogether (gaps 0.485 to 1.387 against 3.393 to 6.176).
   * Four settings on the same pages, the plant providing the signal and the climb the floor: 25x4 signal -13.139, floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 for blocks of 92, 76 and 85 runes and 5.340, 6.176 for 240 and 262; 16x5 signal -14.669, gaps 1.839-2.788; 12x6 signal -14.607, gaps 1.627-2.623; 8x8 signal -13.879, gaps 0.485-1.387. Cause: a window of eight runes carries five quadgrams where twenty-five carries twenty-two, so the per-window score is noisier and the best phase across windows is worth less. The map's short blocks - 76 to 131 runes - keep a margin of about three and a…
   * evidence: `analysis/lane_440_windowlen.json`*, `analysis/lane_440_windowlen.py`*
+* **K-INST-65** [established]: The eight-window screen changes no block's verdict: excesses over shuffled controls are -0.502 to +0.662 and the gain over the four-window excess is -1.218 to +1.342 with median +0.078, so no block shows the signature a deletion-faulted key would produce.
+  * Fifty-six blocks climbed at eight windows beside their own rune-shuffled controls, compared page by page with the four-window climb of K-EX-41. A key whose page drops runes needs the finer screen and would gain several units of excess by it; the observed gains are scatter about zero. Consequence for the map: the deletion hypothesis (K-OPEN-10) is answered corpus-wide without the twenty-minute-a-block sweep, which remains queued as a confirmation, and the cheap instrument has now replaced the expensive one at both window counts on the same evidence.
+  * evidence: `analysis/lane_441_climb_w8.json`*, `analysis/lane_441_climb_w8.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -799,6 +802,9 @@ Drifted:
 * **K-EX-41** [established]: No unsolved block carries a six-rune repeating key: over all fifty-six blocks the climb tops out at -16.532 to -20.003 with no page exceeding its own rune-shuffled control by more than a unit, and the highest pages decode to coverage 0.013 against 0.253 for a real reading.
   * Supersedes the bounded K-EX-40 now that the walk is complete. Instrument: the thousand-restart climb that reproduces the exhaustive sweep exactly on thirteen of fourteen blocks it can be checked against (0.134 short on the fourteenth, never long), so it under-reports and cannot manufacture a hit. Results: mean -19.325, range -20.003 to -16.532; excesses over rune-shuffled controls -1.299 to +1.011. The high end is a length effect, not a signal - page 67 is 92 runes, 71 is 76, 72 is 85, 38 is 131, and a short page gives the screen fewer windows to average. The two pages that looked worth a sec…
   * evidence: `analysis/lane_438_climb_corpus.json`*, `analysis/lane_439_deep55.json`
+* **K-EX-42** [established]: No unsolved block carries a five-rune repeating key: the exhaustive 29^5 sweep over all fifty-six blocks tops out at -20.993 to -16.616, and on the seventeen blocks where both lengths have been run the five-rune maximum sits 0.834 below the six-rune one.
+  * Twenty million keys a block, four-window phase-free screen, every block of the corpus. Range -20.993 to -16.616 with the high end on short blocks (the length effect of K-INST-63). Paired comparison on seventeen blocks: mean difference -0.834, the arithmetic of a space twenty-nine times smaller. This closes length five with fault tolerance, where K-INST-23 had closed it rigidly.
+  * evidence: `analysis/lane_432_len5.json`*, `analysis/lane_432_len5.py`*
 
 ### 5. Instruments and their limits
 
@@ -2029,6 +2035,14 @@ Drifted:
   * method: Four settings - twenty-five runes by four windows, sixteen by five, twelve by six, eight by eight - applied to the same pages: the short blocks that stood out (67, 71, 72 at 92, 76 and 85 runes, 38 at 131), a medium one (55), a long one (16), and the plant, whose key is known, so each setting has a signal as well as a floor. The climb finds each page's maximum under each setting and the gap is the signal minus that maximum (analysis/lane_440_windowlen.py).
   * result: The setting in use wins on every page. Signal and floor by setting: twenty-five by four gives a planted key of -13.139 and floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 on the short blocks and 5.340 and 6.176 on the long ones; sixteen by five drops the signal to -14.669 and the gaps to 1.839-2.788; twelve by six gives -14.607 and gaps 1.627-2.623; eight by eight gives -13.879 and gaps 0.485-1.387. Shorter windows cost the signal faster than they cost the noise, because a window of eight runes carries five quadgrams where one of twenty-five carries twenty-two. So the short blocks keep a …
   * artifacts: `analysis/lane_440_windowlen.json`
+* **EXP-441-W8CLIMB** [negative] Do eight windows - the screen bought to survive dropped runes - change any block's verdict, and does any page show the signature of a deletion-faulted key?
+  * method: The climb of lane 437, re-aimed at the eight-window screen, run over every unsolved block beside a control made by shuffling that block's runes, and compared with the same block's four-window result. A block whose key needed the finer screen would show a larger excess over its control at eight windows than at four (analysis/lane_441_climb_w8.py).
+  * result: No page changes, and none shows the signature. Eight-window excesses over control run -0.502 to +0.662 across fifty-six blocks, and the gain over the four-window excess is -1.218 to +1.342 with a median of +0.078 - scatter about zero, page for page. A deletion-faulted key would need the finer screen and would therefore gain several units by it; nothing does. So the eight-window campaign queued behind the six-rune sweep is now a confirmation rather than a test, and the deletion hypothesis is answered corpus-wide in half an hour rather than in nineteen.
+  * artifacts: `analysis/lane_441_climb_w8.json`
+* **EXP-442-LEN5-CORPUS** [negative] Does any unsolved block carry a five-rune repeating key, exhaustively?
+  * method: All 29^5 = 20 548 319 five-rune keys scored on every unsolved block by the sweep's four-window screen - a space small enough to exhaust in twenty seconds a block - and the result read beside the exhaustive six-rune maximum of the same page wherever that has finished (analysis/lane_432_len5.py).
+  * result: Fifty-six blocks, all negative. Five-rune maxima run from -20.993 to -16.616, the high end again on the short blocks, and where both lengths have been swept - seventeen blocks - the five-rune maximum sits 0.834 below the six-rune one on average, which is what a space twenty-nine times smaller should cost. Length five is therefore closed exhaustively across the corpus, and the previous closing of it (K-INST-23) had been rigid-phase only.
+  * artifacts: `analysis/lane_432_len5.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
