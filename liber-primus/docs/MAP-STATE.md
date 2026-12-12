@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **240** — bounded 64, established 108, open 23, superseded 41, unverified 4
+claims: **242** — bounded 65, established 109, open 23, superseded 41, unverified 4
 
-experiments: **150**
+experiments: **152**
 
 ## Frontier
 
@@ -95,6 +95,8 @@ Drifted:
   * On 03.jpg the rig's beam chooses 7 of 16 F runes as interrupters, none of them across a plaintext doublet or a ciphertext doublet, and 4 of the 7 immediately follow a word separator against 1 of the 9 rejected F runes (one-sided Fisher p = 0.038); one also precedes a line break. On 14.jpg, 2 of 5 are chosen and one of those precedes a separator. The repeat-hiding hypothesis mattered because it would have made the corpus's anti-repeat property (K-COR-16, K-COR-68) a property of the skip rule rather than of the cipher - it is excluded. Seven events on one page leave K-OPEN-09 open with a sharpe…
 * **K-COR-75** — bounded negative: The F rune does not mark word starts in the unsolved body - enrichment 1.143 against a spread over the 29 classes of mean 1.000 and sd 0.078 - so the solved pages' interrupter hint does not become a crib.
   * 12 956 body runes, baseline 0.2234 of all runes follow a separator, F 0.255 (117 of 458). The class maximum is 1.152 (E) and the minimum 0.887 (S), so F sits inside the accidental spread. This closes the one lead K-COR-74 opened in the only place it could have mattered: a decoder of the body learns nothing from where the F runes are relative to word boundaries, which removes a proposed crib from the search space rather than adding one.
+* **K-COR-79** — bounded negative: A suppressed adjacent repeat is replaced by an essentially uniform draw: over the 28 non-zero first differences the body's histogram is flat to chi 42.4 on 27 df, matching a uniform re-draw simulation (chi 5.3) and excluding a deterministic repair of the increment kind (chi 290.7).
+  * 13 815 within-block pairs; zero cell 0.0082 against the flat 0.0345. Largest single deviation 3.53 sd at d = 17, which twenty-nine cells produce by chance at this corpus size, so the residual structure is not claimed. This completes K-COR-20, which said only what the repair is not: with the ciphertext's own differences it is now also positively characterised, and the uniformity is what the map's two-draw decoder assumes when it lets a collision consume an extra keystream symbol.
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -486,6 +488,9 @@ Drifted:
 * **K-COR-78** [established]: The adjacent-repeat suppression belongs to the body's cipher and not to the book: the solved pages carry doublets at 0.786 of the flat expectation and the body at 0.196, a fourfold difference measured through the same transcription.
   * Body 88 of 13 040 pairs; solved pages pooled 51 of 1881 (0.786), with the six pages at 0.79, 1.03, 1.30, 0.55, 0.82 and 0.69. Since the solved pages are transcribed by the same process and their plaintext is known to be English - whose own rate is this - the merged-doubled-glyph explanation is excluded: a transcription artefact would have to be body-specific, and there is no reason it would be. K-OPEN-17's alternative is therefore settled in favour of the cipher, and the fourth independent difference between body and prologue is recorded (after K-INST-23's absent short period, K-COR-77's abse…
   * evidence: `analysis/lane_370_bookwide_doublets.py`*
+* **K-COR-79** [bounded]: A suppressed adjacent repeat is replaced by an essentially uniform draw: over the 28 non-zero first differences the body's histogram is flat to chi 42.4 on 27 df, matching a uniform re-draw simulation (chi 5.3) and excluding a deterministic repair of the increment kind (chi 290.7).
+  * 13 815 within-block pairs; zero cell 0.0082 against the flat 0.0345. Largest single deviation 3.53 sd at d = 17, which twenty-nine cells produce by chance at this corpus size, so the residual structure is not claimed. This completes K-COR-20, which said only what the repair is not: with the ciphertext's own differences it is now also positively characterised, and the uniformity is what the map's two-draw decoder assumes when it lets a collision consume an extra keystream symbol.
+  * evidence: `analysis/lane_379_diff_histogram.py`*
 * **K-STAT-01** [superseded]: Index of coincidence × 29
   * **0.99987** (uniform = 1.000) · recomputed here from `canonical_lines()` · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CAMPAIGN-X-FINDINGS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] the recorded 0.99987 does not reproduce: the measured IoC x 29 is 1.00203 (K-STAT-28)
   * evidence: `analysis/CAMPAIGN-X-FINDINGS.md`*, `analysis/audit_pass4.json`*
@@ -997,6 +1002,9 @@ Drifted:
   * evidence: `analysis/lane_377_screen_speed.py`*
 * **K-INST-30** [established]: A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulated 5.9e8 indices before failing.
   * Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and trim whenever the total doubles. Recorded because the failure is arithmetic and invisible: every page would have produced a correct-looking answer, and only the last pages would have died.
+  * evidence: `analysis/lane_340_six_keys.py`*
+* **K-INST-31** [established]: The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate.
+  * Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limited by how the screen moves data, not by how much arithmetic it does (K-INST-29, K-INST-30).
   * evidence: `analysis/lane_340_six_keys.py`*
 
 ### method
@@ -1640,6 +1648,14 @@ Drifted:
   * method: For each of the 60 body blocks and each of the payload's 256 phases, decode rigidly as p = c - pad[phase + i] and score rune quadgrams, in four conventions (byte mod 29, its complement, and both reversed). The bar is the identical scan with 200 random 256-byte pads, so it is measured rather than assumed; the best candidate is then re-decoded with the two-draw repair decoder, which is what a drifting pad actually needs (analysis/lane_378_payload_pad.py).
   * result: No. The best phase score anywhere reaches z = 3.25 (block 39, byte mod 29), which is the level that sixty blocks times four conventions produce by chance, and not one block beats the maximum of the 200 random pads - the payload is never better than a random pad on any block. Certified with the repair decoder: -4.0909 for the payload against -4.2501 for a random pad, both far below the -3.0 a real decode reaches. So the escape K-EX-28 left open is closed in the negative direction too.
   * artifacts: `analysis/lane_378_payload_pad.py`
+* **EXP-379-DIFFHIST** [pass] What does a suppressed adjacent repeat become, given that it is not an insertion, not a fixed increment and not a word-level rule (K-COR-20)?
+  * method: Histogram the body's first differences (c_i - c_{i-1}) mod 29 within blocks - across block boundaries they would be meaningless - and compare with the same statistic generated under the map's own repair model from known English and a uniform keystream at the measured filter, plus a deterministic-increment simulation for contrast (analysis/lane_379_diff_histogram.py).
+  * result: The replacement is an essentially uniform draw. 13 815 pairs; the zero cell sits at 0.0082 against the flat 0.0345, exactly the deficit, and over the 28 non-zero cells chi-square is 42.4 on 27 df with the largest single deviation 3.53 sd at d = 17 - inside what twenty-nine cells produce by chance, and not resolvable further at this corpus size. The uniform re-draw simulation gives chi 5.3 on the same cells, and the deterministic-increment simulation gives chi 290.7 with a 15.5 sd spike, so a deterministic repair of that kind is excluded by a factor of seven in chi. Per-cell agreement with the…
+  * artifacts: `analysis/lane_379_diff_histogram.py`
+* **EXP-380-SHARDS** [negative] Is the screen bound by cores or by memory bandwidth? If cores, more shards buy wall-clock.
+  * method: Run the same six-rune search on fourteen shards instead of seven and compare the total throughput and the per-process rate on the same pages (analysis/lane_340_six_keys.py, logs lane_340_shard*.log).
+  * result: Memory bandwidth, not cores. Seven shards run at 277-300 thousand keys per second each, about 1.9 million in total; fourteen shards run at 100-170 thousand each, about 1.8 million in total, so doubling the process count buys nothing and halves each process's rate. The screen allocates a 52 MB key tile per batch, which is what the ceiling is. The campaign therefore stays at seven shards, one per core with the GPU queue alongside.
+  * artifacts: `analysis/lane_379_diff_histogram.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
