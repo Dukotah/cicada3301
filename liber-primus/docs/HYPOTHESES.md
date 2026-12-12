@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 24 |
+| ОТКРЫТО | 25 |
 | ПРОВЕРЕНО | 93 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 62 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 131 |
-| **всего записей** | **352** |
+| экспериментов всего | 132 |
+| **всего записей** | **354** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -40,6 +40,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-19` | What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib. | Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restar… | `lane_305_power.json` |
 | `K-OPEN-20` | A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses… | EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at… | `lane_326_six_keys.py` |
 | `K-OPEN-21` | No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and no… | Narrowed by EXP-347-REGISTER and K-INST-22: appending register metrics to the existing decoder does not work (the true number-list key ranks 34-240 of 299), because the decoder itself manufactures low-entropy text for wrong keys. What would be needed is a decoder whose objective *is* the register model - the alphabet-… | `lane_173_nonprose_power.py` |
+| `K-OPEN-22` | Seven-rune keys are reachable and eight are not: 17 249 352 509 keys cost 12.4 hours a page at a sixty-rune prefix, so the corpus is about four and a half days on seven shards, while eight runes is 1… | EXP-348-SEVENCOST, measured at two prefixes (385 751 and 229 260 keys/s). The reason it is not being run is not only cost: the book's own solved keys are eight and thirteen runes (K-COR-46, and DIVINITY at period 8), K-COR-69 closed every rigid period to 300, and it is the repair that makes short enumeration worth doi… | `probe_348_seven_cost.py` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -402,6 +403,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-345-SIXCONTROL` | Does the full enumeration of all 594 823 381 six-rune keys, not just a probe of it, recover a page generated from a known six-rune key? | pass | `` |
 | `EXP-346-NONPROSE` | Does the rune-bigram scorer recover a known key when the plaintext is not prose - a number list, a digit stream, a coordinate table - and if not, whi… | negative | `` |
 | `EXP-347-REGISTER` | Can the blind spot measured in EXP-346-NONPROSE be repaired by scoring a candidate on a register metric - entropy or alphabet size - instead of on th… | negative | `` |
+| `EXP-348-SEVENCOST` | What does a seven-rune enumeration cost at the screen widths that would make it affordable, and is there a rung after it? | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

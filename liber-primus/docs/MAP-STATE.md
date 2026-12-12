@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **221** — bounded 62, established 93, open 24, superseded 38, unverified 4
+claims: **222** — bounded 62, established 93, open 25, superseded 38, unverified 4
 
-experiments: **131**
+experiments: **132**
 
 ## Frontier
 
@@ -268,6 +268,8 @@ Drifted:
   * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
 * **K-OPEN-21**: No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and nothing has looked for it. If the unsolved pages are numbers, every search here is blind by construction.
   * Narrowed by EXP-347-REGISTER and K-INST-22: appending register metrics to the existing decoder does not work (the true number-list key ranks 34-240 of 299), because the decoder itself manufactures low-entropy text for wrong keys. What would be needed is a decoder whose objective *is* the register model - the alphabet-collapse prior inside the dynamic program - and for uniform-mod-29 lists not even that would help. So this open item now carries a warning rather than an invitation.
+* **K-OPEN-22**: Seven-rune keys are reachable and eight are not: 17 249 352 509 keys cost 12.4 hours a page at a sixty-rune prefix, so the corpus is about four and a half days on seven shards, while eight runes is 127 days and no shorter screen would keep its power. The enumeration ladder therefore ends at seven, and seven itself is not being run in this session.
+  * EXP-348-SEVENCOST, measured at two prefixes (385 751 and 229 260 keys/s). The reason it is not being run is not only cost: the book's own solved keys are eight and thirteen runes (K-COR-46, and DIVINITY at period 8), K-COR-69 closed every rigid period to 300, and it is the repair that makes short enumeration worth doing at all - the repair has no reason to hide seven runes specifically rather than six or eight. So after the six-rune sweep the honest next step is not seven but structure: a crib, an external pad, or the images (K-OPEN-01, K-OPEN-03, K-OPEN-07, K-OPEN-09).
 * **K-UNK-01**: Whether an external pad exists at all
   * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
 * **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
@@ -984,6 +986,9 @@ Drifted:
 * **K-OPEN-21** [open]: No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and nothing has looked for it. If the unsolved pages are numbers, every search here is blind by construction.
   * Narrowed by EXP-347-REGISTER and K-INST-22: appending register metrics to the existing decoder does not work (the true number-list key ranks 34-240 of 299), because the decoder itself manufactures low-entropy text for wrong keys. What would be needed is a decoder whose objective *is* the register model - the alphabet-collapse prior inside the dynamic program - and for uniform-mod-29 lists not even that would help. So this open item now carries a warning rather than an invitation.
   * evidence: `analysis/lane_173_nonprose_power.py`*
+* **K-OPEN-22** [open]: Seven-rune keys are reachable and eight are not: 17 249 352 509 keys cost 12.4 hours a page at a sixty-rune prefix, so the corpus is about four and a half days on seven shards, while eight runes is 127 days and no shorter screen would keep its power. The enumeration ladder therefore ends at seven, and seven itself is not being run in this session.
+  * EXP-348-SEVENCOST, measured at two prefixes (385 751 and 229 260 keys/s). The reason it is not being run is not only cost: the book's own solved keys are eight and thirteen runes (K-COR-46, and DIVINITY at period 8), K-COR-69 closed every rigid period to 300, and it is the repair that makes short enumeration worth doing at all - the repair has no reason to hide seven runes specifically rather than six or eight. So after the six-rune sweep the honest next step is not seven but structure: a crib, an external pad, or the images (K-OPEN-01, K-OPEN-03, K-OPEN-07, K-OPEN-09).
+  * evidence: `analysis/probe_348_seven_cost.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1499,6 +1504,10 @@ Drifted:
   * method: Five 240-rune plaintexts (prose, digits of pi, primes as a number list, the hex digits of a SHA-512, totients) were enciphered with a known four-rune key under the repair model and the true key was ranked against 299 random keys by three objectives computed on the decoded text: mean rune-bigram log-probability, minus the per-symbol entropy, and minus the number of distinct runes (analysis/lane_347_register.py).
   * result: Post-hoc metrics do not repair it, and the reason is visible in the numbers. Prose comes back at rank 1 under all three. The number lists do not: pi ranks 36 (english), 123 (low-entropy), 80 (alphabet); primes 148 / 240 / 145; hex 152 / 73 / 109; totients 184 / 83 / 34 - against only 299 candidates. The cause is not the metric but where it is applied: the decoder optimises the English bigram score, so with a wrong key it manufactures degenerate text, and the true number-list decode is then *less* extreme than the fake ones - for primes the truth has entropy 3.237 against an impostor's 3.103, …
   * artifacts: `analysis/lane_347_register.py`
+* **EXP-348-SEVENCOST** [inconclusive] What does a seven-rune enumeration cost at the screen widths that would make it affordable, and is there a rung after it?
+  * method: The screen of lane 340 was timed at prefix 60 (two windows) and prefix 100 (four windows) on a real page, and the rate extrapolated to 29^7 keys per page and to the corpus under seven shards (analysis/probe_348_seven_cost.py).
+  * result: Seven runes is days, not hours: 385 751 keys a second at prefix 60 means 12.4 hours for one page's 17 249 352 509 keys and 106 hours - about four and a half days - for sixty pages under seven shards; at prefix 100 it is 20.9 hours a page and 179 hours. The rung above that does not exist: eight runes is twenty-nine times seven, i.e. 127 days at the coarse prefix, and no shorter prefix would leave a screen with any power left.
+  * artifacts: `analysis/probe_348_seven_cost.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
