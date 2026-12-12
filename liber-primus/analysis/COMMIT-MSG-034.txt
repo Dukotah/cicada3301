@@ -1,0 +1,16 @@
+analysis/lane_321_first_line_key.py: the page's own first line as its key, four shapes of it.
+analysis/rec_321.py: records EXP-321, K-COR-66.
+
+Every unsolved page opens with a short line - 17 to 24 runes, then a gap - and this author draws keys
+from his own text (FIRFUMFERENFE on the Vigenere pages, the consecutive primes on AN END), yet no
+search on the map had ever used the page's own furniture as key material.
+
+Four variants tested on all sixty pages: the first line's rune indices, its Gematria values mod 29,
+and each read backwards, as a repeating key for the whole page under the repair-aware decoder.
+Nothing reads: no candidate carries an adjacent pair of dictionary words, best -3.7546 against about
+-2.7 to -3.05 for a real decode.
+
+The controls are the useful part of the record. With real English and a real first line as the key,
+the decoder returns 0.924 to 0.978 of the text. A first version used an unsolved page as the
+control's plaintext and scored -5.3 - an unsolved page is not English, so that control measured
+nothing, and it was rebuilt before this record was written.

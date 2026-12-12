@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **206** — bounded 58, established 84, open 22, superseded 38, unverified 4
+claims: **207** — bounded 59, established 84, open 22, superseded 38, unverified 4
 
-experiments: **112**
+experiments: **113**
 
 ## Frontier
 
@@ -83,6 +83,8 @@ Drifted:
   * EXP-318-FOUR-KEYS. The screen keeps the true key at rank 1 of 707 281 on a page generated from a known four-rune key (0.956 of the plaintext recovered, -3.0549) and the shuffled control reaches only -3.8144; on the sixty unsolved pages every candidate is below -3.52 and none carries an adjacent pair of dictionary words. This is the first key length where the map can say 'tried them all' instead of 'the search did not find it', which is the distinction K-COR-57 said the earlier negatives lacked.
 * **K-COR-65** — bounded negative: No unsolved page is a repeating key of one, two or three runes under the repair model: every such key was tried, and with four runes (K-COR-64) that closes the whole range from one to four.
   * EXP-320-SHORT-KEYS, controls at rank 1, 2 and 1 of 29, 841 and 24 389 keys with 0.948, 0.937 and 0.968 of the plaintext recovered on generated pages, and no candidate on the sixty unsolved pages carrying an adjacent pair of dictionary words (best -3.6801). Together with K-COR-64 this is the range the map can state as enumerated rather than as searched; five runes is the run in progress, and six is out of reach at 594 million keys without a coarser screen.
+* **K-COR-66** — bounded negative: The short first line of an unsolved page is not that page's key: neither its rune indices nor its Gematria values mod 29, forwards or backwards, decrypt the page.
+  * EXP-321-FIRST-LINE-KEY. The idea was worth testing because the master transcription delimits lines explicitly and every unsolved page opens with a short one (17 to 24 runes, then a gap), and because this author's keys are drawn from his own text - the Vigenere pages are keyed FIRFUMFERENFE, AN END by the consecutive primes. Nothing on the map had used the page's own furniture as key material. With controls at 0.924 to 0.978 recovery, all sixty pages come back with no adjacent dictionary words. Bounded: the first-line idea is dead in these four shapes, not every way a page could supply its own…
 * **K-EX-01** — bounded negative: One-time pad / uniformly random keystream
   * ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11
 * **K-EX-02** — bounded negative: Simple substitution, Vigenère (all periods), autokey, chain addition
@@ -855,6 +857,9 @@ Drifted:
 * **K-COR-65** [bounded]: No unsolved page is a repeating key of one, two or three runes under the repair model: every such key was tried, and with four runes (K-COR-64) that closes the whole range from one to four.
   * EXP-320-SHORT-KEYS, controls at rank 1, 2 and 1 of 29, 841 and 24 389 keys with 0.948, 0.937 and 0.968 of the plaintext recovered on generated pages, and no candidate on the sixty unsolved pages carrying an adjacent pair of dictionary words (best -3.6801). Together with K-COR-64 this is the range the map can state as enumerated rather than as searched; five runes is the run in progress, and six is out of reach at 594 million keys without a coarser screen.
   * evidence: `analysis/lane_320_short_keys.py`*, `analysis/lane_320_short_keys.json`*
+* **K-COR-66** [bounded]: The short first line of an unsolved page is not that page's key: neither its rune indices nor its Gematria values mod 29, forwards or backwards, decrypt the page.
+  * EXP-321-FIRST-LINE-KEY. The idea was worth testing because the master transcription delimits lines explicitly and every unsolved page opens with a short one (17 to 24 runes, then a gap), and because this author's keys are drawn from his own text - the Vigenere pages are keyed FIRFUMFERENFE, AN END by the consecutive primes. Nothing on the map had used the page's own furniture as key material. With controls at 0.924 to 0.978 recovery, all sixty pages come back with no adjacent dictionary words. Bounded: the first-line idea is dead in these four shapes, not every way a page could supply its own…
+  * evidence: `analysis/lane_321_first_line_key.py`*, `analysis/lane_321_first_line_key.json`*
 * **K-OPEN-16** [superseded]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
   * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
   * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*, `analysis/lane_286_vigenere_decode.py`*
@@ -1357,6 +1362,10 @@ Drifted:
   * method: All 29 keys of length one, all 841 of length two and all 24 389 of length three, screened per page by the piecewise window screen and the best 150 decoded by the two-draw dynamic program, judged by adjacency; controls are pages generated by this model from a known key of each length (analysis/lane_320_short_keys.py).
   * result: Empty, with power demonstrated at every length: the true key comes back at rank 1, 2 and 1 of 29, 841 and 24 389, returning 0.948, 0.937 and 0.968 of the plaintext. On the sixty unsolved pages no candidate carries an adjacent pair of dictionary words and the best of all lengths and pages is -3.6801 on page 71, against about -2.7 to -3.05 for a real decode.
   * artifacts: `analysis/lane_320_short_keys.py`
+* **EXP-321-FIRST-LINE-KEY** [negative] Is the short first line that opens every unsolved page the key for that page?
+  * method: Four variants of the page's own first line - rune indices, Gematria values mod 29, and each read backwards - used as a repeating key, the whole page decoded by the repair-aware two-draw decoder and judged by adjacency; controls are English plaintext enciphered with real first lines of 24, 23 and 17 runes (analysis/lane_321_first_line_key.py).
+  * result: No. Across all sixty unsolved pages and all four variants no candidate carries an adjacent pair of dictionary words, and the best score is -3.7546 against about -2.7 to -3.05 for a real decode. The controls hold: with real English and a real first line as the key the decoder returns 0.924 to 0.978 of the text (ACOANBURNGALESSONTHEPASTEREXP...). A first version of the lane used an unsolved page as the control's plaintext and scored -5.3, which measured nothing - that page is not English - and the control was rebuilt.
+  * artifacts: `analysis/lane_321_first_line_key.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
