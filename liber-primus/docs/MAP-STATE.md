@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **259** — bounded 68, established 121, open 23, superseded 43, unverified 4
+claims: **261** — bounded 68, established 123, open 23, superseded 43, unverified 4
 
-experiments: **169**
+experiments: **171**
 
 ## Frontier
 
@@ -737,6 +737,12 @@ Drifted:
 * **K-INST-40** [established]: A rigid coarse pass plus a phase-free re-rank finds an interrupted page's six-rune key at rank 1 whenever the coarse pass keeps it, but the coarse pass itself fails when the page's first interrupter falls inside its opening ten runes, leaving a pool of 10^7 to 10^8 keys that cannot be kept.
   * Six plantings, interrupters among the first sixty runes, 100 000-key sample, pool 4 000. Rigid rank of the true key: 1, 3, 2, 823, 5 921, 27 131. Phase-free re-rank of the kept pool puts it first in all four cases where it was kept and cannot help in the two where it was not. Scaling the sample ranks to the 594 823 381 space by the sample fraction gives 3.5e7 and 1.6e8 for the two failures, so the remedy there is a phase-free coarse pass at six times the cost, not a wider pool. Practical reading for the campaign: keep the pool a great deal wider than 300 and re-rank phase-free - that costs no…
   * evidence: `analysis/lane_405_twostage.json`*
+* **K-INST-41** [established]: A screen of two twenty-five-rune windows, each trying all phases of a six-rune key, costs 2.7 times the rigid prefix it replaces and keeps a planted key's margin at z 6 to 14 on pages whose interrupters sit in the opening, where the rigid screen collapses to z 0.6 to 9.8.
+  * Six plantings with the first interrupter at runes 0, 2, 3, 4, 4 and 12. Rigid single window: z 0.6 to 9.8, median 2.1. Two windows at two phases: -0.5 to 5.0, median 0.7, useless because the drift exceeds one step inside the first window. Two windows at all six phases: 6.1 to 14.1, median 7.5, at 264 quadgram lookups per key against 97. Four windows at all six phases: 19.9 to 24.7 at 528 lookups. At z 7.5 the Gaussian tail puts the number of random keys of the 594 823 381-member space expected to beat the true key far below one, so the cheap configuration is sufficient and the expensive one b…
+  * evidence: `analysis/lane_406_screen_cost.json`*
+* **K-INST-42** [established]: The corrected screen - two windows, every phase, book-register mixture - takes a planted six-rune key to rank 1 of 100 001 even when the page's first interrupter is its first rune, and costs 20 seconds per million keys, which is 3.3 hours per page for the six-rune space.
+  * Four plantings with first interrupter at runes 0, 4, 12 and 40: z 7.8, 8.7, 8.6 and 17.3, true key rank 1 of 100 001 in each, and after re-ranking the best 2 000 over eight windows the whole-page winner is the true key in each. The rig's own rigid screen reads z 0.6 to 2.9 on the same class of page (K-INST-39, EXP-406-SCREENCOST). Throughput 20.2 s per 10^6 keys single-process, measured on a machine already carrying the six-rune sweep, so a corrected 42-page pass costs 13 to 20 hours on seven shards. The module is analysis/pscreen.py: pscreen.mixture() for the table, pscreen.coarse(ct, keys, …
+  * evidence: `analysis/lane_407_pscreen.json`*, `analysis/pscreen.py`*
 
 ### 5. What is still alive
 
@@ -1794,6 +1800,14 @@ Drifted:
   * method: Six plantings of six-rune keys into book English with the interrupters placed among the first sixty runes - the hard case - scored rigidly against 100 000 random keys plus the true key on the book-register mixture, keeping the best 4 000, re-ranking those with the phase-free screen, and reporting the true key's rank before and after (analysis/lane_405_twostage.py).
   * result: The second stage is decisive and the first stage is the wall. Wherever the key survives the rigid cut - four of six plantings, at rigid ranks 1, 2, 3 and 823 of the sample - the phase-free re-rank puts it at rank 1 of the 4 000 kept, every time. Where the first interrupter falls in the first ten runes the rigid rank is 5 921 and 27 131 of a 100 000 sample, i.e. 3.5e7 and 1.6e8 of the 5.9e8 space, and no pool worth keeping contains it; those pages would need the coarse pass itself to be phase-free, at six times the key cost for a six-rune key.
   * artifacts: `analysis/lane_405_twostage.py`
+* **EXP-406-SCREENCOST** [pass] How cheap can the phase-free screen be and still keep a true six-rune key?
+  * method: Six plantings of six-rune keys into book English with four interrupters among the first forty runes, scored on the book-register mixture against 60 000 random keys, with four configurations of increasing cost: one window at phase 0; two windows at two phases; two windows at all six phases; four windows at all six phases. Cost is counted in quadgram lookups per key, and the true key's z converted to the expected number of random keys of the 5.9e8 space that beat it (analysis/lane_406_screen_cost.py).
+  * result: Two windows at all six phases is the corner worth taking. Cost 264 lookups per key against 97 for the sweep's rigid prefix - 2.7 times - and it holds z 6.1 to 14.1, median 7.5, where the rigid window gives 0.6 to 9.8, median 2.1. Two windows at two phases is worthless (median 0.7): the drift exceeds one step inside the first window. Four windows at all six phases reads z 19.9 to 24.7 for 528 lookups, 5.4 times the rigid cost, so it buys margin the two-window version does not need - at a median z of 7.5 the expected number of random competitors in the whole space is already far below one.
+  * artifacts: `analysis/lane_406_screen_cost.py`
+* **EXP-407-PSCREEN** [pass] Does the corrected screen work end to end - coarse, whole-page re-rank, qforward confirm - on the case the rig's screen cannot see, and what does it cost?
+  * method: Four plantings of six-rune keys into book English with four interrupters whose first sits at runes 0, 4, 12 and 40. Screen 100 000 random keys plus the true one with pscreen.coarse (two twenty-five-rune windows, all six phases, book-register mixture), keep the best 2 000, re-rank those over eight windows, then confirm the winner with qforward and check it is the true key. Time the screen (analysis/lane_407_pscreen.py, module analysis/pscreen.py).
+  * result: The chain works on every planting including the one the rig's screen is blind to. z by first interrupter: 7.8 at rune 0, 8.7 at 4, 8.6 at 12, 17.3 at 40, with the true key rank 1 of 100 001 in all four and the whole-page winner the true key in all four. Throughput 20.2 seconds per million keys, i.e. 3.3 hours for the 594 823 381-member six-rune space per page and per process, so a full corrected pass over the corpus is 13 to 20 hours on seven shards - affordable over a day, not overnight.
+  * artifacts: `analysis/lane_407_pscreen.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
