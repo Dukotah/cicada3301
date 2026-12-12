@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 62 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 124 |
-| **всего записей** | **339** |
+| экспериментов всего | 125 |
+| **всего записей** | **340** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -389,6 +389,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-336-VDELETE-RATE` | What does the resumed full-range glibc sweep actually cost, and what bar will its result be judged by? | inconclusive | `` |
 | `EXP-337-VDELETE-GATES` | Does the deletion-class instrument recover a planted key of the py27 and tex families, so that a null on either of those families would mean somethin… | pass | `` |
 | `EXP-340-RATE` | What does enumerating all 594 823 381 six-rune keys actually cost under the per-page prefix screen, as opposed to the pooled screen of lane 326? | pass | `` |
+| `EXP-341-SIXGATE` | Does the screen lane 340 is sweeping with actually keep a six-rune key at the rank the sweep keeps, or is the corpus half heading for a negative with… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

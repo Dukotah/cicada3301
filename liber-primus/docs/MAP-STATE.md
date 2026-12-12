@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **215** — bounded 62, established 88, open 23, superseded 38, unverified 4
 
-experiments: **124**
+experiments: **125**
 
 ## Frontier
 
@@ -917,7 +917,7 @@ Drifted:
   * EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the comparison for every family. The queue is strictly sequential, one GPU lane at a time, because K-INST-15 measured that three concurrent lanes wedge the WSL service; the supervisor idles on pgrep rather than starting tex beside glibc. Why py27 is out: it is a second full 2^32 swee…
   * evidence: `analysis/sweep_queue.py`*
 * **K-INST-17** [established]: Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seven shards. K-OPEN-20's 31 hours per page was the pooled screen of lane 326 measuring pooling, not enumeration.
-  * EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported as without power if the screen does not keep it - the mistake lane 319 was written to avoid. Memory stays under a hundred megabytes per shard at batches of 216 000 keys, which matters on this machine's 7 GB.
+  * EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported as without power if the screen does not keep it - the mistake lane 319 was written to avoid. Memory stays under a hundred megabytes per shard at batches of 216 000 keys, which matters on this machine's 7 GB. Gate measured before the sweep's silence counts (EXP-341-SIXGATE): a kn…
   * evidence: `analysis/lane_340_six_keys.py`*
 
 ### method
@@ -1451,6 +1451,10 @@ Drifted:
   * method: One million three hundred thousand keys were timed through lane 340's screen on a real page (prefix 100 runes, windows of 25, two constant shifts, keep 300), and then the sharded run was read from its own logs to get the rate under contention (analysis/probe_340_rate.py, analysis/lane_340_six_keys.py).
   * result: 387 732 keys/s single-core, which is 25.6 minutes for one page's full key space of 594 823 381 and 24.7 hours for the fifty-eight unsolved pages. Under seven shards the per-shard rate is 213 000 to 223 000 keys/s and the whole corpus is about six hours. The wall recorded in K-OPEN-20 was therefore a property of the pooled screen, not of the enumeration.
   * artifacts: `analysis/lane_340_six_keys.py`
+* **EXP-341-SIXGATE** [pass] Does the screen lane 340 is sweeping with actually keep a six-rune key at the rank the sweep keeps, or is the corpus half heading for a negative without power?
+  * method: Answered in a minute instead of half an hour: a page of the corpus's own length was generated from a known six-rune key, the true key's screen score was computed, and six million random keys were scored with the same code to see how many beat it, which projects a rank in the full space (analysis/probe_340_power.py).
+  * result: Powered with margin. The true key scores -8.4554 where six million random keys average -14.6959 with sd 0.8120 and a maximum of -9.6440, so nothing beat it and the margin over the best of six million is 1.1887, about 1.5 standard deviations of the random distribution. The rule-of-three bound puts the true key's rank below 297 of 594 823 381, against the KEEP of 300 the sweep uses - adequate, and tight enough to say why: the enumeration's negative will be a negative about keys the screen can see.
+  * artifacts: `analysis/probe_340_power.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
