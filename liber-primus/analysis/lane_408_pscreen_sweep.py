@@ -49,11 +49,23 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="keys to sweep this run (0 = all that remain)")
     ap.add_argument("--pool", type=int, default=4000)
     ap.add_argument("--log-every", type=int, default=20)
+    ap.add_argument("--plant", default="", help="comma-separated six-rune key to plant instead of a real page")
+    ap.add_argument("--plant-interrupters", default="3,12,26,40")
+    ap.add_argument("--plant-from", type=int, default=9, help="cleartext block to encipher")
     args = ap.parse_args()
 
     QLOG = pscreen.mixture()
     pages = l384.m277.parse_master()
-    ct = np.array([IDX[c] for c in pages[args.page - 1] if c in IDX], dtype=np.int64)
+    if args.plant:
+        import lane_409_deletions as l409
+        planted = [int(x) for x in args.plant.split(",")]
+        src = [IDX[c] for c in pages[args.plant_from - 1] if c in IDX][:240]
+        pos = tuple(int(x) for x in args.plant_interrupters.split(",") if x)
+        ct = l409.encipher(src, planted, np.random.default_rng(408), repair=0.02, interrupters=pos)
+        print("planted key %s with interrupters %s in %d cleartext runes -> %d ciphertext runes"
+              % (l384.translit(np.array(planted)), pos, len(src), len(ct)), flush=True)
+    else:
+        ct = np.array([IDX[c] for c in pages[args.page - 1] if c in IDX], dtype=np.int64)
     path = os.path.join(HERE, "lane_408_page%d_shard%d.json" % (args.page, args.shard))
     if os.path.exists(path):
         state = json.load(open(path))
