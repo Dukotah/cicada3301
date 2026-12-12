@@ -58,13 +58,14 @@ def mixture(lam=0.5, alpha=0.5):
     return out
 
 
-def coarse(ct, keys, QLOG, windows=WINDOWS, window=W):
+def coarse(ct, keys, QLOG, windows=WINDOWS, window=W, spans=None):
     """sum over windows of the best standardised quadgram among the key's phases"""
     import qscreen
     qm, qs = qscreen.QUAD_NULL
     c = np.asarray(ct, dtype=np.int64)
     L = keys.shape[1]
     total = np.zeros(keys.shape[0])
+    chunks = []
     used = 0
     for start in range(0, max(1, len(c) - window + 1), window):
         seg = c[start:start + window]
@@ -76,8 +77,12 @@ def coarse(ct, keys, QLOG, windows=WINDOWS, window=W):
             p = (seg[None, :] - keys[:, pos]) % N
             q = QLOG[p[:, :-3] * N ** 3 + p[:, 1:-2] * N ** 2 + p[:, 2:-1] * N + p[:, 3:]].mean(axis=1)
             best = np.maximum(best, (q - qm) / qs)
-        total += best
+        chunks.append(best)
         used += 1
         if used >= windows:
             break
-    return total
+    if spans and chunks:
+        mat = np.stack(chunks)
+        vals = [mat[a:b].mean(axis=0) for a, b in spans if a < mat.shape[0]]
+        return np.max(np.stack(vals), axis=0)
+    return np.sum(np.stack(chunks), axis=0)

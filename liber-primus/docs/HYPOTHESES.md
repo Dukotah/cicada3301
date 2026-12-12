@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 126 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 176 |
-| **всего записей** | **441** |
+| экспериментов всего | 177 |
+| **всего записей** | **443** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -248,6 +248,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
+| `K-INST-46` | Screening several spans of a block and keeping the best beats a fixed prefix by a factor three on a clean page (z 22.7 against 7.3) and is the only variant that sees the second page of a straddled bl… | Clean: best of three disjoint spans as two-window sums 22.7, first two windows 7.3, mean over all windows 32.5, median 33.9, maximum over windows 16.2, second-best 26.6. Straddles: break at 90 gives 17.9 for the span screen against 13.1 fixed; break at 40 gives 7.9 against 9.2; break at 25 gives 4.1 against 5.2. So th… | `lane_413_orderstats.json` |
 | `K-OPEN-14` | What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the transcription? | reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is tran… | `lane_242_243.json` |
 | `K-STAT-30` | The 86 doublet positions carry only 3 prime positions against 10.2 expected (z = -2.4), and their gaps are prime at exactly the chance rate (21 of 85 against 20.1) -- noted, not claimed, because that… | Recorded because the deficit direction is odd enough to be worth a line and because the number is easy to re-derive. A schedule keyed on primality would have been invisible to K-STAT-23's residue sweep, since the primes are not a residue class mod m -- hence the test. The empirical null (20 000 random position sets of… | `lane_230b.json` |
 | `K-STR-01` | Word boundaries are preserved by the cipher | `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against… | `audit_pass2.json` |
@@ -491,6 +492,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-410-WORDPAIRS` | Is the key two or three of the book's own thematic words joined, which no earlier family covered? | negative | `` |
 | `EXP-411-REPORT` | Can a sweep's winner be turned into a comparable verdict, and what are the rigid sweep's winners worth? | pass | `` |
 | `EXP-412-STRADDLE` | What does a real page boundary inside the screened window cost, and does a max-over-windows screen recover it? | pass | `` |
+| `EXP-414-SPANS` | Can the straddle be beaten without knowing where the page boundary is, by screening several spans of the block and taking the best? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

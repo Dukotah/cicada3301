@@ -82,7 +82,7 @@ def main():
         end = min(start + BATCH, stop)
         idx = np.arange(start, end, dtype=np.int64)
         keys = keys_of(idx)
-        sc = pscreen.coarse(ct, keys, QLOG, windows=2)
+        sc = pscreen.coarse(ct, keys, QLOG, windows=4, spans=((0, 2), (2, 4)))
         pool_idx = np.concatenate([pool_idx, idx])
         pool_sc = np.concatenate([pool_sc, sc])
         k = min(args.pool, pool_idx.shape[0])
