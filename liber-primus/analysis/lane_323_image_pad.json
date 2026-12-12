@@ -1,0 +1,129 @@
+{
+ "max_offset": 150000,
+ "keep": 250,
+ "test_pages": [
+  2,
+  3,
+  17
+ ],
+ "controls": {
+  "image_pad_round_trip": {
+   "file": "01.jpg",
+   "offset_true": 7777,
+   "rank_of_true_offset": 11,
+   "true_key_score": -3.0407,
+   "overlap": 1.0,
+   "pad_len": 150400
+  }
+ },
+ "pages": {
+  "2_same_01": {
+   "offset": 32275,
+   "score": -3.9233,
+   "cert": {
+    "longest_phrase": 4,
+    "longest_word": 4,
+    "pairs": 0,
+    "words": 2,
+    "covered": 0.028
+   },
+   "text": "WAUNGGANIAWIWHBRPTLAELOEEOWFBETSPLFTHETCIALRDBUMEACSDGREWHIH"
+  },
+  "2_first_00": {
+   "offset": 136714,
+   "score": -3.9496,
+   "cert": {
+    "longest_phrase": 0,
+    "pairs": 0,
+    "words": 0,
+    "covered": 0.0
+   },
+   "text": "INROTHEBNGTHMEUEBEOANGSDLODMOARAIAHPHISBTHASTHGNBUTBIATHBEFU"
+  },
+  "3_same_02": {
+   "offset": 41313,
+   "score": -3.9414,
+   "cert": {
+    "longest_phrase": 4,
+    "longest_word": 4,
+    "pairs": 0,
+    "words": 2,
+    "covered": 0.028
+   },
+   "text": "AUHEOXWMHOELOTJIARSABITATEGIRCEARHIURMBTCLFEIWYAOLLEAWECMOYL"
+  },
+  "3_first_00": {
+   "offset": 119769,
+   "score": -3.9405,
+   "cert": {
+    "longest_phrase": 4,
+    "longest_word": 4,
+    "pairs": 0,
+    "words": 3,
+    "covered": 0.04
+   },
+   "text": "HYNMXXTEREUXIADDHRXNDSTOUTXPRIAHXGSOTHEEABRNYOFJATHTHDAYEATA"
+  },
+  "17_same_16": {
+   "offset": 75963,
+   "score": -3.9839,
+   "cert": {
+    "longest_phrase": 0,
+    "pairs": 0,
+    "words": 0,
+    "covered": 0.0
+   },
+   "text": "OESYBRCJYARSCIGTNWRXREPOASTOUGUATANGLFSATHUNJTWIOTYPMPADEETI"
+  },
+  "17_first_00": {
+   "offset": 80926,
+   "score": -3.9141,
+   "cert": {
+    "longest_phrase": 5,
+    "longest_word": 5,
+    "pairs": 0,
+    "words": 1,
+    "covered": 0.017
+   },
+   "text": "EOFHTHEARCIMMOITIXXROPEOUUTNTRFIEOTHEOROIEAFEAFOIEEATIJMLYAP"
+  }
+ },
+ "best": [
+  [
+   "17_first_00",
+   80926,
+   -3.9141,
+   0
+  ],
+  [
+   "2_same_01",
+   32275,
+   -3.9233,
+   0
+  ],
+  [
+   "3_first_00",
+   119769,
+   -3.9405,
+   0
+  ],
+  [
+   "3_same_02",
+   41313,
+   -3.9414,
+   0
+  ],
+  [
+   "2_first_00",
+   136714,
+   -3.9496,
+   0
+  ],
+  [
+   "17_same_16",
+   75963,
+   -3.9839,
+   0
+  ]
+ ]
+}

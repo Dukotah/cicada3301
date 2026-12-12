@@ -1,0 +1,14 @@
+analysis/lane_323_image_pad.py: the image files themselves as the pad.
+analysis/rec_323.py: records EXP-323, K-COR-67.
+
+The ciphertext monogram is flat to 0.06%, and K-EX-12 excludes any keystream whose monogram is that of
+human language, so the pad has to be uniform. Structured sources are all tried; compressed image bytes
+are the one thing in the artifacts that is flat by construction, and nothing had ever used them.
+
+Bytes of a page image mod 29, every offset in the first 150 000, on three unsolved pages, against the
+page's own image and against the book's first image: nothing. Best -3.9141, no adjacent dictionary
+words. The control recovers a known slice at overlap 1.000 with its offset ranked 11th of 150 000, so
+the negative is a real one for the offsets scanned.
+
+Bounded and written down as such: two images, 150 000 offsets, three pages - not sixty pages across a
+megabyte of bytes each.

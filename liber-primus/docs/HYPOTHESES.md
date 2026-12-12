@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 22 |
 | ПРОВЕРЕНО | 84 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 59 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 60 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 113 |
-| **всего записей** | **320** |
+| экспериментов всего | 114 |
+| **всего записей** | **322** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -156,6 +156,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-64` | No unsolved page is a repeating four-rune key under the repair model, and this time the search is an enumeration: all 707 281 keys were tried, with a control that recovers its own page from rank 1. | EXP-318-FOUR-KEYS. The screen keeps the true key at rank 1 of 707 281 on a page generated from a known four-rune key (0.956 of the plaintext recovered, -3.0549) and the shuffled control reaches only -3.8144; on the sixty unsolved pages every candidate is below -3.52 and none carries an adjacent pair of dictionary word… | `lane_318_four_keys.py` |
 | `K-COR-65` | No unsolved page is a repeating key of one, two or three runes under the repair model: every such key was tried, and with four runes (K-COR-64) that closes the whole range from one to four. | EXP-320-SHORT-KEYS, controls at rank 1, 2 and 1 of 29, 841 and 24 389 keys with 0.948, 0.937 and 0.968 of the plaintext recovered on generated pages, and no candidate on the sixty unsolved pages carrying an adjacent pair of dictionary words (best -3.6801). Together with K-COR-64 this is the range the map can state as… | `lane_320_short_keys.py` |
 | `K-COR-66` | The short first line of an unsolved page is not that page's key: neither its rune indices nor its Gematria values mod 29, forwards or backwards, decrypt the page. | EXP-321-FIRST-LINE-KEY. The idea was worth testing because the master transcription delimits lines explicitly and every unsolved page opens with a short one (17 to 24 runes, then a gap), and because this author's keys are drawn from his own text - the Vigenere pages are keyed FIRFUMFERENFE, AN END by the consecutive p… | `lane_321_first_line_key.py` |
+| `K-COR-67` | The image files are not the pad, over the first 150 000 byte offsets of two images against three pages, with a control that recovers its own slice at rank 11 of 150 000. | EXP-323-IMAGE-PAD. The hypothesis was the last untried uniform source: the ciphertext monogram is flat to 0.06 % (K-STAT-15) and K-EX-12 excludes any keystream whose monogram is human-language, while compressed image bytes are flat almost by construction. Nothing reads: best -3.9141, no adjacent dictionary words, agai… | `lane_323_image_pad.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -370,6 +371,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-318-FOUR-KEYS` | Is any page a repeating four-rune key under the repair model - a space enumeration can cover completely, where local search cannot? | negative | `` |
 | `EXP-320-SHORT-KEYS` | Are keys of one, two or three runes the answer, under the repair model - the lengths the map had never tried and could try completely? | negative | `` |
 | `EXP-321-FIRST-LINE-KEY` | Is the short first line that opens every unsolved page the key for that page? | negative | `` |
+| `EXP-323-IMAGE-PAD` | Is the pad the bytes of the page images themselves - the one source in the artifacts whose monogram is flat by construction? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
