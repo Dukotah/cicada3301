@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **269** — bounded 70, established 129, open 23, superseded 43, unverified 4
+claims: **272** — bounded 70, established 132, open 23, superseded 43, unverified 4
 
-experiments: **180**
+experiments: **183**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,6 +22,7 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
+* K-INST-48 — analysis/lane_417_csweep.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -583,6 +584,15 @@ Drifted:
 * **K-INST-47** [established]: The coarse screen now runs at 1.2 million keys a second on twelve threads with the ranking of the numpy version unchanged key for key, so a full 29^6 sweep of one block costs eight minutes instead of eight hours.
   * Same statistic, different language: analysis/coarse_kernel.c is pscreen.coarse as a flat OpenMP loop, bound through ctypes by analysis/cscreen.py. Checked on twenty thousand keys of page 16: correlation 1.000000000, largest score difference 1.5e-5 at scores near -20, top twenty keys identical in order. 21 127 keys/s numpy, 179 930 one thread, 1 205 876 at twelve threads. Consequence for the map: the exhaustive sweeps that were overnight jobs (lane 408, an hour and a half a page and fifty-five hours a corpus) are minutes now, so a hypothesis about a six-rune key can be settled the same turn it…
   * evidence: `analysis/bench_coarse3.py`*, `analysis/coarse_kernel.c`*, `analysis/cscreen.py`*
+* **K-INST-48** [established]: The deployed chain recovers a planted six-rune key from the whole 29^6 space of a block in eight minutes, naming the key up to a rotation, and then fails to reconstruct the page: the interrupter search returns no skips and the text stops at coverage 0.222 where a clean decode gives 0.7.
+  * Plant: cleartext block 9, 187 ciphertext runes, key OWJBDC, interrupters at 3, 12, 26, 40, and the body's soft re-draw on a doublet. Full sweep of 594 823 321 keys: winner JBDCOW, the same stream rotated, at qforward -11.727, decoding to the plant's English (...THE LOSS OF DIUINITY CONSUMPTIA...). Measured rate 1.25 M keys/s on fourteen threads (40 M keys in 31.9 s), so a page is eight minutes and the corpus is one overnight run. Two things the audit settles for the map: the screen is strong enough that a six-rune key with interrupters inside its opening cannot hide from a full sweep, and the…
+  * evidence: `analysis/lane_417_page999_shard99.json`*, `analysis/lane_417_csweep.py`*
+* **K-INST-49** [established]: A phase-free screen reports the key stream and not the page's phase, so the repair stage has to search the rotation: on the full-space plant rotation zero returned no interrupters and coverage 0.222, while the same winner key at rotation three reads 0.941 of the page.
+  * The screen lets every window choose its own phase (K-INST-33, K-INST-41), which is what makes it survive an interrupter, and that is exactly why the key it reports is only defined up to a rotation. Lane 417 passed that key to lane 388's interrupter search at rotation zero, so the decode was one key step out from the first rune and no choice of skips could repair it: the plant's page came back as garbage with an empty skip set. Searching the rotation (analysis/repair.py) gives the plant's English at quad -11.1070 against -13.5 to -13.9 for a misaligned candidate, and stage four of lane 417 now…
+  * evidence: `analysis/repair.py`*, `analysis/lane_420_identify.json`*
+* **K-INST-50** [established]: Inside one alignment the interrupter set is not identifiable: on the plant four (rotation, skip) pairs lie within 0.1 quadgram units and all read the page, the true set second by 0.009 but first on rune agreement at 0.957.
+  * Brute force over six rotations and the 512 subsets of the plant's nine F runes, compared against the cleartext it was built from. An interrupter that replaces a plaintext rune costs one letter and one key step, so skipping it or not, compensated by a rotation, leaves every later position aligned: the pair is degenerate and the objective can only rank the alignment. What that means for the book: on a real page an interrupter is the plaintext F written bare (K-COR-76), so a wrong skip set invents a letter and is visible, and the objective separates it; on a page whose interrupters displace a pl…
+  * evidence: `analysis/lane_420_identify.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1875,6 +1885,18 @@ Drifted:
   * method: The statistic of pscreen.coarse - per window the best standardised quadgram score over every phase of the key, then the best mean over the spans - is rewritten as a C loop over flat arrays (analysis/coarse_kernel.c), parallelised with OpenMP and called through ctypes (analysis/cscreen.py). The numpy version spends its time in 528 interpreted table gathers a key; the compiled one is a single tight loop a thread. Agreement is checked key for key on twenty thousand consecutive six-rune keys of page 16 against the numpy screen, on the same mixture table and the same four windows with both spans (…
   * result: Identical ranking, two orders of magnitude cheaper. Correlation 1.000000000 over twenty thousand keys, largest difference 1.5e-5 on scores near -20, top twenty keys the same set in the same order. Speed: 21 127 keys/s in numpy against 179 930 in the kernel on one thread, 8.5 times, and 1 205 876 keys/s with twelve threads - the 594 823 321 keys of one page in about eight minutes against eight hours, and the fifty-two unsolved blocks in some seven hours of wall clock against fifty-five. The sweep is now a thing that can be re-run, and the whole pipeline is re-launched on it as lane 417.
   * artifacts: `analysis/bench_coarse3.py`
+* **EXP-418-PLANT** [pass] Does the whole chain, run over the entire 29^6 space of a block, put a planted six-rune key on top - with the page's own faults in the plant?
+  * method: A synthetic page is built from the first 240 runes of cleartext block 9: key OWJBDC = (3, 7, 11, 17, 23, 5), interrupters at rune 3, 12, 26 and 40, and the body's own soft re-draw on a plaintext doublet (the collision is replaced by a uniform draw and the key turns on) - the mechanism K-COR-79 measured. All 594 823 321 six-rune keys are then screened by the compiled four-window screen with both spans (analysis/cscreen.py), the best four thousand re-ranked over eight windows, and the best fifty decoded with qforward over the whole page; the winner's F runes are searched for interrupters (analy…
+  * result: The key is found. The winner is JBDCOW = (11, 17, 23, 5, 3, 7), the planted stream rotated by one position - an equivalent representation, since the screen lets every window choose its phase - at qforward -11.727 over 187 ciphertext runes, and the decode reads ...WHICHCAUSE THE LOSS OF DIUINITY CONSUMPTIA..., which is the plant's own English. Rate on the same machine: forty million keys in 31.9 seconds, 1.25 million keys a second on fourteen threads, eight minutes for a page's whole space. What the chain does not do is finish the job: the interrupter search returned an empty skip set and the …
+  * artifacts: `analysis/lane_417_page999_shard99.json`
+* **EXP-419-ROTREPAIR** [pass] Why did the repair stage return no interrupters on the full-space plant, and does searching the rotation fix the reading?
+  * method: The screen is phase-free - every window picks its own phase of the key - so the key it reports is the key stream, not the phase the page starts on, and lane 417 handed that key to lane 388's interrupter search at rotation zero. On the plant of EXP-418 (key OWJBDC, interrupters 3, 12, 26, 40) both the planted key and the sweep's winner are decoded at all six rotations and at every subset of the page's nine F runes, scored by the mixture quadgram and compared rune for rune with the cleartext (analysis/lane_420_identify.py, analysis/repair.py).
+  * result: Rotation was the whole fault. At rotation zero the winner decodes to coverage 0.222 with no skips; with the rotation free, the same winner key at rotation three and the planted key at rotation five both give the identical reading - quad -11.1070, skips 12, 26, 40, 0.941 of the page's runes right - and every misaligned candidate sits 2.4 quadgram units lower, at -13.5 to -13.9. The repair now searches rotation and the sweep's stage four calls it, so a page found by lane 417 comes out readable instead of raw.
+  * artifacts: `analysis/repair.py`
+* **EXP-420-IDENTIFY** [pass] Once the rotation is free, can the repair say which F runes of a page were the interrupters?
+  * method: Every rotation and every one of the 512 subsets of the plant's nine F runes is decoded and scored, and each candidate is compared rune for rune with the cleartext the plant was built from - so the answer is read off against the truth rather than inferred from the score (analysis/lane_420_identify.py).
+  * result: Only up to the alignment's equivalence class. The truth, rotation zero with skips 3, 12, 26 and 40, is second on the objective at -11.1163, nine thousandths behind a candidate that differs only by which single rune carries the injected F; four candidates lie within 0.1 of the leader and all four agree with the cleartext on at least 0.9 of its runes. On rune agreement the truth is first at 0.957. So the objective identifies the alignment, and inside one alignment the choice of skip set costs a rune or two and never the reading - which is a property of a plant whose interrupters stand in for pl…
+  * artifacts: `analysis/lane_420_identify.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

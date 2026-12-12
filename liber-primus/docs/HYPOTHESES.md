@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 129 |
+| ПРОВЕРЕНО | 132 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 180 |
-| **всего записей** | **449** |
+| экспериментов всего | 183 |
+| **всего записей** | **455** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -148,6 +148,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-43` | A two-window screen with a free phase per window survives dropped runes as well as inserted ones: at 5 per cent of runes dropped it holds z 12.4, and with four early interrupters on top of 2 per cent… | Three plantings a cell, 60 000 random keys: clean 20.8 against rigid 16.2; four early interrupters 7.8 against 6.2; 2 per cent dropped 15.3 against 13.5; 5 per cent dropped 12.4 against 9.1; interrupters with 2 per cent dropped 7.4 against 5.8. The asymmetry between the two faults is positional: a dropped rune is as l… | `lane_409_deletions.json` |
 | `K-INST-44` | A sweep's output becomes citable through three numbers - dictionary coverage of the whole-block decode, the qforward margin against random keys of the same length, and the best text after an interrup… | Fourteen block records reported, every one at coverage 0.000 with no dictionary words, qforward z 3.32 to 5.56, and no improvement from the interrupter search (the skips found are on pages whose decode reads nothing either way). The threshold is not arbitrary: K-INST-37 plants real six-rune keys and measures whole-pag… | `lane_411_report.json` |
 | `K-INST-47` | The coarse screen now runs at 1.2 million keys a second on twelve threads with the ranking of the numpy version unchanged key for key, so a full 29^6 sweep of one block costs eight minutes instead of… | Same statistic, different language: analysis/coarse_kernel.c is pscreen.coarse as a flat OpenMP loop, bound through ctypes by analysis/cscreen.py. Checked on twenty thousand keys of page 16: correlation 1.000000000, largest score difference 1.5e-5 at scores near -20, top twenty keys identical in order. 21 127 keys/s n… | `bench_coarse3.py` |
+| `K-INST-48` | The deployed chain recovers a planted six-rune key from the whole 29^6 space of a block in eight minutes, naming the key up to a rotation, and then fails to reconstruct the page: the interrupter sear… | Plant: cleartext block 9, 187 ciphertext runes, key OWJBDC, interrupters at 3, 12, 26, 40, and the body's soft re-draw on a doublet. Full sweep of 594 823 321 keys: winner JBDCOW, the same stream rotated, at qforward -11.727, decoding to the plant's English (...THE LOSS OF DIUINITY CONSUMPTIA...). Measured rate 1.25 M… | `lane_417_page999_shard99.json` |
+| `K-INST-49` | A phase-free screen reports the key stream and not the page's phase, so the repair stage has to search the rotation: on the full-space plant rotation zero returned no interrupters and coverage 0.222,… | The screen lets every window choose its own phase (K-INST-33, K-INST-41), which is what makes it survive an interrupter, and that is exactly why the key it reports is only defined up to a rotation. Lane 417 passed that key to lane 388's interrupter search at rotation zero, so the decode was one key step out from the f… | `repair.py` |
+| `K-INST-50` | Inside one alignment the interrupter set is not identifiable: on the plant four (rotation, skip) pairs lie within 0.1 quadgram units and all read the page, the true set second by 0.009 but first on r… | Brute force over six rotations and the 512 subsets of the plant's nine F runes, compared against the cleartext it was built from. An interrupter that replaces a plaintext rune costs one letter and one key step, so skipping it or not, compensated by a rotation, leaves every later position aligned: the pair is degenerat… | `lane_420_identify.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -499,6 +502,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-415-CRIBS` | Does any stretch of book-style English stand anywhere in the unsolved blocks, and does deriving the key from it instead of searching find it? | negative | `` |
 | `EXP-416-SELFCRIBS` | If the book quotes itself, does any sentence of its known plaintext stand inside an unsolved block, and can the key be read straight off it? | negative | `` |
 | `EXP-417-CSCREEN` | Can the coarse screen run fast enough to sweep a page's whole key space in minutes, without changing which keys it ranks highest? | pass | `` |
+| `EXP-418-PLANT` | Does the whole chain, run over the entire 29^6 space of a block, put a planted six-rune key on top - with the page's own faults in the plant? | pass | `` |
+| `EXP-419-ROTREPAIR` | Why did the repair stage return no interrupters on the full-space plant, and does searching the rotation fix the reading? | pass | `` |
+| `EXP-420-IDENTIFY` | Once the rotation is free, can the repair say which F runes of a page were the interrupters? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

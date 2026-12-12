@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 import lane_384_phrase_keys as l384  # noqa: E402
-import lane_388_interrupters as l388  # noqa: E402
+import lane_388_interrupters as l388  # noqa: E402,F401
+import repair as repair_mod  # noqa: E402
 from lane_293_certificate import lexicon  # noqa: E402
 from lane_301_phrase_certificate import phrase_score  # noqa: E402
 
@@ -121,12 +122,12 @@ def main():
     print("page %d: winner key %s  qforward %.3f  coverage %.3f" % (args.page, l384.translit(np.array(key)),
                                                                    float(conf.max()), cov), flush=True)
     state["winner"] = {"key": key, "qforward": float(conf.max()), "text": text, "coverage": cov}
-    rows = l388.search(ct, key, 0, -1, lex, QLOG, max_skip=15)
-    if rows:
-        top = rows[0]
-        print("  with interrupters: skips %s  coverage %.3f  %s"
-              % (top["skips"], top["phrase"]["covered"], top["text"][:100]), flush=True)
-        state["with_skips"] = {"skips": top["skips"], "coverage": top["phrase"]["covered"], "text": top["text"]}
+    repair = repair_mod.best_repair(ct, key, QLOG, max_skip=15)
+    rep_cov = phrase_score(repair["text"], lex)["covered"]
+    print("  repaired: rot %d skips %s  quad %.3f  coverage %.3f  %s"
+          % (repair["rot"], repair["skips"], repair["quad"], rep_cov, repair["text"][:90]), flush=True)
+    state["repaired"] = {"rot": repair["rot"], "skips": repair["skips"], "quad": repair["quad"],
+                         "coverage": rep_cov, "text": repair["text"]}
     state["complete"] = True
     json.dump(state, open(path, "w"))
     return 0
