@@ -1,0 +1,255 @@
+{
+ "config": {
+  "pages": [
+   13,
+   14
+  ],
+  "phase": 6,
+  "sign": -1,
+  "offset": 6
+ },
+ "cipher_runes": 319,
+ "plain_runes": 310,
+ "matches": 101,
+ "of": 310,
+ "runs": [
+  [
+   3,
+   1
+  ],
+  [
+   14,
+   1
+  ],
+  [
+   35,
+   2
+  ],
+  [
+   84,
+   1
+  ],
+  [
+   95,
+   1
+  ],
+  [
+   110,
+   1
+  ],
+  [
+   123,
+   1
+  ],
+  [
+   148,
+   1
+  ],
+  [
+   150,
+   91
+  ],
+  [
+   268,
+   1
+  ]
+ ],
+ "longest": 91,
+ "F_escape_positions": [
+  49,
+  58
+ ],
+ "divergences": [
+  {
+   "i": 0,
+   "cipher": "ᚢᛟᚫᛈᚠ",
+   "rebuilt": "ᚪᛞᚹᛈᛖ",
+   "plain_idx": [
+    24,
+    5,
+    3,
+    24,
+    9
+   ],
+   "match_before": 0,
+   "cipher_at": 1,
+   "rebuilt_at": 24,
+   "plain_at": 24
+  },
+  {
+   "i": 1,
+   "cipher": "ᚢᛟᚫᛈᚠᛖ",
+   "rebuilt": "ᚪᛞᚹᛈᛖᛞ",
+   "plain_idx": [
+    24,
+    5,
+    3,
+    24,
+    9,
+    23
+   ],
+   "match_before": 0,
+   "cipher_at": 22,
+   "rebuilt_at": 23,
+   "plain_at": 5
+  },
+  {
+   "i": 2,
+   "cipher": "ᚢᛟᚫᛈᚠᛖᚱ",
+   "rebuilt": "ᚪᛞᚹᛈᛖᛞᛗ",
+   "plain_idx": [
+    24,
+    5,
+    3,
+    24,
+    9,
+    23,
+    1
+   ],
+   "match_before": 0,
+   "cipher_at": 25,
+   "rebuilt_at": 7,
+   "plain_at": 3
+  },
+  {
+   "i": 4,
+   "cipher": "ᚢᛟᚫᛈᚠᛖᚱᛋᛈ",
+   "rebuilt": "ᚪᛞᚹᛈᛖᛞᛗᚱᛚ",
+   "plain_idx": [
+    24,
+    5,
+    3,
+    24,
+    9,
+    23,
+    1,
+    4,
+    10
+   ],
+   "match_before": 1,
+   "cipher_at": 0,
+   "rebuilt_at": 18,
+   "plain_at": 9
+  },
+  {
+   "i": 5,
+   "cipher": "ᛟᚫᛈᚠᛖᚱᛋᛈᛈ",
+   "rebuilt": "ᛞᚹᛈᛖᛞᛗᚱᛚᚫ",
+   "plain_idx": [
+    5,
+    3,
+    24,
+    9,
+    23,
+    1,
+    4,
+    10,
+    21
+   ],
+   "match_before": 1,
+   "cipher_at": 18,
+   "rebuilt_at": 23,
+   "plain_at": 23
+  },
+  {
+   "i": 6,
+   "cipher": "ᚫᛈᚠᛖᚱᛋᛈᛈᚦ",
+   "rebuilt": "ᚹᛈᛖᛞᛗᚱᛚᚫᚪ",
+   "plain_idx": [
+    3,
+    24,
+    9,
+    23,
+    1,
+    4,
+    10,
+    21,
+    24
+   ],
+   "match_before": 1,
+   "cipher_at": 4,
+   "rebuilt_at": 19,
+   "plain_at": 1
+  },
+  {
+   "i": 7,
+   "cipher": "ᛈᚠᛖᚱᛋᛈᛈᚦᛗ",
+   "rebuilt": "ᛈᛖᛞᛗᚱᛚᚫᚪᛝ",
+   "plain_idx": [
+    24,
+    9,
+    23,
+    1,
+    4,
+    10,
+    21,
+    24,
+    20
+   ],
+   "match_before": 1,
+   "cipher_at": 15,
+   "rebuilt_at": 4,
+   "plain_at": 4
+  },
+  {
+   "i": 8,
+   "cipher": "ᚠᛖᚱᛋᛈᛈᚦᛗᚾ",
+   "rebuilt": "ᛖᛞᛗᚱᛚᚫᚪᛝᚻ",
+   "plain_idx": [
+    9,
+    23,
+    1,
+    4,
+    10,
+    21,
+    24,
+    20,
+    18
+   ],
+   "match_before": 0,
+   "cipher_at": 13,
+   "rebuilt_at": 20,
+   "plain_at": 10
+  },
+  {
+   "i": 9,
+   "cipher": "ᛖᚱᛋᛈᛈᚦᛗᚾᚪ",
+   "rebuilt": "ᛞᛗᚱᛚᚫᚪᛝᚻᛋ",
+   "plain_idx": [
+    23,
+    1,
+    4,
+    10,
+    21,
+    24,
+    20,
+    18,
+    15
+   ],
+   "match_before": 0,
+   "cipher_at": 13,
+   "rebuilt_at": 25,
+   "plain_at": 21
+  },
+  {
+   "i": 10,
+   "cipher": "ᚱᛋᛈᛈᚦᛗᚾᚪᚱ",
+   "rebuilt": "ᛗᚱᛚᚫᚪᛝᚻᛋᚱ",
+   "plain_idx": [
+    1,
+    4,
+    10,
+    21,
+    24,
+    20,
+    18,
+    15,
+    15
+   ],
+   "match_before": 0,
+   "cipher_at": 2,
+   "rebuilt_at": 24,
+   "plain_at": 24
+  }
+ ]
+}
