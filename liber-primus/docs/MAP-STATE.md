@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **266** — bounded 70, established 126, open 23, superseded 43, unverified 4
+claims: **267** — bounded 70, established 127, open 23, superseded 43, unverified 4
 
-experiments: **177**
+experiments: **178**
 
 ## Frontier
 
@@ -717,6 +717,9 @@ Drifted:
 * **K-EX-34** [established]: A key made by joining two or three of the book's own thematic words is excluded: 70 362 such keys score at best -40.15 over the fifty-six unsolved blocks where the same runes permuted reach -38.07.
   * Forty-one thematic words, every ordered pair and triple of joined length 8 to 40 runes, both signs, pscreen's two-window screen on the book-register mixture, all fifty-six unsolved blocks. Real: max -40.15 (PILGRIMAGEJOURNEYLIBERPRIMUS on page 32), median -42.46. Matched null - each key's runes permuted, same lengths and count, same blocks: max -38.07, median -41.09. The null is the better of the two, so the phrase structure contributes nothing and the family is out. The two keys the book does state are one word (DIVINITY) and a phrase of the page's own title (FIRFUMFERENFE), and neither form…
   * evidence: `analysis/lane_410_wordpairs.json`*, `analysis/lane_410_wordpairs_null.json`*
+* **K-EX-35** [established]: No stretch of the book's stock English stands anywhere in the unsolved blocks: thirty cribs slid along all fifty-six of them leave tails no dictionary can read (coverage 0.000 to 0.154), while the same machinery recovers 03.jpg's key exactly as a control.
+  * The crib drag derives the key instead of searching it - c = p - k fixes the stream at the crib's positions, and its period is read off that stream's own repeats - so it reaches any period up to the crib's length, which no exhaustive sweep can. Control: WELCOMEWELCOMEPILGRIMTOTHEGREAT on block 2 gives DIUINITY with periods 8, 16, 24 and the page's plaintext; honours the interrupter rule, since a crib rune F must sit on a bare F and must not advance the key. Attack: thirty cribs, all offsets, best twenty candidates a page re-decoded with the resync beam, tail scored alone - every block fails, w…
+  * evidence: `analysis/lane_415_cribdrag.json`
 
 ### 5. Instruments and their limits
 
@@ -1851,6 +1854,10 @@ Drifted:
   * method: Score every twenty-five-rune window of the block with its best phase, then compare five ways of combining them - first two windows, mean of all, maximum, second best, median - and three ways of choosing a span: runes 0-50 alone, the best of spans 0-50 / 50-100 / 100-150, and the best of six overlapping spans. Plants: a six-rune key in book English, with a second key taking over at runes 25, 40, 60 and 90, against 60 000 random keys, three plantings a cell (analysis/lane_413_orderstats.py, lane_414_spans.py).
   * result: Choosing the span is what helps, not the statistic. On a clean page the mean over all windows reads z 32.5 and the median 33.9 where the first two windows read 7.7 - but the best of three disjoint spans reaches 22.7 at half the windows, and it is the only variant that recovers a straddled block: break at 90 gives 17.9 against 13.1 for the fixed prefix, while the maximum over windows and the second-best window both do worse because their nulls rise with the number of windows they may pick from. A boundary at rune 25 still defeats everything (4.1), and that is not a screen's fault: only twenty-…
   * artifacts: `analysis/lane_414_spans.py`
+* **EXP-415-CRIBS** [negative] Does any stretch of book-style English stand anywhere in the unsolved blocks, and does deriving the key from it instead of searching find it?
+  * method: With c = p - k a crib fixes the key stream at its positions, so no key space is needed and any period up to the crib's length is in reach - including the eight and thirteen runes the solved pages use. Thirty cribs (the book's stock openings, its documented first runes, and the thematic lines) are slid along each of the fifty-six unsolved blocks; the interrupter rule is honoured in the derivation, in that a crib rune F must sit on a bare F in the ciphertext and must not advance the key; the period is read off the derived stream's own repeats; the best twenty candidates a page are re-decoded wi…
+  * result: The instrument works and the cribs are not there. Control on 03.jpg: the crib WELCOMEWELCOMEPILGRIMTOTHEGREAT yields the stream DIUINITYDIUINITYDIUINITYDIUIN, periods 8, 16 and 24, and the key DIUINITY - recovered, not searched - which decodes the page to WELCOME, PILGRIM TO THE GREAT JOURNEY TOWARD.... On the fifty-six unsolved blocks every best candidate leaves a tail that a dictionary cannot read: tail coverage 0.000 to 0.154, no phrase longer than a chance pair, and the periods found are the length of the crib itself, the signature of a coincidence rather than a key. So none of the book's…
+  * artifacts: `analysis/lane_415_cribdrag.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

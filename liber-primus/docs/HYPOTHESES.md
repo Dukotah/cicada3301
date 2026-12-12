@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 126 |
+| ПРОВЕРЕНО | 127 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 177 |
-| **всего записей** | **443** |
+| экспериментов всего | 178 |
+| **всего записей** | **445** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -110,6 +110,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-32` | The book's own phrases are excluded as repeating keys under a resynchronising decoder as well as a rigid one: with interrupters free at every transcribed F rune, no unsolved block beats the permuted-… | Stage one keeps the best 300 keys per block of the 112 566-substring family, both signs; stage two decodes each with a six-wide beam that may spend or not spend a key step at any F rune, by cumulative quadgram. Real scores by block: 2 -10.62, 14 -12.47, 3 -12.96, 13 -13.22, 65 -13.76, and the rest lower; the rune-perm… | `lane_392_resync.py` |
 | `K-EX-33` | The key is not a phrase from the external corpora the puzzle's own literary allusions point at: rune poem, Mabinogion, Self-Reliance, thematic and expanded word lists, the King James Bible, at length… | 101 133 deduplicated substrings, both signs, eighty-rune prefixes, sixty blocks: best unsolved z 9.26 against a permuted-key null of 10.30, medians 7.04 against 7.17. The known pages fall out at z 18.2, 15.6, 15.2 and 15.1 with DIUINITY and FIRFUMFERENFE - present in the pool only because Kris Yotam's transcription is… | `lane_397_corpora_keys.json` |
 | `K-EX-34` | A key made by joining two or three of the book's own thematic words is excluded: 70 362 such keys score at best -40.15 over the fifty-six unsolved blocks where the same runes permuted reach -38.07. | Forty-one thematic words, every ordered pair and triple of joined length 8 to 40 runes, both signs, pscreen's two-window screen on the book-register mixture, all fifty-six unsolved blocks. Real: max -40.15 (PILGRIMAGEJOURNEYLIBERPRIMUS on page 32), median -42.46. Matched null - each key's runes permuted, same lengths… | `lane_410_wordpairs.json` |
+| `K-EX-35` | No stretch of the book's stock English stands anywhere in the unsolved blocks: thirty cribs slid along all fifty-six of them leave tails no dictionary can read (coverage 0.000 to 0.154), while the sa… | The crib drag derives the key instead of searching it - c = p - k fixes the stream at the crib's positions, and its period is read off that stream's own repeats - so it reaches any period up to the crib's length, which no exhaustive sweep can. Control: WELCOMEWELCOMEPILGRIMTOTHEGREAT on block 2 gives DIUINITY with per… | `lane_415_cribdrag.json` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-11` | The page masters refute canon_256.bin at all three contested cells: at offsets 45, 50 and 246 the glyph is a bare vertical bar with no foot (so not capital L) and no dot (so not lowercase i), while t… | Read by eye from the masters at 400 dpi, which is the only way this could be settled because the campaign's classifier had already found that capital I and lowercase l are drawn identically (8 px wide, 67-68 px tall). The discriminator that does work is the foot: row 3 prints both '3l' (bare) and '2L' (footed) in one… | `lane_239.json` |
@@ -493,6 +494,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-411-REPORT` | Can a sweep's winner be turned into a comparable verdict, and what are the rigid sweep's winners worth? | pass | `` |
 | `EXP-412-STRADDLE` | What does a real page boundary inside the screened window cost, and does a max-over-windows screen recover it? | pass | `` |
 | `EXP-414-SPANS` | Can the straddle be beaten without knowing where the page boundary is, by screening several spans of the block and taking the best? | pass | `` |
+| `EXP-415-CRIBS` | Does any stretch of book-style English stand anywhere in the unsolved blocks, and does deriving the key from it instead of searching find it? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
