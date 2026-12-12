@@ -20,8 +20,29 @@ def php_state():
     return len(d["chunks_done"]), d["seeds_decoded"], best
 
 
+def php_confirm_text():
+    p = os.path.join(HERE, "T1-orderfree", "php_confirm_php_scale_s-1.json")
+    if not os.path.exists(p):
+        return "stage 3 (L=480) not yet run."
+    d = json.load(open(p))
+    s = "%d screen-passers; %d at L=240 >= 1.35, re-decoded at L=480: " % (d["n_screen_passers"], d["n_ge_1_35"])
+    s += ", ".join("seed %d -> %.3f" % (r["seed"], r["ioc480"]) for r in d["rows"]) or "none"
+    return s + "; %d flags." % d["flags"]
+
+
+def texts_state():
+    p = os.path.join(HERE, "T1-orderfree", "texts_confirm.json")
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p))
+
+
 def rows():
     nch, nseeds, best = php_state()
+    tx = texts_state()
+    ntexts = 99      # LP1_PLAIN, LP_ALL_CIPHER + data/keys(+armada18/19) + kjv.txt, as run_texts.text_list()
+    bc = json.load(open(os.path.join(HERE, "T1-orderfree", "bash_confirm.json")))
+    bcells = bc["cells"]
     T1 = R + "T1-orderfree/"
     common_t1 = {
         "positive_control": "passed",
@@ -62,13 +83,13 @@ def rows():
              threshold="PREREG.md: stage 1 top 40 per family at L=120; stage 2 re-decode at L=480; flag at IoC*29 >= 1.30.",
              control_detail="aim.json (all 12 registers, ordered and transposed, IoC 1.66-2.47) and the interrupter plants (8/8).",
              null="Identical sweep on 17 uniform random keystreams (sweep_null.json): stage-1 family maxima 1.478-1.612; stage-2 best 1.144.",
-             result="Negative. Numeric keyskip1: 51,850,000 decodes, stage-1 max 1.596, stage-2 best 1.111. Numeric + F-interrupters: 51,850,000, stage-1 1.791, stage-2 1.210. Keywords: 77,836 / 1.478 / 1.104; + interrupters 1.552 / 1.160. 0 flags. Numeric keyskip2 partial (8 of 17 streams, 24.4 M decodes, stage-1 max 1.564, no stage 2).",
-             coverage="17 numeric streams (primes, phi(p), phi(n), naturals, Fibonacci, Lucas, prime gaps, squares, triangular, prime-indexed primes, GP prime cycle, p//2, reversed-digit phi(p), digits of pi, e, sqrt2, phi) mod 29 x offsets 0-24,999; 72 Cicada keywords x every phase; 61 starts (page, section and paragraph starts with >= 480 runes left) x both signs; keyskip1, keyskip1 + F-interrupters.",
-             not_covered=["the R48 alternative filter constructions V-DELETE and V-SILENT (all T1 decoders assume output-side key-skip)", "keyskip2 for 9 of 17 streams and for keywords (run stopped by the memory reaper)", "keyskip2 + interrupters", "line starts and arbitrary starts", "offsets above 24,999", "key value maps other than v mod 29 (e.g. multipliers)", ">= 3 consecutive rejections"],
-             three_conditionals=dict(key_space="17 numeric streams x 25,000 offsets; 72 keywords x all phases; 61 starts x 2 signs", transition_model="key-skip with self-consistent skips (<= 2 consecutive), beam 8; with and without F-interrupters", adjudicator_register="IoC*29 of the decode: register-free, order-free, alphabet-relabelling-free"),
-             evidence=[T1 + "PREREG.md", T1 + "run_sweep.py", T1 + "confirm.py", T1 + "sweep_null.json", T1 + "sweep_numeric.json", T1 + "sweep_words.json", T1 + "sweep_numeric_a1i1.json", T1 + "sweep_words_a1i1.json", T1 + "sweep_numeric_a2i0.json", T1 + "confirm_null.json", T1 + "confirm_numeric.json", T1 + "confirm_words.json", T1 + "confirm_numeric_a1i1.json", T1 + "confirm_words_a1i1.json", T1 + "RESULTS.md"],
-             reproduce="cd liber-primus/analysis/round49/T1-orderfree; python run_sweep.py null && python run_sweep.py numeric && python run_sweep.py words && python run_sweep.py numeric 1 1 && python run_sweep.py words 1 1 && python confirm.py sweep_null.json (etc.)",
-             reopens_if="A stage-2 decode at L=480 reaches IoC*29 >= 1.30; a keyskip2 or line-start run is completed; a numeric family outside the 17 is proposed.",
+             result="Negative. Numeric keyskip1: 51,850,000 decodes, stage-1 max 1.596, stage-2 best 1.111. Numeric + F-interrupters: 51,850,000, stage-1 1.791, stage-2 1.210. Numeric keyskip2: 51,850,000, 1.621 / 1.108; keyskip2 + interrupters: 51,850,000, 1.917 / 1.237 (its own random-key null, keyskip2 + interrupters: stage-1 1.791, stage-2 1.230). Keywords: 77,836 / 1.478 / 1.104; + interrupters 1.552 / 1.160; keyskip2 1.422 / 1.103; keyskip2 + interrupters 1.629 / 1.180. 0 flags in every cell.",
+             coverage="17 numeric streams (primes, phi(p), phi(n), naturals, Fibonacci, Lucas, prime gaps, squares, triangular, prime-indexed primes, GP prime cycle, p//2, reversed-digit phi(p), digits of pi, e, sqrt2, phi) mod 29 x offsets 0-24,999; 72 Cicada keywords x every phase; 61 starts (page, section and paragraph starts with >= 480 runes left) x both signs; {keyskip1, keyskip2} x {plain, F-interrupters}.",
+             not_covered=["the R48 alternative filter constructions V-DELETE and V-SILENT (all T1 decoders assume output-side key-skip)", "line starts and arbitrary starts", "offsets above 24,999", "key value maps other than v mod 29 (e.g. multipliers)", ">= 3 consecutive rejections"],
+             three_conditionals=dict(key_space="17 numeric streams x 25,000 offsets; 72 keywords x all phases; 61 starts x 2 signs", transition_model="key-skip (advance 1 or 2 per rejection) with self-consistent skips (<= 2 consecutive), beam 8; with and without F-interrupters", adjudicator_register="IoC*29 of the decode: register-free, order-free, alphabet-relabelling-free"),
+             evidence=[T1 + "PREREG.md", T1 + "run_sweep.py", T1 + "confirm.py", T1 + "sweep_null.json", T1 + "sweep_numeric.json", T1 + "sweep_words.json", T1 + "sweep_numeric_a1i1.json", T1 + "sweep_words_a1i1.json", T1 + "sweep_numeric_a2i0.json", T1 + "sweep_numeric_a2i1.json", T1 + "sweep_words_a2i0.json", T1 + "sweep_words_a2i1.json", T1 + "sweep_null_a2i1.json", T1 + "confirm_null.json", T1 + "confirm_numeric.json", T1 + "confirm_words.json", T1 + "confirm_numeric_a1i1.json", T1 + "confirm_words_a1i1.json", T1 + "confirm_numeric_a1i1+numeric_a2i0+numeric_a2i1.json", T1 + "confirm_words_a1i1+words_a2i0+words_a2i1.json", T1 + "confirm_null_a2i1.json", T1 + "RESULTS.md"],
+             reproduce="cd liber-primus/analysis/round49/T1-orderfree; bash pipeline.sh (after python run_sweep.py null|numeric|words)",
+             reopens_if="A stage-2 decode at L=480 reaches IoC*29 >= 1.30; a line-start run is completed; a numeric family outside the 17 is proposed.",
              **common_t1),
         dict(id="R49-T1-HASHPHRASE", round="49/T1-orderfree", lane="round49/T1-orderfree", date=DATE, status="negative",
              threshold_fixed_in_advance=False,
@@ -92,13 +113,44 @@ def rows():
              positive_control="passed",
              control_detail="php_selftest.json: generator identical to round32 php_mt.ks (5 seeds x 4 cells x 700 draws). Fast path: 12/12 transposed plants (one per register) pass the screen (min 1.40, EN_NOVOWEL) and score 1.51-2.37 at L=240.",
              null="Every seed is its own wrong-key draw: screen pass rate 1.4e-5, wrong-key max at L=240 1.245 over 2^20 seeds.",
-             result=("Sign -1: %d of 256 chunks of 2^24 seeds (%d seeds) decoded; best screen-passer at L=240 %.3f; 0 flags." % (nch, nseeds, best)),
-             coverage="PHP legacy twist, mt_rand(0,28) scale reduction, seeds [0, 2^32) in chunk order, sign -1 (sign +1 not yet run), keyskip1 with up to 4 consecutive rejections.",
+             result=("Sign -1: %d of 256 chunks of 2^24 seeds (%d seeds) decoded; best screen-passer at L=240 %.3f; %s" % (nch, nseeds, best, php_confirm_text())),
+             coverage="PHP legacy twist, mt_rand(0,28) scale reduction, seeds [0, 2^32), sign -1 (sign +1 not run), keyskip1 with up to 4 consecutive rejections.",
              not_covered=["V-DELETE / V-SILENT constructions", "sign +1", "canonical twist", "mt_rand() % 29", "offsets other than 0", "keyskip2"],
              three_conditionals=dict(key_space="PHP legacy-twist mt_rand(0,28), 32-bit seeds, offset 0, sign -1", transition_model="key-skip, self-consistent skips (<= 4 consecutive), beam 4, exit at 60 runes below IoC 1.10", adjudicator_register="IoC*29 (register-free, order-free)"),
-             evidence=[T1 + "php_of.py", T1 + "php_selftest.json", T1 + "php_php_scale_s-1.json", T1 + "PREREG.md"],
-             reproduce="cd liber-primus/analysis/round49/T1-orderfree; python php_of.py selftest && python php_of.py sweep php scale -1",
+             evidence=[T1 + "php_of.py", T1 + "php_selftest.json", T1 + "php_php_scale_s-1.json", T1 + "php_confirm.py", T1 + "php_confirm_php_scale_s-1.json", T1 + "PREREG.md"],
+             reproduce="cd liber-primus/analysis/round49/T1-orderfree; python php_of.py selftest && python php_of.py sweep php scale -1 && python php_confirm.py php_php_scale_s-1.json",
              reopens_if="A screen-passer reaches IoC*29 >= 1.30 at L=480; sign +1 or another cell is run."),
+        dict(id="R49-T1-BASH-ORDERFREE", round="49/T1-orderfree", lane="round49/T1-orderfree", date="2026-12-12",
+             status="negative",
+             hypothesis="LP2 is enciphered with the bash 4.2 $RANDOM stream (Park-Miller, repeat-suppressed, %29) from an auto-seed in the 2012-01-01..2014-06-01 orbit, LP2 offset 0, into any natural-language plaintext (order- and alphabet-free), under keyskip1 or keyskip2, either sign.",
+             threshold="PREREG.md: every seed decoded at L=120 (no head screen); top 200 per cell re-decoded at L=480; flag at IoC*29 >= 1.30.",
+             control_detail="bash_selftest.json: generator byte-identical to round19/G1 gen_bash (4 seeds x 2 ABIs x 200 draws); 12/12 transposed plants (EN_MODERN, LATIN, GREEK, EN_NOVOWEL; both ABIs, both signs, keyskip1/2) recovered through the sweep path.",
+             null="bash_confirm.json: 200 uniform random keystreams per cell at L=480 under the same relation: max %.3f-%.3f." % (min(c["null_stage2_max"] for c in bcells), max(c["null_stage2_max"] for c in bcells)),
+             result="Negative. %d cells x 77,594,624 seeds = %s decodes; stage-1 cell maxima %.3f-%.3f; stage-2 best %.3f-%.3f (bar 1.30); %d flags. The stage-2 bests sit 0.02-0.05 above the unselected random null, as expected for keys selected on their first 120 runes." % (
+                 len(bcells), format(sum(c["seeds_decoded"] for c in bcells), ","), min(c["stage1_max"] for c in bcells), max(c["stage1_max"] for c in bcells),
+                 min(c["stage2_best"] for c in bcells), max(c["stage2_best"] for c in bcells), bc["total_flags"]),
+             coverage="bash 4.2 $RANDOM, LP64 and ILP32, seeds (tv_sec prefix << 20) | 20 bits for 74 tv_sec prefixes (2012-01-01..2014-06-01), sign -1 and +1, keyskip1 and keyskip2, LP2 offset 0. Extends R35/R36/R37 (sign -1 only, ordered-English screen) to both signs and to transposed/re-lettered plaintext.",
+             not_covered=["V-DELETE / V-SILENT constructions", "offsets other than 0", "seeds outside the 2012-2014 orbit", "bash 3.2 / other shells", "F-interrupters for this family", ">= 3 consecutive rejections"],
+             three_conditionals=dict(key_space="bash 4.2 $RANDOM, 2 ABIs x 77.6 M orbit seeds x 2 signs, offset 0", transition_model="key-skip advance 1 or 2, self-consistent skips (<= 2 consecutive), beam 8", adjudicator_register="IoC*29 (register-free, order-free)"),
+             evidence=[T1 + "bash_of.py", T1 + "bash_selftest.json", T1 + "bash_confirm.py", T1 + "bash_confirm.json"] + [T1 + c["cell"] for c in bcells],
+             reproduce="cd liber-primus/analysis/round49/T1-orderfree; python bash_of.py selftest && for abi in LP64 ILP32; do for s in -1 1; do for a in 1 2; do python bash_of.py sweep $abi $s $a; done; done; done && python bash_confirm.py",
+             reopens_if="A seed reaches IoC*29 >= 1.30 at L=480; an orbit, offset or construction outside the sweep is proposed.",
+             **common_t1),
+        dict(id="R49-T1-TEXTS-EVERYOFFSET", round="49/T1-orderfree", lane="round49/T1-orderfree", date="2026-12-12",
+             status=("negative" if tx and tx["texts"] == ntexts else "partially-run"),
+             hypothesis="LP2's key is a running key taken from a library text (data/keys incl. armada18/19, the KJV, LP1's solved English, the Liber Primus ciphertext itself) at ANY offset, started at the LP2 start or any section start, either sign, decrypting into any natural-language plaintext (order- and alphabet-free).",
+             threshold="PREREG.md: top 40 per text at L=120 re-decoded at L=480 from the same start and offset; flag at IoC*29 >= 1.30.",
+             control_detail="aim.json instrument plants; plus a built-in positive control: the Liber Primus ciphertext used as a key contains LP2 itself, and at that alignment (offset = start + 180) the sweep returns IoC*29 = 29.0 (decode collapses to one rune). That band (+-16) is masked and the family re-screened so its other alignments are adjudicated.",
+             null="Uniform-random-key stage-2 best of the T1a null: 1.144 (confirm_null.json).",
+             result=(("%s of %d texts; %s decodes; stage-1 max %.3f; stage-2 best %.3f (bar 1.30); %d flags. Self-match control: IoC 29.0 at the LP2-on-itself alignment." % (
+                 tx["texts"], ntexts, format(tx["decodes"], ","), tx["stage1_max"], tx["stage2_best"], tx["total_flags"])) if tx else "not yet confirmed"),
+             coverage="Every offset of every text (up to len - 480), keys as GP rune indices via the validated English mapping (campaign18_skip eng_to_idx), starts = LP2 start + 7 section starts, both signs, keyskip1. The standing keytext lanes covered 4 offsets per text (R26-B) and English only.",
+             not_covered=["V-DELETE / V-SILENT constructions", "keyskip2 and F-interrupters for this family", "page and paragraph starts", "texts outside the library", "non-English key-text transliterations", "key texts read backwards or with a stride"],
+             three_conditionals=dict(key_space="99 texts x every offset x 8 starts x 2 signs", transition_model="key-skip, self-consistent skips (<= 2 consecutive), beam 8", adjudicator_register="IoC*29 (register-free, order-free)"),
+             evidence=[T1 + "run_texts.py", T1 + "sweep_texts.json", T1 + "texts_confirm.py", T1 + "texts_confirm.json"],
+             reproduce="cd liber-primus/analysis/round49/T1-orderfree; python run_texts.py && python texts_confirm.py",
+             reopens_if="A text offset reaches IoC*29 >= 1.30 at L=480; a text outside the library or a non-English transliteration is proposed.",
+             **common_t1),
         dict(id="R49-W1-LENORDER-REGISTERS", round="49/W1-lenorder", lane="round49/W1-lenorder", date=DATE, status="measured",
              threshold_fixed_in_advance=False,
              hypothesis="Some panel language's prose carries as little adjacent word-length order as LP2's printed spacing (R45-W1 calibrated its order test on English only).",

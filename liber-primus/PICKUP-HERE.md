@@ -1,6 +1,6 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-12-11** (Round 49 filed 2026-12-11; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+_Refreshed **2026-12-12** (Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
 
 > ## Round 49 (2026-12-11) — STOP NAMING THE GENERATOR. Read `analysis/round49/SYNTHESIS.md`.
 >
@@ -11,10 +11,14 @@ _Refreshed **2026-12-11** (Round 49 filed 2026-12-11; C5b crossed 2026-12-07; th
 > - **Order-free recognizer (T1).** IoC of a self-consistent skip decode sees transposed, atbash'd/shifted and any-language
 >   plaintext; the standing 24-rune screen and L=120 panel do not see transposed plaintext. Numeric streams (incl. φ(p)) at
 >   every offset to 25,000 from 61 starts, keywords, 14,096 hashed phrases, ± F-interrupters: 0 flags (~142 M decodes).
-> - **PHP mt_rand full 2^32 (T1e)** was running at filing; its JSON (`analysis/round49/T1-orderfree/php_php_scale_s-1.json`)
->   is resumable — `python php_of.py sweep php scale -1` continues from the last chunk; then run sign +1.
-> - **Queued, not run (memory limit): `bash analysis/round49/T1-orderfree/pipeline.sh`** — bash 4.2 orbit and every library
->   text at every offset under the order-free recognizer, keyskip2 variants. Code + selftests committed.
+> - **PHP mt_rand full 2^32 (T1e), sign −1: negative** (2026-12-12). 4,294,967,296 seeds; 74,448 screen-passers; one
+>   reached 1.351 at L=240 and fell to 1.049 at L=480; 0 flags. Sign +1, canonical twist and `% 29` remain.
+> - **bash 4.2 orbit under the order-free recognizer: negative** — 2 ABIs × 2 signs × keyskip1/2 × 77.6 M seeds, stage-2
+>   best 1.103-1.124 vs bar 1.30 (`bash_confirm.json`). **Keyskip2 (± interrupters) for numeric streams and keywords:
+>   negative** (stage-2 best 1.237 vs its own null 1.230).
+> - **Every library text as a running key at every offset (T1c)**: running at filing (`sweep_texts.json`, resumable via
+>   `python run_texts.py`, then `python texts_confirm.py`). Built-in control: LP's own ciphertext as key finds LP2 at
+>   IoC 29.0 (masked).
 > - **Spaces (W1/W2):** LP2's word lengths carry less order than prose in any of 10 languages and are not copied from any of
 >   106 library texts.
 > - **Binding conditional:** all T1 decoders assume output-side key-skip; V-DELETE / V-SILENT (R48/M1) are not represented.

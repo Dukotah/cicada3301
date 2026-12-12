@@ -34,11 +34,21 @@ Stage 2 re-decodes each family's top 40 at L=480; **flag at IoC·29 ≥ 1.30** (
 | null | 17 uniform random keystreams × 25,000 offsets | 51,850,000 | 1.478-1.612 per family | 1.144 | — |
 | T1a numeric, keyskip1 | 17 streams (primes, **φ(p) = AN END's family**, φ(n), naturals, Fibonacci, Lucas, prime gaps, squares, triangular, prime-indexed primes, GP prime cycle, p//2, reversed φ(p), digits of π, e, √2, φ) × offsets 0-24,999 | 51,850,000 | 1.596 | 1.111 | 0 |
 | T1a numeric, + F-interrupters | same | 51,850,000 | 1.791 | 1.210 | 0 |
-| T1a numeric, keyskip2 | 8 of 17 streams (the run was stopped by the memory reaper; see §4) | 24,400,000 | 1.564 | not run | — |
+| T1a numeric, keyskip2 | same | 51,850,000 | 1.621 | 1.108 | 0 |
+| T1a numeric, keyskip2 + F-interrupters | same | 51,850,000 | 1.917 | 1.237 | 0 |
+| null, keyskip2 + F-interrupters | 17 uniform random keystreams | 51,850,000 | 1.791 | 1.230 | — |
 | T1a keywords | 72 Cicada keywords as periodic keys, every phase | 77,836 | 1.478 | 1.104 | 0 |
 | T1a keywords, + F-interrupters | same | 77,836 | 1.552 | 1.160 | 0 |
+| T1a keywords, keyskip2 / + F-interrupters | same | 77,836 each | 1.422 / 1.629 | 1.103 / 1.180 | 0 |
+| T1b bash 4.2 $RANDOM orbit | 77,594,624 seeds × {LP64, ILP32} × {sign −1, +1} × {keyskip1, keyskip2}, offset 0, every seed decoded (no head screen); top 200 per cell to L=480 (`bash_confirm.py`) | 620,756,992 | 1.612-1.771 per cell | 1.103-1.124 (matched random null 1.066-1.092) | 0 |
+| T1c running-key texts | every text in data/keys (+armada18/19), the KJV, LP1 solved English, the LP ciphertext; **every offset**; LP2 start + 7 section starts; both signs; top 40 per text to L=480 (`texts_confirm.py`) | see `texts_confirm.json` (running at filing) | see json | see json | 0 so far |
 | T1d hash phrases | 14,096 phrase forms (every 1-6-word span of the solved English, the 4,092-line R29 key list, the AN END SHA-512) × {md5, sha1, sha256, sha512} × {chain, ctr} × {mod, scale, nibble}, offset 0 | 37,890,048 | 1.482-1.621 per cell | 1.128 | 0 |
-| T1e PHP mt_rand (legacy twist, mt_rand(0,28)), sign −1 | **full 2^32 seeds**, offset 0 | in progress (see `php_php_scale_s-1.json`) | screen ≥ 1.40 → L=240 | best L=240 so far below 1.30 | 0 so far |
+| T1e PHP mt_rand (legacy twist, mt_rand(0,28)), sign −1 | **full 2^32 seeds**, offset 0 | 4,294,967,296 | screen ≥ 1.40: 74,448 passers; best L=240 1.351 | the one ≥ 1.35 (seed 3351478369) → 1.049 at L=480 (`php_confirm.py`) | 0 |
+
+- **T1c built-in control.** The "LP ciphertext" key contains LP2 itself; at offset = start + 180 the decode collapses to
+  one rune and the sweep reports IoC·29 = 29.0 (24 stage-2 "flags", all on that alignment). `texts_confirm.py` masks
+  ±16 around it and re-screens that family so its other alignments (LP2 against itself shifted, LP1 cipher as key) are
+  adjudicated. Not a signal; it shows the recognizer finds a key that is present.
 
 - The stage-2 null (1.144) sits above every real family's stage-2 best: nothing real stands out.
 - The T1d stage 2 first ran with start 12,880 included (page 54 has only 76 runes left there, so it is not a 480-rune
@@ -54,11 +64,9 @@ hashed-phrase set is ~5× larger than B-04/R40-B3; and PHP mt_rand goes from ~1 
 
 ## 4. Not run / not covered
 
-- **Stopped by the session's memory reaper (2026-12-11), not restarted on the session's own initiative:** numeric
-  keyskip2 (9 of 17 streams unrun), numeric keyskip2 + interrupters, keywords keyskip2 (both), the interrupter-variant
-  null, the **bash 4.2 orbit under this recognizer** (code and selftest ready: `bash_of.py`, `bash_selftest.json`),
-  and **every library text as a running key at every offset** (`run_texts.py`, ready). Re-run with
-  `bash pipeline.sh` (needs ~6 h on 12 cores and ~1.5 GB free RAM).
-- PHP: the canonical twist, the `mod` reduction, sign +1 (until run), offsets ≠ 0.
+- **Correction (2026-12-12).** The first filing said the memory reaper had stopped `pipeline.sh`. It had not: the chain
+  kept running and completed the keyskip2 variants, the interrupter-variant null, the bash orbit and (at this filing)
+  is still running the texts lane. All of those are now in the table above.
+- PHP: the canonical twist, the `mod` reduction, sign +1, offsets ≠ 0.
 - Keys whose plaintext is not a natural language (IoC ≈ 1), e.g. a second encryption layer with a long key.
 - Starts other than page/section/paragraph starts (line starts, arbitrary positions) for the numeric families.
