@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **218** — bounded 62, established 91, open 23, superseded 38, unverified 4
+claims: **220** — bounded 62, established 92, open 24, superseded 38, unverified 4
 
-experiments: **129**
+experiments: **130**
 
 ## Frontier
 
@@ -266,6 +266,8 @@ Drifted:
   * Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restart sweep of that EM rather than of coordinate ascent; exhaustive search over keys of length 4 to 6, where 29^6 = 594 million decodes is out of reach but 29^4 = 707 281 is not; and a crib - a phrase known to be on a page - which converts the problem into a phase alignment and makes…
 * **K-OPEN-20**: A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses its power when pages are pooled, so the route waits on a phase-free screen, not on more compute.
   * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
+* **K-OPEN-21**: No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and nothing has looked for it. If the unsolved pages are numbers, every search here is blind by construction.
+  * EXP-346-NONPROSE measures the blindness (rank 1 144-2 001 of 2 001 on primes, totients, hex) and K-UNK-03 records that the register is unknown. The cheap instrument that would cover it: score a candidate on the best of several register models instead of the English bigram model alone - English prose, rune-numeral digits, and a restricted-alphabet model whose score rewards a decode that uses few runes - and keep the same adjacency certificate for the prose branch. Not yet built, and not covered by any lane in flight.
 * **K-UNK-01**: Whether an external pad exists at all
   * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
 * **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
@@ -928,6 +930,9 @@ Drifted:
 * **K-INST-20** [established]: Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and merge afterwards; the loss is silent by construction, because every process believes it owns the file.
   * Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>.json) and the rule is recorded as an instrument fact rather than a note, because the failure mode is invisible in the logs - each shard's own state is correct in memory, and the file simply ends up holding whichever wrote last.
   * evidence: `analysis/lane_340_six_keys.py`*
+* **K-INST-21** [established]: The scorer is blind to number-list plaintexts, and every negative in this map is conditional on that: it recovers a known key at rank 1 when the plaintext is prose (gap +2.33) or a digit stream (gap +1.01), but ranks the true key 1 144 to 2 001 of 2 001 when the plaintext is a list of primes, of totients or of hex digits.
+  * EXP-346-NONPROSE, deterministic and saved. The consequence is not decorative: the block's own plaintext register is unknown (K-UNK-03) and the book's solved pages include a table of words and numbers and a 256-entry code table, so a page whose content is a number list would be invisible to every search here - including the enumerations now running, which score candidates with the same model. What does not change: the mechanism results (K-STAT-21's lag-1 rule, K-COR-69's period search) are statistics of the ciphertext and do not depend on the scorer at all, and the one certificate that does no…
+  * evidence: `analysis/lane_173_nonprose_power.py`*, `analysis/lane_173_power.txt`*
 
 ### method
 
@@ -973,6 +978,9 @@ Drifted:
 * **K-OPEN-20** [open]: A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses its power when pages are pooled, so the route waits on a phase-free screen, not on more compute.
   * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
   * evidence: `analysis/lane_326_six_keys.py`*, `analysis/lane_326_six_keys.json`*
+* **K-OPEN-21** [open]: No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and nothing has looked for it. If the unsolved pages are numbers, every search here is blind by construction.
+  * EXP-346-NONPROSE measures the blindness (rank 1 144-2 001 of 2 001 on primes, totients, hex) and K-UNK-03 records that the register is unknown. The cheap instrument that would cover it: score a candidate on the best of several register models instead of the English bigram model alone - English prose, rune-numeral digits, and a restricted-alphabet model whose score rewards a decode that uses few runes - and keep the same adjacency certificate for the prose branch. Not yet built, and not covered by any lane in flight.
+  * evidence: `analysis/lane_173_nonprose_power.py`*
 
 ## Experiments (every run, including the negatives)
 
@@ -1480,6 +1488,10 @@ Drifted:
   * method: The control run of lane 340 - the same batches, the same prefix screen, the same keep of 300 and the same two-draw decode - was pointed at a page of the corpus's own length enciphered with a known six-rune key at the block's own repair rate, and run to the end of the key space (analysis/lane_340_six_keys.py --control).
   * result: Recovered at rank 1 of 594 823 381, with 0.921 of the plaintext back and a score of -3.0214; the decode reads SOMEWISDOMTHEPRIMESARETHERSEDTHETOTIENTFUNCTIANISSACREDALLTHNGSSHO - the AN END page's own words, including the transcription's Y-loss spellings. So the enumeration a page at a time is not a screen with an unproven tail: it finds what it is supposed to find even though the ciphertext carries 2.6 per cent repairs.
   * artifacts: `analysis/lane_340_six_keys.py`
+* **EXP-346-NONPROSE** [negative] Does the rune-bigram scorer recover a known key when the plaintext is not prose - a number list, a digit stream, a coordinate table - and if not, which registers is it blind to?
+  * method: Plant and recover: five 240-rune plaintexts of different registers were enciphered with two known keystreams and each true key was ranked against 2 000 impostor keys by the book's own scorer (analysis/lane_173_nonprose_power.py; the run is deterministic and its table is saved).
+  * result: It has power on prose and on one digit stream only, and none at all on the rest. English: true key -4.557, best impostor -6.889, gap +2.333, rank 1. Digits of pi as rune-numerals: -5.907 against -6.913, gap +1.006, rank 1. Primes as a number list: -7.719 against -6.930, gap -0.789, rank 1 831 of 2 001. Hex digits of a SHA-512: -8.366 against -6.959, gap -1.407, rank 2 001 of 2 001 - last. Totient values: -7.687 against -6.938, gap -0.750, rank 1 745. So the scorer is not merely weak on number lists, it ranks the true key below two thousand wrong ones.
+  * artifacts: `analysis/lane_173_power.txt`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

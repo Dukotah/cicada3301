@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 91 |
+| ОТКРЫТО | 24 |
+| ПРОВЕРЕНО | 92 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 62 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 129 |
-| **всего записей** | **347** |
+| экспериментов всего | 130 |
+| **всего записей** | **350** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -39,6 +39,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-18` | Under the re-draw mechanism, K-EX-18's exclusion of every plaintext-independent keystream by the doublet rate no longer holds, and those families have to be re-scanned with a decoder that lets a repa… | K-EX-18's argument is that c = p + k with k independent of p gives P(c(i) = c(i+1)) = 1/29 exactly, whatever the key law, while the block reads 1/130. That argument is sound only while the written rune is a pure function of plaintext and stream. With a re-draw the doublet rate is a property of the filter, and the enco… | `lane_302_two_draws.py` |
 | `K-OPEN-19` | What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib. | Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restar… | `lane_305_power.json` |
 | `K-OPEN-20` | A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses… | EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at… | `lane_326_six_keys.py` |
+| `K-OPEN-21` | No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and no… | EXP-346-NONPROSE measures the blindness (rank 1 144-2 001 of 2 001 on primes, totients, hex) and K-UNK-03 records that the register is unknown. The cheap instrument that would cover it: score a candidate on the best of several register models instead of the English bigram model alone - English prose, rune-numeral digi… | `lane_173_nonprose_power.py` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -110,6 +111,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
 | `K-INST-20` | Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and mer… | Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>… | `lane_340_six_keys.py` |
+| `K-INST-21` | The scorer is blind to number-list plaintexts, and every negative in this map is conditional on that: it recovers a known key at rank 1 when the plaintext is prose (gap +2.33) or a digit stream (gap… | EXP-346-NONPROSE, deterministic and saved. The consequence is not decorative: the block's own plaintext register is unknown (K-UNK-03) and the book's solved pages include a table of words and numbers and a 256-entry code table, so a page whose content is a number list would be invisible to every search here - includin… | `lane_173_nonprose_power.py` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -397,6 +399,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-343-SHIFTMARGIN` | How far is a known six-rune key above the screen's noise really, and does the two-shift restriction cost the sweep anything? | pass | `` |
 | `EXP-344-WEDGE` | What does a GPU lane that has silently died do to the sweep's own bookkeeping, and how is a real candidate told apart from it? | negative | `` |
 | `EXP-345-SIXCONTROL` | Does the full enumeration of all 594 823 381 six-rune keys, not just a probe of it, recover a page generated from a known six-rune key? | pass | `` |
+| `EXP-346-NONPROSE` | Does the rune-bigram scorer recover a known key when the plaintext is not prose - a number list, a digit stream, a coordinate table - and if not, whi… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

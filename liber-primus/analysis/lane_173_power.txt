@@ -1,0 +1,12 @@
+plant-and-recover, 2000 impostor keys per cell, length 240
+plant    key      | truth score | best impostor | gap | rank of truth
+english  glibc    |      -4.557 |        -6.889 | +2.333 | 1
+english  totient  |      -4.557 |        -4.557 | +0.000 | 1
+pi       glibc    |      -5.907 |        -6.913 | +1.006 | 1
+pi       totient  |      -5.907 |        -5.907 | +0.000 | 1
+primes   glibc    |      -7.719 |        -6.930 | -0.789 | 1831
+primes   totient  |      -7.719 |        -7.496 | -0.223 | 1144
+hex512   glibc    |      -8.366 |        -6.959 | -1.407 | 2001
+hex512   totient  |      -8.366 |        -7.259 | -1.107 | 1715
+totient  glibc    |      -7.687 |        -6.938 | -0.750 | 1745
+totient  totient  |      -7.687 |        -7.088 | -0.599 | 1715
