@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 155 |
+| ПРОВЕРЕНО | 157 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 45 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 208 |
-| **всего записей** | **506** |
+| экспериментов всего | 210 |
+| **всего записей** | **510** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -174,6 +174,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-66` | No unsolved block is the ciphertext of a ten-symbol plaintext under an additive keystream of period 2 to 14, taking the runes in the book's order. The alphabet-collapse signature - a residue class th… | This closes the objective side of K-OPEN-21 for the periodic additive class: a reading that collapses to ten or twelve runes, the signature of a number list, cannot be hiding behind a short repeating key in these blocks, so there is no low-entropy decode for a register-aware objective to re-rank here. What it does not… | `lane_449_collapse.json` |
 | `K-INST-67` | A unigram model needs about 48 runes of a class to pick one of 29 shifts nine times in ten, and a 240-rune block therefore carries a period of about six: at L=6, forty runes per class are right 87 %… | Measured on the book's own English: the rune distribution has entropy 3.217 nats against a flat 3.367, so a class separates the 29 shifts by only 0.150 nats of divergence, and single-class recovery runs 0.42 at 12 runes, 0.73 at 24, 0.91 at 48 and 0.99 at 72. The corollary is the useful part: no attack confined to one… | `lane_451c_curve.json` |
 | `K-INST-69` | No key of 20, 40, 60 or 80 runes is shared by all fifty-six unsolved blocks. The test recovers a planted shared key completely at 40, 60 and 80 runes on corpus-scale plaintext, and every corpus figur… | This is the first long-key class the map has been able to put on the table at all, and it is emptied rather than left open: the earlier failure at forty was the plant's 1 440 runes (36 per class), not the search, and at corpus scale the same code returns the key exactly. The boundary at a hundred is not the model but… | `lane_452b_plantscale.json` |
+| `K-INST-70` | No key of period 7 to 250 restarts at the top of every unsolved page and runs through the whole corpus. The test needs no phase search and pools all 12 086 runes, recovers a planted aligned key at 10… | This is the aligned twin of K-INST-69 and it reaches much further, because alignment removes the one thing that costs runes: the per-block offset. It also settles a guess the map had been carrying implicitly - that pages might share a key - for every plausible period, not just for six runes as K-INST-51 could. What it… | `lane_454_aligned_key.json` |
+| `K-INST-71` | The eighty-rune phase boundary of the shared-key test is not an artefact of the unigram objective: replacing the offset decision with a bigram model, which reads 239 transitions instead of 240 isolat… | The offset is chosen for a whole block at once, so context was the obvious thing to add; what limits the phase is the amount of English the model has seen, not the amount of context it can use. Any further attack on unaligned long keys therefore needs a sharper language model than this tree can fit from its own cleart… | `lane_453_bigram_phase.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -556,6 +558,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-445-UNIGRAM-LONGKEY` | Can a model with no context - a unigram model, which is separable and therefore gives the best key of any length without a search - reach the periods… | negative | `` |
 | `EXP-446-SHARED-KEY-EM` | The only route past a single block's ceiling is a key shared between blocks: fifty-six blocks hold 13 400 runes, so a shared key of length 20 has 672… | negative | `` |
 | `EXP-447-SHARED-KEY-MID` | Lane 451 could not test a shared key of forty runes because its plant had 1 440 runes. Was that the plant's fault or the search's - and if the test c… | negative | `` |
+| `EXP-448-ALIGNED-KEY` | Does the key restart at the top of every page? That is the design someone enciphering page by page would use, it needs no phase search at all, and it… | negative | `` |
+| `EXP-449-BIGRAM-PHASE` | K-INST-69 stops at eighty runes because a block must pick one of L offsets from 240 runes, and the unigram cannot decide it. Does a bigram model deci… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
