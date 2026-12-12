@@ -48,7 +48,7 @@ BATCH_PREFIX = 36000          # 36 000 prefixes x 29 = 1 044 000 keys per batch
 KEEP = 300
 Q = 0.775
 CLEARTEXT = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 73}
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lane_340_six_keys.json")
+OUT_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lane_340_six_keys_shard%d.json")
 
 
 def tile(key6, n):
@@ -125,9 +125,10 @@ def main():
     state = {"L": L, "prefix": PREFIX, "shifts": list(SHIFTS), "keep": KEEP,
              "batch_prefix": BATCH_PREFIX, "shard": args.shard, "of": args.of,
              "control": {}, "pages": {}}
-    if os.path.exists(OUT):
+    out_path = OUT_TEMPLATE % args.shard
+    if os.path.exists(out_path):
         try:
-            old = json.load(open(OUT, encoding="utf-8"))
+            old = json.load(open(out_path, encoding="utf-8"))
             if old.get("shard") == args.shard:
                 state = old
         except Exception:
@@ -148,7 +149,7 @@ def main():
                             "true_key_score": round(dp_key(cq, key_true, LOG)[0], 4),
                             "text": rows[0]["text"]}
         print("control", state["control"], flush=True)
-        json.dump(state, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(state, open(OUT_TEMPLATE % args.shard, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return 0
 
     page_ids = [n for n, txt in enumerate(pages, start=1) if n not in CLEARTEXT and len(txt) >= 40]
@@ -164,7 +165,7 @@ def main():
         state["pages"][str(n)] = {"key": best["key"], "score": best["score"], "cert": cert,
                                   "text": best["text"], "seconds": round(time.time() - t0, 1)}
         print(n, best["key"], best["score"], cert["pairs"], cert["longest_phrase"], flush=True)
-        json.dump(state, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(state, open(OUT_TEMPLATE % args.shard, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ranked = sorted(state["pages"].items(), key=lambda kv: -kv[1]["cert"]["pairs"])
     print("PAIRS", [[k, v["cert"]["pairs"]] for k, v in ranked if v["cert"]["pairs"] > 0], flush=True)
     print("BEST", [[k, v["key"], v["score"]] for k, v in ranked[:6]], flush=True)

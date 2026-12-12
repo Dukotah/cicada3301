@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 90 |
+| ПРОВЕРЕНО | 91 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 62 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 128 |
-| **всего записей** | **345** |
+| экспериментов всего | 129 |
+| **всего записей** | **347** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -109,6 +109,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
+| `K-INST-20` | Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and mer… | Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>… | `lane_340_six_keys.py` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -395,6 +396,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-342-QROBUST` | Do the repair-model negatives depend on the repair rate being 0.775, which is only the rate the transcription shows rather than the one the printed p… | pass | `` |
 | `EXP-343-SHIFTMARGIN` | How far is a known six-rune key above the screen's noise really, and does the two-shift restriction cost the sweep anything? | pass | `` |
 | `EXP-344-WEDGE` | What does a GPU lane that has silently died do to the sweep's own bookkeeping, and how is a real candidate told apart from it? | negative | `` |
+| `EXP-345-SIXCONTROL` | Does the full enumeration of all 594 823 381 six-rune keys, not just a probe of it, recover a page generated from a known six-rune key? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

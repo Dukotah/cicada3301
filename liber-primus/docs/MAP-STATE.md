@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **217** — bounded 62, established 90, open 23, superseded 38, unverified 4
+claims: **218** — bounded 62, established 91, open 23, superseded 38, unverified 4
 
-experiments: **128**
+experiments: **129**
 
 ## Frontier
 
@@ -925,6 +925,9 @@ Drifted:
 * **K-INST-19** [established]: A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any flag is believed: best exactly 0.0000, the all-cells null sd up from 0.0167 to 0.2518, and thousands of cells above z = 6 where a healthy chunk has about twenty-two. A decode of this book scores -2.7 to -3.05, so an absolute floor at -2.0 separates a broken chunk from a discovery.
   * EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minutes, and a sanitiser that rolls the checkpoint back a chunk and restores the healthy null when `best` appears above the absolute floor (K-INST-16). The counters from the poisoned chunk remain inflated in the file because the running process owns them; the decision values, best an…
   * evidence: `analysis/repair_gl_ckpt.py`*, `analysis/sweep_queue.py`*
+* **K-INST-20** [established]: Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and merge afterwards; the loss is silent by construction, because every process believes it owns the file.
+  * Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>.json) and the rule is recorded as an instrument fact rather than a note, because the failure mode is invisible in the logs - each shard's own state is correct in memory, and the file simply ends up holding whichever wrote last.
+  * evidence: `analysis/lane_340_six_keys.py`*
 
 ### method
 
@@ -1473,6 +1476,10 @@ Drifted:
   * method: The glibc sweep was watched the way K-INST-14 says to watch it - log and checkpoint mtime, then nvidia-smi - and the checkpoint of the chunk that ended the stall was read and repaired (analysis/repair_gl_ckpt.py), then the queue was restarted with a stall watchdog and a sanitiser.
   * result: The dying lane did not stop: it wrote one more chunk whose scores are all zero. That chunk's best is 0.0000 at seed 80 772 608, its all-cells null sd is 0.2518 against the 0.0167 every healthy chunk gives, and 41 494 of its cells sit above z = 6 where a healthy chunk gives twenty-two. Since the run's own rule is 'stop when best beats the bar', it reported ABOVE BAR - a false candidate produced by a dead GPU rather than by the book. The checkpoint was rolled back one chunk to seed 80 683 008, best restored to -3.4634 at seed 67 687 085, the false flag dropped and the bar recomputed to -3.4279;…
   * artifacts: `analysis/repair_gl_ckpt.py`
+* **EXP-345-SIXCONTROL** [pass] Does the full enumeration of all 594 823 381 six-rune keys, not just a probe of it, recover a page generated from a known six-rune key?
+  * method: The control run of lane 340 - the same batches, the same prefix screen, the same keep of 300 and the same two-draw decode - was pointed at a page of the corpus's own length enciphered with a known six-rune key at the block's own repair rate, and run to the end of the key space (analysis/lane_340_six_keys.py --control).
+  * result: Recovered at rank 1 of 594 823 381, with 0.921 of the plaintext back and a score of -3.0214; the decode reads SOMEWISDOMTHEPRIMESARETHERSEDTHETOTIENTFUNCTIANISSACREDALLTHNGSSHO - the AN END page's own words, including the transcription's Y-loss spellings. So the enumeration a page at a time is not a screen with an unproven tail: it finds what it is supposed to find even though the ciphertext carries 2.6 per cent repairs.
+  * artifacts: `analysis/lane_340_six_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
