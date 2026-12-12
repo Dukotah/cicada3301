@@ -1,0 +1,18 @@
+{
+  "demoted": {
+    "K-EX-05": "glibc random()%29 over 2^32 seeds - no artifact in this tree",
+    "K-EX-06": "PHP mt_rand over 379 million seeds - no artifact in this tree",
+    "K-GEN-09": "upstream aggregate of 8.2e11 generator streams - no artifact in this tree"
+  },
+  "note": "frozen facts of the clean-map audit: what it demoted and what it cited instead of live tables",
+  "snapshots": {
+    "K-INST-52": {
+      "path": "analysis/lane_422_page_table_snapshot.json",
+      "sha256": "67b3712358866c6875e89e2972f36cde615980a430a2e3bf03577f5d9c3c13ee"
+    },
+    "K-INST-55": {
+      "path": "analysis/lane_426_extremal_7pages.json",
+      "sha256": "fa8f49311116a04f21d46bc1c834acace31ec57400122794e85a3002ee8ab1a2"
+    }
+  }
+}

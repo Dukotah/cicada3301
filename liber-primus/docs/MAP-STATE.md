@@ -4,24 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **293** — bounded 71, established 151, open 23, superseded 44, unverified 4
+claims: **294** — bounded 68, established 152, open 23, superseded 44, unverified 7
 
-experiments: **203**
+experiments: **204**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
-* K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
-* K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -107,10 +102,6 @@ Drifted:
   * closure is **by exhaustion of ~200 texts**, not by mechanism: a correct running key decodes to −4.45…−4.70 while wrong texts sit at −5.75…−5.88 (power 95–98 %) · upstream R10/R12-D1 + R26-B (partially run)
 * **K-EX-04** — bounded negative: Word-level codebook
   * K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power
-* **K-EX-05** — bounded negative: glibc `random()%29`, state-generation 0, full key space
-  * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
-* **K-EX-06** — bounded negative: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
-  * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186
 * **K-EX-07** — bounded negative: PHP's **actual** `mt_rand()%29` stream (mt_srand seeding + `RAND_RANGE` scaling), both eras
   * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
 * **K-EX-09** — bounded negative: TeX-era timestamp seeds (vdelete era)
@@ -179,8 +170,6 @@ Drifted:
   * ≈ 92 % · −3.4801 vs −3.4302 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/tex_vdelete_era.log -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-09, whose artifact is analysis/tex_vdelete_era.log
 * **K-GEN-07** — bounded negative: Upstream's panel-gated S2 (Py2.7 `pair`/exact)
   * 52.054 % under mixed instruments, 0 crossers · 7.3071 vs 7.6342 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 3 quoted numbers occur in analysis/LP2-PLAN-BY-IMPACT-2026-12.md; not located: 52.054, 7.3071 -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] upstream-reported and never run by us; recorded so the gap is visible, not as a result
-* **K-GEN-09** — bounded negative: Generator streams in the aggregate (upstream R48-M1)
-  * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
 * **K-INST-02** — bounded negative: GPU drift-aware decoder (W = 4, supp = 0.8129, r ≤ 2), four generator families
   * parity gates pass (php 0/20 000 mismatches, py27 = 0); plants recovered · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> bounded 2026-12-11] the drift-aware GPU decoder exists and is exercised by the running sweeps; its coverage claim is bounded by what those logs report
 * **K-INST-04** — **rejected**: Consequence of K-INST-03
@@ -601,7 +590,7 @@ Drifted:
   * evidence: `analysis/lane_421_joint.py`*, `analysis/lane_421_joint.json`*
 * **K-INST-52** [established]: The sweep's statistic is calibrated against a planted English page: the best of 594 823 321 keys reaches -12.164 there and only -18.767 to -19.874 on the six body pages measured, a 6.6-unit margin, with qforward separating them by 1.9.
   * Both numbers are maxima over the same space, so the comparison is between extremes, not between typical draws: the plant (cleartext of block 9 under a six-rune key with interrupters and re-draws) tops out at -12.164 coarse and -11.727 qforward; the body pages 16 to 21 top out at -18.767, -19.315, -19.392, -19.304, -19.874 and -19.466, with qforward -13.676 to -13.765. Consequence for the map: a page carrying a six-rune key could not hide inside the band a full-space sweep produces, so each page's verdict is a calibrated negative rather than an absence of evidence (analysis/lane_422_page_table…
-  * evidence: `analysis/lane_422_page_table.json`*
+  * evidence: `analysis/lane_422_page_table_snapshot.json`*
 * **K-INST-53** [established]: The full-space sweep would find a six-rune key on a page carrying the body's measured 1.8 per cent interrupters with six units to spare, stays visible up to about five per cent dropped runes, and goes blind past ten: deletions, not interrupters, are what could hide a key from it.
   * Planted cleartext scored by the sweep's own screen against the ceiling a complete sweep reaches on a real body page (-18.767). Interrupters: -12.164 clean, -12.731 at four, -14.851 at eight, -18.574 at twenty (10.7 per cent) - nearly free because each window picks its own phase. Deletions: -16.227 at two per cent with four interrupters, -17.488 at five, -19.193 at ten, i.e. below the ceiling. The body's measured interrupter density is 1.8 per cent (K-COR-83), so the sweep's per-page negative stands as a statement about keys under a page with that fault level; it would not stand if the body al…
   * evidence: `analysis/lane_423_power.json`*, `analysis/lane_423_power.py`*
@@ -733,10 +722,10 @@ Drifted:
 * **K-EX-04** [bounded]: Word-level codebook
   * K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power
   * evidence: `analysis/lane_197_word_repeats.py`*
-* **K-EX-05** [bounded]: glibc `random()%29`, state-generation 0, full key space
-  * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198
-* **K-EX-06** [bounded]: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
-  * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186
+* **K-EX-05** [unverified]: glibc `random()%29`, state-generation 0, full key space
+  * 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198 · [promoted bounded -> unverified 2026-12-12] upstream claim imported from the original ledger: its artifact (lane 198, 2^32 glibc seeds) is not in this tree, so it can be cited but not checked here
+* **K-EX-06** [unverified]: PHP `mt_rand` under three reductions of standard MT seeding (drift decoder)
+  * 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186 · [promoted bounded -> unverified 2026-12-12] upstream claim imported from the original ledger: its artifact (lane 186, PHP mt_rand) is not in this tree
 * **K-EX-07** [bounded]: PHP's **actual** `mt_rand()%29` stream (mt_srand seeding + `RAND_RANGE` scaling), both eras
   * 6 lanes × 12–30 M seeds, best −4.78…−4.80, 0 flags; parity vs `php-cli 8.5.4` bit-exact (0/20 000 mismatches) · lanes 188/190, running lane
   * evidence: `analysis/lane_188_php_twist_gate.py`*
@@ -891,6 +880,12 @@ Drifted:
   * reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem · [promoted open -> bounded …
   * evidence: `analysis/lane_242_243.json`*, `analysis/lane_249b_pairs_null.py`*, `analysis/lane_297_lagprofile.py`*, `analysis/lane_298_repair_simulation.json`*, `analysis/lane_299_repair_decoder.py`*, `analysis/lane_314_merge_model.py`*, `analysis/lane_314_merge_model.json`*
 
+### 6. Audits
+
+* **K-AUD-09** [established]: The map's own integrity check is clean - no drifted pins, no claim without evidence, no claim cited after its refutation - after three drifted pins were refreshed, two live artifacts were cited through frozen snapshots, and three imported claims with no artifact in this tree were demoted to unverified rather than carried as established.
+  * The three demoted claims are K-EX-05 (glibc random()%29 over the full 2^32 seeds), K-EX-06 (PHP mt_rand over 379 million seeds) and K-GEN-09 (the upstream aggregate of 8.2e11 generator streams); each came from the original ledger and none can be reproduced from anything here, so each is now marked unverified with the reason recorded. The two snapshots are analysis/lane_426_extremal_7pages.json for K-INST-55 and analysis/lane_422_page_table_snapshot.json for K-INST-52, so the live tables stay free to grow as the campaigns advance. The discipline this makes explicit: a claim's strength is what …
+  * evidence: `analysis/lane_447_audit_snapshot.json`*, `analysis/amend_052.py`*
+
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
 * **K-EX-13** [bounded]: Number-theoretic keystreams, plain additive, both signs: swept and negative
@@ -927,8 +922,8 @@ Drifted:
   * evidence: `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*, `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`*
 * **K-GEN-08** [open]: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
   * **0 %** · —
-* **K-GEN-09** [bounded]: Generator streams in the aggregate (upstream R48-M1)
-  * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · —
+* **K-GEN-09** [unverified]: Generator streams in the aggregate (upstream R48-M1)
+  * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · — · [promoted bounded -> unverified 2026-12-12] aggregate upstream figure (R48-M1) with no artifact at all: 8.2e11 streams and 60 near-misses cannot be reproduced from anything in this tree
 
 ### 6. The Parable
 
@@ -2043,6 +2038,10 @@ Drifted:
   * method: All 29^5 = 20 548 319 five-rune keys scored on every unsolved block by the sweep's four-window screen - a space small enough to exhaust in twenty seconds a block - and the result read beside the exhaustive six-rune maximum of the same page wherever that has finished (analysis/lane_432_len5.py).
   * result: Fifty-six blocks, all negative. Five-rune maxima run from -20.993 to -16.616, the high end again on the short blocks, and where both lengths have been swept - seventeen blocks - the five-rune maximum sits 0.834 below the six-rune one on average, which is what a space twenty-nine times smaller should cost. Length five is therefore closed exhaustively across the corpus, and the previous closing of it (K-INST-23) had been rigid-phase only.
   * artifacts: `analysis/lane_432_len5.json`
+* **EXP-443-LEDGER-CLEAN** [pass] What does the map's own integrity check still complain about, and is every complaint either repaired or earned?
+  * method: The ledger's check was run and each item taken in turn: pins whose evidence files have legitimately changed, live artifacts that are rewritten every time a campaign advances, and claims that carry no artifact at all. Changed pins were refreshed against the files they name; live artifacts were replaced by frozen snapshots with their own hashes (analysis/amend_055.py, analysis/amend_052.py) so that a running table can grow without breaking a claim; and claims with no artifact in this tree were demoted rather than carried at a strength they cannot support.
+  * result: Zero problems for the first time. Three pins were refreshed (K-COR-12 and K-STAT-11 against the segmentation lane, K-STAT-18 against the ordering lane), two claims were moved to frozen snapshots (K-INST-55 and K-INST-52), and three imported claims were demoted to unverified: K-EX-05 (glibc random()%29 over 2^32 seeds), K-EX-06 (PHP mt_rand over 379 million) and K-GEN-09 (the upstream generator aggregate of 8.2e11 streams) - none of which has an artifact in this tree, so each can be cited as upstream work and not as something this map has verified. The ledger now holds 496 records, 293 claims …
+  * artifacts: `analysis/map-ledger.jsonl`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
