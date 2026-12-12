@@ -1,0 +1,22 @@
+Find the screen that sees through deletions, and the margin it keeps
+
+Lane 472 ran the drop ladder of lane 471 over the map's three screens - the sweep's four-window mean, the
+eight-window mean, and the eight-window phase path of lane 430 - with each screen's own coordinate ascent
+on the fixture and on a shuffle of the same fixture, so every excess is against a matched maximum.
+
+Only the path screen survives the regime (EXP-467, K-INST-86).  Over the drop rates:
+
+                     clean      5 %        10 %       15 %       20 %     key back to
+    four-window mean  +5.9..+6.2  +1.6..+2.0  +0.6       ~0         ~0       5 %
+    eight-window mean +7.3..+7.7  +2.9        +1.0       ~1.0       ~0.2     15 %
+    eight-window path +6.2..+6.7  +3.8..+4.2  +1.7       +0.8..+1.4 +0.5..+0.9  20 %
+
+The path screen recovers the true six-rune key at fifteen and at twenty per cent of runes dropped and loses
+it only at thirty.  Its noise maximum sits about two and a half units below the mean's (-22.4 to -22.9
+against -19.3 to -19.6), so both sides move; what carries the result is the key coming back, not the size
+of the excess, which is under one and a half units at fifteen and twenty.
+
+That is the instrument the corpus negatives would have to be re-read with, since they were all read with
+the four-window mean, which is blind past about eleven per cent.
+
+New: analysis/lane_472_screen_ladder.py, analysis/rec_430.py
