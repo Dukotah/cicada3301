@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **285** — bounded 71, established 144, open 23, superseded 43, unverified 4
+claims: **286** — bounded 71, established 145, open 23, superseded 43, unverified 4
 
-experiments: **196**
+experiments: **197**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,8 +22,6 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
-* K-INST-47 — analysis/coarse_kernel.c (changed)
-* K-INST-47 — analysis/cscreen.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -781,6 +779,9 @@ Drifted:
 * **K-EX-38** [bounded]: None of the eleven unsolved blocks swept so far carries a six-rune repeating key: each page's best of 594 823 321 keys sits at extremal z 9.89 to 11.55, twelve units below the 23.76 a page with a real key reaches, and decodes to coverage 0.000 to 0.025 against 0.253.
   * Running record, updated as the sweep advances: pages 16 to 26 with -18.767 to -19.931, z 9.89 to 11.55 against the empirical noise band and the plant's 23.76, qforward -13.68 to -13.77, repaired coverage 0.000 to 0.025, pool lexicon coverage 0.039 to 0.065. The exhaustive five-rune sweep agrees on the pages it has reached (-20.035, -20.208). Evidence: analysis/lane_422_page_table.py and the per-page state files lane_417_page*_shard0.json; the claim is bounded rather than established while the corpus is incomplete.
   * evidence: `analysis/lane_422_page_table.py`*
+* **K-EX-39** [established]: No two- or three-word join of the puzzle's vocabulary is the repeating key of any block, even with the body's phase drift allowed: over 224 251 keys of eight to twenty runes on twelve blocks the best join sits 0.67 to 1.95 units below the maximum a full 29^6 sweep reaches on the same page.
+  * Population: all pairs and triples of the book's forty-one thematic words, all pairs of the four hundred most frequent corpus words, and every single word joined to a thematic one - 224 251 distinct runic keys of lengths eight to twenty. Screen: the four-window, phase-free, book-register mixture, the same one the sweep uses; bar: the page's own best of 594 823 321 six-rune keys, so a phrase has to beat keys already rejected. Result on twelve blocks: best join -20.381 to -21.215 against maxima -18.767 to -19.931, margin -0.666 to -1.946. This closes, under fault tolerance, the two families that…
+  * evidence: `analysis/lane_435_joins.json`*, `analysis/lane_435_joins.py`*
 
 ### 5. Instruments and their limits
 
@@ -1991,6 +1992,10 @@ Drifted:
   * method: Every finished block's state file is read into one table: the page's best of all 594 823 321 six-rune keys, the winner's key and qforward score, the repaired reading and its lexicon coverage (analysis/lane_422_page_table.py), beside the extremal z of the same maximum (analysis/lane_426_extremal.py) and the exhaustive five-rune maximum once that sweep reaches the page (analysis/lane_432_len5.py).
   * result: Eleven blocks finished, every one negative. Best six-rune score -18.767 to -19.931, extremal z 9.89 to 11.55 against 23.76 for a page that really carries a key; qforward -13.68 to -13.77; repaired coverage 0.000 to 0.025 against 0.253 for the plant; lexicon re-reading of the pools 0.039 to 0.065. The five-rune sweep, which is exhaustive for its length, gives -20.035 and -20.208 on the two pages it has reached, 0.73 and 0.89 below the six-rune maxima on the same pages - the expected loss from a smaller space. So no block of the first eleven carries a six-rune key, and the table grows as the sw…
   * artifacts: `analysis/lane_422_page_table.json`
+* **EXP-436-JOINS** [negative] Two- and three-word joins of the puzzle's vocabulary were excluded with a fixed-phase scorer; do they stand any better on the screen that tolerates the body's phase drift?
+  * method: A quarter of a million runic keys of eight to twenty runes: every pair and triple of the book's forty-one thematic words (the family K-EX-34 tried), every pair of the four hundred most frequent corpus words, and every single word of lane 431's list joined to a thematic one. Each page's finished blocks are scored by the four-window fault-tolerant screen, and the bar is the page's own best of all 594 823 321 six-rune keys (analysis/lane_435_joins.py).
+  * result: Nothing rises. The best join on each of twelve blocks reaches -20.381 to -21.215 while the page's own sweep maximum is -18.767 to -19.931, so every phrase sits 0.666 to 1.946 units below keys the sweep has already rejected. The closest call, NEITHERWELCOME on page 22 at -20.425 against -19.759, is still below the noise the space produces on that page. So the drift tolerance that reopened this family closes it: the exclusions of K-EX-33 (eight to twenty-four runes, rigid) and K-EX-34 (thematic joins, rigid) hold under the screen the body actually requires.
+  * artifacts: `analysis/lane_435_joins.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
