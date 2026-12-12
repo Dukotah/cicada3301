@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 167 |
+| ПРОВЕРЕНО | 168 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 47 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 223 |
-| **всего записей** | **537** |
+| экспериментов всего | 224 |
+| **всего записей** | **539** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -186,6 +186,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-79` | No unsolved block is a columnar transposition of width three to six of a text enciphered with a key of the same period: over 870 column orders per width and block the best decode of any block reaches… | The instrument is the one K-INST-78 said was missing - a search, not a test - and it was only possible after the first attempt failed informatively: the per-class index of coincidence is invariant under the column order, because when width equals key period each column is a single key class, so that statistic has a sp… | `lane_463_transposition_search.json` |
 | `K-INST-80` | No unsolved block is a route transposition - rail fence of two to eight rails, spiral through a rectangle up to 24 by 24, whole reversal or block reversal up to twelve - of a text enciphered at any p… | With K-INST-79 this closes the transposition families the map can enumerate: columnar orders of width three to seven, and route orders. The route case matters because it is the one a person would actually write by hand, and because the earlier lanes could not have found it - a rail fence is a single permutation, not a… | `lane_466_route_transpositions.json` |
 | `K-INST-81` | No unsolved block is a fourth-order linear filter of its own ciphertext: the full 707 281-filter scan over all fifty-six blocks leaves page 71 best at -22.70 against a matched null of -22.80, with th… | This completes K-INST-73, which had to stop at order three. The three short pages that looked high (-22.70, -23.18, -23.49 at 76, 66 and 85 runes) are the ones with the most room to overfit a five-parameter family, and each lands 0.06 to 0.23 units inside its own shuffle, which is the check K-INST-75 demands. Order fi… | `lane_460_order4_filter.json` |
+| `K-INST-82` | No key-free test for a transposition outside an additive layer exists at this block size. The natural-segment frequency statistic is blind whenever the key period does not divide the transposition wi… | This is the third idea K-EX-45 asked for, and its failure is what makes that claim's boundary a boundary rather than a gap in effort: the order-free route is closed by the mixture structure, not by compute. The correct estimator mattered here - the plug-in index of coincidence is inflated by (N-1)/n and reports 2.5 on… | `lane_468_segment_ioc.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -587,6 +588,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-460-ORDER4-CORPUS` | EXP-455 built the fourth-order filter instrument and ran one block. Does the corner stay empty over all fifty-six? | negative | `` |
 | `EXP-461-ROUTE-TRANSPOSITIONS` | K-INST-79 excluded columnar transpositions of one width and named what it left: route transpositions - a rail fence, a spiral through a rectangle, a… | negative | `` |
 | `EXP-462-PERIOD20-POWER` | Lane 465's family stops at period ten because a class of twenty runes is as short as a unigram can be trusted with. Does the shortlist-and-refine des… | negative | `` |
+| `EXP-463-SEGMENT-IOC` | K-EX-45 ends with a request: a shortlist that ranks column orders without needing a good key, so that widths six and seven with long periods become t… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

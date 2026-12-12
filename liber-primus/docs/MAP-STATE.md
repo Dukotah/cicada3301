@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **314** — bounded 70, established 167, open 23, superseded 47, unverified 7
+claims: **315** — bounded 70, established 168, open 23, superseded 47, unverified 7
 
-experiments: **223**
+experiments: **224**
 
 ## Frontier
 
@@ -700,6 +700,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-81** [established]: No unsolved block is a fourth-order linear filter of its own ciphertext: the full 707 281-filter scan over all fifty-six blocks leaves page 71 best at -22.70 against a matched null of -22.80, with the median block at -24.40, and the plant of the instrument is recovered by the same code.
   * This completes K-INST-73, which had to stop at order three. The three short pages that looked high (-22.70, -23.18, -23.49 at 76, 66 and 85 runes) are the ones with the most room to overfit a five-parameter family, and each lands 0.06 to 0.23 units inside its own shuffle, which is the check K-INST-75 demands. Order five - 20.5 million filters, half an hour a block - is still out of reach, and the pre-rank's own fidelity is what would limit it.
   * evidence: `analysis/lane_460_order4_filter.json`*
+* **K-INST-82** [established]: No key-free test for a transposition outside an additive layer exists at this block size. The natural-segment frequency statistic is blind whenever the key period does not divide the transposition width, because each segment is then a mixture of key classes; and when the period does divide the width, a planted transposed text reaches only 1.24 to 1.28 against real ciphertext's 1.24, so the plant and the corpus overlap and no per-block conclusion is available.
+  * This is the third idea K-EX-45 asked for, and its failure is what makes that claim's boundary a boundary rather than a gap in effort: the order-free route is closed by the mixture structure, not by compute. The correct estimator mattered here - the plug-in index of coincidence is inflated by (N-1)/n and reports 2.5 on twenty-rune segments, which is what made the first version of this lane look like a discovery. What survives: the segment statistic is a valid but weak screen, and at 240-rune blocks it cannot carry a decision.
+  * evidence: `analysis/lane_468_segment_ioc.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2194,6 +2197,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same pipeline - every column order of widths three to seven, every period from two to twenty scored by unigram as a shortlist, the best twenty-five triples refined by quadgram coordinate ascent - was run on two plants: width four with period fifteen, and width six with period thirteen. The second was then repeated with a wider shortlist of forty and eight refinement sweeps, to see whether the failure was effort or information.
   * result: Powered at one and not at the other, and more effort does not help. The width-four period-fifteen plant - sixteen runes per class - is returned exactly, order and period, at z = -18.82, the cleartext's own score. The width-six period-thirteen plant, eighteen runes per class, is not found at all: with the default twenty-five triples and two sweeps the best decode is -22.25 against a cleartext of -19.60, and with forty triples and eight sweeps it is -22.24 at width five and period nineteen. So the limit is not the effort but which of the seven hundred orders survives the shortlist: at width six…
   * artifacts: `analysis/lane_467_period20.json`
+* **EXP-463-SEGMENT-IOC** [negative] K-EX-45 ends with a request: a shortlist that ranks column orders without needing a good key, so that widths six and seven with long periods become testable. Lane 463's invariance says the per-class index of coincidence is the same for every order - but that statistic is a function of the *natural* segments of the ciphertext, so perhaps it can detect a two-layer construction without any order at all.
+  * method: For every block and every width from two to twelve the ciphertext was cut into contiguous segments and the index of coincidence of each segment averaged, using the unbiased estimator N(n sum p^2 - 1)/(n - 1), whose plug-in form is inflated by (N-1)/n and reaches 2.5 at twenty-rune segments. Power: Vigenere texts at period equal to the width, transposed at width four and at width seven - the only case in which a segment *is* a key class.
+  * result: The idea is right and the instrument is not sharp enough. A transposed period-four text reads 1.282 at width four and a period-seven one 1.244 at width seven, against 1.06 in the curve elsewhere; but real ciphertext, maximised over the eleven widths, already reaches 1.243 (page 59 at width nine) with a median of 1.012, and shuffles of the same blocks span 0.98 to 1.17. So the plant and the corpus overlap and nothing can be concluded per block. A second and more basic point came out of the attempt: when the key period does not divide the width, a segment is a *mixture* of key classes and its h…
+  * artifacts: `analysis/lane_468_segment_ioc.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
