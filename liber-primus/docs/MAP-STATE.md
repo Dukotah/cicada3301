@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **243** — bounded 65, established 110, open 23, superseded 41, unverified 4
+claims: **247** — bounded 66, established 113, open 23, superseded 41, unverified 4
 
-experiments: **153**
+experiments: **156**
 
 ## Frontier
 
@@ -191,6 +191,8 @@ Drifted:
   * audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
 * **K-INST-25** — bounded negative: The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes cost -0.050, so a decode that omits runes is favoured by a few thousandths.
   * 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must compare equal-length texts, or normalise by the same count, otherwise the ladder's few-thousandths gaps between neighbours (K-INST-19's repair insensitivity, the keep-300 pools) are inside this artefact.
+* **K-INST-32** — bounded negative: A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits.
+  * Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter (48 in the recovered pattern) has already cost the phase one step. The five-, six- and seven-rune sweeps tile a key across a block with at most two shifts per window and no resynchronisation, so they are scoring a decode that is only right up to that point; the measured power figures of K-INST-26/27 and K-INST-28 therefore describe unfiltered pages only. Whether the body's unsolved pages carry interrupters at the same density is not established here…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -483,6 +485,12 @@ Drifted:
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
 
+### 2. Pages that are open
+
+* **K-COR-82** [established]: 04.jpg is decrypted: its key stream is 03.jpg's DIVINITY stream continued across the page break without a restart, and its four interrupters fall at positions 27, 49, 71 and 120.
+  * Read from the master runes, whose attribution to 03.jpg and 04.jpg is exact (agreement 1.000 at offsets 0 and 394, 251 + 143 = 394; K-COR-71 explains why the transcription's own page marks do not fall here). The page reads: MAY EMERGE WISDOM. YOU ARE A BEGUN TO YOURSELF. YOU ARE A LAW UNTO YOURSELF. EACH INTELLIGENCE IS HOLY, FOR ALL THAT LIVES IS HOLY. AN INSTRUCTION: COMMAND YOUR OWN SELF. Two spellings in it are rune-literal rather than English - 'WIDSOM' and 'BENGUN' - which is either a transcriber's slip in two places or the page's own misspelling; the rest is unambiguous. The page had b…
+  * evidence: `analysis/lane_387_04jpg.py`*, `analysis/lane_391_attribution.json`*
+
 ### 2. Statistics of the ciphertext
 
 * **K-COR-78** [established]: The adjacent-repeat suppression belongs to the body's cipher and not to the book: the solved pages carry doublets at 0.786 of the flat expectation and the body at 0.196, a fourfold difference measured through the same transcription.
@@ -584,6 +592,9 @@ Drifted:
 * **K-COR-80** [established]: The keystream does not restart at word or line boundaries: every word-position pool is flat, and the line-initial excess that does exist is a layout artefact an order of magnitude too small to be a restart.
   * Word columns give chi 17.5, 15.2, 14.5, 9.7, 32.4, 24.3 on 28 df (the shuffled control at column 0 is 17.2, the clear page's column 0 is 44.8 on 14 runes). Line columns give 79.0 at column 0, but a restart would put the plaintext's monogram there, i.e. chi about 500 at n = 585, and the excess sits in the mid-word breaks (64.1 on 452) rather than at separators or page markers. Together with EXP-217's page result, the keystream is continuous across every textual boundary the transcription marks, which is what the periodic-key screens assume when they tile a key across a block and try only two p…
   * evidence: `analysis/lane_381_restart_columns.py`*, `analysis/lane_383_line_classes.py`*
+* **K-COR-81** [established]: An interrupter is a phase fault in the transcription, and its pattern is recoverable: decoding so that the key skips the transcribed interrupter runes restores a solved page whole, and the recovered pattern places exactly as many interrupters as K-COR-73 counts.
+  * 03.jpg's 394 runes read under DIVINITY with the key advancing only at unskipped runes: block 2 needs {48, 74, 84, 132, 159, 160, 250} and yields WELCOME, PILGRIM TO THE GREAT JOURNEY TOWARD THE END OF ALL THINGS ... ULTIMATELY YOU WILL DISCOVER AN END TO SELF, 27 of the page's 33 documented words in order against 6 with a fixed phase; block 3 needs {170, 192, 214, 263}. Seven skips fall in 03.jpg's own runes, the count K-COR-73 records from reading the page, and none in its last 143 runes. Consequence for the screens: every periodic-key sweep so far has held the phase rigid across a block, wh…
+  * evidence: `analysis/lane_388_interrupters.py`*, `analysis/lane_390_recall.py`*
 * **K-STR-01** [bounded]: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
   * evidence: `analysis/audit_pass2.json`*
@@ -670,6 +681,18 @@ Drifted:
 * **K-EX-17** [bounded]: The chain/differential class is refuted: the first difference of LP2 is not a language
   * if c_i = c_i-1 + p_i then the first difference is the plaintext, so its monogram must look like a language; it measures IoC x 29 = 1.0266 against ~1.7 needed, quadgram score -7.463 which is noise, and the second difference is flatter still (1.0026). The same model also fixes the doublet rate to the plaintext frequency of rune F, demanding 0.0067 against 0.022 for English (~12 sigma). Both signs and both orders are covered
   * evidence: `analysis/lane_222.json`*
+
+### 4. What the cipher is not
+
+* **K-EX-31** [established]: The book's own phrases are not the repeating key: every substring of length 8 to 80 of its cleartext, in both signs, is excluded on all sixty unsolved blocks against a matched null.
+  * 112 566 substrings drawn from 2 058 runes of the book's cleartext, both signs, hundred-rune prefixes, rune-quadgram score. Best unsolved block z 8.45; the same sweep over rune-permuted keys, same lengths and same count, reaches z 9.57. The family does contain real keys - block 2 recovers DIUINITY at z 17.1 and block 14 z 19.8 - and a planted phrase ranks first of 1 914 in 24 of 24 plantings at z about 23, so the exclusion is a statement about the pages, not about the instrument. This closes the length range 20 to 80 that the monogram screen of K-INST-23 could not see.
+  * evidence: `analysis/lane_384_phrase_keys.py`*, `analysis/lane_384b_power.json`*
+
+### 5. Instruments and their limits
+
+* **K-INST-32** [bounded]: A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits.
+  * Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter (48 in the recovered pattern) has already cost the phase one step. The five-, six- and seven-rune sweeps tile a key across a block with at most two shifts per window and no resynchronisation, so they are scoring a decode that is only right up to that point; the measured power figures of K-INST-26/27 and K-INST-28 therefore describe unfiltered pages only. Whether the body's unsolved pages carry interrupters at the same density is not established here…
+  * evidence: `analysis/lane_388_interrupters.json`*, `analysis/lane_390_recall.json`*
 
 ### 5. What is still alive
 
@@ -1663,6 +1686,18 @@ Drifted:
   * method: A restart at a unit boundary is visible without a key: the rune at position j of every unit becomes p_j + k_j, so the pool of all positions j across thousands of units carries the plaintext's monogram shifted by a constant, which is strongly non-uniform, while a continuous keystream leaves every pool flat. So pool the body's runes by position within the word and within the line and test each pool against the body's own frequency, with a known-cleartext page as the control that must come out non-flat (analysis/lane_381_restart_columns.py, lane_382_line_start.py, lane_383_line_classes.py).
   * result: No restart at either unit. Word positions 0-5 give chi 17.5, 15.2, 14.5, 9.7, 32.4, 24.3 on 28 df - flat, and identical to a shuffled control at position 0 (17.2 against 17.5). The clear page's word-initial pool comes out at 44.8 on 14 runes, so the instrument does see a plaintext monogram when there is one. Line-initial pools do stand out at 79.0 (n = 585, relocated-break null 27.5 +- 6.9, max 51.1), but the effect is far too small for a restart - a shifted English monogram at that sample size gives chi about 500, not 79 - and it is concentrated where a line break falls inside a word (chi 64…
   * artifacts: `analysis/lane_381_restart_columns.py`
+* **EXP-384-PHRASEKEYS** [negative] Are the book's own phrases the repeating key? Every key the book states is a phrase of the book.
+  * method: Two thousand and fifty-eight runes of the book's own cleartext (the twelve cleartext master blocks, each in whichever of identity and atbash reads more like English) supply every substring of length 8 to 80 - 112 566 keys - tried in both signs on the hundred-rune prefix of each of the sixty unsolved blocks with the rune-quadgram table, and the same sweep repeated over keys permuted rune by rune, which keeps the length mix and the key count and destroys the phrases, to give a matched null maximum. Power is measured separately by enciphering a cleartext block with a phrase drawn from another an…
+  * result: The family is excluded. Best z per block peaks at 8.45 on an unsolved block against a matched null whose own best reaches 9.57, so nothing unsolved stands out. The only members of the family that beat the bar are the two solved Vigenere pages: block 2 with DIUINITY at z 17.1, decoding WELCOME, PILGRIM TO THE GREAT JOURNEY..., and block 14 at z 19.8. Power is not the limit: a planted phrase key of length 8, 13 or 40 ranks first of 1 914 keys in 24 of 24 plantings, z about 23, so a true phrase key on any block would have been seen. The one productive outcome was the two recovered pages, which l…
+  * artifacts: `analysis/lane_384_phrase_keys.py`
+* **EXP-388-INTPAT** [pass] Is the interrupter a phase fault, and can its pattern be recovered by search?
+  * method: An interrupter is the plaintext F written as a bare rune that consumes no key step (K-COR-76), so in a transcription that keeps those runes every interrupter pushes the key one position out of step and a fixed-phase decode garbles from the next one onward. Block 2 of the master text holds fourteen F runes, so all 16 384 subsets are affordable: decode under the page's stated key with the key advancing only at unskipped positions, rank by rune quadgram, and check the winner against the documented plaintext of 03.jpg word by word (analysis/lane_388_interrupters.py, lane_390_recall.py).
+  * result: Yes on both counts. The best subset for block 2 is {48, 74, 84, 132, 159, 160, 250} and the block then reads WELCOME, PILGRIM TO THE GREAT JOURNEY TOWARD THE END OF ALL THINGS. IT IS NOT AN EASY TRIP. BUT FOR THOSE WHO FIND THEIR WAY HERE... through to ULTIMATELY YOU WILL DISCOVER AN END TO SELF, recovering 27 of the 33 documented words in order against 6 for the undivided decode; block 3 likewise reads whole. The pattern is not a free fit: it places exactly seven interrupters in the 394 runes belonging to 03.jpg, which is the number K-COR-73 records independently, and none in the page's last…
+  * artifacts: `analysis/lane_388_interrupters.py`
+* **EXP-391-ATTRIB** [pass] Does the master text's block 3 stand on image 04.jpg, so that its last 121 runes are that page?
+  * method: Compare the master transcription against the corpus's per-page rune strings: locate 03.jpg (394 runes) and 04.jpg (121 runes) in the joined text of blocks 2 and 3 at every offset and report the best agreement, then check that block 2 plus 143 runes equals 394 (analysis/lane_391_attribution.py).
+  * result: Exact: 03.jpg matches at offset 0 with agreement 1.000, 04.jpg at offset 394 with agreement 1.000, and 251 + 143 = 394. So block 3 is the tail of 03.jpg followed by the whole of 04.jpg, and the four recovered skips {170, 192, 214, 263} inside it fall at positions 27, 49, 71 and 120 of 04.jpg.
+  * artifacts: `analysis/lane_391_attribution.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

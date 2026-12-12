@@ -25,3 +25,9 @@
 [queue] plant gate for glibc
 [queue] scanned 4096 in 0.5 s; best -2.7965 at 200001 -> RECOVERED
 [queue] running: /usr/bin/python3 -u analysis/lane_gpu_twooffset.py sweep glibc 0 4294967296 --ckpt analysis/gl_vdelete.json --chunk 131072 --n 1200
+[queue] glibc stalled at 132325376 for 900s - killing and resuming from the checkpoint
+[queue] running: /usr/bin/python3 -u analysis/lane_gpu_twooffset.py sweep glibc 0 4294967296 --ckpt analysis/gl_vdelete.json --chunk 131072 --n 1200
+[queue] --- glibc: glibc   3.11%  best -3.4634  bar -3.4252  running  below bar
+[queue] plant gate for glibc
+[queue] scanned 4096 in 0.5 s; best -2.7965 at 200001 -> RECOVERED
+[queue] running: /usr/bin/python3 -u analysis/lane_gpu_twooffset.py sweep glibc 0 4294967296 --ckpt analysis/gl_vdelete.json --chunk 131072 --n 1200

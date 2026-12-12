@@ -1,0 +1,144 @@
+{
+ "page": "03.jpg",
+ "ciphertext_runes": 394,
+ "plaintext_runes": 383,
+ "key": "DIVINITY",
+ "key_values": [
+  23,
+  10,
+  1,
+  10,
+  9,
+  10,
+  16,
+  26
+ ],
+ "corpus_plaintext_head": "WELCOMEWELCOMEPILGRIMTOTHEGREATJOURNEYTOWARDTHEENDOALLTHNGSITISNOTANEASYTRIPBUTORTHOSEWHOINDTHEIRWAYHEREITISANECESSARYON",
+ "direct_agreement": 61,
+ "direct_first_mismatch": 48,
+ "head": "WELCOMEWELCOMEPILGRIMTOTHEGREATJOURNEYTOWARDTHEENDOGHFJOLNFMDAF",
+ "greedy": {
+  "consumed_ciphertext": 394,
+  "consumed_plaintext": 378,
+  "interrupters": 16,
+  "mismatches": 325,
+  "interrupt_rune_values": [
+   0,
+   1,
+   4,
+   5,
+   11,
+   12,
+   13,
+   19,
+   20,
+   21,
+   26,
+   27
+  ],
+  "first_interrupts": [
+   {
+    "pos": 48,
+    "rune": "F",
+    "value": 0
+   },
+   {
+    "pos": 50,
+    "rune": "U",
+    "value": 1
+   },
+   {
+    "pos": 56,
+    "rune": "P",
+    "value": 13
+   },
+   {
+    "pos": 76,
+    "rune": "C",
+    "value": 5
+   },
+   {
+    "pos": 162,
+    "rune": "P",
+    "value": 13
+   },
+   {
+    "pos": 178,
+    "rune": "EO",
+    "value": 12
+   },
+   {
+    "pos": 179,
+    "rune": "J",
+    "value": 11
+   },
+   {
+    "pos": 253,
+    "rune": "Y",
+    "value": 26
+   },
+   {
+    "pos": 257,
+    "rune": "R",
+    "value": 4
+   },
+   {
+    "pos": 289,
+    "rune": "NG",
+    "value": 21
+   },
+   {
+    "pos": 315,
+    "rune": "IA",
+    "value": 27
+   },
+   {
+    "pos": 323,
+    "rune": "R",
+    "value": 4
+   }
+  ],
+  "first_mismatches": [
+   {
+    "pos": 49,
+    "got": "H",
+    "want": "A"
+   },
+   {
+    "pos": 51,
+    "got": "J",
+    "want": "L"
+   },
+   {
+    "pos": 52,
+    "got": "O",
+    "want": "L"
+   },
+   {
+    "pos": 53,
+    "got": "L",
+    "want": "TH"
+   },
+   {
+    "pos": 54,
+    "got": "N",
+    "want": "NG"
+   },
+   {
+    "pos": 55,
+    "got": "F",
+    "want": "S"
+   },
+   {
+    "pos": 57,
+    "got": "D",
+    "want": "I"
+   },
+   {
+    "pos": 58,
+    "got": "A",
+    "want": "T"
+   }
+  ]
+ }
+}
