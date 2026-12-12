@@ -125,6 +125,32 @@ def scores_min(ct, keys, QLOG, windows=4, window=W):
     return out
 
 
+def scores_path(ct, keys, QLOG, windows=4, window=W, slack=1):
+    """score a key by the best path of window phases that drifts at most one step a window
+
+    The faults the body has each move the key one step, so a page's phases form a path, not a free choice per window; this
+    keeps only the explanations a real page could produce (lane 430).
+    """
+    import qscreen
+    qm, qs = qscreen.QUAD_NULL
+    segs = segments(ct, window, windows)
+    keys = _i32(keys)
+    n, L = keys.shape
+    flat = np.concatenate(segs) if segs else np.zeros(0, np.int64)
+    seg_off = np.cumsum([0] + [len(s) for s in segs[:-1]]).astype(np.int32)
+    seg_len = np.array([len(s) for s in segs], dtype=np.int32)
+    out = np.empty(n, dtype=np.float32)
+    f = lib().coarse_scores_path
+    i, fp = ctypes.c_int, ctypes.POINTER(ctypes.c_float)
+    ip = ctypes.POINTER(ctypes.c_int)
+    f.argtypes = [ip, i, i, ip, ip, ip, i, fp, ctypes.c_float, ctypes.c_float, i, fp]
+    f(keys.ctypes.data_as(ip), n, L,
+      _i32(flat).ctypes.data_as(ip), _i32(seg_off).ctypes.data_as(ip), _i32(seg_len).ctypes.data_as(ip), len(segs),
+      np.ascontiguousarray(QLOG, dtype=np.float32).ctypes.data_as(fp), float(qm), float(qs), int(slack),
+      out.ctypes.data_as(fp))
+    return out
+
+
 def threads():
     return os.environ.get("OMP_NUM_THREADS", str(os.cpu_count()))
 

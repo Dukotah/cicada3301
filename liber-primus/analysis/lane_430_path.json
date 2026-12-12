@@ -1,0 +1,139 @@
+{
+ "keys": [
+  3,
+  7,
+  11,
+  17,
+  23,
+  5
+ ],
+ "random_keys": 2000000,
+ "cells": [
+  {
+   "drop": 0.0,
+   "windows": 4,
+   "aggregations": {
+    "mean": {
+     "true_key": -14.047,
+     "random_max": -19.655,
+     "gap": 5.608
+    },
+    "min": {
+     "true_key": -16.974,
+     "random_max": -22.08,
+     "gap": 5.105
+    },
+    "path": {
+     "true_key": -17.697,
+     "random_max": -20.063,
+     "gap": 2.366
+    }
+   }
+  },
+  {
+   "drop": 0.0,
+   "windows": 6,
+   "aggregations": {
+    "mean": {
+     "true_key": -14.411,
+     "random_max": -19.655,
+     "gap": 5.244
+    },
+    "min": {
+     "true_key": -16.974,
+     "random_max": -21.496,
+     "gap": 4.522
+    },
+    "path": {
+     "true_key": -16.25,
+     "random_max": -19.489,
+     "gap": 3.239
+    }
+   }
+  },
+  {
+   "drop": 0.0,
+   "windows": 8,
+   "aggregations": {
+    "mean": {
+     "true_key": -13.297,
+     "random_max": -18.526,
+     "gap": 5.229
+    },
+    "min": {
+     "true_key": -16.974,
+     "random_max": -21.379,
+     "gap": 4.405
+    },
+    "path": {
+     "true_key": -15.497,
+     "random_max": -19.626,
+     "gap": 4.129
+    }
+   }
+  },
+  {
+   "drop": 0.05,
+   "windows": 4,
+   "aggregations": {
+    "mean": {
+     "true_key": -18.142,
+     "random_max": -19.713,
+     "gap": 1.571
+    },
+    "min": {
+     "true_key": -20.638,
+     "random_max": -22.777,
+     "gap": 2.139
+    },
+    "path": {
+     "true_key": -22.256,
+     "random_max": -21.985,
+     "gap": -0.271
+    }
+   }
+  },
+  {
+   "drop": 0.05,
+   "windows": 6,
+   "aggregations": {
+    "mean": {
+     "true_key": -17.949,
+     "random_max": -20.831,
+     "gap": 2.882
+    },
+    "min": {
+     "true_key": -20.638,
+     "random_max": -22.751,
+     "gap": 2.113
+    },
+    "path": {
+     "true_key": -20.538,
+     "random_max": -22.232,
+     "gap": 1.694
+    }
+   }
+  },
+  {
+   "drop": 0.05,
+   "windows": 8,
+   "aggregations": {
+    "mean": {
+     "true_key": -14.639,
+     "random_max": -20.006,
+     "gap": 5.367
+    },
+    "min": {
+     "true_key": -20.638,
+     "random_max": -22.79,
+     "gap": 2.151
+    },
+    "path": {
+     "true_key": -20.568,
+     "random_max": -21.32,
+     "gap": 0.752
+    }
+   }
+  }
+ ]
+}

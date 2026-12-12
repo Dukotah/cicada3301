@@ -1,18 +1,23 @@
-/* coarse_kernel: pscreen.coarse as flat arrays, OpenMP-parallel.
+/* coarse_kernel: pscreen.coarse as flat arrays, OpenMP-parallel, with three aggregations.
 
    For every key the kernel repeats pscreen's statistic exactly: per window the best standardised quadgram score over all
-   phases of the key, then the best mean over the spans.  The point is speed - the numpy version spends 528 table gathers a
-   key in interpreted vector calls, this one is a single tight loop per thread.
+   phases of the key.  What differs between the three entry points is how the window scores are combined.
+
+     coarse_scores       the best mean over the given spans - the sweep's screen since lane 417;
+     coarse_scores_min   the worst window a key touches (EXP-428: measured, no better than the mean);
+     coarse_scores_path  the best path of phases that drifts by at most one step a window (lane 430: the faults move the
+                         key by one, so a free choice of phase per window is more freedom than a real page allows).
 
    Build:
      gcc -O3 -march=native -fopenmp -shared -fPIC -o analysis/coarse_kernel.so analysis/coarse_kernel.c
 
-   The caller passes plain arrays; see analysis/cscreen.py for the wrapper and the agreement check.
+   The caller passes plain arrays; see analysis/cscreen.py for the wrapper and the agreement checks.
 */
 #include <stddef.h>
 
 #define MAXW 64
 #define MAXLEN 512
+#define MAXL 32
 
 void coarse_scores(const int *keys, int n, int L,
                    const int *seg, const int *seg_off, const int *seg_len, int nseg,
@@ -68,12 +73,6 @@ void coarse_scores(const int *keys, int n, int L,
     }
 }
 
-/* The same per-window scores, aggregated by the *worst* window instead of a mean over spans.
-
-   K-INST-55 found the maximum of the mean-aggregated score is set by keys that fit part of a window; asking a key to read
-   well in every window it touches should suppress exactly that, because a partial fit cannot pass all of them.  The loop
-   is identical to coarse_scores above, so the per-window numbers are comparable between the two.
-*/
 void coarse_scores_min(const int *keys, int n, int L,
                        const int *seg, const int *seg_off, const int *seg_len, int nseg,
                        const float *QL, float qm, float qs,
@@ -113,5 +112,72 @@ void coarse_scores_min(const int *keys, int n, int L,
                 worst = best;
         }
         out[i] = worst;
+    }
+}
+
+/* Phases must form a path that drifts by at most one step a window.
+
+   An interrupter, a dropped rune or a re-draw each move the key one step, so window w+1 sits at the phase of window w or a
+   neighbour of it.  Letting every window choose freely - what coarse_scores does - is more freedom than a real page has,
+   and K-INST-55 showed the noise uses exactly that freedom.  The dynamic programme costs nseg * L * 3 additions a key.
+*/
+void coarse_scores_path(const int *keys, int n, int L,
+                        const int *seg, const int *seg_off, const int *seg_len, int nseg,
+                        const float *QL, float qm, float qs, int slack,
+                        float *out)
+{
+    int ph, w, j;
+
+#pragma omp parallel for schedule(static)
+    for (int i = 0; i < n; i++) {
+        const int *k = keys + (size_t)i * (size_t)L;
+        float score[MAXW][MAXL];
+        float prev[MAXL], cur[MAXL];
+        if (L > MAXL || nseg > MAXW) {
+            out[i] = -1e18f;
+            continue;
+        }
+        for (w = 0; w < nseg; w++) {
+            const int *s = seg + seg_off[w];
+            int m = seg_len[w];
+            int nq = m - 3;
+            for (ph = 0; ph < L; ph++) {
+                int kk[MAXLEN];
+                int p[MAXLEN];
+                for (j = 0; j < m; j++) {
+                    int t = ph + j;
+                    kk[j] = k[t % L];
+                    p[j] = s[j] - kk[j];
+                    if (p[j] < 0)
+                        p[j] += 29;
+                }
+                float acc = 0.0f;
+                for (j = 0; j < nq; j++) {
+                    int idx = ((p[j] * 29 + p[j + 1]) * 29 + p[j + 2]) * 29 + p[j + 3];
+                    acc += QL[idx];
+                }
+                score[w][ph] = (acc / (float)nq - qm) / qs;
+            }
+        }
+        for (ph = 0; ph < L; ph++)
+            prev[ph] = score[0][ph];
+        for (w = 1; w < nseg; w++) {
+            for (ph = 0; ph < L; ph++) {
+                float best = -1e18f;
+                for (int d = -slack; d <= slack; d++) {
+                    int q = ph + d;
+                    if (q >= 0 && q < L && prev[q] > best)
+                        best = prev[q];
+                }
+                cur[ph] = best + score[w][ph];
+            }
+            for (ph = 0; ph < L; ph++)
+                prev[ph] = cur[ph];
+        }
+        float top = prev[0];
+        for (ph = 1; ph < L; ph++)
+            if (prev[ph] > top)
+                top = prev[ph];
+        out[i] = top / (float)nseg;
     }
 }

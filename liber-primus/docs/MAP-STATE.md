@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **280** — bounded 70, established 140, open 23, superseded 43, unverified 4
+claims: **281** — bounded 70, established 141, open 23, superseded 43, unverified 4
 
-experiments: **191**
+experiments: **192**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,6 +22,8 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
+* K-INST-47 — analysis/coarse_kernel.c (changed)
+* K-INST-47 — analysis/cscreen.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -616,6 +618,9 @@ Drifted:
 * **K-INST-58** [established]: The sweep's pools contain no readable candidate: the best lexicon coverage over four thousand eight hundred decodings of a block is 0.039 to 0.065, against 0.253 for a page that really carries its key and 0.004 for random keys - so the quadgram screen is not underrating a page that would read.
   * Orthogonal re-reading of nine finished blocks: top eight hundred pool keys times six rotations, scored by the book's own lexicon rather than by quadgrams. Baseline 0.003-0.004 a page; every page's best is between 0.039 and 0.065, a factor of four below the planted key's 0.253. The residual fragments are partial fits (page 23 yields THAT and THNG and no sentence). What it settles for the map: the six-rune negatives are confirmed by an instrument that shares nothing with the one that produced the pools, which is the check a single scorer can never make for itself.
   * evidence: `analysis/lane_429_pool_lexical.json`*, `analysis/lane_429_pool_lexical.py`*
+* **K-INST-59** [established]: Constraining the window phases to a path that drifts at most three steps a window lowers the space's noise maximum by about two units (-18.774 to -20.9 at eight windows) and lifts the gap on a clean plant (5.476 to 5.773), but loses two units of gap once a page drops five per cent of its runes (5.423 to 3.283): the path buys a quieter screen and pays for it where the faults are.
+  * Third aggregation in the kernel: same per-window and per-phase scores, best phase path with bounded drift. Eight windows, two million random keys a cell: clean gap 5.476 for the mean against 5.669, 5.544 and 5.773 for slack one, two and three, with noise maxima -18.774 against -21.2, -20.7 and -20.9; at five per cent dropped runes, 5.423 for the mean against 0.831, 3.285 and 3.283. Two faults inside one twenty-five-rune window need a jump of two, so a bounded path misreads the windows after it - which is precisely the fault K-INST-54 showed eight windows were bought to survive. Kept for the m…
+  * evidence: `analysis/lane_430b_slack.json`*, `analysis/lane_430_path.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1952,6 +1957,10 @@ Drifted:
   * method: The lexicon is the orthogonal test: decode and count how much of the result the book's own six-hundred-word vocabulary covers. For each finished block the top eight hundred pool keys are decoded at all six rotations - four thousand eight hundred readings a page, since the screen reports a key stream and not a phase - and the best coverage is set against two references: two hundred random keys on the same page, and the plant, where a real reading is known (analysis/lane_429_pool_lexical.py).
   * result: Nothing readable is in the pools. Random keys cover 0.003 to 0.004 of the text (worst case 0.05); the best of four thousand eight hundred readings a page covers 0.039 to 0.065 - four times below the 0.253 the plant's true key reaches and only a whisker above the random maximum. The fragments that do appear are the partial fits K-INST-55 described: page 23's best reading contains THAT and THNG and nothing else. So the sweep's negative is not an artefact of quadgram scoring: a page that read as words anywhere in the pool would have shown up here, and none of the nine does.
   * artifacts: `analysis/lane_429_pool_lexical.json`
+* **EXP-430-PATHPHASE** [inconclusive] If the screen respects the physics - the phase can only drift by a step a window, because every fault moves the key by one - does it beat the free choice of phase per window?
+  * method: A third aggregation in the compiled kernel: the per-window, per-phase scores are the same, but the score is the best path of phases whose drift between neighbouring windows is at most a set number of steps, found by a dynamic programme in nseg * L * (2 * slack + 1) additions a key (analysis/coarse_kernel.c, coarse_scores_path). Measured against the mean on the same pages and the same random keys: a plant with four interrupters and re-draws, clean and with five per cent dropped runes, at eight windows, with slack one, two and three (analysis/lane_430_path.py, analysis/lane_430b_slack.py).
+  * result: The constraint works and it does not win. On a clean page it beats the mean: the noise maximum falls from -18.774 to -20.9 and the gap rises from 5.476 to 5.773 at slack three. On a page that drops five per cent of its runes the order reverses - the mean holds a gap of 5.423 while slack one collapses to 0.831, slack two to 3.285 and slack three to 3.283 - because two faults inside one twenty-five-rune window need a jump of two, which is exactly what the path forbids. No setting dominates: the path buys a lower noise floor and pays for it exactly where the body's own faults live, so the mean o…
+  * artifacts: `analysis/lane_430b_slack.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
