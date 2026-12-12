@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **290** — bounded 71, established 148, open 23, superseded 44, unverified 4
+claims: **291** — bounded 71, established 149, open 23, superseded 44, unverified 4
 
-experiments: **200**
+experiments: **201**
 
 ## Frontier
 
@@ -635,6 +635,9 @@ Drifted:
 * **K-INST-63** [established]: The screen's noise maximum depends on how much page it can read: blocks of 76 to 131 runes reach -16.5 to -18.7 where blocks of 240 and up reach -18.5 to -20.0, because a short block gives only three twenty-five-rune windows to average. A bar for a page therefore has to be set at its own length.
   * Fifty-six blocks, one climb each, sorted by length: 76, 85, 92 and 131 runes give -16.623, -16.845, -16.532 and -18.720; 196 to 273 runes give -18.479 to -19.931 with a mean of -19.325 and a scatter of half a unit. The cause is arithmetic: with four windows of twenty-five runes a 92-rune block fills three of them, so the score is a mean over two of them instead of four and its maximum over any search rises accordingly. Practice for the map: per-page bars, and no comparison between blocks of very different length.
   * evidence: `analysis/lane_438_climb_corpus.json`*
+* **K-INST-64** [established]: Reading a page in shorter windows does not tighten the bar: against the twenty-five-by-four setting in use, twelve-by-six loses 1.5 units of signal to gain half a unit of floor and eight-by-eight loses the margin altogether (gaps 0.485 to 1.387 against 3.393 to 6.176).
+  * Four settings on the same pages, the plant providing the signal and the climb the floor: 25x4 signal -13.139, floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 for blocks of 92, 76 and 85 runes and 5.340, 6.176 for 240 and 262; 16x5 signal -14.669, gaps 1.839-2.788; 12x6 signal -14.607, gaps 1.627-2.623; 8x8 signal -13.879, gaps 0.485-1.387. Cause: a window of eight runes carries five quadgrams where twenty-five carries twenty-two, so the per-window score is noisier and the best phase across windows is worth less. The map's short blocks - 76 to 131 runes - keep a margin of about three and a…
+  * evidence: `analysis/lane_440_windowlen.json`*, `analysis/lane_440_windowlen.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2022,6 +2025,10 @@ Drifted:
   * method: The thousand-restart climb of lane 437 on all fifty-six unsolved blocks, each beside its own rune-shuffled control, the sweep's exhaustive maximum quoted where it exists (analysis/lane_438_climb_corpus.json). The highest pages were then decoded with the rotation and interrupter search and read by the lexicon (analysis/lane_439_deep55.py).
   * result: Fifty-six blocks, all negative, and the outliers explain themselves. Climb values run from -20.003 to -16.532 against a mean of -19.325, and every value above -18.8 belongs to a short block: page 67 at 92 runes, 71 at 76, 72 at 85, 38 at 131 - pages on which the screen has only three twenty-five-rune windows to average, so its noise maximum rises. Where the sweep has also run, fourteen blocks, the climb returns the exhaustive maximum exactly on thirteen and 0.134 short on page 22, never long. And the highest pages decode to nothing: page 55's key EWODOB repairs to -13.659 with coverage 0.013,…
   * artifacts: `analysis/lane_438_climb_corpus.json`
+* **EXP-440-WINDOWLEN** [negative] The short blocks have a higher noise floor because they fill only three of four windows (K-INST-63); does reading the same page in more, shorter windows tighten their bar?
+  * method: Four settings - twenty-five runes by four windows, sixteen by five, twelve by six, eight by eight - applied to the same pages: the short blocks that stood out (67, 71, 72 at 92, 76 and 85 runes, 38 at 131), a medium one (55), a long one (16), and the plant, whose key is known, so each setting has a signal as well as a floor. The climb finds each page's maximum under each setting and the gap is the signal minus that maximum (analysis/lane_440_windowlen.py).
+  * result: The setting in use wins on every page. Signal and floor by setting: twenty-five by four gives a planted key of -13.139 and floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 on the short blocks and 5.340 and 6.176 on the long ones; sixteen by five drops the signal to -14.669 and the gaps to 1.839-2.788; twelve by six gives -14.607 and gaps 1.627-2.623; eight by eight gives -13.879 and gaps 0.485-1.387. Shorter windows cost the signal faster than they cost the noise, because a window of eight runes carries five quadgrams where one of twenty-five carries twenty-two. So the short blocks keep a …
+  * artifacts: `analysis/lane_440_windowlen.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 148 |
+| ПРОВЕРЕНО | 149 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 44 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 200 |
-| **всего записей** | **490** |
+| экспериментов всего | 201 |
+| **всего записей** | **492** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -167,6 +167,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-61` | A monotone phase path - the shape the body's mechanism implies, since a re-draw moves the key forward and no bare F moves it back - does not beat the free choice per window: it collapses to a gap of… | Re-draw-only plant, three aggregations, four and eight windows, one and a half million random keys a cell: free choice 6.283 and 6.557, symmetric path 6.643 and 5.129, monotone path 0.133 and 1.138. With re-draws plus interrupters the order changes again (4.632, 1.817, 4.767). The measurement is at its own resolution… | `lane_434_monotone.json` |
 | `K-INST-62` | A thousand-restart coordinate ascent on the sweep's statistic reproduces the exhaustive 29^6 maximum to the digit on every block tried (-19.315, -19.392, -19.304, -19.874) in about a second, and its… | Validation: plant key recovered as BDCOWJ at -14.047 (the planted stream rotated); four blocks matched key-for-key against the exhaustive sweep. Floor and control, same statistic, rune-shuffled copy of the page as the control: six runes -19.3 with excess +0.43, +0.09, -0.15, -0.29; eight runes -17.59 to -18.33 with ex… | `lane_437_climb.json` |
 | `K-INST-63` | The screen's noise maximum depends on how much page it can read: blocks of 76 to 131 runes reach -16.5 to -18.7 where blocks of 240 and up reach -18.5 to -20.0, because a short block gives only three… | Fifty-six blocks, one climb each, sorted by length: 76, 85, 92 and 131 runes give -16.623, -16.845, -16.532 and -18.720; 196 to 273 runes give -18.479 to -19.931 with a mean of -19.325 and a scatter of half a unit. The cause is arithmetic: with four windows of twenty-five runes a 92-rune block fills three of them, so… | `lane_438_climb_corpus.json` |
+| `K-INST-64` | Reading a page in shorter windows does not tighten the bar: against the twenty-five-by-four setting in use, twelve-by-six loses 1.5 units of signal to gain half a unit of floor and eight-by-eight los… | Four settings on the same pages, the plant providing the signal and the climb the floor: 25x4 signal -13.139, floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 for blocks of 92, 76 and 85 runes and 5.340, 6.176 for 240 and 262; 16x5 signal -14.669, gaps 1.839-2.788; 12x6 signal -14.607, gaps 1.627-2.623; 8x8 signal… | `lane_440_windowlen.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -540,6 +541,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-437-CLIMB` | Can a thousand-restart coordinate ascent on the modern screen reproduce the exhaustive sweep at six runes, and does it then reach key lengths the exh… | negative | `` |
 | `EXP-438-CORPUSCLIMB` | Can the whole corpus be decided at six runes in minutes rather than in an overnight sweep, and does any block exceed its own shuffled control? | pass | `` |
 | `EXP-439-CORPUSCLIMB2` | With the climb run over every unsolved block, does any page stand out - and where do its highest values come from? | pass | `` |
+| `EXP-440-WINDOWLEN` | The short blocks have a higher noise floor because they fill only three of four windows (K-INST-63); does reading the same page in more, shorter wind… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
