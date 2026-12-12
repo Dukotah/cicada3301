@@ -128,7 +128,8 @@ def main():
                 sel = pos % w == col
                 C[offs[ci] + (pos[sel] // w)] = V[sel]
             sc, ww, LL, pp = scan(C)
-            found = bool(ww == w and LL == L and list(pp) == list(perm))
+            # a reported period that is a multiple of the true one is the same decode
+            found = bool(ww == w and list(pp) == list(perm) and LL % L == 0)
             out["plant"]["%d_%d" % (w, L)] = dict(true_width=w, true_lag=L, true_perm=list(perm),
                                                    found=found, z=round(sc, 2), width=ww, lag=LL, perm=list(pp),
                                                    cleartext_z=round(l456.quad_score(pt), 2))
