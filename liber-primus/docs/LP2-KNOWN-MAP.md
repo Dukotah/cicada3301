@@ -372,3 +372,39 @@ page (K-OPEN-18). (2) Exhaustive search over keys of length four to six, where t
 ascent useless but enumeration is still finite (K-OPEN-19). (3) A crib: any phrase known to sit on a
 page turns the repair into a nuisance parameter instead of the central unknown. (4) The page images,
 for K-OPEN-14 and for the whole glyph-census chain (K-OPEN-09, K-OPEN-13).
+
+## 14. Three things the map did not know: where the suppression lives, how fine the period search really was, and what a six-rune key costs
+
+**The suppression is blind to words.** The lag-1 deficit had two candidate authors and they disagree
+about one thing — whether words exist. A redraw on the symbol stream sees only runes; a spelling rule
+of the kind runic writing uses for its geminates lives inside words and would say nothing about the
+junction between two. Splitting the corpus's 13 815 lag-1 adjacencies on that line settles it: inside
+words 107 equal pairs of 13 084 where the pages' own monograms give 451.13 (ratio 0.2372, z −16.49),
+across the 731 word junctions 6 of 25.17 (ratio 0.2384, z −3.89). The same ratio to the third decimal
+on a sample four times smaller, and flat per rune as well — every frequent rune sits between −4.0 and
+−3.5 sigma of its own expectation, so the redraw does not care which rune repeated (K-COR-68,
+EXP-324-ANATOMY). Both facts are exactly what the repair model of section 13 assumes and neither had
+ever been shown. The merged-glyph reading is boundary-blind too and is not touched by this; it is dead
+on its own round trip (K-COR-61).
+
+**The older periodogram was the weak one.** The lag-coincidence spectrum could only see whether
+`c_i == c_i+d`. For a periodic key the whole difference `c_i − c_i+d` is key-free at every multiple of
+the period, so the chi-square over all twenty-nine classes is a strictly more sensitive periodogram on
+the same pairs — and the repair's dilution of alignment can be charged against it explicitly. Power
+first: the book's own cleartext, enciphered with a period-13 key and put through the same repair, cut
+to the corpus's own length, reaches 574.8 at d = 13; the permutation null over the same 299 lags (400
+shuffles keeping every page's monograms and length) has median 53.4, 95th percentile 62.8, maximum
+79.0. The corpus's largest value is 59.9 at d = 11, family-wise p = 0.125, with 49.7, 48.2, 46.3
+behind it — the smooth tail of a null and not a peak (K-COR-69, EXP-325-DIFFSPEC). So no period from
+2 to 300, and this time the silence has a measured sensitivity: the test is ten times finer than the
+corpus's maximum.
+
+**The next key length is a wall, and its height is now a number.** 29⁶ = 594 823 381. A screen that
+works on one page (true key first of 200 000, projected top 3 000 of the whole space) loses four
+orders of magnitude of rank as soon as pages are pooled, because unrelated pages contribute pure noise
+to the sum; and the throughput, measured rather than hoped, is 16 million element-operations a second,
+which is 31 hours for twenty windows at six phase shifts on a single page (K-OPEN-20,
+EXP-326-SIXCOST). Six-rune keys are therefore still alive and will stay alive until a screen exists
+that is both phase-free and an order of magnitude faster. Five-rune keys are being walked now
+(lane 319, page 31 of 60 at the last checkpoint, control at rank 1), four-rune keys are closed
+(K-COR-64).
