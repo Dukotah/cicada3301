@@ -1093,4 +1093,6 @@ gate does not carry that calibration, **C14 is an invitation to break it.**
 | **Luxia** (陆夏) | **Crossed C9** (V-NULL): an exact algebraic null-filter + joint GP-rune Viterbi reads the rejection loop the reference beam scores 0/40 — 0.88 / 0.95 on two fresh seeds, wrong-key FP 0.00, C3 gates 7/7 | [#37](https://github.com/Dukotah/cicada3301/pull/37), [#38](https://github.com/Dukotah/cicada3301/issues/38) |
 | **Luxia** (陆夏) | **Crossed C2**: a Neyman-Pearson LLR short-window recognizer hits 0.62–0.64 TPR@1%FPR (held-out registers 0.82–0.90) against the 0.408 quadgram baseline | [#34](https://github.com/Dukotah/cicada3301/pull/34), [#16](https://github.com/Dukotah/cicada3301/issues/16) |
 
+| **branchjosh-arch** | Resolved the Round 47/48 D/M ambiguity at rune 9877 against the pinned full-res scan: the glyph matches **ᛞ D** (binary-mask IoU **0.931** vs 0.720 for M, threshold-invariant) — confirmed here independently. Canon retained | [#40](https://github.com/Dukotah/cicada3301/issues/40) |
+
 Your name goes here when a checker says you're done and we confirm it.
