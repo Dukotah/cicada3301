@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **263** — bounded 68, established 125, open 23, superseded 43, unverified 4
+claims: **264** — bounded 68, established 126, open 23, superseded 43, unverified 4
 
-experiments: **174**
+experiments: **175**
 
 ## Frontier
 
@@ -710,6 +710,9 @@ Drifted:
 * **K-EX-33** [established]: The key is not a phrase from the external corpora the puzzle's own literary allusions point at: rune poem, Mabinogion, Self-Reliance, thematic and expanded word lists, the King James Bible, at lengths 8 to 24, in either sign.
   * 101 133 deduplicated substrings, both signs, eighty-rune prefixes, sixty blocks: best unsolved z 9.26 against a permuted-key null of 10.30, medians 7.04 against 7.17. The known pages fall out at z 18.2, 15.6, 15.2 and 15.1 with DIUINITY and FIRFUMFERENFE - present in the pool only because Kris Yotam's transcription is one of the corpora - so the instrument is calibrated on the same sweep that excludes the family. With K-COR-47 (the book's forty-six words) and K-EX-32 (every substring of its cleartext, 8 to 80), both literary sources of a key are now closed.
   * evidence: `analysis/lane_397_corpora_keys.json`*, `analysis/lane_397_corpora_keys_shuffled.json`*
+* **K-EX-34** [established]: A key made by joining two or three of the book's own thematic words is excluded: 70 362 such keys score at best -40.15 over the fifty-six unsolved blocks where the same runes permuted reach -38.07.
+  * Forty-one thematic words, every ordered pair and triple of joined length 8 to 40 runes, both signs, pscreen's two-window screen on the book-register mixture, all fifty-six unsolved blocks. Real: max -40.15 (PILGRIMAGEJOURNEYLIBERPRIMUS on page 32), median -42.46. Matched null - each key's runes permuted, same lengths and count, same blocks: max -38.07, median -41.09. The null is the better of the two, so the phrase structure contributes nothing and the family is out. The two keys the book does state are one word (DIVINITY) and a phrase of the page's own title (FIRFUMFERENFE), and neither form…
+  * evidence: `analysis/lane_410_wordpairs.json`*, `analysis/lane_410_wordpairs_null.json`*
 
 ### 5. Instruments and their limits
 
@@ -1816,12 +1819,16 @@ Drifted:
   * artifacts: `analysis/lane_407_pscreen.py`
 * **EXP-408-PSCREENS** [pass] Can the corrected screen be run over the real corpus, and what does it report on live pages?
   * method: analysis/lane_408_pscreen_sweep.py enumerates the 29^6 space for a page in batches of 100 000, scores with pscreen's two windows on the book-register mixture, keeps a 4 000-key pool, is resumable by batch offset, and finishes each page by re-ranking the pool over eight windows, confirming the best fifty with qforward, and searching the winner's F runes for interrupters. Launched on the first four unsolved blocks (16, 17, 18, 19), one process a page.
-  * result: Running at 115 000 keys a second per process on the loaded machine, i.e. about 1.4 hours per page, with the state file resuming correctly after a 10^6-key slice. The first live page was still in its coarse pass when this was recorded, so the lane stands as the corrected campaign's instrument and harness rather than as a result on a page.
+  * result: Running at 46 000 to 115 000 keys a second per process and resuming correctly from a state file. The six-rune sweep on the rig's rigid screen was stopped once K-INST-39 and K-INST-40 showed its screen cannot see a page whose first interrupter falls in the opening, and the seven pages it had finished were audited as noise (K-INST-44). Eight queue shards now walk the fifty-two unsolved blocks round-robin, each running this lane page after page so no core idles between pages; the estimated cost is two and a half hours a page and some twenty hours for the corpus, which is the price of a screen th…
   * artifacts: `analysis/lane_408_pscreen_sweep.py`
 * **EXP-409-DELETIONS** [pass] Does a window-based screen also survive dropped runes, the mirror of the interrupter fault?
   * method: Plant six-rune keys in book English and fault them five ways: clean, four interrupters in the opening, 2 per cent of runes dropped with the key still turning, 5 per cent dropped, and interrupters with 2 per cent dropped. Score each with one window (the rig's rigid case, twenty-five runes at a fixed phase) and with pscreen's two windows, against 60 000 random keys, three plantings a cell (analysis/lane_409_deletions.py).
   * result: Windows absorb both faults and the second one cheaply. Mean z, rigid then pscreen: clean 16.2 and 20.8; four early interrupters 6.2 and 7.8; 2 per cent dropped 13.5 and 15.3; 5 per cent dropped 9.1 and 12.4; interrupters plus 2 per cent dropped 5.8 and 7.4. Dropped runes cost less than interrupters at comparable rates because they are spread through the window while an early interrupter breaks the rest of the window it falls in. In every cell the window screen is at least as good as the rigid one, and the worst cell still sits at z 7.4, where the expected number of random keys of the whole sp…
   * artifacts: `analysis/lane_409_deletions.py`
+* **EXP-410-WORDPAIRS** [negative] Is the key two or three of the book's own thematic words joined, which no earlier family covered?
+  * method: The forty-one thematic words the repo collected give every ordered pair and triple whose joined length is 8 to 40 runes - 70 362 unique keys in 33 length classes - scored in both signs on all fifty-six unsolved blocks with pscreen's two-window screen on the book-register mixture. The matched null permutes each key's runes, keeping lengths and count, and the whole sweep is run twice so the comparison is like for like (analysis/lane_410_wordpairs.py).
+  * result: Excluded, and the null comes out ahead. Real family: best block score -40.15 (page 32, key PILGRIMAGEJOURNEYLIBERPRIMUS), median -42.46. Permuted null: best -38.07, median -41.09. Both sweeps hold 70 362 keys of the same lengths over the same fifty-six blocks, so phrase structure buys nothing here - the real keys score slightly worse than the same runes shuffled. With K-COR-47 (single words) and K-EX-32 (every substring of the cleartext) this closes the book's own vocabulary in all three forms: one word, adjacent phrase, and non-adjacent combination.
+  * artifacts: `analysis/lane_410_wordpairs.py`
 * **EXP-411-REPORT** [pass] Can a sweep's winner be turned into a comparable verdict, and what are the rigid sweep's winners worth?
   * method: analysis/lane_411_report.py reads either sweep's state file, decodes the winner over the whole block, measures dictionary coverage, computes the qforward whole-page margin against 60 random keys of the same length, and searches the block's F runes for interrupters. Read-only, so it can be run on sweeps still in flight.
   * result: The stage works and it puts the rigid sweep's candidates where the map needs them. Fourteen blocks reported (the seven finished by the old sweep, plus its first-page records): every one has coverage 0.000 with zero dictionary words, and qforward z between 3.3 and 5.6 - the noise band, since a planted six-rune key measures at least 22.6 (K-INST-37). Searching each winner's F runes for interrupters does not lift any of them above zero coverage either. So the seven pages the rigid sweep has completed so far contain no candidate, and the threshold for taking a later one seriously is now stated.
