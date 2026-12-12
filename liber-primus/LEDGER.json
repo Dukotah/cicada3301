@@ -17430,7 +17430,7 @@
    "threshold": "PREREG.md: top 40 per text at L=120 re-decoded at L=480 from the same start and offset; flag at IoC*29 >= 1.30.",
    "control_detail": "aim.json instrument plants; plus a built-in positive control: the Liber Primus ciphertext used as a key contains LP2 itself, and at that alignment (offset = start + 180) the sweep returns IoC*29 = 29.0 (decode collapses to one rune). That band (+-16) is masked and the family re-screened so its other alignments are adjudicated.",
    "null": "Uniform-random-key stage-2 best of the T1a null: 1.144 (confirm_null.json).",
-   "result": "49 of 99 texts; 223,858,512 decodes; stage-1 max 1.669; stage-2 best 1.149 (bar 1.30); 0 flags. Self-match control: IoC 29.0 at the LP2-on-itself alignment.",
+   "result": "84 of 99 texts; 550,519,392 decodes; stage-1 max 1.751; stage-2 best 1.149 (bar 1.30); 0 flags. Self-match control: IoC 29.0 at the LP2-on-itself alignment.",
    "coverage": "Every offset of every text (up to len - 480), keys as GP rune indices via the validated English mapping (campaign18_skip eng_to_idx), starts = LP2 start + 7 section starts, both signs, keyskip1. The standing keytext lanes covered 4 offsets per text (R26-B) and English only.",
    "not_covered": [
     "V-DELETE / V-SILENT constructions",

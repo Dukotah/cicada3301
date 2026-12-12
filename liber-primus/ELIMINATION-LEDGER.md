@@ -1477,6 +1477,6 @@ Record: `analysis/round49/SYNTHESIS.md`; rows `R49-*` in `LEDGER.json`.
 | R49-T1-HASHPHRASE | 14,096 phrase forms × md5/sha1/sha256/sha512 × chain/ctr × 3 reductions | negative, 0 flags (bar not fixed before data, disclosed) |
 | R49-T1-PHP-MTRAND-FULL | PHP legacy-twist mt_rand(0,28), all 2^32 seeds, sign −1 | negative, 0 flags (best L=480 1.049) |
 | R49-T1-BASH-ORDERFREE | bash 4.2 orbit, 2 ABIs × 2 signs × keyskip1/2, order-free | negative, 0 flags (stage-2 best 1.124) |
-| R49-T1-TEXTS-EVERYOFFSET | every library text (99) as running key at every offset × 8 starts × 2 signs | see row (running at filing; 0 flags so far) |
+| R49-T1-TEXTS-EVERYOFFSET | every library text (99) as running key at every offset × 8 starts × 2 signs | partially-run: 84/99 texts, 551 M decodes, 0 flags (stage-2 best 1.149) |
 | R49-W1-LENORDER-REGISTERS | word-length order of LP2's spacing vs 10 registers | measured: less order than 79/80 prose windows |
 | R49-W2-LENMATCH-LIBRARY | LP2's length sequence copied from a library text | negative (0 runs ≥ 14 in 106 texts) |

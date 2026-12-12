@@ -41,7 +41,7 @@ Stage 2 re-decodes each family's top 40 at L=480; **flag at IoC·29 ≥ 1.30** (
 | T1a keywords, + F-interrupters | same | 77,836 | 1.552 | 1.160 | 0 |
 | T1a keywords, keyskip2 / + F-interrupters | same | 77,836 each | 1.422 / 1.629 | 1.103 / 1.180 | 0 |
 | T1b bash 4.2 $RANDOM orbit | 77,594,624 seeds × {LP64, ILP32} × {sign −1, +1} × {keyskip1, keyskip2}, offset 0, every seed decoded (no head screen); top 200 per cell to L=480 (`bash_confirm.py`) | 620,756,992 | 1.612-1.771 per cell | 1.103-1.124 (matched random null 1.066-1.092) | 0 |
-| T1c running-key texts | every text in data/keys (+armada18/19), the KJV, LP1 solved English, the LP ciphertext; **every offset**; LP2 start + 7 section starts; both signs; top 40 per text to L=480 (`texts_confirm.py`) | see `texts_confirm.json` (running at filing) | see json | see json | 0 so far |
+| T1c running-key texts | every text in data/keys (+armada18/19), the KJV, LP1 solved English, the LP ciphertext; **every offset**; LP2 start + 7 section starts; both signs; top 40 per text to L=480 (`texts_confirm.py`) | 550,519,392 (84 of 99 texts at filing; resumable) | 1.751 | 1.149 (random null 1.144) | 0 |
 | T1d hash phrases | 14,096 phrase forms (every 1-6-word span of the solved English, the 4,092-line R29 key list, the AN END SHA-512) × {md5, sha1, sha256, sha512} × {chain, ctr} × {mod, scale, nibble}, offset 0 | 37,890,048 | 1.482-1.621 per cell | 1.128 | 0 |
 | T1e PHP mt_rand (legacy twist, mt_rand(0,28)), sign −1 | **full 2^32 seeds**, offset 0 | 4,294,967,296 | screen ≥ 1.40: 74,448 passers; best L=240 1.351 | the one ≥ 1.35 (seed 3351478369) → 1.049 at L=480 (`php_confirm.py`) | 0 |
 

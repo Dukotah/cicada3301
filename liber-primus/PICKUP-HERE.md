@@ -16,8 +16,8 @@ _Refreshed **2026-12-12** (Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 compl
 > - **bash 4.2 orbit under the order-free recognizer: negative** — 2 ABIs × 2 signs × keyskip1/2 × 77.6 M seeds, stage-2
 >   best 1.103-1.124 vs bar 1.30 (`bash_confirm.json`). **Keyskip2 (± interrupters) for numeric streams and keywords:
 >   negative** (stage-2 best 1.237 vs its own null 1.230).
-> - **Every library text as a running key at every offset (T1c)**: running at filing (`sweep_texts.json`, resumable via
->   `python run_texts.py`, then `python texts_confirm.py`). Built-in control: LP's own ciphertext as key finds LP2 at
+> - **Every library text as a running key at every offset (T1c)**: 84 of 99 texts done, 551 M decodes, 0 flags (stage-2 best
+>   1.149 vs random 1.144). Finish: `python run_texts.py` (resumes), `python texts_confirm.py`, `python ../ledger_rows.py`. Built-in control: LP's own ciphertext as key finds LP2 at
 >   IoC 29.0 (masked).
 > - **Spaces (W1/W2):** LP2's word lengths carry less order than prose in any of 10 languages and are not copied from any of
 >   106 library texts.
