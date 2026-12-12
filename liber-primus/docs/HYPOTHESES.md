@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 159 |
+| ОТКРЫТО | 24 |
+| ПРОВЕРЕНО | 160 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 45 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 212 |
-| **всего записей** | **514** |
+| экспериментов всего | 213 |
+| **всего записей** | **517** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -39,6 +39,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-OPEN-19` | What search would actually be adequate for a repeated key hidden behind the repair? Local methods are not: the model needs a global search over the key, or a crib. | Four local routes are spent (K-COR-57). What is left, in the order this project would try it: exact expectation-maximisation - forward-backward over the repair-and-phase state rather than a best-path decode, which is the difference between EM on a hidden Markov model and coordinate ascent on its Viterbi path; a restar… | `lane_305_power.json` |
 | `K-OPEN-20` | A six-rune repeating key (594 823 381 candidates) is not yet excluded, and the reason is now quantitative rather than vague: the screen that works page by page needs about 31 hours per page and loses… | EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at… | `lane_326_six_keys.py` |
 | `K-OPEN-21` | No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and no… | Narrowed by EXP-347-REGISTER and K-INST-22: appending register metrics to the existing decoder does not work (the true number-list key ranks 34-240 of 299), because the decoder itself manufactures low-entropy text for wrong keys. What would be needed is a decoder whose objective *is* the register model - the alphabet-… | `lane_173_nonprose_power.py` |
+| `K-OPEN-23` | What makes 66 runes of page 65 stand 0.49 units above every one of its five shuffles under the mixed-recurrence search, when the same page's raw ciphertext sits exactly at its shuffle level and no fi… | The edge is five standard deviations of the null's own spread, so it is not noise in the usual sense; it is also a tenth of the margin a planted chain gives, so it is not a decode. Candidates: a short repeated sequence inside a hint page, an artefact of maximising over 48 778 filters being sharper on 66 runes than on… | `lane_457_mixed_feedback.json` |
 | `K-UNK-01` | Whether an external pad exists at all | [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all | — |
 | `K-UNK-02` | The exact construction (additive vs deletion vs silent vs two-layer) | [promoted unverified -> open 2026-12-11] a question, not a claim: it is carried by K-OPEN-02 (a decoder-blind construction) and K-OPEN-10 (the skip-aware alignment search) | — |
 | `K-UNK-03` | The plaintext language/register of the unsolved pages | [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged) | — |
@@ -178,6 +179,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-71` | The eighty-rune phase boundary of the shared-key test is not an artefact of the unigram objective: replacing the offset decision with a bigram model, which reads 239 transitions instead of 240 isolat… | The offset is chosen for a whole block at once, so context was the obvious thing to add; what limits the phase is the amount of English the model has seen, not the amount of context it can use. Any further attack on unaligned long keys therefore needs a sharper language model than this tree can fit from its own cleart… | `lane_453_bigram_phase.json` |
 | `K-INST-72` | A key of period 7 to 250 that restarts on every unsolved page and may begin up to four runes in is excluded on the same evidence as the exactly-aligned key: the instrument recovers planted keys compl… | This closes the loophole K-INST-70 left open - that a page might start a rune or two into the key - and it does so without losing the corpus-wide pooling that makes long periods testable at all. What stays open: a key that changes between pages by more than an offset (K-INST-69 covers up to eighty runes of unknown off… | `lane_455_small_offset.json` |
 | `K-INST-73` | No unsolved block is a short linear filter of its own ciphertext: over 731 859 filters per block - orders one to three with any constant, which includes cipher-block chaining and the classical runnin… | This is the map's first instrument for a family in which the key depends on the text, and it is the first new non-additive family the map has been able to exclude with a measured plant. The margin is four quadgram units and the search is exhaustive over the family, not a climb, so the negative is bounded rather than o… | `lane_456_linear_filter.json` |
+| `K-INST-74` | No unsolved block is a mixed recurrence of its own ciphertext and plaintext of order two or less: over 48 778 filters per block the corpus's median decode is at -24.39 where its shuffles sit and only… | With K-INST-73 (ciphertext feedback, orders one to three) and K-COR-51 (plaintext feedback at lag one to thirty) this closes the linear-feedback corner of the construction space: no linear recurrence over the two preceding ciphertext runes, the two preceding plaintext runes, or a mix of the two, with any constant, rep… | `lane_457_mixed_feedback.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -564,6 +566,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-449-BIGRAM-PHASE` | K-INST-69 stops at eighty runes because a block must pick one of L offsets from 240 runes, and the unigram cannot decide it. Does a bigram model deci… | negative | `` |
 | `EXP-450-SMALL-OFFSET-KEY` | K-INST-70 assumes every page starts exactly at the key's first rune; K-INST-69 allows any offset but pays for it with the phase. What about the compr… | negative | `` |
 | `EXP-451-LINEAR-FILTER` | Is any unsolved block the output of a cipher whose key rune is a short linear function of its own preceding ciphertext runes - cipher-block chaining,… | negative | `` |
+| `EXP-452-MIXED-FEEDBACK` | Does any block chain from both its own ciphertext and its own plaintext - the one recurrence family that neither the ciphertext-only filters (K-INST-… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

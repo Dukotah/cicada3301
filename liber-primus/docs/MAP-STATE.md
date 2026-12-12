@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **302** — bounded 68, established 159, open 23, superseded 45, unverified 7
+claims: **304** — bounded 68, established 160, open 24, superseded 45, unverified 7
 
-experiments: **212**
+experiments: **213**
 
 ## Frontier
 
@@ -287,6 +287,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * EXP-326-SIXCOST. Control: a page generated from a known six-rune key ranks its true key 1 of 200 000 under the coarse screen using its own windows (projected top 3 000 of 594 million), but only 731 of 200 000 once five unrelated pages are mixed in, which projects to 2.2 million and no keep-list. Throughput measured at 16 million element-operations a second against int64 numpy, so 31 hours per page, 58 pages. With lane 319 spending the five-rune case and K-COR-69 closing every period up to 300 under a rigid phase, what is left here is the case where the key is six runes long and the repair has…
 * **K-OPEN-21**: No run in this map has ever been scored by a register-aware objective: a decode whose alphabet collapses to ten or twelve runes is the signature of a number list, it costs nothing to test for, and nothing has looked for it. If the unsolved pages are numbers, every search here is blind by construction.
   * Narrowed by EXP-347-REGISTER and K-INST-22: appending register metrics to the existing decoder does not work (the true number-list key ranks 34-240 of 299), because the decoder itself manufactures low-entropy text for wrong keys. What would be needed is a decoder whose objective *is* the register model - the alphabet-collapse prior inside the dynamic program - and for uniform-mod-29 lists not even that would help. So this open item now carries a warning rather than an invitation.
+* **K-OPEN-23**: What makes 66 runes of page 65 stand 0.49 units above every one of its five shuffles under the mixed-recurrence search, when the same page's raw ciphertext sits exactly at its shuffle level and no filter produces a word?
+  * The edge is five standard deviations of the null's own spread, so it is not noise in the usual sense; it is also a tenth of the margin a planted chain gives, so it is not a decode. Candidates: a short repeated sequence inside a hint page, an artefact of maximising over 48 778 filters being sharper on 66 runes than on 240, or the shadow of the page's own two-digit code structure (K-OPEN-07). Page 67 shows a smaller version of the same effect on the raw scale. A decisive test would score these pages with an instrument that does not maximise over filters at all.
 * **K-UNK-01**: Whether an external pad exists at all
   * [promoted unverified -> open 2026-12-11] a question, not a claim: it is K-OPEN-01 (an external pad), and the answer cannot come from the ciphertext at all
 * **K-UNK-02**: The exact construction (additive vs deletion vs silent vs two-layer)
@@ -659,6 +661,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-73** [established]: No unsolved block is a short linear filter of its own ciphertext: over 731 859 filters per block - orders one to three with any constant, which includes cipher-block chaining and the classical running sum - the best decode of the corpus (z = -23.06) is at the level of that block's own shuffle (-22.47, -23.37), while a planted chained passage is recovered with the true filter on top at z = -19.01.
   * This is the map's first instrument for a family in which the key depends on the text, and it is the first new non-additive family the map has been able to exclude with a measured plant. The margin is four quadgram units and the search is exhaustive over the family, not a climb, so the negative is bounded rather than open. What it does not cover: filters of order four or more (29^4 filters is out of reach of the unigram pre-rank), a filter whose coefficients change with position, and chaining from the plaintext, which K-COR-51 already excluded up to lag thirty.
   * evidence: `analysis/lane_456_linear_filter.json`*
+* **K-INST-74** [established]: No unsolved block is a mixed recurrence of its own ciphertext and plaintext of order two or less: over 48 778 filters per block the corpus's median decode is at -24.39 where its shuffles sit and only page 65 stands above its own nulls, by 0.49 units - a tenth of the 4.6-unit margin a planted chain gives - with no words in the decode.
+  * With K-INST-73 (ciphertext feedback, orders one to three) and K-COR-51 (plaintext feedback at lag one to thirty) this closes the linear-feedback corner of the construction space: no linear recurrence over the two preceding ciphertext runes, the two preceding plaintext runes, or a mix of the two, with any constant, reproduces a block. What is left open by name is page 65 (K-OPEN-23) and any filter of order three or more.
+  * evidence: `analysis/lane_457_mixed_feedback.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -868,6 +873,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-46** [bounded]: Screening several spans of a block and keeping the best beats a fixed prefix by a factor three on a clean page (z 22.7 against 7.3) and is the only variant that sees the second page of a straddled block; a boundary inside the first span still defeats any screen, because only the pre-break runes carry that key.
   * Clean: best of three disjoint spans as two-window sums 22.7, first two windows 7.3, mean over all windows 32.5, median 33.9, maximum over windows 16.2, second-best 26.6. Straddles: break at 90 gives 17.9 for the span screen against 13.1 fixed; break at 40 gives 7.9 against 9.2; break at 25 gives 4.1 against 5.2. So the span screen is the right default - it costs two times the fixed prefix and pays back on both clean and straddled pages - while a block whose first page contributes under fifty runes has to be caught through its neighbour, where the same page's text is longer. The running campai…
   * evidence: `analysis/lane_413_orderstats.json`*, `analysis/lane_414_spans.json`*
+
+### 5. Open
+
+* **K-OPEN-23** [open]: What makes 66 runes of page 65 stand 0.49 units above every one of its five shuffles under the mixed-recurrence search, when the same page's raw ciphertext sits exactly at its shuffle level and no filter produces a word?
+  * The edge is five standard deviations of the null's own spread, so it is not noise in the usual sense; it is also a tenth of the margin a planted chain gives, so it is not a decode. Candidates: a short repeated sequence inside a hint page, an artefact of maximising over 48 778 filters being sharper on 66 runes than on 240, or the shadow of the page's own two-digit code structure (K-OPEN-07). Page 67 shows a smaller version of the same effect on the raw scale. A decisive test would score these pages with an instrument that does not maximise over filters at all.
+  * evidence: `analysis/lane_457_mixed_feedback.json`*
 
 ### 5. What is still alive
 
@@ -2103,6 +2114,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: For each block the family p_i = c_i - a1 c_{i-1} - a2 c_{i-2} - a3 c_{i-3} - b (mod 29) was enumerated - 29 + 29^2 + 29^3 filters, each with 29 constants, 731 859 decodes of the block - ranked by the best shift under a unigram score (one histogram and a 29x29 product per filter) and the best two hundred re-scored with the rune quadgram table, standardised against the null of analysis/lane_371_quadgram_screen.json. Power: a 240-rune English passage enciphered by the chain c_i = p_i + c_{i-1}, where the search has to put the true filter on top. Control: eight shuffled 240-rune blocks, plus two …
   * result: Empty, and empty at the right height. The plant's true filter (a1 = 1, b = 0) comes back first, z = -19.01. The corpus never comes near it: the best of the 56 blocks is -23.06 on page 65, whose two length-matched nulls are -22.47 and -23.37, so the block is not even better than its own shuffle; pages 67, 69, 71 and 72 sit within 0.3 units of their matched nulls too, and the eight 240-rune nulls run -24.10 to -24.54. Lexicon coverage is not a usable discriminator here - a correct decode of the Markov plant covers 0.043 of the lexicon, the same as the corpus's best filters - which is why the se…
   * artifacts: `analysis/lane_456_linear_filter.json`
+* **EXP-452-MIXED-FEEDBACK** [negative] Does any block chain from both its own ciphertext and its own plaintext - the one recurrence family that neither the ciphertext-only filters (K-INST-73) nor the plaintext autokey (K-COR-51) cover?
+  * method: Two families were enumerated and decoded sequentially, since p_i needs p_{i-1}: c_i = p_i + a c_{i-1} + d p_{i-1} + b over (a, d, b), and c_i = p_i + a c_{i-1} + a2 c_{i-2} + d p_{i-1} over (a, a2, d) - 48 778 candidates per block, scored with the rune quadgram table. Power: a passage chained with a=1, d=1. Control: five length-matched shuffles for each of the short pages and six 200-240-rune shuffles. The raw ciphertext of the same pages was scored against its own shuffles as well, to see whether plaintext is showing through.
+  * result: Empty except for one page. The plant comes back with the true filter (1, 0, 1, 0) on top at z = -19.42 and coverage 0.125 against a true reading of 0.123. The corpus's median block is -24.39 and four of the five short pages sit within 0.01-0.4 of their own five-shuffle nulls. The exception is page 65, whose 66 runes give -22.68 against nulls at -23.20, -23.26, -23.24, -23.02 and -23.13 (mean -23.17, sd 0.09): a 0.49-unit edge, one tenth of the plant's 4.6, with lexicon coverage 0.0. The page's raw ciphertext is at its shuffle level (-25.16 against -25.26), so the edge is not readable plaintex…
+  * artifacts: `analysis/lane_457_mixed_feedback.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
