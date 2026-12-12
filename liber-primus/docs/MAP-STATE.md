@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **276** — bounded 70, established 136, open 23, superseded 43, unverified 4
+claims: **278** — bounded 70, established 138, open 23, superseded 43, unverified 4
 
-experiments: **187**
+experiments: **189**
 
 ## Frontier
 
@@ -604,6 +604,12 @@ Drifted:
 * **K-INST-54** [established]: Eight windows instead of four cuts the deletion penalty from 7.0 quadgram units to 1.1 at ten per cent dropped runes, while costing nothing on a clean page - so the cure for a deletion fault is finer re-phasing, not a bigger key space.
   * Window ladder on the eight-hundred-rune plant: clean scores -13.144, -12.164, -13.081 and -12.902 at two, four, eight and ten windows; at five per cent dropped runes -15.929, -16.227, -14.229, -15.705; at ten per cent -16.525, -19.193, -16.602, -17.063. Eight windows is the best setting at both fault levels and is level with four on a clean page, so a sweep at eight windows covers a deletion fault the current four-window sweep cannot see, at 2.5 times the screening cost (twenty minutes a page on fourteen threads).
   * evidence: `analysis/lane_423_power.json`*
+* **K-INST-55** [established]: The maximum of the four-window score over 594 823 321 keys sits at 10.45 to 11.55 sd above the score mean on a body page and at 23.76 on a page that really carries a six-rune key; the Gaussian extreme-value reference of 5.92 is refuted, so the space's maximum is set by correlated near-English windows, not by independent draws.
+  * Mean and sd over a hundred thousand random keys a page (mean -24.37, sd 0.43 to 0.51), then the pool's maximum in those units. Seven body blocks: 11.05, 11.15, 11.13, 10.45, 11.55, 11.09, 10.72. The plant, whose maximum is its planted key: 23.76 at the same score that gave -12.164 raw. A z of eleven is unreachable for six hundred million independent draws (tail 1e-27), so the maximum is a structure-driven one - keys that fix part of a window buy most of its score - and the empirical band is the reference the campaign is judged against. What it gives the map: a per-page monitor in which any bl…
+  * evidence: `analysis/lane_426_extremal.json`*, `analysis/lane_426_extremal.py`*
+* **K-INST-56** [established]: Window count is a fault-tolerance setting, not a power setting: the gap between a real key and the best of eight million random keys is flat from four windows up (4.7, 3.8, 5.6, 4.7 at four, six, eight and ten), and only collapses at two windows where a random key can fit half a window.
+  * Three-hundred-rune plant, key OWJBDC, four interrupters, re-draws: true key -14.777, -14.047, -14.411, -13.297, -14.263 at two, four, six, eight and ten windows against random maxima -15.965, -18.769, -18.218, -18.913, -18.952. The two-window gap of 1.188 is the partial-fit effect K-INST-55 described, and four windows is where it stops. What this settles for the map: a finer screen is not a stronger screen - the reason to run eight windows (K-INST-54) is dropped runes, and no amount of extra reading would help against an additive key that carries no fault.
+  * evidence: `analysis/lane_427_windowpower.json`*, `analysis/lane_427_windowpower.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1924,6 +1930,14 @@ Drifted:
   * method: The same long plant is scored at two, four, eight and ten windows of twenty-five runes, each window taking its own phase and each half of the page scored separately, at zero, two, five and ten per cent dropped runes (analysis/lane_423_power.py).
   * result: Yes, and specifically against deletions. Clean, the window count hardly matters (-13.144, -12.164, -13.081, -12.902 for two, four, eight and ten). At five per cent dropped runes the four-window screen falls to -16.227 while eight windows hold -14.229, and at ten per cent the pair is -19.193 against -16.602 - a penalty of 1.1 units at eight windows against 7.0 at four. So finer re-phasing is the answer to a deletion fault rather than more keys, and a sweep with eight windows would keep a key visible at fault levels where the four-window sweep loses it.
   * artifacts: `analysis/lane_423_power.json`
+* **EXP-426-EXTREMAL** [pass] How far above the noise does a page's best-of-space actually sit, and how far is a real key from it?
+  * method: For each block the sweep finished, the four-window score is standardised against its own distribution: the mean and standard deviation over a hundred thousand random keys of that page, then the pool's maximum turned into a z. The same is done for the plant, where the maximum is a genuine key, and the result is compared with what an extreme-value argument predicts for a maximum over 594 823 321 independent draws (analysis/lane_426_extremal.py).
+  * result: The body's maximum sits at z 10.45 to 11.55, median 11.09, over the seven blocks finished; the plant's genuine key sits at 23.76. Both are far from the 5.92 an extreme-value argument predicts for independent draws, and that prediction is refuted rather than mildly off: a z of eleven is a tail probability no space of six hundred million independent draws can reach, so the maximum of this space is not an independent-draw maximum at all. It is set by correlated windows that happen to look English - keys that fix two or three runes of a window buy most of that window's score - which is also why t…
+  * artifacts: `analysis/lane_426_extremal.py`
+* **EXP-427-WINDOWPOWER** [negative] Does reading more windows widen the gap between a real key and the space's noise, i.e. should the sweep screen more of each page?
+  * method: A three-hundred-rune plant carrying the key OWJBDC with four interrupters and the body's re-draws is scored at two, four, six, eight and ten windows, each window taking its own phase and each half of the page scored separately; at every setting the true key's score is read beside the best of eight million random keys on the same page, so the gap is measured against the noise the setting produces (analysis/lane_427_windowpower.py).
+  * result: No trend, and one clean exception. The gaps are 1.188 at two windows, 4.722 at four, 3.807 at six, 5.616 at eight and 4.689 at ten - flat inside the scatter of a single eight-million-key maximum, with one clear lesson at the bottom: with only two windows a random key can fit half a window and reach within 1.2 units of a real one, which is the partial-fit mechanism K-INST-55 identified, and four windows already removes it. So the window count is a fault-tolerance setting (K-INST-54), not a power setting, and the four-window sweep's negative is not weakened by how much of the page it reads.
+  * artifacts: `analysis/lane_427_windowpower.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
