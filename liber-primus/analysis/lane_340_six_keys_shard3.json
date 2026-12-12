@@ -1,1 +1,36 @@
-{"L": 6, "prefix": 100, "shifts": [0, 1], "keep": 300, "batch_prefix": 36000, "shard": 3, "of": 7, "control": {}, "pages": {}, "screen": "bigram_pool_200k + rune_quadgram_rerank", "rebased": true}
+{
+ "L": 6,
+ "prefix": 100,
+ "shifts": [
+  0,
+  1
+ ],
+ "keep": 300,
+ "batch_prefix": 36000,
+ "shard": 3,
+ "of": 7,
+ "control": {},
+ "pages": {
+  "14": {
+   "key": [
+    19,
+    15,
+    18,
+    16,
+    18,
+    25
+   ],
+   "score": -3.5376,
+   "cert": {
+    "longest_phrase": 0,
+    "pairs": 0,
+    "words": 0,
+    "covered": 0.0
+   },
+   "text": "DRASEDSACLLUNDGEGOHCNJAELFRSWINGRUEGEANHELEOPASEYALATOPILTHOSRAEDP",
+   "seconds": 2949.0
+  }
+ },
+ "screen": "bigram_pool_200k + rune_quadgram_rerank",
+ "rebased": true
+}

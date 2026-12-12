@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **253** — bounded 67, established 117, open 23, superseded 42, unverified 4
+claims: **254** — bounded 67, established 118, open 23, superseded 42, unverified 4
 
-experiments: **162**
+experiments: **163**
 
 ## Frontier
 
@@ -715,6 +715,9 @@ Drifted:
 * **K-INST-33** [established]: A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carries interrupters.
   * Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so the rigid screen is not broken - the opening before a page's first interrupter carries the signal - but the margin it wastes is most of the page. Where the phase-free screen costs something is the null: it is looser too, its mean rising with the number of phases offered, so the …
   * evidence: `analysis/lane_394_drift_screen.json`*
+* **K-INST-35** [established]: Over a whole page, the exact marginal likelihood of the repair-channel automaton at bigram order separates a true key better than a rigid quadgram does - z 12.8 and 18.5 against 8.3 and 8.7 - while at a hundred-rune prefix the rigid quadgram remains the stronger instrument.
+  * Both solved pages, true key against 400 random keys of the same length. Prefix 100: rigid quadgram z 14.2 (03.jpg) and 16.4 (14.jpg), forward marginal 7.1 and 6.0, rigid bigram 4.2 and 4.7. Whole page: forward marginal 12.8 and 18.5, rigid quadgram 8.3 and 8.7, rigid bigram 2.9 and 3.0 with the true key only second. The mechanism is that the marginal sums over repair paths and so gains as evidence accumulates, whereas a rigid score loses the tail of a page to the interrupters' drift (K-COR-81) and to the repairs themselves. Practical consequence for the sweeps: keep the quadgram screen for st…
+  * evidence: `analysis/lane_399_forward.json`*
 
 ### 5. What is still alive
 
@@ -1744,6 +1747,10 @@ Drifted:
   * method: Lane 388 recovered all seven of 03.jpg's interrupter positions and four of 04.jpg's by search; 14.jpg's two are known from reading, and the page is located in the master text at offset 2 389 with agreement 1.000. Parse the master's own delimiters to mark every word start, then compare the thirteen recovered positions with them, per page and pooled, against four thousand random draws of the same count from the same page (analysis/lane_398_interrupter_words.py).
   * result: No. Word starts are 27.7 %, 25.6 % and 30.4 % of the three pages' runes; the interrupters land on one 3 of 7, 1 of 4 and 0 of 2 times, pooled 4 of 13 against 3.6 expected, with per-page p 0.30, 0.69 and 1.00. The 'tends to open a word' hint of K-COR-74 was four positions out of seven and does not survive the full set. So the drift each interrupter causes cannot be computed from the transcription's word delimiting, and searching the pattern (K-COR-81) remains the only way to resynchronise a block.
   * artifacts: `analysis/lane_398_interrupter_words.py`
+* **EXP-399-FORWARD** [pass] Does marginalising over the repair channel find a key better than taking its best path, and better than the rigid quadgram?
+  * method: The fine stage ranks survivors with dp_key, which is Viterbi over an automaton with an honest move (the rune decodes under the key, key advances one) and a repair move (the rune is a suppressed repeat, key advances two). The exact object is the sum over paths, so run the forward algorithm on the same automaton - same two moves, same table, same repair prior Q = 0.002 - vectorised over keys, and compare three scores on both solved pages against 400 random keys of the same length: rigid bigram, rigid rune quadgram, and the forward marginal (analysis/lane_399_forward.py).
+  * result: The two instruments divide the work by length. At a hundred-rune prefix the quadgram is much the strongest: z 14.2 and 16.4, against 7.1 and 6.0 for the forward marginal and 4.2 and 4.7 for the rigid bigram. Over the whole page it reverses: the forward marginal gives z 12.8 and 18.5 where the rigid quadgram has decayed to 8.3 and 8.7 and the rigid bigram to 2.9 and 3.0, and the true key ranks second under that bigram. So the marginal gains with length - it accumulates evidence and pays for the repairs - while the rigid scores decay with the drift and the repairs. At fixed model order marginal…
+  * artifacts: `analysis/lane_399_forward.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

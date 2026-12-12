@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 117 |
+| ПРОВЕРЕНО | 118 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 67 |
 | ОПРОВЕРГНУТО | 42 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 162 |
-| **всего записей** | **415** |
+| экспериментов всего | 163 |
+| **всего записей** | **417** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -136,6 +136,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
 | `K-INST-33` | A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carr… | Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so… | `lane_394_drift_screen.json` |
+| `K-INST-35` | Over a whole page, the exact marginal likelihood of the repair-channel automaton at bigram order separates a true key better than a rigid quadgram does - z 12.8 and 18.5 against 8.3 and 8.7 - while a… | Both solved pages, true key against 400 random keys of the same length. Prefix 100: rigid quadgram z 14.2 (03.jpg) and 16.4 (14.jpg), forward marginal 7.1 and 6.0, rigid bigram 4.2 and 4.7. Whole page: forward marginal 12.8 and 18.5, rigid quadgram 8.3 and 8.7, rigid bigram 2.9 and 3.0 with the true key only second. T… | `lane_399_forward.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -465,6 +466,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-395-FRATE` | Do the unsolved blocks carry interrupters at all, and can the F rate count them? | inconclusive | `` |
 | `EXP-397-CORPORAKEYS` | Is the key a phrase out of somebody else's book - the rune poem, the Mabinogion, Emerson, the KJV? | negative | `` |
 | `EXP-398-INTPOS` | Do the interrupters stand at word starts, and could that give a drift correction without a key? | negative | `` |
+| `EXP-399-FORWARD` | Does marginalising over the repair channel find a key better than taking its best path, and better than the rigid quadgram? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
