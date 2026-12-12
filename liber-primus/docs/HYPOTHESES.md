@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 158 |
+| ПРОВЕРЕНО | 159 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 45 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 211 |
-| **всего записей** | **512** |
+| экспериментов всего | 212 |
+| **всего записей** | **514** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -177,6 +177,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-70` | No key of period 7 to 250 restarts at the top of every unsolved page and runs through the whole corpus. The test needs no phase search and pools all 12 086 runes, recovers a planted aligned key at 10… | This is the aligned twin of K-INST-69 and it reaches much further, because alignment removes the one thing that costs runes: the per-block offset. It also settles a guess the map had been carrying implicitly - that pages might share a key - for every plausible period, not just for six runes as K-INST-51 could. What it… | `lane_454_aligned_key.json` |
 | `K-INST-71` | The eighty-rune phase boundary of the shared-key test is not an artefact of the unigram objective: replacing the offset decision with a bigram model, which reads 239 transitions instead of 240 isolat… | The offset is chosen for a whole block at once, so context was the obvious thing to add; what limits the phase is the amount of English the model has seen, not the amount of context it can use. Any further attack on unaligned long keys therefore needs a sharper language model than this tree can fit from its own cleart… | `lane_453_bigram_phase.json` |
 | `K-INST-72` | A key of period 7 to 250 that restarts on every unsolved page and may begin up to four runes in is excluded on the same evidence as the exactly-aligned key: the instrument recovers planted keys compl… | This closes the loophole K-INST-70 left open - that a page might start a rune or two into the key - and it does so without losing the corpus-wide pooling that makes long periods testable at all. What stays open: a key that changes between pages by more than an offset (K-INST-69 covers up to eighty runes of unknown off… | `lane_455_small_offset.json` |
+| `K-INST-73` | No unsolved block is a short linear filter of its own ciphertext: over 731 859 filters per block - orders one to three with any constant, which includes cipher-block chaining and the classical runnin… | This is the map's first instrument for a family in which the key depends on the text, and it is the first new non-additive family the map has been able to exclude with a measured plant. The margin is four quadgram units and the search is exhaustive over the family, not a climb, so the negative is bounded rather than o… | `lane_456_linear_filter.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -562,6 +563,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-448-ALIGNED-KEY` | Does the key restart at the top of every page? That is the design someone enciphering page by page would use, it needs no phase search at all, and it… | negative | `` |
 | `EXP-449-BIGRAM-PHASE` | K-INST-69 stops at eighty runes because a block must pick one of L offsets from 240 runes, and the unigram cannot decide it. Does a bigram model deci… | negative | `` |
 | `EXP-450-SMALL-OFFSET-KEY` | K-INST-70 assumes every page starts exactly at the key's first rune; K-INST-69 allows any offset but pays for it with the phase. What about the compr… | negative | `` |
+| `EXP-451-LINEAR-FILTER` | Is any unsolved block the output of a cipher whose key rune is a short linear function of its own preceding ciphertext runes - cipher-block chaining,… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **301** — bounded 68, established 158, open 23, superseded 45, unverified 7
+claims: **302** — bounded 68, established 159, open 23, superseded 45, unverified 7
 
-experiments: **211**
+experiments: **212**
 
 ## Frontier
 
@@ -656,6 +656,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-72** [established]: A key of period 7 to 250 that restarts on every unsolved page and may begin up to four runes in is excluded on the same evidence as the exactly-aligned key: the instrument recovers planted keys completely at L=30 and L=120 (coverage equal to the true reading), and the corpus never departs from its matched null by more than 73 nats against a plant separation of 2 600.
   * This closes the loophole K-INST-70 left open - that a page might start a rune or two into the key - and it does so without losing the corpus-wide pooling that makes long periods testable at all. What stays open: a key that changes between pages by more than an offset (K-INST-69 covers up to eighty runes of unknown offset; beyond that the phase cannot be found), and any non-additive construction.
   * evidence: `analysis/lane_455_small_offset.json`*
+* **K-INST-73** [established]: No unsolved block is a short linear filter of its own ciphertext: over 731 859 filters per block - orders one to three with any constant, which includes cipher-block chaining and the classical running sum - the best decode of the corpus (z = -23.06) is at the level of that block's own shuffle (-22.47, -23.37), while a planted chained passage is recovered with the true filter on top at z = -19.01.
+  * This is the map's first instrument for a family in which the key depends on the text, and it is the first new non-additive family the map has been able to exclude with a measured plant. The margin is four quadgram units and the search is exhaustive over the family, not a climb, so the negative is bounded rather than open. What it does not cover: filters of order four or more (29^4 filters is out of reach of the unigram pre-rank), a filter whose coefficients change with position, and chaining from the plaintext, which K-COR-51 already excluded up to lag thirty.
+  * evidence: `analysis/lane_456_linear_filter.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2096,6 +2099,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The aligned M step was wrapped in an EM over per-block offsets restricted to 0-4 runes, four starts, at fourteen lengths from 7 to 250. Power: corpus-scale plants at L=30 and L=120 whose per-block offsets are drawn from the same small window. Null: the identical machinery on blocks shuffled individually.
   * result: Nothing. Both plants come back with the key recovered exactly (hit 1.00, coverage 0.0705 and 0.0797 equal to the true readings, likelihood -38 727 against nulls near -41 700 and -41 100, a separation of about 2 600 nats). The corpus moves by -54.8 to +73.1 nats against its matched nulls across the fourteen lengths - a fortieth of the plant's separation - and its coverage never exceeds 0.0051. The fitted offsets for the corpus are spread evenly over 0-4 (for example 10/10/15/13/8 at L=60), which is what a search that has nothing to find produces.
   * artifacts: `analysis/lane_455_small_offset.json`
+* **EXP-451-LINEAR-FILTER** [negative] Is any unsolved block the output of a cipher whose key rune is a short linear function of its own preceding ciphertext runes - cipher-block chaining, the classical running sum, or a first- or second-order variant? Every screen in this map has assumed the keystream is independent of the text it encrypts.
+  * method: For each block the family p_i = c_i - a1 c_{i-1} - a2 c_{i-2} - a3 c_{i-3} - b (mod 29) was enumerated - 29 + 29^2 + 29^3 filters, each with 29 constants, 731 859 decodes of the block - ranked by the best shift under a unigram score (one histogram and a 29x29 product per filter) and the best two hundred re-scored with the rune quadgram table, standardised against the null of analysis/lane_371_quadgram_screen.json. Power: a 240-rune English passage enciphered by the chain c_i = p_i + c_{i-1}, where the search has to put the true filter on top. Control: eight shuffled 240-rune blocks, plus two …
+  * result: Empty, and empty at the right height. The plant's true filter (a1 = 1, b = 0) comes back first, z = -19.01. The corpus never comes near it: the best of the 56 blocks is -23.06 on page 65, whose two length-matched nulls are -22.47 and -23.37, so the block is not even better than its own shuffle; pages 67, 69, 71 and 72 sit within 0.3 units of their matched nulls too, and the eight 240-rune nulls run -24.10 to -24.54. Lexicon coverage is not a usable discriminator here - a correct decode of the Markov plant covers 0.043 of the lexicon, the same as the corpus's best filters - which is why the se…
+  * artifacts: `analysis/lane_456_linear_filter.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
