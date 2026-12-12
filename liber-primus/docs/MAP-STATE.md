@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **282** — bounded 70, established 142, open 23, superseded 43, unverified 4
+claims: **283** — bounded 70, established 143, open 23, superseded 43, unverified 4
 
-experiments: **193**
+experiments: **194**
 
 ## Frontier
 
@@ -619,6 +619,9 @@ Drifted:
 * **K-INST-59** [established]: Constraining the window phases to a path that drifts at most three steps a window lowers the space's noise maximum by about two units (-18.774 to -20.9 at eight windows) and lifts the gap on a clean plant (5.476 to 5.773), but loses two units of gap once a page drops five per cent of its runes (5.423 to 3.283): the path buys a quieter screen and pays for it where the faults are.
   * Third aggregation in the kernel: same per-window and per-phase scores, best phase path with bounded drift. Eight windows, two million random keys a cell: clean gap 5.476 for the mean against 5.669, 5.544 and 5.773 for slack one, two and three, with noise maxima -18.774 against -21.2, -20.7 and -20.9; at five per cent dropped runes, 5.423 for the mean against 0.831, 3.285 and 3.283. Two faults inside one twenty-five-rune window need a jump of two, so a bounded path misreads the windows after it - which is precisely the fault K-INST-54 showed eight windows were bought to survive. Kept for the m…
   * evidence: `analysis/lane_430b_slack.json`*, `analysis/lane_430_path.py`*
+* **K-INST-60** [established]: Sliding-window quadgram statistics are not independent instruments: a key selected on the four-window mean scores z 7 to 8 on the eight-window and phase-path variants as well, against a random key's 3 to 4.5, while its text stays unreadable at coverage 0.000 to 0.038 - so agreement among them is not corroboration and the lexicon is the only independent check.
+  * Eleven blocks, pools of four thousand, four statistics standardised against four thousand random keys a page. Best consensus a page: 6.98, 7.15, 7.16, 7.29, 7.30, 7.33, 7.33, 7.35, 7.57, 7.70, 7.93; best consensus a random key reaches: 3.05 to 4.52. Every winning candidate decodes to coverage 0.000 to 0.038 against 0.253 for a real key. The lesson for the map is a discipline one: the screens built in lanes 427, 428 and 430 all read the same runes with the same table, so the only cross-check with real independence - K-INST-58's lexicon - remains the one that decides.
+  * evidence: `analysis/lane_433_consensus.json`*, `analysis/lane_433_consensus.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1966,6 +1969,10 @@ Drifted:
   * method: Seven thousand three hundred and ten distinct runic keys of five to thirteen runes, built from the corpora the puzzle's allusions point at (Mabinogion, Self-Reliance, the rune poem, the solved plaintext, the thematic and expanded word lists) and from the book's own cleartext words, transliterated by the book's own orthography (DIVINITY becomes DIUINITY, CIRCUMFERENCE thirteen runes). Every key is scored on every finished block by the same four-window fault-tolerant screen the sweep uses, and the bar is the strictest available: a word has to beat the best of all 594 823 321 six-rune keys the p…
   * result: No word comes close, and the control shows the screen would have seen one. On ten blocks the best dictionary key reaches -21.296 to -22.138 while the page's own sweep maximum is -18.767 to -19.931, so every word is 1.42 to 2.75 units below keys the sweep has already rejected. Against that, the two keys the book states score far above every body page on their own pages: DIUINITY on 03.jpg reaches -13.773 and FIRFUMFERENFE on 14.jpg -10.699, while the same two keys on block 16 sit at -24.735 and -23.787. So the screen separates a real word key from a body page by six to eight units, and no word…
   * artifacts: `analysis/lane_431_words.json`
+* **EXP-433-CONSENSUS** [negative] Does an instrument that fails differently from the pool's own screen - eight windows, constrained phase paths, and the lexicon - find a weak candidate the pool's mean-quadgram ranking underrated?
+  * method: Every finished block's pool of four thousand keys is scored four ways: the four-window mean that built it, an eight-window mean, the constrained phase-path score at four and at eight windows, and the decoded text's lexicon coverage. Each statistic is standardised against four thousand random keys on the same page, and a candidate's consensus is its worst of the four z values, so a key has to be good on all of them at once (analysis/lane_433_consensus.py).
+  * result: The four agree - and the agreement is worth nothing. Every page's best consensus sits at z 6.98 to 7.93 against a random key's best of 3.05 to 4.52, so the pool is clearly selected; but the text of every one of those candidates is unreadable, coverage 0.000 to 0.038, where a genuine key reads 0.253. The statistics are not independent instruments: they share one quadgram table and one set of windows over the same runes, so a key that fits part of a page fits it under all four, and the eight-window and path variants rank a pool key at z 7 to 8 whatever its mean4 z. What stays independent is rea…
+  * artifacts: `analysis/lane_433_consensus.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

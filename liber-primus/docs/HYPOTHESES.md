@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 142 |
+| ПРОВЕРЕНО | 143 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 193 |
-| **всего записей** | **475** |
+| экспериментов всего | 194 |
+| **всего записей** | **477** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -161,6 +161,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-57` | Aggregating the windows by their worst rather than their mean does not widen the gap between a real key and the space's noise (4.93 against 4.20 at four windows, 4.59 against 5.23 at eight): the nois… | Same statistic, two aggregations, same pages: plant with key OWJBDC and body page 16, four million random keys a cell. Mean aggregation: plant key -14.047 and random maximum -18.242 at four windows, -13.297 and -18.526 at eight. Minimum aggregation: -16.974 and -21.904, then -16.974 and -21.565. The point for the map… | `lane_428_minagg.json` |
 | `K-INST-58` | The sweep's pools contain no readable candidate: the best lexicon coverage over four thousand eight hundred decodings of a block is 0.039 to 0.065, against 0.253 for a page that really carries its ke… | Orthogonal re-reading of nine finished blocks: top eight hundred pool keys times six rotations, scored by the book's own lexicon rather than by quadgrams. Baseline 0.003-0.004 a page; every page's best is between 0.039 and 0.065, a factor of four below the planted key's 0.253. The residual fragments are partial fits (… | `lane_429_pool_lexical.json` |
 | `K-INST-59` | Constraining the window phases to a path that drifts at most three steps a window lowers the space's noise maximum by about two units (-18.774 to -20.9 at eight windows) and lifts the gap on a clean… | Third aggregation in the kernel: same per-window and per-phase scores, best phase path with bounded drift. Eight windows, two million random keys a cell: clean gap 5.476 for the mean against 5.669, 5.544 and 5.773 for slack one, two and three, with noise maxima -18.774 against -21.2, -20.7 and -20.9; at five per cent… | `lane_430b_slack.json` |
+| `K-INST-60` | Sliding-window quadgram statistics are not independent instruments: a key selected on the four-window mean scores z 7 to 8 on the eight-window and phase-path variants as well, against a random key's… | Eleven blocks, pools of four thousand, four statistics standardised against four thousand random keys a page. Best consensus a page: 6.98, 7.15, 7.16, 7.29, 7.30, 7.33, 7.33, 7.35, 7.57, 7.70, 7.93; best consensus a random key reaches: 3.05 to 4.52. Every winning candidate decodes to coverage 0.000 to 0.038 against 0.… | `lane_433_consensus.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -525,6 +526,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-429-POOLLEXICAL` | Could a page's key be sitting in the sweep's pool while the quadgram screen simply underrated it - i.e. does any pool key produce readable text? | pass | `` |
 | `EXP-430-PATHPHASE` | If the screen respects the physics - the phase can only drift by a step a window, because every fault moves the key by one - does it beat the free ch… | inconclusive | `` |
 | `EXP-431-WORDKEYS` | Is a dictionary word of five to thirteen runes the repeating key of any block - with the screen that tolerates the body's faults, which the earlier e… | negative | `` |
+| `EXP-433-CONSENSUS` | Does an instrument that fails differently from the pool's own screen - eight windows, constrained phase paths, and the lexicon - find a weak candidat… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
