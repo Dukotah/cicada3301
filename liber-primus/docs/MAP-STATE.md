@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **286** — bounded 71, established 145, open 23, superseded 43, unverified 4
+claims: **287** — bounded 71, established 146, open 23, superseded 43, unverified 4
 
-experiments: **197**
+experiments: **198**
 
 ## Frontier
 
@@ -627,6 +627,9 @@ Drifted:
 * **K-INST-61** [established]: A monotone phase path - the shape the body's mechanism implies, since a re-draw moves the key forward and no bare F moves it back - does not beat the free choice per window: it collapses to a gap of 0.133 where the free choice holds 6.283, because a window holding three re-draws needs a jump of three.
   * Re-draw-only plant, three aggregations, four and eight windows, one and a half million random keys a cell: free choice 6.283 and 6.557, symmetric path 6.643 and 5.129, monotone path 0.133 and 1.138. With re-draws plus interrupters the order changes again (4.632, 1.817, 4.767). The measurement is at its own resolution - a random maximum swings half a unit between cells - so the conclusion is only that nothing dominates, which is enough: the free choice stays the sweep's screen, and the physical shape of the fault does not, by itself, buy a better one.
   * evidence: `analysis/lane_434_monotone.json`*, `analysis/lane_434_monotone.py`*
+* **K-INST-62** [established]: A thousand-restart coordinate ascent on the sweep's statistic reproduces the exhaustive 29^6 maximum to the digit on every block tried (-19.315, -19.392, -19.304, -19.874) in about a second, and its overfitting floor then rises with key length - -17.6 to -18.3 at eight runes and -15.4 to -17.5 at ten - so above six runes its excess over a shuffled control is scatter of more than a unit and nothing can be decided.
+  * Validation: plant key recovered as BDCOWJ at -14.047 (the planted stream rotated); four blocks matched key-for-key against the exhaustive sweep. Floor and control, same statistic, rune-shuffled copy of the page as the control: six runes -19.3 with excess +0.43, +0.09, -0.15, -0.29; eight runes -17.59 to -18.33 with excess +0.36, -0.17, -0.04, +0.49; ten runes -15.38 to -17.51 with excess +1.36, -0.74, -0.25, +0.69. Consequence for the map: the restriction of the sweep to six runes is not only a matter of compute - a climbing search at seven and above would drown in its own partial fits, exact…
+  * evidence: `analysis/lane_437_climb.json`*, `analysis/lane_437_climb.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1996,6 +1999,10 @@ Drifted:
   * method: A quarter of a million runic keys of eight to twenty runes: every pair and triple of the book's forty-one thematic words (the family K-EX-34 tried), every pair of the four hundred most frequent corpus words, and every single word of lane 431's list joined to a thematic one. Each page's finished blocks are scored by the four-window fault-tolerant screen, and the bar is the page's own best of all 594 823 321 six-rune keys (analysis/lane_435_joins.py).
   * result: Nothing rises. The best join on each of twelve blocks reaches -20.381 to -21.215 while the page's own sweep maximum is -18.767 to -19.931, so every phrase sits 0.666 to 1.946 units below keys the sweep has already rejected. The closest call, NEITHERWELCOME on page 22 at -20.425 against -19.759, is still below the noise the space produces on that page. So the drift tolerance that reopened this family closes it: the exclusions of K-EX-33 (eight to twenty-four runes, rigid) and K-EX-34 (thematic joins, rigid) hold under the screen the body actually requires.
   * artifacts: `analysis/lane_435_joins.json`
+* **EXP-437-CLIMB** [negative] Can a thousand-restart coordinate ascent on the modern screen reproduce the exhaustive sweep at six runes, and does it then reach key lengths the exhaustive space cannot?
+  * method: The climb maximises the sweep's own statistic - four twenty-five-rune windows, each taking its best phase, on the book-register mixture - by coordinate ascent over the key's symbols, vectorised over a thousand restarts so that each position costs one compiled call of twenty-nine thousand keys. It is validated against the exhaustive maximum on every finished block, and its overfitting floor at each length is measured against a rune-shuffled copy of the same page, which keeps the runes and destroys every structure a key could read (analysis/lane_437_climb.py).
+  * result: Exact at six and unusable above it. On the plant the climb returns BDCOWJ at -14.047, the planted key rotated, and on four blocks it reproduces the exhaustive maximum to the digit: -19.315, -19.392, -19.304, -19.874, found in about a second against the sweep's eight minutes. But its floor rises steeply with the key length - the same pages give -17.59 to -18.33 at eight runes and -15.38 to -17.51 at ten - and the excess over a shuffled control is +1.36, -0.74, -0.25, +0.69 at ten runes, i.e. scatter of more than a unit around zero, against +0.43, +0.09, -0.15, -0.29 at six. Since a genuine key…
+  * artifacts: `analysis/lane_437_climb.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
