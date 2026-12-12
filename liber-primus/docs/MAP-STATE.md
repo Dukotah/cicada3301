@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **281** — bounded 70, established 141, open 23, superseded 43, unverified 4
+claims: **282** — bounded 70, established 142, open 23, superseded 43, unverified 4
 
-experiments: **192**
+experiments: **193**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,8 +22,6 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
-* K-INST-47 — analysis/coarse_kernel.c (changed)
-* K-INST-47 — analysis/cscreen.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -767,6 +765,9 @@ Drifted:
 * **K-EX-36** [established]: The book does not quote itself: none of the three thousand three hundred and twenty-three distinct sixteen-rune windows of its known plaintext stands anywhere in the fifty-six unsolved blocks, and no period of eight or less survives the drag.
   * Same instrument as the external-crib drag, aimed inward: every sixteen-rune window of the four thousand two hundred and seventeen runes already deciphered (two thousand three hundred and fifteen without F, which the interrupter rule admits) is slid along all offsets of every unsolved block; a candidate must derive a stream periodic with period eight or less and is scored on the text after the crib. Zero survivors, best coverage 0.000, against the control that recovers DIUINITY from the crib on 03.jpg. Two consequences for the map: the repeating key of the unsolved pages cannot be a phrase lif…
   * evidence: `analysis/lane_416_selfcribs.json`*
+* **K-EX-37** [established]: No dictionary word of five to thirteen runes is the repeating key of any block: over 7 310 runes-keys on ten blocks the best word sits 1.4 to 2.7 units below the maximum a full 29^6 sweep reaches on the same page, while the book's own two keys score six to eight units above every body page on their own pages.
+  * Population: 7 310 distinct runic keys of lengths five to thirteen from the corpora the puzzle alludes to and from the book's cleartext, transliterated in the book's orthography. Screen: the sweep's four-window, phase-free, book-register mixture, so a faulted page is not disqualified by its interrupters or its re-draws - the reason lengths below eight and the fault tolerance itself were open after K-EX-33 (rigid, eight to twenty-four) and K-INST-23 (rigid, up to twenty). Bar: the page's own best-of-space, so a word must beat keys already rejected. Result: best word -21.296 to -22.138 against m…
+  * evidence: `analysis/lane_431_words.json`*, `analysis/lane_431_words.py`*
 
 ### 5. Instruments and their limits
 
@@ -1961,6 +1962,10 @@ Drifted:
   * method: A third aggregation in the compiled kernel: the per-window, per-phase scores are the same, but the score is the best path of phases whose drift between neighbouring windows is at most a set number of steps, found by a dynamic programme in nseg * L * (2 * slack + 1) additions a key (analysis/coarse_kernel.c, coarse_scores_path). Measured against the mean on the same pages and the same random keys: a plant with four interrupters and re-draws, clean and with five per cent dropped runes, at eight windows, with slack one, two and three (analysis/lane_430_path.py, analysis/lane_430b_slack.py).
   * result: The constraint works and it does not win. On a clean page it beats the mean: the noise maximum falls from -18.774 to -20.9 and the gap rises from 5.476 to 5.773 at slack three. On a page that drops five per cent of its runes the order reverses - the mean holds a gap of 5.423 while slack one collapses to 0.831, slack two to 3.285 and slack three to 3.283 - because two faults inside one twenty-five-rune window need a jump of two, which is exactly what the path forbids. No setting dominates: the path buys a lower noise floor and pays for it exactly where the body's own faults live, so the mean o…
   * artifacts: `analysis/lane_430b_slack.json`
+* **EXP-431-WORDKEYS** [negative] Is a dictionary word of five to thirteen runes the repeating key of any block - with the screen that tolerates the body's faults, which the earlier exclusions did not?
+  * method: Seven thousand three hundred and ten distinct runic keys of five to thirteen runes, built from the corpora the puzzle's allusions point at (Mabinogion, Self-Reliance, the rune poem, the solved plaintext, the thematic and expanded word lists) and from the book's own cleartext words, transliterated by the book's own orthography (DIVINITY becomes DIUINITY, CIRCUMFERENCE thirteen runes). Every key is scored on every finished block by the same four-window fault-tolerant screen the sweep uses, and the bar is the strictest available: a word has to beat the best of all 594 823 321 six-rune keys the p…
+  * result: No word comes close, and the control shows the screen would have seen one. On ten blocks the best dictionary key reaches -21.296 to -22.138 while the page's own sweep maximum is -18.767 to -19.931, so every word is 1.42 to 2.75 units below keys the sweep has already rejected. Against that, the two keys the book states score far above every body page on their own pages: DIUINITY on 03.jpg reaches -13.773 and FIRFUMFERENFE on 14.jpg -10.699, while the same two keys on block 16 sit at -24.735 and -23.787. So the screen separates a real word key from a body page by six to eight units, and no word…
+  * artifacts: `analysis/lane_431_words.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
