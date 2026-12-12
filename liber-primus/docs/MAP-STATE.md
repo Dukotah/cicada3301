@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **305** — bounded 68, established 161, open 23, superseded 46, unverified 7
+claims: **306** — bounded 68, established 162, open 23, superseded 46, unverified 7
 
-experiments: **214**
+experiments: **215**
 
 ## Frontier
 
@@ -667,6 +667,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-75** [established]: Page 65's 0.49-unit edge under the mixed-recurrence search is noise: against a hundred real 66-rune windows from the rest of the corpus, which give a maximum of -22.07 and a spread of 0.25, the page at -22.68 sits at the 89th percentile inside the distribution, and the filter it chooses does not transfer to its other half any better than a control window's does.
   * The fault was the null, not the page. A shuffle of a block preserves its rune multiset, so at a length of 66 runes almost every one of the 48 778 filters behaves identically on the shuffle, the spread of the maximum collapses to 0.09, and an ordinary value looks like five standard deviations. The general lesson, which applies to every maximal statistic in this map: a null for a maximum over many candidates has to be built from other real material of the same length, not from reshuffles of the same block. The same trap is why the sweep's page maxima are calibrated against planted keys and othe…
   * evidence: `analysis/lane_458_page65_null.json`*
+* **K-INST-76** [established]: The short pages are ordinary ciphertext at their own length: against two hundred real windows of the same length, pages 16, 65, 67, 71 and 72 sit between the 22nd and 89th percentile of the quadgram scale and between the 0th and 89th of a repeat-trigram count. No hint page, code table or half-plaintext signature is visible in the rune stream of any of them.
+  * This retires the two loose ends left by EXP-452 and closes the question of whether the short pages are worth attacking differently: measured against material of their own length they are ordinary. It does not touch pages 66 and 67's code tables as tables - page 66 carries no runes at all in this transcription, so its 256 two-digit codes live only in the markdown and are invisible to every rune-stream instrument in the map. That is a data gap, not a cipher result, and it is now stated where the next lane will meet it.
+  * evidence: `analysis/lane_459_structure_null.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2125,6 +2128,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: A hundred real windows of exactly 66 runes were cut at random offsets from the other unsolved blocks and the full mixed-recurrence search was run on each, so length, alphabet and maximisation all match page 65 and nothing is shuffled. Page 65's position in that distribution is then read off, and a split-half test asks whether the filter chosen on one half of the page still beats the null on the other half - with six control windows given the same treatment.
   * result: The edge is noise. The hundred real windows give a maximum of -22.07, a mean of -23.00, a spread of 0.25 and a median of -23.03; page 65 at -22.68 sits above 89 % of them, inside the distribution rather than outside it. The shuffle null of lane 457 had a spread of 0.09 because a shuffle preserves the rune multiset and leaves almost every filter behaving the same way, which made a perfectly ordinary value look like five standard deviations. Split-half confirms the same thing: page 65's chosen filter scores -25.69 on the other half, where six control windows score -24.95 to -25.80, so nothing a…
   * artifacts: `analysis/lane_458_page65_null.json`
+* **EXP-454-SHORT-PAGE-STRUCTURE** [negative] Two small effects were noticed while chasing page 65 and neither was ever put on the map: page 67's ciphertext scores above its own shuffles, and page 65 stands out under the linear-filter search until a length-matched null is used. Are the short pages - the ones K-OPEN-07 calls silent - structurally odd at their own length?
+  * method: Each of pages 16, 65, 67, 71 and 72 was measured on two statistics against two hundred real windows of its own length cut at random offsets from the other unsolved blocks: the raw quadgram score of the ciphertext, and the number of its 3-grams that occur more than once. A hint page, a code table or a page that is partly plaintext should stand out on at least one of them.
+  * result: Nothing stands out. Page 67 sits at the 88th percentile of the quadgram null (-25.11 against -25.40 +- 0.27) and the 89th of the repeat null (1 repeated trigram against 0.1 +- 0.3); page 65 at the 78th and 0th; page 16 at the 22nd and 82nd; pages 71 and 72 between the 56th and 68th. The 0.4-unit edge that started this was one shuffle's worth of luck. A side finding recorded because it will bite someone: page 66 has no runes at all in this transcription (len 0), so the 256-entry code table of K-OPEN-07 lives only in the markdown data and cannot be reached by any rune-stream instrument.
+  * artifacts: `analysis/lane_459_structure_null.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 161 |
+| ПРОВЕРЕНО | 162 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 46 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 214 |
-| **всего записей** | **519** |
+| экспериментов всего | 215 |
+| **всего записей** | **521** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -180,6 +180,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-73` | No unsolved block is a short linear filter of its own ciphertext: over 731 859 filters per block - orders one to three with any constant, which includes cipher-block chaining and the classical runnin… | This is the map's first instrument for a family in which the key depends on the text, and it is the first new non-additive family the map has been able to exclude with a measured plant. The margin is four quadgram units and the search is exhaustive over the family, not a climb, so the negative is bounded rather than o… | `lane_456_linear_filter.json` |
 | `K-INST-74` | No unsolved block is a mixed recurrence of its own ciphertext and plaintext of order two or less: over 48 778 filters per block the corpus's median decode is at -24.39 where its shuffles sit and only… | With K-INST-73 (ciphertext feedback, orders one to three) and K-COR-51 (plaintext feedback at lag one to thirty) this closes the linear-feedback corner of the construction space: no linear recurrence over the two preceding ciphertext runes, the two preceding plaintext runes, or a mix of the two, with any constant, rep… | `lane_457_mixed_feedback.json` |
 | `K-INST-75` | Page 65's 0.49-unit edge under the mixed-recurrence search is noise: against a hundred real 66-rune windows from the rest of the corpus, which give a maximum of -22.07 and a spread of 0.25, the page… | The fault was the null, not the page. A shuffle of a block preserves its rune multiset, so at a length of 66 runes almost every one of the 48 778 filters behaves identically on the shuffle, the spread of the maximum collapses to 0.09, and an ordinary value looks like five standard deviations. The general lesson, which… | `lane_458_page65_null.json` |
+| `K-INST-76` | The short pages are ordinary ciphertext at their own length: against two hundred real windows of the same length, pages 16, 65, 67, 71 and 72 sit between the 22nd and 89th percentile of the quadgram… | This retires the two loose ends left by EXP-452 and closes the question of whether the short pages are worth attacking differently: measured against material of their own length they are ordinary. It does not touch pages 66 and 67's code tables as tables - page 66 carries no runes at all in this transcription, so its… | `lane_459_structure_null.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -569,6 +570,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-451-LINEAR-FILTER` | Is any unsolved block the output of a cipher whose key rune is a short linear function of its own preceding ciphertext runes - cipher-block chaining,… | negative | `` |
 | `EXP-452-MIXED-FEEDBACK` | Does any block chain from both its own ciphertext and its own plaintext - the one recurrence family that neither the ciphertext-only filters (K-INST-… | negative | `` |
 | `EXP-453-PAGE65-NULL` | K-OPEN-23: does page 65's 0.49-unit edge over its five shuffles mean anything, or is shuffling simply the wrong null for a maximum taken over 48 778… | negative | `` |
+| `EXP-454-SHORT-PAGE-STRUCTURE` | Two small effects were noticed while chasing page 65 and neither was ever put on the map: page 67's ciphertext scores above its own shuffles, and pag… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
