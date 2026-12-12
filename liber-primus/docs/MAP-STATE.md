@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **268** — bounded 70, established 128, open 23, superseded 43, unverified 4
+claims: **269** — bounded 70, established 129, open 23, superseded 43, unverified 4
 
-experiments: **179**
+experiments: **180**
 
 ## Frontier
 
@@ -577,6 +577,12 @@ Drifted:
 * **K-STAT-26** [established]: Repeated whole words do not exceed a within-word shuffle null at any minimum length
   * recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmentation behind them did; the conclusion is unchanged in both. A codebook or repeated-passage construction would have to beat these nulls, and does not
   * evidence: `analysis/audit_pass2.json`*
+
+### 3. Instruments
+
+* **K-INST-47** [established]: The coarse screen now runs at 1.2 million keys a second on twelve threads with the ranking of the numpy version unchanged key for key, so a full 29^6 sweep of one block costs eight minutes instead of eight hours.
+  * Same statistic, different language: analysis/coarse_kernel.c is pscreen.coarse as a flat OpenMP loop, bound through ctypes by analysis/cscreen.py. Checked on twenty thousand keys of page 16: correlation 1.000000000, largest score difference 1.5e-5 at scores near -20, top twenty keys identical in order. 21 127 keys/s numpy, 179 930 one thread, 1 205 876 at twelve threads. Consequence for the map: the exhaustive sweeps that were overnight jobs (lane 408, an hour and a half a page and fifty-five hours a corpus) are minutes now, so a hypothesis about a six-rune key can be settled the same turn it…
+  * evidence: `analysis/bench_coarse3.py`*, `analysis/coarse_kernel.c`*, `analysis/cscreen.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1865,6 +1871,10 @@ Drifted:
   * method: The crib drag of lane 415 is turned on the book's own deciphered text: its four thousand two hundred and seventeen runes of known plaintext cut into every sixteen-rune window, three thousand three hundred and twenty-three distinct, two thousand three hundred and fifteen of them free of F and so admissible under the interrupter rule. Each crib is slid along every offset of all fifty-six unsolved blocks, the drag is vectorised over cribs instead of keys, so cost is only offsets times blocks and no key space is entered; a candidate survives only if the stream it derives is periodic with period e…
   * result: Nothing survives. Three thousand three hundred and twenty-three cribs, all offsets, fifty-six blocks: zero rows pass the periodicity test, best tail coverage 0.000, the per-page table reading off None, period None, key none throughout. Lane 415's control stands beside it - the same machinery recovers DIUINITY on 03.jpg exactly - so the instrument is live and the book does not repeat itself: no sixteen rune stretch of the pages already read appears in any page not yet read, at any offset, at any period the solved pages use.
   * artifacts: `analysis/lane_416_selfcribs.py`
+* **EXP-417-CSCREEN** [pass] Can the coarse screen run fast enough to sweep a page's whole key space in minutes, without changing which keys it ranks highest?
+  * method: The statistic of pscreen.coarse - per window the best standardised quadgram score over every phase of the key, then the best mean over the spans - is rewritten as a C loop over flat arrays (analysis/coarse_kernel.c), parallelised with OpenMP and called through ctypes (analysis/cscreen.py). The numpy version spends its time in 528 interpreted table gathers a key; the compiled one is a single tight loop a thread. Agreement is checked key for key on twenty thousand consecutive six-rune keys of page 16 against the numpy screen, on the same mixture table and the same four windows with both spans (…
+  * result: Identical ranking, two orders of magnitude cheaper. Correlation 1.000000000 over twenty thousand keys, largest difference 1.5e-5 on scores near -20, top twenty keys the same set in the same order. Speed: 21 127 keys/s in numpy against 179 930 in the kernel on one thread, 8.5 times, and 1 205 876 keys/s with twelve threads - the 594 823 321 keys of one page in about eight minutes against eight hours, and the fifty-two unsolved blocks in some seven hours of wall clock against fifty-five. The sweep is now a thing that can be re-run, and the whole pipeline is re-launched on it as lane 417.
+  * artifacts: `analysis/bench_coarse3.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
