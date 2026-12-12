@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 164 |
+| ПРОВЕРЕНО | 165 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 46 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 218 |
-| **всего записей** | **527** |
+| экспериментов всего | 219 |
+| **всего записей** | **529** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -183,6 +183,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-76` | The short pages are ordinary ciphertext at their own length: against two hundred real windows of the same length, pages 16, 65, 67, 71 and 72 sit between the 22nd and 89th percentile of the quadgram… | This retires the two loose ends left by EXP-452 and closes the question of whether the short pages are worth attacking differently: measured against material of their own length they are ordinary. It does not touch pages 66 and 67's code tables as tables - page 66 carries no runes at all in this transcription, so its… | `lane_459_structure_null.json` |
 | `K-INST-77` | No decode of a swept key collapses the alphabet: over 22 blocks, 4 000 keys per block and all six rotations - about 528 000 decodes - the fewest distinct runes any decode uses is 26 to 28, against ma… | This is the decode side of K-INST-66: the ciphertext side showed no block can be the image of a ten-symbol plaintext under a periodic key, and this shows that no key the sweep has tried produces one either, with the repair and rotation machinery included. The statistic needs no plaintext model, which is why it was wor… | `lane_461_pool_register.json` |
 | `K-INST-78` | No decode of a swept key has English frequencies: over 22 blocks and 4 000 keys each at every rotation the best index of coincidence any decode reaches is 1.077 to 1.215 against random-key nulls of 1… | This is the instrument the two-layer hypothesis never had, and with K-INST-77 it closes both shapes a decode could take while keeping the full alphabet: a list (excluded by distinct-rune count) and a transposition of English (excluded by frequency match). What it does not cover is the layer itself: a transposition fol… | `lane_462_freq_match.json` |
+| `K-INST-79` | No unsolved block is a columnar transposition of width three to six of a text enciphered with a key of the same period: over 870 column orders per width and block the best decode of any block reaches… | The instrument is the one K-INST-78 said was missing - a search, not a test - and it was only possible after the first attempt failed informatively: the per-class index of coincidence is invariant under the column order, because when width equals key period each column is a single key class, so that statistic has a sp… | `lane_463_transposition_search.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -577,6 +578,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-455-ORDER4-FILTER` | K-INST-73 named order four as the corner it could not reach: 707 281 filters are too many to quadgram-score one by one. Can they be ranked cheaply en… | pass | `` |
 | `EXP-456-POOL-REGISTER` | K-INST-58 read the swept key pools with the lexicon and found nothing readable. K-OPEN-21's other half asks whether a decode could be low-entropy rat… | negative | `` |
 | `EXP-457-TRANSPOSITION-DETECTOR` | K-INST-77 rules out a decode that is a short list, but not one that keeps the whole alphabet: a decode that is a transposition of English, with Engli… | negative | `` |
+| `EXP-458-TRANSPOSITION-SEARCH` | K-INST-78 could only test a decode for English frequencies, and a transposition placed outside the additive layer leaves a uniform histogram, so no d… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

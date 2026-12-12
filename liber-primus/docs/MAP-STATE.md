@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **309** — bounded 69, established 164, open 23, superseded 46, unverified 7
+claims: **310** — bounded 69, established 165, open 23, superseded 46, unverified 7
 
-experiments: **218**
+experiments: **219**
 
 ## Frontier
 
@@ -681,6 +681,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-78** [established]: No decode of a swept key has English frequencies: over 22 blocks and 4 000 keys each at every rotation the best index of coincidence any decode reaches is 1.077 to 1.215 against random-key nulls of 1.070 to 1.229, where a transposed-English decode of the same length reads 1.438 with a chi-square of 25.8 against 37.1 for the best of two thousand random keys.
   * This is the instrument the two-layer hypothesis never had, and with K-INST-77 it closes both shapes a decode could take while keeping the full alphabet: a list (excluded by distinct-rune count) and a transposition of English (excluded by frequency match). What it does not cover is the layer itself: a transposition followed by an additive cipher is only detectable here through the *frequency* of a decode, and if the transposition were applied outside the additive layer - encipher, then transpose - the ciphertext histogram would equal the additive layer's, which is uniform, and no key search co…
   * evidence: `analysis/lane_462_freq_match.json`*
+* **K-INST-79** [established]: No unsolved block is a columnar transposition of width three to six of a text enciphered with a key of the same period: over 870 column orders per width and block the best decode of any block reaches 4.70 standard deviations of its own order distribution (median 3.39), where a planted transposition of width four and of width six is recovered exactly at about thirty-five.
+  * The instrument is the one K-INST-78 said was missing - a search, not a test - and it was only possible after the first attempt failed informatively: the per-class index of coincidence is invariant under the column order, because when width equals key period each column is a single key class, so that statistic has a spread of zero and cannot discriminate. Only an order-sensitive statistic can, which means solving a key and reading the resulting text. What the lane does not cover: a width above six, a key period different from the width, a transposition that is not columnar (a route, a spiral, …
+  * evidence: `analysis/lane_463_transposition_search.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2155,6 +2158,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Every decode was scored by the oldest instrument in the subject: its rune frequencies against the book's own English, as a chi-square and as an index of coincidence. A wrong key gives a uniform decode, whose chi-square sits near the number of degrees of freedom; a transposition of English reads like English on both statistics. Power: a cleartext passage transposed by a random permutation and enciphered with a six-rune key, scored at the true key and against the best of two thousand random keys. Application: all 4 000 swept keys of each finished block at all six rotations, with the same number…
   * result: The instrument separates and the pools are empty. A transposed-English plant at 240 runes reads chi-square 25.8 with an index of coincidence of 1.438 - identical to the raw cleartext, as it must be - against 37.1 and 1.196 for the best of two thousand random keys. In the pools the best decode of any block reaches an index of coincidence of 1.077 to 1.215 and a chi-square of 32.7 to 80.0, while the random-key nulls on the same blocks reach 1.070 to 1.229. The strongest block is page 31 at 1.215, and its own null reaches 1.229, so it is inside the noise; nothing comes near the plant's 1.438.
   * artifacts: `analysis/lane_462_freq_match.json`
+* **EXP-458-TRANSPOSITION-SEARCH** [negative] K-INST-78 could only test a decode for English frequencies, and a transposition placed outside the additive layer leaves a uniform histogram, so no decode carries that signature. Can a search over column orders find such a layer instead of testing for one?
+  * method: For every width from three to six and every order of its columns - 870 un-transpositions per block - the block is un-transposed, the per-class shift is solved by unigram, the result is decoded and scored with the rune quadgram table. The true order should read like English and every other order like noise; the null is the spread of that statistic over the 870 orders of the same block. Power: a Markov passage enciphered with a period-w key and then transposed at width four and at width six.
+  * result: Powered and empty. Both plants come back with the true width and the true column order first, at z = -18.68 and -18.45 - exactly the cleartext's own score, about thirty-five permutation standard deviations above the mean of the wrong orders. On the corpus the best block reaches 4.70 standard deviations of its own order distribution (page 30), the median block 3.39, with z between -23.2 and -24.5 against permutation means of -24.7 to -25.2 and spreads of 0.18 to 0.26 - which is what the maximum over 870 orders produces when nothing is there. The first version of the search used the class index…
+  * artifacts: `analysis/lane_463_transposition_search.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
