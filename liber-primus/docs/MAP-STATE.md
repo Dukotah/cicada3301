@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **214** — bounded 62, established 87, open 23, superseded 38, unverified 4
+claims: **215** — bounded 62, established 88, open 23, superseded 38, unverified 4
 
-experiments: **123**
+experiments: **124**
 
 ## Frontier
 
@@ -916,6 +916,9 @@ Drifted:
 * **K-INST-16** [established]: The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its own checkpoint after a plant that must come back at rank 1, and the queue halts the moment any family ends above its own bar. py27 is deliberately not queued.
   * EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the comparison for every family. The queue is strictly sequential, one GPU lane at a time, because K-INST-15 measured that three concurrent lanes wedge the WSL service; the supervisor idles on pgrep rather than starting tex beside glibc. Why py27 is out: it is a second full 2^32 swee…
   * evidence: `analysis/sweep_queue.py`*
+* **K-INST-17** [established]: Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seven shards. K-OPEN-20's 31 hours per page was the pooled screen of lane 326 measuring pooling, not enumeration.
+  * EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported as without power if the screen does not keep it - the mistake lane 319 was written to avoid. Memory stays under a hundred megabytes per shard at batches of 216 000 keys, which matters on this machine's 7 GB.
+  * evidence: `analysis/lane_340_six_keys.py`*
 
 ### method
 
@@ -1444,6 +1447,10 @@ Drifted:
   * method: The same plant as for glibc - a corpus-length plaintext enciphered with the family's own stream at seed 200001, 18.7 per cent of the runes dropped - scored over the 4 096 seeds around the truth by the same GPU kernel that sweeps the family (analysis/lane_gpu_twooffset.py plant <family> 1200).
   * result: Both recovered at rank 1 of 4 096: py27 at -2.8176 and tex at -2.8031, against a family null near -3.582 and the glibc plant's -2.7965. The instrument therefore sees the deletion class in all three families it can sweep, which is the gate that has to pass before any of their silence counts.
   * artifacts: `analysis/sweep_queue.py`
+* **EXP-340-RATE** [pass] What does enumerating all 594 823 381 six-rune keys actually cost under the per-page prefix screen, as opposed to the pooled screen of lane 326?
+  * method: One million three hundred thousand keys were timed through lane 340's screen on a real page (prefix 100 runes, windows of 25, two constant shifts, keep 300), and then the sharded run was read from its own logs to get the rate under contention (analysis/probe_340_rate.py, analysis/lane_340_six_keys.py).
+  * result: 387 732 keys/s single-core, which is 25.6 minutes for one page's full key space of 594 823 381 and 24.7 hours for the fifty-eight unsolved pages. Under seven shards the per-shard rate is 213 000 to 223 000 keys/s and the whole corpus is about six hours. The wall recorded in K-OPEN-20 was therefore a property of the pooled screen, not of the enumeration.
+  * artifacts: `analysis/lane_340_six_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
