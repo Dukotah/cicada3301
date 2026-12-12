@@ -399,12 +399,13 @@ behind it — the smooth tail of a null and not a peak (K-COR-69, EXP-325-DIFFSP
 2 to 300, and this time the silence has a measured sensitivity: the test is ten times finer than the
 corpus's maximum.
 
-**The next key length is a wall, and its height is now a number.** 29⁶ = 594 823 381. A screen that
-works on one page (true key first of 200 000, projected top 3 000 of the whole space) loses four
-orders of magnitude of rank as soon as pages are pooled, because unrelated pages contribute pure noise
-to the sum; and the throughput, measured rather than hoped, is 16 million element-operations a second,
-which is 31 hours for twenty windows at six phase shifts on a single page (K-OPEN-20,
-EXP-326-SIXCOST). Six-rune keys are therefore still alive and will stay alive until a screen exists
-that is both phase-free and an order of magnitude faster. Five-rune keys are being walked now
-(lane 319, page 31 of 60 at the last checkpoint, control at rank 1), four-rune keys are closed
-(K-COR-64).
+**The next key length was a wall — and the wall was the wrong one.** 29⁶ = 594 823 381. The first estimate
+put a page at 31 hours, and it came from a screen that pooled twenty windows from several pages at six
+phase shifts: it measured pooling, not enumeration (EXP-326-SIXCOST). The per-page prefix screen of lanes
+318/319 costs a fixed handful of operations per key, and timed before the corpus was touched it runs at
+387 732 keys a second — 25.6 minutes for one page's whole key space, 24.7 hours for the fifty-eight pages,
+about six under seven shards, each measured at 213 000–223 000 keys/s under contention (K-INST-17,
+EXP-340-RATE). Lane 340 is therefore walking the space now, sharded by page, with lane 319's gate: the same
+code is run over a page generated from a known six-rune key, and the result counts as a negative only if
+that key survives the screen. Five-rune keys are at page 48 of 60 (control at rank 1), four-rune keys are
+closed (K-COR-64).
