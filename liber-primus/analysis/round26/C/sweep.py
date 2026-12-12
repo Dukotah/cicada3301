@@ -33,7 +33,16 @@ N = gp.N
 L_SCREEN = 120       # screen length (fast)
 L_HIT = 240          # hit-adjudication length (matches C2 / compute-tail)
 NEED = L_HIT * 10 + 2048
-SCREEN_BAR = 5.0     # frozen (= C2 / S-G3): well below the pair claim bar; only escalate above this
+# FIXED: beam_decode's `score` is a NEGATIVE normalised quadgram log-probability
+# (English ~ -4.2, noise ~ -7.5). The committed run compared it to SCREEN_BAR = 5.0, which
+# is unreachable -- its own summary.json records best_screen_score -6.5781 with
+# survivors_escalated 0, i.e. the escalation path was dead code and the lane could not have
+# flagged anything even on a perfect decode. Escalation is now RANK-BASED (top-K always
+# adjudicated) plus the repo's own English band; the verdict is still made by hitfn20,
+# never by the score alone.
+SCREEN_BAR = 5.0     # kept only so the old row shape stays readable
+EN_BAND = -5.5       # repo English band for score_norm
+TOP_K = 25           # always adjudicate the best-K screens
 
 U = list(nc.unsolved())
 C_SCREEN = U[:L_SCREEN]
@@ -125,6 +134,7 @@ def main():
     best_row = None
     flagged = []
     survivors_escalated = 0
+    rows_all, kcache = [], {}
     t0 = time.time()
 
     for si, s in enumerate(seeds):
@@ -139,6 +149,7 @@ def main():
                 continue
             if len(K) < NEED:
                 continue
+            kcache[(gname, val)] = K
             for preset in ("pair", "exact"):
                 # fast SCREEN on L_SCREEN
                 b = DB.beam_decode(C_SCREEN, K, sign=-1, o=0, beam_w=64,
@@ -155,7 +166,7 @@ def main():
                     best_screen = score
                     best_row = dict(row)
                 # ESCALATE any screen clearing SCREEN_BAR to the full hitfn20 gate
-                if score >= SCREEN_BAR:
+                if score >= SCREEN_BAR or score >= EN_BAND:
                     survivors_escalated += 1
                     v = H.evaluate(H.HitDecode(C=C_HIT, K=K, o=0, preset=preset,
                                                n_round_adjudicated=len(seeds) * len(ZOO) * 2))
@@ -171,6 +182,27 @@ def main():
                 fout.write(json.dumps(row) + "\n")
                 n_rows += 1
     fout.close()
+
+    # rank-based escalation: the best-K screens are ALWAYS adjudicated
+    rows_all = [json.loads(line) for line in open(rows_path, encoding="utf-8")]
+    ranked = sorted(rows_all, key=lambda r: -r["screen_score"])[:TOP_K]
+    for row in ranked:
+        if row.get("escalated"):
+            continue
+        key = (row["generator"], row["seed_value"])
+        K = kcache.get(key) or ZOO[row["generator"]][0](row["seed_value"])
+        v = H.evaluate(H.HitDecode(C=C_HIT, K=K, o=0, preset=row["preset"],
+                                   n_round_adjudicated=len(seeds) * len(ZOO) * 2))
+        row["escalated"] = True
+        row["hit_recovery"] = round(v.recovery, 4)
+        row["hit_heldout"] = round(v.heldout_recovery, 4)
+        row["hit_pmax"] = round(v.pmax, 4)
+        row["hit_bar"] = round(v.bar, 4)
+        row["hit_clears_null"] = v.clears_null
+        row["hit"] = v.hit
+        survivors_escalated += 1
+        if v.hit:
+            flagged.append(row)
 
     summary = {
         "lane": "round26/C",

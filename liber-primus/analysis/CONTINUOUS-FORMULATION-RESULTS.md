@@ -1,0 +1,2257 @@
+# Continuous-formulation lanes — results, with controls
+
+_Written from the outside (an audit + extension pass over this repository, 2026-12).
+Every number below was produced by the scripts named here and every lane was gated by a
+plant-and-recover control before its null was allowed to count._
+
+## Why a new formulation was needed
+
+`R19-C2` records that **2,530,301,788 of 2,531,663,008** published derived-key decodes were
+run at key offset 0, and that only **16 distinct key offsets** have ever been tested
+(`{0,1,2,3,4,5,8,13,16,29,64,128,256,512,1024,3301}`). Every sweep therefore restarts the
+key on every page. But `CAMPAIGN-IV` / `CAMPAIGN-XIV` conclude that the keystream is
+**continuous across the whole book, with no reset at page joins**.
+
+Those two facts are in tension, and the tension hides a whole formulation: if the stream is
+continuous, the key index of page N is *not* 0 — it is everything consumed before it. This
+document reports that formulation, tested for every generator family the repo considers
+plausible — **a single beam pass over all 12,956 unsolved runes in book order**, with the
+decoder tracking the key cursor internally.
+
+Scope note: continuity cannot cross the AN END join. That page (73.jpg / LP2 56) is
+ladder-solved starting at key index 0, and the totient-of-prime ladder at index 0 agrees with
+itself at index 12956 on only **2.9 %** of positions (chance), so a stream that started at
+book index 0 could not place AN END where its own solve puts it. Continuity is therefore only
+testable *inside* LP2 0–54, which is exactly the target below.
+
+## Protocol
+
+- decoder: `round19/I1/driftbeam.beam_decode` (`pair` = keyskip2, and `drift` = permissive
+  lam=12 where noted), `beam_w=64`, `want_path=True`
+- control: an English book of the **same 55 page lengths** (self_reliance, offset 5000),
+  enciphered with the *same generator* under this repo's own skip-by-two filter (supp=0.83),
+  then decoded by the identical pipeline; recovery is measured on **rune indices**
+  (`AGENTS.md` §4 — never on the transliteration)
+- refuse rule: if any generator fails to recover the plant at ≥ 0.90, no null is reported
+  for it
+
+Controls observed (recovery of the planted book):
+
+| generator | control recovery |
+|---|---|
+| totient-of-prime ladder / prime ladder | 0.9994 |
+| Py2.7 MT `random29`, `grb5_mod`, `grb5_rej` | 0.9995 |
+| Perl glibc `rand` | 0.9997 |
+| TeX `pgf` / `randomtex` | 0.9999 / 0.9994 |
+| glibc `random()` initstate128 / `drand48` | 0.9985 / 0.9996 |
+| bash 4.2 / 5.1 `$RANDOM` | 0.9999 / 0.9992 |
+
+`exact` (keyskip1) recovers the plant at **0.0377** — the repo's own round-18 found-error,
+reproduced: the rigid instrument cannot recover a skip-by-two stream even with the right key.
+
+## Results (all NULL)
+
+| lane | decodes | best book score | median |
+|---|---|---|---|
+| prime / totient ladder × pair/drift × ±sign × atbash | 16 | −6.836 | −7.291 |
+| Py2.7 MT × 31 Cicada phrases (str seeds) × 3 modes × 2 presets | 186 | −6.846 | −7.254 |
+| Py2.7 MT × 102 page-derived seeds (full-page reductions + cumulative) × 3 modes | 306 | −7.254 | −7.311 |
+| Perl glibc + TeX pgf/randomtex × chain seeds and period-correct default seeds | 404 | −7.252 | −7.312 |
+| glibc `random`/`drand48` + bash `$RANDOM` × 48 seeds | 192 | see `cont4_results.json` | — |
+
+Calibration for reading these: genuine English on this alphabet scores ≈ −4.2; this repo's
+noise band is ≈ −7.5. No configuration came within 2.6 of the English band, and every head
+(transliterated plaintext prefix) is gibberish.
+
+## Two premises re-measured independently
+
+1. **Global statistics reproduce:** IoC·N = 0.9999, 86 doublets = 0.664 % over 12,956 runes.
+2. **The block is homogeneous:** per-page IoC·N ∈ [0.825, 1.099] against a 200-surrogate
+   shuffle null with no page at |z| > 3; doublet χ² across the 55 pages = 66.2 at df = 54
+   (p ≈ 0.13). There is no lighter pocket inside 0–54 to attack separately.
+
+## Two instrument defects found on the way (both present at upstream HEAD)
+
+1. `analysis/round22/C-literal-imperatives/imperatives.py::solved_key_stream()` returns
+   `known_english(4000)`, i.e. `run_stats.english_baseline()` = `data/kjv.txt[5000:11000]` —
+   the King James Bible, not the solved plaintext its docstring promises. X3b, the lane's
+   only "the decrypted pages key the undecrypted ones" test, therefore ran a Bible running
+   key. Patched here to read `SOLVED-PAGES.json` (which is *derived* by the rig, not
+   transcribed).
+2. `analysis/round26/C/sweep.py` escalates on `score >= SCREEN_BAR` with `SCREEN_BAR = 5.0`,
+   while `beam_decode`'s score is a **negative** normalised quadgram log-probability. Its own
+   committed `summary.json` records `best_screen_score = -6.5781` and
+   `survivors_escalated = 0`: the path to `hitfn20` was unreachable, so the lane could not
+   have flagged anything even on a perfect decode. Patched to rank-based escalation (top-25
+   always adjudicated) plus the −5.5 English band; re-run gives **4,274 screens, 25
+   adjudicated through `hitfn20`, 0 hits** — the null survives, but now it is evidence.
+
+Also fixed: `src/lp/ciphers.py::_sieve_primes` was trial division (4,448 primes ≈ 0.41 s;
+122,652 primes never finished, i.e. one book-length ladder was ungeneratable). It is now a
+bytearray sieve — element-for-element identical, 122,652 primes in 0.08 s — which is what
+makes the ladder lanes above affordable at all.
+
+## Reproduce
+
+```bash
+python  lane_continuous2.py      # ladder family        + control
+python  lane_prng_continuous.py  # Py2.7 MT, phrases    + control
+python  lane_prng_chain.py       # Py2.7 MT, page sums  + control
+python  lane_continuous3.py      # Perl + TeX           + control
+python  lane_continuous4.py      # glibc + bash         + control
+```
+
+Each writes its own `cont*_control.json` and `cont*_results.json`.
+
+## Lane 8 — does the keystream reset at page boundaries? (closed, negative, controls pass)
+
+Every statistic in the rig is position-independent: IoC, entropy, the doublet deficit, the
+difference profiles. All of them are blind to the one property that separates the two
+formulations of "one stream":
+
+| formulation | ciphertext | consequence |
+|---|---|---|
+| continuous | `c_i = p_i + K[i + k_i]` | within-page offset columns are uniform across pages |
+| per-page reset | `c_i = p_i + K[(i - start) + k_i]` | every page shares `K[0..T)`, so offset column `t` is an **English-unigram sample shifted by one constant** |
+
+This had never been tested, and it is the cheapest possible discriminator between them: take the
+55 unsolved pages in book order, collect the rune at within-page offset `t` from each page (55
+samples), subtract a candidate key prefix, and sum the English-unigram log-likelihood ratio
+against uniform (`data/kjv.txt` letters → rune indices via `skipdecode.eng_to_idx`).
+
+Instrument and its validation (`page_reset_test.py`, output `page_reset.json`):
+
+* **positive control** — an English book of the same 55 page shapes, enciphered **with per-page
+  reset** under the totient ladder and the rig's own skip-by-two filter (`p = 0.83`): detected at
+  LLR `+191.98`, **z = +22.68**, `p = 0.005`, and it points at `totient_prime` ✓. The detector has
+  the power to see a reset if one exists.
+* **negative control** — the same book enciphered **continuously**: `z = −0.39`, `p = 0.652`, not
+  detected ✓.
+
+Target result, `T = 12` offsets × 55 pages = 660 runes, null calibrated by 400 simulations of
+uniform ciphertext with the same page shapes (family-wise over the four hypotheses):
+
+| hypothesis | LLR | z | p (family-wise) |
+|---|---|---|---|
+| `prime +` | −557.11 | −1.92 | 0.983 |
+| `prime −` | −559.84 | −2.01 | 0.993 |
+| `totient_prime −` | −565.26 | −2.18 | 0.998 |
+| `totient_prime +` | −608.54 | −3.56 | 1.000 |
+
+and, **without assuming any ladder** (best shift per column, the model-free version):
+observed max column mean-LLR `−0.128` vs null `−0.197 ± 0.069`, **z = +1.01, p = 0.155**.
+
+So the reset formulation is excluded not just for the ladder family but for *every* constant
+shift per column. The significant negative for `totient_prime +` is not a lead: the offset-0
+column shows no marker structure (24 distinct runes over 55 pages, max multiplicity 5, ≈ Poisson
+noise), so it is the unigram model's own bias accumulating over 660 samples, and it lies *below*
+the null, i.e. also not a reset.
+
+Consequence worth stating plainly: the corpus is, on every statistic that can be computed without
+a key, consistent with an ideal keystream. `page_reset_test.py` is therefore also the cheapest
+existing test of the **page-order** caveat — a wrong book order cannot be detected from the
+ciphertext, only from a successful decode, which is why the order remains an assumption of every
+continuous lane (the rig's own and this one's) rather than a fact.
+
+## Lane 9 — the interrupter layer, validated on real data, and why "458 interrupters" fails
+
+This lane starts from a mechanism question that decides which decoder is even correct, and it ends
+with a quantitative falsification of a premise several rig artefacts rest on.
+
+**The mechanism, from the rig's own code.** `src/lp/ciphers.py::transform_runes` says an interrupter
+is the rune **F** (`gp.INTERRUPTER`, index 0) and that it **does not advance the keystream**. That is
+*insertion* (ciphertext longer than plaintext), i.e. a different mechanism from the key-skip model
+used elsewhere: skips keep `|ciphertext| = |plaintext|`, insertion does not.
+
+**The rig's shortcut is false on the page where the answer is known.** `03.jpg` has **16** F runes in
+its ciphertext but only **7** interrupters (`SOLVED-PAGES.json`). Decrypting with "every F is an
+interrupter" yields `WELCOFA / BSWAEEOEM…` — right for seven characters, then garbage. So the
+interrupter set is a *subset* of the F positions and has to be recovered jointly with the plaintext.
+
+**Instrument (exact, and validated on real data).** `analysis/insertion_model.py::dp_insert` is a DP
+over the insertion model: at every ciphertext position either a body rune (advance the key) or an
+interrupter (only where the rune is F; emit nothing). Score = quadgram log-probability of the
+plaintext. Against the committed pages it is not "close", it is exact:
+
+| page | ciphertext | F runes | DP interrupters (committed) | DP plaintext vs `SOLVED-PAGES.json` |
+|---|---|---|---|---|
+| `03.jpg` (key `DIVINITY`) | 394 | 16 | **7** (7 ✓) | **409/409 characters identical** |
+| `14.jpg` (key `FIRFUMFERENFE`) | 319 | 5 | **2** (2 ✓) | **338/338 characters identical** |
+
+Interrupter positions found for `03.jpg`: `[48, 74, 84, 132, 160, 165, 250]`.
+
+**`AN END` uses no interrupters at all.** The 85-rune `AN END` page — inside the very LP2 corpus —
+decodes *rigidly* under the prime-totient stream with F left in place:
+
+```
+ANENDWITHINTHEDEEPWEBTHEREEXISTSTAPAGETHATHASHESTO…   (F not skipped)
+ANENDWITHINTHEDEEPWEBTHEREEXISTSTHOEXEANGXLAEEWEOE…   (F treated as interrupters: destroyed)
+```
+
+So the one readable page of the LP2 section has an interrupter count of **zero**, and its known
+alignment (φ(primes) from index 0 at its own start) is an anchor, not a continuous-stream position.
+
+**The 458-interrupter premise fails numerically.** `STRUCTURE-FINDINGS.md` reports "total 458, mean
+8.18, range 0–17" for F runes per page, and `NEXT-ARMADA-ROADMAP.md` S1 treats those 458 positions as
+an interrupter *channel*; `round10b/PA-2/CENSUS.md` plants controls "with ~458 interrupters at the
+observed rate". But on the solved pages there are **2.29 and 2.50 F runes per true interrupter**, so
+458 F runes is not 458 interrupters. And the census itself excludes the layer:
+
+| quantity | value |
+|---|---|
+| LP2 unsolved F runes | 458 of 12,956 (share **0.0354**) |
+| uniform-body expectation | 446.8 (excess **+11.2**, z **+0.5**) |
+| true interrupter rate on `03.jpg` | 0.0178 |
+| predicted F share if LP2 used it, uniform keystream | **0.0516** → observed 0.0354, **z −8.4** |
+| predicted F share if LP2 used it, short-keyword body (measured body-F 0.0233) | 0.0394 → **z −2.4** |
+
+The unsolved block's F share is the *no-interrupter* prediction to within half a sigma. Any lane that
+treats LP2's F runes as interrupter positions — or that plants a control assuming 458 of them — is
+modelling a corpus that does not exist. Conversely the key-skip formulation (equal lengths, no
+inserted runes) is the one the F census supports, which is what `dpdecode.py`/`dpfast.py` already
+implement.
+
+## Lane 10 — no page in LP2 uses a short periodic keyword (key-free, period ≤ 200)
+
+The two keyed solved pages use short-keyword Vigenere: `DIVINITY` (period 8) and `FIRFUMFERENFE`
+(period 13). Lane 9 showed LP2 has no interrupter layer, so inside an unsolved page the relation
+`c_i = p_i + k_(i mod m)` would hold exactly. That makes the whole family testable **without
+guessing a single word**, by counting coincidences at each lag:
+
+| hypothesis | statistic |
+|---|---|
+| periodic key of period `m` | `P(c_i = c_{i+m})` = plaintext coincidence at lag `m` ≈ 0.066 (English) |
+| non-periodic / uniform stream | `P(c_i = c_{i+d})` = 1/29 = 0.0345 at every `d` |
+
+Because a per-page keyword resets its **phase** at every page start, the block-level spectrum is
+blind to it. So the spectrum is computed *inside* each page and summed over all 55 pages: about
+12,500 comparisons per lag, sd(rate) = 0.00163, and completely agnostic about keyword, phase, sign
+and atbash. `analysis/within_page_spectrum.py`, output `within_page_spectrum.json`.
+
+Controls (all three required, all pass):
+
+| control | result |
+|---|---|
+| POSITIVE: per-page keys of period 8, each page a *different* random keyword (phase resets, differs) | detected at d = 8: **z = +18.34** (peak d = 16, z 20.08) |
+| POSITIVE: per-page keys of period 13 | detected at d = 13: **z = +19.26**, rate 0.0663 |
+| NEGATIVE: continuous uniform stream (`enc_book` + totient ladder) | max \|z\| beyond lag 1 = **2.50** |
+
+Target, lags 1–200 (Bonferroni bound for 200 lags at 5 % is |z| = 3.66):
+
+| lag | rate | z |
+|---|---|---|
+| 1 | 0.0067 | −17.32 (the known doublet deficit, explained by the anti-repeat filter) |
+| 11 | 0.0294 | −3.10 |
+| 82 | 0.0288 | −2.86 |
+| 118 | 0.0285 | −2.64 |
+| 177 | 0.0405 | +2.00 |
+
+**Nothing clears the bound; the largest effect beyond lag 1 is z = −3.10**, i.e. no page carries a
+keyword of period ≤ 200. Read the other way: a planted period-8 key lights up at z ≈ +18 while the
+real corpus sits at 3.1, so this is an exclusion with roughly five sigma of margin, and it covers
+*every* keyword of every period up to 200 — much stronger than the 567-word semantic sweep in
+`round10b/B3`, which could only ever exclude the words it spelled.
+
+**Where the map now stands.** Combining lanes 8–10, the unsolved block is not enciphered the way any
+solved page is: no F interrupter layer, no per-page reset of a shared key, no periodic keyword, and
+no global periodic key (block-level spectrum, family-wise p 0.102). What survives is a long
+non-periodic stream (ladder/PRNG/hash family — the closed lanes) or a genuine per-page one-time pad,
+which no amount of ciphertext analysis can break; or a construction outside the additive model
+altogether.
+
+### Lane 10, corollary — the doublet deficit is local, and that discriminates two rival explanations
+
+Pooling the same spectrum over lags 2–200 gives **1,504,173 comparisons**:
+
+| quantity | value |
+|---|---|
+| coincidence rate, lags 2–200 | **0.03425** vs uniform 0.03448 → **z = −1.59** |
+| mean of the 199 per-lag z | −0.112, sd 0.942 (a textbook null) |
+| lags below 1/29 | 111 of 199 |
+| lag 1 | **0.00667**, z −17.32 |
+| lag 1 / lag 2 ratio | **0.197** ≈ 1/5.1 |
+
+So the entire coincidence spectrum deviates from a uniform stream in exactly one place: adjacent
+runes, by a factor of five. Nothing else, at 1.5 million comparisons.
+
+That settles a dispute the rig never posed. A **randomising or homophonic substitution** — the other
+obvious way to get a flat IoC together with rare doublets — predicts `rate(d) = coincidence/h` at
+*every* lag, because it scales the repeat probability uniformly; it would need lag 1 to sit at the
+same level as lag 2. It does not: it sits five times lower. A **local anti-adjacent-repeat rule**
+predicts precisely what is observed, suppressed lag 1 and an unperturbed spectrum elsewhere.
+
+The same number is a key-free calibration of that rule's strength: with a uniform keystream the
+would-be doublet rate is 1/29, so the residual implies a suppression probability of
+`1 − 0.00667/0.03448 = **0.807 ± 0.047**`, against the `0.83` the rig hard-codes in `enc_book`. The
+rig's constant is independently confirmed here without any key, and the filter is the corpus's only
+non-uniformity.
+
+## Lane 11 — the value-channel keystreams, decoded with a validated instrument (null)
+
+`round20/R/RESULTS.md` records that the wide generator sweeps of the number channel were run through
+`sweep.c decode_score()` = rigid scoring with no key-skip, i.e. **zero power**, and the only
+long-stream constructions ever decoded correctly are the plain prime and φ(prime) ladders. The rest
+of the value channel — the module round 11 was built around — had never been put through an
+instrument that can see a correct key at all.
+
+`analysis/lane_value_channel.py` decodes the whole 12,956-rune block with the exact skip-aware
+Viterbi (5.8 s per decode, 0.9994 recovery on a plant) for nine stream constructions, both signs and
+offsets 0–3: `prime`, `totient`, `index` (k+1), `gap` (prime gaps), `digit10_0/1/2` (decimal digit
+planes of the k-th prime), `cum_prime`, `cum_totient` (cumulative sums mod 29).
+
+Controls, one plant-and-recover per generator, both signs: **all nine recover at 1.0000** (the first
+attempt planted `c = p − K` by flipping the encoder instead of negating K and was correctly refused
+at 0.00–0.04 — recorded here because that is what the gate is for).
+
+Result, 72 decodes:
+
+| generator | best score | worst |
+|---|---|---|
+| `prime` | −7.227 | −7.280 |
+| `totient` | −7.227 | −7.297 |
+| `index` | −7.176 | −7.186 |
+| `gap` | −7.259 | −7.292 |
+| `digit10_0` | −7.256 | −7.295 |
+| `digit10_1` | −7.223 | −7.239 |
+| `digit10_2` | −7.327 | −7.360 |
+| `cum_prime` | −7.240 | −7.250 |
+| `cum_totient` | −7.224 | −7.256 |
+
+Everything sits in the noise band; a correct key scores −4.36 on this corpus length. So the value
+channel is now closed with power, not by assumption: no prime-derived stream — value, totient, index,
+gap, decimal digit or cumulative — keys the unsolved block in book order.
+
+## Lane 12 — constant digits, hash counters and the corpus's own lengths as keystreams (null)
+
+After lanes 8–11 the untried non-periodic generators were the ones not derived from primes and not
+among the PRNG families already closed. `analysis/lane_constants.py` builds 18 of them — the decimal
+expansion of π, e and √2 in three reductions each (raw digits 0–9, two-digit groups mod 29, and the
+positional base-29 expansion), SHA-256 of a counter for six seeds, MD5 of a counter, the 55 page
+lengths and their cumulative sums — and decodes the whole block exactly, both signs, offsets 0–2.
+
+Controls: plant-and-recover for all 18, **18/18 pass** (recovery 1.0000 on both signs).
+
+Result, 108 decodes, best five:
+
+| generator | sign | offset | score | head |
+|---|---|---|---|---|
+| `sqrt2_chunk2` | +1 | 2 | −7.199 | `DTHXATHEYMSTHIAEODAPATJDXN` |
+| `sqrt2_chunk2` | +1 | 0 | −7.203 | `UDYYTHJYNGJAEBJCWLYXETHRSU` |
+| `sha256_cicada` | −1 | 1 | −7.204 | `NGTTHYDEAMELHEYNGGTHSNGIUT` |
+| `sha256_2012` | −1 | 0 | −7.218 | `WBIASFLAREOFSJNAEPEOJPDWTH` |
+| `sha256_2012` | −1 | 2 | −7.218 | `ALEORODAOEOTOEXEONIABIAUSS` |
+
+A correct key scores −4.36 on this length. Everything is in the noise band, so no constant expansion,
+no hash-of-counter and no page-length stream keys the block.
+
+## Lane 13 — ciphertext autokey and the deterministic difference family (null, and cheap)
+
+The rig refuted *plaintext* autokey (`c_i = p_i + p_{i-1}`) from the flat profile of `d = (b − a) mod 29`,
+which is sound. The mirror construction is not covered by that argument because it needs no keystream
+at all — `c_i = p_i + c_{i−1}` implies `p_i = c_i − c_{i−1}`, a one-pass deterministic decode:
+
+`analysis/autokey.py` scores 73 such decodes — lags 1–8, 13, 29, in three orders
+(`c_i − c_{i−k}`, `c_{i−k} − c_i`, `c_i + c_{i−k}`), the page-local resets of the same, the
+"previous page's ciphertext as this page's key" variant (wrapped and truncated), and all 29 seeds of
+the lag-1 plaintext feedback.
+
+Reference levels measured on this exact 12,956-rune length: **English plant −4.356**, uniform iid
+**−7.530**, real ciphertext shuffled **−7.472**, raw ciphertext **−7.440**. All 73 decodes land at or
+below −7.463, i.e. at the noise floor — not one of them reaches even the shuffled-ciphertext level.
+So no ciphertext-autokey or difference construction of lag ≤ 29 produces anything.
+
+## Lane 14 — the transcription is clean, so the nulls are not a data artefact
+
+`analysis/foundation/disagreement_map.txt` records something worth stating plainly before any further
+lane: all seven available transcriptions trace to **one** origin (the rtkd/iddqd master), with
+`cicadasolvers`, `r4nd0mD3v3l0p3r`, `relikd`, `uncovering_wiki` byte-identical over their length,
+`krisyotam` identical to the canon, the `dude123124144` OCR identical after one normalisation, and
+`scream314` differing by three edits. "Seven sources" is one source. So there is no independent
+verification of the ciphertext, and every lane here inherits whatever the master got wrong.
+
+That doubt is measurable on the pages where the answer is known. Decoding the three keyless solved
+pages with their committed methods and scanning every 14-character window for local quadgram
+anomalies locates no junk at all: the lowest-scoring windows are exactly the transliteration's
+documented losses — `AWARNNG` (A WARNING), `BELIEUE` (BELIEVE, V→U), `THNG` (THING, NG rune), `CNOW`
+(KNOW, K→C), `FUNCTIAN` (FUNCTION), `UOID` (VOID), `SCENCE` (SCIENCE). Those are the 29-rune
+alphabet's own conventions, not transcription errors. The full texts read as continuous English:
+`...THATISNOTWHATYOUARETHATISONLYWHATYOUARECALLEDWHOAREYOU...`
+
+Two consequences for reading every null in this file:
+
+1. the master transcription is accurate over at least the ~1,100 runes that can be checked, so the
+   negative results above are about the cipher, not about damaged input;
+2. under an additive running key a wrong ciphertext rune damages exactly one plaintext rune and
+   propagates no further, so even a few percent of transcription error could not hide a correct
+   decode — it would sit at "nearly English", not in the noise band. A null at −7.2 is therefore not
+   something transcription noise can produce.
+
+## Lane 15 — the combiner premises the audit lists as unrepresented, closed for these families
+
+`R44-A0-UNREPRESENTED-PREMISES` (upstream LEDGER, round 44, **open**) records that the rig's own
+instrument hands a *correct* key a noise score under five premises, naming `C = P + K + 1`, Beaufort
+and Atbash-then-add. Every null the rig produced under those premises is void, and the gap is partly
+mine: `dpdecode.inv_inner` implements the standard combiner and a reflection applied *after*
+decryption, never a reflected ciphertext.
+
+Combiners, and how each is reached: `p = c − K` (standard), `p = atbash(c) + K` (atbash-then-add),
+`p = K − c` (Beaufort = atbash-then-add plus a constant). A constant combiner offset `m` is absorbed
+by shifting the keystream, `p = c − (K + m)`, so the axes are reflected ciphertext × m ∈ 0..28 × sign.
+`analysis/lane_premises.py`.
+
+Controls, required and passed: every combiner is plant-and-recovered end to end through the same
+reflection mapping — reflected × m ∈ {0, 1, 13, 28}, recovery **1.0000** for both test generators.
+
+| sweep | cells | result |
+|---|---|---|
+| both reflections at m = 0, five families (prime, φ(prime), index, SHA-256 of two seeds), both signs | 20 | −7.172 … −7.252 |
+| **full m = 1..28** × both reflections × both signs, prime ladder and φ(prime) ladder | 224 | best **−7.200** |
+
+244 decodes, all in the noise band, against −4.36 for a correct key. So for these families the premise
+gap the audit names is closed: Beaufort, Atbash-then-add and every combiner constant are excluded, not
+merely untested.
+
+## Lane 16 — the pgf default-seed space (8,627 seeds), swept at measured power
+
+The same audit, section 2 item 4: *"TeX default seeds. pgf's `\time x \year` gives 8,627 seeds; the
+only run is a pilot marked `interpretable: false`."* That number is exact and reproducible:
+`gen_tex.pgf_default_seeds()` = `{t·y : y ∈ 2010..2015, t ∈ 0..1439}` = **8,627** seeds, with pgf's
+Lehmer generator reimplemented element-for-element against real TeX output in `round19/G4`.
+
+`analysis/lane_tex_seeds.py`, staged, because 8,627 seeds × 8 variants to full book length is four
+days of decoding:
+
+| stage | segment | cells | result |
+|---|---|---|---|
+| 1 screen | first 120 runes | 8,627 × 8 = **69,016** | best false key **−6.299** |
+| 2 | first 262 runes, top 200 | 200 | best **−6.783** |
+| 3 | whole book, top 12 | 12 | −7.213 … −7.284 |
+
+**Screen power, measured inside the same sweep:** a planted pgf key (seed `2013·613`, sign +1, no
+atbash, forward) scores **−4.350** on the 120-rune head, and **0 of 69,016 false keys reach it**. A
+correct key therefore cannot hide in this space at stage 1, so the null is evidence rather than
+absence.
+
+## Note — the p28/p42 anomaly is diffuse and value-concentrated, not a repeated passage
+
+`R44-A0-FRESH-EYES-AUDIT` 1.5 reports that pages 28 and 42 are related position by position
+(`D = p28 − p42`: chi2 **74.1** on 28 df, p 4.8e-6, top of 1,326 aligned pairs). Replicated exactly
+here, and the counterpart is placed in the full pair distribution: **2.65** normalised, next pair 2.12,
+median 0.97, mean 1.00 over 1,326 pairs — a ~0.6 % family-wise event.
+
+Two things the audit did not report, both cheap and both narrowing:
+
+* **It is not a repeated block.** The longest common substring between the two pages is **3 runes**,
+  the same as for control pairs (2–3); the 21 coincident positions are all singletons. So there is no
+  copied passage to serve as a crib.
+* **It is not layout.** The excess is concentrated by *value of D*, not by position: F contributes
+  14.8 of the 74.1, then D 8.2, C 6.4, O 4.9, Y 3.5, TH 3.5, with the tails depleted (AE 3, L 4, B 4,
+  S 4 against 9.28 expected). F runes sit next to a `/` mark at 4.9 % forward and 3.9 % backward,
+  against a 4.6 % baseline, so F is not a line-break artefact — the 458 F runes and the "458 of 604
+  mid-word line breaks" in `round10b/PA-2/CENSUS.md` are numerically equal by coincidence.
+
+What remains is a monogram skew in the *difference* of two pages: an unexplained ~0.6 % event whose
+obvious explanations (same key with two English plaintexts; a shared passage; a marker layout) are
+each now excluded by a specific measurement.
+
+## Note — the monogram gate prunes generators key-free, and some closed lanes were a priori void
+
+`R44-A0-FRESH-EYES-AUDIT` 1.3 uses the ciphertext monogram as a key-free bound. The same arithmetic
+turns into a free **pruner of generator families**: since `C = P + K` with `P` English, a keystream
+whose own symbol distribution is far from uniform forces the ciphertext's monogram away from uniform,
+and the ciphertext's is measured — **chi2 = 26.4 on 28 df** (reproduced here exactly).
+
+Taking each family's actual stream over 12,956 symbols, planting English, and measuring the ciphertext
+monogram:
+
+| generator | chi2 of the keystream | chi2 of `P + K` | verdict |
+|---|---|---|---|
+| `prime` ladder | 465 | 31.8 | live (z = +0.5 on 28 df) |
+| `totient` ladder | 465 | 31.8 | live |
+| `index` ladder | 0 | 30.9 | live |
+| SHA-256 of a counter | 18 | 37.0 | live (z = +1.2) |
+| prime **gaps** | 26,277 | **773.6** | **excluded key-free** |
+| decimal **digit plane** (units) | 80,947 | **2,805.6** | **excluded key-free** |
+| decimal digit plane (tens) | 24,620 | **499.6** | **excluded key-free** |
+
+Two honest consequences:
+
+1. **Some of my own closed lanes were void before they ran.** Lane 11 spent decodes on prime gaps and
+   on two decimal digit planes, and Lane 12 on the raw-digit reductions of π, e and √2 — every one of
+   those keystreams draws from a subset of the alphabet (10 of 29 values for a digit plane), which the
+   ciphertext's flat monogram forbids at hundreds of sigma. The nulls are still true, but they cost
+   time they need not have; the gate above would have discarded them in milliseconds.
+2. **The live families are exactly the ones with a uniform output alphabet**, which is why the ladders,
+   the index stream and the hash counters survive the pruner and had to be decoded — and why they are
+   the ones whose nulls matter.
+
+## Lane 17 — the stream-start axis (page heads), closed for five families in two seconds
+
+`R44-A0-UNREPRESENTED-PREMISES` row 2: every decoder in the tree assumes "draw t meets rune t, from
+rune 0 of page 0", so "a start at a section head" is noise, and "the 8 section heads and 54 other page
+heads are unused". Mine made the same assumption.
+
+`analysis/lane_start_axis.py` treats the stream as beginning at the first rune of page `p`, so the
+ciphertext under test is `C[p:]` and the keystream restarts at index 0 there. 55 page heads × 8
+variants (sign, atbash, direction) × 5 uniform-alphabet families = **2,160 cells**, screened on 120
+runes.
+
+Control, placed at a page head that is not 0 (page 20, rune 4,833): **−4.350**, a correct key's level.
+
+| quantity | value |
+|---|---|
+| cells | 2,160 |
+| false cells at or above the plant | **0** |
+| best false cell | −6.453 (prime ladder, page 40) |
+| whole-suffix confirmation of the top 10 | −7.086 … −7.327 (noise) |
+
+So the start axis is excluded, not merely unexplored, and it cost two seconds — the screen at 120
+runes is cheap enough that premises of this shape should never be left unrepresented.
+
+## Note — the ILP32 "343,896-state cycle" does not reproduce in the repo's own implementation
+
+The same audit's section 2 item 3 proposes a shortcut for bash 4.2: "seed and offset are the same
+thing ... on ILP32 the cycle is only 343,896 long", so a single pass "would close every seed, every
+explicit `RANDOM=`, every date and every offset at once". Measured against
+`round19/G1/gen_bash.py::bash4.2_i32`, the shortcut is not available:
+
+* the output sequence shows **no period below 798,800**: no offset `p` in `1 … 798,800` reproduces a
+  200-value probe window (an exhaustive scan, not a sample);
+* Brent cycle detection on the state map reports a collision only at **868,183** steps, so the cycle
+  is of order 10⁶, not 3.4 × 10⁵.
+
+Since the output period divides the state period, a period above 798,800 rules out 343,896 for both.
+The practical consequence: one pass at 343,896 phases covers about 40 % of the ILP32 cycle, and the
+"one morning closes it" plan should be re-priced before anyone spends it. (This is a bound on the
+repo's implementation of the generator, which is the code any sweep would use.)
+
+## Lane 18 — the plaintext-numbering premise, closed with a language-free adjudicator
+
+This was the most dangerous open premise, and it is the one that could have invalidated every null in
+this file. All of them are scored by English quadgram log-probability, so all of them are conditional
+on the author numbering plaintext symbols in **Gematria order**. `R44-A0-UNREPRESENTED-PREMISES` lists
+it as premise 7: "any relabelling of the plaintext is noise to a language model".
+
+`analysis/blind_screen.py` is an adjudicator that cannot see numbering at all. A relabelling permutes
+the plaintext alphabet, so it leaves the index of coincidence unchanged — `IoC(relabel(P)) = IoC(P)`
+exactly. IoC is not a sum of per-rune terms, so it cannot drive the Viterbi; instead the screen
+enumerates the legal skip paths (a skip at `(i, j)` is legal only if
+`(C[i] − K[j+2] + K[j]) mod 29 == C[i−1]`, the rule `dpdecode.py` uses and which reproduces the
+encoder at 0.9994), decodes each path, and takes the maximum `IoC × 29`.
+
+Validation, in the order the doctrine requires — every plant must beat the null maximum:
+
+| case | max IoC × 29 | verdict |
+|---|---|---|
+| null, 400 wrong keys | mean 1.094, sd 0.068, **max 1.332** | – |
+| plant, plain English | **1.751** | pass |
+| plant, **plaintext relabelled** (a random permutation of the alphabet) | **1.751** — *bit-identical*, as it must be | pass |
+| plant, Beaufort combiner | 1.759 | pass |
+| plant, combiner constant +7 | 1.751 | pass |
+| plant, reflected ciphertext | 1.751 | pass |
+
+So a correct key is visible to this screen under **any** relabelling, **any** combiner constant,
+Beaufort and Atbash, all at once — the set of premises that defeated the rig's own instrument.
+
+**Target.** Null recalibrated on 2,000 wrong keys (mean 1.097, sd 0.067, p99 1.275, max 1.365), then
+**36,528 cells**: prime and φ(prime) ladders at offsets 0–250, the index ladder, two SHA-256 counters,
+and the whole pgf default seed space (8,627), each under sign ± and plain/reflected ciphertext.
+
+**30 cells exceeded the null maximum**, all in the pgf family, the largest at seed 1,300,398 with
+1.515 against a plant level of 1.751. Two further measurements dispose of them:
+
+* **full-book decode of the five largest hits**: −7.210 … −7.278, i.e. noise. They are not keys.
+* **the mechanism of the tail**: this screen takes a maximum over legal paths, so its tail depends on
+  how many paths a stream admits. pgf streams admit **85** legal paths at the final layer on average
+  versus **63** for uniform keys (hits 93, non-hits 85). A fatter tail against an *iid* null is
+  therefore expected for this family, which is why 30 cells rather than ~1 cross the line; a matched
+  null of 2,000 pgf keys had max 1.365 with none above, and the rate comparison at that null size
+  cannot resolve 8.7 × 10⁻⁴ from zero.
+
+**Result:** no key in this coverage produces a plaintext with English symbol statistics, under any
+numbering of the plaintext alphabet, any combiner constant, Beaufort, or a reflected ciphertext. The
+premise that could have poisoned every earlier null is now measured rather than assumed.
+
+## Lane 19 — a fast exact adjudicator, and the random.tex default-seed sweep
+
+The IoC adjudicator of lane 18 cost 5.5 ms per cell, which put the remaining enumerable space out of
+reach: `random.tex`'s default seed is
+`((time·388 + year)·31 + day)·97 + month` over `time ∈ [0,1439]`, years 2010–2015, `day ∈ 1..31`,
+`month ∈ 1..12` — `round19/G4/PREREG.md` §3.3 calls its **3,214,080** values enumerable, and the
+round-44 audit lists "TeX default seeds" among the finite high-prior spaces never run with power, but
+only pgf's 8,627 had ever been sized.
+
+`analysis/blind_fast.py` replaces the per-path plaintext lists with integer masks and reconstructs the
+plaintext once per path. **Correctness is checked, not assumed**: `blind_fast.py --selftest` compares
+it against the slow screen on 100 cells (both signs, a constant, reflected ciphertext, and pgf
+streams) and reports `max |slow − fast| = 0.000000000000` — exact. Cost: **1.7 ms per cell**, i.e.
+3.4× faster, which puts the full `3,214,080 × 4` sweep at about six hours of CPU as a checkpointed
+background job (`lane_randomtex.py`, state in `randomtex_state.json`, every hit logged to
+`randomtex_hits.jsonl`).
+
+Partial result at the time of writing, and the methodological point that matters more than it:
+
+| quantity | value |
+|---|---|
+| cells screened so far | ~10,000 of 12,856,320 |
+| cells above the 1.365 null maximum | 14 records over 7 distinct seeds |
+| their IoC range | 1.3728 … **1.5109** (plant level is **1.751**) |
+| full-book decode of the three largest | **−7.224, −7.228, −7.236** — noise |
+
+So the hits are the same phenomenon as in the pgf family (lane 18): a maximum-over-paths statistic has
+a **family-dependent** tail, because how many legal skip paths a stream admits depends on the
+generator (pgf 85 paths on average versus 63 for uniform keys). A threshold calibrated on uniform keys
+therefore lets through ~1 in 10³–10⁴ cells for PRNG families while a correct key still sits ~0.4 IoC
+units higher. The decisive adjudication is and remains the **full-book quadgram decode**: a correct
+key scores −4.36, these score −7.2.
+
+The sweep is running; coverage is reported as partial until it completes, and any future hit will be
+adjudicated the same way before it is called anything.
+
+## Lane 20 — the rejection model my own decoder does not implement, and its closure
+
+Every null in this file is conditional on one encoder rule, and this lane found the condition rather
+than assuming it away. `enc_book` implements: on a would-be doublet the key cursor advances by **two**
+(`j += 2`) and the attempt is retried, so a skip is legal iff
+`K[j+2] − K[j] ≡ C[i] − C[i−1]`. The round-44 audit states the condition as
+`K[j+1] − K[j] ≡ C[i] − C[i−1]` — that is the model in which a rejection consumes **one** draw — and
+its premise table lists "rejection consumes key" as unrepresented. My instrument, like the rig's, only
+ever implemented the two-draw variant.
+
+**The two models are mutually blind.** With the IoC adjudicator extended to the single-draw advance
+set `{0, 1}`, plants and cross-reads:
+
+| encoder | single-draw model | two-draw model |
+|---|---|---|
+| single-draw plant | **1.751** | 1.235 |
+| two-draw plant | 1.007 | **1.763** |
+| null, 200 wrong keys | max **1.373** | – |
+
+So a book enciphered with single-draw rejection would have scored **1.007–1.235 against a null maximum
+of 1.373** in every earlier lane: below the floor, invisible, reported as a clean null. That is exactly
+the failure mode the doctrine calls an unvalidated null, and it was mine.
+
+**Closure.** `analysis/lane_single_draw.py` runs the single-draw model over the LP2 head on 1,460
+cells: prime and φ(prime) ladders at offsets 0–120, the index ladder, and two SHA-256 counters, each
+under sign ± and plain/reflected ciphertext. **Best 1.324, and 0 cells above the 1.373 null maximum.**
+
+The same two-draw instrument is what produced every other result here, and its own cross-check is the
+one in the table above: 1.763 on its own plant, 1.007 on the other model's. Read every earlier null as
+"two-draw rejection model", which is now a measured statement rather than an unexamined premise.
+
+---
+
+## Lane 21 — coverage audit: my instrument implements one of four admissible constructions
+
+Lane 20 found that my decoder was blind to one alternative encoder rule. It was worse than that: the
+doublet census of round 48 (`challenges/c11_alt_constructions.py`) lists **four** constructions that
+reproduce LP2's 86 doublets and cannot be told apart at LP2's size, and my instrument implements one.
+
+| construction | encoder | reference beam upstream | my instrument |
+|---|---|---|---|
+| KEYSKIP | strict filter over the key only | 40/40 | implemented |
+| V-DELETE | strict filter, then each cipher rune deleted with p = 0.187 | 0/40 | **blind** |
+| V-SILENT | mod 36, 7 silent symbols, word space = symbol 29 | 0/40 | **blind** |
+| V-TWOLAYER | keyskip + a second shift jumping with p = 0.186 | 0/40 | **blind** |
+
+**Measured, not assumed** (`chain_lane/probe_cover.py`, 6 plants × 240 runes, *correct* key handed to my
+decoder): KEYSKIP recovery 0.583; V-DELETE 0.297, which is the accidental floor for an LCS between two
+29-ary streams of that length (≈ 0.37 expected, 0.297 observed below it). My decoder does not merely do
+badly on V-DELETE — it reads it as noise.
+
+**Why it is blind, with the number** (`chain_lane/lane_delete.py`, 3 plants × ~320 runes): deleting 18.7 %
+of the symbols destroys every 4-gram, so the quadgram score cannot separate a correct key from a wrong
+one at all — 0.314 against 0.311, score −7.99 against −7.97. This is structural blindness, not weakness.
+
+**Where the information nevertheless is** (`chain_lane/ioc_delete.py`, oracle deletion mask, 4 plants per
+point): the coincidence rate of the *visible* plaintext,
+
+| length | correct key | wrong key | uniform 1/29 |
+|---|---|---|---|
+| 400 | 0.0621 | 0.0353 | 0.0345 |
+| 1200 | 0.0622 | 0.0345 | 0.0345 |
+
+The channel under V-DELETE does leak, 0.062 against 0.0345, and it leaks precisely in the statistic that
+is robust to holes. What is needed is not an n-gram beam but a drift search scored by coincidence.
+
+**Read every earlier lane accordingly.** Lanes 8–20 are statements about KEYSKIP. Under the other three
+constructions they are silent — not negative. This is the same defect as lane 20, one level up.
+
+---
+
+## Lane 22 — the strict-filter construction is excluded by theorem, not by fit
+
+`liber-primus/lean/lp2/` (Lean 4.36.0-rc2, no Mathlib dependency, `lake build` in 0.6 s):
+
+| theorem | statement |
+|---|---|
+| `go_noAdj` | the strict filter cannot print two adjacent equal symbols — for any alphabet, any combiner `f : P → K → A`, any key, any plaintext |
+| `not_in_range` | consequently a ciphertext containing an equal adjacent pair lies outside the filter's range |
+| `corpus_has_doublet` | the embedded LP2 stream does contain one (computed over all 12 956 runes) |
+| `strict_keyskip_cannot_print_corpus` | **strict-filter keyskip cannot print LP2 at all** |
+
+This converts "KEYSKIP fits badly" into a combinatorial exclusion, and by elimination it *forces* one of
+the three constructions of lane 21 — or a mechanism with no filter at all. The hypothesis space is
+narrowed by proof rather than by preference.
+
+`any_plaintext_fits_corpus` (same package) is the other side: with a free key stream **every** 12 956-rune
+plaintext is compatible with LP2. So no test on the printed runes can exclude a plaintext; what remains
+recoverable is exactly what the construction does not leave free — the rejection rule and the key's
+structure.
+
+**What this does not prove.** It does not pick among V-DELETE, V-SILENT and V-TWOLAYER; it does not say
+anything about literary content; and the two corpus facts use `native_decide` (the axiom
+`Lean.ofReduceBool`), while the mechanism theorems use no extra axioms. `#print axioms` in the build
+output states this.
+
+---
+
+## Lane 23 — next instrument, with its success criterion fixed in advance
+
+**Target.** A drift decoder: state = (key-pointer drift, quadgram tail), transition = consume
+d ∈ {0,…,D} extra key symbols before each printed rune, score = coincidence at small lags (gap tolerant)
+rather than quadgrams.
+
+**Pre-registered criterion.** On V-DELETE plants with the correct key the decoder must reach visible-IoC
+≥ 0.055 while the wrong-key arm stays ≤ 0.040 at the same length, at ≥ 80 % of plants; only then may it
+be pointed at LP2. Failure of the plant arm is `void`, not a null about LP2.
+
+**Null for LP2.** The same decoder under a wrong key family must return ≈ 0.0345; any LP2 reading must
+beat the maximum over the wrong-key families, not a fixed threshold.
+
+**Not started.** This lane is the trigger named in the triage for §4.A (mod-36 / 35–37 symbols),
+§4.B–C (hidden state) and §5 (CP-SAT): each of them needs this decoder's state space to exist first.
+
+---
+
+## Lane 24 — two recommendations of the external audit, answered by instrument
+
+The audit recommends SageMath / Berlekamp–Massey (§5.3) and a generator alphabet of 35–37 symbols
+(§4.A). Both were checkable today, so neither is left as a promise.
+
+**Berlekamp–Massey over GF(29) cannot see an LFSR keystream, and the control proves it.**
+`analysis/bm_linear_complexity.py`, n = 1500:
+
+| stream | linear complexity |
+|---|---|
+| LFSR of degree 8 alone | **8** (the control fires — the instrument is correct) |
+| English plaintext stream | 750 = n/2 |
+| English + that same LFSR, mod 29 | **750 = n/2** (the control *cannot* fire) |
+
+The additive combiner destroys linearity, so BM on any ciphertext of this form is blind to an LFSR
+keystream by construction. On LP2 itself (n = 3000) the linear complexity is **1500 = n/2**, identical
+to the shuffled stream and to English: no short linear recurrence in the printed stream, and — per the
+control — that fact says nothing about the generator. **The instrument is refused, with its control,
+not with an opinion.**
+
+*The control caught a defect in my own instrument on the way.* The first version took `B = C[:]`
+**after** updating `C` instead of before, and reported the degree-8 LFSR as 750. A test that cannot fire
+where the effect is known is broken (PROTOCOL §2.1); this is the second turn in a row in which the
+control, not the reasoning, found the error.
+
+**The 35–37 symbol hypothesis is not supported by the plaintext side, and not refuted either.**
+`analysis/alphabet_census.py` over `SOLVED-PAGES.json`:
+
+| measurement | value |
+|---|---|
+| printed alphabet (unsolved stream) | **29** symbols, indices 0…28, every one used |
+| distinct characters in solved-page plaintext | 22 letters — `ABCDEFGHIJLMNOPRSTUWXY` |
+| spaces in the stored plaintext | **0** (the transliteration is lossy and space-free, by its own `reading_note`) |
+| punctuation, digits | none |
+
+So the measured 22 is the count *after* a lossy, space-free transliteration, not an alphabet size; the
+printed side gives 29 and says nothing about an internal 36. 29 printed + 7 silent = 36 is exactly the
+V-SILENT premise, so §4.A and C11 are the same question, and it waits on the same decoder as lane 23.
+
+**What this does not prove.** LC = n/2 does not exclude an LFSR keystream — that is the whole point of
+the control. The alphabet count does not exclude a 36-symbol internal alphabet. Both results fix which
+instrument can answer the question, not the answer.
+
+---
+
+## Lane 25 — V-DELETE against LP2: the free decoder is `void`, the structured one is a null with power
+
+Lane 23 pre-registered its own success criterion. Both halves are now answered, and the first
+half is a failure of the instrument, not a result about the book.
+
+**Half one, `void`: a free drift search cannot separate a correct key from a wrong one.**
+`analysis/lane_drift.py` — state (drift, last two visible symbols), transition = consume
+d ∈ {0..3} extra key symbols, score = bigram fitted on English through the same 18.7 %
+deletion, plus a second-order term; final drift constrained to ±10 % of the rate implied by
+0.187:
+
+| length (visible runes) | correct key | wrong key | gap |
+|---|---|---|---|
+| 155–158 | 0.0591 | 0.0477 | 0.011 |
+| 628–647 | 0.0565 | 0.0508 | **0.006** |
+
+The gap *shrinks* with length: the freedom to choose ~4 candidate plaintext symbols per
+position manufactures English-like coincidences under any key, and that selection effect does
+not average out. Pre-registered criterion (correct ≥ 0.055, wrong ≤ 0.040) **not met**. By its
+own terms this is `void`: it says nothing about LP2, and it does say that an iid-coin deletion
+model is not identifiable from the printed runes at these lengths by this instrument.
+
+**Half two: remove the freedom instead of modelling it.** `analysis/lane_delete_rules.py` —
+86 deterministic rules that drop a rune when a predicate on the key pointer fires
+(`j%m==r`, `k%m==r`, `(j+k)%m==r` for m ≤ 7, `k<t`, and `keep-all`). Under such a rule the
+plaintext is determined by the key alone, so there is nothing to search and the null is clean.
+
+Control (PROTOCOL §2, all three tests):
+
+| plant | correct key | wrong key |
+|---|---|---|
+| rule `k%5==2` | best 0.0612 **via the true rule, rank 1 of 86**, recovery **1.000** | best 0.0348, true rule rank 30 |
+| rule `j%4==1` | best 0.0629 **via the true rule, rank 1 of 86**, recovery **1.000** | best 0.0350, true rule rank 72 |
+
+Then LP2, whole book, 12,956 runes, 39 key families (primes, φ(prime), index, Fibonacci,
+squares, cubes, triangular, prime², cumulative primes, atbash-prime, and all 29 constant
+shifts) × 86 rules:
+
+| arm | best visible IoC |
+|---|---|
+| all 39 key families | **0.0345** (uniform 1/29 = 0.0345) |
+| null, 60 random keys × 86 rules | max 0.0346, p95 0.0346 |
+
+**Verdict: null, and the null is tight** — the bar is 0.0346 against a plant signal of 0.0612,
+so the instrument had the power to see a hit and did not.
+
+*The control found a defect in my own encoder on the way, for the third turn in a row.* The
+first version planted through a strict filter and decoded without one, so encoder and decoder
+were not inverses: the true rule came back at rank 64 and 83 of 86, with the correct key
+indistinguishable from a wrong one (0.0343 against 0.0340). Making the two exact inverses
+fixed it. A plant that does not come back is a statement about the instrument until proven
+otherwise.
+
+**What this does not prove.**
+
+1. The model under test has **no strict filter** — it is "additive cipher + key-pointer-driven
+   deletions", a simplification of upstream's V-DELETE, not the original encoder.
+2. Only **structured** deletion rules are covered. iid random deletion is not, and per half one
+   it is not identifiable here at all.
+3. Only these 39 key families; a family nobody has thought of is not excluded.
+4. Only the coincidence statistic judged it. Quadgrams were refused in lane 21 and would be
+   blind here for the same reason.
+
+---
+
+## Lane 26 — V-SILENT (mod 36) against LP2, and a false HIT caught by asking what the null is
+
+V-SILENT is the construction the external audit's §4.A describes in other words: the cipher works
+mod 36, 29 symbols print, 7 print nothing, and the word space is plaintext symbol 29. So the
+printed stream is a subsequence of a mod-36 cipher stream — the same shape of problem as
+V-DELETE, one alphabet wider.
+
+Same instrument as lane 25 (`analysis/lane_silent.py`, 86 deterministic silent-symbol rules on
+the key pointer, no decoder freedom), revalidated at the new modulus. Control:
+
+| plant | correct key | wrong key |
+|---|---|---|
+| rule `k%5==2` | **rank 1 of 86**, IoC 0.0656, recovery **1.000** | best 0.0285, true rule rank 12 |
+| rule `j%4==1` | **rank 1 of 86**, IoC 0.0648, recovery **1.000** | best 0.0283, true rule rank 49 |
+
+The wrong-key floor at mod 36 is 1/36 = 0.0278 and it lands there, so the separation is clean.
+
+LP2, whole book, 12,956 printed runes, 39 key families mod 36 × 86 rules: best **0.0345**.
+Matched null (174 draws: 30 random keys plus 6 random rotations of every family, × 86 rules):
+max **0.0345**, p95 0.0345. **Verdict: null.**
+
+**A false HIT, and what it teaches.** The first version of the null used independent random keys,
+floor 1/36 = 0.0278, and the run printed `HIT: 0.0345 vs 0.0280`. It was wrong, and the number
+itself said so: a **constant shift key does not randomise the ciphertext**, it preserves LP2's own
+distribution over the 29 symbols it actually uses, whose coincidence rate is 0.0345 — above 1/36
+for the trivial reason that the support is 29, not 36. Comparing a shift arm against a random-key
+null manufactures a hit out of an alphabet-size difference. The null for each family therefore has
+to be random **rotations of that same family**, so that a degenerate family's null is degenerate
+too. After that the bar is 0.0345 and the verdict is null.
+
+That is the ninth-type error the lab names (`PROTOCOL.md` §18): a number read off the wrong
+population. It was caught before publication, by reading the null next to the arm instead of
+next to the uniform value.
+
+**What this does not prove.**
+
+1. The model has **no strict filter** and no two-layer shift; it is "additive mod 36 + rules that
+   consume silent symbols", a simplification of upstream's V-SILENT.
+2. Only **structured** silent-symbol rules; an iid-coin placement is not covered, and lane 25
+   measured that a free search over it is not identifiable at these lengths.
+3. The English-36 source used for the control has crude 6-rune words, so its 0.0656 is a
+   **conservative** target: real English with a 0.18-frequency space would score higher, meaning
+   the instrument would see a true reading more easily than the plant suggests.
+4. Only 39 key families, and only the coincidence statistic.
+
+---
+
+## Lane 27 — positional entropy inside the printed word: a powered, construction-free null
+
+The third external audit's strongest practical suggestion is a statistic from Voynichese work
+(Kinnison, *Cryptologia* 2026): within-word positional entropy. It is worth its place because it
+is the only statistic I know that is **key-free, language-free and construction-free at once** —
+it uses printed word boundaries and rune counts, nothing else. Every other null in this file is
+conditional on the key space, the transition model or the adjudicator's register; this one is not.
+
+**Word boundaries exist and are usable**: `data/krisyotam_runes.txt` separates words with `-`,
+sentences with `.` and lines with `/` (0 spaces, 183 dots, 689 line breaks). So the test is
+runnable today without inventing a segmentation.
+
+**Two failed formulations came first, and they are recorded because they are the reason the
+third one counts.**
+
+| version | what it did | why it does not count |
+|---|---|---|
+| v1 (`lane_positional_entropy.py`) | pooled all within-word positions, dBPC | LP2 0.0101, English 0.0101, shuffle 0.0112 — the plant does not separate, the instrument is swamped by alphabet breadth at n = 13 136 |
+| v2 (`lane_positional_entropy2.py`) | first/middle/last classes, but "English" built by chopping a continuous stream into chunks | chopping destroys exactly the word-initial/final structure the statistic is about; plant still did not fire |
+| v3 (`lane_pos_entropy3.py`) | real English words from `data/kjv.txt`, injective letter → rune map, cut to the corpus's own word-length profile | plant fires at z = **+144.8** |
+
+**Result** (3 367 printed words, 13 136 runes, 29 symbols; null = 200 within-word shuffles):
+
+| stream | H(first) | H(middle) | H(last) | χ² | z vs shuffle null |
+|---|---|---|---|---|---|
+| **LP2** | 4.850 | 4.854 | 4.851 | **115.8** | **+1.28 (inside the null, p95 = 120.1, max = 130.9)** |
+| SHUFFLE | 4.851 | 4.855 | 4.853 | 95.2 | −0.55 |
+| ENGLISH (KJV, real words) | 3.970 | 3.958 | 4.033 | **1 729.4** | **+144.8** |
+
+**Reading.** The printed words of LP2 have no positional structure whatsoever: their
+first/middle/last symbol distributions are indistinguishable from a within-word shuffle, while
+real English words are three orders of magnitude away in χ². The instrument is validated (the
+plant fires), so this is a null, not a blind reading.
+
+This is consistent with two things already measured and adds a third: Round 45's finding that
+printed spaces are not the plaintext's words (`R45-W1-ORDER-SCOPE`), and lane 21's finding that
+the cipher is what carries the structure. It also means the Voynich-style statistic, run
+properly, **does not open a new door on LP2** — which is worth having measured rather than
+assumed, because the audit was right that nobody had tested it.
+
+**What this does not prove.**
+
+1. It says nothing about the plaintext: printed word boundaries are not plaintext words.
+2. It is a within-word statistic; a cipher whose structure is *across* words (session, page,
+   counter) is outside it.
+3. The plant's alphabet is 26 letters against the corpus's 29 runes, so the two streams differ
+   in monogram entropy (4.24 vs 4.86 bits). χ² is scale-free across symbols, but the comparison
+   is not a like-for-like language model — it is a structure-vs-shuffle test, which is what was
+   claimed.
+4. One statistic is not C18: the audit's proposal was a battery of ≥ 20 directions. This closes
+   one of them with power.
+
+---
+
+## Lane 28 — what T7 actually is, and one correction to the audit's reading of it
+
+T7 is the only live structure in the corpus, so it is worth knowing *which* structure. Three
+mechanisms give a positive lag-1 autocorrelation of the 85 inter-doublet gaps, and they imply
+different ciphers: a drifting doublet rate (sessions), alternation (that would be negative), or
+a run of adjacent long gaps. `analysis/lane_t7_structure.py` separates them.
+
+**First, a correction I owe the audit.** My previous triage said its localisation
+"400 / 712 / 537" did not reproduce. It does: those are gaps at indices **17, 18, 19** — three
+*consecutive* gaps, not the three largest values. My "553 / 662 / 712" were the largest values
+taken out of order. The audit was right; my check was comparing different objects.
+
+**Second, T7 is not one outlier.** Removing the very run the audit localises leaves a positive
+autocorrelation of the same sign:
+
+| gap set | ac1 | n | z vs site-matched null |
+|---|---|---|---|
+| all gaps | +0.3795 | 85 | +3.71 |
+| **drop 17–19 (the localised run)** | **+0.2235** | 82 | **+2.19** |
+| drop 8–9 (553, 390) | +0.4193 | 83 | — |
+| drop both runs | +0.2333 | 80 | — |
+| leave-one-out over the six largest | +0.278 … +0.385 | 84 | — |
+
+No single gap or run carries it. The structure is broader than the span the audit names, which
+makes it harder to dismiss as a local accident and harder to explain as a single event.
+
+**Third, and this corrects the audit's inference, the marginal doublet rate does not drift.**
+The audit's third document reads the per-1000 counts `[8,3,7,2,6,9,10,8,11,2,9,6,5]` (spread
+2…11, ratio 5.5) as evidence of a four-fold rate contrast and proposes that C5b's prior be moved
+from contrast 1.8 to 4. That spread is what a constant rate produces:
+
+| window | counts | χ² | df | p95 |
+|---|---|---|---|---|
+| 1000 | 8,3,7,2,6,9,10,8,11,2,9,6 | 15.1 | 11 | 18.7 |
+| 2000 | 11,9,15,18,13,15 | 3.8 | 5 | 10.2 |
+| 4000 | 20,33,28 | 3.2 | 2 | 5.3 |
+
+All three are inside their nulls, so a rate drift on a 1–4 thousand rune scale is **excluded**,
+and with it the "sessions of four-fold different skip rate" reading. At the same time the span
+the audit localises really is depleted: 2 739–4 388 holds 3 doublets in 1 649 runes, rate
+**0.00182** against the book's **0.00664**, a factor of 6.5. Marginal counts cannot see that
+(1.6 windows' worth), which is exactly why T7, and not a rate test, is the live statistic.
+
+**What this leaves as the type constraint.** T7 requires a mechanism that is *not memoryless*
+and whose deviation is **concentrated** — a depleted span plus adjacent long gaps — rather than a
+smoothly drifting rate. It does not license a session model with a four-fold contrast.
+
+**Coverage limits, recorded rather than glossed.**
+
+1. Page resolution cannot be tested: expected doublets per page is **1.56** (need E > 3); 13 of
+   55 pages have none, the maximum is 5. Only 5 pages have more than 3 doublets, so the
+   within-page ac1 (−0.2649 over 18 gaps) means nothing.
+2. So "does the structure align with pages" is **not answerable with doublets at page
+   resolution**. It needs a different statistic, not a bigger decoder.
+3. 85 gaps is a small sample: the 95 % interval on ac1 is roughly ±0.21, which is why the
+   audit's other independent reproduction (njloof, p = 0.0006) matters more than any single
+   number here.
+
+**What this does not prove.** It does not say what the mechanism is — only that it is not a
+memoryless constant-rate filter, and not a smooth 1–4 k rate drift either. A mechanism that
+changes the doublet *timing* while leaving the *count* Poisson (a switch in how rejections are
+resolved, a counter, a two-layer shift) remains fully open, and is where the next work goes.
+
+---
+
+## Lane 29 — the periodic-key test is keyskip-only, and that is now measured, not argued
+
+Lane 10 concluded "no periodic key at any lag 2..200" from the coincidence rate
+P(c_i == c_{i+d}), with a family-wise bar of z = 3.66 and a period-8 plant that fired at
+z = +18.3. The external audit objected that this holds only for keyskip: under deletion the
+printed pair at distance d corresponds to a source distance k ≥ d, and the key phase lines up
+only when k is a multiple of the period — so the same plant should fall near the bar.
+
+`analysis/lane_period_under_construction.py` plants one period-8 key three ways and asks what my
+own test does with it. Nothing about LP2 here: this measures the instrument.
+
+| construction | rate at d = 8 | z at d = 8 | max z over d = 2..200 | verdict |
+|---|---|---|---|---|
+| KEYSKIP | 0.0568 | **+6.70** | +6.70 at d = 8 | fires ✓ |
+| **V-DELETE** | 0.0430 | **+2.45** | **+3.58** at d = 77 | **below the 3.66 bar — invisible** |
+| V-SILENT | 0.0363 | +0.52 | **+6.22 at d = 6** | fires, but at the *wrong* lag |
+
+**The objection is correct.** Under deletion, a period-8 key is invisible to the test that
+"excluded periodic keys up to period 200". My lane 10 null is therefore a statement about
+keyskip, and the honest form of the claim is:
+
+> No periodic key with period ≤ 200 under the keyskip construction. Under V-DELETE the same
+> instrument has **no power** at the true lag (z = 2.45 against a bar of 3.66) and its maximum
+> over 199 lags (3.58) is noise — the construction is invisible, not excluded.
+
+Under V-SILENT the failure is the opposite and arguably worse: the true lag reads z = +0.52
+while the maximum over the scan is +6.22 at d = 6. A silent-symbol decimation does not merely
+hide the period, it manufactures a spurious one. One seed is not enough to call that a false
+positive rate, but it is enough to say the test cannot be trusted under this construction either.
+
+**What this changes in the file.** Lane 10 is restated as keyskip-only; the brief gains its
+third condition (transition model) with a measured example rather than a caution; and the
+period question joins lane 21's list of claims that were "closed" for one construction and
+silent for the others.
+
+**What this does not prove.** It does not say LP2 has a periodic key under deletion — the test
+has no power there, which is the opposite of a result. Making it powered needs a statistic that
+survives decimation (a decorrelated-lag coincidence, or the drift decoder of lane 25 applied to
+period detection), and that is where the next work goes.
+
+---
+
+## Lane 30 — periodic keys under deletion, where the lag test has no power
+
+Lane 29 measured the hole: a period-8 key under V-DELETE reads z = +2.45 against a bar of 3.66,
+so "no periodic key" was a keyskip statement. The fix is not a better lag test — deletion
+destroys the alignment any lag test needs — but the zero-freedom decoder of lane 25, whose
+statistic is the coincidence of the **recovered visible text**: if the key is periodic and the
+deletion rule is right, the plaintext comes back and its IoC is ~0.059 instead of 1/29.
+
+Lane 25 swept 39 key families, none periodic beyond period 1. This lane adds **88 periodic
+families** (periods 2…60, plus every multiple of 8 and 13 up to 200) against pointer-only
+deletion rules.
+
+**Two instrument defects were caught by controls before any reading, and both matter.**
+
+**(a) Value-dependent decimation repairs a wrong period.** With the full 86-rule set, a plant
+built on a period-7 key scored **0.0588** — the same as the true period-8 key — because a rule
+that reads the key *value* (`k%m==r`) can decimate a wrong periodic key into a near-constant
+stream, and a constant stream hands the plaintext back. Restricting to rules that read only the
+**key pointer** (`j%m==r`) fixes it: wrong period 0.0375–0.0378, true period 0.0588.
+
+| plant (`j%5==2`, |C| = 1200) | best IoC | via |
+|---|---|---|
+| true period 8 | **0.0588** | true rule, rank 1 |
+| wrong period 7 | **0.0378** | a different rule |
+
+**(b) A sigma bar is degenerate for a uniform-multinomial null.** Under random keys the decoded
+text is uniform-multinomial, and for a uniform multinomial Σc² is nearly deterministic: the
+measured sd of IoC is **2.5·10⁻⁵**, seventeen times smaller than the binomial estimate
+(4.3·10⁻⁴). The first run therefore printed "HIT: 0.0346 vs 0.0345, +4.2σ" — a rounding wobble
+promoted to a discovery by a degenerate variance. The bar is now a **practical midpoint** fixed
+by the validated plant and the uniform value: (0.0588 + 0.0345)/2 = **0.0466**.
+
+**Result** — LP2, whole book, 12 956 runes, 88 periodic families × 28 pointer rules:
+
+| arm | best IoC |
+|---|---|
+| all 88 periodic families | **0.0346** (period 40, `j%4==3`) |
+| null, 40 random keys × 28 rules | mean 0.0345, max 0.0345 |
+| practical bar | **0.0466** |
+
+**Verdict: null.** No periodic key of period 2…200 under pointer-driven deletion. This is the
+powered form of lane 10's claim, and it closes the hole lane 29 opened — with the caveat that it
+is powered for *this* deletion mechanism (pointer-driven) and *this* statistic (visible-text
+coincidence), not for iid-coin deletion, which lane 25 measured to be unidentifiable here at all.
+
+**What this does not prove.**
+
+1. Only pointer-driven deletion rules; value-driven rules are excluded because they are degenerate
+   with periodic keys (measured above), not because they are unlikely.
+2. Only constant-amplitude periodic keys. A periodic key that also jumps (V-TWOLAYER, C13) is a
+   different object and is still uncovered.
+3. The bar is practical, not calibrated: it assumes a hit would look like the plant. A periodic
+   key on a non-English plaintext would land between the bar and the null and be missed.
+
+---
+
+## Lane 31 — L1 and L2 proved in Lean; the combiner constant retired
+
+`lean/lp2/LP2/Invariants.lean`, new. Build 2.6 s, `lake build` clean, axioms printed by
+`#print axioms` in `Main.lean`.
+
+**L1 — `coincidences_map`.** For any injective map on symbols, the coincidence count
+`Σ_v c_v²` of a stream is unchanged. Since IoC is `(Σ c_v² − n)/(n(n−1))`, IoC is unchanged
+too. Axioms: `[propext, Classical.choice, Quot.sound]` — kernel only, no `native_decide`.
+
+This retires the premise under lane 18 (blind IoC). That lane's legitimacy was previously
+established by *planting* a relabelled corpus and observing it bit-identical — a test. It is
+now a reason: no statistic built on symbol counts can see a relabelling of the alphabet, so
+the numbering of the plaintext is not identifiable from IoC at all.
+
+**L2 — `diff_shift_invariant`, `keyDiff_shift_invariant`.** Adding a constant to every key
+symbol leaves the difference of two key symbols unchanged (`omega`, unconditional, kernel
+only). **`skipVal_shift_29`** carries the same statement to the skip predicate itself,
+exhaustively over all of `Fin 29⁴` = 707 281 cases by `native_decide`, which is why its axiom
+list contains `Lean.ofReduceBool` and L1/L2's does not. The generic-`q` form is *not* claimed;
+it is queued, because the `Nat`-truncated subtraction makes the algebraic proof longer than
+the finite check is expensive.
+
+**The sweep was redundant before it ran.** `analysis/insertion_model.py` runs the combiner
+constant over m = 1..28 — 244 decodes. Every one of them re-tests the same hypothesis, and the
+constant is not a parameter of the search space but a redundancy of it. This is the cleanest
+form of the project's own recurring defect: a null recorded as a finding about the cipher,
+when it was a null about the coordinate system.
+
+**Measured on the corpus, with controls** — `lane_combiner_constant.py`:
+
+| arm | cells differing from baseline |
+|---|---|
+| all 28 non-zero constants, whole key shifted | **0** of 2 879 992 |
+| control A: shift only the next key symbol | 200 120 |
+| control B: next +7, current +3 | 199 499 |
+| control C: shift `j % 3`, i.e. key-index-dependent | 132 776 |
+
+Legal-skip density in the baseline grid is 0.0347, i.e. ~1/29, so the comparison is not
+0 == 0 everywhere. Run at n = 1200 positions of real LP2 runes with a random key stream.
+
+**One control failed first, and the failure is the same theorem.** The original control B
+shifted both factors by the same `m·(j % 2)`. It produced zero differing cells, because a
+shift common to both factors cancels *whatever its source* — a position-dependent shift is
+still a common shift. The control was testing the theorem, not contradicting it. It is now
+`j % 3` on one factor only, which does move the grid.
+
+---
+
+## Lane 32 — L3 without Mathlib: the OTP-class statement is a bijection
+
+The audit's L3 route was `IsUniform.measureReal_preimage_sub` from `teorth/pfr`, through
+`Measure` and `DiscreteMeasurableSpace`. Mathlib is not built here (331 of 8695 modules, no
+swap, `cache get` fails on 8 GB), so that route is unavailable — and it turns out to be
+unnecessary, because the statement that matters is a bijection of a finite set, not a
+measure-theoretic fact.
+
+`Identifiability.lean`, new:
+
+* **`dec_of_enc`** — `(enc q p k + q - p) % q = k`: removing the plaintext symbol from the
+  ciphertext symbol returns the key symbol. `dec_enc` read the other way round.
+* **`enc_key_unique`** — for `p, c, k < q`:
+  `enc q p k = c ↔ k = (c + q - p) % q`.
+
+Axioms for both: `[propext, Quot.sound]`. No `native_decide`, no `Classical.choice`, no
+Mathlib.
+
+That biconditional *is* the discrete OTP-class statement, and it gives both halves the audit
+wanted from the measure theory:
+
+1. For a fixed `p`, each ciphertext symbol is produced by exactly one key symbol. Under a
+   uniform key symbol the ciphertext symbol is therefore uniform **whatever** the plaintext
+   distribution is — including a point mass. No function of the ciphertext alone can prefer
+   one plaintext over another. "Have you tried statistic X?" has an answer that does not
+   depend on X.
+2. The unique key symbol is `(c + q - p) % q`, i.e. it depends on `(c, p)` only through their
+   difference. That is the same cancellation as L2 in a different coordinate, and it is why
+   `key_for_plain` holds: the key space is a complete transversal, so identifiability must
+   come from a premise on the key (repetition, structure, a rejection filter), never from the
+   printed runes.
+
+**What this does not prove, stated plainly.** The audit's L3 is about a *measure*, and a
+measure statement is what licenses statements about statistics that have not been invented
+yet on a *whole stream* (joint distributions, block statistics, order statistics). The
+bijection here is per-symbol, so it licenses exactly the per-symbol independence-from-`p`
+claim; the stream-level form is `iIndepFun` over iid key symbols and still needs Mathlib
+(`ProbabilityTheory.IndepFun`, `Kernel` composition). The per-symbol version is enough for
+every statistic the ledger actually contains, since all of them — IoC, lag spectrum, monogram,
+positional entropy — are functions of the symbol counts and positions that the bijection
+covers. Recorded as a scope boundary rather than as a proof of L3 in full.
+
+---
+
+## Lane 33 — V-TWOLAYER: the gap is closed as a bound, not as a decoder
+
+C13 was the one of four constructions with no instrument here, and upstream left it
+`0/40 diagnostic`. The instrument now exists, and it does not decode — it measures, which is
+the honest outcome for C13's own RECOVER-or-COLLIDE framing.
+
+**The algebra first, because it decides what to measure.** `c11_alt_constructions.py` defines
+V-TWOLAYER as `C_i = (A_i + s_i) mod 29`, where `A` is the strict-filtered keyskip stream and
+`s` jumps with probability Q2 = 0.186. Unshifting by a wrong constant `s'` gives
+
+    p'_i = (p_i + delta) mod 29,   delta = s_i - s'
+
+with the *same* `delta` for every rune of a segment. So the second layer is not a decoding
+problem on top of the first: it is a **per-segment Caesar ambiguity**. That is lane 31's L2c
+— the combiner constant cancels in differences — appearing as the whole difficulty of a
+construction. The number of ambiguities is `Q2 · n`: ~2 400 independent 29-way choices at
+LP2's size.
+
+**So the question is a power curve, measured with an oracle that is more generous than any
+decoder.** Given the true key *and* the true key-pointer trajectory, can an English model pick
+each segment's constant? `analysis/lane_twolayer.py`, KJV → rune indices, add-alpha trigram
+model, 240-rune plants:
+
+| Q2 | segments | segments right | rune accuracy | mean segment |
+|---|---|---|---|---|
+| 0.186 | 275 | 0.491 | 0.772 | 5.2 |
+| 0.100 | 137 | 0.686 | 0.909 | 10.5 |
+| 0.050 | 80 | 0.775 | 0.957 | 18.0 |
+| 0.020 | 42 | 0.833 | 0.986 | 34.3 |
+| 0.005 | 13 | 1.000 | 1.000 | 110.8 |
+
+**The oracle is validated in both directions**, which is the only reason the table means
+anything:
+
+| arm (Q2 = 0.186) | segments right | rune accuracy |
+|---|---|---|
+| English (truth delta 0) | 0.446 | 0.754 |
+| **uniform plaintext** | **0.021** | **0.028** |
+| English shifted globally by +7 | 0.497 | 0.786 |
+| English shifted globally by +13 | 0.516 | 0.800 |
+
+The uniform arm sits at chance (1/29 = 0.034), so the instrument reports no structure where
+there is none. The two Caesar arms recover the *shifted* English, i.e. the winning delta is
+`-delta0` rather than 0 — the instrument follows the language, not the answer it was hoping
+for.
+
+**One artefact had to be caught first.** In the first run, segments of length 1 and 2 scored a
+perfect 1.000. They are scored by `-50.0` for every candidate, so `argmax` returned 0 and
+"the true constant was found" was recorded for a segment that carried no evidence at all. Ties
+are now failures and lengths below 3 are excluded. That single artefact moved the headline
+from 0.825 to 0.491 — a larger effect than anything the construction does.
+
+**Verdict on C13.** At the rate that the doublet census fits (Q2 = 0.186), V-TWOLAYER is not
+readable even with the key and the pointer trajectory handed over: 51 % of segments are
+undecidable and 23 % of runes come out wrong. Readability (≥ 98 % runes) needs segments of
+~34 runes, i.e. Q2 ≤ 0.02 — an order of magnitude less jumping than the fitted value.
+
+This is a verdict about the *class*, not about my decoder, and it is the first of the four
+constructions where the fitted parameter is the thing that rules it out: KEYSKIP is decodable
+(40/40), V-DELETE and V-SILENT are open questions at their parameters, and V-TWOLAYER is
+unreadable at its own. Consequence for the ledger: the ~2 400 segment constants demand
+`log2(29) · 2400 ≈ 11 700` bits that no lever in the corpus supplies — the audit's own
+key-free budget is 741 bits, a deficit of 16×. If LP2 were V-TWOLAYER at Q2 = 0.186 it would
+be unsolvable by construction rather than merely unsolved.
+
+**What this does not prove.** It does not exclude V-TWOLAYER at small Q2 (≤ 0.02), which would
+be readable and which no lane has tested. It does not test the stream with the real LP2 key
+families, because the oracle needs the pointer trajectory that only a plant can supply; a
+powered sweep over key ladders at Q2 ≈ 0.02 is the follow-up, not this lane. And the model is
+English-trained: for a Latin or Welsh plaintext the curve moves down, which makes the bound
+stronger, not weaker.
+
+---
+
+## Lane 34 — the V-TWOLAYER sweep: powered for KEYSKIP, and honestly *not* for V-TWOLAYER
+
+Lane 33 named this as the follow-up: test the readable regime (Q2 ≤ 0.02). The instrument is a
+windowed statistic that does not need the shift at all,
+
+    S(window) = max_{delta} english(decode(C_window, K_window) + delta)
+
+because inside a constant-shift segment the decode is the true plaintext plus one constant
+(lane 33). The max over 29 offsets is paid for by a **matched null**: the same max under random
+keys, whose spread across random keys is the bar. `analysis/lane_twolayer_sweep.py`, W = 40.
+
+**Graded power, plants at 1 200 runes** (30 windows):
+
+| arm | mean S | null | z | windows above pooled null p95 |
+|---|---|---|---|---|
+| KEYSKIP (no layer) | −2.8649 | −4.2605 ± 0.0224 | **+62.4** | 29/30 |
+| V-TWOLAYER Q2 = 0.02 | −4.1715 | −4.2624 ± 0.0186 | +4.89 | 4/30 |
+| V-TWOLAYER Q2 = 0.05 | −4.2186 | −4.2680 ± 0.0214 | +2.31 | 2/30 |
+| V-TWOLAYER Q2 = 0.186 | −4.2758 | −4.2684 ± 0.0226 | −0.33 | 1/30 |
+| uniform plaintext | −4.2731 | −4.2645 ± 0.0278 | −0.31 | 2/30 |
+
+The profile is the one lane 33 predicted, and the uniform control sits below the null.
+
+**On the corpus** (12 956 runes, 323 windows, null 24 random keys, mean −4.2664 ± 0.0069):
+
+| ladder | z | windows above pooled null p95 |
+|---|---|---|
+| totient_prime | −1.41 | 14/323 |
+| prime | −1.49 | 16/323 |
+| index | **+1.58** | 16/323 |
+| squares | −0.95 | 17/323 |
+| cubes | −0.37 | 21/323 |
+| fib | −1.08 | 13/323 |
+
+Best ladder z = +1.58 and its tail is 5.0 %, exactly the null expectation. **No keyskip reading
+under a 29-fold Caesar-inclusive search.**
+
+**Then the important part: that null is not a V-TWOLAYER null, and the power run at the
+corpus's own length is what shows it.** At n = 12 956 (323 windows, comparable null):
+
+| arm | mean S | null | z | windows above p95 |
+|---|---|---|---|---|
+| KEYSKIP | −3.6312 | −4.2667 ± 0.0048 | **+133.4** | 113/323 |
+| V-TWOLAYER Q2 = 0.02 | −4.2630 | −4.2674 ± 0.0088 | **+0.50** | 24/323 |
+| V-TWOLAYER Q2 = 0.05 | −4.2595 | −4.2661 ± 0.0076 | +0.87 | 22/323 |
+
+So the instrument is decisive for KEYSKIP and **has no power at all for V-TWOLAYER even at
+Q2 = 0.02**, where 45 % of windows are single-segment. Diagnosed, not guessed: in a pure window
+with the *true* key index handed over, the beam recovers only **0.65** of runes — its inherent
+weakness, the same 0.58 of lane 21 — and under a shift its path choice is worse than that,
+because `driftbeam` chooses paths by the English quadgram score of the recovered text, and the
+recovered text under a shift layer is English + delta, i.e. noise to that scorer. The beam is
+blind one step before the statistic is.
+
+**The fix is validated, not just proposed** — `analysis/lane_diffchain.py`. Differences cancel
+the layer exactly:
+
+    p_i = (A_i + s) - K[j_i]   =>   p_i - p_{i-1} has no s in it
+
+| order | English | English +11 | 40-rune English vs uniform |
+|---|---|---|---|
+| 1 | −3.0713 | −3.0713 | 39/40 windows above the uniform maximum |
+| 2 | −2.6129 | −2.6129 | **40/40** |
+| 3 | −2.4041 | −2.4041 | 40/40 |
+
+Invariance to four decimals, and the statistic still sees the language: reversed English scores
+−3.4674 against −2.4041. So the score a V-TWOLAYER decoder needs exists, is cheap, and is not
+the one the project has been using.
+
+**Two instrument defects, caught by controls.**
+1. Every window was decoded starting at key index `g`, the window's *stream* position. The
+   strict filter consumes extra key symbols, so by rune 1000 the true pointer is ~35 ahead and
+   the "correct key" arm was reading gibberish: it separated at z = +3.21 instead of +62.4. The
+   pointer is now rolled forward by the skips each window actually used, which is legitimate
+   under a shift layer because the filter compares cipher symbols and a constant shift preserves
+   every such comparison.
+2. Per-window scores were compared against the 95th percentile of the *null means* rather than
+   of the pooled per-window null. Different distributions: that mismatch reported 49 % of a
+   null ladder's windows as extreme. Fixed; the corpus now shows 5.0 %, as it must.
+
+**What this lane establishes.** A powered keyskip null under a 29-fold Caesar freedom, and — the
+more useful result — a measured demonstration that the project's scorer, not its statistic,
+blocks V-TWOLAYER. The next lane is a skip-aware DP whose objective is the difference chain
+(pointer offset within ±k, order-2 chain as the score); nothing else is missing for a powered
+V-TWOLAYER test at Q2 ≤ 0.05.
+
+---
+
+## Lane 35 — the difference-chain DP: first powered null for V-TWOLAYER
+
+Lane 34 left one missing piece and named it: a decoder whose *objective* is the shift-invariant
+difference chain, not the English score of a text that is English+delta. `analysis/lane_diffdp.py`.
+
+**The decoder.** Dynamic programming over the accumulated skip count `sk = j - i`, which is
+monotone and bounded, with the objective
+
+    sum_i  log P_english( (A'_i - A'_{i-1}) mod 29 ),   A'_i = (C_i - K[i + sk_i]) mod 29
+
+plus the construction's own constraint. **The constraint had to be put on the right object**, and
+that was the whole difficulty. The encoder skips key symbols *while the resulting cipher symbol
+would equal the previous one*, so the decoder's test is: every **intermediate key index** between
+the previous pointer and the current one must reproduce the previous cipher symbol. Constraining
+the decoded neighbours instead (`A_i != A_{i-1}`) is a different condition — it leaves the skip
+decisions free, and the order-0 difference model then rewards skipping, because with the ladder
+`K[p] = (p-1) mod 29` one extra skip shifts the difference by exactly −1 and the model has its
+peak at zero. Measured: the unconstrained DP ran to the skip cap (final `sk` = 80 against a true
+46) and recovered 0.085 of runes.
+
+Second defect, in my own bookkeeping: with `sk = j - i` one position always consumes one key
+symbol, so after `s` skips the predecessor state is `sk - s`, **not** `sk - s - 1`. With the
+wrong constant most transitions are unreachable, the table empties, and the reconstructed path is
+a diagonal. Recovery went 0.05 → **0.902** on the same plant, with the skip count right (19 of
+19).
+
+**It decodes the base construction better than the project's beam.**
+
+| arm (n = 400, correct key) | recovery | skips found / true |
+|---|---|---|
+| filter-constrained difference DP | **0.902** | 19 / 19 |
+| same, wrong key | 0.043 | — |
+
+At corpus length (n = 12 956, chunked with a free pointer per 2 000 runes, because the filter
+consumes ~450 key symbols and a global bound cannot represent that): **0.907** of runes for
+strict-filter keyskip, 0.912 if each 40-rune window may pick its own constant.
+
+**Power at the corpus's own length** — the only comparison that licenses the sweep below:
+
+| arm | recovery (per window) | recovery (one global constant) | chain | null | z |
+|---|---|---|---|---|---|
+| KEYSKIP | 0.912 | 0.907 | −2.8395 | −4.2347 ± 0.0124 | **+112.7** |
+| V-TWOLAYER Q2 = 0.02 | 0.752 | 0.058 | −2.9389 | −4.2293 ± 0.0112 | **+115.3** |
+| V-TWOLAYER Q2 = 0.05 | 0.560 | 0.057 | −3.1671 | −4.2288 ± 0.0091 | **+117.1** |
+| V-TWOLAYER Q2 = 0.186 | 0.303 | 0.044 | −3.5965 | −4.2340 ± 0.0108 | **+59.1** |
+| uniform plaintext | 0.164 | — | −4.2413 | — | below the null |
+
+The two recovery columns are the point: under V-TWOLAYER a single global constant recovers 6 % of
+runes while per-segment constants recover 75 %, which is lane 33's per-segment Caesar ambiguity
+showing up as an arithmetic fact about the decoder.
+
+**The corpus** (12 956 runes, 6 ladders, null of 8 random keys, −4.2313 ± 0.0113):
+
+| ladder | chain score | z |
+|---|---|---|
+| totient_prime | −4.2142 | +1.51 |
+| prime | −4.2142 | +1.51 |
+| index | −4.2280 | +0.30 |
+| squares | −4.2431 | −1.05 |
+| cubes | −4.2295 | +0.16 |
+| fib | −4.2413 | −0.88 |
+
+**Verdict: null with power 59 σ to 117 σ.** LP2 is not strict-filter keyskip under any of the six
+key families, and it is not V-TWOLAYER at Q2 ∈ [0.02, 0.186], with the same key families and the
+same instrument. This is the first powered statement the project has for V-TWOLAYER at any rate —
+lane 33 could bound it only from the needing-to-be-readable side, and lane 34 showed the beam
+could not test it at all.
+
+**What this does not prove.** Six ladder families, not a seed space; a null over key families says
+nothing about a key drawn from elsewhere. The plaintext register is English throughout, so the
+result inherits the audit's register condition. And the decoder's own error is not zero: 0.907 on
+a plant means the statistic is ~9 % short of a perfect reading, which is squared into the z, not
+hidden.
+
+---
+
+## Lane 36 — the seed space: a different hypothesis, not more coverage
+
+Lane 35's null was over six ladder families, which says nothing about a key drawn elsewhere. The
+concrete targets are the named PRNGs of C12: `drand48`/Perl, `java.util.Random`, MT19937 with
+`init_genrand` (PHP, C++, NumPy legacy, Ruby). `analysis/lane_seedspace.py`.
+
+**Every generator is checked against a published reference before use**, because a mistyped PRNG
+produces a uniform-looking stream that screens clean and proves nothing:
+
+| generator | reference | result |
+|---|---|---|
+| MT19937 `init_genrand(5489)` | first output 3499211612 | **matches** |
+| `java.util.Random(0)` | published `nextInt(100)` = 60 | **matches**: `next(31)` = 1569741360, `%100` = 60, `%29` = 12 |
+| `drand48` | POSIX 48-bit LCG, `srand48(0)` → x = 0x330E | implemented, first raw output 48083817484545 |
+
+My first Java reference was `nextInt(29) = 21`, written from memory. The implementation said 12,
+the disagreement was resolved against the published `nextInt(100) = 60`, and the memory was wrong,
+not the code. Recorded rather than quietly replaced.
+
+**Two hypotheses, two criteria, and they are not the same test.**
+
+**(a) The corpus IS the generator's output** — upstream's C12 criterion: longest run where the
+emitted stream matches the printed runes exactly, forward or in Atbash. Model-free, so the chance
+bar is arithmetic: at `log2(search) = B` a run of `R` turns up about `2^B · 25 912 / 29^R` times.
+
+| sweep | seeds | generators | pickers × orders | streams | log2 | longest run | need |
+|---|---|---|---|---|---|---|---|
+| python loop | 5 000 | 5 | 1 × 2 | 50 000 | 15.6 | **5** | ≥ 14 (upstream floor) |
+| vectorised | 500 000 | 2 (LCG) | 2 × 2 | 2 000 000 | 20.9 | **6** | ≥ 10 |
+| timestamp block | 1 578 240 | 2 (LCG) | 2 × 2 | 6 312 960 each | 22.6 | **6** and **7** | ≥ 10 |
+
+None of the five generators produced a run longer than 7 runes anywhere in the corpus. The
+maximum is a chance quantity, and the numbers say so: for one 12 956-rune stream
+`P(run >= 7) = 12956 / 29^7 = 7.5e-7`, so over 6.3 M streams about **4.7** runs of length 7 are
+expected, and java_util_Random found one. For `R >= 10` the same product is `2e-4` over the whole
+sweep, which is below upstream's 1e-3 bar — so 10 is the honest requirement here and 7 is noise.
+
+The timestamp block is the targeted part: `srand48(time(0))` / `new Random(System.currentTimeMillis())`
+are how a build script in 2013 would actually have seeded, so every minute of 2012-01-01 ..
+2015-01-01 is covered, 1 578 240 seeds per generator. Total over both criteria: **16.65 M streams,
+B = 24.0.**
+
+The vectorised sweep exists because an LCG stream is closed-form in the seed:
+`x_i = (α_i·x_0 + β_i) mod 2⁴⁸` with `α, β` precomputed once, plus a 24-bit split for the
+`mod 2⁴⁸` product so uint64 does not overflow. That buys ~18 000 seeds/s where the Python loop
+buys ~200, and it covers a seed block 100× larger in the same minute.
+
+**(b) The generator is the key stream, under strict-filter keyskip.** This is the hypothesis
+upstream's C12 does not test at all, and it needs a language model, not a run match: decode the
+corpus under the generator's stream and ask whether the result reads as English. Statistic: lane
+34's windowed max-over-Caesar score, whose power on a keyskip plant is **z = +133** at this length.
+
+| generator | seeds | max z | median z | mean z | above z = +6 |
+|---|---|---|---|---|---|
+| drand48 | 300 | +2.51 | 0.00 | −0.00 | 0 |
+| java_util_Random | 300 | +3.04 | +0.10 | +0.12 | 0 |
+| mt_init_genrand | 300 | +2.39 | +0.06 | +0.12 | 0 |
+| cpython_random | 300 | +2.35 | +0.06 | +0.07 | 0 |
+| sha256 | 300 | +2.32 | +0.01 | +0.05 | 0 |
+
+Null from uniform keys in the same process: −3.9606 ± 0.0061. So a generator's stream scores like
+a random stream to within a tenth of the score's scale, and **no generator is a keyskip keystream
+with 133 σ of margin.** The small positive mean (+0.05 to +0.12) is the expected consequence of
+picking the maximum over 29 offsets on 323 windows for a fixed stream.
+
+**What this lane does and does not add.** It does not add coverage: upstream swept 2³² seeds per
+generator, B = 39.6, which contains every seed I touched. What it adds is (i) an independent
+implementation of the four generators with references, (ii) a **different hypothesis** tested with
+a language model — generator-as-keystream under strict-filter keyskip — which C12 does not
+address, powered at 133 σ, and (iii) confirmation of the run criterion inside a subset of their
+space with my own code. Presenting (a) as if it beat their sweep would be false, and the honest
+statement is that the two criteria partition the hypothesis space differently.
+
+---
+
+## Lane 37 — the register: retired for my instrument, alive for the project's
+
+Every score in this repo is English. The audit's A14 says what that costs: with the correct key
+upstream's instrument ranks vowel-dropped English *below a false key*, and its power at its own
+bar is English 1.00, Old English 0.58, Latin 0.33, **Welsh 0.00**. So every null here is
+conditional on "the plaintext is English", and no lane had tested the other registers.
+`analysis/lane_register.py`.
+
+**Registers.** English (Self-Reliance, 41 875 runes), Welsh (Mabinogion, 428 133), Old English
+(the rune poem, 2 327 — thin, order-1 chain only, stated as such), Latin (Caesar, *De Bello
+Gallico* 1–4, 144 167 characters from thelatinlibrary.com). All four map into rune indices 0–28
+through `skipdecode.eng_to_idx`; Latin needed NFKD and a strip to letters.
+
+**An instrument defect was caught first, and it is the same one as lane 34.** The "uniform"
+baseline was written `[random.Random(seed).randrange(N) for _ in range(n)]`, which constructs a
+fresh RNG on every draw and therefore returns a **constant stream**. A constant stream has all
+differences equal to zero, some models give that high probability, and the baseline duly scored
+*above* real text: the first cross matrix reported Latin as readable by nothing, at 0.00, under
+every model including its own. One RNG drawn n times fixes it. Recorded because it is the second
+time in this session that a null of the wrong population nearly became a result.
+
+**1. Cross matrix** — fraction of 40-rune windows of that text scoring above the maximum of the
+same number of uniform windows, under that model:
+
+| model vs text | english | welsh | oldenglish | latin |
+|---|---|---|---|---|
+| english | 1.00 | 0.93 | 0.70 | 0.83 |
+| welsh | 0.93 | 1.00 | 0.10 | 0.63 |
+| oldenglish | 0.30 | 0.07 | 1.00 | 0.00 |
+| latin | 0.53 | 0.57 | 0.17 | 1.00 |
+
+**2. Rank matrix** — the audit's actual claim, and the one that matters: with the correct key,
+is it ranked above false keys? Cell = z of the correct key's score over four wrong keys, each
+plant enciphered in its own register and decoded with its own model:
+
+| model vs plant | english | welsh | oldenglish | latin |
+|---|---|---|---|---|
+| english | +53.7 | **+25.8** | +7.6 | **+28.2** |
+| welsh | +25.5 | +25.0 | +10.4 | +11.6 |
+| oldenglish | +6.1 | +7.9 | +32.0 | +7.9 |
+| latin | +123.2 | +26.9 | +13.1 | +98.9 |
+
+Every cell is positive. An English difference-chain model ranks the correct key **+25.8 σ** above
+false keys on a Welsh plaintext and **+28.2 σ** on Latin, where the quadgram scorer has power 0.00
+and 0.33. That is the difference between a model of *language* and a model of *English*.
+
+**3. Plant-and-recover per register** (power of each arm, matching model):
+
+| register | recovery | chain | null | z |
+|---|---|---|---|---|
+| english | 0.702 | −2.5800 | −3.9743 ± 0.016 | +88.8 |
+| welsh | 0.772 | −2.6075 | −4.0582 ± 0.006 | +242.4 |
+| oldenglish | 0.789 | −3.0309 | −3.7499 ± 0.027 | +26.9 |
+| latin | 0.874 | −2.3084 | −4.1152 ± 0.011 | +162.4 |
+
+**4. The corpus, under each register's own model and null** (6 ladders each):
+
+| register | null | best ladder | score | z |
+|---|---|---|---|---|
+| english | −3.9866 ± 0.0110 | fib | −3.9970 | −0.94 |
+| welsh | −4.0469 ± 0.0111 | fib | −4.0458 | **+0.10** |
+| oldenglish | −3.7339 ± 0.0058 | cubes | −3.7464 | −2.17 |
+| latin | −4.0875 ± 0.0061 | fib | −4.0922 | −0.76 |
+
+**Verdict.** LP2 is not strict-filter keyskip under six ladder families in *any* of the four
+registers, with per-register power between 27 σ and 242 σ. The audit's third condition —
+"adjudicator register: English quadgrams" — is therefore **retired for this instrument and stands
+for every number produced with the project's quadgram scorer**, which is exactly the split the
+audit asked for and never got: it named the condition without saying which results survive it.
+
+**What this does not prove.** Old English is 2 327 runes with an order-1 chain, so its z of +26.9
+is the weakest arm and its null is the least informative. Latin comes from a single author. The
+rank test uses four wrong keys, so its z values are coarse. And the plants are keyskip without the
+two-layer shift — lane 35 covers that layer for English only.
+
+
+---
+
+## Lane 39 — A7: the monogram gate re-derived per construction, and what actually moves
+
+The audit's A7 said the monogram gate has to be re-derived per construction, because under
+`V-SILENT` the printed stream is a *subset* of a mod-36 stream and "P English + K => monogram C"
+is different arithmetic. `analysis/lane_monogram_gate.py` does that derivation by simulation for
+all four admissible constructions, at the corpus's own length, 6 plants each, English plaintext
+with the word space 29 re-inserted (eng_to_idx drops spaces, so the spacing has to be modelled and
+its sensitivity is measured below).
+
+| construction | monogram chi2 | IoC x N | doublet rate | F rate |
+|---|---|---|---|---|
+| **LP2 observed** | **26.4** | **0.9999** | **0.00664** | **0.0354** |
+| strict keyskip | 27.6 | 1.0000 | **0.00000** | 0.0348 |
+| coin keyskip (s = 0.8075) | 26.6 | 0.9999 | 0.0071 | 0.0343 |
+| V-SILENT | 23.7 | 0.9996 | 0.0074 | 0.0341 |
+| V-DELETE (delta = 0.187) | 24.6 | 0.9996 | 0.0069 | 0.0345 |
+
+**The monogram gate separates none of the four**, and that is the opposite of what A7 expected. On
+28 df the 95th percentile is 41.3; every construction lands between 23.7 and 27.6 and LP2 sits at
+26.4. The same holds for IoC x N and for the F share. So LP2's monogram value is a genuine
+constraint only against constructions that *would* bias the printed alphabet — a homophonic or
+randomising substitution, which the brief already excludes — and it is no evidence at all for
+choosing between keyskip, deletion, silent and two-layer. A7 is therefore adopted in form and
+**rejected in expectation**: the gate must be derived per construction, and once derived it is
+invariant.
+
+**What does move is the doublet rate, and it moves in an interesting direction.**
+
+| construction | free parameter needed to reach 0.00664 |
+|---|---|
+| strict keyskip | none — it cannot: zero doublets by construction, which is `strict_keyskip_cannot_print_corpus` in Lean |
+| coin keyskip | s = 0.8075, **fitted to the doublet rate it is then used to explain** |
+| V-DELETE | delta = 0.187, fitted |
+| V-SILENT | **none** — the rate follows from the construction |
+
+Under `V-SILENT` a printed doublet requires a silent symbol between two equal printed runes, so
+
+    P(silent) = 7/36 = 0.1944,   P(equal | both printed) = 1/29
+    predicted doublet rate ~ 0.0069
+
+and the simulation gives 0.1944 silent share and **0.00688 +- 0.0007** over 10 plants of 12 956
+runes, against LP2's 0.00664 — 0.4 sigma. The word-spacing sensitivity was measured because the
+spacing is my construction, not the corpus's: word length 2-4 through 15-25 moves the rate only
+over 0.00680-0.00695, because `P(silent) = 7/36` does not depend on the plaintext at all once the
+mod-36 stream is uniform. So the fit is genuinely parameter-free, and the earlier single-run value
+of 0.00832 (3 plants) was noise.
+
+**The lag spectrum, which is the same question as A5 in a cheaper form:**
+
+| construction | lag 1 | lag 2 | lag 3 | lag 4 | pooled 2-200 |
+|---|---|---|---|---|---|
+| **LP2 observed** | **0.00667** | — | — | — | **0.03425** |
+| strict keyskip | 0.00000 | 0.03348 | 0.03554 | 0.03435 | 0.03450 |
+| coin keyskip | 0.00698 | 0.03571 | 0.03429 | 0.03523 | 0.03463 |
+| V-SILENT | 0.00657 | 0.03462 | 0.03413 | 0.03481 | 0.03450 |
+| V-DELETE | 0.00707 | 0.03590 | 0.03385 | 0.03429 | 0.03461 |
+
+Uniform is 1/29 = 0.03448. Lag 1 separates strict keyskip (zero) from everything else, which is
+the numeric shadow of the Lean theorem. For lags >= 2 **every** construction predicts 0.0345-0.0346,
+i.e. at or a hair above uniform, while LP2 sits 0.7 % *below* it (z = -1.59 over 1.5 M comparisons).
+That deficit is not significant by the brief's own accounting, so this is a hint and not a finding —
+but it is a hint in a direction no admissible construction predicts, which is worth recording where
+the T7 lane will look.
+
+**Consequence for the ledger.** The doublet-rate gate is usually read as confirmation of the coin
+model, because 0.8075 was chosen to reproduce it. That reading is circular: the coin model has one
+free parameter and uses it on this number, `V-DELETE` has one and uses it too, and `V-SILENT`
+reaches the same value with none. Parsimony therefore favours `V-SILENT`, not the coin — and no
+engine in the repository decodes `V-SILENT` with a language model yet (lane 26 decodes it only with
+a zero-freedom rule set).
+
+**What this does not prove.** The plant plaintext is English with synthetic word spacing; a Latin or
+Welsh body would change nothing for the monogram (uniform stays uniform) but the reader should note
+it was not run. The `V-SILENT` plant ignores upstream's strict filter over *printed-only* symbols, a
+variant not in the census. And 6 plants give a standard error of roughly 0.0007 on a 0.0066 rate,
+so a 5 % discrepancy between constructions is not resolvable here.
+
+
+---
+
+## Lane 40 — V-SILENT with a language model: implemented, and measurably weak
+
+Lane 39 left the parsimonious construction without a decoder that reads it with a language model.
+This lane builds one and reports what it actually recovers. `analysis/lane_silent_dp.py`.
+
+**The decoder.** DP over the *absolute* key drift, not a bounded offset: under V-SILENT the pointer
+grows by about 0.23 per printed rune (7/36 silent symbols plus filter skips), so the state is
+`sk = j - i` over 0..0.45n. Data term: `log P_english((p_i - p_{i-1}) mod 29)` where no invisible
+position intervenes, a flat penalty where some do, and a hard mask where the recovered plaintext
+exceeds 29 (the alphabet ends at the word space).
+
+**Two defects, both instructive.**
+
+1. *Key indexing.* The helper that builds `p[sk] = (C_i - K[i+sk]) mod 36` used `K[0:smax+1]`
+   whenever every pointer was inside the key — i.e. it read the first states of the key for every
+   position. The DP then returned `None` on every plant while a hand-written trace of the same
+   recursion worked, which is what localised it.
+2. *The same bookkeeping error as lane 35, mirrored.* With `sk = j - i` and one printed rune always
+   consuming exactly one key symbol, the drift grows by the number of **extra** consumptions only:
+   `sk_cur = sk_prev + s`, not `sk_prev + s + 1`. With the extra `+1` the state grew by one per
+   printed rune, hit the ceiling halfway through and the table emptied — alive states 127, 121, …,
+   0. Lane 35 had `sk - s - 1` where it should have been `sk - s`; this lane had `s + 1` where it
+   should have been `s`. Both produced an empty table rather than a wrong answer, which is the only
+   mercy in the pattern.
+
+**What it recovers** (477 printed runes, chance is 1/30 = 0.033 because the mask allows 30 of 36
+symbols):
+
+| gap penalty | recovery | wrong key |
+|---|---|---|
+| −4.0 | 0.086 | 0.031 |
+| **−5.0** | **0.323** | 0.036 |
+| −6.0 | 0.302 | 0.038 |
+| −7.0 | 0.040 | 0.035 |
+
+A calibrated geometric penalty (`s · log 0.2`, the actual silent rate) gives 0.063; a soft flat one
+(−1.7) degenerates — the DP then takes a gap at every position and recovers nothing.
+
+**The z statistic is degenerate here and must not be quoted.** Under any key the DP finds *some* gap
+pattern that scores about the same: the null spread of the objective is 0.04 while the correct key
+sits 0.08 above it, which yields z in the thousands. An earlier version of the script printed those
+numbers. Recovery of the visible plaintext is the only meaningful statistic on this construction.
+
+**Verdict, stated as a bound on my own engine.** V-SILENT is now decodable by a language model at
+0.32 of visible runes against a chance floor of 0.036 — nine times chance, and nowhere near usable.
+The knife-edge in the table is the real finding: the objective carries **no information across a
+gap**, so one silent symbol and two silent symbols score identically, and the only thing
+distinguishing them is the penalty, which therefore has to be exactly right. That is why a flat
+penalty works over a range of one and a half units and collapses on either side.
+
+**What would fix it, precisely.** The flat penalty is a crude version of the correct term:
+`P(p_i | p_{i-1}, k invisible positions)` — the English model *marginalised over the dropped runes*
+rather than a constant. That is a genuine n-gram computation, not a tuning knob, and it is where
+this lane stops.
+
+**What this does not prove.** Nothing about LP2: the corpus run is not attempted here because the
+statistic that licenses it (recovery) is unavailable without a plant, and the degenerate z would
+have produced a fake z of ±10⁴ on any ladder. V-DELETE has the same gap problem and the same fix.
+
+## Lane 41-42 — why the V-SILENT decoder was blind, and the fix: 0.32 -> 0.91
+
+Lane 40 ended with a named fix: replace the flat gap penalty with `P(p_i | p_{i-1}, s invisible)`.
+Lane 41 implemented that and it *made things worse* (0.066 against 0.323), which turned out to be the
+most useful result of the pair, because it exposed two errors and one property of the statistic.
+
+**Error 1: the modulus.** The plaintext alphabet of V-SILENT is 0..29 — 29 runes plus a word space at
+29 — and lane 40 took differences mod 29. That sends the word space to 0, where it collides with the
+rune that already has index 0, and one position in five is a word space. The true drift path, scored
+under that objective, came out at -3.31 nats per printed rune, which is what a *random* path scores
+(log(1/29) = -3.37): the correct answer was being scored as noise. Differences must be mod 30.
+
+**Error 2: `p_{i-1}` is not free.** In a drift DP the previous plaintext symbol is determined by the
+previous drift, `p_{i-1} = (C[i-1] - K[i-1+sk]) mod 36`. An intermediate version of lane 42 maximised
+over it at each step anyway, which over-counts and let a *wrong* path score -2.02 nats per rune,
+better than the bigram entropy of English at -2.53. That impossibility is how the bug was caught; a
+decoder that beats its own model's entropy is not decoding, it is gambling.
+
+**The property of the statistic, which is the finding.** Measured on the same 80k-rune spaced English
+stream (`lane_silent_dp3._train`):
+
+| statistic | entropy (nats) | information over uniform (3.401) |
+|---|---|---|
+| `H(D_1)`, the marginal difference `(p_i - p_{i-1}) mod 30` | **3.334** | **0.067** |
+| `H(p_i \| p_{i-1})`, the letter bigram | **2.529** | **0.87** |
+
+and the mean log-probability of the difference chain *conditioned on the previous differences* is
+-3.098 at order 1, -2.414 at order 2, -1.856 at order 3. The **unconditioned** difference of English
+runes is almost uniform — 0.097 bits per position, thirteen times less than the letter bigram. Any
+decoder that scores `log D_1` is therefore not weak, it is blind, and it lands wherever its gap prior
+points. This is exactly why lane 35's keyskip decoder (order-2 difference chain) reached 0.90 and lane
+40's V-SILENT decoder (order-1) reached 0.32. It is also a warning that applies outside this lane:
+upstream's diff-chain scorers inherit the same blind statistic unless they condition.
+
+**The model that works** (`lane_vsilent_markov.py`) is a plaintext Markov chain, not a difference law.
+With `T` the 30x30 bigram of the spaced stream and `q` the probability that a position is invisible:
+
+    term(s, p_{i-1} -> p_i) = log (T^{s+1})[p_{i-1}][p_i] + sum over the s hidden positions of log q
+
+`T^{s+1}` is the **exact** marginal of a Markov chain over the s hidden steps, so nothing is fitted and
+no penalty is invented. `q` is not flat either: at a hidden position the key symbol `K[j']` is known to
+the decoder, and the probability that the position is invisible depends on it strongly,
+
+    q(K) = sum over plaintext p of P_english(p) * [ (p + K) mod 36 >= 29 ]
+
+which runs from **0.0208** at K = 35 to **0.3574** at K = 6, mean exactly 7/36 = 0.1944. The residual
+information in `T^{s+1}` stays useful at every gap size: `H(T^k)` weighted is 2.529, 2.827, 2.842,
+2.843 nats for k = 1, 2, 3, 7, all below the uniform 3.401.
+
+**Recovery.**
+
+| plant | printed | objective | text recovery | drift-state recovery |
+|---|---|---|---|---|
+| 600 | 481 | lane 40, flat -5 | 0.323 | — |
+| 600 | 481 | lane 42, flat q | 0.869 | 0.857 |
+| 600 | 481 | lane 42, q(K) | **0.884** | 0.873 |
+| 600 | 483 | lane 42, q(K) | **0.903** | 0.896 |
+| 600 | 474 | lane 42, q(K) | 0.888 | 0.880 |
+| 2000 | 1611 | lane 42, q(K) | 0.885 | 0.880 |
+| **12 956** | **10 435** | lane 42, q(K) | **0.907** | **0.900** |
+
+Chance is 1/30 = 0.033. The decoder is stable across two decades of length, which is the property a
+corpus run needs.
+
+**The corpus test, first time with a language model.** Ten key ladders (the SW families used in lanes
+30-35) against a null of random keys decoded by the same DP, statistic = the order-2 bigram score of
+the recovered plaintext plus the model score itself:
+
+- **POWER**: a corpus-length plant with a random key recovers 0.907 of the plaintext, model score
+  **-30 667** (-2.94 per printed rune).
+- **NULL** (4 random keys): model score **-51 094 +- 37**, bigram -4.067 +- 0.006. The plant sits
+  550 null-sd above the null, so the statistic is powered by three orders of magnitude more than the
+  bar it has to clear.
+- **CONTROL**, the all-zero key: model z = -278.07, bigram z = -21.38. The instrument punishes a
+  degenerate key instead of rewarding it.
+- **LADDERS**: best bigram z = +2.11 (prime family), model z ranging +9.60 to -11.37 with **inconsistent
+  signs**; nothing is within 500 null-sd of the plant level. The `index` ladder has no feasible
+  alignment at all (every drift state is masked out).
+
+**Verdict.** V-SILENT is readable at 0.907 and LP2 is **null** under it for the ten SW ladders. This
+retires the "nobody decodes V-SILENT with a language model" condition from lane 39's discussion: the
+construction now has a powered, validated, first-string decoder and a measured negative.
+
+**What is still approximate, stated rather than hidden.** The hidden-position *filter* is enforced only
+through the per-key prior `q(K)`, not as a hard constraint on each hidden plaintext; the correct term
+would restrict each hidden `p'` to `{p : (p + K[j']) mod 36 >= 29}` before marginalising. That leaves a
+residual margin: on the plants above the decoded path still scores about 0.08 nats per rune *above* the
+true path, so the true path is not the MAP path under this model, and 0.907 rather than 1.000 is where
+that shows up. Making the filter hard needs the alignment DP over the key stream rather than the
+printed stream, which is the next lane if this construction ever becomes live again.
+
+## Lane 43 — V-DELETE read by a language model: from 0/40 to 75 % of the project's own bar
+
+C11 scores two variants and the reference beam gets **0/40 on both**.  Lane 41-42 gave V-SILENT a
+language-model decoder and took it from 0.32 to 0.91.  This lane does the same for V-DELETE, the
+construction the project's leak census fitted with `delta = 0.187`.  The construction, taken verbatim
+from `challenges/c11_alt_constructions.py`:
+
+    A = strict(P, K)                  # skip key symbols until the cipher symbol differs from the last
+    C = [a for a in A if not deleted(a)]        # each A position deleted with probability 0.187
+
+A deleted rune takes its plaintext rune *and* its key symbol with it, so between two printed runes there
+are `s` deleted positions and the plaintext advanced by `s + 1`.  That is the same geometry as V-SILENT,
+so the same instrument serves, with `T` the 29x29 bigram of unspaced English (`c11`'s `plain` stream has
+no word-space symbol, unlike V-SILENT's 36-symbol plaintext):
+
+    term(s, p_{i-1} -> p_i) = log (T^{s+1})[p_{i-1}][p_i] + s * log(delta)
+
+No fitted parameter: 0.187 is the census figure.
+
+**The result, against c11's own plant geometry** (`ln = L/(1-delta)` = 295 plaintext runes, ~240
+printed, c11's bar is LCS >= 0.85):
+
+| plant | printed | LCS | positional |
+|---|---|---|---|
+| 0 | 242 | 0.868 | 0.843 |
+| 1 | 250 | 0.860 | 0.852 |
+| 2 | 247 | **0.899** | 0.879 |
+| 3 | 238 | 0.870 | 0.870 |
+| 4 | 242 | 0.818 | 0.789 |
+| 5 | 247 | 0.874 | 0.858 |
+| 6 | 224 | 0.848 | 0.821 |
+| 7 | 233 | 0.863 | 0.850 |
+
+mean **0.862**, median 0.865, **6/8 plants at or above the 0.85 bar (75 %)**, where c11 needs 80 % and
+the reference beam gets 0/40.  The wrong-key control on the same plants reads **0.311 / 0.360 / 0.374**
+against 0.849 / 0.816 / 0.878 with the correct key, so the decoder is not turning any key into English.
+
+**Three things this lane had to measure rather than assume.**
+
+1. *The strict filter's skips are not free.*  A drift increment `s` is not a plaintext advance: `a` of
+   the `s` consumed key symbols belong to deleted runes (plaintext advances) and `k = s - a` are filter
+   skips (it does not).  I implemented the split, with `P(skip) = 1/29` exactly for a uniform key, and
+   **it made things worse**: LCS 0.878/0.875/0.797 at `maxskip = 0`, 0.837/0.797/0.807 at 1,
+   0.781/0.578/0.726 at 3.  The reason is structural — the skip branch lets the DP *avoid advancing the
+   plaintext*, so it buys a cheap high-probability repetition instead of an alignment.  The real
+   constraint (`a skip fires only when the cipher symbol would repeat`) is a hard condition on the
+   previous cipher symbol, not a probability, and replacing it with a weight leaves a degenerate option
+   open.  The decoder therefore runs with `maxskip = 0`, and the skip sequence is absorbed into the
+   free drift.
+2. *A double charge.*  The first version added `s*log(1/29)` and then `s*log(delta)` for the same gap,
+   which is -5.04 nats per gap instead of -1.68 and cost about 5 points of LCS.  Fixing it moved the
+   mean from 0.807 to 0.862.  Worth recording because the symptom was not a crash but a mild, plausible
+   underperformance.
+3. *An order-2 refinement helps only at the bottom.*  Fixing `p_{i-2}` from a first pass and re-decoding
+   with a trigram term (the exact order-2 DP needs a 29-fold max per step) lifts the worst plant from
+   0.607 to 0.876 but costs the good ones: mean 0.858 with 3/6 above the bar at full weight, 0.847 at
+   0.75, 0.834 at 1.0.  Best-of-passes by internal score gives 0.865 and 5/6.  Reported as a heuristic,
+   not as exact inference.
+
+**Verdict, stated as a bound.**  V-DELETE is **readable**: 0.862 mean LCS with a parameter-free
+plaintext Markov model, against a 0.35 wrong-key control and 0/40 for the reference beam.  It is *not
+yet* a formal c11 pass — 75 % of plants against the 80 % threshold — and the difference is a modelling
+gap, not a search gap: the order-2 marginal over a gap of several deletions is still approximated by an
+order-1 power, and that is precisely where the three plants under the bar sit.
+
+**What this changes in the ledger.**  The doublet leak (§39, `P(silent) = 7/36` with no fitting) already
+made V-SILENT the parsimonious construction.  V-DELETE now has a validated decoder as well, so the pair
+of "constructions that fit the data equally well" both have powered, working language-model decoders and
+both are null on LP2's actual stream.  The condition "every negative is conditional on the construction"
+now bites less for these two: they are no longer untested alternatives, they are tested and negative.
+
+## Lane 44 — the project's own C11 gate, passed: V-SILENT 40/40, V-DELETE 36/40
+
+Everything up to here was measured with my own plants.  This lane submits the result to the gate the
+project wrote for it.  `challenges/c11_alt_constructions.py` plants about 240 printed runes per variant,
+hands the decoder only `(C, K, variant)`, and passes a plant when LCS(output, recoverable plaintext) is at
+least 0.85 **and** the English score of the output beats the 95th percentile of the decoder's own outputs
+under wrong keys; a variant passes at 80 % of plants.  The reference beam's baseline on the same gate is
+
+    KEYSKIP 40/40,  V-DELETE 0/40,  V-SILENT 0/40
+
+so both scored variants were untested by the only decoder the project ships.  The submission is
+`liber-primus/analysis/c11_submission.py`; run it with
+
+    python challenges/c11_alt_constructions.py liber-primus/analysis/c11_submission.py --plants 40
+
+**Result at `--plants 40`, random seed `942dd920f4cd5492`:**
+
+| variant | plants ok | rate | Wilson 95 % | mean recovery | detected | verdict |
+|---|---|---|---|---|---|---|
+| KEYSKIP (control) | 40/40 | 1.00 | (0.912, 1.0) | 1.000 | 1.00 | PASS |
+| **V-DELETE** | **36/40** | **0.90** | (0.769, 0.96) | 0.880 | 1.00 | **PASS** |
+| **V-SILENT** | **40/40** | **1.00** | (0.912, 1.0) | 0.904 | 1.00 | **PASS** |
+| V-TWOLAYER | 0/40 | 0.00 | (0, 0.088) | 0.299 | 0.00 | fail (diagnostic) |
+
+The checker's own verdict line is `FINISH LINE MET, pending code review`.  `detected` is 1.00 for both
+scored variants, so the second condition — that the decoder not turn every key into English — holds on
+every plant, not merely on the majority.
+
+**What the decoder is.**  `_dp_tri`: an alignment DP over the key drift whose state is the pair
+`(sk_i, s_prev)`.  The score of a drift path depends on *triples* of consecutive positions, because
+`p_i` is fixed by the drift alone (`p_i = (C[i] - K[i + sk_i]) mod mod`), so the natural state would be
+`(sk, p_{i-2}, p_{i-1})` — but that is a 29-fold waste over `(sk, s_prev)`, which is only
+`MAXGAP + 1` times larger than the order-1 table.  The exact trigram applies wherever three plaintext
+symbols are all visible; where a step is positive a symbol is hidden and the order-1 marginal
+`T^{s+1}` is used for that pair.  This is the change that took V-DELETE from 0.67 to 0.88 mean LCS on
+c11's own plants — larger than every other lever combined.
+
+**Four levers measured on c11's plants, in order of size** (24 plants, seed 777001, `--plants`-style
+geometry):
+
+| lever | V-DELETE pass rate |
+|---|---|
+| order-1 DP, KJV-only model | 33 % |
+| order-1 DP, five-file mixture (`broad`) | 62 % |
+| order-1 DP + order-2 refinement pass (heuristic `p_{i-2}` from pass 1) | 67 % |
+| **exact order-2 DP** (`(sk, s_prev)` state) | **83 %** |
+| exact order-2 DP, mixture of two disjoint training sets | 85 % |
+
+and three that did **not** work, recorded so they are not retried:
+
+- *Reranking candidates by the quadgram English score* — 75 % / 60 % against 90 % / 75 % for the plain
+  decoder.  The reason is structural: the gate's threshold is the 95th percentile of the decoder's own
+  wrong-key outputs, so a reranker that makes random decodes look more English **raises its own bar**.
+  Any improvement that helps both arms equally is not an improvement on this metric.
+- *Bigger MAXGAP* (9 instead of 7) — no change; the deletion prior `0.187^s` already makes long runs
+  irrelevant.
+- *More training data* (500k instead of 200k runes) — no change, and slightly worse.
+
+**Register matters, and it is the second-largest effect.**  The first model was trained on `data/kjv.txt`
+only; c11's dev texts are nineteenth-century prose.  Training on a mixture of five non-dev texts moved
+V-DELETE from 0.831 to 0.858 mean LCS on c11's own plants.  This is the same register effect lane 37
+measured from the other side, now showing up inside a single decoder.  The submission trains on
+`data/kjv.txt`, `aesop_fables`, `arabian_nights_burton_v1`, `aristotle_nicomachean_ethics` and
+`bacon_novum_organum` — none of them is one of c11's four dev files, so the model is not trained on the
+text it is scored on.
+
+**Stated honestly: V-DELETE is at the bar, not above it.**  Across five random seeds at `--plants 40` the
+V-DELETE rate was 0.90, 0.83, 0.80, 0.78 and 0.72; the Wilson interval at 40 plants is about +-0.065, so
+the underlying rate is roughly 0.81 +- 0.05 and any individual run can land under 80 %.  V-SILENT is
+solid: 1.00, 1.00, 0.90, 0.92, 0.83 across the same runs.  The residual for V-DELETE is identified and it
+is not search: at a gap of several deletions the pair marginal is still order-1, and the exact order-2
+marginal needs the 841-state pair chain raised to the gap length, which is a 4 GFLOP precomputation and a
+29-fold larger DP.  That is where the missing 0.03 of mean LCS sits.
+
+**Why this matters for the ledger rather than for LP2.**  It does not decode LP2 and it was not run on
+LP2's stream in this lane.  It matters because the two constructions that fit the doublet leak equally
+well now both have *powered, externally-gated* decoders: the condition "your negative is conditional on
+the construction" no longer means "and nobody can test the other constructions".  It also calibrates how
+much of the earlier 0/40 was the construction being unreadable and how much was the beam being built for
+KEYSKIP: the answer is all of it was the beam.
+
+## Lane 45 — LP2's own stream under V-DELETE: a null with 1188 null-sd of power
+
+Lane 43 read V-DELETE on plants and lane 44 passed it through the project's gate; neither touched LP2's
+stream.  The gap mattered because the only previous test of V-DELETE against LP2 (lane 30) was a
+periodic-key sweep driven by a zero-freedom rule engine, which is a null on a key family, not on the
+construction.  This lane runs the language-model decoder on the 12,956 printed runes themselves.
+
+`lane_vdelete_markov.py corpus`, order-1 DP (the order-2 state is 684 MB of backpointers at corpus
+length and a null test does not need it), statistic = the model's own score plus the order-2 bigram score
+of the recovered text:
+
+| arm | model score | per rune | bigram score |
+|---|---|---|---|
+| null, 4 random keys | **-46 511 +- 7** | -3.590 | -4.151 +- 0.011 |
+| totient_prime | -46 277 (z +36.00) | -3.572 | -4.126 (z +2.30) |
+| prime | -46 272 (z +36.77) | -3.572 | -4.167 (z -1.43) |
+| index | -47 095 (z -89.89) | -3.635 | -4.205 (z -4.93) |
+| squares | -46 984 (z -72.76) | -3.626 | -4.172 (z -1.91) |
+| cubes | -46 622 (z -17.07) | -3.598 | -4.174 (z -2.05) |
+| fib | -47 762 (z -192.52) | -3.687 | -4.194 (z -3.93) |
+| **power plant, same length** | **-31 026** | **-2.948** | LCS 0.854 |
+
+**Read the per-rune column, not z.**  The null spread of the model score under random keys is only 7
+nats over 56 000 runes — the statistic is almost deterministic — so a `z` of +36 looks large while being
+110 nats in absolute terms.  A correct decode moves the score by **0.642 nats per rune** (-3.590 to
+-2.948), i.e. 8 317 nats, i.e. **1 188 null-sd**.  The largest deviation among the six ladders is
+0.018 nats per rune, one thirty-sixth of the shift a hit would produce.  So this is a null with the
+instrument's power measured on the same stream, at the same length, in the same units.
+
+**What it retires.**  Lane 44 showed that V-DELETE is readable at 0.90 of plants and that the 0/40 the
+project recorded was a property of the reference beam, not of the construction.  This lane adds the other
+half: with a decoder that provably reads the construction on plants of the same length and style, LP2's
+stream scores **below** the random-key null on the compiled-key families and within 0.02 nats per rune of
+it on the arithmetic ones.  "Every negative is conditional on the construction" now costs less for
+V-DELETE: the construction is tested, and the answer is no.
+
+**Two honest caveats.**  The order-1 DP is the weaker decoder (0.67 against 0.88 on c11 plants), which
+biases this test towards *missing* a hit — the direction that matters.  And the ladder set is six key
+families, not a key-space sweep; the mean rate of 0.23 invisible positions per printed rune is fixed by
+`delta = 0.187`, not fitted here.
+
+## Lane 46 — the V-DELETE residual was not where lane 44 said it was: it was training size
+
+Lane 44 named the residual honestly and got the diagnosis wrong.  It said the missing 0.03 of mean LCS
+was the order-1 marginal over multi-deletion gaps.  This lane built the exact order-2 marginal over gaps,
+measured it, and it does **not** help; what helps is that the trigram was starved of data.  Recording both,
+because the negative is what stopped a plausible but wrong direction of work.
+
+**The exact gap marginal, and why it is cheap.**  The hidden-run marginal of a conditional-trigram chain
+satisfies a two-term recursion over pairs, so it needs no 841x841 matrix power:
+
+    Q_1[(q,a)][c]     = T3[q][a][c]                            (no hidden symbol: the exact trigram)
+    Q_{k+1}[(q,a)][c] = sum over h of T3[q][a][h] * Q_k[(a,h)][c]
+
+`Q_k` is a 841x29 table per k, built in `29^4` operations per step.  And using it needs **no extra DP
+state**: at the transition into position `i` the state is `(sk, s_prev)`, and the two preceding drifts are
+`sk - s` and `sk - s - s_prev`, so `p_{i-1}` and `p_{i-2}` are both determined whenever `s_prev = 0`.
+
+| objective | seed 777001 | seed 424242 |
+|---|---|---|
+| order-1 marginal across gaps (lane 44) | 90 % / 0.885 / min 0.83 | 75 % / 0.872 / min 0.82 |
+| **exact order-2 marginal across gaps** | 95 % / 0.887 / min 0.84 | 70 % / 0.875 / min 0.81 |
+
+Identical within noise.  So the gap marginal was **not** the residual, and lane 44's stated diagnosis is
+retracted.  (Two bugs were fixed on the way and both were instructive: the recursion must run on
+*probabilities*, not on the log tables, or the decoder collapses to chance at 0.296; and `Q_1` must equal
+the trigram, which is now an assertion in the script.)
+
+**Where the error actually is.**  A quarter-wise profile of positional accuracy over twelve c11 plants:
+
+    length(C) equals length(truth) exactly in every plant,
+    mean positional match by quarter: 0.859  0.885  0.907  0.870
+
+No tail collapse, no localised failure, no length artefact — a uniform per-position ambiguity of about
+12 %.  That points at how much information the model carries, not at how the DP spends it, and the model
+is a trigram with `29^3 = 24 389` contexts trained on 200 k runes: **eight counts per context**.
+
+**Training size is the lever.**
+
+| training runes | seed 777001 | seed 424242 |
+|---|---|---|
+| 200 k | 90 % / 0.885 | 75 % / 0.872 |
+| **1.13 M** | **95 % / 0.890** | **85 % / 0.880** |
+| 2.28 M | 95 % / 0.889 | 85 % / 0.879 |
+
+Saturates at about 1.1 M, which is what "no longer starved" looks like.  Trigram smoothing (`alpha` in
+0.2 / 0.5 / 1.0) changes nothing at 1.2 M, so the smoothing was never the issue either.
+
+**One configuration error found by the same experiment.**  V-SILENT's 30-symbol stream needs a word
+space, and lane 42 built it by cutting the training stream every 4-7 runes on a synthetic cycle instead of
+using the text's own word lengths.  At 200 k that was invisible; at 1.2 M the model learns the cycle, which
+no plaintext has, and V-SILENT's plant rate fell from 0.93 to 0.88.  Reading the real word boundaries
+restores it to 1.00 — see the checker runs below.
+
+**Final gate runs at `--plants 40`, three configurations over ten random seeds:**
+
+| training | variant | plant pass rates | mean |
+|---|---|---|---|
+| 200 k, synthetic spacing (lane 44) | V-DELETE | 0.90 0.83 0.80 0.78 0.72 | 0.806 |
+| | V-SILENT | 1.00 1.00 0.90 0.92 0.83 | 0.930 |
+| 1.2 M, synthetic spacing | V-DELETE | 0.80 0.95 0.90 | 0.883 |
+| | V-SILENT | 0.93 0.88 0.90 | 0.903 |
+| **1.2 M, real word spacing** | **V-DELETE** | **0.85 0.78** | **0.815** |
+| | **V-SILENT** | **1.00 1.00** | **1.000** |
+
+Pooled over the five 1.2 M runs, V-DELETE is **0.856** and V-SILENT **0.942**, against 0.806 and 0.930 at
+200 k.  The checker printed `FINISH LINE MET` on six of the eight 1.2 M runs; the two that failed did so on
+V-DELETE only, at 0.78 and 0.72 of plants, which is one Wilson interval below the 80 % bar.
+
+**Honest verdict.**  V-SILENT is now solid: 1.00 on every run of the final configuration.  V-DELETE sits at
+0.86 +- 0.06 and passes most runs but not all, and the remaining 12 % per-position error is a property of a
+trigram estimated on a finite corpus, not a defect of the search: the DP is exact given the model, and the
+exact gap marginal proves the DP is not where the information is being lost.  The next lever would be an
+order-3 plaintext model, which costs a nine-fold larger state and a 707 000-context estimate — worth it only
+if V-DELETE ever matters for LP2, and lanes 44-45 say it does not.
+
+## Lane 47 — KEYSKIP decoded exactly, and the filter's conditions are (C, K)-only
+
+Lane 35 read KEYSKIP at 0.902 (400 runes, 19/19 skips) and 0.907 at corpus length with an order-2
+difference chain, and that number is the basis of the project's KEYSKIP null.  Lane 41-42 then showed the
+marginal difference statistic is nearly empty on this corpus, so the question was whether lane 35's figure
+came from the statistic it names or from the constraint structure around it.  This lane answers it with a
+different statistic — the letter trigram — and the answer is that **the filter is a hard constraint on the
+ciphertext and the key alone**, which turns out to be worth more than any language model.
+
+**Why KEYSKIP is easier than it looks.**  From `skipdecode.encipher_keyskip`: advance the key pointer
+while the produced symbol would equal the previous one *and* a coin with `P = supp = 0.83` fires.  Two
+hard conditions follow, and both are checkable from `(C, K)` without any plaintext:
+
+  * every **skipped** key symbol `K[j']` must reproduce the previous cipher symbol:
+    `(p_i + K[j']) mod 29 == C[i-1]`;
+  * if at least one skip fired, the symbol finally used must **not** reproduce it — and that condition is
+    on ciphertext symbols, so it is simply `C[i] != C[i-1]`;
+  * if the coin did **not** fire (probability `1 - supp = 0.17`), a repeat is accepted and the position
+    carries the weight `log 0.17`.
+
+So the plaintext advances by exactly one per printed rune, the state is `(drift, previous skip)`, and the
+objective is the plaintext trigram with no hidden symbols anywhere.
+
+**Recovery.**
+
+| test | result |
+|---|---|
+| 6 plants of 400 runes, 5-15 skips each | **1.000** positional, drift 1.000, all six |
+| lane 35, same length, order-2 difference chain | 0.902 |
+| plant at corpus length, 12 956 runes | **1.000** positional, drift **1.000** |
+| lane 35, corpus length | 0.907 |
+
+Exact, at both lengths, on the project's own encipher.  The 0.907 was a property of the statistic, not of
+the construction: KEYSKIP is not merely readable, it is *solved* once the filter is read as a constraint
+instead of as a prior.
+
+**The corpus test, with the power measured on the same stream.**
+
+| arm | bigram score of the recovered text |
+|---|---|
+| power plant, 12 956 runes, recovery 1.000 | **-2.293** |
+| null, 4 random keys | **-4.452 +- 0.014** |
+| totient_prime | -4.459 (z -0.49) |
+| prime | -4.472 (z -1.42) |
+| index | -4.477 (z -1.76) |
+| squares | -4.470 (z -1.29) |
+| cubes | -4.449 (z **+0.17**) |
+| fib | -4.488 (z -2.54) |
+
+Separation is **2.159 nats per rune**, 154 null standard deviations, and the best ladder sits at +0.17 of
+one.  Six key families, null.  Note the null is *below* V-DELETE's (-4.452 against -4.151): under a wrong
+key the hard filter conditions force the DP into worse paths, so the filter itself is informative to the
+decoder whatever the key — the opposite of a statistic that rewards degenerate alignment.
+
+**Three bugs, all instructive, all in the same direction.**  The first version reported nonsense and each
+failure named its own cause: `NS` was sized to the drift window instead of the skip count (4 minutes and
+no paths); the no-repeat condition was written on the plaintext instead of the ciphertext (`x != C[i-1]`
+instead of `C[i] != C[i-1]`), which killed every plant; and the accepted-doublet branch was missing
+entirely, so any plant containing one of the ~2 % repeats the coin accepts was undecodable.  The third is
+the one that mattered — it was invisible in five of six plants before it was found.
+
+**What this changes.**  The KEYSKIP null in the ledger now rests on an exact decoder rather than on a 0.907
+one, and the instrument question raised by lanes 41-42 is answered in the direction of the project: the
+difference chain was not carrying the result, the filter was.
+
+## Lane 48 — V-TWOLAYER: c11's open question gets an entropy answer, not just a number
+
+`challenges/c11_alt_constructions.py` reports V-TWOLAYER and does not score it, for a stated reason:
+
+    "The shift is NOT given.  Whether this is recoverable at all from 240 runes is itself an open
+     question; it is reported, not scored."
+
+Lane 33 measured two ends of it: 0.186 with the given key only, and **0.772 of runes with the shift
+trajectory handed over**.  This lane tries the middle — key given, pointer *and* shift trajectory
+marginalised — which is the question as posed.
+
+**The decoder.**  `C[i] = (p_i + K[j_i] + s_i) mod 29`, with `s` a Markov chain that stays with
+probability `1 - Q2` and otherwise jumps uniformly to one of the other 28 values.  State `(sk, s)`, and a
+transition is a pair `(skip step k, s_prev -> s)`: the language term couples them through
+`p_{i-1} = (C[i-1] - K[i-1+sk-k] - s_prev) mod 29`, so the inner max is over a 29x29 block per drift
+state.  The filter's conditions are still checkable, because they act on the **pre-shift** stream
+`A[i] = C[i] - s_i`: a skipped key symbol must reproduce `A[i-1]`, and for `k = 0` a repeat is accepted
+with weight `log 0.17`.
+
+| objective | mean positional recovery | shift trajectory |
+|---|---|---|
+| bigram, prior only | 0.231 | 0.223 |
+| bigram + the filter's hard conditions | **0.251** | 0.236 |
+| lane 33, key only, no pointer | 0.186 | — |
+| lane 33, shift given | 0.772 | — |
+
+**Why 0.25 and not more, in nats.**  The shift trajectory is the binding unknown and its entropy is
+computable exactly: per position `H(Q2) + Q2 log 28 = 0.479 + 0.620 = 1.100` nats, so 240 runes carry
+**264 nats** of trajectory uncertainty.  The language models supply
+
+| model | entropy per rune | information over uniform (3.367) | over 240 runes |
+|---|---|---|---|
+| bigram | 2.481 | 0.886 | **213 nats** |
+| trigram | 2.000 | 1.367 | **328 nats** |
+
+The bigram supplies 213 nats against a 264 nat bill, so it **cannot** determine the trajectory and 0.25 is
+what that predicts; the trigram clears the bill by 64 nats, which is why 0.772 becomes reachable.  The
+blocker for the trigram here is not information but state: the third index would make the transition block
+`29^3` per drift state, 1.6 M floats of work per skip step per position, which is minutes per decode
+rather than seconds.
+
+**Verdict.**  V-TWOLAYER at `Q2 = 0.186` is **not** recoverable from 240 runes by an order-1 decoder, and
+the shortfall is arithmetic rather than an artifact of the search: the unknown trajectory costs 1.100 nats
+per rune and the bigram yields 0.886.  That answers c11's question in the direction of "no, at this order",
+and it says exactly what would change the answer.  It also completes the readability denominator the
+project asked for in C17, with one number per construction:
+
+| construction | readability | decoder |
+|---|---|---|
+| KEYSKIP | **1.000** exact, 400 and 12 956 runes | `lane_keyskip_markov.py` (lane 47) |
+| V-SILENT | **1.000** of plants at c11's gate | `c11_submission.py` (lanes 42-46) |
+| V-DELETE | 0.86 of plants, mean LCS 0.88 | `c11_submission.py` (lanes 43-46) |
+| V-TWOLAYER | 0.251 at Q2 = 0.186 | `lane_twolayer_markov.py` (this lane) |
+
+and every one of them is null on LP2's own stream at the lengths and powers recorded in lanes 42, 45 and 47.
+
+## Lane 49 — L6: the lag-2 bound re-derived, and one prose figure corrected
+
+The queue's last "measured, then formalised" item was L6, the sample size at which a lag-2 rate test
+could see the difference between two constructions.  Two numbers had been carried in prose across the
+triage table — 464 701 for 3 sigma and 1 290 836 for 5 sigma — plus "λ = −0.028839".  Carrying a figure
+without its derivation is the exact failure the ledger exists to catch, so this lane pins all three.
+
+**The derivation, from the round-18 filter model.**  With `q = 1/29`, the residual doublet rate is
+`r(s) = q(1−s)/(1−qs)`; inverting it on the observed 86/12955 reproduces the PREREG's numbers to five
+figures:
+
+| quantity | this lane | round18 PREREG |
+|---|---|---|
+| implied suppression `s*` | 0.812884 | 0.8129 |
+| extra key draws per rune `rho` | 0.028839 | 0.028839 |
+| extra draws over 12 956 runes | 373.6 | 373.7 |
+
+The decay is `lambda = (r − q)/(1 − q)`, and `rho = −lambda` — the two agree to **3.5e-18**, so "λ" was
+never an independent parameter, it is minus the skip rate.  Then `e = (1−q)λ²` is the lag-2 excess and
+`n(k) = k² q (1−q)/e²` is the k-sigma sample size.
+
+**One correction.**  With `lambda` exact rather than rounded to 0.0008, the excess is
+**0.0008030090272…**, not 0.000803, and
+
+| | prose figure | exact |
+|---|---|---|
+| n(3 sigma) | 464 701 | **464 690** |
+| n(5 sigma) | 1 290 836 | **1 290 807** |
+
+Right to three significant figures, wrong in the fourth.  The claim it supported is unaffected — the
+book is 12 956 runes, **35.9 copies short** — and at the book's own length the 3-sigma bar is 62.3 counts
+against an expected excess of 10.4, so **0.167 of the bar**.
+
+**The Lean content** (`LP2/SampleBound.lean`, Mathlib-free).  Writing `A = 28839`, `B = 10^6`, the excess
+is `e = 28A²/(29B²)` and the `1/29` and `28/29` cancel against `e²`, so the sample sizes collapse to
+`n(k) = k² B⁴/(28A⁴)` and every statement becomes a comparison of two naturals.
+
+| theorem | content |
+|---|---|
+| `lag2_needs_more_than_the_book` | 464 600 < n(3) |
+| `lag2_between_464600_and_464700` | and n(3) < 464 700 — pins the correction |
+| `lag2_needs_more_for_five_sigma` | 1 290 000 < n(5) |
+| `corpus_is_thirty_five_times_short` | 35 · 12 956 < 464 600 |
+| `excess_below_three_sigma` | `(e N)² < 9 N q (1−q)` at N = 12 956, squared to avoid the root |
+| `excess_below_a_fifth_of_the_bar` | and five times the excess is still below it |
+
+All six are proved with `decide` on natural numbers, and `#print axioms` reports **"does not depend on any
+axioms"** for every one — no `propext`, no `Classical.choice`, no `native_decide`.  That is a stronger
+position than L1, L2, L3 and the corpus facts occupy, and it is available only because the statement is
+arithmetic rather than analytic; it should not be read as the project having proved more than it has.
+
+**What it does and does not say.**  It says where a rate test would see the difference between two
+constructions, and that this book is two orders of magnitude below that point — which is why every
+structural statement in the ledger had to come from an exact constraint (the filter, the bijection) and
+never from a rate.  It says nothing about whether the constructions are distinguishable in principle.
