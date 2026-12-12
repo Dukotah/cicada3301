@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 25 |
-| ПРОВЕРЕНО | 98 |
+| ПРОВЕРЕНО | 99 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 63 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 138 |
-| **всего записей** | **366** |
+| экспериментов всего | 139 |
+| **всего записей** | **368** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -99,6 +99,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-72` | The single monogram outlier in sixty blocks is explained: it is the first 251 runes of image 03.jpg, a solved Vigenere page, and a short periodic key preserves part of the plaintext's monogram skew. | Block 2 reads 84.6 on 28 df where the unsolved body runs 12.8-38.4 and simple-alphabet pages run 105-255. 03.jpg is enciphered with the eight-rune key DIVINITY, so its ciphertext is a mixture of eight shifted English monograms rather than a flattened one; the page's own first block is therefore skewed by construction… | `lane_356_monogram_calibration.py` |
 | `K-COR-73` | Image 03.jpg is a solved page - WELCOME, Vigenere under the eight-rune key DIVINITY with seven interrupters, 394 runes - and the map had never recorded it, so the reconstruction lanes were working fr… | tests/validate.py reproduces it at 4/4 words, and the shift sequence independently equals the DIVINITY cycle for ciphertext positions 0-114 with F runes skipped as interrupters, so the claim does not rest on the repo's derived file. The page is worth having: 394 runes of keyed plaintext with a known key, known interru… | `lane_361_03_shifts.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
+| `K-EX-29` | Five-rune repeating keys are excluded: all 20 511 149 of them were run against all sixty unsolved blocks, with the control page recovered at rank 1, and no page produced a single dictionary word pair. | Best score -3.5757 (block 65) against the control's -3.103 and against a top-250 false-positive floor of about -3.9; mean of the sixty bests -3.865. The phrase certificate returns zero pairs on all sixty pages and a longest dictionary word of five letters, i.e. the level of accident. This closes the five-rune row of t… | `lane_319_five_keys.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-11` | The page masters refute canon_256.bin at all three contested cells: at offsets 45, 50 and 246 the glyph is a bare vertical bar with no foot (so not capital L) and no dot (so not lowercase i), while t… | Read by eye from the masters at 400 dpi, which is the only way this could be settled because the campaign's classifier had already found that capital I and lowercase l are drawn identically (8 px wide, 67-68 px tall). The discriminator that does work is the foot: row 3 prints both '3l' (bare) and '2L' (footed) in one… | `lane_239.json` |
@@ -389,6 +390,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-316-WINDOW-PIECEWISE` | Does a repair-tolerant screen give the window sweep real power, and does that sweep find anything? | negative | `` |
 | `EXP-317-GLYPH-WIDTHS` | Can the rune count be read out of the page masters as a width distribution - a doubled glyph being a blob about twice as wide as its neighbours - and… | negative | `` |
 | `EXP-318-FOUR-KEYS` | Is any page a repeating four-rune key under the repair model - a space enumeration can cover completely, where local search cannot? | negative | `` |
+| `EXP-319-FIVEKEYS` | Does any five-rune repeating key decode any unsolved page of the book? | negative | `` |
 | `EXP-320-SHORT-KEYS` | Are keys of one, two or three runes the answer, under the repair model - the lengths the map had never tried and could try completely? | negative | `` |
 | `EXP-321-FIRST-LINE-KEY` | Is the short first line that opens every unsolved page the key for that page? | negative | `` |
 | `EXP-322-SELFPAD` | Is the pad for an unsolved page a slice of the book's own rune stream - the running-key reading where the key is the text itself, taken from some off… | negative | `` |
