@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 109 |
+| ПРОВЕРЕНО | 110 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 65 |
 | ОПРОВЕРГНУТО | 41 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 152 |
-| **всего записей** | **394** |
+| экспериментов всего | 153 |
+| **всего записей** | **396** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -99,6 +99,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-76` | An interrupter is the plaintext F written as a bare rune: it consumes no key step, it emits nothing, and the reader restores the letter. Verified by reading, not by inference, at nine positions on th… | 03.jpg with DIVINITY: five of seven slots read exactly - 'THE END O[F] ALL', 'BUT [F]OR THOSE', 'WHO [F]IND THEIR WAY', 'WILL [F]IND AN END', 'SEL[F]' - and the other two fall inside one garbled stretch where the beam's choice, not the rule, is at fault. 14.jpg with FIRFUMFERENFE: both slots exact, 'O[F] THE CIRCUM[F]… | `lane_367_interrupter_context.py` |
 | `K-COR-77` | The body does not write the plaintext F as a bare rune: its F rate is the flat 1/29 itself (0.0355 against 0.0345, z = +0.64) and excludes the prologue's rule by fourteen standard deviations. | 463 F runes in 13 041 body runes. With the bare-F rule at the book's own plaintext F rate (0.032, from 03.jpg 0.0318, 06.jpg 0.0323) the rate would be about 0.067, so the rule is absent rather than merely rare. No block stands out: highest block 59 at +2.5, lowest block 23 at -2.35 across 56 blocks. This is the third… | `lane_368_f_rate.py` |
 | `K-COR-78` | The adjacent-repeat suppression belongs to the body's cipher and not to the book: the solved pages carry doublets at 0.786 of the flat expectation and the body at 0.196, a fourfold difference measure… | Body 88 of 13 040 pairs; solved pages pooled 51 of 1881 (0.786), with the six pages at 0.79, 1.03, 1.30, 0.55, 0.82 and 0.69. Since the solved pages are transcribed by the same process and their plaintext is known to be English - whose own rate is this - the merged-doubled-glyph explanation is excluded: a transcriptio… | `lane_370_bookwide_doublets.py` |
+| `K-COR-80` | The keystream does not restart at word or line boundaries: every word-position pool is flat, and the line-initial excess that does exist is a layout artefact an order of magnitude too small to be a r… | Word columns give chi 17.5, 15.2, 14.5, 9.7, 32.4, 24.3 on 28 df (the shuffled control at column 0 is 17.2, the clear page's column 0 is 44.8 on 14 runes). Line columns give 79.0 at column 0, but a restart would put the plaintext's monogram there, i.e. chi about 500 at n = 585, and the excess sits in the mid-word brea… | `lane_381_restart_columns.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EX-29` | Five-rune repeating keys are excluded: all 20 511 149 of them were run against all sixty unsolved blocks, with the control page recovered at rank 1, and no page produced a single dictionary word pair. | Best score -3.5757 (block 65) against the control's -3.103 and against a top-250 false-positive floor of about -3.9; mean of the sixty bests -3.865. The phrase certificate returns zero pairs on all sixty pages and a longest dictionary word of five letters, i.e. the level of accident. This closes the five-rune row of t… | `lane_319_five_keys.py` |
 | `K-EX-30` | The 256-byte payload is not the body's keystream, rigidly or driftingly: over every phase, every block and four conventions no block beats a random pad, and the repair decoder scores it below chance. | Best phase z = 3.25 against a measured 200-pad null, which is the multiplicity level for 60 blocks x 4 conventions; zero blocks beat the null maximum. Repair decode: payload -4.0909, random pad -4.2501, reference English about -3.0. This closes K-OPEN-15 in the drifting direction, where K-EX-28's lag-256 coincidence t… | `lane_378_payload_pad.py` |
@@ -444,6 +445,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-378-PAYLOADPAD` | Is the 256-byte payload the body's keystream, under the drifting mechanism that the rigid test has no power over? | negative | `` |
 | `EXP-379-DIFFHIST` | What does a suppressed adjacent repeat become, given that it is not an insertion, not a fixed increment and not a word-level rule (K-COR-20)? | pass | `` |
 | `EXP-380-SHARDS` | Is the screen bound by cores or by memory bandwidth? If cores, more shards buy wall-clock. | negative | `` |
+| `EXP-381-RESTART` | Does the keystream restart at a word or a line boundary? EXP-217 asked this of pages only. | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

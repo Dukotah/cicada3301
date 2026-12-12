@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **242** — bounded 65, established 109, open 23, superseded 41, unverified 4
+claims: **243** — bounded 65, established 110, open 23, superseded 41, unverified 4
 
-experiments: **152**
+experiments: **153**
 
 ## Frontier
 
@@ -581,6 +581,9 @@ Drifted:
 * **K-COR-77** [established]: The body does not write the plaintext F as a bare rune: its F rate is the flat 1/29 itself (0.0355 against 0.0345, z = +0.64) and excludes the prologue's rule by fourteen standard deviations.
   * 463 F runes in 13 041 body runes. With the bare-F rule at the book's own plaintext F rate (0.032, from 03.jpg 0.0318, 06.jpg 0.0323) the rate would be about 0.067, so the rule is absent rather than merely rare. No block stands out: highest block 59 at +2.5, lowest block 23 at -2.35 across 56 blocks. This is the third independent sign that the body's construction differs from the prologue's - the short-period key is absent (K-INST-23), the F-interrupter is absent, and the anti-repeat suppression is not a property of an interrupter rule (K-COR-74) - and it matters for the ladder, whose decoder …
   * evidence: `analysis/lane_368_f_rate.py`*
+* **K-COR-80** [established]: The keystream does not restart at word or line boundaries: every word-position pool is flat, and the line-initial excess that does exist is a layout artefact an order of magnitude too small to be a restart.
+  * Word columns give chi 17.5, 15.2, 14.5, 9.7, 32.4, 24.3 on 28 df (the shuffled control at column 0 is 17.2, the clear page's column 0 is 44.8 on 14 runes). Line columns give 79.0 at column 0, but a restart would put the plaintext's monogram there, i.e. chi about 500 at n = 585, and the excess sits in the mid-word breaks (64.1 on 452) rather than at separators or page markers. Together with EXP-217's page result, the keystream is continuous across every textual boundary the transcription marks, which is what the periodic-key screens assume when they tile a key across a block and try only two p…
+  * evidence: `analysis/lane_381_restart_columns.py`*, `analysis/lane_383_line_classes.py`*
 * **K-STR-01** [bounded]: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
   * evidence: `analysis/audit_pass2.json`*
@@ -1656,6 +1659,10 @@ Drifted:
   * method: Run the same six-rune search on fourteen shards instead of seven and compare the total throughput and the per-process rate on the same pages (analysis/lane_340_six_keys.py, logs lane_340_shard*.log).
   * result: Memory bandwidth, not cores. Seven shards run at 277-300 thousand keys per second each, about 1.9 million in total; fourteen shards run at 100-170 thousand each, about 1.8 million in total, so doubling the process count buys nothing and halves each process's rate. The screen allocates a 52 MB key tile per batch, which is what the ceiling is. The campaign therefore stays at seven shards, one per core with the GPU queue alongside.
   * artifacts: `analysis/lane_379_diff_histogram.py`
+* **EXP-381-RESTART** [negative] Does the keystream restart at a word or a line boundary? EXP-217 asked this of pages only.
+  * method: A restart at a unit boundary is visible without a key: the rune at position j of every unit becomes p_j + k_j, so the pool of all positions j across thousands of units carries the plaintext's monogram shifted by a constant, which is strongly non-uniform, while a continuous keystream leaves every pool flat. So pool the body's runes by position within the word and within the line and test each pool against the body's own frequency, with a known-cleartext page as the control that must come out non-flat (analysis/lane_381_restart_columns.py, lane_382_line_start.py, lane_383_line_classes.py).
+  * result: No restart at either unit. Word positions 0-5 give chi 17.5, 15.2, 14.5, 9.7, 32.4, 24.3 on 28 df - flat, and identical to a shuffled control at position 0 (17.2 against 17.5). The clear page's word-initial pool comes out at 44.8 on 14 runes, so the instrument does see a plaintext monogram when there is one. Line-initial pools do stand out at 79.0 (n = 585, relocated-break null 27.5 +- 6.9, max 51.1), but the effect is far too small for a restart - a shifted English monogram at that sample size gives chi about 500, not 79 - and it is concentrated where a line break falls inside a word (chi 64…
+  * artifacts: `analysis/lane_381_restart_columns.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
