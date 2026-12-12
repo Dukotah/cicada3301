@@ -732,6 +732,12 @@ def main():
                     report[sec] = prev[sec]
         except Exception as e:
             print("could not merge the previous artifact (%s); writing this stage alone" % e)
+    if report["rows"]:
+        # the stages run at different trial counts; the baseline count is the one the table quotes
+        report["trials_baseline"] = report["rows"]["keyskip1|L120"]["trials"]
+        report["trials"] = report["trials_baseline"]
+    if report["fix"]:
+        report["trials_fix"] = max(v["trials"] for v in report["fix"].values())
     json.dump(report, open(path, "w", encoding="utf-8"), indent=1)
     print("\nwrote %s  (%.1f s)" % (path, report["seconds"]))
     return 0

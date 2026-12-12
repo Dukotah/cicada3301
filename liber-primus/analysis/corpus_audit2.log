@@ -1,0 +1,125 @@
+Q1 leave-one-page-out: 3787 cells, accuracy 0.98600 (53 wrong)
+   margin (2nd-best minus best Hamming): median 83.0, p05 23.0, min 4
+   weakest runes: ᛁ 101/154, ᚠ 141/141, ᚢ 115/115, ᚣ 129/129, ᚦ 124/124, ᚩ 143/143
+   confusions: ᛁ->ᚾ x53
+Q1b closest template pairs: ᚩ/ᚪ 31, ᚹ/ᛚ 37, ᚪ/ᚫ 44, ᚫ/ᛚ 46, ᚫ/ᚹ 51, ᛖ/ᛗ 60
+
+Q2 audit of the nine pages (one artefact cell removed per over-count line):
+   p26  cells 265 vs canon 265 | mismatches 24 ᛁ>ᚾ@0(5) ᛁ>ᚾ@1(5) ᛁ>ᚾ@2(5) ᛁ>ᚾ@3(5) ᛋ>ᚹ@4(35) ᚹ>ᚩ@5(21)
+   p27  cells 240 vs canon 234 | mismatches 56 ᛗ>ᚣ@0(43) ᛈ>ᛞ@1(21) ᚣ>ᛈ@2(211) ᛚ>ᚣ@3(83) ᛋ>ᛚ@4(33) ᚩ>ᛋ@5(136)
+   p32  cells 122 vs canon 121 | mismatches 7 ᚠ>ᛄ@0(111) ᛄ>ᛏ@1(86) ᛏ>ᚪ@2(29) ᚪ>ᚷ@3(218) ᚷ>ᛒ@4(72) ᛒ>ᛇ@5(84)
+   p33  cells 235 vs canon 214 | mismatches 118 ᛞ>ᚳ@0(29) ᛇ>ᛡ@1(70) ᛉ>ᛇ@2(92) ᚳ>ᛉ@3(137) ᚠ>ᚳ@4(228) ᛁ>ᚠ@5(89)
+   p36  cells 239 vs canon 238 | mismatches 6 ᛁ>ᚾ@0(5) ᛁ>ᚾ@1(5) ᛁ>ᚾ@2(5) ᛁ>ᚾ@3(5) ᛁ>ᚾ@4(5) ᛁ>ᚾ@5(5)
+   p37  cells 231 vs canon 228 | mismatches 2 ᛁ>ᚾ@0(5) ᛁ>ᚾ@1(5)
+   p38  cells 229 vs canon 228 | mismatches 3 ᛁ>ᚾ@0(5) ᛁ>ᚾ@1(5) ᛁ>ᚾ@2(5)
+   p39  cells 249 vs canon 240 | mismatches 60 ᛗ>ᛋ@0(198) ᛋ>ᚹ@1(35) ᚹ>ᛟ@2(236) ᛟ>ᚻ@3(217) ᚻ>ᛁ@4(25) ᛡ>ᛋ@5(23)
+   p40  cells 235 vs canon 231 | mismatches 20 ᚠ>ᚱ@0(5) ᚾ>ᛞ@1(17) ᛗ>ᛏ@2(6) ᚣ>ᚾ@3(9) ᚷ>ᛗ@4(54) ᛞ>ᚣ@5(83)
+   total: 1997 cells compared, 296 mismatched (0.1482)
+LOOCV with width feature: 3787 cells, accuracy 1.00000 (0 wrong)
+   margin median 93.0, p05 25.0, min 11.0
+   confusions: none
+   isa width 3, naud width 13 (canvas px)
+
+audit of the nine over-counted pages, width feature on:
+   p26  clean
+   p27  53 mismatches: ᚣ?ᛗ ᛞ?ᛈ ᛈ?ᚣ ᚣ?ᛚ ᛚ?ᛋ ᛋ?ᚩ ᚩ?ᚪ ᚪ?ᚫ
+   p32  clean
+   p33  102 mismatches: ᚳ?ᛞ ᛡ?ᛇ ᛇ?ᛉ ᛉ?ᚳ ᚳ?ᚠ ᚠ?ᛁ ᛁ?ᚪ ᚪ?ᚹ
+   p36  clean
+   p37  clean
+   p38  clean
+   p39  35 mismatches: ᛋ?ᛡ ᚱ?ᚳ ᛡ?ᛋ ᚳ?ᛈ ᛋ?ᛞ ᛁ?ᛋ ᛈ?ᛡ ᛞ?ᚪ
+   p40  19 mismatches: ᚱ?ᚠ ᛞ?ᚾ ᛏ?ᛗ ᚾ?ᚣ ᛗ?ᚷ ᚣ?ᛞ ᚷ?ᚫ ᛞ?ᚻ
+   total 1997 cells, 209 mismatched (0.1047)
+page status     cells agree note
+0    differs    239   238   skipped L1(26/23) | L0:ᚱ?ᛋ(m17,w14)
+1    exact      266   266   
+2    exact      201   201   
+3    differs    199   197   skipped L7(20/18) | L0:ᚣ?ᛚ(m21,w27) L6:ᚣ?ᛈ(m43,w28)
+4    exact      261   261   
+5    exact      263   263   
+6    differs    90    69    skipped L3(19/3),L4(21/18),L5(21/19) | L8:ᚢ?ᛈ(m83,w20) L8:ᚻ?
+7    line-skipped 194   194   skipped L9(16/14)
+8    line-skipped 238   238   skipped L0(19/17)
+9    exact      268   268   
+10   exact      263   263   
+11   exact      273   273   
+12   exact      261   261   
+13   exact      272   272   
+14   exact      137   137   
+15   differs    150   149   skipped L0(11/9) | L1:ᚣ?ᛚ(m41,w28)
+16   exact      267   267   
+17   line-skipped 250   250   skipped L10(22/23)
+18   exact      260   260   
+19   exact      271   271   
+20   exact      269   269   
+21   exact      273   273   
+22   exact      131   131   
+23   differs    179   178   skipped L1(19/17),L2(19/17) | L0:ᚣ?ᚢ(m45,w28)
+24   exact      270   270   
+25   exact      273   273   
+26   line-skipped 241   241   skipped L4(23/24)
+27   line-skipped 157   157   skipped L0(22/20),L1(20/17),L2(20/18)
+28   exact      269   269   
+29   exact      277   277   
+30   exact      263   263   
+31   exact      269   269   
+32   exact      121   121   
+33   line-skipped 107   107   skipped L0(20/18),L1(21/16),L2(20/18)
+34   exact      261   261   
+35   exact      271   271   
+36   exact      238   238   
+37   exact      228   228   
+38   exact      228   228   
+39   line-skipped 203   203   skipped L6(22/19),L8(21/18)
+40   line-skipped 212   212   skipped L0(21/19)
+41   exact      273   273   
+42   exact      272   272   
+43   exact      274   274   
+44   exact      273   273   
+45   exact      270   270   
+46   exact      270   270   
+47   exact      274   274   
+48   exact      271   271   
+49   line-skipped 0     0     skipped L0(15/23),L1(14/22),L2(13/21)
+50   exact      92    92    
+51   exact      263   263   
+52   exact      179   179   
+53   differs    211   210   skipped L1(23/21) | L0:ᚳ?ᚪ(m55,w33)
+54   line-skipped 52    52    skipped L0(23/24)
+55   differs    66    65    skipped L1(22/19) | L0:ᚣ?ᚫ(m21,w27)
+56   differs    55    54    skipped L2(20/17),L4(26/23) | L0:ᚣ?ᛈ(m23,w27)
+
+SUMMARY: {'differs': 8, 'exact': 39, 'line-skipped': 10}
+cells compared 12458, agree 12429 (0.99767)
+disagreements: 29 cells
+   page 0   line 0  read ᚱ, transcribed ᛋ | margin 17 | width 14 px
+   page 3   line 0  read ᚣ, transcribed ᛚ | margin 21 | width 27 px
+   page 3   line 6  read ᚣ, transcribed ᛈ | margin 43 | width 28 px
+   page 6   line 8  read ᚢ, transcribed ᛈ | margin 83 | width 20 px
+   page 6   line 8  read ᚻ, transcribed ᛗ | margin 335 | width 17 px
+   page 6   line 8  read ᛈ, transcribed ᛞ | margin 229 | width 20 px
+   page 6   line 8  read ᚹ, transcribed ᛋ | margin 31 | width 13 px
+   page 6   line 8  read ᛄ, transcribed ᚠ | margin 132 | width 17 px
+   page 6   line 8  read ᛚ, transcribed ᛗ | margin 37 | width 13 px
+   page 6   line 8  read ᚷ, transcribed ᛟ | margin 202 | width 17 px
+   page 6   line 8  read ᛒ, transcribed ᚹ | margin 64 | width 14 px
+   page 6   line 8  read ᛗ, transcribed ᛞ | margin 54 | width 20 px
+   page 6   line 8  read ᚢ, transcribed ᛚ | margin 83 | width 20 px
+   page 6   line 8  read ᛄ, transcribed ᛏ | margin 56 | width 18 px
+   page 6   line 8  read ᛗ, transcribed ᚷ | margin 54 | width 20 px
+   page 6   line 8  read ᛇ, transcribed ᚱ | margin 98 | width 16 px
+   page 6   line 8  read ᚾ, transcribed ᚩ | margin 29 | width 13 px
+   page 6   line 8  read ᛇ, transcribed ᚢ | margin 98 | width 16 px
+   page 6   line 8  read ᚫ, transcribed ᛋ | margin 38 | width 13 px
+   page 6   line 8  read ᛚ, transcribed ᚻ | margin 37 | width 13 px
+   page 6   line 8  read ᛚ, transcribed ᚣ | margin 33 | width 13 px
+   page 6   line 8  read ᚷ, transcribed ᛇ | margin 223 | width 17 px
+   page 6   line 8  read ᚪ, transcribed ᛡ | margin 29 | width 14 px
+   page 6   line 8  read ᛋ, transcribed ᛚ | margin 138 | width 14 px
+   page 15  line 1  read ᚣ, transcribed ᛚ | margin 41 | width 28 px
+   page 23  line 0  read ᚣ, transcribed ᚢ | margin 45 | width 28 px
+   page 53  line 0  read ᚳ, transcribed ᚪ | margin 55 | width 33 px
+   page 55  line 0  read ᚣ, transcribed ᚫ | margin 21 | width 27 px
+   page 56  line 0  read ᚣ, transcribed ᛈ | margin 23 | width 27 px
+EXIT 0

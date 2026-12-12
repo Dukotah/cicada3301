@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_288_key_recovery.py", line 173, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_288_key_recovery.py", line 120, in main
+    "control": control(LOG, UNI), "pages": {}}
+               ~~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_288_key_recovery.py", line 110, in control
+    "estimate_L_of_true_key": next(r["L"] for r in found
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^
+                                   if r["key"] == key_true)}
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

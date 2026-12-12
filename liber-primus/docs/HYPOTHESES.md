@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 84 |
+| ПРОВЕРЕНО | 85 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 60 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 114 |
-| **всего записей** | **322** |
+| экспериментов всего | 115 |
+| **всего записей** | **324** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -90,6 +90,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-58` | On a page that carries repairs the column estimator collapses - it recovers 0 to 2 of 13 key slots - because each repair shifts the phase of every later position by one slot; the estimator and the re… | Measured on the two simulations whose keys are known: 2 of 13 on the 93-rune page, 0 of 13 on the 1 096-rune page (EXP-310-EM-INIT), and the composition over all 58 unsolved pages yields no page with an adjacent pair of dictionary words while the controls reach only 0.069 and 0.086 overlap (EXP-311-COLUMN-REPAIR). Thi… | `lane_310_em_init.py` |
 | `K-COR-59` | Six local routes have now been spent on the repair-plus-periodic-key model, including a correct log-sum-exp EM, and none recovers a ciphertext that model generated. | Free repair branch by coordinate ascent 0.065 at 40 restarts (EXP-305-POWER); prior-charged ascent 0.046-0.086 (EXP-306-PRIOR); staged from the ordinary search 0.059 (EXP-307-STAGED); clean prefix then EM 0.323 short and 0.046 long (EXP-308-PREFIX-EM); EM from random starts 0.066-0.151 (EXP-309-EM); EM from the column… | `lane_309_em.json` |
 | `K-COR-63` | A vertical projection profile cannot count runes in the page masters: the glyphs touch, so a page with 266 transcribed runes yields 2 to 173 blobs, and the double-width share it reports is that artef… | Eight unsolved pages, measured against each page's own median glyph width: 2, 3 and 3 blobs on three pages (median 490 to 837 pixels per blob), 123 to 173 elsewhere, and a wide-blob share of 12.4 % overall against the 3.4 % a clean ciphertext would give (EXP-317-GLYPH-WIDTHS). This closes the cheapest route to the cou… | `lane_317_glyph_widths.py` |
+| `K-COR-68` | The anti-repeat apparatus is blind to word boundaries: it suppresses a repeated rune at the same rate inside a word (0.2372 of expectation) and across a junction between two words (0.2384), and it su… | EXP-324-ANATOMY. Runic writing does not write doubled letters, so a corpus derived from runic spelling would lose repeats inside words only. The corpus does not behave that way: 107 equal pairs of 13 084 inside words against 451.13 expected (z -16.49) and 6 of 731 junctions against 25.17 (z -3.89), the same ratio to t… | `lane_324_repeat_anatomy.py` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
@@ -372,6 +373,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-320-SHORT-KEYS` | Are keys of one, two or three runes the answer, under the repair model - the lengths the map had never tried and could try completely? | negative | `` |
 | `EXP-321-FIRST-LINE-KEY` | Is the short first line that opens every unsolved page the key for that page? | negative | `` |
 | `EXP-323-IMAGE-PAD` | Is the pad the bytes of the page images themselves - the one source in the artifacts whose monogram is flat by construction? | negative | `` |
+| `EXP-324-ANATOMY` | Is the lag-1 repeat deficit produced by a mechanism that sees only the rune stream, or by one that knows where words end - a spelling rule of the kin… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

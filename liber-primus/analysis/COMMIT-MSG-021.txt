@@ -1,0 +1,20 @@
+analysis/lane_285_vigenere_check.py: the book's Vigenere convention checked against its own page.
+analysis/lane_286_vigenere_decode.py: escape-aware decode of 14.jpg and 15.jpg; the koan at -2.739.
+analysis/lane_287_keyword_sweep.py: 46 book keywords against LP2, escape-aware, negative.
+analysis/lane_288_key_recovery.py: the standard column attack fails on a page with a known key.
+analysis/lane_289_key_search.py: coordinate ascent over keys fails to separate signal from noise.
+analysis/lane_290_search_depth.py: random restarts recover 12 of 13 key slots on the control page.
+analysis/lane_291_page_search.py: the calibrated search over every page that resists, resumable.
+analysis/rec_285_290.py: records EXP-285..290 and K-COR-46..48, closes K-OPEN-16.
+
+The two pages of the first fifteen that resisted every affine map are the book's own
+Vigenere pages, and the cipher that was verified on them cannot be attacked with a
+rigid key: the book escapes the plaintext F, and one escape shifts the key phase for
+the rest of the page. Measured on the page whose key is known, the textbook column
+attack returns the wrong key length, coordinate ascent stalls at noise level, and only
+random restarts recover the key (12 of 13 slots, -2.9523 against -2.7528 for the true
+key, shuffled control -3.66). That fixes the operating point for every later attack:
+a candidate decryption scores above -3.10, noise below -3.40.
+
+Consequence for the record: the rigid-key negatives already on the map bound rigid-key
+ciphers only, and are annotated as such through K-COR-48.

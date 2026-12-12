@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_313_clock_two_draws.py", line 100, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_313_clock_two_draws.py", line 80, in main
+    sc, path = dp_two_draws(c, ks, LOG)
+               ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_302_two_draws.py", line 81, in dp_two_draws
+    sc, path = max(states.values(), key=lambda v: v[0])
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty

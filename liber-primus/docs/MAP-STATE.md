@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **208** — bounded 60, established 84, open 22, superseded 38, unverified 4
+claims: **209** — bounded 60, established 85, open 22, superseded 38, unverified 4
 
-experiments: **114**
+experiments: **115**
 
 ## Frontier
 
@@ -865,6 +865,9 @@ Drifted:
 * **K-COR-67** [bounded]: The image files are not the pad, over the first 150 000 byte offsets of two images against three pages, with a control that recovers its own slice at rank 11 of 150 000.
   * EXP-323-IMAGE-PAD. The hypothesis was the last untried uniform source: the ciphertext monogram is flat to 0.06 % (K-STAT-15) and K-EX-12 excludes any keystream whose monogram is human-language, while compressed image bytes are flat almost by construction. Nothing reads: best -3.9141, no adjacent dictionary words, against a control at overlap 1.000. Bounded in two directions: only two images (the page's own and the book's first) were used, and only 150 000 offsets of each; a pad taken from a different image, from a later offset, or from the PDF's own streams is not excluded.
   * evidence: `analysis/lane_323_image_pad.py`*, `analysis/lane_323_image_pad.json`*
+* **K-COR-68** [established]: The anti-repeat apparatus is blind to word boundaries: it suppresses a repeated rune at the same rate inside a word (0.2372 of expectation) and across a junction between two words (0.2384), and it suppresses every rune in proportion to its own frequency. It is therefore a redraw on the symbol stream, not a spelling rule, which retires the last orthographic reading of the deficit.
+  * EXP-324-ANATOMY. Runic writing does not write doubled letters, so a corpus derived from runic spelling would lose repeats inside words only. The corpus does not behave that way: 107 equal pairs of 13 084 inside words against 451.13 expected (z -16.49) and 6 of 731 junctions against 25.17 (z -3.89), the same ratio to three decimals. The per-rune breakdown is flat as well - all frequent runes sit between -4.0 and -3.5 sigma of their own expectation, none of them singled out - so the redraw is uniform in the rune, which is exactly the assumption the repair model of K-COR-53 and K-COR-54 encodes.…
+  * evidence: `analysis/lane_324_repeat_anatomy.py`*, `analysis/lane_324_repeat_anatomy.json`*
 * **K-OPEN-16** [superseded]: Pages 13 and 14 are the only pages of the first fifteen that resist every affine map of the rune alphabet, and both carry long internal repeats (9 runes at gap 104, 10 runes at gap 65).
   * They are the natural next test of the author's mechanism because they sit inside the section whose neighbours are all readable - atbash for page 1, atbash plus shift 3 for 5-8, cleartext for 4 and 9-12 and 15 - so their cipher is a more specific choice by the author, not the absence of one. The repeat at page 14 starts at rune 2 and covers the page opening, which is what a periodic key produces when the plaintext resumes; a single repeat cannot fix a period, but a second page of the same kind could. Reopen with a period search over 13 and 14 jointly, with the totient stream at page-derived st…
   * evidence: `analysis/lane_282_page_census.py`*, `analysis/lane_283_repeats.py`*, `analysis/lane_286_vigenere_decode.py`*
@@ -1375,6 +1378,10 @@ Drifted:
   * method: Bytes of a page image reduced mod 29 as the pad, every offset in the first hundred and fifty thousand, screened by the piecewise window screen and the best 250 decoded by the repair-aware dynamic program; three unsolved pages, each against its own image and against the book's first image; judged by adjacency (analysis/lane_323_image_pad.py).
   * result: Nothing. Six combinations, 150 000 offsets each, and the best score is -3.9141 with no adjacent pair of dictionary words anywhere. The control is strong: a page enciphered from a known slice of one of those files comes back with overlap 1.000, and the screen ranks its offset 11th of 150 000, well inside the 250 kept. So this is a real negative for the offsets scanned on the files named - and only that, since sixty pages times a megabyte of offsets was not scanned.
   * artifacts: `analysis/lane_323_image_pad.py`
+* **EXP-324-ANATOMY** [pass] Is the lag-1 repeat deficit produced by a mechanism that sees only the rune stream, or by one that knows where words end - a spelling rule of the kind runic writing uses for its geminates?
+  * method: The corpus was re-parsed keeping word boundaries, and the lag-1 adjacencies were split into those inside a word and those at a junction between two words. For each class the number of equal adjacent runes was compared with the monogram-conditional expectation sum f_j (f_j - 1) / n of the same class, and the deficit was broken down per rune (analysis/lane_324_repeat_anatomy.py).
+  * result: The two classes lose repeats at the same rate. Inside words 107 equal pairs of 13 084 where the page's own monograms give 451.13, ratio 0.2372, z -16.49; across the 731 word junctions 6 of 25.17, ratio 0.2384, z -3.89. The ratio is the same to the third decimal on a sample four times smaller. The loss is also spread over all runes in proportion to their frequency - every frequent rune sits between -4.0 and -3.5 sigma, no rune carries the deficit alone - so the probability of a redraw does not depend on which rune repeated.
+  * artifacts: `analysis/lane_324_repeat_anatomy.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -1,0 +1,15 @@
+corrected payload differs from canon at offsets [45, 50, 246] (3 bytes)
+pages 55
+code-pages   best -6.732 via sign -1 atbash 1 page 15
+canon        best -6.744 via sign -1 atbash 1 page 15
+
+== the corrected payload against the period-256 corpus reading (beam 64) ==
+  code-pages   best -7.242 via sign -1 atbash 0  (2048 runes, beam 64)
+  canon        best -7.232 via sign -1 atbash 0  (2048 runes, beam 64)
+
+== verdict inputs ==
+best corrected -6.732, best canonical -6.744, difference +0.012
+confirm bar -5.50, noise maximum -6.82
+-> neither reads: both below the confirm bar, as before
+
+wrote analysis/lane_236.json

@@ -1,0 +1,11 @@
+analysis/lane_291_page_search.py: the calibrated search over all sixty pages, resumable.
+analysis/lane_292_deep_check.py: a real budget on the three pages that cleared the line.
+analysis/rec_291_292.py: records EXP-291..292, K-COR-49..50.
+
+Of the sixty pages that resist every affine map, exactly three clear the search's line:
+master 13 and 14, which are the book's own Vigenere pages and which the search decodes
+to the koan without being given their key (-2.9491 and -2.697), and page 71, which
+scores -2.936 and reads nothing at all. So the corpus is not per-page Vigenere under
+the book's convention, and - the part that changes how every later search must be read
+- the bigram score ranks candidates but does not certify them: the best false positive
+outscores a true decode.

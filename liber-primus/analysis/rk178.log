@@ -1,0 +1,18 @@
+segments: 57, runes 13136
+keytexts: 8 (mabinogion.t:423237, self_relianc:41393, solved_plain:8985, runepoem_oe.:2311, runepoem_tra:2517, words_expand:4078, thematic.txt:332, welsh_mabino:11382)
+
+29640 cells swept (~29640 decodes)
+top cells:
+   -6.4231  segment 49  runepoem_translit.txt  offset 54
+   -6.4816  segment 56  self_reliance.txt      offset 57
+   -6.4922  segment 49  runepoem_oe.txt        offset 51
+   -6.6213  segment 54  thematic.txt           offset 29
+   -6.6355  segment 55  mabinogion.txt         offset 47
+   -6.6651  segment 49  runepoem_translit.txt  offset 39
+   -6.6652  segment 14  words_expanded.txt     offset 40
+   -6.6704  segment 54  runepoem_translit.txt  offset 3
+
+control: planted 438-rune plaintext under mabinogion@7 -> top cell -4.3430 (mabinogion.txt offset 7) [expected: that cell]
+null (100 shuffled keytexts, max over a sampled battery): mean -6.8886 sd 0.1405 max -6.4153
+best real cell -6.4231 vs null max -6.4153 -> z +3.31
+EXIT 0

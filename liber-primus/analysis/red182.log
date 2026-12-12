@@ -1,0 +1,49 @@
+band records: 364 over 35 colour pages
+lines: 15 red (>50% of ink), 40 mixed (5-50%), 309 black (<=5%)
+
+fraction distribution (percentiles): [0.0, 0.0, 0.0, 0.0, 0.193, 0.358, 0.998]
+
+per page red-line pattern (R = red, m = mixed, . = black), in reading order:
+  page 0   Rmm.........    (12 lines, 1 red)
+  page 1   ............    (12 lines, 0 red)
+  page 2   ..........      (10 lines, 0 red)
+  page 3   Rmm...mmm..     (11 lines, 1 red)
+  page 4   ............    (12 lines, 0 red)
+  page 5   ............    (12 lines, 0 red)
+  page 6   ...mRmm...      (10 lines, 1 red)
+  page 7   .........R      (10 lines, 1 red)
+  page 8   Rmm.........    (12 lines, 1 red)
+  page 9   ............    (12 lines, 0 red)
+  page 10  ............    (12 lines, 0 red)
+  page 11  ............    (12 lines, 0 red)
+  page 12  ............    (12 lines, 0 red)
+  page 13  ............    (12 lines, 0 red)
+  page 14  ......m         (7 lines, 0 red)
+  page 15  RRmm....        (8 lines, 2 red)
+  page 22  ......          (6 lines, 0 red)
+  page 23  Rmm.......      (10 lines, 1 red)
+  page 26  ............    (12 lines, 0 red)
+  page 27  Rmm........     (11 lines, 1 red)
+  page 32  .....m.         (7 lines, 0 red)
+  page 33  Rmm..mmm.....   (13 lines, 1 red)
+  page 34  ..............  (14 lines, 0 red)
+  page 35  ..............  (14 lines, 0 red)
+  page 36  .............   (13 lines, 0 red)
+  page 37  .............   (13 lines, 0 red)
+  page 38  .............   (13 lines, 0 red)
+  page 39  .......mmmm...  (14 lines, 0 red)
+  page 40  Rmm........     (11 lines, 1 red)
+  page 49  ...             (3 lines, 0 red)
+  page 52  ......RRR       (9 lines, 3 red)
+  page 53  Rmm........     (11 lines, 1 red)
+  page 54  ...m            (4 lines, 0 red)
+  page 55  mmm..           (5 lines, 0 red)
+  page 56  mmm..           (5 lines, 0 red)
+
+bit string (364 lines), first 160: 1000000000000000000000000000000000100000000000000000000000000000000000000100000000000000110000000000000000000000000000000000000000000000000000000000000000000000
+runs: 11, 330, 11, 380, 11, 140, 21, 780, 21, 120, 11, 210, 11, 170, 11, 930, 11, 190, 41, 240
+5-bit groups -> QAAAAABAAAAAAACAADAAAAAAAAAAAAAAADAAEAAABAAAEAAAAAAAAAAAAAAAAAAIAAAPAAAA
+6-bit groups -> ?AAAACAAAAAAQADAAAAAAAAAAAAA?AIAAA?AA?AAAAAAAAAAAAAACAAA?AAA
+7-bit groups -> ?AAABAAAAAIAGAAAAAAAAAAA?A?AA?ACAAAAAAAAAAAAA?AA?AAA
+
+mixed lines (5-50%) are where the measurement is ambiguous: p0/b1 0.25, p0/b2 0.11, p3/b1 0.12, p3/b2 0.10, p3/b6 0.35, p3/b7 0.13, p3/b8 0.19, p6/b3 0.19, p6/b5 0.20, p6/b6 0.11

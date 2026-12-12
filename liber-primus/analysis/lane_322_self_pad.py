@@ -36,7 +36,7 @@ CLEARTEXT = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 73}
 W = 25
 SHIFTS = (0, 1, 2, 3)
 Q = 0.775
-KEEP = 300
+KEEP = 60
 
 
 def screen_slices(c, pad, LOG):

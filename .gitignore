@@ -421,3 +421,13 @@ liber-primus/analysis/round27/P2-harness/s2check/
 !liber-primus/analysis/round28/L4/run/STATUS.json
 !liber-primus/analysis/round28/L4/run/ORPHANED-PREMATURE-RUN.txt
 !liber-primus/analysis/round28/L3/progress28.json
+
+# live lane runtime state (checkpoints, logs) -- written between chunks, so `git add -A` races a half-written
+# JSON.  The files stay on disk; resume reads them from disk, not from git.  Committing a run's *verdict* is
+# what matters, and that goes in the results .md.
+liber-primus/analysis/*_era*.json
+liber-primus/analysis/php_*_*.json
+liber-primus/analysis/lane_driver*.log
+liber-primus/analysis/*_vdelete*.log
+liber-primus/analysis/tex_*.json
+liber-primus/analysis/tex_*.log
