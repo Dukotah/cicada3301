@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **262** — bounded 68, established 124, open 23, superseded 43, unverified 4
+claims: **263** — bounded 68, established 125, open 23, superseded 43, unverified 4
 
-experiments: **173**
+experiments: **174**
 
 ## Frontier
 
@@ -746,6 +746,9 @@ Drifted:
 * **K-INST-43** [established]: A two-window screen with a free phase per window survives dropped runes as well as inserted ones: at 5 per cent of runes dropped it holds z 12.4, and with four early interrupters on top of 2 per cent dropped, 7.4 - in every cell at least as good as the rigid screen, and above the level that keeps a true key at the top of the six-rune space.
   * Three plantings a cell, 60 000 random keys: clean 20.8 against rigid 16.2; four early interrupters 7.8 against 6.2; 2 per cent dropped 15.3 against 13.5; 5 per cent dropped 12.4 against 9.1; interrupters with 2 per cent dropped 7.4 against 5.8. The asymmetry between the two faults is positional: a dropped rune is as likely to fall late in a window as early, while an interrupter placed at rune 3 of a twenty-five-rune window spoils the remaining twenty-two. This extends K-OPEN-10's deletion class from 'never searched' to 'searchable by window screens at this rate', though no rate for the body i…
   * evidence: `analysis/lane_409_deletions.json`*
+* **K-INST-44** [established]: A sweep's output becomes citable through three numbers - dictionary coverage of the whole-block decode, the qforward margin against random keys of the same length, and the best text after an interrupter search - and by that standard the rigid sweep's first seven pages hold nothing: coverage 0.000 and qforward z 3.3 to 5.6 where a real key measures 22.6 or more.
+  * Fourteen block records reported, every one at coverage 0.000 with no dictionary words, qforward z 3.32 to 5.56, and no improvement from the interrupter search (the skips found are on pages whose decode reads nothing either way). The threshold is not arbitrary: K-INST-37 plants real six-rune keys and measures whole-page z at 22.6 to 44, and K-INST-42's end-to-end chain lands at 22 or above. The stage is analysis/lane_411_report.py and writes analysis/lane_411_report.json, so a campaign's output can be audited in one pass and a candidate has to clear a stated bar rather than look like English t…
+  * evidence: `analysis/lane_411_report.json`*
 
 ### 5. What is still alive
 
@@ -1819,6 +1822,10 @@ Drifted:
   * method: Plant six-rune keys in book English and fault them five ways: clean, four interrupters in the opening, 2 per cent of runes dropped with the key still turning, 5 per cent dropped, and interrupters with 2 per cent dropped. Score each with one window (the rig's rigid case, twenty-five runes at a fixed phase) and with pscreen's two windows, against 60 000 random keys, three plantings a cell (analysis/lane_409_deletions.py).
   * result: Windows absorb both faults and the second one cheaply. Mean z, rigid then pscreen: clean 16.2 and 20.8; four early interrupters 6.2 and 7.8; 2 per cent dropped 13.5 and 15.3; 5 per cent dropped 9.1 and 12.4; interrupters plus 2 per cent dropped 5.8 and 7.4. Dropped runes cost less than interrupters at comparable rates because they are spread through the window while an early interrupter breaks the rest of the window it falls in. In every cell the window screen is at least as good as the rigid one, and the worst cell still sits at z 7.4, where the expected number of random keys of the whole sp…
   * artifacts: `analysis/lane_409_deletions.py`
+* **EXP-411-REPORT** [pass] Can a sweep's winner be turned into a comparable verdict, and what are the rigid sweep's winners worth?
+  * method: analysis/lane_411_report.py reads either sweep's state file, decodes the winner over the whole block, measures dictionary coverage, computes the qforward whole-page margin against 60 random keys of the same length, and searches the block's F runes for interrupters. Read-only, so it can be run on sweeps still in flight.
+  * result: The stage works and it puts the rigid sweep's candidates where the map needs them. Fourteen blocks reported (the seven finished by the old sweep, plus its first-page records): every one has coverage 0.000 with zero dictionary words, and qforward z between 3.3 and 5.6 - the noise band, since a planted six-rune key measures at least 22.6 (K-INST-37). Searching each winner's F runes for interrupters does not lift any of them above zero coverage either. So the seven pages the rigid sweep has completed so far contain no candidate, and the threshold for taking a later one seriously is now stated.
+  * artifacts: `analysis/lane_411_report.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

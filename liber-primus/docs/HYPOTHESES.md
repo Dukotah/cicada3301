@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 124 |
+| ПРОВЕРЕНО | 125 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 173 |
-| **всего записей** | **435** |
+| экспериментов всего | 174 |
+| **всего записей** | **437** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -143,6 +143,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-41` | A screen of two twenty-five-rune windows, each trying all phases of a six-rune key, costs 2.7 times the rigid prefix it replaces and keeps a planted key's margin at z 6 to 14 on pages whose interrupt… | Six plantings with the first interrupter at runes 0, 2, 3, 4, 4 and 12. Rigid single window: z 0.6 to 9.8, median 2.1. Two windows at two phases: -0.5 to 5.0, median 0.7, useless because the drift exceeds one step inside the first window. Two windows at all six phases: 6.1 to 14.1, median 7.5, at 264 quadgram lookups… | `lane_406_screen_cost.json` |
 | `K-INST-42` | The corrected screen - two windows, every phase, book-register mixture - takes a planted six-rune key to rank 1 of 100 001 even when the page's first interrupter is its first rune, and costs 20 secon… | Four plantings with first interrupter at runes 0, 4, 12 and 40: z 7.8, 8.7, 8.6 and 17.3, true key rank 1 of 100 001 in each, and after re-ranking the best 2 000 over eight windows the whole-page winner is the true key in each. The rig's own rigid screen reads z 0.6 to 2.9 on the same class of page (K-INST-39, EXP-406… | `lane_407_pscreen.json` |
 | `K-INST-43` | A two-window screen with a free phase per window survives dropped runes as well as inserted ones: at 5 per cent of runes dropped it holds z 12.4, and with four early interrupters on top of 2 per cent… | Three plantings a cell, 60 000 random keys: clean 20.8 against rigid 16.2; four early interrupters 7.8 against 6.2; 2 per cent dropped 15.3 against 13.5; 5 per cent dropped 12.4 against 9.1; interrupters with 2 per cent dropped 7.4 against 5.8. The asymmetry between the two faults is positional: a dropped rune is as l… | `lane_409_deletions.json` |
+| `K-INST-44` | A sweep's output becomes citable through three numbers - dictionary coverage of the whole-block decode, the qforward margin against random keys of the same length, and the best text after an interrup… | Fourteen block records reported, every one at coverage 0.000 with no dictionary words, qforward z 3.32 to 5.56, and no improvement from the interrupter search (the skips found are on pages whose decode reads nothing either way). The threshold is not arbitrary: K-INST-37 plants real six-rune keys and measures whole-pag… | `lane_411_report.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -485,6 +486,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-407-PSCREEN` | Does the corrected screen work end to end - coarse, whole-page re-rank, qforward confirm - on the case the rig's screen cannot see, and what does it… | pass | `` |
 | `EXP-408-PSCREENS` | Can the corrected screen be run over the real corpus, and what does it report on live pages? | pass | `` |
 | `EXP-409-DELETIONS` | Does a window-based screen also survive dropped runes, the mirror of the interrupter fault? | pass | `` |
+| `EXP-411-REPORT` | Can a sweep's winner be turned into a comparable verdict, and what are the rigid sweep's winners worth? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
