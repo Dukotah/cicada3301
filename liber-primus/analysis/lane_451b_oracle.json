@@ -1,0 +1,44 @@
+[
+  {
+    "L": 20,
+    "coord_ascent": {
+      "hit": 0.95,
+      "ll": -4651.6
+    },
+    "greedy": {
+      "hit": 0.85,
+      "ll": -4669.5
+    },
+    "greedy_then_em": {
+      "hit": 0.25,
+      "ll": -4837.7
+    },
+    "oracle": {
+      "coverage": 0.093,
+      "hit": 0.95,
+      "ll": -4651.6
+    },
+    "true_coverage": 0.1295
+  },
+  {
+    "L": 40,
+    "coord_ascent": {
+      "hit": 0.2,
+      "ll": -4741.6
+    },
+    "greedy": {
+      "hit": 0.125,
+      "ll": -4730.5
+    },
+    "greedy_then_em": {
+      "hit": 0.1,
+      "ll": -4803.3
+    },
+    "oracle": {
+      "coverage": 0.0537,
+      "hit": 0.775,
+      "ll": -4638.6
+    },
+    "true_coverage": 0.1295
+  }
+]

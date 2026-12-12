@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 153 |
+| ПРОВЕРЕНО | 155 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 44 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 205 |
-| **всего записей** | **500** |
+| экспериментов всего | 207 |
+| **всего записей** | **504** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -172,6 +172,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-64` | Reading a page in shorter windows does not tighten the bar: against the twenty-five-by-four setting in use, twelve-by-six loses 1.5 units of signal to gain half a unit of floor and eight-by-eight los… | Four settings on the same pages, the plant providing the signal and the climb the floor: 25x4 signal -13.139, floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 for blocks of 92, 76 and 85 runes and 5.340, 6.176 for 240 and 262; 16x5 signal -14.669, gaps 1.839-2.788; 12x6 signal -14.607, gaps 1.627-2.623; 8x8 signal… | `lane_440_windowlen.json` |
 | `K-INST-65` | The eight-window screen changes no block's verdict: excesses over shuffled controls are -0.502 to +0.662 and the gain over the four-window excess is -1.218 to +1.342 with median +0.078, so no block s… | Fifty-six blocks climbed at eight windows beside their own rune-shuffled controls, compared page by page with the four-window climb of K-EX-41. A key whose page drops runes needs the finer screen and would gain several units of excess by it; the observed gains are scatter about zero. Consequence for the map: the delet… | `lane_441_climb_w8.json` |
 | `K-INST-66` | No unsolved block is the ciphertext of a ten-symbol plaintext under an additive keystream of period 2 to 14, taking the runes in the book's order. The alphabet-collapse signature - a residue class th… | This closes the objective side of K-OPEN-21 for the periodic additive class: a reading that collapses to ten or twelve runes, the signature of a number list, cannot be hiding behind a short repeating key in these blocks, so there is no low-entropy decode for a register-aware objective to re-rank here. What it does not… | `lane_449_collapse.json` |
+| `K-INST-67` | A unigram model needs about 48 runes of a class to pick one of 29 shifts nine times in ten, and a 240-rune block therefore carries a period of about six: at L=6, forty runes per class are right 87 %… | Measured on the book's own English: the rune distribution has entropy 3.217 nats against a flat 3.367, so a class separates the 29 shifts by only 0.150 nats of divergence, and single-class recovery runs 0.42 at 12 runes, 0.73 at 24, 0.91 at 48 and 0.99 at 72. The corollary is the useful part: no attack confined to one… | `lane_451c_curve.json` |
+| `K-INST-68` | A key of twenty runes shared by all fifty-six unsolved blocks is excluded: the pooled EM recovers a planted twenty-rune key across six 240-rune passages at 95 % of its runes, and on the corpus it bea… | The test is the one K-OPEN-19 asks for - a global search over the key - restricted to the one hypothesis that puts enough runes in a class: key sharing. Pooling 13 440 runes gives 672 runes per class at L=20, well past the 48 a unigram model needs (K-INST-67), so the negative is powered; at L=40 the offsets cannot be… | `lane_451_em_shared_key.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -550,6 +552,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-442-LEN5-CORPUS` | Does any unsolved block carry a five-rune repeating key, exhaustively? | negative | `` |
 | `EXP-443-LEDGER-CLEAN` | What does the map's own integrity check still complain about, and is every complaint either repaired or earned? | pass | `` |
 | `EXP-444-ALPHABET-COLLAPSE` | Is any unsolved block the ciphertext of a low-entropy plaintext - a list of digits or codes - under an additive keystream whose period is short enoug… | pass | `` |
+| `EXP-445-UNIGRAM-LONGKEY` | Can a model with no context - a unigram model, which is separable and therefore gives the best key of any length without a search - reach the periods… | negative | `` |
+| `EXP-446-SHARED-KEY-EM` | The only route past a single block's ceiling is a key shared between blocks: fifty-six blocks hold 13 400 runes, so a shared key of length 20 has 672… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
