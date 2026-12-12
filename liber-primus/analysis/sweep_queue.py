@@ -71,8 +71,31 @@ def plant_gate(family, log):
     return "RECOVERED" in tail[0]
 
 
-def run_family(family, lo, hi, ckpt, log):
+ABS_FLOOR = -2.0        # no genuine decode of this book scores above this; a chunk that does is broken, not lucky
+
+
+def sanitize(ckpt, lo):
+    """a wedged GPU returns all-zero scores, and the run's own bar logic then calls them candidates (K-INST-19)"""
     st = load(ckpt)
+    if not st:
+        return st
+    best = st.get("best")
+    if best is not None and best > ABS_FLOOR:
+        nxt = max(lo, int(st.get("next", lo)) - int(CHUNK))
+        print("[queue] %s checkpoint holds an impossible best %.4f - a wedged chunk; rolling back to %d"
+              % (st.get("family"), best, nxt), flush=True)
+        st["next"] = nxt
+        st["best"] = -1e18
+        st["best_seed"] = None
+        st["null_median_all"], st["null_sd_all"] = -3.5827, 0.0167
+        st["bar"] = -3.5827 + 0.0167 * (3.2 + __import__("math").log(max(2, nxt)) / 3.0)
+        with open(os.path.join(LP, ckpt), "w", encoding="utf-8") as fh:
+            json.dump(st, fh)
+    return st
+
+
+def run_family(family, lo, hi, ckpt, log, stall=900, max_restarts=40):
+    st = sanitize(ckpt, lo)
     if st and st.get("next", lo) >= hi:
         print("[queue] %s already finished; best %.4f bar %.4f" % (family, st.get("best", float("nan")),
                                                                   st.get("bar", float("nan"))), flush=True)
@@ -82,13 +105,48 @@ def run_family(family, lo, hi, ckpt, log):
         return 3
     cmd = [sys.executable, "-u", "analysis/lane_gpu_twooffset.py", "sweep", family, str(lo), str(hi),
            "--ckpt", ckpt, "--chunk", CHUNK, "--n", N]
-    print("[queue] running: %s" % " ".join(cmd), flush=True)
-    with open(os.path.join(LP, log), "a", encoding="utf-8") as fh:
-        fh.write("[queue] start %s %d..%d at %s\n" % (family, lo, hi, st.get("next", lo) if st else lo))
-        proc = subprocess.Popen(cmd, cwd=LP, stdout=fh, stderr=subprocess.STDOUT)
-        rc = proc.wait()
-    print("[queue] %s exited %d" % (family, rc), flush=True)
-    return rc
+    ckpath = os.path.join(LP, ckpt)
+    tries = 0
+    while True:
+        st = sanitize(ckpt, lo) or {}
+        if st.get("next", lo) >= hi:
+            best, bar = st.get("best"), st.get("bar")
+            print("[queue] %s finished: best %s bar %s" % (family, best, bar), flush=True)
+            return 0 if (best is None or bar is None or best <= bar) else 2
+        if st.get("best") is not None and st.get("bar") is not None and st["best"] > st["bar"]:
+            print("[queue] %s is ABOVE BAR (%.4f > %.4f) - stopping" % (family, st["best"], st["bar"]), flush=True)
+            return 2
+        print("[queue] running: %s" % " ".join(cmd), flush=True)
+        with open(os.path.join(LP, log), "a", encoding="utf-8") as fh:
+            fh.write("[queue] start %s at %s (attempt %d)\n" % (family, st.get("next", lo), tries + 1))
+            proc = subprocess.Popen(cmd, cwd=LP, stdout=fh, stderr=subprocess.STDOUT)
+        # the watchdog K-INST-14 asks for: a GPU lane can stay alive and busy while advancing nothing, so the
+        # checkpoint's own mtime is the health signal, not the process table
+        last_next = st.get("next", lo)
+        last_move = time.time()
+        while proc.poll() is None:
+            time.sleep(30)
+            cur = load(ckpt) or {}
+            if cur.get("next", last_next) != last_next:
+                last_next, last_move = cur.get("next", last_next), time.time()
+            elif time.time() - last_move > stall:
+                print("[queue] %s stalled at %s for %ds - killing and resuming from the checkpoint"
+                      % (family, last_next, stall), flush=True)
+                proc.kill()
+                proc.wait()
+                break
+            if cur.get("best") is not None and cur.get("bar") is not None and cur["best"] > cur["bar"]:
+                print("[queue] %s went ABOVE BAR during the run - stopping it" % family, flush=True)
+                proc.kill()
+                proc.wait()
+                return 2
+        tries += 1
+        if tries > max_restarts:
+            print("[queue] %s restarted %d times; giving up" % (family, tries), flush=True)
+            return 4
+        if os.path.exists(ckpath) is False:
+            print("[queue] %s checkpoint vanished; giving up" % family, flush=True)
+            return 4
 
 
 def glibc_sweep_alive():

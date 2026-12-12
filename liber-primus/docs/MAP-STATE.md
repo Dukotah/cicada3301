@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **216** — bounded 62, established 89, open 23, superseded 38, unverified 4
+claims: **217** — bounded 62, established 90, open 23, superseded 38, unverified 4
 
-experiments: **127**
+experiments: **128**
 
 ## Frontier
 
@@ -922,6 +922,9 @@ Drifted:
 * **K-INST-18** [established]: The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in all sixteen cells, with the overlap set by the generating rate (0.988 / 0.960 / 0.956) and not by the assumed one.
   * EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not cipher. So the decoder is being used at Q = 0.775 when the book's own rate is nearer 0.72, and this lane measures what that costs: nothing. Every strongly negative result recorded under the repair model - K-COR-56, K-COR-60, K-COR-62, K-COR-64, K-COR-65, K-COR-66, K-COR-67, K-COR-70,…
   * evidence: `analysis/lane_342_qrobust.py`*, `analysis/lane_342_qrobust.json`*
+* **K-INST-19** [established]: A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any flag is believed: best exactly 0.0000, the all-cells null sd up from 0.0167 to 0.2518, and thousands of cells above z = 6 where a healthy chunk has about twenty-two. A decode of this book scores -2.7 to -3.05, so an absolute floor at -2.0 separates a broken chunk from a discovery.
+  * EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minutes, and a sanitiser that rolls the checkpoint back a chunk and restores the healthy null when `best` appears above the absolute floor (K-INST-16). The counters from the poisoned chunk remain inflated in the file because the running process owns them; the decision values, best an…
+  * evidence: `analysis/repair_gl_ckpt.py`*, `analysis/sweep_queue.py`*
 
 ### method
 
@@ -1466,6 +1469,10 @@ Drifted:
   * method: The known key was scored on its control page under the screen's own two shifts and again with four, with 400 000 random keys scored under each so the mean, spread and maximum come from the same instrument; the Gaussian extrapolation then gives how many of the full 594 823 381 keys would beat the true key's score (analysis/probe_340_shifts.py).
   * result: The true key scores -8.4554 either way - the extra shifts do not help it, so two are enough for this page. Against 400 000 random keys the two-shift screen gives mean -14.6952, sd 0.8124, maximum -10.2670, and the true key sits at z 7.68, which extrapolates to 4.7 x 10^-6 expected beaters in the full space. With four shifts the noise rises to -13.9375 with sd 0.6823 and the true key sits at z 8.03, or 2.8 x 10^-7 expected beaters. So the true key's rank is about 1, and the rule-of-three bound of 297 quoted in EXP-341 is a bound on a sample, not a description of the sweep.
   * artifacts: `analysis/probe_340_shifts.py`
+* **EXP-344-WEDGE** [negative] What does a GPU lane that has silently died do to the sweep's own bookkeeping, and how is a real candidate told apart from it?
+  * method: The glibc sweep was watched the way K-INST-14 says to watch it - log and checkpoint mtime, then nvidia-smi - and the checkpoint of the chunk that ended the stall was read and repaired (analysis/repair_gl_ckpt.py), then the queue was restarted with a stall watchdog and a sanitiser.
+  * result: The dying lane did not stop: it wrote one more chunk whose scores are all zero. That chunk's best is 0.0000 at seed 80 772 608, its all-cells null sd is 0.2518 against the 0.0167 every healthy chunk gives, and 41 494 of its cells sit above z = 6 where a healthy chunk gives twenty-two. Since the run's own rule is 'stop when best beats the bar', it reported ABOVE BAR - a false candidate produced by a dead GPU rather than by the book. The checkpoint was rolled back one chunk to seed 80 683 008, best restored to -3.4634 at seed 67 687 085, the false flag dropped and the bar recomputed to -3.4279;…
+  * artifacts: `analysis/repair_gl_ckpt.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
