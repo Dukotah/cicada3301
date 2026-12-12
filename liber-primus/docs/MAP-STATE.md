@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **267** — bounded 70, established 127, open 23, superseded 43, unverified 4
+claims: **268** — bounded 70, established 128, open 23, superseded 43, unverified 4
 
-experiments: **178**
+experiments: **179**
 
 ## Frontier
 
@@ -720,6 +720,9 @@ Drifted:
 * **K-EX-35** [established]: No stretch of the book's stock English stands anywhere in the unsolved blocks: thirty cribs slid along all fifty-six of them leave tails no dictionary can read (coverage 0.000 to 0.154), while the same machinery recovers 03.jpg's key exactly as a control.
   * The crib drag derives the key instead of searching it - c = p - k fixes the stream at the crib's positions, and its period is read off that stream's own repeats - so it reaches any period up to the crib's length, which no exhaustive sweep can. Control: WELCOMEWELCOMEPILGRIMTOTHEGREAT on block 2 gives DIUINITY with periods 8, 16, 24 and the page's plaintext; honours the interrupter rule, since a crib rune F must sit on a bare F and must not advance the key. Attack: thirty cribs, all offsets, best twenty candidates a page re-decoded with the resync beam, tail scored alone - every block fails, w…
   * evidence: `analysis/lane_415_cribdrag.json`
+* **K-EX-36** [established]: The book does not quote itself: none of the three thousand three hundred and twenty-three distinct sixteen-rune windows of its known plaintext stands anywhere in the fifty-six unsolved blocks, and no period of eight or less survives the drag.
+  * Same instrument as the external-crib drag, aimed inward: every sixteen-rune window of the four thousand two hundred and seventeen runes already deciphered (two thousand three hundred and fifteen without F, which the interrupter rule admits) is slid along all offsets of every unsolved block; a candidate must derive a stream periodic with period eight or less and is scored on the text after the crib. Zero survivors, best coverage 0.000, against the control that recovers DIUINITY from the crib on 03.jpg. Two consequences for the map: the repeating key of the unsolved pages cannot be a phrase lif…
+  * evidence: `analysis/lane_416_selfcribs.json`*
 
 ### 5. Instruments and their limits
 
@@ -1858,6 +1861,10 @@ Drifted:
   * method: With c = p - k a crib fixes the key stream at its positions, so no key space is needed and any period up to the crib's length is in reach - including the eight and thirteen runes the solved pages use. Thirty cribs (the book's stock openings, its documented first runes, and the thematic lines) are slid along each of the fifty-six unsolved blocks; the interrupter rule is honoured in the derivation, in that a crib rune F must sit on a bare F in the ciphertext and must not advance the key; the period is read off the derived stream's own repeats; the best twenty candidates a page are re-decoded wi…
   * result: The instrument works and the cribs are not there. Control on 03.jpg: the crib WELCOMEWELCOMEPILGRIMTOTHEGREAT yields the stream DIUINITYDIUINITYDIUINITYDIUIN, periods 8, 16 and 24, and the key DIUINITY - recovered, not searched - which decodes the page to WELCOME, PILGRIM TO THE GREAT JOURNEY TOWARD.... On the fifty-six unsolved blocks every best candidate leaves a tail that a dictionary cannot read: tail coverage 0.000 to 0.154, no phrase longer than a chance pair, and the periods found are the length of the crib itself, the signature of a coincidence rather than a key. So none of the book's…
   * artifacts: `analysis/lane_415_cribdrag.py`
+* **EXP-416-SELFCRIBS** [negative] If the book quotes itself, does any sentence of its known plaintext stand inside an unsolved block, and can the key be read straight off it?
+  * method: The crib drag of lane 415 is turned on the book's own deciphered text: its four thousand two hundred and seventeen runes of known plaintext cut into every sixteen-rune window, three thousand three hundred and twenty-three distinct, two thousand three hundred and fifteen of them free of F and so admissible under the interrupter rule. Each crib is slid along every offset of all fifty-six unsolved blocks, the drag is vectorised over cribs instead of keys, so cost is only offsets times blocks and no key space is entered; a candidate survives only if the stream it derives is periodic with period e…
+  * result: Nothing survives. Three thousand three hundred and twenty-three cribs, all offsets, fifty-six blocks: zero rows pass the periodicity test, best tail coverage 0.000, the per-page table reading off None, period None, key none throughout. Lane 415's control stands beside it - the same machinery recovers DIUINITY on 03.jpg exactly - so the instrument is live and the book does not repeat itself: no sixteen rune stretch of the pages already read appears in any page not yet read, at any offset, at any period the solved pages use.
+  * artifacts: `analysis/lane_416_selfcribs.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
