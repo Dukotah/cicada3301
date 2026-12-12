@@ -1,0 +1,117 @@
+{
+ "L": 240,
+ "key": [
+  3,
+  11,
+  20,
+  7
+ ],
+ "candidates": 300,
+ "cells": {
+  "english": {
+   "english": {
+    "rank_of_true_key": 1,
+    "true": -2.8529,
+    "best_impostor": -2.8529
+   },
+   "low_entropy": {
+    "rank_of_true_key": 1,
+    "true": -2.9504,
+    "best_impostor": -2.9504
+   },
+   "alphabet": {
+    "rank_of_true_key": 1,
+    "true": -25.0,
+    "best_impostor": -25.0
+   },
+   "truth_shape": {
+    "distinct": 25,
+    "entropy": 2.95
+   }
+  },
+  "pi": {
+   "english": {
+    "rank_of_true_key": 36,
+    "true": -2.9615,
+    "best_impostor": -2.0636
+   },
+   "low_entropy": {
+    "rank_of_true_key": 123,
+    "true": -1.4075,
+    "best_impostor": -1.0397
+   },
+   "alphabet": {
+    "rank_of_true_key": 80,
+    "true": -5.0,
+    "best_impostor": -3.0
+   },
+   "truth_shape": {
+    "distinct": 5,
+    "entropy": 1.407
+   }
+  },
+  "primes": {
+   "english": {
+    "rank_of_true_key": 148,
+    "true": -3.6104,
+    "best_impostor": -3.327
+   },
+   "low_entropy": {
+    "rank_of_true_key": 240,
+    "true": -3.2372,
+    "best_impostor": -3.1027
+   },
+   "alphabet": {
+    "rank_of_true_key": 145,
+    "true": -29.0,
+    "best_impostor": -25.0
+   },
+   "truth_shape": {
+    "distinct": 29,
+    "entropy": 3.237
+   }
+  },
+  "hex512": {
+   "english": {
+    "rank_of_true_key": 152,
+    "true": -3.5034,
+    "best_impostor": -2.9278
+   },
+   "low_entropy": {
+    "rank_of_true_key": 73,
+    "true": -2.8755,
+    "best_impostor": -2.4997
+   },
+   "alphabet": {
+    "rank_of_true_key": 109,
+    "true": -24.0,
+    "best_impostor": -17.0
+   },
+   "truth_shape": {
+    "distinct": 24,
+    "entropy": 2.876
+   }
+  },
+  "totient": {
+   "english": {
+    "rank_of_true_key": 184,
+    "true": -3.6441,
+    "best_impostor": -3.2003
+   },
+   "low_entropy": {
+    "rank_of_true_key": 83,
+    "true": -3.191,
+    "best_impostor": -3.0972
+   },
+   "alphabet": {
+    "rank_of_true_key": 34,
+    "true": -28.0,
+    "best_impostor": -26.0
+   },
+   "truth_shape": {
+    "distinct": 28,
+    "entropy": 3.191
+   }
+  }
+ }
+}
