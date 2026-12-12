@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **294** — bounded 68, established 152, open 23, superseded 44, unverified 7
+claims: **295** — bounded 68, established 153, open 23, superseded 44, unverified 7
 
-experiments: **204**
+experiments: **205**
 
 ## Frontier
 
@@ -630,6 +630,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-65** [established]: The eight-window screen changes no block's verdict: excesses over shuffled controls are -0.502 to +0.662 and the gain over the four-window excess is -1.218 to +1.342 with median +0.078, so no block shows the signature a deletion-faulted key would produce.
   * Fifty-six blocks climbed at eight windows beside their own rune-shuffled controls, compared page by page with the four-window climb of K-EX-41. A key whose page drops runes needs the finer screen and would gain several units of excess by it; the observed gains are scatter about zero. Consequence for the map: the deletion hypothesis (K-OPEN-10) is answered corpus-wide without the twenty-minute-a-block sweep, which remains queued as a confirmation, and the cheap instrument has now replaced the expensive one at both window counts on the same evidence.
   * evidence: `analysis/lane_441_climb_w8.json`*, `analysis/lane_441_climb_w8.py`*
+
+### 3. Instruments and their limits
+
+* **K-INST-66** [established]: No unsolved block is the ciphertext of a ten-symbol plaintext under an additive keystream of period 2 to 14, taking the runes in the book's order. The alphabet-collapse signature - a residue class that uses ten runes where a rune text would use fourteen or more - is absent from all 56 blocks: best z -3.89, and -3.33 on the period-consistency statistic, against -20.76 and -17.9 for a synthetic control that carries it.
+  * This closes the objective side of K-OPEN-21 for the periodic additive class: a reading that collapses to ten or twelve runes, the signature of a number list, cannot be hiding behind a short repeating key in these blocks, so there is no low-entropy decode for a register-aware objective to re-rank here. What it does not touch: a running key, which leaves no period to collapse; any repair that skips or drops runes, which destroys the alignment the test needs; and plaintexts of more than ten symbols, which need more runes per class than a 240-rune block provides. The test costs no key search at a…
+  * evidence: `analysis/lane_449_collapse.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2042,6 +2048,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The ledger's check was run and each item taken in turn: pins whose evidence files have legitimately changed, live artifacts that are rewritten every time a campaign advances, and claims that carry no artifact at all. Changed pins were refreshed against the files they name; live artifacts were replaced by frozen snapshots with their own hashes (analysis/amend_055.py, analysis/amend_052.py) so that a running table can grow without breaking a claim; and claims with no artifact in this tree were demoted rather than carried at a strength they cannot support.
   * result: Zero problems for the first time. Three pins were refreshed (K-COR-12 and K-STAT-11 against the segmentation lane, K-STAT-18 against the ordering lane), two claims were moved to frozen snapshots (K-INST-55 and K-INST-52), and three imported claims were demoted to unverified: K-EX-05 (glibc random()%29 over 2^32 seeds), K-EX-06 (PHP mt_rand over 379 million) and K-GEN-09 (the upstream generator aggregate of 8.2e11 streams) - none of which has an artifact in this tree, so each can be cited as upstream work and not as something this map has verified. The ledger now holds 496 records, 293 claims …
   * artifacts: `analysis/map-ledger.jsonl`
+* **EXP-444-ALPHABET-COLLAPSE** [pass] Is any unsolved block the ciphertext of a low-entropy plaintext - a list of digits or codes - under an additive keystream whose period is short enough to see? Every screen in this map assumes the plaintext is prose in runes, so a ten-symbol plaintext would have been scored as noise by all of them.
+  * method: Under an additive keystream of period L the runes of one residue class are p_r + key_r, so a class that uses ten plaintext symbols produces a ciphertext class that also uses ten - whatever the key is. For every unsolved block and every L from 2 to 14 the distinct runes were summed over classes of at least 12 runes and compared with the same sum after shuffling the block 60 times, which is the null of a text with the same rune frequencies and no periodicity. Power was measured, not assumed: a synthetic 260-rune page with a ten-symbol plaintext under a six-rune key goes through the same code.
+  * result: Power is generous. On the synthetic page the collapse is unmistakable at the true period (L=6, 59 distinct against a null of 121, z = -20.76) and at its multiple L=12 (z = -15.04), with partial collapse at the divisors L=2 and L=3 (-8.99, -13.32). The real corpus shows nothing of that shape: the best block reaches z = -3.89 (page 68 at L=7) and the median block -1.67, and no block falls to the control's level. The sharper statistic - average z over the multiples of a candidate period, which is the signature the control actually leaves - puts the control at -17.9 (p=6) and the best block at -3…
+  * artifacts: `analysis/lane_449_collapse.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

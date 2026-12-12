@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 152 |
+| ПРОВЕРЕНО | 153 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 44 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 204 |
-| **всего записей** | **498** |
+| экспериментов всего | 205 |
+| **всего записей** | **500** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -171,6 +171,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-63` | The screen's noise maximum depends on how much page it can read: blocks of 76 to 131 runes reach -16.5 to -18.7 where blocks of 240 and up reach -18.5 to -20.0, because a short block gives only three… | Fifty-six blocks, one climb each, sorted by length: 76, 85, 92 and 131 runes give -16.623, -16.845, -16.532 and -18.720; 196 to 273 runes give -18.479 to -19.931 with a mean of -19.325 and a scatter of half a unit. The cause is arithmetic: with four windows of twenty-five runes a 92-rune block fills three of them, so… | `lane_438_climb_corpus.json` |
 | `K-INST-64` | Reading a page in shorter windows does not tighten the bar: against the twenty-five-by-four setting in use, twelve-by-six loses 1.5 units of signal to gain half a unit of floor and eight-by-eight los… | Four settings on the same pages, the plant providing the signal and the climb the floor: 25x4 signal -13.139, floors -16.532 to -19.315, gaps 3.393, 3.484, 3.706 for blocks of 92, 76 and 85 runes and 5.340, 6.176 for 240 and 262; 16x5 signal -14.669, gaps 1.839-2.788; 12x6 signal -14.607, gaps 1.627-2.623; 8x8 signal… | `lane_440_windowlen.json` |
 | `K-INST-65` | The eight-window screen changes no block's verdict: excesses over shuffled controls are -0.502 to +0.662 and the gain over the four-window excess is -1.218 to +1.342 with median +0.078, so no block s… | Fifty-six blocks climbed at eight windows beside their own rune-shuffled controls, compared page by page with the four-window climb of K-EX-41. A key whose page drops runes needs the finer screen and would gain several units of excess by it; the observed gains are scatter about zero. Consequence for the map: the delet… | `lane_441_climb_w8.json` |
+| `K-INST-66` | No unsolved block is the ciphertext of a ten-symbol plaintext under an additive keystream of period 2 to 14, taking the runes in the book's order. The alphabet-collapse signature - a residue class th… | This closes the objective side of K-OPEN-21 for the periodic additive class: a reading that collapses to ten or twelve runes, the signature of a number list, cannot be hiding behind a short repeating key in these blocks, so there is no low-entropy decode for a register-aware objective to re-rank here. What it does not… | `lane_449_collapse.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -548,6 +549,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-441-W8CLIMB` | Do eight windows - the screen bought to survive dropped runes - change any block's verdict, and does any page show the signature of a deletion-faulte… | negative | `` |
 | `EXP-442-LEN5-CORPUS` | Does any unsolved block carry a five-rune repeating key, exhaustively? | negative | `` |
 | `EXP-443-LEDGER-CLEAN` | What does the map's own integrity check still complain about, and is every complaint either repaired or earned? | pass | `` |
+| `EXP-444-ALPHABET-COLLAPSE` | Is any unsolved block the ciphertext of a low-entropy plaintext - a list of digits or codes - under an additive keystream whose period is short enoug… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
