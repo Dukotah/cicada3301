@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 146 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 72 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 198 |
-| **всего записей** | **485** |
+| экспериментов всего | 199 |
+| **всего записей** | **487** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -251,6 +251,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-27` | The payload is not an RSA modulus and not any of the three 2048-bit onion objects: as a big integer it is 2048 bits with the top bit set but its low byte is 0x50, so it is even and cannot be a modulu… | The width is the reason this needed doing: 2048 bits is exactly the RSA material the operators published, and three 256-byte files in analysis/armada_osint/onions_ibotpeaches are named for it. Both readings are dead by arithmetic rather than by taste -- a modulus must be odd, and this is even in big-endian and would d… | `lane_238.json` |
 | `K-EX-28` | The 256 bytes of the code table are not a rigid cyclic key: the coincidence rate at lag 256 is 0.98897 where the shuffle null gives 0.99396 (z = -0.10), and every multiple of the payload length is eq… | A periodic key of period L leaves the plaintext's coincidence rate at lag L regardless of what the key is, so K-OPEN-15's 'the payload is the block's own key' can be tested without the key, the alignment or a decoder. The profile was computed exactly for all 13 040 lags by FFT autocorrelation of the 29 symbol indicato… | `lane_256_payload_period.py` |
 | `K-EX-38` | None of the eleven unsolved blocks swept so far carries a six-rune repeating key: each page's best of 594 823 321 keys sits at extremal z 9.89 to 11.55, twelve units below the 23.76 a page with a rea… | Running record, updated as the sweep advances: pages 16 to 26 with -18.767 to -19.931, z 9.89 to 11.55 against the empirical noise band and the plant's 23.76, qforward -13.68 to -13.77, repaired coverage 0.000 to 0.025, pool lexicon coverage 0.039 to 0.065. The exhaustive five-rune sweep agrees on the pages it has rea… | `lane_422_page_table.py` |
+| `K-EX-40` | On the nine blocks decided so far by the cheap climb, none carries a six-rune key: the climb returns the sweep's exhaustive maximum to three decimals on eight and 0.134 short on the ninth, and no blo… | Climb: a thousand restarts, six sweeps, the sweep's own statistic; control: the same block with its runes shuffled, which keeps the frequency and destroys the structure. Excesses +0.073, +0.059, +0.598, -0.400, +0.631, +0.112, -0.416, +0.139, -0.843. Because the climb under-reports and never over-reports on the nine p… | `lane_438_climb_corpus.json` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
@@ -535,6 +536,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-435-CAMPAIGN` | What does the running full-space sweep of the unsolved blocks say so far, page by page? | negative | `` |
 | `EXP-436-JOINS` | Two- and three-word joins of the puzzle's vocabulary were excluded with a fixed-phase scorer; do they stand any better on the screen that tolerates t… | negative | `` |
 | `EXP-437-CLIMB` | Can a thousand-restart coordinate ascent on the modern screen reproduce the exhaustive sweep at six runes, and does it then reach key lengths the exh… | negative | `` |
+| `EXP-438-CORPUSCLIMB` | Can the whole corpus be decided at six runes in minutes rather than in an overnight sweep, and does any block exceed its own shuffled control? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
