@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **321** — bounded 69, established 174, open 23, superseded 48, unverified 7
+claims: **322** — bounded 69, established 175, open 23, superseded 48, unverified 7
 
-experiments: **229**
+experiments: **230**
 
 ## Frontier
 
@@ -717,10 +717,13 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_472_screen_ladder.json`*, `analysis/lane_472_screen_ladder.py`*
 * **K-INST-87** [established]: The corpus read with the deletion-proof screen says the same thing the sweep said: over all fifty-six blocks at key length six, the eight-window phase path gives excesses of -0.374 to +0.401 over each block's own shuffle, median +0.038, and the eight-window mean -0.550 to +0.742, median +0.037; the best blocks on either screen fall short of what a planted six-rune key produces at twenty per cent of runes dropped (+0.49 to +0.88). So the six-rune family is excluded in the deletion regime up to about twenty per cent, not only in the clean-page regime the sweep measured.
   * The candidates the single-shuffle null raised are the short blocks - page 30 (137 runes), page 38 (131), page 46 (263), page 20 (261) - which is the signature K-INST-76 already named: a short page's maximum sits higher because its null does, so a short block needs a null of its own length, which is what this run gives it. The four highest on the path screen (71, 69, 65, 20) are re-read against twenty-four shuffles each in lane 474, since one shuffle is not a distribution and K-INST-75 is the map's own warning about a maximum taken over too few nulls. What this closes is the objection that the…
-  * evidence: `analysis/lane_473_path8_corpus.json`*, `analysis/lane_473_path8_corpus.py`*
+  * evidence: `analysis/lane_473_path8_corpus.json`*, `analysis/lane_473_path8_corpus.py`*, `analysis/lane_474_candidate_nulls.json`*
 * **K-INST-88** [established]: The deletion variant of the doublet deficit implies about three and a half per cent of runes dropped - some 460 runes over thirteen thousand, since the surviving 86 doublets in 12 901 adjacent pairs are what an iid stream of that length must show - and at that rate the lane 471 and 472 ladders put a planted six-rune key 2.5 to 5.2 quadgram units above its matched noise on the sweep's screen and 4.5 to 5.0 on the eight-window path. So the six-rune negatives stand under the map's own mechanism; they would be unseated only by a page that drops more than one rune in nine, which no mechanism on th…
   * This is the arithmetic that turns K-INST-85 and K-INST-86 from a wall into a bound: the wall is at eleven per cent, the mechanism implies three and a half, and the gap between them is the room the negatives have. It also fixes which screen the corpus should be read with if the deletion mechanism is ever favourably resolved - the path screen, whose margin at three and a half per cent is roughly twice the sweep's.
   * evidence: `analysis/lane_471_drop_margin_snapshot.json`*, `analysis/lane_472_screen_ladder.json`*
+* **K-INST-89** [established]: Against twenty-four shuffles of its own rune multiset, none of the ten blocks lane 473 raised stands out: on the eight-window path pages 71, 69, 65, 20 and 28 give z +0.10 to +1.20 and all sit below the best of their own nulls, and on the eight-window mean pages 30, 38, 46, 20 and 33 give z +0.37 to +3.00 with only page 33 above its null distribution, by 0.061 units on a null whose standard deviation is 0.104. The page 33 case is the reason the bar is the best null and not z: a tight null turns a 0.06-unit excess into three standard deviations.
+  * This is the map's second correction of the same mistake, after K-INST-75's page 65 artefact: a maximum is only as good as the nulls it is read against, and one shuffle per block (lane 473) is one draw. With twenty-four the short blocks fall furthest - page 30's own shuffle beats the page by 1.6 units - which is K-INST-76's point that a short page's maximum is set by its length, not by a key.
+  * evidence: `analysis/lane_474_candidate_nulls.json`*, `analysis/lane_474_candidate_nulls.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2239,6 +2242,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: All fifty-six blocks, a coordinate ascent (512 restarts, six sweeps) under two screens: the eight-window mean and the eight-window phase path with slack three, at key length six, each block against one shuffle of itself as the matched null, and the statistic the block's score minus its shuffle.
   * result: Nothing. On the path screen the excesses run -0.374 to +0.401 with a median of +0.038, the best being page 71 (+0.401 on 76 runes), then page 69 (+0.374), page 65 (+0.362) and page 20 (+0.348). On the eight-window mean they run -0.550 to +0.742, median +0.037, the best being the short page 30 (+0.742 on 137 runes) and page 38 (+0.718 on 131). A planted key produces +3.80 to +4.21 at five per cent of runes dropped and +0.49 to +0.88 at twenty, so the best block on either screen falls short of a plant at the deepest deletion rate the screen survives.
   * artifacts: `analysis/lane_473_path8_corpus.json`
+* **EXP-469-CANDIDATE-NULLS** [negative] Lane 473 raised its five highest blocks on each screen against a single shuffle each, and this map has already been caught once by a maximum taken over too few nulls (K-INST-75). Against a real null distribution, does any of those ten stand out?
+  * method: The ten candidates - pages 71, 69, 65, 20, 28 on the eight-window path and pages 30, 38, 46, 20, 33 on the eight-window mean - re-climbed (512 restarts, six sweeps, key length six) against twenty-four shuffles of their own rune multiset; the statistics are z against that distribution and the excess over the best of the twenty-four.
+  * result: None. On the path screen the z values are +0.10 (page 71), +0.49 (69), +0.31 (65), +0.78 (20) and +1.20 (28), and every one of them is *below* the best of its twenty-four shuffles, by 0.11 to 0.75 units. On the eight-window mean the z values run +0.37 to +3.00 with only page 33 above its nulls, by 0.061 units, on a null whose standard deviation is 0.104. The short pages are the clearest: page 30's own shuffle reaches -14.075 against the page's -16.079.
+  * artifacts: `analysis/lane_474_candidate_nulls.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

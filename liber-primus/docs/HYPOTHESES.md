@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 174 |
+| ПРОВЕРЕНО | 175 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 229 |
-| **всего записей** | **550** |
+| экспериментов всего | 230 |
+| **всего записей** | **552** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -193,6 +193,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-86` | Of the map's three screens, the eight-window phase path is the only one that still finds a planted six-rune key in the deletion regime: it recovers the true key at fifteen and at twenty per cent of r… | This is the instrument that would let the corpus negatives be re-issued in a form the deletion fault cannot hide from, and it is why they are not final: they were read with the four-window mean, which is blind past about eleven per cent. The path screen's noise maximum is roughly two and a half units below the mean's… | `lane_472_screen_ladder.json` |
 | `K-INST-87` | The corpus read with the deletion-proof screen says the same thing the sweep said: over all fifty-six blocks at key length six, the eight-window phase path gives excesses of -0.374 to +0.401 over eac… | The candidates the single-shuffle null raised are the short blocks - page 30 (137 runes), page 38 (131), page 46 (263), page 20 (261) - which is the signature K-INST-76 already named: a short page's maximum sits higher because its null does, so a short block needs a null of its own length, which is what this run gives… | `lane_473_path8_corpus.json` |
 | `K-INST-88` | The deletion variant of the doublet deficit implies about three and a half per cent of runes dropped - some 460 runes over thirteen thousand, since the surviving 86 doublets in 12 901 adjacent pairs… | This is the arithmetic that turns K-INST-85 and K-INST-86 from a wall into a bound: the wall is at eleven per cent, the mechanism implies three and a half, and the gap between them is the room the negatives have. It also fixes which screen the corpus should be read with if the deletion mechanism is ever favourably res… | `lane_471_drop_margin_snapshot.json` |
+| `K-INST-89` | Against twenty-four shuffles of its own rune multiset, none of the ten blocks lane 473 raised stands out: on the eight-window path pages 71, 69, 65, 20 and 28 give z +0.10 to +1.20 and all sit below… | This is the map's second correction of the same mistake, after K-INST-75's page 65 artefact: a maximum is only as good as the nulls it is read against, and one shuffle per block (lane 473) is one draw. With twenty-four the short blocks fall furthest - page 30's own shuffle beats the page by 1.6 units - which is K-INST… | `lane_474_candidate_nulls.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -600,6 +601,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-466-DROP-MARGIN` | The sweep's negatives are a score comparison, and EXP-465 showed the score a plant reaches falls steeply with the drop rate. How far does a planted k… | pass | `` |
 | `EXP-467-SCREEN-LADDER` | EXP-466 put the sweep's wall at about eleven per cent of runes dropped. K-INST-54 had already shown that eight windows instead of four cut the plant'… | pass | `` |
 | `EXP-468-PATH8-CORPUS` | The corpus negatives were all read with the sweep's four-window mean, which lane 472 shows is blind past about eleven per cent of runes dropped. Read… | negative | `` |
+| `EXP-469-CANDIDATE-NULLS` | Lane 473 raised its five highest blocks on each screen against a single shuffle each, and this map has already been caught once by a maximum taken ov… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
