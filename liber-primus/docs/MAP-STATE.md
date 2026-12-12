@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **279** — bounded 70, established 139, open 23, superseded 43, unverified 4
+claims: **280** — bounded 70, established 140, open 23, superseded 43, unverified 4
 
-experiments: **190**
+experiments: **191**
 
 ## Frontier
 
@@ -613,6 +613,9 @@ Drifted:
 * **K-INST-57** [established]: Aggregating the windows by their worst rather than their mean does not widen the gap between a real key and the space's noise (4.93 against 4.20 at four windows, 4.59 against 5.23 at eight): the noise falls, but the real key falls with it, because a correct key still loses whole windows to interrupters and re-draws.
   * Same statistic, two aggregations, same pages: plant with key OWJBDC and body page 16, four million random keys a cell. Mean aggregation: plant key -14.047 and random maximum -18.242 at four windows, -13.297 and -18.526 at eight. Minimum aggregation: -16.974 and -21.904, then -16.974 and -21.565. The point for the map is that K-INST-55's partial-fit maximum is not a defect to be engineered away: it is the same fault tolerance that makes the screen survive a page's interrupters, and any aggregation that punishes a badly-reading window punishes a good key on a faulted page just as hard.
   * evidence: `analysis/lane_428_minagg.json`*, `analysis/lane_428_minagg.py`*
+* **K-INST-58** [established]: The sweep's pools contain no readable candidate: the best lexicon coverage over four thousand eight hundred decodings of a block is 0.039 to 0.065, against 0.253 for a page that really carries its key and 0.004 for random keys - so the quadgram screen is not underrating a page that would read.
+  * Orthogonal re-reading of nine finished blocks: top eight hundred pool keys times six rotations, scored by the book's own lexicon rather than by quadgrams. Baseline 0.003-0.004 a page; every page's best is between 0.039 and 0.065, a factor of four below the planted key's 0.253. The residual fragments are partial fits (page 23 yields THAT and THNG and no sentence). What it settles for the map: the six-rune negatives are confirmed by an instrument that shares nothing with the one that produced the pools, which is the check a single scorer can never make for itself.
+  * evidence: `analysis/lane_429_pool_lexical.json`*, `analysis/lane_429_pool_lexical.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1945,6 +1948,10 @@ Drifted:
   * method: The compiled screen gained a second aggregation: the same per-window, per-phase standardised quadgram scores, but the key's score is the minimum over the windows instead of the best mean over the spans (analysis/coarse_kernel.c, coarse_scores_min). Both aggregations are then applied to the same two pages - a three-hundred-rune plant carrying a key, and body page 16 - at four and eight windows, with the true key's score read beside the best of four million random keys (analysis/lane_428_minagg.py).
   * result: It does not. At four windows the mean gap is 4.195 and the min gap 4.930; at eight windows the mean gap is 5.229 and the min gap 4.591. The min does move the noise down - the plant's four-million-key maximum falls from -18.242 to -21.904 - but it moves the real key's score down by almost as much (-14.047 to -16.974), because a key that is right still loses whole windows to interrupters and re-draws. So the partial-fit advantage is not what limits the screen, and the mean over windows stays.
   * artifacts: `analysis/lane_428_minagg.json`
+* **EXP-429-POOLLEXICAL** [pass] Could a page's key be sitting in the sweep's pool while the quadgram screen simply underrated it - i.e. does any pool key produce readable text?
+  * method: The lexicon is the orthogonal test: decode and count how much of the result the book's own six-hundred-word vocabulary covers. For each finished block the top eight hundred pool keys are decoded at all six rotations - four thousand eight hundred readings a page, since the screen reports a key stream and not a phase - and the best coverage is set against two references: two hundred random keys on the same page, and the plant, where a real reading is known (analysis/lane_429_pool_lexical.py).
+  * result: Nothing readable is in the pools. Random keys cover 0.003 to 0.004 of the text (worst case 0.05); the best of four thousand eight hundred readings a page covers 0.039 to 0.065 - four times below the 0.253 the plant's true key reaches and only a whisker above the random maximum. The fragments that do appear are the partial fits K-INST-55 described: page 23's best reading contains THAT and THNG and nothing else. So the sweep's negative is not an artefact of quadgram scoring: a page that read as words anywhere in the pool would have shown up here, and none of the nine does.
+  * artifacts: `analysis/lane_429_pool_lexical.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
