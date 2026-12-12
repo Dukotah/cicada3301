@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **252** — bounded 67, established 116, open 23, superseded 42, unverified 4
+claims: **253** — bounded 67, established 117, open 23, superseded 42, unverified 4
 
-experiments: **161**
+experiments: **162**
 
 ## Frontier
 
@@ -605,6 +605,9 @@ Drifted:
 * **K-COR-84** [bounded]: The F rate cannot count interrupters: the unsolved body sits exactly at the uniform rate, and the two pages whose interrupter counts are known deviate from the rule's prediction in both directions.
   * Unsolved blocks: 493 of 13 875 runes are F, rate 0.0355 against uniform 0.0345, z +0.68. Cleartext blocks: 0.0214, z -3.26. Under K-COR-76 an interrupter is the plaintext F written bare, so a page should read q + (1 - q)/29 = 0.0548 with q = 0.021; 03.jpg reads 0.0406 (-1.3 sd against that) and 14.jpg 0.0157 (-3.2 sd), although their seven and two interrupters are established by reading. So either the rule applies unevenly across pages or the transcriptions treat those positions differently, and in any case the body's flat rate is not evidence that it carries none. What is established is the …
   * evidence: `analysis/lane_395_frate.json`*
+* **K-COR-85** [established]: The interrupters do not stand at word starts: on the three pages whose positions are known, 4 of 13 land on one where 3.6 are expected, so the drift they cause is not computable from the transcription's own word structure.
+  * Word starts are 27.7 % of 03.jpg's runes, 25.6 % of 04.jpg's and 30.4 % of 14.jpg's; the recovered interrupters land on one 3 of 7 (p 0.30), 1 of 4 (0.69) and 0 of 2 (1.00), pooled 4 of 13. This closes the hint K-COR-74 left open from four positions and it closes the practical hope that followed from it - that a page's word delimiting would let a screen resynchronise without a key. The pattern has to be searched (K-COR-81), and nothing cheaper is available.
+  * evidence: `analysis/lane_398_interrupter_words.json`*
 * **K-STR-01** [bounded]: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
   * evidence: `analysis/audit_pass2.json`*
@@ -1737,6 +1740,10 @@ Drifted:
   * method: Every substring of length 8 to 24 runes of a slab of each corpus the repo collected for the purpose (Old English rune poem, Mabinogion, Self-Reliance, thematic word list, expanded word list, the KJV, Kris Yotam's runes), deduplicated, both signs, on the eighty-rune prefix of all sixty unsolved blocks, rune-quadgram score. The same sweep with each slab's runes permuted keeps the lengths, the key count and the length mix and destroys the phrases, and gives the matched null (analysis/lane_397_corpora_keys.py).
   * result: Excluded. Real: 101 133 keys, best unsolved block z 9.26 (page 24) and 8.54 (page 57); the four blocks above them are again the known pages - 14, 3, 13, 2 - recovered through DIUINITY and FIRFUMFERENFE, which are in the pool because Kris Yotam's file carries the book's own runes. Permuted null: max z 10.30 on an unsolved block, so the real family does not clear its own null. Median z is 7.04 real against 7.17 null, i.e. the two sweeps are indistinguishable away from the known pages.
   * artifacts: `analysis/lane_397_corpora_keys.py`
+* **EXP-398-INTPOS** [negative] Do the interrupters stand at word starts, and could that give a drift correction without a key?
+  * method: Lane 388 recovered all seven of 03.jpg's interrupter positions and four of 04.jpg's by search; 14.jpg's two are known from reading, and the page is located in the master text at offset 2 389 with agreement 1.000. Parse the master's own delimiters to mark every word start, then compare the thirteen recovered positions with them, per page and pooled, against four thousand random draws of the same count from the same page (analysis/lane_398_interrupter_words.py).
+  * result: No. Word starts are 27.7 %, 25.6 % and 30.4 % of the three pages' runes; the interrupters land on one 3 of 7, 1 of 4 and 0 of 2 times, pooled 4 of 13 against 3.6 expected, with per-page p 0.30, 0.69 and 1.00. The 'tends to open a word' hint of K-COR-74 was four positions out of seven and does not survive the full set. So the drift each interrupter causes cannot be computed from the transcription's word delimiting, and searching the pattern (K-COR-81) remains the only way to resynchronise a block.
+  * artifacts: `analysis/lane_398_interrupter_words.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

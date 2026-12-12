@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 116 |
+| ПРОВЕРЕНО | 117 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 67 |
 | ОПРОВЕРГНУТО | 42 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 161 |
-| **всего записей** | **413** |
+| экспериментов всего | 162 |
+| **всего записей** | **415** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -103,6 +103,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-81` | An interrupter is a phase fault in the transcription, and its pattern is recoverable: decoding so that the key skips the transcribed interrupter runes restores a solved page whole, and the recovered… | 03.jpg's 394 runes read under DIVINITY with the key advancing only at unskipped runes: block 2 needs {48, 74, 84, 132, 159, 160, 250} and yields WELCOME, PILGRIM TO THE GREAT JOURNEY TOWARD THE END OF ALL THINGS ... ULTIMATELY YOU WILL DISCOVER AN END TO SELF, 27 of the page's 33 documented words in order against 6 wi… | `lane_388_interrupters.py` |
 | `K-COR-82` | 04.jpg's plaintext is now in the map, and its key stream is 03.jpg's DIVINITY stream continued across the page break without a restart; its four interrupters fall at positions 27, 49, 71 and 120. The… | Read from the master runes, whose attribution to 03.jpg and 04.jpg is exact (agreement 1.000 at offsets 0 and 394, 251 + 143 = 394; K-COR-71 explains why the transcription's own page marks do not fall here). The page reads: MAY EMERGE WISDOM. YOU ARE A BEGUN TO YOURSELF. YOU ARE A LAW UNTO YOURSELF. EACH INTELLIGENCE… | `lane_387_04jpg.py` |
 | `K-COR-83` | Interrupters are recoverable blind from a page's own runes on both periodic-key pages, and the recovered counts are the ones reading gives: seven on 03.jpg (1.8 % of runes) and two on 14.jpg (0.6 %). | Subset search over each page's F runes crossed with every rotation of its stated key, ranked by rune quadgram: 03.jpg returns {48, 74, 84, 132, 159, 160, 250} and 14.jpg {49, 58}, against the counts K-COR-73 and K-COR-76 record independently; word recall against the published plaintext is 0.82 against 0.18 rigid on 03… | `lane_393_density.json` |
+| `K-COR-85` | The interrupters do not stand at word starts: on the three pages whose positions are known, 4 of 13 land on one where 3.6 are expected, so the drift they cause is not computable from the transcriptio… | Word starts are 27.7 % of 03.jpg's runes, 25.6 % of 04.jpg's and 30.4 % of 14.jpg's; the recovered interrupters land on one 3 of 7 (p 0.30), 1 of 4 (0.69) and 0 of 2 (1.00), pooled 4 of 13. This closes the hint K-COR-74 left open from four positions and it closes the practical hope that followed from it - that a page'… | `lane_398_interrupter_words.json` |
 | `K-EX-12` | Any additive keystream whose monogram is that of human-language text is excluded by the monogram alone, at 23 sigma or better | c = p + k mod 29 with p and k independent forces the ciphertext monogram to be their convolution. Convolving the book's register with an English key predicts IoC x 29 = 1.0130 at the weakest, and the corpus reads 0.99984 +- 0.00057, so the class dies by mechanism rather than by exhaustion: no further keytext is worth… | `lane_211_monogram_bound.py` |
 | `K-EX-29` | Five-rune repeating keys are excluded: all 20 511 149 of them were run against all sixty unsolved blocks, with the control page recovered at rank 1, and no page produced a single dictionary word pair. | Best score -3.5757 (block 65) against the control's -3.103 and against a top-250 false-positive floor of about -3.9; mean of the sixty bests -3.865. The phrase certificate returns zero pairs on all sixty pages and a longest dictionary word of five letters, i.e. the level of accident. This closes the five-rune row of t… | `lane_319_five_keys.py` |
 | `K-EX-30` | The 256-byte payload is not the body's keystream, rigidly or driftingly: over every phase, every block and four conventions no block beats a random pad, and the repair decoder scores it below chance. | Best phase z = 3.25 against a measured 200-pad null, which is the multiplicity level for 60 blocks x 4 conventions; zero blocks beat the null maximum. Repair decode: payload -4.0909, random pad -4.2501, reference English about -3.0. This closes K-OPEN-15 in the drifting direction, where K-EX-28's lag-256 coincidence t… | `lane_378_payload_pad.py` |
@@ -463,6 +464,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-394-DRIFT` | Does the phase drift cost a screen the key, and how much does a phase-free screen buy? | pass | `` |
 | `EXP-395-FRATE` | Do the unsolved blocks carry interrupters at all, and can the F rate count them? | inconclusive | `` |
 | `EXP-397-CORPORAKEYS` | Is the key a phrase out of somebody else's book - the rune poem, the Mabinogion, Emerson, the KJV? | negative | `` |
+| `EXP-398-INTPOS` | Do the interrupters stand at word starts, and could that give a drift correction without a key? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
