@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 61 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 119 |
-| **всего записей** | **331** |
+| экспериментов всего | 121 |
+| **всего записей** | **333** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -381,6 +381,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-326-SIXCOST` | Is a six-rune key enumerable - 594 823 381 candidates - with a coarse screen, and what does that screen cost in power and in time? | inconclusive | `` |
 | `EXP-328-CRIB-REPRO` | Does the stated Vigenere convention actually reproduce the book's own Vigenere pages rune for rune, as K-COR-46 asserts? | negative | `` |
 | `EXP-335-CRIB-DECODE` | Does the stated Vigenere convention decrypt 14.jpg to the koan the corpus prints beside it, even though re-enciphering that printed English cannot re… | pass | `` |
+| `EXP-336-VDELETE-PLANT` | Does the deletion-class instrument recover a corpus-length plant whose key is glibc's own stream at a known seed, before its silence on the corpus is… | pass | `` |
+| `EXP-336-VDELETE-RATE` | What does the resumed full-range glibc sweep actually cost, and what bar will its result be judged by? | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

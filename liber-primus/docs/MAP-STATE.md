@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **212** — bounded 61, established 86, open 23, superseded 38, unverified 4
 
-experiments: **119**
+experiments: **121**
 
 ## Frontier
 
@@ -116,7 +116,7 @@ Drifted:
 * **K-EX-15** — bounded negative: Hash-expanded keystreams from book-grounded secrets: negative, and the bound is the secret list
   * 1 926 streams, best full decode -7.46 against readable -4.24. Bounded in the way that matters: the hash constructions are exhaustive (three standard expansions, three hashes, both signs, unbiased symbol extraction), but the secret list is 107 entries -- this says nothing about a secret that is not a word or number the book itself puts on the page.
 * **K-EX-16** — bounded negative: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
-  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
+  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones. Rate corrected and the gate closed: EXP-336-VDELETE-PLANT recovers a corpus-length plant at rank 1 of 4 096 (score -2.7965 against a -3.582 null), and EXP-336-VDELETE-RATE measures the resum…
 * **K-EX-17** — bounded negative: The chain/differential class is refuted: the first difference of LP2 is not a language
   * if c_i = c_i-1 + p_i then the first difference is the plaintext, so its monogram must look like a language; it measures IoC x 29 = 1.0266 against ~1.7 needed, quadgram score -7.463 which is noise, and the second difference is flatter still (1.0026). The same model also fixes the doublet rate to the plaintext frequency of rune F, demanding 0.0067 against 0.022 for English (~12 sigma). Both signs and both orders are covered
 * **K-EX-18** — bounded negative: Every keystream independent of the plaintext is excluded as the LP2 block's direct keystream: for c = p + k with any plaintext, P(c_i = c_i+1) is exactly 1/29, and the book gives 1/150
@@ -673,7 +673,7 @@ Drifted:
   * 1 926 streams, best full decode -7.46 against readable -4.24. Bounded in the way that matters: the hash constructions are exhaustive (three standard expansions, three hashes, both signs, unbiased symbol extraction), but the secret list is 107 entries -- this says nothing about a secret that is not a word or number the book itself puts on the page.
   * evidence: `analysis/lane_218_hash_streams.py`*, `analysis/lane_218_hash_streams.json`*
 * **K-EX-16** [bounded]: The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being re-swept with the exact deletion DP
-  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones.
+  * K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones. Rate corrected and the gate closed: EXP-336-VDELETE-PLANT recovers a corpus-length plant at rank 1 of 4 096 (score -2.7965 against a -3.582 null), and EXP-336-VDELETE-RATE measures the resum…
   * evidence: `analysis/lane_gpu_twooffset.py`*, `analysis/lane_gpu_twooffset.log`
 * **K-GEN-01** [superseded]: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
@@ -1417,6 +1417,14 @@ Drifted:
   * method: The corpus's own rune block for 14.jpg was read with the stated key in both directions, all thirteen phases, both treatments of the literal F, and offsets 0-12, and each reading was compared with the printed translation by edit distance; the winning reading was then rendered (analysis/lane_335_crib_decode.py).
   * result: Reading with sign -1, phase 7 and nine runes of page matter skipped recovers fluent English from the forty-ninth rune: '...FERENCE HESAID WHEN ASKED BY ASTUDENT TO EXPLAIN WHAT THAT MEANT THE MASTER SA...', which is the printed translation word for word. The edit distance to the printed English stays at 154 of 220 because the head of the block is decorative and the translation's letter count is not the rune count - the same mismatch that made re-encipherment fail.
   * artifacts: `analysis/lane_335_crib_decode.py`
+* **EXP-336-VDELETE-PLANT** [pass] Does the deletion-class instrument recover a corpus-length plant whose key is glibc's own stream at a known seed, before its silence on the corpus is allowed to count?
+  * method: A plant of the corpus's own length was enciphered with glibc random()%29 at seed 200001 with 220 rune deletions, then the same GPU kernel that sweeps the family was pointed at the 4 096 seeds around the truth (analysis/lane_gpu_twooffset.py plant glibc 1200).
+  * result: Recovered at the first attempt: 980 of 1 200 runes printed, 220 dropped, the true seed comes back at rank 1 of 4 096 with score -2.7965 while the family null sits at -3.582. The instrument therefore sees the deletion class it is being used to exclude.
+  * artifacts: `analysis/lane_gpu_twooffset.py`
+* **EXP-336-VDELETE-RATE** [inconclusive] What does the resumed full-range glibc sweep actually cost, and what bar will its result be judged by?
+  * method: The checkpointed sweep analysis/gl_vdelete.json was resumed from seed 45 424 640 over the full range 0..2^32 on the GPU (cuda, chunk 131 072, n = 1 200, smax = 4), and its progress was read twice a minute apart to measure the rate rather than quote one.
+  * result: It runs at 17 476 seeds a second, not the 4 000-7 000 the CPU figure gave, so the remaining space costs about 67 hours rather than 200 and it is running now with a checkpoint every chunk. The bar it will be judged by is calibrated on its own cells: all-cell null -3.5827 +- 0.0167, bar -3.4312 at z_N 9.07 for 2^32 cells (lane 144's tail correction, not a Gaussian five). At the resume point the best of 45 million seeds is -3.4717, which is below that bar.
+  * artifacts: `analysis/gl_vdelete.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
