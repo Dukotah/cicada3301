@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 |---|---:|
 | ОТКРЫТО | 25 |
 | ПРОВЕРЕНО | 99 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 63 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 64 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 139 |
-| **всего записей** | **368** |
+| экспериментов всего | 140 |
+| **всего записей** | **370** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -178,6 +178,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-COR-69` | No periodic keystream with a period from 2 to 300 is present, and this negative has a measured sensitivity: a real period-13 key at the same length and under the same repair reaches chi-square 574.8… | EXP-325-DIFFSPEC. The statistic is the chi-square of the full difference distribution c_i - c_i+d for each lag, which keeps all twenty-nine classes where the earlier equality-only spectrum kept one, and it is calibrated against a permutation null that preserves each page's monograms and length (400 shuffles: median 53… | `lane_325_difference_spectrum.py` |
 | `K-COR-70` | The book's own rune stream is not the pad: every offset of the master (forwards and reversed) and of the readable pages was tried as a page-length running key under the repair model, and no page yiel… | EXP-322-SELFPAD. Four readings, 15 933-rune master and 2 058-rune readable pad, every offset, the lane-316 window screen and the two-draw decoder, all fifty-eight unsolved pages. Best scores -3.1215 / -3.934 / -3.9123 / -3.934 against a genuine decode's -2.7 to -3.05, and zero pair hits everywhere. The readable-pad ha… | `lane_322_self_pad.py` |
 | `K-COR-74` | The solved pages' interrupters are not explained by repeat-hiding or by writing plaintext F runes, and what is left is a weak positional hint: they tend to open a word. | On 03.jpg the rig's beam chooses 7 of 16 F runes as interrupters, none of them across a plaintext doublet or a ciphertext doublet, and 4 of the 7 immediately follow a word separator against 1 of the 9 rejected F runes (one-sided Fisher p = 0.038); one also precedes a line break. On 14.jpg, 2 of 5 are chosen and one of… | `lane_364_interrupters.py` |
+| `K-COR-75` | The F rune does not mark word starts in the unsolved body - enrichment 1.143 against a spread over the 29 classes of mean 1.000 and sd 0.078 - so the solved pages' interrupter hint does not become a… | 12 956 body runes, baseline 0.2234 of all runes follow a separator, F 0.255 (117 of 458). The class maximum is 1.152 (E) and the minimum 0.887 (S), so F sits inside the accidental spread. This closes the one lead K-COR-74 opened in the only place it could have mattered: a decoder of the body learns nothing from where… | `lane_366_f_positions.py` |
 | `K-EX-01` | One-time pad / uniformly random keystream | ciphertext-only entry is information-theoretically closed; no statistic can open it · OTP theorem; `LP2-PLAN…` §11 | `LP2-PLAN-BY-IMPACT-2026-12.md` |
 | `K-EX-02` | Simple substitution, Vigenère (all periods), autokey, chain addition | excluded by IoC + doublet + word-structure constraints · upstream ledger; our K-STAT-01/02 agree · [promoted unverified -> bounded 2026-12-11] argued from measurements we now hold: a substitution leaves IoC x 29 unchanged, and the block reads 1.00203 where English reads ~1.7 (K-STAT-28), so substitution is out; a peri… | `audit_pass4.json` |
 | `K-EX-04` | Word-level codebook | K-STR-04 · lane 197 · [promoted unverified -> bounded 2026-12-11] the word-level codebook negative is K-STR-04's, whose planted control scores 30 against a null p95 of 19 -- so the negative has demonstrated power | `lane_197_word_repeats.py` |
@@ -418,6 +419,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-357-03DIVINITY` | Is image 03.jpg solved, as this repo's own SOLVED-PAGES.json claims, and is the claim in the map? | pass | `` |
 | `EXP-364-SKIPRULE` | Are the solved pages' interrupters hiding would-be repeats, marking word boundaries, or writing plaintext F runes? | pass | `` |
 | `EXP-365-REALDEC` | Handed a real solved page's own keystream, does the ladder's decoder give the page back, as the synthetic control of EXP-345 assumes it does? | pass | `` |
+| `EXP-366-FPOSITIONS` | Do F runes mark word starts in the unsolved body, as the solved pages' interrupters hint, and would that be a usable crib? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
