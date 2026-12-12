@@ -21,7 +21,7 @@
   "audit"
  ],
  "counts": {
-  "total": 436,
+  "total": 439,
   "by_status": {
    "open": 20,
    "superseded": 5,
@@ -29,7 +29,7 @@
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 144,
+   "measured": 147,
    "audit": 63,
    "inconclusive": 14
   }
@@ -17521,6 +17521,75 @@
    ],
    "reproduce": "cd liber-primus/analysis/round49/W2-lenmatch; python control.py && python run.py",
    "reopens_if": "A text outside the library is proposed."
+  },
+  {
+   "id": "R49-C13-TWOLAYER-COLLIDE",
+   "round": "49/C13",
+   "lane": "challenges/examples/c13_collide_luxia.py",
+   "date": "2026-12-12",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C13's COLLIDE direction (opened 2026-11-30 by C11's crossing, previously 0/40 and unattempted): given ONLY (C, K) of length L=240 under V-TWOLAYER (strict filter with a second shift layer changing w.p. ~0.186), construct an INDEPENDENT English plaintext and a legal shift trajectory (<= the truth's own jump count) that reproduce C rune-for-rune while scoring as genuine English - i.e. show V-TWOLAYER is NON-IDENTIFIABLE from 240 runes.",
+   "threshold": "Fixed in challenges/c13_twolayer_identifiability.py before any submission (CHALLENGES.md C13): a plant passes iff the attack returns a SECOND reading (LCS vs the true plaintext < 0.85), legal (jump cost <= the truth's own count), reproducing C exactly, and scoring above the English bar; variant passes at >= 0.80 of plants. The checker picks the seeds; the contributor cannot tune to them.",
+   "positive_control": "passed",
+   "control_detail": "Checker --self-test re-run here: the gate rejects a free shift (shift cost ~226-237 jumps > budget ~40), rejects the echoed true reading (0/12, 'same reading not a second one'), and passes the reference beam GIVEN the true shift (12/12, 1.000). So the gate admits only a genuinely distinct, legal, English collision.",
+   "null": "The checker's own rejections: an echo of the true reading and any over-budget (free) shift both FAIL, as shown in --self-test.",
+   "result": "CROSSED. Graded here on two fresh maintainer seeds the contributor never used (their dev 20261210, held-out 404): seed 1337042 35/40 = 0.88 (Wilson 0.739-0.945), seed 88150231 38/40 = 0.95 (Wilson 0.835-0.986), both >= 0.80 -> PASS; mean recovery ~0.49-0.51 (LCS ~0.55, below the 0.85 identity bar = genuinely distinct plaintext), wrong-key bar ~-4.7 to -4.8, collide answers 36/38. Contributor reported 39/40 and 40/40 on their own seeds. V-TWOLAYER is non-identifiable at L=240 in the COLLIDE direction.",
+   "coverage": "The COLLIDE direction of C13 at L=240 under V-TWOLAYER with the published jump-change rate 0.186. Does NOT establish the RECOVER direction, nor bound recoverability at other L or other second-layer rates.",
+   "reproduce": "python challenges/c13_twolayer_identifiability.py challenges/examples/c13_collide_luxia.py --plants 40 --seed 1337042",
+   "reopens_if": "A RECOVER-direction result at L=240, or a COLLIDE claim that fails to reproduce on a fresh maintainer seed, or a different second-layer rate where the collision cannot be constructed under budget.",
+   "evidence": [
+    "challenges/examples/c13_collide_luxia.py",
+    "challenges/c13_twolayer_identifiability.py"
+   ],
+   "notes": "Contributor: Luxia (陆夏, zhangkaige1226@gmail.com), submitted via eighthball888, PR #35 merged 2026-12-12, result write-up #36; AI-assisted (Google Antigravity) under the contributor's direction. Independently adjudicated here on two fresh maintainer seeds (1337042, 88150231) that the contributor never saw, after a security review (stdlib + repo lp only; the sole np.load is allow_pickle on the repo's own committed panel) and an anti-gaming check (defines only attack(C,K); no seed/truth/label access, no checker import, no frame inspection). The checker verifies the returned plaintext+shift independently, so a cheating attack that returned the true reading would fail the gate (shown in --self-test). Closes the C13 open question in the COLLIDE direction; the RECOVER direction remains open."
+  },
+  {
+   "id": "R49-C9-VNULL-DECODER",
+   "round": "49/C9",
+   "lane": "challenges/examples/c9_vnull_luxia.py",
+   "date": "2026-12-12",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C9 (re-scoped by R47-H2): recover plaintext enciphered under V-NULL (a null-insertion rejection loop) that the reference beam (skipdecode.beam_decode, the C3 reference) cannot read - it scores V-NULL 0/40.",
+   "threshold": "Fixed in challenges/c9_rejection_loops.py before submission (CHALLENGES.md C9): C3 gates 7/7 AND >= 0.80 of V-NULL plants recovered, with wrong-key false-positive ~0. The checker picks the seeds.",
+   "positive_control": "passed",
+   "control_detail": "KEYSKIP control (the construction the reference beam represents) recovers 40/40 = 1.000 on both fresh seeds; the reference-beam baseline reads V-NULL 0/40 and V-BACK 0/40 (checker --self-test), confirming the challenge is real.",
+   "null": "Wrong-key false-positive rate, measured by the checker: 0.00 on both scored seeds.",
+   "result": "CROSSED. Graded here on two fresh maintainer seeds (contributor dev seeds 4811 and 921466544661838667 not reused): seed 1337042 V-NULL 35/40 = 0.88 (KEYSKIP 1.00, V-BACK 1.00, wrong-key FP 0.00, C3 7/7); seed 88150231 V-NULL 38/40 = 0.95 (same controls). Both clear 0.80. V-DEFER (an extra, non-scored variant) is 0.60/0.82 and not required. Contributor reported V-NULL 34/40 on dev and held-out registers Kant 36/40, KJV Job 32/40.",
+   "coverage": "V-NULL recovery at L=240 under the C3 running-key/skip-filter family. Does NOT cover V-DEFER robustly, nor registers beyond the English dev/held-out set (English-only, doctrine L7-A).",
+   "reproduce": "python challenges/c9_rejection_loops.py challenges/examples/c9_vnull_luxia.py --plants 40 --seed 1337042",
+   "reopens_if": "A V-NULL claim that fails to reproduce on a fresh maintainer seed, or a V-NULL variant/parameterization outside the checker's family.",
+   "evidence": [
+    "challenges/examples/c9_vnull_luxia.py",
+    "challenges/c9_rejection_loops.py"
+   ],
+   "notes": "Contributor: Luxia (陆夏, zhangkaige1226@gmail.com), submitted via eighthball888, PR #37 merged 2026-12-12, result write-up #38; AI-assisted (Google Antigravity) under the contributor's direction. Independently adjudicated here on two fresh maintainer seeds (1337042, 88150231). Security-clean (stdlib + repo lp; the sole np.load is allow_pickle on the repo's own committed panel); defines only decode(C,K,sign); no seed/truth/label access. C3 gates run the submission in an isolated child process. Scored variant is V-NULL; the reference beam reads it 0/40, so this is the first reader of that rejection loop here."
+  },
+  {
+   "id": "R49-C2-LLR-RECOGNIZER",
+   "round": "49/C2",
+   "lane": "challenges/examples/c2_llr_luxia.py",
+   "date": "2026-12-12",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C2 (#16): recognize plaintext in SHORT rune windows (L=6/8/10/12) better than the quadgram baseline of TPR 0.408 at 1% FPR, by at least +0.05 on a held-out text.",
+   "threshold": "Fixed in challenges/c2_short_recognizer.py (CHALLENGES.md C2): +0.05 TPR@1%FPR over the 0.408 baseline on a held-out text. The checker samples windows; the submission's score(idx) never sees labels.",
+   "positive_control": "passed",
+   "control_detail": "The checker's own vs-uniform / vs-shuffled / vs-both measurement on freshly sampled windows; the baseline (0.408 quadgram) is the fixed comparator the submission must beat.",
+   "null": "Non-plaintext windows (uniform random runes and length-matched shuffles of real plaintext), at the checker's 1% FPR operating point.",
+   "result": "CROSSED. Graded here on two fresh maintainer seeds (contributor dev 4811 not reused): seed 1337042 headline 0.621 (vs both, mean over L=6/8/10/12), seed 88150231 0.637 - both >> the 0.408 baseline (+0.21). Contributor reported dev 0.614 and five unseen held-out registers (KJV Job 0.881, Kant 0.898, Milton 0.844, Dracula 0.838, Aeneid 0.817) vs quadgram 0.50-0.59, with a runtime assert enforcing zero overlap with the training corpora.",
+   "coverage": "English-plaintext recognition in short windows (doctrine L7-A: English-only by construction, disclosed as the contributor's Doctrine Rule 5 caveat). It recognizes plaintext-vs-noise; it is not a decoder and does not read a key.",
+   "reproduce": "python challenges/c2_short_recognizer.py challenges/examples/c2_llr_luxia.py --seed 1337042",
+   "reopens_if": "A recognizer claim that fails to reproduce on a fresh maintainer seed, or a non-English register where the +0.05-over-baseline margin does not hold.",
+   "evidence": [
+    "challenges/examples/c2_llr_luxia.py",
+    "challenges/c2_short_recognizer.py"
+   ],
+   "notes": "Contributor: Luxia (陆夏, zhangkaige1226@gmail.com), submitted via eighthball888, PR #34 merged 2026-12-12, write-up on #16; AI-assisted (Google Antigravity) under the contributor's direction. Independently adjudicated here on two fresh maintainer seeds (1337042, 88150231). Security-clean (the sole np.load is allow_pickle on the repo's own committed panel); defines only score(idx); no label/seed access. English-only recognizer (doctrine L7-A), which is inherent to the C2 task, not a defect."
   }
  ],
  "round18_merged": "2026-08-26"
