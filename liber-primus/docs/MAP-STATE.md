@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **257** — bounded 68, established 119, open 23, superseded 43, unverified 4
+claims: **258** — bounded 68, established 120, open 23, superseded 43, unverified 4
 
-experiments: **166**
+experiments: **168**
 
 ## Frontier
 
@@ -731,6 +731,9 @@ Drifted:
 * **K-INST-38** [bounded]: Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z only because its null collapses onto the smoothing floor.
   * 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and 58.1 (sd 0.040); 1.0 gives 108.0 and 123.0 with sd 0.004 - degenerately flat, since unseen quadgrams all sit at the smoothing floor and any decode that touches the book's own phrases scores alike. The true key ranks first in every cell. Practical reading: rebuild the screens' mo…
   * evidence: `analysis/lane_402_register.json`*
+* **K-INST-39** [established]: The rigid prefix screen loses a six-rune key on a page carrying an early interrupter - z as low as 2.9, an implied pool of a million keys against a keep of 300 - and a screen whose windows each pick their own phase, scored with the book's own register, holds z 18 to 27 on every such planting.
+  * Six plantings of six-rune keys into real book English with four interrupters, against 100 000 random keys. Rigid prefix, KJV table: z 2.86 to 14.18, median 7.28; rigid with the half-mixture: 3.48 to 18.29, median 10.29. Phase-free windows with the half-mixture: 18.22 to 26.74, median 25.06, implying fewer than one random key of the 594 823 381-member space beats the true key in every case. The damage tracks the first interrupter's position - at rune 13 the rigid screen leaves the key at 152 000, at rune 45 at under one - which is the drift of K-COR-81 acting on the screen rather than on a dec…
+  * evidence: `analysis/lane_404_phasescreen.json`*, `analysis/lane_403_pool.json`*
 
 ### 5. What is still alive
 
@@ -1776,6 +1779,14 @@ Drifted:
   * method: Assemble 3 485 runes of the book's own plaintext - the cleartext blocks plus the documented plaintext of six solved pages - build a 29^4 quadgram distribution with alpha = 0.5 smoothing, and mix it into the KJV table at weights 0, 0.25, 0.5 and 1. Then score both solved pages' true keys against 60 random keys of the same length with qforward under each mixture (analysis/lane_402_register.py).
   * result: The register matters to the ranking and the mixture is where it is safe to use it. KJV alone gives z 36.2 (03.jpg) and 47.2 (14.jpg); a quarter of the book's own distribution gives 45.7 and 66.1; half gives 52.7 and 58.1; the book alone gives 108.0 and 123.0 but its null spread collapses from 0.086 to 0.004, because with 3 485 runes the unseen quadgrams all sit on the smoothing floor and every wrong key scores the same. So the book-only figure is not comparable power - it is a statistic that rewards landing on any seen quadgram - and the honest gain is the 25 to 40 per cent a quarter-to-half …
   * artifacts: `analysis/lane_402_register.py`
+* **EXP-403-POOL** [pass] What pool width does a true six-rune key need under the prefix screen, and does the register mixture buy it?
+  * method: Plant six-rune keys in 187 runes of real book English at three channels - honest, with the body's 2 per cent repair, and with four interrupters - score the hundred-rune prefix against 200 000 random keys of the same length with the KJV table and with the half-mixture of the book's own register, and convert the true key's z to the number of random keys of the 29^6 = 594 823 381 space expected to beat it (analysis/lane_403_pool.py).
+  * result: Honest and repaired keys are in no danger: z 27.9 to 29.3 (KJV) and 38.4 to 40.2 (mixture), which implies less than one random key of the whole space beats them, against the campaign's keep of 300. The interrupted channel is the opposite: z 0.29, 1.57 and 19.05 for the three plantings, implying a pool of 2.3e8, 3.5e7 and under one. The spread is where the first interrupter falls, since a fixed phase is wrong from that position on, and it means such a page's key is thrown away before the fine stage ever sees it.
+  * artifacts: `analysis/lane_403_pool.py`
+* **EXP-404-PHASESCREEN** [pass] Does a screen that lets each window pick its own phase recover the interrupted cases?
+  * method: The same plantings, six of them so the interrupter positions vary, scored two ways against 100 000 random keys: the rigid prefix the sweep uses, and twenty-five-rune windows each taking whichever of the key's six phases reads best, standardised by the measured window nulls and summed (K-INST-33). Both plaintext tables, and the true key's z converted to an implied pool rank (analysis/lane_404_phasescreen.py).
+  * result: Yes, decisively. Rigid: z 2.86 to 14.18 under KJV and 3.48 to 18.29 under the mixture, worst when the first interrupter is at rune 13, where the implied pool is 1.24 million under KJV and 152 000 under the mixture - both far outside a keep of 300. Phase-free: z 15.1 to 21.7 under KJV and 18.2 to 26.7 under the mixture, implying less than one random key of the whole space in every one of the six plantings. So the phase-free screen with the book's own register keeps every interrupted key, and the rigid screen loses some.
+  * artifacts: `analysis/lane_404_phasescreen.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
