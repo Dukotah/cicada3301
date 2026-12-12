@@ -49,6 +49,10 @@ def main():
     ap.add_argument("--plant", default="")
     ap.add_argument("--plant-interrupters", default="3,12,26,40")
     ap.add_argument("--plant-from", type=int, default=9)
+    ap.add_argument("--windows", type=int, default=4,
+                    help="coarse-screen windows; eight halves the cost of dropped runes (K-INST-54)")
+    ap.add_argument("--tag", default="",
+                    help="suffix for the state file, so a second screen keeps its own results apart")
     args = ap.parse_args()
 
     if args.threads:
@@ -69,7 +73,7 @@ def main():
               % (l384.translit(np.array(planted)), pos, len(src), len(ct)), flush=True)
     else:
         ct = np.array([IDX[c] for c in pages[args.page - 1] if c in IDX], dtype=np.int64)
-    path = os.path.join(HERE, "lane_417_page%d_shard%d.json" % (args.page, args.shard))
+    path = os.path.join(HERE, "lane_417_page%d_shard%d%s.json" % (args.page, args.shard, args.tag))
     if os.path.exists(path):
         state = json.load(open(path))
     else:
@@ -85,7 +89,8 @@ def main():
     while start < stop:
         end = min(start + args.chunk, stop)
         idx = np.arange(start, end, dtype=np.int64)
-        sc = cscreen.scores(ct32, keys_of(idx), QLOG, windows=4, spans=((0, 2), (2, 4)))
+        sc = cscreen.scores(ct32, keys_of(idx), QLOG, windows=args.windows,
+                            spans=((0, args.windows // 2), (args.windows // 2, args.windows)))
         pool_idx = np.concatenate([pool_idx, idx])
         pool_sc = np.concatenate([pool_sc, sc])
         k = min(args.pool, pool_idx.shape[0])
@@ -111,7 +116,7 @@ def main():
         return 0
 
     keys = keys_of(pool_idx)
-    fine = cscreen.scores(ct32, keys, QLOG, windows=8)
+    fine = cscreen.scores(ct32, keys, QLOG, windows=args.windows + 4)
     order = np.argsort(-fine)[:50]
     conf = np.array([qforward.forward_marginal([int(x) for x in ct], [int(x) for x in keys[j]], QLOG) for j in order])
     best = order[int(np.argmax(conf))]

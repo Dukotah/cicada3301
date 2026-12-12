@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **272** — bounded 70, established 132, open 23, superseded 43, unverified 4
+claims: **276** — bounded 70, established 136, open 23, superseded 43, unverified 4
 
-experiments: **183**
+experiments: **187**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,7 +22,6 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
-* K-INST-48 — analysis/lane_417_csweep.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -593,6 +592,18 @@ Drifted:
 * **K-INST-50** [established]: Inside one alignment the interrupter set is not identifiable: on the plant four (rotation, skip) pairs lie within 0.1 quadgram units and all read the page, the true set second by 0.009 but first on rune agreement at 0.957.
   * Brute force over six rotations and the 512 subsets of the plant's nine F runes, compared against the cleartext it was built from. An interrupter that replaces a plaintext rune costs one letter and one key step, so skipping it or not, compensated by a rotation, leaves every later position aligned: the pair is degenerate and the objective can only rank the alignment. What that means for the book: on a real page an interrupter is the plaintext F written bare (K-COR-76), so a wrong skip set invents a letter and is visible, and the objective separates it; on a page whose interrupters displace a pl…
   * evidence: `analysis/lane_420_identify.json`*
+* **K-INST-51** [established]: Two pages' key pools can be intersected as a test of key reuse, with the null T^2/N a pair: with the bodies finished so far twenty-eight pairs share nothing at any depth where chance expects 0.75, and at fifty-six blocks the depth-50 bar stands at 0.007 coincidences.
+  * A per-page screen cannot couple pages, but the pools it leaves can: two independent pools of T keys out of 594 823 321 share T^2/N on average, 0.027 a pair at T = 4 000 and 5e-6 at T = 50. Seven body pages, twenty-eight pairs: observed zero at depths 4 000, 1 000, 500, 100 and 50 against expected 0.753, 0.047, 0.012, 0.0005 and 0.0002. Too few pairs yet to be a negative, and the instrument's value is scheduled: at fifty-six blocks the depth-4 000 null is forty-one coincidences to sift and the depth-50 bar is unreachable by chance, so any hit there is a candidate for a reused key (analysis/lan…
+  * evidence: `analysis/lane_421_joint.py`*, `analysis/lane_421_joint.json`*
+* **K-INST-52** [established]: The sweep's statistic is calibrated against a planted English page: the best of 594 823 321 keys reaches -12.164 there and only -18.767 to -19.874 on the six body pages measured, a 6.6-unit margin, with qforward separating them by 1.9.
+  * Both numbers are maxima over the same space, so the comparison is between extremes, not between typical draws: the plant (cleartext of block 9 under a six-rune key with interrupters and re-draws) tops out at -12.164 coarse and -11.727 qforward; the body pages 16 to 21 top out at -18.767, -19.315, -19.392, -19.304, -19.874 and -19.466, with qforward -13.676 to -13.765. Consequence for the map: a page carrying a six-rune key could not hide inside the band a full-space sweep produces, so each page's verdict is a calibrated negative rather than an absence of evidence (analysis/lane_422_page_table…
+  * evidence: `analysis/lane_422_page_table.json`*
+* **K-INST-53** [established]: The full-space sweep would find a six-rune key on a page carrying the body's measured 1.8 per cent interrupters with six units to spare, stays visible up to about five per cent dropped runes, and goes blind past ten: deletions, not interrupters, are what could hide a key from it.
+  * Planted cleartext scored by the sweep's own screen against the ceiling a complete sweep reaches on a real body page (-18.767). Interrupters: -12.164 clean, -12.731 at four, -14.851 at eight, -18.574 at twenty (10.7 per cent) - nearly free because each window picks its own phase. Deletions: -16.227 at two per cent with four interrupters, -17.488 at five, -19.193 at ten, i.e. below the ceiling. The body's measured interrupter density is 1.8 per cent (K-COR-83), so the sweep's per-page negative stands as a statement about keys under a page with that fault level; it would not stand if the body al…
+  * evidence: `analysis/lane_423_power.json`*, `analysis/lane_423_power.py`*
+* **K-INST-54** [established]: Eight windows instead of four cuts the deletion penalty from 7.0 quadgram units to 1.1 at ten per cent dropped runes, while costing nothing on a clean page - so the cure for a deletion fault is finer re-phasing, not a bigger key space.
+  * Window ladder on the eight-hundred-rune plant: clean scores -13.144, -12.164, -13.081 and -12.902 at two, four, eight and ten windows; at five per cent dropped runes -15.929, -16.227, -14.229, -15.705; at ten per cent -16.525, -19.193, -16.602, -17.063. Eight windows is the best setting at both fault levels and is level with four on a clean page, so a sweep at eight windows covers a deletion fault the current four-window sweep cannot see, at 2.5 times the screening cost (twenty minutes a page on fourteen threads).
+  * evidence: `analysis/lane_423_power.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -1897,6 +1908,22 @@ Drifted:
   * method: Every rotation and every one of the 512 subsets of the plant's nine F runes is decoded and scored, and each candidate is compared rune for rune with the cleartext the plant was built from - so the answer is read off against the truth rather than inferred from the score (analysis/lane_420_identify.py).
   * result: Only up to the alignment's equivalence class. The truth, rotation zero with skips 3, 12, 26 and 40, is second on the objective at -11.1163, nine thousandths behind a candidate that differs only by which single rune carries the injected F; four candidates lie within 0.1 of the leader and all four agree with the cleartext on at least 0.9 of its runes. On rune agreement the truth is first at 0.957. So the objective identifies the alignment, and inside one alignment the choice of skip set costs a rune or two and never the reading - which is a property of a plant whose interrupters stand in for pl…
   * artifacts: `analysis/lane_420_identify.json`
+* **EXP-421-JOINT** [pass] If the book reused a six-rune key on two of its pages, can that be seen without sweeping for it - and how many shared keys does chance produce?
+  * method: Each page's sweep leaves a pool of four thousand keys that make that page read best, so two pages can be compared after the fact: the pools are intersected at several depths and the count is set against the null, where two independent pools of T keys out of 594 823 321 share T^2/N on average - 0.027 a pair at T = 4 000, 0.0002 at T = 100. This is the one test the per-page screen cannot make, and it costs only the reading of state files already on disk (analysis/lane_421_joint.py).
+  * result: Nothing shared, and the null is small enough to care. On the seven body pages finished so far - twenty-eight pairs - the null expects 0.753 shared keys at depth 4 000, 0.047 at 1 000 and 0.012 at 500; the observed counts are zero at every depth. That is one page short of informative as a negative: when all fifty-six blocks are in there are 1 540 pairs, the null rises to forty-one coincidences at depth 4 000 while staying at 0.007 at depth 50, so the test will then either be clean at a bar chance cannot reach or it will hand over a candidate pair to examine.
+  * artifacts: `analysis/lane_421_joint.py`
+* **EXP-422-CALIBRATION** [pass] How far below an English page does the sweep's own statistic sit for a real body page - is the per-page negative calibrated or just a number?
+  * method: The same statistic is read off two populations: the plant of EXP-418, which is a body page's cleartext enciphered under a six-rune key with four interrupters and re-draws, and the body pages the sweep has finished, where the score reported is the maximum over all 594 823 321 keys - so the null is the extreme value of that space, not a typical draw (analysis/lane_422_page_table.py).
+  * result: A gap wide enough to read a page by. The plant's best is -12.164 and its qforward -11.727; the six body pages finished so far top out between -18.767 and -19.874, median -19.315, and their qforward sits between -13.676 and -13.765. So an English page under a six-rune key clears a body page's best by 6.6 units on the screen and by about 1.9 on qforward, and a page carrying such a key cannot hide inside the noise band the space produces. What the sweep reports per page is therefore a calibrated negative, and the table is re-runnable as the remaining blocks finish.
+  * artifacts: `analysis/lane_422_page_table.json`
+* **EXP-423-POWER** [pass] How much fault can a page carry before the full-space sweep stops seeing its six-rune key - and is the body's own fault level inside that?
+  * method: The sweep's power reduces to one number a page: the planted key's own four-window score, set against the ceiling a complete sweep reaches on a real body page (-18.767, the highest of the ten pages finished). A grid of plants is built from the book's readable cleartext - a short block and an eight-hundred-rune page - with interrupters at zero to twenty, deletions at zero to ten per cent, and the soft re-draw on and off, every cell scored by the same screen the sweep uses (analysis/lane_423_power.py; faults as in analysis/lane_409_deletions.py).
+  * result: Interrupters are nearly free, deletions are not. On the short page the key scores -12.164 clean (6.6 units above the ceiling), -12.731 with four interrupters, -14.851 with eight and -18.574 with twenty, so it stays visible out to about ten per cent interrupters. The body measures 1.8 per cent. Deletions cost far more than their share: with four interrupters, two per cent dropped runes give -16.227 (+2.5 above the ceiling), five per cent -17.488, and ten per cent -19.193, below it. The long page repeats the shape: nothing lost to interrupters up to two per cent, and -14.6, -16.2, -19.2 at two,…
+  * artifacts: `analysis/lane_423_power.json`
+* **EXP-424-WINDOWLADDER** [pass] Does reading the page in more, shorter windows buy back what deletions cost the screen?
+  * method: The same long plant is scored at two, four, eight and ten windows of twenty-five runes, each window taking its own phase and each half of the page scored separately, at zero, two, five and ten per cent dropped runes (analysis/lane_423_power.py).
+  * result: Yes, and specifically against deletions. Clean, the window count hardly matters (-13.144, -12.164, -13.081, -12.902 for two, four, eight and ten). At five per cent dropped runes the four-window screen falls to -16.227 while eight windows hold -14.229, and at ten per cent the pair is -19.193 against -16.602 - a penalty of 1.1 units at eight windows against 7.0 at four. So finer re-phasing is the answer to a deletion fault rather than more keys, and a sweep with eight windows would keep a key visible at fault levels where the four-window sweep loses it.
+  * artifacts: `analysis/lane_423_power.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

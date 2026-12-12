@@ -83,6 +83,9 @@ def scores(ct, keys, QLOG, windows=4, spans=((0, 2), (2, 4)), window=W):
             if a < len(segs):
                 sspan_off.append(a)
                 sspan_len.append(min(b, len(segs)) - a)
+    else:                                   # pscreen's default: sum over every window, i.e. here their mean
+        sspan_off.append(0)
+        sspan_len.append(len(segs))
     out = np.empty(n, dtype=np.float32)
     lib().coarse_scores(_i32(keys).ctypes.data_as(ctypes.POINTER(ctypes.c_int)), n, L,
                         _i32(flat).ctypes.data_as(ctypes.POINTER(ctypes.c_int)),

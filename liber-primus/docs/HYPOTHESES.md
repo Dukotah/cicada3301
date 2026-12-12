@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 132 |
+| ПРОВЕРЕНО | 136 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 183 |
-| **всего записей** | **455** |
+| экспериментов всего | 187 |
+| **всего записей** | **463** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -151,6 +151,10 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-48` | The deployed chain recovers a planted six-rune key from the whole 29^6 space of a block in eight minutes, naming the key up to a rotation, and then fails to reconstruct the page: the interrupter sear… | Plant: cleartext block 9, 187 ciphertext runes, key OWJBDC, interrupters at 3, 12, 26, 40, and the body's soft re-draw on a doublet. Full sweep of 594 823 321 keys: winner JBDCOW, the same stream rotated, at qforward -11.727, decoding to the plant's English (...THE LOSS OF DIUINITY CONSUMPTIA...). Measured rate 1.25 M… | `lane_417_page999_shard99.json` |
 | `K-INST-49` | A phase-free screen reports the key stream and not the page's phase, so the repair stage has to search the rotation: on the full-space plant rotation zero returned no interrupters and coverage 0.222,… | The screen lets every window choose its own phase (K-INST-33, K-INST-41), which is what makes it survive an interrupter, and that is exactly why the key it reports is only defined up to a rotation. Lane 417 passed that key to lane 388's interrupter search at rotation zero, so the decode was one key step out from the f… | `repair.py` |
 | `K-INST-50` | Inside one alignment the interrupter set is not identifiable: on the plant four (rotation, skip) pairs lie within 0.1 quadgram units and all read the page, the true set second by 0.009 but first on r… | Brute force over six rotations and the 512 subsets of the plant's nine F runes, compared against the cleartext it was built from. An interrupter that replaces a plaintext rune costs one letter and one key step, so skipping it or not, compensated by a rotation, leaves every later position aligned: the pair is degenerat… | `lane_420_identify.json` |
+| `K-INST-51` | Two pages' key pools can be intersected as a test of key reuse, with the null T^2/N a pair: with the bodies finished so far twenty-eight pairs share nothing at any depth where chance expects 0.75, an… | A per-page screen cannot couple pages, but the pools it leaves can: two independent pools of T keys out of 594 823 321 share T^2/N on average, 0.027 a pair at T = 4 000 and 5e-6 at T = 50. Seven body pages, twenty-eight pairs: observed zero at depths 4 000, 1 000, 500, 100 and 50 against expected 0.753, 0.047, 0.012,… | `lane_421_joint.py` |
+| `K-INST-52` | The sweep's statistic is calibrated against a planted English page: the best of 594 823 321 keys reaches -12.164 there and only -18.767 to -19.874 on the six body pages measured, a 6.6-unit margin, w… | Both numbers are maxima over the same space, so the comparison is between extremes, not between typical draws: the plant (cleartext of block 9 under a six-rune key with interrupters and re-draws) tops out at -12.164 coarse and -11.727 qforward; the body pages 16 to 21 top out at -18.767, -19.315, -19.392, -19.304, -19… | `lane_422_page_table.json` |
+| `K-INST-53` | The full-space sweep would find a six-rune key on a page carrying the body's measured 1.8 per cent interrupters with six units to spare, stays visible up to about five per cent dropped runes, and goe… | Planted cleartext scored by the sweep's own screen against the ceiling a complete sweep reaches on a real body page (-18.767). Interrupters: -12.164 clean, -12.731 at four, -14.851 at eight, -18.574 at twenty (10.7 per cent) - nearly free because each window picks its own phase. Deletions: -16.227 at two per cent with… | `lane_423_power.json` |
+| `K-INST-54` | Eight windows instead of four cuts the deletion penalty from 7.0 quadgram units to 1.1 at ten per cent dropped runes, while costing nothing on a clean page - so the cure for a deletion fault is finer… | Window ladder on the eight-hundred-rune plant: clean scores -13.144, -12.164, -13.081 and -12.902 at two, four, eight and ten windows; at five per cent dropped runes -15.929, -16.227, -14.229, -15.705; at ten per cent -16.525, -19.193, -16.602, -17.063. Eight windows is the best setting at both fault levels and is lev… | `lane_423_power.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -505,6 +509,10 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-418-PLANT` | Does the whole chain, run over the entire 29^6 space of a block, put a planted six-rune key on top - with the page's own faults in the plant? | pass | `` |
 | `EXP-419-ROTREPAIR` | Why did the repair stage return no interrupters on the full-space plant, and does searching the rotation fix the reading? | pass | `` |
 | `EXP-420-IDENTIFY` | Once the rotation is free, can the repair say which F runes of a page were the interrupters? | pass | `` |
+| `EXP-421-JOINT` | If the book reused a six-rune key on two of its pages, can that be seen without sweeping for it - and how many shared keys does chance produce? | pass | `` |
+| `EXP-422-CALIBRATION` | How far below an English page does the sweep's own statistic sit for a real body page - is the per-page negative calibrated or just a number? | pass | `` |
+| `EXP-423-POWER` | How much fault can a page carry before the full-space sweep stops seeing its six-rune key - and is the body's own fault level inside that? | pass | `` |
+| `EXP-424-WINDOWLADDER` | Does reading the page in more, shorter windows buy back what deletions cost the screen? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
