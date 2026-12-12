@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **308** — bounded 69, established 163, open 23, superseded 46, unverified 7
+claims: **309** — bounded 69, established 164, open 23, superseded 46, unverified 7
 
-experiments: **217**
+experiments: **218**
 
 ## Frontier
 
@@ -678,6 +678,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-77** [established]: No decode of a swept key collapses the alphabet: over 22 blocks, 4 000 keys per block and all six rotations - about 528 000 decodes - the fewest distinct runes any decode uses is 26 to 28, against matched coupon-collector nulls whose minima average 26.9 to 28.6. The low-entropy decode K-OPEN-21 warned a lexical screen would miss does not exist in the pools the sweep has produced.
   * This is the decode side of K-INST-66: the ciphertext side showed no block can be the image of a ten-symbol plaintext under a periodic key, and this shows that no key the sweep has tried produces one either, with the repair and rotation machinery included. The statistic needs no plaintext model, which is why it was worth running before any further search. It does not cover the 34 blocks whose pools do not exist yet (the test extends to them automatically) and it cannot see structure that keeps the full alphabet while being non-prose - for that a real register objective would have to be built, …
   * evidence: `analysis/lane_461_pool_register.json`*
+* **K-INST-78** [established]: No decode of a swept key has English frequencies: over 22 blocks and 4 000 keys each at every rotation the best index of coincidence any decode reaches is 1.077 to 1.215 against random-key nulls of 1.070 to 1.229, where a transposed-English decode of the same length reads 1.438 with a chi-square of 25.8 against 37.1 for the best of two thousand random keys.
+  * This is the instrument the two-layer hypothesis never had, and with K-INST-77 it closes both shapes a decode could take while keeping the full alphabet: a list (excluded by distinct-rune count) and a transposition of English (excluded by frequency match). What it does not cover is the layer itself: a transposition followed by an additive cipher is only detectable here through the *frequency* of a decode, and if the transposition were applied outside the additive layer - encipher, then transpose - the ciphertext histogram would equal the additive layer's, which is uniform, and no key search co…
+  * evidence: `analysis/lane_462_freq_match.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2148,6 +2151,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Every finished block's four thousand swept keys were decoded at all six rotations - about 528 000 decodes over 22 blocks - and each decode was reduced to one register statistic that needs no plaintext model: how many distinct runes it uses. A decode drawn with a wrong key uses nearly every rune the block has room for; a number list uses ten or twelve. The null is coupon-collector arithmetic with the same number of draws, not a shuffle, because the question is about a minimum over many decodes.
   * result: Empty. The fewest distinct runes any pool decode uses is 26 to 28 on every block, while the matched null's minimum averages 26.9 to 28.6 per block and dips to 25 in its worst realisations - so every block's best decode is inside the null, and none is remotely near the ten or twelve a list would show. The largest single-rune share in any decode is 0.08, which is uniform for a 240-rune block.
   * artifacts: `analysis/lane_461_pool_register.json`
+* **EXP-457-TRANSPOSITION-DETECTOR** [negative] K-INST-77 rules out a decode that is a short list, but not one that keeps the whole alphabet: a decode that is a transposition of English, with English's frequencies in the wrong order - which is exactly what a two-layer construction (transpose, then encipher additively) would leave behind. Is there such a decode among the keys the sweep has tried?
+  * method: Every decode was scored by the oldest instrument in the subject: its rune frequencies against the book's own English, as a chi-square and as an index of coincidence. A wrong key gives a uniform decode, whose chi-square sits near the number of degrees of freedom; a transposition of English reads like English on both statistics. Power: a cleartext passage transposed by a random permutation and enciphered with a six-rune key, scored at the true key and against the best of two thousand random keys. Application: all 4 000 swept keys of each finished block at all six rotations, with the same number…
+  * result: The instrument separates and the pools are empty. A transposed-English plant at 240 runes reads chi-square 25.8 with an index of coincidence of 1.438 - identical to the raw cleartext, as it must be - against 37.1 and 1.196 for the best of two thousand random keys. In the pools the best decode of any block reaches an index of coincidence of 1.077 to 1.215 and a chi-square of 32.7 to 80.0, while the random-key nulls on the same blocks reach 1.070 to 1.229. The strongest block is page 31 at 1.215, and its own null reaches 1.229, so it is inside the noise; nothing comes near the plant's 1.438.
+  * artifacts: `analysis/lane_462_freq_match.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
