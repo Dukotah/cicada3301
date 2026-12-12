@@ -1,0 +1,29 @@
+Audit the lead instrument end to end, and find where its sight ends
+
+Lane 470 took the sweep's whole chain - climb then repair - and ran it on fixtures built the way the
+corpus is described: a real cleartext page, a random six-rune key, interrupters, dropped runes.  Lane
+471 then measured the one thing those negatives rest on: how far a planted key stands above the noise
+maximum of the same ciphertext, as a function of the drop rate.
+
+What the chain does (EXP-465, K-INST-84).  With interrupters only, the climb returns the true key at
+one rotation and the repair returns the exact interrupter count with a quadgram better than the true
+key's own decode.  With five per cent of runes dropped, the climb still returns the key - deletions do
+not hide it from the screen's free-phase comparison - but the repair's single global rotation cannot
+place it, because a dropped rune shifts the key phase mid-page; the reading comes back piecewise and
+still outscores the true key.  So the negatives stand, and two shortcuts do not: a repair hit under the
+reported rotation is not a key-identity test on a page with deletions, and a repaired quadgram is not
+comparable with a true key's.
+
+Where the sight ends (EXP-466, K-INST-85).  Against a matched shuffle maximum the plant's excess runs
++5.4..+6.5 clean, +1.9..+4.0 at five per cent, +0.8..+2.9 at eight, +1.3..+2.0 at ten, and is gone from
+twelve per cent up, where the key is recovered on one or two of six runes.  Above fifteen per cent the
+noise maximum is set by keys that outscore the true key itself.  That sharpens K-INST-53's 'past ten
+per cent' - the same wall, met from the key side instead of the score side.
+
+It also fixes the comparison the map must use here: at twelve per cent and above the absolute plant
+score (-18.4 to -19.7) sits inside the band the twenty-eight closed blocks' own maxima occupy (-19.93
+to -18.72), so only a matched null reads the plant as noise, never a cross-page score.
+
+K-OPEN-20 updated: pages 16 to 43 are closed, twenty-eight of fifty-six blocks, page 44 in flight.
+
+New: analysis/lane_470_fixture_audit.py, analysis/lane_471_drop_margin.py, analysis/rec_429.py

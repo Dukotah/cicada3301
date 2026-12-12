@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 169 |
+| ПРОВЕРЕНО | 171 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 225 |
-| **всего записей** | **541** |
+| экспериментов всего | 227 |
+| **всего записей** | **545** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -188,6 +188,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-81` | No unsolved block is a fourth-order linear filter of its own ciphertext: the full 707 281-filter scan over all fifty-six blocks leaves page 71 best at -22.70 against a matched null of -22.80, with th… | This completes K-INST-73, which had to stop at order three. The three short pages that looked high (-22.70, -23.18, -23.49 at 76, 66 and 85 runes) are the ones with the most room to overfit a five-parameter family, and each lands 0.06 to 0.23 units inside its own shuffle, which is the check K-INST-75 demands. Order fi… | `lane_460_order4_filter.json` |
 | `K-INST-82` | No key-free test for a transposition outside an additive layer exists at this block size. The natural-segment frequency statistic is blind whenever the key period does not divide the transposition wi… | This is the third idea K-EX-45 asked for, and its failure is what makes that claim's boundary a boundary rather than a gap in effort: the order-free route is closed by the mixture structure, not by compute. The correct estimator mattered here - the plug-in index of coincidence is inflated by (N-1)/n and reports 2.5 on… | `lane_468_segment_ioc.json` |
 | `K-INST-83` | No unsolved block is a columnar transposition of width three to five of a text enciphered with a key of period two to ten: over fifty-six blocks the best decode of each sits within 0.33 quadgram unit… | This is the part of K-EX-44 that could be decided, separated from the part that could not. The unrestricted scan of lane 465 reported its best values at width seven on forty-nine blocks, which is where the order count is largest and the plants fail; restricting to widths three to five turns the same machinery into a p… | `lane_469_widths345.json` |
+| `K-INST-84` | The sweep's chain - climb then repair - audited end to end on fixtures of a real cleartext page with a random six-rune key recovers the key and the reading while the page only carries interrupters, a… | This does not weaken the corpus negatives: those are a score comparison, and the repair is a reporting stage. What it does bound is two shortcuts - 'hit under the reported rotation' is not a key-identity test on a page with deletions, and a repaired quadgram is not comparable with a true key's, since the repair can di… | `lane_470_fixture_audit_snapshot.json` |
+| `K-INST-85` | Measured against the noise maximum of the same ciphertext, a planted six-rune key's excess falls from +5.42 to +6.48 on a clean page to +1.89..+3.99 at five per cent of runes dropped, +0.80..+2.92 at… | This sharpens K-INST-53, which put the wall 'past ten per cent' from the score side alone, and it is the same wall EXP-465 hits from the key side. The comparison has to be made against a matched shuffle maximum, never against another page's score: the absolute plant score at twelve per cent and above (-18.37 to -19.68… | `lane_471_drop_margin_snapshot.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -591,6 +593,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-462-PERIOD20-POWER` | Lane 465's family stops at period ten because a class of twenty runes is as short as a unigram can be trusted with. Does the shortlist-and-refine des… | negative | `` |
 | `EXP-463-SEGMENT-IOC` | K-EX-45 ends with a request: a shortlist that ranks column orders without needing a good key, so that widths six and seven with long periods become t… | negative | `` |
 | `EXP-464-TRANSPOSITION-345` | The full scan of lane 465 chose width seven on forty-nine of fifty-six blocks and width three to five on none - the signature of a maximum taken wher… | negative | `` |
+| `EXP-465-FIXTURE-AUDIT` | The whole sweep chain - climb, then repair - has only ever been judged stage by stage: the screen on plants scored with a key search, the repair on p… | pass | `` |
+| `EXP-466-DROP-MARGIN` | The sweep's negatives are a score comparison, and EXP-465 showed the score a plant reaches falls steeply with the drop rate. How far does a planted k… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
