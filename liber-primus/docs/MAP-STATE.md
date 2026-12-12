@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **300** — bounded 68, established 157, open 23, superseded 45, unverified 7
+claims: **301** — bounded 68, established 158, open 23, superseded 45, unverified 7
 
-experiments: **210**
+experiments: **211**
 
 ## Frontier
 
@@ -653,6 +653,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-71** [established]: The eighty-rune phase boundary of the shared-key test is not an artefact of the unigram objective: replacing the offset decision with a bigram model, which reads 239 transitions instead of 240 isolated runes, still recovers L=60 completely and L=100 at only 10 %. The cleartext's 1 300 runes are too thin a bigram table to sharpen the decision where it is needed.
   * The offset is chosen for a whole block at once, so context was the obvious thing to add; what limits the phase is the amount of English the model has seen, not the amount of context it can use. Any further attack on unaligned long keys therefore needs a sharper language model than this tree can fit from its own cleartext, or an outside one.
   * evidence: `analysis/lane_453_bigram_phase.json`*
+* **K-INST-72** [established]: A key of period 7 to 250 that restarts on every unsolved page and may begin up to four runes in is excluded on the same evidence as the exactly-aligned key: the instrument recovers planted keys completely at L=30 and L=120 (coverage equal to the true reading), and the corpus never departs from its matched null by more than 73 nats against a plant separation of 2 600.
+  * This closes the loophole K-INST-70 left open - that a page might start a rune or two into the key - and it does so without losing the corpus-wide pooling that makes long periods testable at all. What stays open: a key that changes between pages by more than an offset (K-INST-69 covers up to eighty runes of unknown offset; beyond that the phase cannot be found), and any non-additive construction.
+  * evidence: `analysis/lane_455_small_offset.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2089,6 +2092,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The E step of the shared-key EM was replaced by a bigram model fitted to the twelve cleartext pages (add-0.5 smoothing); the M step stayed the unigram class-histogram estimate. Run on corpus-scale plants at L=60 and L=100 with six starts.
   * result: No movement. L=60 is recovered completely, as with the unigram E step (hit 1.00, coverage 0.0745 against a true 0.0745), and L=100 is not (hit 0.10, coverage 0.0043 against a true 0.0751). The cleartext holds about 1 300 runes, so its bigram table is thin precisely where the offset decision needs sharpness; the boundary near eighty runes is a property of the data, not of the objective.
   * artifacts: `analysis/lane_453_bigram_phase.json`
+* **EXP-450-SMALL-OFFSET-KEY** [negative] K-INST-70 assumes every page starts exactly at the key's first rune; K-INST-69 allows any offset but pays for it with the phase. What about the compromise a page-by-page encipherer would actually produce - the key restarts on every page, but up to four runes in?
+  * method: The aligned M step was wrapped in an EM over per-block offsets restricted to 0-4 runes, four starts, at fourteen lengths from 7 to 250. Power: corpus-scale plants at L=30 and L=120 whose per-block offsets are drawn from the same small window. Null: the identical machinery on blocks shuffled individually.
+  * result: Nothing. Both plants come back with the key recovered exactly (hit 1.00, coverage 0.0705 and 0.0797 equal to the true readings, likelihood -38 727 against nulls near -41 700 and -41 100, a separation of about 2 600 nats). The corpus moves by -54.8 to +73.1 nats against its matched nulls across the fourteen lengths - a fortieth of the plant's separation - and its coverage never exceeds 0.0051. The fitted offsets for the corpus are spread evenly over 0-4 (for example 10/10/15/13/8 at L=60), which is what a search that has nothing to find produces.
+  * artifacts: `analysis/lane_455_small_offset.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
