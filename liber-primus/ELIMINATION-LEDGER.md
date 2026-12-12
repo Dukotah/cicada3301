@@ -1464,3 +1464,17 @@ One lane, `analysis/round48/M1-leak-census/` (PREREG stamped; results `RESULTS.m
   one process on the printed runes (exact; RESULTS §1 addendum) but different ciphers. Correct key in hand, the reference
   beam recovers 0/40 plants under deletion, silent symbols and two layers (keyskip control 40/40). Every beam-based
   negative is silent on them. Public challenges C11 (decoder) and C12 (generator hunt beyond 2³² seeds) in `CHALLENGES.md`.
+
+## Round 49 (2026-12-11) — STOP NAMING THE GENERATOR
+
+Record: `analysis/round49/SYNTHESIS.md`; rows `R49-*` in `LEDGER.json`.
+
+| row | what | verdict |
+|---|---|---|
+| R49-D1-DEPTH-KEYREUSE | shared keystream between any two of 8 sections / 55 pages (generator-agnostic two-time pad) | negative (paired real-data control; page null post-data, disclosed) |
+| R49-T1-ORDERFREE-INSTRUMENT | standing pipeline vs transposed plaintext; IoC recognizer power | measured: screen/L=120 blind, L=240 panel not; IoC ~20 sd |
+| R49-T1-ORDERFREE-NUMERIC-KEYWORDS | 17 numeric streams × offsets 0-24,999 × 61 starts; 72 keywords; ± F-interrupters | negative, 0 flags (keyskip2 partial) |
+| R49-T1-HASHPHRASE | 14,096 phrase forms × md5/sha1/sha256/sha512 × chain/ctr × 3 reductions | negative, 0 flags (bar not fixed before data, disclosed) |
+| R49-T1-PHP-MTRAND-FULL | PHP legacy-twist mt_rand(0,28), all 2^32 seeds, sign −1 | partially-run at filing (resumable) |
+| R49-W1-LENORDER-REGISTERS | word-length order of LP2's spacing vs 10 registers | measured: less order than 79/80 prose windows |
+| R49-W2-LENMATCH-LIBRARY | LP2's length sequence copied from a library text | negative (0 runs ≥ 14 in 106 texts) |

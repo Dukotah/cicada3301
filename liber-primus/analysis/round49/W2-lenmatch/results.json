@@ -1,0 +1,963 @@
+{
+ "K": 14,
+ "q_per_word": 0.14741470422148287,
+ "lp2_words": 2896,
+ "texts": [
+  {
+   "text": "analysis/bookcipher/books/agrippa.txt",
+   "words": 84468,
+   "hits14": 0,
+   "expected14": 0.0005572387176894769,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/bookcipher/books/blake.txt",
+   "words": 6840,
+   "hits14": 0,
+   "expected14": 4.5044920083666555e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/bookcipher/books/kjv.txt",
+   "words": 792180,
+   "hits14": 0,
+   "expected14": 0.0052267612725820835,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/bookcipher/books/mabinogion.txt",
+   "words": 108215,
+   "hits14": 0,
+   "expected14": 0.0007139227249000862,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/bookcipher/books/miltonPL.txt",
+   "words": 82959,
+   "hits14": 0,
+   "expected14": 0.0005472822530042194,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/latin/latin_12472.txt",
+   "words": 34585,
+   "hits14": 0,
+   "expected14": 0.00022810795036363267,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/latin/latin_218.txt",
+   "words": 20544,
+   "hits14": 0,
+   "expected14": 0.0001354646629907365,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "analysis/latin/latin_28233.txt",
+   "words": 109313,
+   "hits14": 0,
+   "expected14": 0.000721167389064707,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "words": 61482,
+   "hits14": 0,
+   "expected14": 0.00040557583017766216,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "words": 47053,
+   "hits14": 0,
+   "expected14": 0.0003103724975444082,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "words": 76707,
+   "hits14": 0,
+   "expected14": 0.0005060312144275264,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "words": 321109,
+   "hits14": 0,
+   "expected14": 0.0021186090023707334,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "words": 296,
+   "hits14": 0,
+   "expected14": 1.867249506910449e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "words": 716,
+   "hits14": 0,
+   "expected14": 4.638432520699808e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/cicada_pgp_messages.txt",
+   "words": 327,
+   "hits14": 0,
+   "expected14": 2.0717892055472827e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "words": 10533,
+   "hits14": 0,
+   "expected14": 6.94115364406287e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "words": 5730,
+   "hits14": 0,
+   "expected14": 3.7721079261508964e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/crowley_liber777_clean.txt",
+   "words": 11389,
+   "hits14": 0,
+   "expected14": 7.50594713449232e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/dante_inferno_cary.txt",
+   "words": 38498,
+   "hits14": 0,
+   "expected14": 0.00025392613877543686,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "words": 114290,
+   "hits14": 0,
+   "expected14": 0.0007540059077781109,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/declaration_of_independence.txt",
+   "words": 1728,
+   "hits14": 0,
+   "expected14": 1.1315663972973216e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/emerson_essays_first_series.txt",
+   "words": 71194,
+   "hits14": 0,
+   "expected14": 0.0004696561383441437,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/emerson_essays_second_series.txt",
+   "words": 55921,
+   "hits14": 0,
+   "expected14": 0.0003688840474641321,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/homer_odyssey_butler.txt",
+   "words": 129993,
+   "hits14": 0,
+   "expected14": 0.0008576151622198592,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/kjb_ecclesiastes.txt",
+   "words": 5329,
+   "hits14": 0,
+   "expected14": 3.50752592888196e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/kjb_genesis.txt",
+   "words": 38290,
+   "hits14": 0,
+   "expected14": 0.00025255374337813165,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/kjb_gospel_john.txt",
+   "words": 18184,
+   "hits14": 0,
+   "expected14": 0.00011989325367515819,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/kjb_psalms.txt",
+   "words": 40549,
+   "hits14": 0,
+   "expected14": 0.00026745874915944155,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/kjb_revelation.txt",
+   "words": 11401,
+   "hits14": 0,
+   "expected14": 7.513864800246005e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/levi_history_of_magic.txt",
+   "words": 179795,
+   "hits14": 0,
+   "expected14": 0.00118621148710733,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "words": 12040,
+   "hits14": 0,
+   "expected14": 7.935480501629672e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "words": 44924,
+   "hits14": 0,
+   "expected14": 0.000296325238886414,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "words": 12489,
+   "hits14": 0,
+   "expected14": 8.231733161913343e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "words": 17600,
+   "hits14": 0,
+   "expected14": 0.00011603998967503204,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "words": 40508,
+   "hits14": 0,
+   "expected14": 0.00026718822891285733,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "words": 10961,
+   "hits14": 0,
+   "expected14": 7.223550389277595e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lp1_english_forward.txt",
+   "words": 694,
+   "hits14": 0,
+   "expected14": 4.493275315215603e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lp1_english_reversed.txt",
+   "words": 697,
+   "hits14": 0,
+   "expected14": 4.513069479599813e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/lp1_runes_as_key.txt",
+   "words": 0,
+   "hits14": 0,
+   "expected14": 0.0,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "words": 32748,
+   "hits14": 0,
+   "expected14": 0.00021598732370570157,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "words": 35557,
+   "hits14": 0,
+   "expected14": 0.0002345212596241166,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/magna_carta.txt",
+   "words": 14403,
+   "hits14": 0,
+   "expected14": 9.494600849625922e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "words": 13733,
+   "hits14": 0,
+   "expected14": 9.052531178378572e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/melville_moby_dick.txt",
+   "words": 219054,
+   "hits14": 0,
+   "expected14": 0.0014452445202938929,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/plato_republic_jowett.txt",
+   "words": 217472,
+   "hits14": 0,
+   "expected14": 0.0014348063976086195,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/poe_complete_works.txt",
+   "words": 453487,
+   "hits14": 0,
+   "expected14": 0.002992046299988371,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/poe_tales_vol2.txt",
+   "words": 97012,
+   "hits14": 0,
+   "expected14": 0.0006400047170346525,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/shakespeare_hamlet.txt",
+   "words": 32975,
+   "hits14": 0,
+   "expected14": 0.0002174850821441068,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/shakespeare_tempest.txt",
+   "words": 23203,
+   "hits14": 0,
+   "expected14": 0.00015300889068994104,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada18/us_constitution.txt",
+   "words": 4703,
+   "hits14": 0,
+   "expected14": 3.094487698731451e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/aesop_fables.txt",
+   "words": 42531,
+   "hits14": 0,
+   "expected14": 0.00028053609376260945,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "words": 174058,
+   "hits14": 0,
+   "expected14": 0.001148358446749926,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/arabian_nights_lane.txt",
+   "words": 259776,
+   "hits14": 0,
+   "expected14": 0.0017139305076451553,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "words": 111079,
+   "hits14": 0,
+   "expected14": 0.0007328195538322118,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/bacon_novum_organum.txt",
+   "words": 89841,
+   "hits14": 0,
+   "expected14": 0.0005926900661015965,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "words": 22538,
+   "hits14": 0,
+   "expected14": 0.0001486211842514412,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/bible_douay_rheims.txt",
+   "words": 942843,
+   "hits14": 0,
+   "expected14": 0.006220844002121479,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "words": 368736,
+   "hits14": 0,
+   "expected14": 0.002432854558079652,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "words": 57427,
+   "hits14": 0,
+   "expected14": 0.00037882071798500536,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "words": 65730,
+   "hits14": 0,
+   "expected14": 0.0004336043669457031,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "words": 415860,
+   "hits14": 0,
+   "expected14": 0.002743781292226818,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "words": 175174,
+   "hits14": 0,
+   "expected14": 0.001155721875900852,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/dequincey_opium_eater.txt",
+   "words": 39888,
+   "hits14": 0,
+   "expected14": 0.00026309743494012065,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "words": 175789,
+   "hits14": 0,
+   "expected14": 0.0011597796795996152,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/goethe_faust_taylor.txt",
+   "words": 40314,
+   "hits14": 0,
+   "expected14": 0.00026590820628267847,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "words": 85656,
+   "hits14": 0,
+   "expected14": 0.000565077206785624,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/grimm_fairy_tales.txt",
+   "words": 99763,
+   "hits14": 0,
+   "expected14": 0.0006581559657749727,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/herodotus_histories.txt",
+   "words": 38843,
+   "hits14": 0,
+   "expected14": 0.00025620246767962097,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/hesiod_theogony_works.txt",
+   "words": 88950,
+   "hits14": 0,
+   "expected14": 0.0005868111992794863,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/homer_iliad.txt",
+   "words": 149590,
+   "hits14": 0,
+   "expected14": 0.0009869172420323116,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "words": 202173,
+   "hits14": 0,
+   "expected14": 0.0013338627573039447,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/kjb_ezekiel.txt",
+   "words": 40348,
+   "hits14": 0,
+   "expected14": 0.0002661325401456995,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/kjb_isaiah.txt",
+   "words": 38151,
+   "hits14": 0,
+   "expected14": 0.00025163661376166325,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/kjb_job.txt",
+   "words": 20066,
+   "hits14": 0,
+   "expected14": 0.0001323107927988524,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/leibniz_theodicy.txt",
+   "words": 181100,
+   "hits14": 0,
+   "expected14": 0.001194821948614461,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/lucretius_nature_things.txt",
+   "words": 73897,
+   "hits14": 0,
+   "expected14": 0.00048749068045431663,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "words": 148398,
+   "hits14": 0,
+   "expected14": 0.0009790523607169858,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/mill_on_liberty.txt",
+   "words": 52553,
+   "hits14": 0,
+   "expected14": 0.00034666179891545935,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/milton_paradise_regained.txt",
+   "words": 17983,
+   "hits14": 0,
+   "expected14": 0.00011856704466141614,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "words": 71087,
+   "hits14": 0,
+   "expected14": 0.0004689501464811069,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/ovid_metamorphoses.txt",
+   "words": 122072,
+   "hits14": 0,
+   "expected14": 0.0008053519701907508,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "words": 135753,
+   "hits14": 0,
+   "expected14": 0.0008956199578375419,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/paine_age_of_reason.txt",
+   "words": 72028,
+   "hits14": 0,
+   "expected14": 0.000475158916042954,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/paine_common_sense.txt",
+   "words": 21485,
+   "hits14": 0,
+   "expected14": 0.0001416734325525836,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/plato_symposium.txt",
+   "words": 34055,
+   "hits14": 0,
+   "expected14": 0.00022461098132242228,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/plato_timaeus.txt",
+   "words": 72321,
+   "hits14": 0,
+   "expected14": 0.00047709214609781183,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/schopenhauer_world_will.txt",
+   "words": 184033,
+   "hits14": 0,
+   "expected14": 0.0012141740433274234,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/shelley_frankenstein.txt",
+   "words": 74468,
+   "hits14": 0,
+   "expected14": 0.0004912581697421113,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/stoker_dracula.txt",
+   "words": 158389,
+   "hits14": 0,
+   "expected14": 0.0010449735261711989,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "words": 221855,
+   "hits14": 0,
+   "expected14": 0.00146372567177395,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/tao_te_ching_legge.txt",
+   "words": 12785,
+   "hits14": 0,
+   "expected14": 8.427035583837545e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "words": 197951,
+   "hits14": 0,
+   "expected14": 0.001306005769960567,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/tyndale_new_testament.txt",
+   "words": 331574,
+   "hits14": 0,
+   "expected14": 0.0021876576457976514,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/upanishads_hume.txt",
+   "words": 19837,
+   "hits14": 0,
+   "expected14": 0.00013079983825085774,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "words": 110829,
+   "hits14": 0,
+   "expected14": 0.0007311700401335276,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "words": 63468,
+   "hits14": 0,
+   "expected14": 0.000418679567000009,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/armada19/voltaire_candide.txt",
+   "words": 37053,
+   "hits14": 0,
+   "expected14": 0.0002443919495970425,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/mabinogion.txt",
+   "words": 108215,
+   "hits14": 0,
+   "expected14": 0.0007139227249000862,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/runepoem_oe.txt",
+   "words": 590,
+   "hits14": 0,
+   "expected14": 3.807077616563e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/runepoem_translit.txt",
+   "words": 519,
+   "hits14": 0,
+   "expected14": 3.3386157261367037e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/self_reliance.txt",
+   "words": 9694,
+   "hits14": 0,
+   "expected14": 6.387576846784472e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/solved_plaintext.txt",
+   "words": 2717,
+   "hits14": 0,
+   "expected14": 1.7841140164967683e-05,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/thematic.txt",
+   "words": 40,
+   "hits14": 0,
+   "expected14": 1.7814747945788735e-07,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/keys/words_expanded.txt",
+   "words": 539,
+   "hits14": 0,
+   "expected14": 3.4705768220314354e-06,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/kjv.txt",
+   "words": 792180,
+   "hits14": 0,
+   "expected14": 0.0052267612725820835,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  },
+  {
+   "text": "data/krisyotam_runes.txt",
+   "words": 0,
+   "hits14": 0,
+   "expected14": 0.0,
+   "longest_run": 0,
+   "lp2_word": null,
+   "text_word": null
+  }
+ ],
+ "total_expected14": 0.07150389838102598,
+ "total_hits14": 0
+}

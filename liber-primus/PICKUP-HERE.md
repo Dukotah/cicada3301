@@ -1,6 +1,23 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-12-07** (C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+_Refreshed **2026-12-11** (Round 49 filed 2026-12-11; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+
+> ## Round 49 (2026-12-11) — STOP NAMING THE GENERATOR. Read `analysis/round49/SYNTHESIS.md`.
+>
+> - **Key reuse (D1): negative.** Every section pair and page pair tested for a shared keystream, generator-agnostic.
+>   Measured why page-level depth can hide: the plaintext-difference stream carries 0.012-0.083 nats/rune and the key-skip
+>   filter shifts alignment every ~15 runes. **Use a paired real-data control for any pairwise statistic** — uniform random
+>   streams gave z 6-15 false "hits" on real pages.
+> - **Order-free recognizer (T1).** IoC of a self-consistent skip decode sees transposed, atbash'd/shifted and any-language
+>   plaintext; the standing 24-rune screen and L=120 panel do not see transposed plaintext. Numeric streams (incl. φ(p)) at
+>   every offset to 25,000 from 61 starts, keywords, 14,096 hashed phrases, ± F-interrupters: 0 flags (~142 M decodes).
+> - **PHP mt_rand full 2^32 (T1e)** was running at filing; its JSON (`analysis/round49/T1-orderfree/php_php_scale_s-1.json`)
+>   is resumable — `python php_of.py sweep php scale -1` continues from the last chunk; then run sign +1.
+> - **Queued, not run (memory limit): `bash analysis/round49/T1-orderfree/pipeline.sh`** — bash 4.2 orbit and every library
+>   text at every offset under the order-free recognizer, keyskip2 variants. Code + selftests committed.
+> - **Spaces (W1/W2):** LP2's word lengths carry less order than prose in any of 10 languages and are not copied from any of
+>   106 library texts.
+> - **Binding conditional:** all T1 decoders assume output-side key-skip; V-DELETE / V-SILENT (R48/M1) are not represented.
 
 > ## C5b CROSSED (2026-12-07, one day after it opened) — 86 doublet positions DO carry the information. Issue #30.
 >
