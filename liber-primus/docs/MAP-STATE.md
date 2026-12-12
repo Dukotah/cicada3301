@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **215** — bounded 62, established 88, open 23, superseded 38, unverified 4
+claims: **216** — bounded 62, established 89, open 23, superseded 38, unverified 4
 
-experiments: **125**
+experiments: **126**
 
 ## Frontier
 
@@ -919,6 +919,9 @@ Drifted:
 * **K-INST-17** [established]: Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seven shards. K-OPEN-20's 31 hours per page was the pooled screen of lane 326 measuring pooling, not enumeration.
   * EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported as without power if the screen does not keep it - the mistake lane 319 was written to avoid. Memory stays under a hundred megabytes per shard at batches of 216 000 keys, which matters on this machine's 7 GB. Gate measured before the sweep's silence counts (EXP-341-SIXGATE): a kn…
   * evidence: `analysis/lane_340_six_keys.py`*
+* **K-INST-18** [established]: The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in all sixteen cells, with the overlap set by the generating rate (0.988 / 0.960 / 0.956) and not by the assumed one.
+  * EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not cipher. So the decoder is being used at Q = 0.775 when the book's own rate is nearer 0.72, and this lane measures what that costs: nothing. Every strongly negative result recorded under the repair model - K-COR-56, K-COR-60, K-COR-62, K-COR-64, K-COR-65, K-COR-66, K-COR-67, K-COR-70,…
+  * evidence: `analysis/lane_342_qrobust.py`*, `analysis/lane_342_qrobust.json`*
 
 ### method
 
@@ -1455,6 +1458,10 @@ Drifted:
   * method: Answered in a minute instead of half an hour: a page of the corpus's own length was generated from a known six-rune key, the true key's screen score was computed, and six million random keys were scored with the same code to see how many beat it, which projects a rank in the full space (analysis/probe_340_power.py).
   * result: Powered with margin. The true key scores -8.4554 where six million random keys average -14.6959 with sd 0.8120 and a maximum of -9.6440, so nothing beat it and the margin over the best of six million is 1.1887, about 1.5 standard deviations of the random distribution. The rule-of-three bound puts the true key's rank below 297 of 594 823 381, against the KEEP of 300 the sweep uses - adequate, and tight enough to say why: the enumeration's negative will be a negative about keys the screen can see.
   * artifacts: `analysis/probe_340_power.py`
+* **EXP-342-QROBUST** [pass] Do the repair-model negatives depend on the repair rate being 0.775, which is only the rate the transcription shows rather than the one the printed pages show?
+  * method: The two rates were crossed on ground truth: ciphertexts generated from the book's own cleartext with a known four-rune key at q_true in 0.50, 0.65, 0.775 and 0.85, and each searched by the full enumeration of 707 281 keys decoded at q_model in the same four values - sixteen cells, each reporting the rank of the true key, the best candidate's score and the overlap with the known plaintext (analysis/lane_342_qrobust.py).
+  * result: Solid across the whole grid: the true key is at rank 1 in all sixteen cells and the recovered plaintext is 0.988 of the original when q_true is 0.50, 0.960 when it is 0.65 and 0.956 when it is 0.775 or 0.85. Within each row the result is flat in q_model - the best score moves by at most 0.008 and the overlap not at all - so decoding with the wrong rate costs almost nothing. Reading down a column instead shows the limit: what the decoder recovers depends on the rate the ciphertext was actually made with, not on the rate assumed.
+  * artifacts: `analysis/lane_342_qrobust.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
