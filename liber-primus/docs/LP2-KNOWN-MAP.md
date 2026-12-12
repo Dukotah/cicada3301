@@ -409,3 +409,33 @@ EXP-340-RATE). Lane 340 is therefore walking the space now, sharded by page, wit
 code is run over a page generated from a known six-rune key, and the result counts as a negative only if
 that key survives the screen. Five-rune keys are at page 48 of 60 (control at rank 1), four-rune keys are
 closed (K-COR-64).
+
+## 15. What is running, and what each run settles
+
+Three lanes are in flight, and each is written down here with the gate that makes its silence mean something,
+because a negative without a gate is the failure mode this map keeps correcting.
+
+**Short repeating keys, five and six runes (lanes 319, 340).** The gate for the five-rune lane is a page made
+from a known five-rune key, which comes back at rank 1 and is recovered at 0.956 of the plaintext; for the
+six-rune lane the same question was answered in a minute rather than half an hour by scoring a known key
+against six million random ones — the true key scores −8.4554 where the random keys average −14.6959 with a
+maximum of −9.6440, so its rank is below 297 of 594 823 381 against the KEEP of 300 (EXP-341-SIXGATE). A
+negative from either lane closes "the page is a repeating key of that length under the repair", and nothing
+else: it says nothing about a key of seven runes, about a key that changes per page, or about the repair
+itself being absent.
+
+**The deletion class over a PRNG family (glibc now, tex next).** Gate: a corpus-length plant enciphered with
+the family's own stream and 18.7 per cent of its runes dropped is recovered at rank 1 of 4 096 — glibc
+−2.7965, py27 −2.8176, tex −2.8031 — and the result is judged against a bar computed from the instrument's
+own cells (all-cell null −3.5827 ± 0.0167, bar −3.429 at z_N 9.07 for 2³² cells), not against a Gaussian
+five (EXP-336-VDELETE-PLANT, EXP-337-VDELETE-GATES). A negative here closes "the pad is `random()%29` of
+glibc, or the build window's seconds as tex's seed, under a deletion of up to four per window", over the whole
+seed range — and it is the one lane that could actually produce a decryption, which is why it also carries the
+stop rule: the queue halts the moment a family ends above its bar.
+
+**What none of them settles.** No lane in flight tests a pad the book does not contain traces of, and the
+block's flat monograms and flat bigrams leave nothing else to search: K-COR-69 closed every rigid period to
+300, K-COR-64/65 closed repeating keys to four runes, K-COR-66/67 closed the page's own line and the image
+bytes, K-COR-70 closed the book's own text as a running pad. If all three come back empty the honest summary
+is narrower than "we are stuck": it is that the searchable space around this block is now walked, and what is
+left is outside it — an external pad, the images, or a construction nobody has proposed yet.
