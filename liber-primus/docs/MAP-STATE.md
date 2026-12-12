@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **213** — bounded 62, established 86, open 23, superseded 38, unverified 4
+claims: **214** — bounded 62, established 87, open 23, superseded 38, unverified 4
 
-experiments: **122**
+experiments: **123**
 
 ## Frontier
 
@@ -911,6 +911,12 @@ Drifted:
   * This corrects what the corpus note and lane 276 assumed: the second grid is not another silent-page square, it is the table on the page that states the principles - SOME WISDOM, THE PRIMES ARE SACRED, THE TOTIENT FUNCTION IS SACRED, ALL THINGS SHOULD BE ENCRYPTED, KNOW THIS. Its cells are words (SHADOWS 341, AETHEREAL 366, BUFFERS 199, VOID 130, CARNAL 320, OBSCURA 226, FORM 91, MOBIUS 245, ANALOG 18, MOURNFUL 320, CABAL 341) mixed with numbers, and the corpus says this value matrix is the same one that appears in the OOB data. Both grids are 180-degree symmetric. The pairing matters for the …
   * evidence: `analysis/lane_284_grids_mirror.py`*
 
+### instruments, bars and calibration
+
+* **K-INST-16** [established]: The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its own checkpoint after a plant that must come back at rank 1, and the queue halts the moment any family ends above its own bar. py27 is deliberately not queued.
+  * EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the comparison for every family. The queue is strictly sequential, one GPU lane at a time, because K-INST-15 measured that three concurrent lanes wedge the WSL service; the supervisor idles on pgrep rather than starting tex beside glibc. Why py27 is out: it is a second full 2^32 swee…
+  * evidence: `analysis/sweep_queue.py`*
+
 ### method
 
 * **K-COR-48** [established]: A key search on these pages is only valid if the decoder can skip, and it must be validated on a page with a known key: the column attack fails there, coordinate ascent fails there, random restarts succeed.
@@ -1434,6 +1440,10 @@ Drifted:
   * method: The checkpointed sweep analysis/gl_vdelete.json was resumed from seed 45 424 640 over the full range 0..2^32 on the GPU (cuda, chunk 131 072, n = 1 200, smax = 4), and its progress was read twice a minute apart to measure the rate rather than quote one.
   * result: It runs at 17 476 seeds a second, not the 4 000-7 000 the CPU figure gave, so the remaining space costs about 67 hours rather than 200 and it is running now with a checkpoint every chunk. The bar it will be judged by is calibrated on its own cells: all-cell null -3.5827 +- 0.0167, bar -3.4312 at z_N 9.07 for 2^32 cells (lane 144's tail correction, not a Gaussian five). At the resume point the best of 45 million seeds is -3.4717, which is below that bar.
   * artifacts: `analysis/gl_vdelete.json`
+* **EXP-337-VDELETE-GATES** [pass] Does the deletion-class instrument recover a planted key of the py27 and tex families, so that a null on either of those families would mean something?
+  * method: The same plant as for glibc - a corpus-length plaintext enciphered with the family's own stream at seed 200001, 18.7 per cent of the runes dropped - scored over the 4 096 seeds around the truth by the same GPU kernel that sweeps the family (analysis/lane_gpu_twooffset.py plant <family> 1200).
+  * result: Both recovered at rank 1 of 4 096: py27 at -2.8176 and tex at -2.8031, against a family null near -3.582 and the glibc plant's -2.7965. The instrument therefore sees the deletion class in all three families it can sweep, which is the gate that has to pass before any of their silence counts.
+  * artifacts: `analysis/sweep_queue.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
