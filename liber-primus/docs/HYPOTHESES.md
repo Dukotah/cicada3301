@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 105 |
+| ПРОВЕРЕНО | 107 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 65 |
 | ОПРОВЕРГНУТО | 40 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 148 |
-| **всего записей** | **385** |
+| экспериментов всего | 149 |
+| **всего записей** | **388** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -124,6 +124,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
+| `K-INST-29` | A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at corr… | Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so th… | `lane_377_screen_speed.py` |
+| `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -435,6 +437,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-373-SCREENPOWER` | Measured as the search actually uses it - score summed over the prefix's windows - how much power does each channel give the L = 6 pool, and does the… | pass | `` |
 | `EXP-375-REBASE` | Does the re-based pipeline still recover a six-rune key, at usable speed, before seven shards are pointed at it? | pass | `` |
 | `EXP-376-SEVENCTL` | Can seven-rune keys be searched at all, given that K-OPEN-22 priced them at 12.4 hours a page and the family was therefore never run? | pass | `` |
+| `EXP-377-SCREENSPEED` | Where does the screen's four microseconds per key actually go, and what can be taken off it? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

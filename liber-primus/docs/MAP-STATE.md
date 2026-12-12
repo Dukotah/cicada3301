@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **237** — bounded 65, established 105, open 23, superseded 40, unverified 4
+claims: **239** — bounded 65, established 107, open 23, superseded 40, unverified 4
 
-experiments: **148**
+experiments: **149**
 
 ## Frontier
 
@@ -989,6 +989,12 @@ Drifted:
 * **K-INST-28** [established]: Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivors take the fine screen.
   * 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The control page generated with the known seven-rune key returns at rank 1 with score -3.1204 and the expected plaintext SOMEWISDOMTHEPRIMESARESACRED. This reopens the row K-OPEN-22 closed on cost: a seven-page slice is now an overnight job rather than a week.
   * evidence: `analysis/lane_376_seven_keys.py`*
+* **K-INST-29** [established]: A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at correlation 0.048 with the reference, having overflowed at the 29^3 term.
+  * Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so the cheap guard is to compare the top-1000 overlap with the reference: it was 1 %, and it should be 100 %. Related measurement: cutting the screen from three windows to one changes throughput by 10 %, so the campaign's cost is key generation and tiling, not the language model.
+  * evidence: `analysis/lane_377_screen_speed.py`*
+* **K-INST-30** [established]: A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulated 5.9e8 indices before failing.
+  * Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and trim whenever the total doubles. Recorded because the failure is arithmetic and invisible: every page would have produced a correct-looking answer, and only the last pages would have died.
+  * evidence: `analysis/lane_340_six_keys.py`*
 
 ### method
 
@@ -1623,6 +1629,10 @@ Drifted:
   * method: Two-stage screen for L = 7: a coarse pass on two twenty-five-rune windows of the quadgram channel, keeping the best 100 000 keys of the whole 1.7e10 space, then the fine three-window screen on those survivors, then the two-draw decode of the best 300. Control: a page generated from the known seven-rune key (3, 11, 20, 7, 25, 2, 9) at the block's repair rate, searched over a slice of the key space containing that key (analysis/lane_376_seven_keys.py).
   * result: The control comes back at rank 1 of the slice with score -3.1204 and the decode SOMEWISDOMTHEPRIMESARESACRED..., so the coarse pass does not discard the key. Cost measured on the control's own run: 1.6 million keys per second for the coarse pass, so a page of the corpus costs about three hours and a seven-page slice, one page per shard, costs about three hours of wall-clock. That is four times cheaper than K-OPEN-22's price, and it is the coarse screen - two windows instead of six - that buys the factor, which the quadgram channel's thirteen-sigma margin makes safe.
   * artifacts: `analysis/lane_376_seven_keys.py`
+* **EXP-377-SCREENSPEED** [pass] Where does the screen's four microseconds per key actually go, and what can be taken off it?
+  * method: Three reformulations of the same screen on identical inputs: the reference (int32 modulo, mean over quadgrams), one that sums log-probabilities instead of averaging them so no division runs per row, one that decodes through a 29x29 lookup table in eight bits, and one that keeps intermediates small by combining rune indices with successive multiplications by 29 so only the final step needs int32 (analysis/lane_377_screen_speed.py). Each variant is checked for identical ranking against the reference on a 50 000-key sample before its speed is believed, and the whole screen is then re-measured wi…
+  * result: The gather is not the bottleneck. Against the reference, the eight-bit and the small-intermediate variants are no faster (0.77x measured for the latter), the no-division variant is 1.6x faster but the int16 path it used at first overflowed at the 29^3 multiplication and scored differently from the reference - correlation 0.048 and only 1 % of the top thousand shared - which the ranking check caught and the speed number did not. Cutting the screen from three windows to one, a threefold reduction in gather work, moves end-to-end throughput only from about 250 000 to 270 000 keys/s, so the cost …
+  * artifacts: `analysis/lane_377_screen_speed.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

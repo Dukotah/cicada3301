@@ -47,7 +47,7 @@ PREFIX = 100
 SHIFTS = (0, 1)
 BATCH_PREFIX = 36000          # 36 000 prefixes x 29 = 1 044 000 keys per batch
 KEEP = 300
-POOL = 200000                # wide first-stage pool, re-ranked by the quadgram channel
+POOL = 2000000                # wide first-stage pool, re-ranked by the quadgram channel
 Q = 0.775
 CLEARTEXT = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 73}
 OUT_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lane_340_six_keys_shard%d.json")
@@ -68,7 +68,7 @@ def batches(batch=BATCH_PREFIX * L):
         yield start, keys
 
 
-def screen(c, ext, LOG):
+def screen(c, ext, LOG, windows=3):
     """piecewise window score, best of the allowed shifts per window.
 
     The screen scores rune quadgrams rather than KJV bigrams.  Measured on the two pages whose key is known
@@ -81,7 +81,8 @@ def screen(c, ext, LOG):
     qm, qs = qscreen.QUAD_NULL
     n = min(len(c), PREFIX)
     total = np.zeros(ext.shape[0])
-    for start in range(0, n - W, W):
+    used = 0
+    for start in range(0, max(1, n - W + 1), W):
         seg = c[start:start + W]
         best = np.full(ext.shape[0], -1e18)
         for sh in SHIFTS:
@@ -90,6 +91,9 @@ def screen(c, ext, LOG):
             qg = QLOG[p[:, :-3] * N ** 3 + p[:, 1:-2] * N ** 2 + p[:, 2:-1] * N + p[:, 3:]].mean(axis=1)
             best = np.maximum(best, (qg - qm) / qs)
         total += best
+        used += 1
+        if used >= windows:
+            break
     return total
 
 
@@ -111,32 +115,36 @@ def screen_bigram(c, ext, LOG):
 
 
 def search_page(c, LOG, keep=KEEP, log_every=40, pool_size=POOL, batch=20000):
-    """two stages: a fast bigram screen keeps a wide pool, then the quadgram channel ranks it.
+    """two stages: a coarse one-window screen keeps a wide pool, then the three-window screen ranks it.
 
-    With keep alone the pool has to hold the true key against 5.9e8 chance draws, which needs z about 4.9 and a bigram
-    true key reaches only 5.4-6.0 (analysis/lane_373_screen_power.json); wide pool plus quadgram gets the same
-    selectivity at the same cost, because the quadgram ranking runs on 200 000 keys and not on 5.9e8.
+    The pool has to hold the true key against 5.9e8 chance draws: a keep of 2 000 000 is the 2-millionth largest of
+    them, z = 2.7, and a true key's one-window quadgram score stands at about 5.2, so the coarse stage is safe while
+    costing a third of the full screen.  Per batch only the best sixty-fourth is carried forward, which is thirty-seven
+    times more generous than the global ratio, and the running pool is trimmed whenever it doubles.
     """
-    pool_idx, pool_sc = [], []
+    pool_idx = np.empty(0, dtype=np.int64)
+    pool_sc = np.empty(0, dtype=np.float64)
+    per_batch = max(1, pool_size // 64)
     t0 = time.time()
     done = 0
     for start, keys in batches():
-        sc = screen_bigram(c, tile(keys, PREFIX + max(SHIFTS) + 2), LOG)
-        k = min(pool_size, sc.shape[0])
+        sc = screen(c, tile(keys, PREFIX + max(SHIFTS) + 2), LOG, windows=1)
+        k = min(per_batch, sc.shape[0])
         order = np.argpartition(-sc, k - 1)[:k]
-        pool_idx.append(start + order)
-        pool_sc.append(sc[order])
+        pool_idx = np.concatenate([pool_idx, start + order])
+        pool_sc = np.concatenate([pool_sc, sc[order]])
+        if pool_idx.shape[0] > 2 * pool_size:
+            cut = np.argpartition(-pool_sc, pool_size - 1)[:pool_size]
+            pool_idx, pool_sc = pool_idx[cut], pool_sc[cut]
         done += keys.shape[0]
         if log_every and (start // (BATCH_PREFIX * L)) % log_every == 0:
-            print("  %d/%d keys  %.0f keys/s  best %.4f" % (done, N ** L, done / max(1e-9, time.time() - t0),
-                                                            float(np.max(pool_sc[-1]))), flush=True)
-    idx = np.concatenate(pool_idx)
-    scs = np.concatenate(pool_sc)
-    take = min(pool_size, idx.shape[0])
-    top = np.argpartition(-scs, take - 1)[:take]
-    top = top[np.argsort(-scs[top])]
-    pool_idx = idx[top]
-    del scs, idx, top
+            print("  %d/%d keys  %.0f keys/s  best %.2f  pool %d"
+                  % (done, N ** L, done / max(1e-9, time.time() - t0), float(np.max(pool_sc)),
+                     pool_idx.shape[0]), flush=True)
+    take = min(pool_size, pool_idx.shape[0])
+    top = np.argpartition(-pool_sc, take - 1)[:take]
+    pool_idx = pool_idx[top]
+    del pool_sc, top
 
     # stage two: quadgram ranking of the pool
     qs = np.full(pool_idx.shape[0], -1e18)
