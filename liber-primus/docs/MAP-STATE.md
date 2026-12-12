@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **261** — bounded 68, established 123, open 23, superseded 43, unverified 4
+claims: **262** — bounded 68, established 124, open 23, superseded 43, unverified 4
 
-experiments: **171**
+experiments: **173**
 
 ## Frontier
 
@@ -743,6 +743,9 @@ Drifted:
 * **K-INST-42** [established]: The corrected screen - two windows, every phase, book-register mixture - takes a planted six-rune key to rank 1 of 100 001 even when the page's first interrupter is its first rune, and costs 20 seconds per million keys, which is 3.3 hours per page for the six-rune space.
   * Four plantings with first interrupter at runes 0, 4, 12 and 40: z 7.8, 8.7, 8.6 and 17.3, true key rank 1 of 100 001 in each, and after re-ranking the best 2 000 over eight windows the whole-page winner is the true key in each. The rig's own rigid screen reads z 0.6 to 2.9 on the same class of page (K-INST-39, EXP-406-SCREENCOST). Throughput 20.2 s per 10^6 keys single-process, measured on a machine already carrying the six-rune sweep, so a corrected 42-page pass costs 13 to 20 hours on seven shards. The module is analysis/pscreen.py: pscreen.mixture() for the table, pscreen.coarse(ct, keys, …
   * evidence: `analysis/lane_407_pscreen.json`*, `analysis/pscreen.py`*
+* **K-INST-43** [established]: A two-window screen with a free phase per window survives dropped runes as well as inserted ones: at 5 per cent of runes dropped it holds z 12.4, and with four early interrupters on top of 2 per cent dropped, 7.4 - in every cell at least as good as the rigid screen, and above the level that keeps a true key at the top of the six-rune space.
+  * Three plantings a cell, 60 000 random keys: clean 20.8 against rigid 16.2; four early interrupters 7.8 against 6.2; 2 per cent dropped 15.3 against 13.5; 5 per cent dropped 12.4 against 9.1; interrupters with 2 per cent dropped 7.4 against 5.8. The asymmetry between the two faults is positional: a dropped rune is as likely to fall late in a window as early, while an interrupter placed at rune 3 of a twenty-five-rune window spoils the remaining twenty-two. This extends K-OPEN-10's deletion class from 'never searched' to 'searchable by window screens at this rate', though no rate for the body i…
+  * evidence: `analysis/lane_409_deletions.json`*
 
 ### 5. What is still alive
 
@@ -1808,6 +1811,14 @@ Drifted:
   * method: Four plantings of six-rune keys into book English with four interrupters whose first sits at runes 0, 4, 12 and 40. Screen 100 000 random keys plus the true one with pscreen.coarse (two twenty-five-rune windows, all six phases, book-register mixture), keep the best 2 000, re-rank those over eight windows, then confirm the winner with qforward and check it is the true key. Time the screen (analysis/lane_407_pscreen.py, module analysis/pscreen.py).
   * result: The chain works on every planting including the one the rig's screen is blind to. z by first interrupter: 7.8 at rune 0, 8.7 at 4, 8.6 at 12, 17.3 at 40, with the true key rank 1 of 100 001 in all four and the whole-page winner the true key in all four. Throughput 20.2 seconds per million keys, i.e. 3.3 hours for the 594 823 381-member six-rune space per page and per process, so a full corrected pass over the corpus is 13 to 20 hours on seven shards - affordable over a day, not overnight.
   * artifacts: `analysis/lane_407_pscreen.py`
+* **EXP-408-PSCREENS** [pass] Can the corrected screen be run over the real corpus, and what does it report on live pages?
+  * method: analysis/lane_408_pscreen_sweep.py enumerates the 29^6 space for a page in batches of 100 000, scores with pscreen's two windows on the book-register mixture, keeps a 4 000-key pool, is resumable by batch offset, and finishes each page by re-ranking the pool over eight windows, confirming the best fifty with qforward, and searching the winner's F runes for interrupters. Launched on the first four unsolved blocks (16, 17, 18, 19), one process a page.
+  * result: Running at 115 000 keys a second per process on the loaded machine, i.e. about 1.4 hours per page, with the state file resuming correctly after a 10^6-key slice. The first live page was still in its coarse pass when this was recorded, so the lane stands as the corrected campaign's instrument and harness rather than as a result on a page.
+  * artifacts: `analysis/lane_408_pscreen_sweep.py`
+* **EXP-409-DELETIONS** [pass] Does a window-based screen also survive dropped runes, the mirror of the interrupter fault?
+  * method: Plant six-rune keys in book English and fault them five ways: clean, four interrupters in the opening, 2 per cent of runes dropped with the key still turning, 5 per cent dropped, and interrupters with 2 per cent dropped. Score each with one window (the rig's rigid case, twenty-five runes at a fixed phase) and with pscreen's two windows, against 60 000 random keys, three plantings a cell (analysis/lane_409_deletions.py).
+  * result: Windows absorb both faults and the second one cheaply. Mean z, rigid then pscreen: clean 16.2 and 20.8; four early interrupters 6.2 and 7.8; 2 per cent dropped 13.5 and 15.3; 5 per cent dropped 9.1 and 12.4; interrupters plus 2 per cent dropped 5.8 and 7.4. Dropped runes cost less than interrupters at comparable rates because they are spread through the window while an early interrupter breaks the rest of the window it falls in. In every cell the window screen is at least as good as the rigid one, and the worst cell still sits at z 7.4, where the expected number of random keys of the whole sp…
+  * artifacts: `analysis/lane_409_deletions.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
