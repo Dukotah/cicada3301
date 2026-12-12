@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **216** — bounded 62, established 89, open 23, superseded 38, unverified 4
 
-experiments: **126**
+experiments: **127**
 
 ## Frontier
 
@@ -1462,6 +1462,10 @@ Drifted:
   * method: The two rates were crossed on ground truth: ciphertexts generated from the book's own cleartext with a known four-rune key at q_true in 0.50, 0.65, 0.775 and 0.85, and each searched by the full enumeration of 707 281 keys decoded at q_model in the same four values - sixteen cells, each reporting the rank of the true key, the best candidate's score and the overlap with the known plaintext (analysis/lane_342_qrobust.py).
   * result: Solid across the whole grid: the true key is at rank 1 in all sixteen cells and the recovered plaintext is 0.988 of the original when q_true is 0.50, 0.960 when it is 0.65 and 0.956 when it is 0.775 or 0.85. Within each row the result is flat in q_model - the best score moves by at most 0.008 and the overlap not at all - so decoding with the wrong rate costs almost nothing. Reading down a column instead shows the limit: what the decoder recovers depends on the rate the ciphertext was actually made with, not on the rate assumed.
   * artifacts: `analysis/lane_342_qrobust.py`
+* **EXP-343-SHIFTMARGIN** [pass] How far is a known six-rune key above the screen's noise really, and does the two-shift restriction cost the sweep anything?
+  * method: The known key was scored on its control page under the screen's own two shifts and again with four, with 400 000 random keys scored under each so the mean, spread and maximum come from the same instrument; the Gaussian extrapolation then gives how many of the full 594 823 381 keys would beat the true key's score (analysis/probe_340_shifts.py).
+  * result: The true key scores -8.4554 either way - the extra shifts do not help it, so two are enough for this page. Against 400 000 random keys the two-shift screen gives mean -14.6952, sd 0.8124, maximum -10.2670, and the true key sits at z 7.68, which extrapolates to 4.7 x 10^-6 expected beaters in the full space. With four shifts the noise rises to -13.9375 with sd 0.6823 and the true key sits at z 8.03, or 2.8 x 10^-7 expected beaters. So the true key's rank is about 1, and the rule-of-three bound of 297 quoted in EXP-341 is a bound on a sample, not a description of the sweep.
+  * artifacts: `analysis/probe_340_shifts.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

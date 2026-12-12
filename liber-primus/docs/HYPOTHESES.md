@@ -11,8 +11,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | ЗАКРЫТО С ГРАНИЦЕЙ | 62 |
 | ОПРОВЕРГНУТО | 38 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 126 |
-| **всего записей** | **342** |
+| экспериментов всего | 127 |
+| **всего записей** | **343** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -392,6 +392,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-340-RATE` | What does enumerating all 594 823 381 six-rune keys actually cost under the per-page prefix screen, as opposed to the pooled screen of lane 326? | pass | `` |
 | `EXP-341-SIXGATE` | Does the screen lane 340 is sweeping with actually keep a six-rune key at the rank the sweep keeps, or is the corpus half heading for a negative with… | pass | `` |
 | `EXP-342-QROBUST` | Do the repair-model negatives depend on the repair rate being 0.775, which is only the rate the transcription shows rather than the one the printed p… | pass | `` |
+| `EXP-343-SHIFTMARGIN` | How far is a known six-rune key above the screen's noise really, and does the two-shift restriction cost the sweep anything? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
