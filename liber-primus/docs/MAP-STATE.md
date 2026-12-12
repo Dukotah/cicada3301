@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **283** — bounded 70, established 143, open 23, superseded 43, unverified 4
+claims: **285** — bounded 71, established 144, open 23, superseded 43, unverified 4
 
-experiments: **194**
+experiments: **196**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,6 +22,8 @@ Drifted:
 * K-COR-12 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-11 — analysis/lane_205_corpus_segmentation.py (changed)
 * K-STAT-18 — analysis/lane_195_t7_ordering.py (changed)
+* K-INST-47 — analysis/coarse_kernel.c (changed)
+* K-INST-47 — analysis/cscreen.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -153,6 +155,8 @@ Drifted:
   * A periodic key of period L leaves the plaintext's coincidence rate at lag L regardless of what the key is, so K-OPEN-15's 'the payload is the block's own key' can be tested without the key, the alignment or a decoder. The profile was computed exactly for all 13 040 lags by FFT autocorrelation of the 29 symbol indicators over the 12 956-rune enciphered stream, against 40 global shuffles. Caveat that limits the result: if the anti-repeat filter consumes keystream on a collision, the key alignment shifts about every 29 runes and the periodicity is destroyed, so this excludes the rigid version of…
 * **K-EX-31** — **rejected**: The book's own phrases are not the repeating key: every substring of length 8 to 80 of its cleartext, in both signs, is excluded on all sixty unsolved blocks against a matched null.
   * 112 566 substrings drawn from 2 058 runes of the book's cleartext, both signs, hundred-rune prefixes, rune-quadgram score. Best unsolved block z 8.45; the same sweep over rune-permuted keys, same lengths and same count, reaches z 9.57. The family does contain real keys - block 2 recovers DIUINITY at z 17.1 and block 14 z 19.8 - and a planted phrase ranks first of 1 914 in 24 of 24 plantings at z about 23, so the exclusion is a statement about the pages, not about the instrument. This closes the length range 20 to 80 that the monogram screen of K-INST-23 could not see.
+* **K-EX-38** — bounded negative: None of the eleven unsolved blocks swept so far carries a six-rune repeating key: each page's best of 594 823 321 keys sits at extremal z 9.89 to 11.55, twelve units below the 23.76 a page with a real key reaches, and decodes to coverage 0.000 to 0.025 against 0.253.
+  * Running record, updated as the sweep advances: pages 16 to 26 with -18.767 to -19.931, z 9.89 to 11.55 against the empirical noise band and the plant's 23.76, qforward -13.68 to -13.77, repaired coverage 0.000 to 0.025, pool lexicon coverage 0.039 to 0.065. The exhaustive five-rune sweep agrees on the pages it has reached (-20.035, -20.208). Evidence: analysis/lane_422_page_table.py and the per-page state files lane_417_page*_shard0.json; the claim is bounded rather than established while the corpus is incomplete.
 * **K-EXT-02** — bounded negative: Community claim: every page carries an OutGuess payload
   * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
 * **K-EXT-09** — bounded negative: The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the seven non-case offsets loses one to five more matches, and the only three surviving differences are the case pairs 1l, 0l, 3I where the code pages read lowercase l, lowercase l and uppercase I
@@ -622,6 +626,9 @@ Drifted:
 * **K-INST-60** [established]: Sliding-window quadgram statistics are not independent instruments: a key selected on the four-window mean scores z 7 to 8 on the eight-window and phase-path variants as well, against a random key's 3 to 4.5, while its text stays unreadable at coverage 0.000 to 0.038 - so agreement among them is not corroboration and the lexicon is the only independent check.
   * Eleven blocks, pools of four thousand, four statistics standardised against four thousand random keys a page. Best consensus a page: 6.98, 7.15, 7.16, 7.29, 7.30, 7.33, 7.33, 7.35, 7.57, 7.70, 7.93; best consensus a random key reaches: 3.05 to 4.52. Every winning candidate decodes to coverage 0.000 to 0.038 against 0.253 for a real key. The lesson for the map is a discipline one: the screens built in lanes 427, 428 and 430 all read the same runes with the same table, so the only cross-check with real independence - K-INST-58's lexicon - remains the one that decides.
   * evidence: `analysis/lane_433_consensus.json`*, `analysis/lane_433_consensus.py`*
+* **K-INST-61** [established]: A monotone phase path - the shape the body's mechanism implies, since a re-draw moves the key forward and no bare F moves it back - does not beat the free choice per window: it collapses to a gap of 0.133 where the free choice holds 6.283, because a window holding three re-draws needs a jump of three.
+  * Re-draw-only plant, three aggregations, four and eight windows, one and a half million random keys a cell: free choice 6.283 and 6.557, symmetric path 6.643 and 5.129, monotone path 0.133 and 1.138. With re-draws plus interrupters the order changes again (4.632, 1.817, 4.767). The measurement is at its own resolution - a random maximum swings half a unit between cells - so the conclusion is only that nothing dominates, which is enough: the free choice stays the sweep's screen, and the physical shape of the fault does not, by itself, buy a better one.
+  * evidence: `analysis/lane_434_monotone.json`*, `analysis/lane_434_monotone.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -771,6 +778,9 @@ Drifted:
 * **K-EX-37** [established]: No dictionary word of five to thirteen runes is the repeating key of any block: over 7 310 runes-keys on ten blocks the best word sits 1.4 to 2.7 units below the maximum a full 29^6 sweep reaches on the same page, while the book's own two keys score six to eight units above every body page on their own pages.
   * Population: 7 310 distinct runic keys of lengths five to thirteen from the corpora the puzzle alludes to and from the book's cleartext, transliterated in the book's orthography. Screen: the sweep's four-window, phase-free, book-register mixture, so a faulted page is not disqualified by its interrupters or its re-draws - the reason lengths below eight and the fault tolerance itself were open after K-EX-33 (rigid, eight to twenty-four) and K-INST-23 (rigid, up to twenty). Bar: the page's own best-of-space, so a word must beat keys already rejected. Result: best word -21.296 to -22.138 against m…
   * evidence: `analysis/lane_431_words.json`*, `analysis/lane_431_words.py`*
+* **K-EX-38** [bounded]: None of the eleven unsolved blocks swept so far carries a six-rune repeating key: each page's best of 594 823 321 keys sits at extremal z 9.89 to 11.55, twelve units below the 23.76 a page with a real key reaches, and decodes to coverage 0.000 to 0.025 against 0.253.
+  * Running record, updated as the sweep advances: pages 16 to 26 with -18.767 to -19.931, z 9.89 to 11.55 against the empirical noise band and the plant's 23.76, qforward -13.68 to -13.77, repaired coverage 0.000 to 0.025, pool lexicon coverage 0.039 to 0.065. The exhaustive five-rune sweep agrees on the pages it has reached (-20.035, -20.208). Evidence: analysis/lane_422_page_table.py and the per-page state files lane_417_page*_shard0.json; the claim is bounded rather than established while the corpus is incomplete.
+  * evidence: `analysis/lane_422_page_table.py`*
 
 ### 5. Instruments and their limits
 
@@ -1973,6 +1983,14 @@ Drifted:
   * method: Every finished block's pool of four thousand keys is scored four ways: the four-window mean that built it, an eight-window mean, the constrained phase-path score at four and at eight windows, and the decoded text's lexicon coverage. Each statistic is standardised against four thousand random keys on the same page, and a candidate's consensus is its worst of the four z values, so a key has to be good on all of them at once (analysis/lane_433_consensus.py).
   * result: The four agree - and the agreement is worth nothing. Every page's best consensus sits at z 6.98 to 7.93 against a random key's best of 3.05 to 4.52, so the pool is clearly selected; but the text of every one of those candidates is unreadable, coverage 0.000 to 0.038, where a genuine key reads 0.253. The statistics are not independent instruments: they share one quadgram table and one set of windows over the same runes, so a key that fits part of a page fits it under all four, and the eight-window and path variants rank a pool key at z 7 to 8 whatever its mean4 z. What stays independent is rea…
   * artifacts: `analysis/lane_433_consensus.json`
+* **EXP-434-MONOTONE** [inconclusive] The body's phase walk should be monotone - a re-draw consumes an extra key symbol, and the body has no bare F to consume a backward step - so does a monotone path screen beat the free choice per window?
+  * method: The path aggregation of lane 430 was widened to any jump range (dlo, dhi) and two plants were scored at four and eight windows: one with the body's re-draws only, one with re-draws and four interrupters, each against the best of one and a half million random keys. Three aggregations compared: the free choice per window, a symmetric path allowing two steps either way, and a monotone path allowing only zero to two steps forward (analysis/lane_434_monotone.py).
+  * result: No variant wins, and the test is at the edge of its own resolution. On the re-draw-only plant the free choice gives gaps of 6.283 and 6.557 at four and eight windows, the symmetric path 6.643 and 5.129, the monotone path 0.133 and 1.138 - the monotone path collapses because a window that happens to hold three re-draws needs a jump of three, and the run after it is then misread. On the mixed plant the order reverses again (4.632, 1.817, 4.767 at four windows). With a random maximum that swings half a unit between cells of the same sample, differences of one unit are not resolvable here, so the…
+  * artifacts: `analysis/lane_434_monotone.json`
+* **EXP-435-CAMPAIGN** [negative] What does the running full-space sweep of the unsolved blocks say so far, page by page?
+  * method: Every finished block's state file is read into one table: the page's best of all 594 823 321 six-rune keys, the winner's key and qforward score, the repaired reading and its lexicon coverage (analysis/lane_422_page_table.py), beside the extremal z of the same maximum (analysis/lane_426_extremal.py) and the exhaustive five-rune maximum once that sweep reaches the page (analysis/lane_432_len5.py).
+  * result: Eleven blocks finished, every one negative. Best six-rune score -18.767 to -19.931, extremal z 9.89 to 11.55 against 23.76 for a page that really carries a key; qforward -13.68 to -13.77; repaired coverage 0.000 to 0.025 against 0.253 for the plant; lexicon re-reading of the pools 0.039 to 0.065. The five-rune sweep, which is exhaustive for its length, gives -20.035 and -20.208 on the two pages it has reached, 0.73 and 0.89 below the six-rune maxima on the same pages - the expected loss from a smaller space. So no block of the first eleven carries a six-rune key, and the table grows as the sw…
+  * artifacts: `analysis/lane_422_page_table.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -125,7 +125,7 @@ def scores_min(ct, keys, QLOG, windows=4, window=W):
     return out
 
 
-def scores_path(ct, keys, QLOG, windows=4, window=W, slack=1):
+def scores_path(ct, keys, QLOG, windows=4, window=W, slack=1, dlo=None, dhi=None):
     """score a key by the best path of window phases that drifts at most one step a window
 
     The faults the body has each move the key one step, so a page's phases form a path, not a free choice per window; this
@@ -143,10 +143,12 @@ def scores_path(ct, keys, QLOG, windows=4, window=W, slack=1):
     f = lib().coarse_scores_path
     i, fp = ctypes.c_int, ctypes.POINTER(ctypes.c_float)
     ip = ctypes.POINTER(ctypes.c_int)
-    f.argtypes = [ip, i, i, ip, ip, ip, i, fp, ctypes.c_float, ctypes.c_float, i, fp]
+    lo = -slack if dlo is None else int(dlo)
+    hi = slack if dhi is None else int(dhi)
+    f.argtypes = [ip, i, i, ip, ip, ip, i, fp, ctypes.c_float, ctypes.c_float, i, i, fp]
     f(keys.ctypes.data_as(ip), n, L,
       _i32(flat).ctypes.data_as(ip), _i32(seg_off).ctypes.data_as(ip), _i32(seg_len).ctypes.data_as(ip), len(segs),
-      np.ascontiguousarray(QLOG, dtype=np.float32).ctypes.data_as(fp), float(qm), float(qs), int(slack),
+      np.ascontiguousarray(QLOG, dtype=np.float32).ctypes.data_as(fp), float(qm), float(qs), lo, hi,
       out.ctypes.data_as(fp))
     return out
 

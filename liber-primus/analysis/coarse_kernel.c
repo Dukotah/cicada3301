@@ -123,7 +123,7 @@ void coarse_scores_min(const int *keys, int n, int L,
 */
 void coarse_scores_path(const int *keys, int n, int L,
                         const int *seg, const int *seg_off, const int *seg_len, int nseg,
-                        const float *QL, float qm, float qs, int slack,
+                        const float *QL, float qm, float qs, int dlo, int dhi,
                         float *out)
 {
     int ph, w, j;
@@ -164,7 +164,7 @@ void coarse_scores_path(const int *keys, int n, int L,
         for (w = 1; w < nseg; w++) {
             for (ph = 0; ph < L; ph++) {
                 float best = -1e18f;
-                for (int d = -slack; d <= slack; d++) {
+                for (int d = dlo; d <= dhi; d++) {
                     int q = ph + d;
                     if (q >= 0 && q < L && prev[q] > best)
                         best = prev[q];

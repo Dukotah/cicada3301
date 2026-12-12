@@ -1,0 +1,81 @@
+{
+ "random_keys": 1500000,
+ "cells": [
+  {
+   "plant": "redraws only",
+   "windows": 4,
+   "mean": {
+    "true": -13.028,
+    "noise": -19.311,
+    "gap": 6.283
+   },
+   "sym": {
+    "true": -14.102,
+    "noise": -20.745,
+    "gap": 6.643
+   },
+   "mono": {
+    "true": -21.851,
+    "noise": -21.984,
+    "gap": 0.133
+   }
+  },
+  {
+   "plant": "redraws only",
+   "windows": 8,
+   "mean": {
+    "true": -13.081,
+    "noise": -19.638,
+    "gap": 6.557
+   },
+   "sym": {
+    "true": -14.929,
+    "noise": -20.058,
+    "gap": 5.129
+   },
+   "mono": {
+    "true": -21.988,
+    "noise": -23.125,
+    "gap": 1.138
+   }
+  },
+  {
+   "plant": "redraws + 4 interrupters",
+   "windows": 4,
+   "mean": {
+    "true": -14.047,
+    "noise": -18.679,
+    "gap": 4.632
+   },
+   "sym": {
+    "true": -17.089,
+    "noise": -18.906,
+    "gap": 1.817
+   },
+   "mono": {
+    "true": -17.089,
+    "noise": -21.855,
+    "gap": 4.767
+   }
+  },
+  {
+   "plant": "redraws + 4 interrupters",
+   "windows": 8,
+   "mean": {
+    "true": -13.297,
+    "noise": -19.679,
+    "gap": 6.382
+   },
+   "sym": {
+    "true": -15.193,
+    "noise": -21.368,
+    "gap": 6.175
+   },
+   "mono": {
+    "true": -20.913,
+    "noise": -22.548,
+    "gap": 1.636
+   }
+  }
+ ]
+}
