@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 115 |
+| ПРОВЕРЕНО | 116 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 67 |
 | ОПРОВЕРГНУТО | 42 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 160 |
-| **всего записей** | **411** |
+| экспериментов всего | 161 |
+| **всего записей** | **413** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -107,6 +107,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-EX-29` | Five-rune repeating keys are excluded: all 20 511 149 of them were run against all sixty unsolved blocks, with the control page recovered at rank 1, and no page produced a single dictionary word pair. | Best score -3.5757 (block 65) against the control's -3.103 and against a top-250 false-positive floor of about -3.9; mean of the sixty bests -3.865. The phrase certificate returns zero pairs on all sixty pages and a longest dictionary word of five letters, i.e. the level of accident. This closes the five-rune row of t… | `lane_319_five_keys.py` |
 | `K-EX-30` | The 256-byte payload is not the body's keystream, rigidly or driftingly: over every phase, every block and four conventions no block beats a random pad, and the repair decoder scores it below chance. | Best phase z = 3.25 against a measured 200-pad null, which is the multiplicity level for 60 blocks x 4 conventions; zero blocks beat the null maximum. Repair decode: payload -4.0909, random pad -4.2501, reference English about -3.0. This closes K-OPEN-15 in the drifting direction, where K-EX-28's lag-256 coincidence t… | `lane_378_payload_pad.py` |
 | `K-EX-32` | The book's own phrases are excluded as repeating keys under a resynchronising decoder as well as a rigid one: with interrupters free at every transcribed F rune, no unsolved block beats the permuted-… | Stage one keeps the best 300 keys per block of the 112 566-substring family, both signs; stage two decodes each with a six-wide beam that may spend or not spend a key step at any F rune, by cumulative quadgram. Real scores by block: 2 -10.62, 14 -12.47, 3 -12.96, 13 -13.22, 65 -13.76, and the rest lower; the rune-perm… | `lane_392_resync.py` |
+| `K-EX-33` | The key is not a phrase from the external corpora the puzzle's own literary allusions point at: rune poem, Mabinogion, Self-Reliance, thematic and expanded word lists, the King James Bible, at length… | 101 133 deduplicated substrings, both signs, eighty-rune prefixes, sixty blocks: best unsolved z 9.26 against a permuted-key null of 10.30, medians 7.04 against 7.17. The known pages fall out at z 18.2, 15.6, 15.2 and 15.1 with DIUINITY and FIRFUMFERENFE - present in the pool only because Kris Yotam's transcription is… | `lane_397_corpora_keys.json` |
 | `K-EXT-07` | A parallel public campaign already holds the anti-repeat finding, already screens keystreams under both anti-repeat models, and has 0 candidates | `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)',… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-08` | The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement | `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentil… | `EXTERNAL-pnotisdev-2026-12-11.md` |
 | `K-EXT-11` | The page masters refute canon_256.bin at all three contested cells: at offsets 45, 50 and 246 the glyph is a bare vertical bar with no foot (so not capital L) and no dot (so not lowercase i), while t… | Read by eye from the masters at 400 dpi, which is the only way this could be settled because the campaign's classifier had already found that capital I and lowercase l are drawn identically (8 px wide, 67-68 px tall). The discriminator that does work is the foot: row 3 prints both '3l' (bare) and '2L' (footed) in one… | `lane_239.json` |
@@ -461,6 +462,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-393-DENSITY` | Does the interrupter recovery work on the other periodic-key page, from that page's own transcription, and at what density do interrupters occur? | pass | `` |
 | `EXP-394-DRIFT` | Does the phase drift cost a screen the key, and how much does a phase-free screen buy? | pass | `` |
 | `EXP-395-FRATE` | Do the unsolved blocks carry interrupters at all, and can the F rate count them? | inconclusive | `` |
+| `EXP-397-CORPORAKEYS` | Is the key a phrase out of somebody else's book - the rune poem, the Mabinogion, Emerson, the KJV? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

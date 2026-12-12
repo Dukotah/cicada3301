@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **251** — bounded 67, established 115, open 23, superseded 42, unverified 4
+claims: **252** — bounded 67, established 116, open 23, superseded 42, unverified 4
 
-experiments: **160**
+experiments: **161**
 
 ## Frontier
 
@@ -700,6 +700,9 @@ Drifted:
 * **K-EX-32** [established]: The book's own phrases are excluded as repeating keys under a resynchronising decoder as well as a rigid one: with interrupters free at every transcribed F rune, no unsolved block beats the permuted-key null, and the four blocks that do are the four known pages.
   * Stage one keeps the best 300 keys per block of the 112 566-substring family, both signs; stage two decodes each with a six-wide beam that may spend or not spend a key step at any F rune, by cumulative quadgram. Real scores by block: 2 -10.62, 14 -12.47, 3 -12.96, 13 -13.22, 65 -13.76, and the rest lower; the rune-permuted null of the same size reaches -13.76. Blocks 2, 3, 13 and 14 are 03.jpg's first 251 runes, 03.jpg's tail with 04.jpg, the koan page's opening and the koan page. This supersedes K-EX-31's scope, which was measured rigid: the exclusion is not an artefact of the phase fault.
   * evidence: `analysis/lane_392_resync.py`*
+* **K-EX-33** [established]: The key is not a phrase from the external corpora the puzzle's own literary allusions point at: rune poem, Mabinogion, Self-Reliance, thematic and expanded word lists, the King James Bible, at lengths 8 to 24, in either sign.
+  * 101 133 deduplicated substrings, both signs, eighty-rune prefixes, sixty blocks: best unsolved z 9.26 against a permuted-key null of 10.30, medians 7.04 against 7.17. The known pages fall out at z 18.2, 15.6, 15.2 and 15.1 with DIUINITY and FIRFUMFERENFE - present in the pool only because Kris Yotam's transcription is one of the corpora - so the instrument is calibrated on the same sweep that excludes the family. With K-COR-47 (the book's forty-six words) and K-EX-32 (every substring of its cleartext, 8 to 80), both literary sources of a key are now closed.
+  * evidence: `analysis/lane_397_corpora_keys.json`*, `analysis/lane_397_corpora_keys_shuffled.json`*
 
 ### 5. Instruments and their limits
 
@@ -1730,6 +1733,10 @@ Drifted:
   * method: An interrupter is written as a bare F, so on the account of K-COR-76 a page whose plaintext is F with probability q - q = 0.021, measured on the cleartext blocks - should show an F rate of q + (1 - q)/29 = 0.0548 instead of the uniform 0.0345. Count F runes per master block, split the blocks into the corpus's cleartext and the unsolved rest, test each group against uniform, and calibrate on the two pages whose interrupter counts are known from reading (analysis/lane_395_frate.py).
   * result: The counter does not work, so the density stays unknown. Unsolved: 493 of 13 875, rate 0.0355 against uniform 0.0345, z +0.68 - no excess. Cleartext: 44 of 2 058, rate 0.0214, z -3.26, which is what plaintext rather than ciphertext looks like. But the calibration pages fail the prediction in both directions: 03.jpg is 16 of 394 = 0.0406 (predicted 21.6 F runes, so -1.3 sd) and 14.jpg is 5 of 319 = 0.0157 (predicted 17.5, -3.2 sd). Since the two pages that certainly carry interrupters do not show the excess the rule predicts, the F count is not a usable counter and the unsolved blocks' flat ra…
   * artifacts: `analysis/lane_395_frate.py`
+* **EXP-397-CORPORAKEYS** [negative] Is the key a phrase out of somebody else's book - the rune poem, the Mabinogion, Emerson, the KJV?
+  * method: Every substring of length 8 to 24 runes of a slab of each corpus the repo collected for the purpose (Old English rune poem, Mabinogion, Self-Reliance, thematic word list, expanded word list, the KJV, Kris Yotam's runes), deduplicated, both signs, on the eighty-rune prefix of all sixty unsolved blocks, rune-quadgram score. The same sweep with each slab's runes permuted keeps the lengths, the key count and the length mix and destroys the phrases, and gives the matched null (analysis/lane_397_corpora_keys.py).
+  * result: Excluded. Real: 101 133 keys, best unsolved block z 9.26 (page 24) and 8.54 (page 57); the four blocks above them are again the known pages - 14, 3, 13, 2 - recovered through DIUINITY and FIRFUMFERENFE, which are in the pool because Kris Yotam's file carries the book's own runes. Permuted null: max z 10.30 on an unsolved block, so the real family does not clear its own null. Median z is 7.04 real against 7.17 null, i.e. the two sweeps are indistinguishable away from the known pages.
+  * artifacts: `analysis/lane_397_corpora_keys.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
