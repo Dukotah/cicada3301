@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 120 |
+| ПРОВЕРЕНО | 121 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 68 |
 | ОПРОВЕРГНУТО | 43 |
 | НЕ ПРОВЕРЕНО | 4 |
-| экспериментов всего | 168 |
-| **всего записей** | **426** |
+| экспериментов всего | 169 |
+| **всего записей** | **428** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -139,6 +139,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `K-INST-36` | The forward marginal at quadgram order is the strongest ranker found so far: over a whole page it separates a true key by z 35.2 and 46.8 where the rigid quadgram manages 9.0 and 9.3, and at a hundre… | Same automaton and prior as K-INST-35 (honest move advances one key step, repair advances two, Q = 0.002) with the plaintext model raised to rune quadgrams and a beam over the 29^3 state space; B = 300 and B = 1200 give the same score, so the beam is not truncating. 03.jpg: z 17.3 at prefix 100 and 35.2 over 394 runes… | `lane_400_quad_forward.json` |
 | `K-INST-37` | qforward recovers a planted six- or eight-rune key at rank 1 of 201 in eighteen of eighteen plantings, with a whole-page margin of at least z 22.6 even when the plaintext is book English, two per cen… | Cleartext blocks 9, 10 and 11 enciphered with random 6- and 8-rune keys, honestly, with repaired repeats, and with four interrupters: rank 1 of 201 in all eighteen cells, whole-page z minimum 22.6, median 34.1, maximum 44.0; prefix-100 z 16.6 to 33.9. The confirmation stage for any ladder is therefore not the bottlene… | `lane_401_qforward_six.json` |
 | `K-INST-39` | The rigid prefix screen loses a six-rune key on a page carrying an early interrupter - z as low as 2.9, an implied pool of a million keys against a keep of 300 - and a screen whose windows each pick… | Six plantings of six-rune keys into real book English with four interrupters, against 100 000 random keys. Rigid prefix, KJV table: z 2.86 to 14.18, median 7.28; rigid with the half-mixture: 3.48 to 18.29, median 10.29. Phase-free windows with the half-mixture: 18.22 to 26.74, median 25.06, implying fewer than one ran… | `lane_404_phasescreen.json` |
+| `K-INST-40` | A rigid coarse pass plus a phase-free re-rank finds an interrupted page's six-rune key at rank 1 whenever the coarse pass keeps it, but the coarse pass itself fails when the page's first interrupter… | Six plantings, interrupters among the first sixty runes, 100 000-key sample, pool 4 000. Rigid rank of the true key: 1, 3, 2, 823, 5 921, 27 131. Phase-free re-rank of the kept pool puts it first in all four cases where it was kept and cannot help in the two where it was not. Scaling the sample ranks to the 594 823 38… | `lane_405_twostage.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -476,6 +477,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-12 из `a
 | `EXP-402-REGISTER` | Does a plaintext model built from the book's own prose rank keys better than the KJV one? | pass | `` |
 | `EXP-403-POOL` | What pool width does a true six-rune key need under the prefix screen, and does the register mixture buy it? | pass | `` |
 | `EXP-404-PHASESCREEN` | Does a screen that lets each window pick its own phase recover the interrupted cases? | pass | `` |
+| `EXP-405-TWOSTAGE` | Does a wide rigid pool re-ranked phase-free recover the keys the rigid screen would have lost? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

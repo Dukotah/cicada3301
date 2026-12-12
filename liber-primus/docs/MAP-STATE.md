@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **258** — bounded 68, established 120, open 23, superseded 43, unverified 4
+claims: **259** — bounded 68, established 121, open 23, superseded 43, unverified 4
 
-experiments: **168**
+experiments: **169**
 
 ## Frontier
 
@@ -734,6 +734,9 @@ Drifted:
 * **K-INST-39** [established]: The rigid prefix screen loses a six-rune key on a page carrying an early interrupter - z as low as 2.9, an implied pool of a million keys against a keep of 300 - and a screen whose windows each pick their own phase, scored with the book's own register, holds z 18 to 27 on every such planting.
   * Six plantings of six-rune keys into real book English with four interrupters, against 100 000 random keys. Rigid prefix, KJV table: z 2.86 to 14.18, median 7.28; rigid with the half-mixture: 3.48 to 18.29, median 10.29. Phase-free windows with the half-mixture: 18.22 to 26.74, median 25.06, implying fewer than one random key of the 594 823 381-member space beats the true key in every case. The damage tracks the first interrupter's position - at rune 13 the rigid screen leaves the key at 152 000, at rune 45 at under one - which is the drift of K-COR-81 acting on the screen rather than on a dec…
   * evidence: `analysis/lane_404_phasescreen.json`*, `analysis/lane_403_pool.json`*
+* **K-INST-40** [established]: A rigid coarse pass plus a phase-free re-rank finds an interrupted page's six-rune key at rank 1 whenever the coarse pass keeps it, but the coarse pass itself fails when the page's first interrupter falls inside its opening ten runes, leaving a pool of 10^7 to 10^8 keys that cannot be kept.
+  * Six plantings, interrupters among the first sixty runes, 100 000-key sample, pool 4 000. Rigid rank of the true key: 1, 3, 2, 823, 5 921, 27 131. Phase-free re-rank of the kept pool puts it first in all four cases where it was kept and cannot help in the two where it was not. Scaling the sample ranks to the 594 823 381 space by the sample fraction gives 3.5e7 and 1.6e8 for the two failures, so the remedy there is a phase-free coarse pass at six times the cost, not a wider pool. Practical reading for the campaign: keep the pool a great deal wider than 300 and re-rank phase-free - that costs no…
+  * evidence: `analysis/lane_405_twostage.json`*
 
 ### 5. What is still alive
 
@@ -1787,6 +1790,10 @@ Drifted:
   * method: The same plantings, six of them so the interrupter positions vary, scored two ways against 100 000 random keys: the rigid prefix the sweep uses, and twenty-five-rune windows each taking whichever of the key's six phases reads best, standardised by the measured window nulls and summed (K-INST-33). Both plaintext tables, and the true key's z converted to an implied pool rank (analysis/lane_404_phasescreen.py).
   * result: Yes, decisively. Rigid: z 2.86 to 14.18 under KJV and 3.48 to 18.29 under the mixture, worst when the first interrupter is at rune 13, where the implied pool is 1.24 million under KJV and 152 000 under the mixture - both far outside a keep of 300. Phase-free: z 15.1 to 21.7 under KJV and 18.2 to 26.7 under the mixture, implying less than one random key of the whole space in every one of the six plantings. So the phase-free screen with the book's own register keeps every interrupted key, and the rigid screen loses some.
   * artifacts: `analysis/lane_404_phasescreen.py`
+* **EXP-405-TWOSTAGE** [pass] Does a wide rigid pool re-ranked phase-free recover the keys the rigid screen would have lost?
+  * method: Six plantings of six-rune keys into book English with the interrupters placed among the first sixty runes - the hard case - scored rigidly against 100 000 random keys plus the true key on the book-register mixture, keeping the best 4 000, re-ranking those with the phase-free screen, and reporting the true key's rank before and after (analysis/lane_405_twostage.py).
+  * result: The second stage is decisive and the first stage is the wall. Wherever the key survives the rigid cut - four of six plantings, at rigid ranks 1, 2, 3 and 823 of the sample - the phase-free re-rank puts it at rank 1 of the 4 000 kept, every time. Where the first interrupter falls in the first ten runes the rigid rank is 5 921 and 27 131 of a 100 000 sample, i.e. 3.5e7 and 1.6e8 of the 5.9e8 space, and no pool worth keeping contains it; those pages would need the coarse pass itself to be phase-free, at six times the key cost for a six-rune key.
+  * artifacts: `analysis/lane_405_twostage.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
