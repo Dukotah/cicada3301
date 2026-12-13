@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **396** — bounded 73, established 244, open 23, superseded 49, unverified 7
+claims: **397** — bounded 73, established 245, open 23, superseded 49, unverified 7
 
-experiments: **293**
+experiments: **294**
 
 ## Frontier
 
@@ -506,6 +506,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-COR-76** [established]: An interrupter is the plaintext F written as a bare rune: it consumes no key step, it emits nothing, and the reader restores the letter. Verified by reading, not by inference, at nine positions on the two solved Vigenere pages.
   * 03.jpg with DIVINITY: five of seven slots read exactly - 'THE END O[F] ALL', 'BUT [F]OR THOSE', 'WHO [F]IND THEIR WAY', 'WILL [F]IND AN END', 'SEL[F]' - and the other two fall inside one garbled stretch where the beam's choice, not the rule, is at fault. 14.jpg with FIRFUMFERENFE: both slots exact, 'O[F] THE CIRCUM[F]ERENCE'. This is the mechanism K-COR-38 recovered from AN END and K-COR-19 from the totient page, now confirmed on a page whose key and length are known, and it is the first of the solved pages' structural rules to be established from inside the plaintext rather than from the dec…
   * evidence: `analysis/lane_367_interrupter_context.py`*, `analysis/lane_492_fbare.json`*, `analysis/lane_495_frule.json`*
+* **K-COR-86** [established]: The code pages are not in the transcription this campaign reads: page 66 is the only page with no runes at all, no page anywhere in the transcription carries a non-rune character, and no page is mostly digits - across 73 pages and 15 933 runes. So the 256 two-digit codes on page 66 and the 104 on page 67 exist only in the images.
+  * Recorded because the map listed the code pages as an untested modality and it is easy to read that as untried compute. It is not: without a transcription of the codes there is nothing for any rune instrument in this repository to point at, and the door is an image door - it needs a reader, not a search. That also means K-OPEN-07's magic-square item and the code-page item are not the same kind of task, and the second one cannot be closed by a lane.
+  * evidence: `analysis/lane_527_page_inventory.py`*, `analysis/lane_527_inventory.json`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
@@ -2736,6 +2739,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: analysis/gate_decode.py: decode with the masked repair Viterbi, count twelve-rune windows passing the 0.62-power recognizer at threshold 1.786 (1% per-window FPR), and require a length-matched plant to come back through the same pipeline at recovery 0.99 or better. Self-test: 03.jpg with its own key DIVINITY, then forty random twelve-rune keys on the same page.
   * result: 03.jpg with its true key reads 42 of 383 windows = 11.0% and passes, with plant power true. Forty random keys read 0.0% each - worst case 0.000 - so 0 of 40 pass. The gate separates a known-true decode from chance on the same page by a factor of eleven in rate and forty in count.
   * artifacts: `analysis/gate_decode.py`
+* **EXP-533-PAGE-INVENTORY** [negative] Which pages are actually present in the transcription this campaign's instruments read, and are the code pages among them?
+  * method: Parse the master transcription with lane_384's parser and count, for every one of its pages, the rune characters and any non-rune non-space characters; then flag pages that are mostly digits.
+  * result: 73 pages and 15 933 runes. Page 66 is the only page with no runes at all, there are no non-rune characters anywhere in the transcription, and no page is mostly digits. So the code pages - 256 two-digit codes on 66, 104 on 67 - are not in this data in any form.
+  * artifacts: `analysis/lane_527_inventory.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
