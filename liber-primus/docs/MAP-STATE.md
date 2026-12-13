@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **400** — bounded 73, established 248, open 23, superseded 49, unverified 7
+claims: **401** — bounded 74, established 248, open 23, superseded 49, unverified 7
 
-experiments: **296**
+experiments: **297**
 
 ## Frontier
 
@@ -216,6 +216,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * So the drop slack the map has been paying for is not only a cost: it is a smoothing device. Allowing the alignment to wander, and paying for it, gives the objective a gradient that a deterministic decode does not have - which is why eleven lengths could be read with the slacked search and cannot be read without it. The right reading of K-INST-129 and K-INST-132 is therefore a correction to the model and to what a negative means, not an instruction to throw the instrument away. · [promoted established -> bounded 2026-12-13] decoder mis-specified per K-INST-136: the fixture shows the determinis…
 * **K-INST-137** — **rejected**: Treating a repair as a hidden transition lifts recovery of a faithful repair plant from the 0.03 to 0.30 of every deterministic decoder to 0.538 to 0.804, with the key supplied and the repair condition as a likelihood term - and still does not invert it, so the bar of 100 per cent is unmet and the rebuild is incomplete. Setting the repair prior per position (0.028) rather than per pending repeat (0.8) improves the score by about 350 units a plant without changing the recovery.
   * What the numbers say to do next: recovery is flat across lengths and repair rates while the score keeps improving, which is the signature of a small systematic error rather than a search failure - the first three phases are unconstrained by the quadgram, and the bare F rule is applied to the text after the alignment instead of inside it. Both are mechanical fixes to this decoder, and until they are made no sweep should be run through it. · [promoted established -> superseded 2026-12-13] the 0.54-0.80 recoveries were one transposed mask away from exact inversion; K-INST-138 records the correct…
+* **K-INST-163** — bounded negative: No generator family reads the corpus raw or redrawn: across 410 of 606 page-family-variant cells at 1000 seeds each - glibc, MT19937 and CPython 2.7 complete over 54 blocks in both variants, java complete raw and 30 blocks redrawn - the closest any cell comes to its own page's plant is 1.990 nats per window, with the median gap 2.328 and plants recovering at 0.9587 to 1.0000.
+  * Bounded on purpose and not established: the grid is 410 of 606 cells, drand48 and the ANSI LCG are barely started, java redrawn is 30 of 54, and the run was stopped rather than finished because it was competing with the corpus reads for the same sixteen cores. It resumes exactly where it stopped - 'python3 analysis/lane_520_families.py scan 1000 12 glibc,mt19937,py27,java,drand48,ansi raw,redraw' skips every tag already in analysis/lane_520_families.json. The numbers that make the negative readable are in the same record: a fixed bar would be wrong here, because each page's plant is its own r…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -968,6 +970,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-162** [established]: Sixteen is reachable only at the top of the ladder: the same plant that comes back whole at 1024 restarts (hit 1.00, 1042.9 s) comes back at hit 0.19 in 122.4 s at 256. So the corpus read at sixteen costs 17.4 minutes a block and cannot be shortened without losing its power - a quarter of the restarts gives a fifth of the key.
   * Recorded because the tempting economy here is a run that looks like it searched and did not: the 256-restart result scores -3080 against the 1024-restart -2733, and a per-window comparison of the two runs would put both far below the English band while only one of them had the reach to find a key at all. This is the same accounting error as the deletion sweep, which ran at a budget its instrument could not use (K-INST-134).
   * evidence: `analysis/lane_503_gaps.log`*, `analysis/lane_503_em_climb.py`*
+* **K-INST-163** [bounded]: No generator family reads the corpus raw or redrawn: across 410 of 606 page-family-variant cells at 1000 seeds each - glibc, MT19937 and CPython 2.7 complete over 54 blocks in both variants, java complete raw and 30 blocks redrawn - the closest any cell comes to its own page's plant is 1.990 nats per window, with the median gap 2.328 and plants recovering at 0.9587 to 1.0000.
+  * Bounded on purpose and not established: the grid is 410 of 606 cells, drand48 and the ANSI LCG are barely started, java redrawn is 30 of 54, and the run was stopped rather than finished because it was competing with the corpus reads for the same sixteen cores. It resumes exactly where it stopped - 'python3 analysis/lane_520_families.py scan 1000 12 glibc,mt19937,py27,java,drand48,ansi raw,redraw' skips every tag already in analysis/lane_520_families.json. The numbers that make the negative readable are in the same record: a fixed bar would be wrong here, because each page's plant is its own r…
+  * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2760,6 +2765,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same plant and search as EXP-534, at 256 restarts instead of 1024.
   * result: hit 0.19 in 122.4 s, against hit 1.00 in 1042.9 s at 1024. So sixteen needs the full thousand: at a quarter of the restarts the search recovers a fifth of the key, which is a near miss and not a read.
   * artifacts: `analysis/lane_503_gaps.log`
+* **EXP-536-GENERATOR-GRID** [negative] Does any generator family, raw or redrawn, read an unsolved block at 1000 seeds a page?
+  * method: Every unsolved block decoded with the exact stream repair decoder against a stream from each family at each of 1000 seeds, both signs of construction unchanged, with each page carrying its own plant reference - a length-matched encipherment of the book's cleartext under a real family stream and the repair rule, read back through the same pipeline.
+  * result: 410 of 606 cells at the time of writing: glibc, MT19937 and CPython 2.7 complete over 54 pages in both raw and redrawn variants, java complete raw and 30 pages redrawn, drand48 only started. No cell comes within 1.99 nats of its own page's plant: gaps run 1.990 to 2.678, median 2.328. Plants recovered at 0.9587 to 1.0000 depending on page length.
+  * artifacts: `analysis/lane_520_families.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

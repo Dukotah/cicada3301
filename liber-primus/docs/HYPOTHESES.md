@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 248 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 74 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 296 |
-| **всего записей** | **696** |
+| экспериментов всего | 297 |
+| **всего записей** | **698** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -369,6 +369,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-11` | Six analysis scripts still carry hand-written rune literals that drop Y, but none of them feeds a recorded claim | audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among th… | `lane_205_corpus_segmentation.py` |
 | `K-INST-131` | Removing the dynamic program's freedom does not make the corpus separate from its own shuffles: a dropfree decode of every unsolved block under its best twelve-rune key sits -0.2437 to +0.0599 over t… | Recorded because it is the obvious next idea after K-INST-129, and because it fails for a reason worth keeping: the repair gate is triggered by the *decoded* output repeating, and a random key makes that happen at 1/29 whatever the ciphertext is, so the gate cannot act as a signature. What would separate, if the secon… | `lane_510_gated.json` |
 | `K-INST-133` | The zero-freedom search that the corrected mechanism implies is faster and much weaker: at five hundred twelve restarts a gated plant at length eight is recovered to hit 0.38 and at twelve to 0.08, a… | So the drop slack the map has been paying for is not only a cost: it is a smoothing device. Allowing the alignment to wander, and paying for it, gives the objective a gradient that a deterministic decode does not have - which is why eleven lengths could be read with the slacked search and cannot be read without it. Th… | `lane_511_gated_search.json` |
+| `K-INST-163` | No generator family reads the corpus raw or redrawn: across 410 of 606 page-family-variant cells at 1000 seeds each - glibc, MT19937 and CPython 2.7 complete over 54 blocks in both variants, java com… | Bounded on purpose and not established: the grid is 410 of 606 cells, drand48 and the ANSI LCG are barely started, java redrawn is 30 of 54, and the run was stopped rather than finished because it was competing with the corpus reads for the same sixteen cores. It resumes exactly where it stopped - 'python3 analysis/la… | `lane_520_families.py` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -746,6 +747,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-533-PAGE-INVENTORY` | Which pages are actually present in the transcription this campaign's instruments read, and are the code pages among them? | negative | `` |
 | `EXP-534-REACH-16` | Can the cheap search find a sixteen-rune key when it is withheld? | pass | `` |
 | `EXP-535-REACH-16-LADDER` | Is 256 restarts enough to find a sixteen-rune key, or does that length need 1024? | negative | `` |
+| `EXP-536-GENERATOR-GRID` | Does any generator family, raw or redrawn, read an unsolved block at 1000 seeds a page? | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
