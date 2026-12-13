@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **334** — bounded 70, established 186, open 23, superseded 48, unverified 7
+claims: **335** — bounded 70, established 187, open 23, superseded 48, unverified 7
 
-experiments: **243**
+experiments: **244**
 
 ## Frontier
 
@@ -155,7 +155,7 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-EX-45** — bounded negative: The columnar transposition search is powered out to period fifteen at width four - a planted width-four period-fifteen transposition is recovered exactly at the cleartext's score - but not at width six with period thirteen, where four times the refinement effort recovers nothing. A corpus scan of this family is therefore interpretable for widths three to five and not for six and seven.
   * The failure is in the shortlist, not the decider: at width six the true order must beat 719 rivals on a unigram score computed from eighteen-rune classes, which is below the size K-INST-67 says a unigram needs (about forty-eight for ninety per cent). That gives the shape of the remaining coverage: a transposition of width six or seven with a period above ten is untested and the reason is quantitative. Closing it would need a shortlist that ranks orders without needing a good key, which is exactly the invariance that defeated lane 463's first statistic - so it needs a third idea, not more comp…
 * **K-EX-46** — bounded negative: Repeating keys of thirteen and sixteen runes in the deletion regime are undecided, not excluded: the corpus reads give -0.334 to +0.512 at thirteen and -0.577 to +0.573 at sixteen, but the plants behind those settings come back at hit 0.231 and 0.25, so the rows say more about the instrument than about the book. Thirteen is decidable at a thousand restarts (K-INST-99) and sixteen is not reachable with this screen at the corpus's page length.
-  * What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226.
+  * What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226. · [promoted bounded -> bounded 2026-12-13] Thirteen is now decided and excluded by K-INST-101 at a thousand restarts; only the sixteen-rune row remains open, and it is open because the screen cannot be powered there (K-INST-99), not because the book has said anything.
 * **K-EXT-02** — bounded negative: Community claim: every page carries an OutGuess payload
   * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
 * **K-EXT-09** — bounded negative: The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the seven non-case offsets loses one to five more matches, and the only three surviving differences are the case pairs 1l, 0l, 3I where the code pages read lowercase l, lowercase l and uppercase I
@@ -505,8 +505,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 ### 2. Excluded families
 
 * **K-EX-46** [bounded]: Repeating keys of thirteen and sixteen runes in the deletion regime are undecided, not excluded: the corpus reads give -0.334 to +0.512 at thirteen and -0.577 to +0.573 at sixteen, but the plants behind those settings come back at hit 0.231 and 0.25, so the rows say more about the instrument than about the book. Thirteen is decidable at a thousand restarts (K-INST-99) and sixteen is not reachable with this screen at the corpus's page length.
-  * What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226.
-  * evidence: `analysis/lane_486_long_keys.json`*, `analysis/lane_486b_power.json`*
+  * What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226. · [promoted bounded -> bounded 2026-12-13] Thirteen is now decided and excluded by K-INST-101 at a thousand restarts; only the sixteen-rune row remains open, and it is open because the screen cannot be powered there (K-INST-99), not because the book has said anything.
+  * evidence: `analysis/lane_486_long_keys.json`*, `analysis/lane_486b_power.json`*, `analysis/lane_487_thirteen.json`*
 
 ### 2. Pages that are open
 
@@ -765,6 +765,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-100** [established]: No unsolved block carries an eleven-rune repeating key in the deletion regime: over fifty-two blocks the eight-window phase path gives excesses of -0.403 to +0.476 with a median of -0.016 (best page 19), where a planted eleven-rune key at five per cent of runes dropped holds +1.909 under the same setting and is recovered whole.
   * Together with K-INST-90 (lengths seven, eight and ten) and K-INST-83 (transpositions), this leaves the short-key family excluded at every length the screen can actually decide in the deletion regime, and the lengths it cannot - thirteen at two hundred fifty-six restarts, sixteen at any restart count - named as bounds rather than turned into silence.
   * evidence: `analysis/lane_486_long_keys.json`*, `analysis/lane_486_long_keys.py`*
+* **K-INST-101** [established]: No unsolved block carries a thirteen-rune repeating key in the deletion regime: at a thousand twenty-four restarts, where the plant is recovered whole, the fifty-two blocks give -21.751 to -18.775 (median -21.395) and the six highest hold excesses of +0.390 to -0.450 over three shuffles of themselves, where a planted thirteen-rune key holds +3.511 at the mechanism's three and a half per cent and +1.953 at five.
+  * This settles the row lane 486 could not read and K-EX-46 had to leave bounded. With K-INST-90 (seven, eight and ten) and K-INST-100 (eleven) the repeating-key family is now excluded at every length the instrument decides in the deletion regime, and only sixteen - out of reach at any restart count this screen has (K-INST-99) - is left, which is a limit of the instrument and not of the book.
+  * evidence: `analysis/lane_487_thirteen.json`*, `analysis/lane_487_thirteen.py`*, `analysis/lane_487b_plant.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2339,6 +2342,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same plants at five per cent of runes dropped with four times the restarts and one more sweep (1024, seven), at two source lengths, so runes per phase is not the limiting factor.
   * result: Thirteen is reachable and sixteen is not. At length thirteen a thousand twenty-four restarts return the plant whole on 229 runes and again on 453 (hit 1.00, score -19.016 both times); at length sixteen the hit stays at 0.12 on 226 and on 459 runes. So the eleven-rune row of lane 486 is powered, the thirteen-rune row needs a thousand restarts and is not yet read that way, and sixteen is beyond this screen at the corpus's page length whatever the restarts.
   * artifacts: `analysis/lane_486b_power.json`
+* **EXP-483-THIRTEEN-POWERED** [negative] Lane 486's thirteen-rune row was underpowered - its plant fails at two hundred fifty-six restarts - and lane 486b showed a thousand twenty-four restarts recover the plant. At that setting, does any block carry a thirteen-rune key in the deletion regime?
+  * method: All fifty-two blocks of a hundred twenty runes and up, the eight-window phase path at a thousand twenty-four restarts and seven sweeps, key length thirteen; the six highest blocks against three shuffles of themselves each; and the plant at the same setting at zero, three and a half and five per cent of runes dropped, each against a shuffle of its own ciphertext.
+  * result: Thirteen is decided and it is empty. The blocks run -21.751 to -18.775 with a median of -21.395, and the six highest sit at excesses of +0.390, +0.386, +0.051, -0.232, -0.306 and -0.450 against their own shuffles. A planted thirteen-rune key under the identical setting holds +5.831 clean, +3.511 at three and a half per cent and +1.953 at five, recovering hit 1.00 at all three. The corpus top is below a plant even at the deepest drop rate the instrument survives.
+  * artifacts: `analysis/lane_487_thirteen.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
