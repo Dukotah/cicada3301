@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 245 |
+| ПРОВЕРЕНО | 247 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 294 |
-| **всего записей** | **691** |
+| экспериментов всего | 295 |
+| **всего записей** | **694** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -188,6 +188,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-158` | The corpus at twelve has now been read with the mechanism-faithful masked repair decoder, and it reads as noise: at the best stored key per block the 56 unsolved blocks score -13.17 to -13.81 quadgra… | Also recorded is what this lane's shuffle comparison must not be used for: 46 of 56 blocks score above their own shuffle's maximum, which looks like signal and is selection, because the key was fitted to the unshuffled block before being applied to the shuffles. The matched null for a fitted key has to search the shuf… | `lane_526_masked_corpus.py` |
 | `K-INST-159` | A decode gate now exists and is referenced from AGENTS.md: a claimed decode must pass a page-level screen (twelve-rune windows passing the 0.62-power recognizer at a 1% per-window false-positive rate… | The two halves are the two ways this campaign has produced false confidence. The screen half is the calibrated one: genuine plaintext pages read 4.4-12.4% here (K-INST-154) and a wrong key on a page known to be English reads 0% (K-INST-155), so 3% is a floor rather than a target. The power half is the one that has to… | `gate_decode.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
+| `K-INST-160` | The decode gate's floor is calibrated on two solved pages, not one: 14.jpg with its keyword key FIRFUMFERENFE reads 23 of 308 windows = 7.5 % and passes, against 03.jpg's 11.0 % with DIVINITY and 0.0… | Recorded because a gate with one calibration point is a guess: the two real pages differ by 3.5 points between themselves, and if a future decode lands at 4 % the question is whether it belongs with the plants or with the pages. The honest reading is that 4-5 % is the plant/cleartext band and 7-12 % is the real-page b… | `gate_decode.py` |
+| `K-INST-161` | The cheap search's reach now runs to sixteen: with the key withheld it recovers a sixteen-rune plant whole (hit 1.00, score -2733.07) in 1042.9 s at 1024 restarts, on the same plant model the corpus… | Measured before the corpus pass rather than after, which is the order this map keeps having to relearn: the keyskip episode closed a family with an instrument of power 0.000, and the stopped eight-window sweep re-derived a verdict the ledger held. The price is worth recording too - 17.4 minutes a block at this length,… | `lane_503_gaps.log` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
@@ -741,6 +743,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-531-MASKED-CORPUS` | What does the corpus read at twelve through the mechanism-faithful masked repair decoder, and does a shuffle comparison of that read mean anything? | negative | `` |
 | `EXP-532-DECODE-GATE` | Can the page screen and the plant-power check be turned into one gate, and does that gate pass a known-true decode while failing wrong keys on the sa… | pass | `` |
 | `EXP-533-PAGE-INVENTORY` | Which pages are actually present in the transcription this campaign's instruments read, and are the code pages among them? | negative | `` |
+| `EXP-534-REACH-16` | Can the cheap search find a sixteen-rune key when it is withheld? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

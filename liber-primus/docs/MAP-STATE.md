@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **397** — bounded 73, established 245, open 23, superseded 49, unverified 7
+claims: **399** — bounded 73, established 247, open 23, superseded 49, unverified 7
 
-experiments: **294**
+experiments: **295**
 
 ## Frontier
 
@@ -959,6 +959,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-159** [established]: A decode gate now exists and is referenced from AGENTS.md: a claimed decode must pass a page-level screen (twelve-rune windows passing the 0.62-power recognizer at a 1% per-window false-positive rate, threshold 1.786) and its page must carry a plant that the same pipeline recovers at 0.99 or better, or the page is not read at all. Its self-test separates: 03.jpg's own key reads 42 of 383 windows = 11.0% and passes, forty random keys on the same page read 0.0% each and none passes.
   * The two halves are the two ways this campaign has produced false confidence. The screen half is the calibrated one: genuine plaintext pages read 4.4-12.4% here (K-INST-154) and a wrong key on a page known to be English reads 0% (K-INST-155), so 3% is a floor rather than a target. The power half is the one that has to be enforced mechanically, because a negative from an instrument without power is the failure that closed and then re-opened the glibc family (keyskip, power 0.000). Written as a script rather than as advice because advice in this repository has already been outrun by the machine …
   * evidence: `analysis/gate_decode.py`*, `AGENTS.md`
+* **K-INST-160** [established]: The decode gate's floor is calibrated on two solved pages, not one: 14.jpg with its keyword key FIRFUMFERENFE reads 23 of 308 windows = 7.5 % and passes, against 03.jpg's 11.0 % with DIVINITY and 0.0 % for forty random keys on 03.jpg. A length-matched plant built by the repair encoder reads lower than either real page - 13 of 308 = 4.2 % at that length, 4.4 % for a run of the book's cleartext - so the 3 % floor the gate uses is a floor and not a target, and a decode passing it has cleared something.
+  * Recorded because a gate with one calibration point is a guess: the two real pages differ by 3.5 points between themselves, and if a future decode lands at 4 % the question is whether it belongs with the plants or with the pages. The honest reading is that 4-5 % is the plant/cleartext band and 7-12 % is the real-page band, so a candidate at 4 % is suggestive and one at 8 % is not - which is why the gate reports the rate rather than a bare pass, and why AGENTS.md quotes both numbers.
+  * evidence: `analysis/gate_decode.py`*
+* **K-INST-161** [established]: The cheap search's reach now runs to sixteen: with the key withheld it recovers a sixteen-rune plant whole (hit 1.00, score -2733.07) in 1042.9 s at 1024 restarts, on the same plant model the corpus rows use. Sixteen was the first length with no key-independent statistic behind it (K-INST-156) and had never been read on the corpus, so this measurement is what gives that read a stated power rather than a hope.
+  * Measured before the corpus pass rather than after, which is the order this map keeps having to relearn: the keyskip episode closed a family with an instrument of power 0.000, and the stopped eight-window sweep re-derived a verdict the ledger held. The price is worth recording too - 17.4 minutes a block at this length, so 56 blocks is sixteen hours of one core, and at eighteen the same ladder fails outright at 64 restarts (K-INST-119), which is where this instrument stops being affordable rather than where it stops working.
+  * evidence: `analysis/lane_503_gaps.log`*, `analysis/lane_503_em_climb.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2743,6 +2749,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Parse the master transcription with lane_384's parser and count, for every one of its pages, the rune characters and any non-rune non-space characters; then flag pages that are mostly digits.
   * result: 73 pages and 15 933 runes. Page 66 is the only page with no runes at all, there are no non-rune characters anywhere in the transcription, and no page is mostly digits. So the code pages - 256 two-digit codes on 66, 104 on 67 - are not in this data in any form.
   * artifacts: `analysis/lane_527_inventory.json`
+* **EXP-534-REACH-16** [pass] Can the cheap search find a sixteen-rune key when it is withheld?
+  * method: lane_503_em_climb.py gaps at 1024 restarts on a plant built the way the corpus rows are: the book's cleartext, a random key of the asked length, F-interrupters at 1.8 % of positions, and 3.4 % dropped key runes. Hit is the best cyclic-rotation agreement with the planted key.
+  * result: hit 1.00 with score -2733.07 in 1042.9 s: a sixteen-rune key is found whole at the settings the corpus read uses, so that read has power at sixteen. At 1024 restarts the cost is 17.4 minutes a block, so the full 56-block pass is about sixteen hours of one core.
+  * artifacts: `analysis/lane_503_gaps.log`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
