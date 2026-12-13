@@ -4,26 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **439** — bounded 81, established 277, open 23, superseded 51, unverified 7
+claims: **440** — bounded 82, established 277, open 23, superseded 51, unverified 7
 
-experiments: **329**
+experiments: **330**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-146 — analysis/lane_519b_stream.py (changed)
-* K-INST-147 — analysis/lane_519b_stream.py (changed)
-* K-INST-197 — analysis/lane_543_joint_cursor.py (changed)
-* K-INST-198 — analysis/lane_543_joint_cursor.py (changed)
-* K-INST-198 — analysis/lane_543_joint_cursor.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -165,6 +158,8 @@ Drifted:
   * What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226. · [promoted bounded -> bounded 2026-12-13] Thirteen is now decided and excluded by K-INST-101 at a thousand restarts; only the sixteen-rune row remains open, and it is open because the screen cannot be powered there (K-INST-99), not because the book has said anything. · [promoted bounded -> bo…
 * **K-EX-47** — bounded negative: Repeating keys of twelve, fourteen and fifteen runes are not excluded: the corpus has not been read at those lengths with an instrument shown to work there, because the F-aware search at eight restarts recovers only 0.33, 0.14 and 0.40 of a planted key at those lengths, and the path screen's reach ends at eleven without a thousand restarts and never reaches sixteen.
   * What would lift it: the same climb with four to eight times the restarts, which the dynamic program allows at about three to eight minutes a block - affordable for one length in a background run but not for three at once. Recording it bounded is the honest alternative to calling the family closed on the strength of the lengths that happened to be surveyed.
+* **K-EX-48** — bounded negative: The string-seed dictionary class is closed within its dictionary and its semantics: 2 500 207 candidates over 11 cells, best pmax 6.3148 against frozen bars of 7.3835 and 7.6342, no oracle flags, with five plant cells firing through the real stage-B path and a 1 500-sample hash gate matching a real python2.7 binary with zero mismatches. Bounded by the dictionary (1 201 672 deduplicated strings from a raw 1 213 552) and by python2.7 string-to-state semantics.
+  * Recorded a season late, and that is the point of the row rather than an aside: the compute was paid on 2026-09-08 and the verdict sat unwritten while AGENTS §8 asked for it in its first line, which is the failure mode where a campaign pays for a result and then cannot cite it. Nothing here is new measurement - every number is read from RESULTS.md, progress28.json, controls.json, control_e2e.json, hash_gate.json, subsumption.json and dict_meta.json, all committed in September - so the row's value is that a closed cell of the coverage matrix stops being indistinguishable from an unrun one. The …
 * **K-EXT-02** — bounded negative: Community claim: every page carries an OutGuess payload
   * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
 * **K-EXT-09** — bounded negative: The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the seven non-case offsets loses one to five more matches, and the only three surviving differences are the case pairs 1l, 0l, 3I where the code pages read lowercase l, lowercase l and uppercase I
@@ -1285,6 +1280,12 @@ Drifted:
 * **K-OPEN-24** [open]: A two-layer read of a single page cannot carry the two-layer hypothesis: upstream's C13 crossing shows V-TWOLAYER is non-identifiable at L=240 in the COLLIDE direction - a rival independent English plaintext with a legal shift trajectory reproduces the ciphertext rune for rune at 0.88 and 0.95 of plants on fresh seeds, with the gate rejecting an echo of the true reading and any over-budget free shift. So K-OPEN-08 stays open only against independent support, and 'it scores as English' is not that support.
   * What would count: the same shift trajectory reading a second page, a jump-count distribution matching the published second-layer rate of ~0.186, or a RECOVER-direction result rather than a COLLIDE one. The result is deliberately narrow - L=240, that one rate, that one construction - and upstream says so itself; recorded here because a lane that read a two-layer page at 0.819 was announced in this campaign's commit history as a reading, and this is the reason it must not be treated as one.
   * evidence: `docs/UPSTREAM-SYNC-2026-12-13.md`*, `challenges/examples/c13_collide_luxia.py`
+
+### 5. External keys and the string-seed class
+
+* **K-EX-48** [bounded]: The string-seed dictionary class is closed within its dictionary and its semantics: 2 500 207 candidates over 11 cells, best pmax 6.3148 against frozen bars of 7.3835 and 7.6342, no oracle flags, with five plant cells firing through the real stage-B path and a 1 500-sample hash gate matching a real python2.7 binary with zero mismatches. Bounded by the dictionary (1 201 672 deduplicated strings from a raw 1 213 552) and by python2.7 string-to-state semantics.
+  * Recorded a season late, and that is the point of the row rather than an aside: the compute was paid on 2026-09-08 and the verdict sat unwritten while AGENTS §8 asked for it in its first line, which is the failure mode where a campaign pays for a result and then cannot cite it. Nothing here is new measurement - every number is read from RESULTS.md, progress28.json, controls.json, control_e2e.json, hash_gate.json, subsumption.json and dict_meta.json, all committed in September - so the row's value is that a closed cell of the coverage matrix stops being indistinguishable from an unrun one. The …
+  * evidence: `analysis/round28/L3/RESULTS.md`*, `analysis/round28/L3/progress28.json`*, `analysis/round28/L3/hash_gate.json`*, `analysis/round28/L3/dict_meta.json`*, `analysis/round28/L3/controls.json`*
 
 ### 5. Instruments and their limits
 
@@ -3039,6 +3040,10 @@ Drifted:
   * method: Same plant as before: the map's cleartext tiled to 12 899 runes, enciphered with the mt19937 stream at repair probability 0.85, decoded by decode_stream2 in one pass with the repair window capped at 5 % of the body (645, more than four standard deviations above the 371 repairs actually planted).
   * result: recovery 1.0000 with 371 repairs found of 371 planted, per-window -11.0627, 126 s. The instrument is exact at body length; what failed before was the packing, not the formulation.
   * artifacts: `analysis/lane_543_joint_cursor.json`
+* **EXP-544-R28L3-VERDICT** [negative] The round-28 L3 sweep finished on 2026-09-08 and its pre-registration, controls, hash gate and per-item progress were all committed, but no ledger row ever recorded a verdict. What was the verdict?
+  * method: Read it from the committed artifacts without re-running a decode: analysis/round28/L3/RESULTS.md against PREREG.md's frozen bars, with the per-item best pmax from progress28.json, the plant controls from controls.json and control_e2e.json, the dictionary scale from dict_meta.json and the binary hash gate from hash_gate.json.
+  * result: NULL in all 11 cells over 2 500 207 candidates in 7 828.7 s. Best pmax anywhere is 6.3148 (Graplin, r29_exact_t1c) against frozen bars of 7.3835 (pair) and 7.6342 (exact), a margin of at least 1.07, so the FLAGGED-FOR-ORACLE path never fired. The instruments passed first: five plant cells through the real stage-B path, and a 1 500-sample hash gate against a real python2.7 binary with 0 mismatches. The dictionary is 1 213 552 raw strings deduplicated to 1 201 672 across three tiers.
+  * artifacts: `analysis/round28/L3/RESULTS.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

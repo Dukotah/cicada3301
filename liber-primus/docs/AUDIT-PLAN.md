@@ -55,8 +55,8 @@ source of truth for *what is established*; this file holds *what to do next, and
 | rank | item | class | cost | status | id / evidence |
 |---|---|---|---|---|---|
 | 1 | Continuity, readable again and now priced: the joint-cursor read **is exact** once the decoder's backtrace packing was widened — a 12 899-rune plant with 371 repairs returns 1.0000 with all 371 found in 126 s (`K-INST-201`, superseding `K-INST-198`, which had concluded 'no power at this length' from what turned out to be an eight-bit overflow, `K-INST-200`). So the remaining work is a pass, not a build: 126 s per family-seed cell, about two hours for six families × six seeds, then the same 29-offset question asked with one cursor instead of a fixed offset | I1 | ~2 h of CPU, resumable, one cell at a time | open; read in flight | `K-INST-201`, `K-INST-200`, `K-INST-192` |
-| 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 38/54, 43/54, queued | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
-| 3 | The library door to 54 pages: a running key is the one place a positive is possible without a new idea | I1 | running | 27/54 | `lane_529_texts_fast.py`, `K-INST-149` |
+| 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 17 complete 56/56; 18 at 34/54 | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
+| 3 | The library door to 54 pages: a running key is the one place a positive is possible without a new idea | I1 | running | 37/54 | `lane_529_texts_fast.py`, `K-INST-149` |
 | 4 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses, and no search here has ever enumerated it — it moves up because the seed and mechanism rows have each just returned a null at a known distance | I1 | hours | open | `K-INST-175`, `K-INST-108` |
 | 5 | The C9 residual, and it is a power question rather than a key question: the corpus read used a pooled plant bar over 120-240 runes while its six closest cells are the five shortest blocks (85-159 runes), and at 240 the reader already prefers a spurious null on a rigid plant (`K-INST-189`). A per-block, length-matched plant column would make the negative unconditional instead of bounded | I3 | hours | open | `K-INST-189`, `K-INST-190` |
 | 6 | What is left of the 0.62 re-screen: the 56 blocks are already covered (`K-INST-154`, `K-INST-185`), and the hundred forty-two stored candidates cannot be re-screened because lane 507 stored verdicts without keys. Either regenerate them from lane 489 or drop the row — but do not count the row as coverage while it says neither | I2 | hours of regeneration | residual, verified | `K-INST-185`, `K-INST-154` |
@@ -366,3 +366,24 @@ that bug, and it is **superseded** by `K-INST-201`: after the fix the same 12 89
 repairs found in 126 s. Row 1 therefore changes a second time in two turns, from "blocked on the decoder" back to "a pass
 that costs about two hours", and the ledger keeps the wrong verdict on purpose, because "a long decode that returns
 gibberish looks exactly like an ambiguous objective" is the reusable lesson.
+
+### 2026-12-13 — intake 8 (addendum III: "the branch's hygiene, 27 problems closed, R28-L3 filed")
+
+The body repeats intakes 4-7 and is triaged there. What is new is an addendum that reports two pieces of work done
+*elsewhere*: that `map_ledger.py check` stood at 27 problems (24 "changed since pinned", 3 "missing") and is now zero,
+and that R28-L3's missing row was filed.
+
+| item | disposition |
+|---|---|
+| "`map_ledger.py check` gives 27 problems right now: 24 changed-since-pinned plus 3 missing" | **does not reproduce in this tree**: the check is clean at 770 records. What reproduces is the *class*, and it is worse than a count: twelve of the 517 pinned sources resolve through a glob or point at a wrong root, so a fresh clone or a re-run manufactures exactly the drift the check then calls a changed proof. The rule this map already wrote down from `K-INST-186` — a live artifact is pinned to a frozen snapshot, and a decoder change regenerates every artifact that quotes it in the same commit — is the fix; `lane_543_gate_snapshot.json` is the third such snapshot and exists for this reason |
+| "R28-L3 has a `RESULTS.md` and no ledger row" | **correct, and it was this map's omission.** Filed this turn from committed artifacts only, no new run: `EXP-544-R28L3-VERDICT`, pass — best pmax 6.3148 against frozen bars 7.3835/7.6342, hash gate 1500/1500 bit-exact against python 2.7, dictionary 1 201 672, zero oracle flags (`K-EX-48`). Note the addendum's own identifier is `EXP-538-R28L3-VERDICT`; this tree's sequence is at 544 and `EXP-538-*` is the V-NULL plant, so the two numbers cannot both name the same record — a fourth witness for row 21 |
+| "CI runs `validate`, `pytest`, `benchmark` but not the mechanism decoders or the ledger check, and `MAP-STATE.md` is generated yet never rebuilt in CI" | already row 16, unchanged. It is the same defect as the twelve glob pins: the evidence exists, the gate over it does not |
+| §3.3 "still not one coin" | no new measurement, and the two that exist stand: `K-INST-178` (pooled χ² 61.2/55, p = 0.264) and `K-INST-191` (power 0.8 % / 13.3 % / 60.1 % at scatter 0.05 / 0.10 / 0.15 — the claim is bounded, not refuted) |
+
+Re-ranking: the top four do not move, because the addendum's two real items are hygiene rows 16 and 21 and neither
+buys a read. Row 21 rises ahead of row 8, though, on a fourth witness — an artifact that cites the record it should
+carry by a numbering that belongs to a different tree.
+
+The queue has since moved on measurement, not on this intake: **row 1's first cell landed** — mt19937/0 scores
+−13.8413 per window with 118 repairs found, 2.7786 nats below the 12 899-rune plant's bar — and **row 2's length 17
+is complete at 56/56** while length 18 stands at 34/54; row 3's library sweep is at 37/54.

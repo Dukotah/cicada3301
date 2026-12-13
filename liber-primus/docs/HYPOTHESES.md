@@ -1,6 +1,6 @@
 # Реестр гипотез — что проверено, а что нет
 
-_Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `analysis/map-ledger.jsonl`. Не редактировать руками: правьте реестр командой `map_ledger.py claim|experiment`, потом пересоберите._
+_Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `analysis/map-ledger.jsonl`. Не редактировать руками: правьте реестр командой `map_ledger.py claim|experiment`, потом пересоберите._
 
 Карта (`LP2-KNOWN-MAP.md`) рассказывает по темам, реестр (`map-ledger.jsonl`) хранит истину, а этот файл отвечает на вопрос, с которого начинается рабочий день: **эта идея уже мертва, и если нет — чем её убить?**
 
@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 277 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 81 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 82 |
 | ОПРОВЕРГНУТО | 51 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 329 |
-| **всего записей** | **768** |
+| экспериментов всего | 330 |
+| **всего записей** | **770** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -383,6 +383,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-EX-45` | The columnar transposition search is powered out to period fifteen at width four - a planted width-four period-fifteen transposition is recovered exactly at the cleartext's score - but not at width s… | The failure is in the shortlist, not the decider: at width six the true order must beat 719 rivals on a unigram score computed from eighteen-rune classes, which is below the size K-INST-67 says a unigram needs (about forty-eight for ninety per cent). That gives the shape of the remaining coverage: a transposition of w… | `lane_467_period20.json` |
 | `K-EX-46` | Repeating keys of thirteen and sixteen runes in the deletion regime are undecided, not excluded: the corpus reads give -0.334 to +0.512 at thirteen and -0.577 to +0.573 at sixteen, but the plants beh… | What would lift it: a thousand-restart run at thirteen, which is affordable at about a minute a climb, and a screen with finer re-phasing than eight windows for sixteen, where the phase count per key symbol is what fails rather than the runes available - the plant fails on 459 runes as surely as on 226. · [promoted bo… | `lane_486_long_keys.json` |
 | `K-EX-47` | Repeating keys of twelve, fourteen and fifteen runes are not excluded: the corpus has not been read at those lengths with an instrument shown to work there, because the F-aware search at eight restar… | What would lift it: the same climb with four to eight times the restarts, which the dynamic program allows at about three to eight minutes a block - affordable for one length in a background run but not for three at once. Recording it bounded is the honest alternative to calling the family closed on the strength of th… | `lane_498_power_gaps.json` |
+| `K-EX-48` | The string-seed dictionary class is closed within its dictionary and its semantics: 2 500 207 candidates over 11 cells, best pmax 6.3148 against frozen bars of 7.3835 and 7.6342, no oracle flags, wit… | Recorded a season late, and that is the point of the row rather than an aside: the compute was paid on 2026-09-08 and the verdict sat unwritten while AGENTS §8 asked for it in its first line, which is the failure mode where a campaign pays for a result and then cannot cite it. Nothing here is new measurement - every n… | `RESULTS.md` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
@@ -818,6 +819,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-542-SIX-REPAIR` | Six-rune keys were closed by climbing a landscape the repair encoder had already distorted. What does the exact repair decoder say about the strong e… | negative | `` |
 | `EXP-543-GATE` | Before reading the body with a single cursor: does this map's exact repair decoder stay exact at body length, where a plant carries hundreds of repai… | fail | `` |
 | `EXP-543-GATE-FIXED` | Once the decoder's backtrace packs the repair count in 24 bits instead of 8, does the joint-cursor read recover a body-length plant? | pass | `` |
+| `EXP-544-R28L3-VERDICT` | The round-28 L3 sweep finished on 2026-09-08 and its pre-registration, controls, hash gate and per-item progress were all committed, but no ledger ro… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
