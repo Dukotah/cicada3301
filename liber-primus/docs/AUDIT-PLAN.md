@@ -9,6 +9,8 @@ source of truth for *what is established*; this file holds *what to do next, and
 1. An audit arrives. It gets a dated entry in the log at the bottom.
 2. Each finding becomes an item with a disposition: `accepted`, `already closed — id`, `rejected — with the measurement
    that rejects it`, or `accepted, needs a measurement first`.
+   A figure has to carry its claim id. A number without an id is `unverified` by default, and the audit carries the id,
+   not the reader.
 3. Accepted items enter the queue with an impact class, a cost and the id they would produce.
 4. The queue is re-sorted by impact, then by cost. The log records the move.
 5. Nothing is deleted. A rejected finding stays with the number that rejects it, because the same finding arrives again
@@ -129,3 +131,27 @@ Queue effect: one item deleted (retention dispersion — there is nothing to exp
 construction), one promoted (the stale solver doc, because a document that tells a solver not to look is a cost paid by
 every future reader), and the order otherwise unchanged. Ranks 1–2 stay where they are: both are running and both are the
 only places a positive can appear without a new idea.
+
+### 2026-12-13 — third review (agent summary of the three days) — figures checked against the ledger one by one
+
+This one restates numbers rather than recomputing them, so each was looked up. The rule this adds to the intake protocol,
+and the reason it is being added now: **a figure with no claim id is unverified by default**, and it is the audit's job to
+carry the id, not the reader's job to hunt for it.
+
+| audit claim | disposition |
+|---|---|
+| retention 0.1965, 88 doubles in 12 985 pairs, repair keeps the plaintext | **correct, already recorded** — `K-STAT-23`, `K-INST-132` |
+| "overdispersion in retention: per-block 0.107 to 0.691, chi-square 301.1 on 55 dof (5.47 per dof), so each block has its own fingerprint and every sweep must compare a block with its own null" | **rejected — refuted the same day** (`K-INST-178`): the 301.1 is the test's reference, not the book's. Against the pooled suppressed rate the same counts give 61.2 on 55, p = 0.264, dispersion 1.096. There is no fingerprint to exploit. This is the first regression of a correction inside the same day, which is exactly why the log keeps rejected findings instead of deleting them |
+| length table: "6 closed, hit 1.00, 95 s; 8 closed, 178 s; 12 closed, 447 s" | **misattributed.** `K-INST-143` records those as the *plant recovery* times of the ladder — thirty-odd restarts on a fixture — not as closures of the corpus at those lengths. Six and eight are closed by exhaustive enumeration, twelve by the 56-block read (`K-INST-173`) |
+| "rotation ambiguity: at length 12 the key comes back up to a cyclic shift, so text recovery is 0.842 for the correct key" | **unverified, and contradicted where it can be checked**: `K-INST-143` records the twelve-rune plant coming back *exactly*, hit 1.00, with no rotation qualification, and every hit in this map is measured as the best cyclic alignment (`hit_of`). No record in the tree reads 0.842 |
+| clock block: "1 578 240 minutes of 2011–2015 scanned, best z = +5.17 on drand48, decaying to +0.51 with length, so closed" | **plausible but uncited.** No ledger claim carries 5.17 or 1 578 240; the authored-clock family is recorded under different wording and the per-family coverage is in `K-GEN-01`–`K-GEN-06`. Marked unverified: the conclusion (closed) agrees with the ledger, the number does not appear in it |
+| C screen: "179 930 keys/s single-thread, 1 205 876 on twelve threads, 29^6 in eight minutes, 6.7×" | **plausible, uncited.** `analysis/cscreen.py` exists and its own docstring claims two orders over the Python statistic; logs contain 179 904 and 179 968 keys/s. Nothing in the ledger carries the figure, so it stays a log number until a claim pins it |
+| "length scaling is linear, not cubic; 20+ needs distributed computing" | **unestablished, and the current instrument says something else.** Measured today on the batched climb at 1024 restarts, a block costs 89 s at sixteen, 95 s at seventeen, 84 s at eighteen — flat in that range because the cost lives in the restart count, not the table. What actually scales is the number of restarts needed for reach (`K-INST-162`: 256 restarts gives hit 0.19 at sixteen where 1024 gives 1.00), so the planning rule is "restarts × length", not an exponent |
+| coincidence screening is dead under repair | **correct, already recorded** — `K-INST-140` |
+| the `phi == v` trap | **correct, already recorded** — `K-INST-171` |
+| matched null should be the baseline | **correct, already the practice** — `K-INST-141`; the motion is recorded in `K-INST-174`/`K-INST-176` |
+| "library sweep outranks the generator grid because the grid is only confirmatory" | **accepted as a tie-break, not as a reordering.** It contradicts the previous audit, which put the grid first for the opposite reason. Both are running and the order between them is set by throughput, so the tie-break is: whatever is already running finishes first. Library is at 27 of 56, the grid is paused at 515 of 606 |
+| ledger statistics "704 records, 405 claims, 299 experiments" | **stale by the time it was written**: 726 records, 416 claims, 310 experiments, check clean |
+
+Queue effect: no additions, no deletions, no reordering. One item's *reason* changed — the per-block prior is closed rather
+than pending — and the intake protocol gained the citation rule above.
