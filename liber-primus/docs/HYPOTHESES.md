@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 196 |
+| ПРОВЕРЕНО | 197 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 252 |
-| **всего записей** | **595** |
+| экспериментов всего | 253 |
+| **всего записей** | **597** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -133,6 +133,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-107` | Searched with the complete mechanism - bare F with no key step, single advance, double advance for a dropped rune, all in one exact Viterbi - no unsolved block carries a six-rune key: over fifty-six… | This is the negative the whole instrument line was built for: the first search of the corpus under a model that carries both of the channels the map says the book uses, on the objective that separates a true key better than any other (K-INST-106). It agrees with the exhaustive sweep over 594 823 321 keys on six-rune k… | `lane_494_fbare_corpus.json` |
 | `K-INST-108` | The bare-F rule is pinned against its rival: on both solved pages a ciphertext F read as a written F with no key step reads 0.9951 and 0.9970 of the plaintext at likelihood -4344.98 and -3366.02, whi… | K-COR-76 said this from reading nine positions by hand; this says it from two likelihoods and two overlaps, and it excludes the only rival formulation a decoder of this kind can hold. It also removes a standing ambiguity in the instrument: a walk that turns at the F can imitate the right rule by accumulating doubles,… | `lane_495_frule.json` |
 | `K-INST-109` | The six-rune campaign is complete: all fifty-six unsolved blocks have been swept over all 594 823 321 keys, maxima from -20.003 to -16.532 with a median of -19.482, and -20.003 to -18.479 across the… | Written down because a campaign that ends is a fact the map has to carry: the exhaustive instrument has no work left, and every later reading of these blocks is either a different instrument or a different key family. What a planted key looks like under the same screen is recorded next door - -13.4 clean, -16.0 to -17… | `lane_417_page67_shard0.json` |
+| `K-INST-110` | No unsolved block carries a seven or an eight-rune repeating key read with the complete mechanism: per window the likelihoods run -13.413 to -12.741 at seven (median -13.331) and -13.394 to -12.723 a… | This is K-INST-90's negative re-run on the objective that replaced the screen, and it agrees. It matters because the screen and the model fail differently: the screen aggregates windows, the model carries both channels, and the model's margin per window is a fifth of a unit larger (K-INST-106). Two instruments of diff… | `lane_496_fbare_lengths.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
@@ -645,6 +646,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-489-FBARE-CORPUS` | K-INST-106 made the F-aware likelihood the sharpest objective on the map - both channels, a margin a fifth to a third of a unit per window better tha… | negative | `` |
 | `EXP-490-F-RULE` | The F-aware walk can express two rival rules at the same cost - write the F bare and stand still, or write the F bare and turn the key - and they dif… | pass | `` |
 | `EXP-491-SWEEP-COMPLETE` | The campaign has been the map's lead since it started: a full 594 823 321-key sweep of every unsolved block at key length six. What does the finished… | negative | `` |
+| `EXP-492-FBARE-LENGTHS` | Six-rune keys have now been searched with the complete mechanism and found absent (K-INST-107), but the longer lengths were read only with screens. D… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

@@ -1,0 +1,19 @@
+Read key lengths seven and eight with the complete mechanism
+
+Lane 496 read all fifty-six blocks at lengths seven and eight with the F-aware objective - the model that carries
+both channels - since the screens had been the only instrument at those lengths (EXP-492, K-INST-110).
+
+    length  per-window likelihoods            plant at the mechanism's setting
+    7       -13.413 .. -12.741 (median -13.331)   hit 1.00, -2678.26 vs shuffle -3052.54 (+374.28)
+    8       -13.394 .. -12.723 (median -13.293)   hit 1.00, -2698.15 vs shuffle -3030.42 (+332.27)
+
+Nothing, and the instrument is powered at both lengths.  The highest blocks are the short pages 71, 65, 72 and 67, and
+against a shuffle of themselves their excesses are +0.112, +0.008, -0.034 at seven and -0.024, +0.066, +0.039 at eight
+- the length effect again, not a key.
+
+That is K-INST-90's negative re-run on the objective that replaced the screen, and it agrees.  The two instruments fail
+differently - one aggregates windows, the other carries both channels and has a fifth of a unit more margin - and they
+say the same thing at seven and eight as they already did at six.
+
+New: analysis/lane_496_fbare_lengths.py, analysis/lane_496b_plants.py, analysis/lane_496c_nulls.py,
+analysis/rec_449.py
