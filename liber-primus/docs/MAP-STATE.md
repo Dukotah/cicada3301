@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **368** — bounded 71, established 220, open 22, superseded 48, unverified 7
+claims: **369** — bounded 71, established 221, open 22, superseded 48, unverified 7
 
 experiments: **271**
 
@@ -867,6 +867,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-133** [established]: The zero-freedom search that the corrected mechanism implies is faster and much weaker: at five hundred twelve restarts a gated plant at length eight is recovered to hit 0.38 and at twelve to 0.08, against the 1.00 that the slacked dynamic-program search reaches at two hundred fifty-six, while a correct key would score the cleartext's own -13.005 against the -13.43 and -13.13 the search settles for.
   * So the drop slack the map has been paying for is not only a cost: it is a smoothing device. Allowing the alignment to wander, and paying for it, gives the objective a gradient that a deterministic decode does not have - which is why eleven lengths could be read with the slacked search and cannot be read without it. The right reading of K-INST-129 and K-INST-132 is therefore a correction to the model and to what a negative means, not an instruction to throw the instrument away.
   * evidence: `analysis/lane_511_gated_search.json`*, `analysis/lane_511_gated_search.py`*
+* **K-INST-134** [established]: The GPU sweep that was running covered V-DELETE - a rune deleted from the ciphertext, the information destroyed - not the keyskip repair that K-INST-129 and K-INST-132 leave standing: its own header says every other sweep in the project scores with a keyskip instrument and lane 112 built the exact V-DELETE dynamic program so that one construction out of four would not go unmeasured. It was stopped at 666 836 992 of 4 294 967 296 seeds (15.5 per cent), below bar throughout (best -3.4623 against -3.4164), with its checkpoint intact.
+  * The audit is the point, not the stopping. Two of the map's four constructions are now measured: keyskip everywhere, V-DELETE to fifteen per cent. The arithmetic of K-INST-132 prefers the repair reading by a wide margin, so sixty more GPU hours on the deletion reading is spend on the construction the evidence has moved away from - the same judgement that stopped the eight-window pass (K-INST-126). Resume with python3 analysis/sweep_queue.py --families glibc, which gates on a plant first. What the freed GPU should carry instead is the consequence nobody has run: the same generator families with…
+  * evidence: `analysis/lane_gpu_twooffset.py`*, `analysis/gl_vdelete.json`*
 
 ### 3. Statistics of the enciphered block
 
