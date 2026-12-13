@@ -486,3 +486,12 @@ Two consequences that a reader of sections 1–11 would otherwise miss:
   the generator families under the repair rule (lane 520, running), the phase-continuity question
   across page boundaries, and the external doors (source PDF/TeX, the code pages, the images) that no
   rune-stream instrument can see.
+
+**One optimisation that does not pay, recorded so it is not re-attempted.** Vectorising the stream
+decoder over the repair axis is *slower*, not faster: the axis is only `R + 1 ≈ 22` wide, so sixteen
+NumPy operations of length 22 per position cost more than the ~84 000 scalar operations they replace
+(measured 0.78 s against 0.15 s per fixture decode), and the first version also scored worse because
+the boundary transitions have to be dropped, not zeroed. What would pay is batching over *seeds*
+(state `(seed, repairs, code)`), not over repairs; that is unbuilt. The scan's current rate is
+~1.2 cells a minute, so the full 56 pages × 6 families × 2 variants grid is an overnight campaign,
+checkpointed per cell and resumable.
