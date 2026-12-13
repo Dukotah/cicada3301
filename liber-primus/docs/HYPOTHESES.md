@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 279 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 83 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 84 |
 | ОПРОВЕРГНУТО | 51 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 332 |
-| **всего записей** | **775** |
+| экспериментов всего | 333 |
+| **всего записей** | **777** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -409,6 +409,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-196` | The corpus's own seed list reads null: 55 distinct PGP signature timestamps across all six generator families, both stream variants and six unsolved blocks give 3960 cells with no hit, the closest 19… | This is the first read in the campaign whose seed list was not chosen by the people doing the reading, and its value is that the bar did not move: the generator branch's negatives were never about which six seeds were tried, at least not at this width. It also sets the shape of the next step honestly - 55 timestamps o… | `lane_541_seed_catalogue.py` |
 | `K-INST-199` | The corpus seed catalogue is fully spent on six blocks and reads null: 89 corpus-evidenced seeds (55 signature timestamps, 34 file hash prefixes) x 6 families x 2 variants x 6 blocks is 6408 cells, z… | The useful content is the negative's shape rather than its size: seeds a generator could plausibly have been given, drawn from what Cicada actually signed, read at exactly the distance that arbitrary seeds 0-5 read. So the generator branch's failure so far is not about seed choice at this width, which was the hypothes… | `lane_541_seed_catalogue.py` |
 | `K-INST-203` | Without a filter, the ciphertext's own doublet count excludes every iid keystream family before any decode: uniform, mt19937, glibc, py27 and java all predict 3.44-3.49 % doubles against the body's 0… | This is a prior on shape, not a key search, and it is cheap: compute the candidate stream's adjacent difference distribution and check the product against 0.698 %. It ranks periodic, run-hold, counter and locally-smooth streams above every iid generator, which is the opposite of the order the last three days of grid w… | `lane_545_doublet_fingerprint.json` |
+| `K-INST-205` | The continuity hypothesis in its honest form - one keystream cursor carried across the concatenated body, with a restart at a page boundary forbidden rather than merely not chosen - reads null. Four… | What this closes is narrower than 'continuity is dead': it closes the reading where the *stream* is one of the four generator families carried through the body, which is the form the drift argument pointed at. What it does not close is a cursor carried across a stream of a shape this map has not tried - and K-INST-203… | `lane_543_joint_cursor.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -822,6 +823,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-542-SIX-REPAIR` | Six-rune keys were closed by climbing a landscape the repair encoder had already distorted. What does the exact repair decoder say about the strong e… | negative | `` |
 | `EXP-543-GATE` | Before reading the body with a single cursor: does this map's exact repair decoder stay exact at body length, where a plant carries hundreds of repai… | fail | `` |
 | `EXP-543-GATE-FIXED` | Once the decoder's backtrace packs the repair count in 24 bits instead of 8, does the joint-cursor read recover a body-length plant? | pass | `` |
+| `EXP-543-READ` | The body read per block at offsets implied by its own page lengths found nothing (K-INST-192), but the repair mechanism consumes about 3 % extra stre… | negative | `` |
 | `EXP-544-R28L3-VERDICT` | The round-28 L3 sweep finished on 2026-09-08 and its pre-registration, controls, hash gate and per-item progress were all committed, but no ledger ro… | negative | `` |
 | `EXP-545-DOUBLET-FINGERPRINT` | The mechanism branch explains the body's repeat deficit (86 doubles in 12 901 pairs, retention 0.1965 against 1/29) with a filter that suppresses out… | pass | `` |
 | `EXP-546-REPAIR-VALUE` | Every read in this map uses a decoder allowed to place about 3 % of the positions as repairs. Allowing a move can only raise a maximised score, so ev… | pass | `` |
