@@ -1,0 +1,20 @@
+Search with the exact inverse, and recover a key nothing supplied
+
+The last step of the rebuild was the one everything downstream waits on: the inverse from K-INST-138 has the key *given*,
+and every reopened family, every corpus re-read and the phase chain need it with the key *unknown*.  Lane 515 takes the
+repair Viterbi's own score and climbs on it - all twenty-nine values at each key position, sweep until no move helps, fresh
+random restart - on plants whose keys are withheld (EXP-515, K-INST-139):
+
+    length  repairs  repair rate   hit    cleartext recovery   restarts   price
+    6       5        0.8 / 1.0     1.00   1.0000               8          95 s
+
+The planted key comes back exactly, at both repair rates, with nothing supplied but the ciphertext.  It is the first
+instrument in this map that both inverts the mechanism exactly and searches over keys.
+
+The price is the thing to plan around: ninety-five seconds a plant at length six and two hundred forty runes, against the
+one minute a block the slacked instrument gave at length twelve.  The exact inverse is more expensive per key; what it buys
+is that no move can be wasted on alignment freedom, which is precisely the slack the fixture showed to be a fiction.
+Lengths eight and twelve were still running when this was recorded, so the reach is not yet measured and nothing should be
+promised about it.
+
+New: analysis/lane_515_repair_search.py, analysis/rec_474.py

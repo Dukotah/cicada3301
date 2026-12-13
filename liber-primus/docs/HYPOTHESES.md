@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 222 |
+| ПРОВЕРЕНО | 223 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 275 |
-| **всего записей** | **648** |
+| экспериментов всего | 276 |
+| **всего записей** | **650** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -161,6 +161,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-135` | The payload carried in the book's own code pages is not the AN END page's keystream: laid against the true key over that stanza at all 256 cyclic offsets, both signs and four byte-to-rune mappings, t… | Recorded with the near-miss visible on purpose. The four-run is exactly the kind of thing that has been announced as a solution in this puzzle's history, and the reason it is not one is the mapping test: a keystream hypothesis has to survive the way the bytes are labelled, and this one does not. The same test - run un… | `lane_512_payload_crib.py` |
 | `K-INST-136` | A repair cannot be inverted deterministically from the ciphertext and the key, so no gate of the kind lanes 510 and 511 used is a decoder of the mechanism: on a faithful repair plant with the true ke… | This is a correction to my own work and it changes what two earlier claims mean. K-INST-131 read lane 510's failure as 'removing the DP's freedom does not separate the corpus'; the fixture shows the decoder was mis-specified, so that negative is about the decoder, not the corpus, and the same holds for lane 511's powe… | `lane_513_gate_fixture.py` |
 | `K-INST-138` | The repair mechanism is now inverted exactly: a Viterbi over phase where a repair (advance two) is allowed only where c_i equals prev_c - k[j] + k[j+1], priced at its own per-position prior, recovers… | This is the decoder the last five claims were waiting on, and it corrects three earlier readings: lane 510's premise that a decode is a plain function of the key is wrong (K-INST-136), and the negatives that rested on deterministic decoders are bounded rather than established (K-INST-131, K-INST-133). What it does not… | `lane_514_repair_hmm.json` |
+| `K-INST-139` | The repair-aware search recovers a planted six-rune key with the key unknown - hit 1.00 and the cleartext back to 1.0000 - at eight restarts and ninety-five seconds a plant, at repair probabilities 0… | Its price is the thing to plan around: a ninety-five second plant at two hundred forty runes and length six, against the one-minute block the slacked instrument gave at length twelve - the exact inverse is more expensive per key and cheaper per restart only because it cannot waste moves on alignment freedom. The next… | `lane_515_repair_search.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
@@ -698,6 +699,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-512-GATE-FIXTURE` | Lane 510's gate fires when the naive decode c_i - key[j] equals the previous output, and K-INST-131 read its failure as a fact about the mechanism. D… | negative | `` |
 | `EXP-513-REPAIR-HMM` | K-INST-136 says no deterministic walk can invert a repair and that the phase must be a hidden state whose transitions are repairs. Does a Viterbi ove… | inconclusive | `` |
 | `EXP-514-REPAIR-INVERTED` | K-INST-137's hidden-transition decoder reached 0.538 to 0.804 instead of 1.0, and lane 514b localised the failure: phases agree at 0.800 and 0.688, m… | pass | `` |
+| `EXP-515-REPAIR-SEARCH` | K-INST-138 gave the mechanism an exact inverse with the key supplied. Everything downstream needs the same instrument with the key unknown: can coord… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

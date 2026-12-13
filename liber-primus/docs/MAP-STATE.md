@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **373** — bounded 73, established 222, open 22, superseded 49, unverified 7
+claims: **374** — bounded 73, established 223, open 22, superseded 49, unverified 7
 
-experiments: **275**
+experiments: **276**
 
 ## Frontier
 
@@ -888,6 +888,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-138** [established]: The repair mechanism is now inverted exactly: a Viterbi over phase where a repair (advance two) is allowed only where c_i equals prev_c - k[j] + k[j+1], priced at its own per-position prior, recovers the cleartext of a faithful repair plant at 1.0000 on lengths six, eight and thirteen at repair probabilities 0.8 and 1.0, with the key supplied. The error that kept it at 0.54 to 0.80 was a mask applied along the destination-phase axis instead of the previous-phase axis in the Viterbi update.
   * This is the decoder the last five claims were waiting on, and it corrects three earlier readings: lane 510's premise that a decode is a plain function of the key is wrong (K-INST-136), and the negatives that rested on deterministic decoders are bounded rather than established (K-INST-131, K-INST-133). What it does not yet do is search: recovery here is with the key given, and the likelihood must still be turned into a climb over keys that carries the same repair structure. Until that is done, no sweep should run through this - the point of building it first is that everything downstream inher…
   * evidence: `analysis/lane_514_repair_hmm.json`*, `analysis/lane_514b_diagnose.py`*
+* **K-INST-139** [established]: The repair-aware search recovers a planted six-rune key with the key unknown - hit 1.00 and the cleartext back to 1.0000 - at eight restarts and ninety-five seconds a plant, at repair probabilities 0.8 and 1.0. It is the first instrument in this map that both inverts the mechanism exactly (K-INST-138) and searches over keys, which is the combination every reopened family needs.
+  * Its price is the thing to plan around: a ninety-five second plant at two hundred forty runes and length six, against the one-minute block the slacked instrument gave at length twelve - the exact inverse is more expensive per key and cheaper per restart only because it cannot waste moves on alignment freedom. The next measurements are its reach in length and its behaviour on the reopened generator families, both with a pre-registered bar rather than after the fact.
+  * evidence: `analysis/lane_515_repair_search.py`*, `analysis/lane_515_repair_search.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2590,6 +2593,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Lane 514b compared the fitted phase with the encoder's true phase and found it off by one from the first repair onward. The repair mask was applied along the destination-phase axis (c) instead of the previous-phase axis (b) in the Viterbi update; corrected, then the same six plants re-run.
   * result: The mask was the whole error. With dest_ok indexed along the b axis, recovery is 1.0000 on all six plants - lengths six, eight and thirteen, at repair probabilities 0.8 and 1.0 - at scores around -2680, so the hidden-transition decoder is now the mechanism's inverse: given the key it returns the cleartext exactly.
   * artifacts: `analysis/lane_514_repair_hmm.json`
+* **EXP-515-REPAIR-SEARCH** [pass] K-INST-138 gave the mechanism an exact inverse with the key supplied. Everything downstream needs the same instrument with the key unknown: can coordinate ascent on the repair Viterbi's own score recover a planted key, and at what price?
+  * method: Plants from the map's cleartext with the repair rule at 0.8 and 1.0, keys withheld; coordinate ascent on the repair Viterbi score - all twenty-nine values at each key position, sweep until no move helps, then a fresh random restart - at two hundred forty runes.
+  * result: It recovers the key on the first length tested. At length six the planted key comes back exactly (hit 1.00) with the cleartext recovered to 1.0000, at eight restarts and ninety-five seconds a plant, at both repair rates. Longer lengths were still running when this was recorded, so the reach of the search is not yet measured; what is measured is that the inverse and the search agree on a plant whose key nothing supplied.
+  * artifacts: `analysis/lane_515_repair_search.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
