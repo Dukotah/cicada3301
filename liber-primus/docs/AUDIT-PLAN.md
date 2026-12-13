@@ -41,20 +41,27 @@ source of truth for *what is established*; this file holds *what to do next, and
 
 | rank | item | class | cost | status | id / evidence |
 |---|---|---|---|---|---|
-| 1 | Generator grid to 606 cells, then the library door to 56 pages: the only lanes where a positive is possible without a new idea | I1 | running | grid 515/606, library 22/56 | `lane_520_families.py`, `lane_529_texts_fast.py`, `K-INST-149` |
-| 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 23/56, 29/56, queued | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
-| 3 | Cross-page phase continuity as a search constraint: the solved pair shows the stream crossing the page break with no restart, and the per-page search cannot see a key that continues through it | I1 | days | open; first step is the joint run on two blocks with the phase marginalised | `K-COR-82`, `K-OPEN-19` |
-| 4 | The vendored C9 V-NULL reader over the 56 blocks: the last mechanism hole, with a measured 0.88–0.95 recovery and 0.00 wrong-key false positives, never pointed at the book | I2 | hours | open | `K-INST-153`, `challenges/examples/c9_vnull_luxia.py` |
-| 5 | Re-screen the stored candidates with the 0.62 recognizer: 142 near-miss, 56 twelve-rune and the library outputs were all closed by a 0.41-power instrument | I2 | under an hour | open, verified not done | `K-INST-152`, `K-INST-154`, `K-INST-127` |
-| 6 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses, and it has never been enumerated | I1 | hours | open | `K-INST-175`, `K-INST-108` |
-| 7 | Register-aware objective: nothing in the map has ever been scored by one, so a body that is not prose is invisible to every negative here | I2 | hours for the first screen | open | `K-OPEN-21`, `K-INST-22` |
-| 8 | Reach nineteen and beyond on the cheaper climb | I2 | hours per length | open | `K-INST-171`, `K-INST-172` |
-| 9 | Retention dispersion: probe whether the retention of a block correlates with its typography rather than its stream | I3 | hours | open | `K-INST-142` |
-| 10 | Sealed pre-registration for every running lane: one JSON decision rule per run, hashed before the result is opened; and `gate_decode.py --self-test` as a CI step | I3 | under an hour | open | `K-INST-159`, `ci.yml` |
-| 11 | Re-price the *enumeration* at seven runes with a faster screen — not a read, the read exists | I2 | hours to price | open | `K-OPEN-22`, `K-INST-110` |
-| 12 | Vision pass: pages 66–68, the 5×5 grids on pages 5 and 16, the magic square | I2 | not compute | parked | `K-OPEN-07`, `handoff/PARKED.md` |
-| 13 | Transcription and OCR: automatic glyph counting does not calibrate, so any prior taken from printed doublets carries an unmeasured channel term | I3 | days | open | `K-OPEN-14`, `K-COR-86` |
-| 14 | Map hygiene: `LP2-KNOWN-MAP.md` describes the narrative up to the early lanes while the ledger is at 723 records | I4 | hours | open | this file |
+| 1 | Generator grid to 606 cells, then the library door to 56 pages: the only lanes where a positive is possible without a new idea | I1 | running | grid 515/606, library 27/56 | `lane_520_families.py`, `lane_529_texts_fast.py`, `K-INST-149` |
+| 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 23/56, 31/56, queued | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
+| 3 | Cross-page phase continuity: the solved pair shows the stream crossing the page break with no restart, and the per-page search is blind to a key that continues through it | I1 | days | open; first step is the joint run on two blocks with the phase marginalised | `K-COR-82`, `K-OPEN-19` |
+| 4 | The redraw reading of the same suppression: the retention number cannot tell "advance the key" from "redraw the colliding rune", the settled map describes redraw while every search here is built on advance, and the two decoders differ on the ~2.8 % of positions that are erasures under one and recoverable under the other | I1 | hours to build, hours to read | open; the negatives survive either way (0.04 nat), a positive would not | `K-COR-20`, `K-STR-09`, `K-INST-132` |
+| 5 | The vendored C9 V-NULL reader over the 56 blocks: the complementary mechanism, 0.88–0.95 recovery, 0.00 wrong-key false positives, never pointed at the book | I2 | hours | open | `K-INST-153`, `challenges/examples/c9_vnull_luxia.py` |
+| 6 | Re-screen the stored candidates with the 0.62 recognizer: 142 near-miss, 56 twelve-rune and the library outputs were all closed by a 0.41-power instrument | I2 | under an hour | open, verified not done | `K-INST-152`, `K-INST-154`, `K-INST-127` |
+| 7 | Per-page construction: the solved pages are five different ciphers, so "one mechanism for 56 blocks" is an assumption the book contradicts, and page-structure doors (vision, layout, initials) outrank another stream sweep | I2 | days | open; merges with the vision pass | `K-STAT-16`, `K-COR-40`, `K-OPEN-07` |
+| 8 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses | I1 | hours | open | `K-INST-175`, `K-INST-108` |
+| 9 | Register-aware objective: nothing here has ever been scored by one, so a body that is not prose is invisible to every negative | I2 | hours for the first screen | open | `K-OPEN-21`, `K-INST-22` |
+| 10 | Reach nineteen and beyond on the cheaper climb | I2 | hours per length | open | `K-INST-171`, `K-INST-172` |
+| 11 | Regenerate `FINDINGS-FOR-SOLVERS.md` from the ledger: it still says "information-theoretically unsolvable" and "periodic 1–40 closed", which is the pre-repair frame and tells an outside solver not to look | I4 | minutes | open, verified stale | `K-EX-18` (revoked), `K-STAT-16` |
+| 12 | Sealed pre-registration per running lane and `gate_decode.py --self-test` as a CI step | I3 | under an hour | open | `K-INST-159`, `ci.yml` |
+| 13 | Re-price the *enumeration* at seven runes with a faster screen — not a read, the read exists | I2 | hours to price | open | `K-OPEN-22`, `K-INST-110` |
+| 14 | Transcription and OCR: automatic glyph counting does not calibrate, so any prior taken from printed doublets carries an unmeasured channel term | I3 | days | open | `K-OPEN-14`, `K-COR-86` |
+| 15 | Hygiene: ~21 open lanes carry no `reopens_if`, which is not a soundness problem (unsound negatives stay at 0) but is the field a future reader needs | I4 | hours | open | `validate_ledger.py` |
+| 16 | Map hygiene: `LP2-KNOWN-MAP.md` describes the narrative up to the early lanes while the ledger is at 726 records | I4 | hours | open | this file |
+
+Dropped from the queue by this audit: **retention dispersion** (rank 9 last revision). There is no dispersion to explain —
+the 301.1 was the test's reference, not the book's, and against the suppressed rate the same counts give 61.2 on 55
+(`K-INST-178`). The item is deleted rather than re-ranked, and the direction it was pointing at (a per-block prior, EXP-526)
+is closed with it.
 
 Retired, with the id that retires them: the payload as the AN END keystream (`K-INST-135`), as an elementary stream
 (`K-EX-25`), as a modulus (`K-EX-27`); the sign gap as a corpus read (`K-INST-175`); lengths 10–15 as periodic space
@@ -100,3 +107,25 @@ The order changed where the audit's own argument holds — the grid and the libr
 places a positive can appear, and the cross-page continuity run enters above the C9 campaign because it is I1 and the C9
 campaign is I2. Item 5 of the audit would have entered at rank 2; it is rejected and replaced by the narrower enumeration
 re-price at rank 11, which is where the *actual* gap sits.
+
+### 2026-12-13 — second review, with the retention chi-square recomputed independently
+
+This is the first audit that came with a number rather than a reading, so it was checked before it was accepted: the
+chi-square was recomputed from `lane_509_doublets.json` in this tree, not taken from the review.
+
+| audit item | disposition |
+|---|---|
+| §2 the retention overdispersion is an artifact of testing suppressed counts against the unsuppressed rate | **accepted, verified, fixed.** My recomputation: 301.1 on 55 dof against `pairs/29`; 61.2 on 55 against the pooled suppressed rate, p = 0.264, Poisson dispersion 1.096, 13 zero-doublet blocks against 11.6 expected. `lane_518` now computes both and reports the homogeneity figure as the test; `K-INST-178` supersedes `K-INST-142`; the pre-fix artifact is frozen beside it as `lane_518_retention_pre_nullchoice_fix.*`. The queue item "retention dispersion" is deleted, not re-ranked |
+| §2 the same defect was already named at the word level (K-STAT-25) and recurred at the block level | **accepted as the real lesson.** The lint (`analysis/null_choice_lint.py`) is in the tree with a self-test — and with its precision measured: on 898 files it flags four, and on reading all four none is the defect (a docstring, a uniformity test that excludes the diagonal, a matched null, and a test that conditions on the doublet count). Precision zero, recorded in `EXP-535-LINTPRECISION`, so it is used as a prompt and not as a detector |
+| §3(a) the retention number cannot distinguish advance-the-key from redraw-the-rune, and the searches bet on advance while the settled map describes redraw | **accepted**, new rank 4. This is the sharpest item in the review: our negatives survive either reading (0.04 nat), but a positive would only appear in the decoder that matches the book |
+| §3(b) C9 V-NULL is the most valuable unrun instrument | **accepted**, rank 5 — it was already rank 4 last revision and moves down one place only because the redraw item is sharper |
+| §3(c) the book is an anthology; "one mechanism for 56 blocks" is an assumption the solved pages contradict | **accepted**, new rank 7, merged with the vision pass: page-structure doors outrank another stream sweep |
+| §3(d) marginal value of another rune-stream sweep is ~0; the open doors are not search doors | **accepted**, and it is the same conclusion our own `K-INST-174`/`K-INST-176` reached from the other side |
+| §4 `FINDINGS-FOR-SOLVERS.md` is stale and tells outside solvers not to look | **accepted**, rank 11, verified: it still carries the pre-repair frame while `K-EX-18` is revoked |
+| §4 ~21 open lanes without `reopens_if` | **accepted**, rank 15. Hygiene, not soundness — unsound negatives stay at 0 |
+| §5 ranking | **accepted with one change**: the fix to lane 518 was done in the same session rather than first in the queue, because it took minutes |
+
+Queue effect: one item deleted (retention dispersion — there is nothing to explain), two added (redraw, per-page
+construction), one promoted (the stale solver doc, because a document that tells a solver not to look is a cost paid by
+every future reader), and the order otherwise unchanged. Ranks 1–2 stay where they are: both are running and both are the
+only places a positive can appear without a new idea.

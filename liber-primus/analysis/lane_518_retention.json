@@ -1,7 +1,10 @@
 {
   "blocks": 56,
-  "chi2": 301.07,
-  "chi2_over_dof": 5.474,
+  "chi2": 61.15,
+  "chi2_over_dof": 1.112,
+  "chi2_over_dof_unsuppressed": 5.474,
+  "chi2_unsuppressed": 301.07,
+  "dispersion": 1.096,
   "dof": 55,
   "per_block": [
     {
@@ -398,5 +401,7 @@
     }
   ],
   "pooled_retention": 0.1965,
-  "spearman_page_retention": 0.15
+  "spearman_page_retention": 0.15,
+  "zero_double_blocks": 13,
+  "zero_double_expected": 11.6
 }
