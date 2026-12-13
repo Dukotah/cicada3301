@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **383** — bounded 73, established 232, open 22, superseded 49, unverified 7
+claims: **385** — bounded 73, established 234, open 22, superseded 49, unverified 7
 
-experiments: **284**
+experiments: **286**
 
 ## Frontier
 
@@ -918,6 +918,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-148** [established]: The periodic repair decoder of lane 514 does not share the stream decoder's off-by-one: enciphering with lane 513's encoder at key lengths 6 and 8 and decoding with the true key returns recovery 1.0000 with zero wrong positions, so K-INST-138's exactness stands and the corpus decoders need no correction.
   * Asked because the two lanes bookkeep the repair differently - 514 applies the step to the current rune as a destination phase, while 519b carries the repair count - and a lane that is exact on its own fixture is not evidence that it encodes the same cipher unless the encoders are the same one. Here they are: both lanes import lane 513's encode_repair, so the agreement is a test and not a coincidence. Recorded as a negative so that a future reader does not 'fix' a decoder that is already right, which is the mirror of the K-INST-132 hazard.
   * evidence: `analysis/lane_519e_check.py`*, `analysis/lane_519e_diag.json`*
+* **K-INST-149** [established]: All six generator families of the reopened branch are the real generators, verified against authorities outside this code: glibc's random() and drand48 against libc through ctypes, MT19937 against the published init_genrand(1) output 1791095845, Java against the repository's independent LCG, the ANSI LCG against its own arithmetic, and CPython 2.7's integer seeding against CPython's C random module. The 2.7 family was wrong until this check: its init_by_array set only mt[0] of the 19650218 state and inherited the rest, so its stream was not CPython's.
+  * This is the audit the branch needed before any negative can be read from it, and the failure mode it guards is the one that already happened once in this map - keyskip with power 0.000 closed the glibc family and the closure had to be withdrawn. A family that is not the real generator can be scanned for a year and says nothing about the cipher. The cost of the audit was one library call per family and one published constant; the py27 defect would never have shown up in a score, because a wrong stream looks exactly like the right one - a wrong-seed null.
+  * evidence: `analysis/lane_520b_familycheck.py`*, `analysis/lane_520b_familycheck.json`*, `analysis/lane_520_families.py`*
+* **K-INST-150** [established]: The reopened generator branch now has an instrument with measured power: a genuine encipherment (the book's cleartext, a real family stream, the repair rule) decodes at recovery 1.0000 and reads -11.37 quadgram log-probability per window, while two unsolved pages over 200 wrong seeds read -13.88 at the median and -13.75 at their maximum. A hit must therefore reach its own page's plant within 0.05 nats, which is a bar 2.4 nats above the best of 200 wrong seeds, at 0.07 s per seed per page.
+  * Measured rather than asserted because the whole reopened branch rests on it: K-EX-18's exclusion of plaintext-independent keystreams is withdrawn (K-OPEN-18), the repair mechanism explains the doublet deficit, and lane 519b supplies the decoder that inverts the mechanism exactly (K-INST-147) - so the only thing missing was a number saying what a hit looks like on this instrument as opposed to what a miss looks like. The pre-registration also fixes the reads that would weaken a negative: each page carries its own plant reference, so a page whose plant fails voids that page rather than the fami…
+  * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2656,6 +2662,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Encipher the book's cleartext with lane 513's encode_repair at key lengths 6 and 8, reps 0.8 and 1.0, decode with lane 514's decode_repair with the true key, and list the wrong positions beside the repair list.
   * result: recovery 1.0000 on all four, zero wrong positions, repair counts 1, 7, 2, 5. Its bookkeeping differs from the stream lane's - the step is applied to the current rune as a destination phase - but it is consistent with the encoder, so lane 514 needs no correction and the K-INST-138 result stands.
   * artifacts: `analysis/lane_519e_diag.json`
+* **EXP-524-FAMILY-FIDELITY** [pass] Are the six generator families of the reopened branch actually the real generators?
+  * method: Compare each family's stream with an authority that is not this code: libc's random() and drand48 via ctypes, the published first output of MT19937's init_genrand(1), CPython's own C random module for the 2.7 integer-seeding path, the repository's independent Java LCG in analysis/seed_sweep/ref.py, and arithmetic for the ANSI LCG. Plus a seed-sensitivity check that two seeds give different streams.
+  * result: 6 of 6 reproduce their authority after one fix: the 2.7 family's init_by_array set only mt[0] of the seed-19650218 state instead of running init_genrand first, so its stream was not CPython's at all (first float 0.9735 against 0.1344); with init_genrand in place the twelve-rune prefix matches exactly. glibc matches libc random() rune for rune at seed 1, drand48 matches libc, MT19937 matches 1791095845, java matches the repo reference, ANSI matches the LCG's own arithmetic, and all six move with the seed.
+  * artifacts: `analysis/lane_520b_familycheck.json`
+* **EXP-525-STREAM-POWER** [pass] What does the stream instrument read on a genuine encipherment, and what on a wrong seed?
+  * method: Plant: the book's own cleartext enciphered with a real family stream and the repair rule, decoded with the same stream - at 120 and 240 runes. Null: the same decode on two unsolved pages (262 and 266 runes) over 200 wrong seeds each, for glibc and MT19937, scored as quadgram log-probability per window.
+  * result: plants recover 1.0000 and read -11.3755 (L120) and -11.3676 (L240) per window; the wrong-seed null reads median -13.88 with a maximum of -13.75 over 200 seeds. A separation of about 2.4 nats per window between a hit and the best of 200 wrong seeds, at 0.07 s per seed per page.
+  * artifacts: `analysis/lane_520_families.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
