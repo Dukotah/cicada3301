@@ -284,3 +284,20 @@
   mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
 /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:128: RuntimeWarning: overflow encountered in scalar multiply
   mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:138: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+18/py27/raw          len=201 best -13.6721 (seed   383) plant -11.5265  gap 2.1456 
+19/py27/raw          len=217 best -13.6538 (seed   920) plant -11.4604  gap 2.1934 
+22/py27/raw          len=196 best -13.6860 (seed   393) plant -11.4902  gap 2.1958 
+16/py27/raw          len=262 best -13.7010 (seed   825) plant -11.3763  gap 2.3247 
+17/py27/raw          len=266 best -13.6814 (seed   192) plant -11.3671  gap 2.3143 
+23/py27/raw          len=208 best -13.6696 (seed    91) plant -11.4868  gap 2.1828 
+20/py27/raw          len=261 best -13.7081 (seed   345) plant -11.3702  gap 2.3379 
+21/py27/raw          len=263 best -13.7134 (seed   640) plant -11.3865  gap 2.3269 
+30/py27/raw          len=137 best -13.6623 (seed   378) plant -11.4782  gap 2.1841 
+31/py27/raw          len=159 best -13.6948 (seed   581) plant -11.5737  gap 2.1211 
+24/py27/raw          len=255 best -13.7412 (seed   396) plant -11.3803  gap 2.3609 
+25/py27/raw          len=268 best -13.7319 (seed   716) plant -11.3454  gap 2.3865 
+28/py27/raw          len=261 best -13.7126 (seed    93) plant -11.4083  gap 2.3043 
+38/py27/raw          len=131 best -13.6519 (seed   759) plant -11.4279  gap 2.2240 
+27/py27/raw          len=273 best -13.6664 (seed   610) plant -11.3398  gap 2.3266 

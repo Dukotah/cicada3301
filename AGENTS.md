@@ -76,6 +76,20 @@ python3 liber-primus/verify_solution.py --selftest             # validate the ju
 python3 liber-primus/verify_solution.py --key-module mykey.py  # adjudicate your candidate
 ```
 
+And run the decode gate, which asks the other question the oracle does not: does *this page's* decode
+score like plaintext to an instrument whose power at this length has been measured?
+
+```bash
+python3 liber-primus/analysis/gate_decode.py --self-test                       # the gate against itself
+python3 liber-primus/analysis/gate_decode.py --label 03.jpg --key DIVINITY     # a decode you claim
+```
+
+It counts the twelve-rune windows of the decode that pass a 0.62-power recognizer at a 1% per-window
+false-positive rate (genuine plaintext pages read 4.4–12.4%, a wrong key on a page known to be
+English reads 0%), and it refuses to read a page at all unless a plant of the same length comes back
+whole through the same pipeline. Its self-test is the standard: 03.jpg's own key passes at 11.0% and
+forty random keys pass at 0.0% — a gate that cannot tell those apart is decoration (K-INST-159).
+
 It applies criteria fixed in advance: the English band (≥ −5.5), at least two pages passing
 **independently**, and beating a size-matched shuffle null. On failure it tells you how far
 short you were and what that distance means — because "close" is precisely where false

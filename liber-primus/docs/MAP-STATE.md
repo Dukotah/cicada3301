@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **395** — bounded 73, established 243, open 23, superseded 49, unverified 7
+claims: **396** — bounded 73, established 244, open 23, superseded 49, unverified 7
 
-experiments: **292**
+experiments: **293**
 
 ## Frontier
 
@@ -953,6 +953,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-158** [established]: The corpus at twelve has now been read with the mechanism-faithful masked repair decoder, and it reads as noise: at the best stored key per block the 56 unsolved blocks score -13.17 to -13.81 quadgram log-probability per window (mean -13.6463, median -13.6962), and none is within a nat of a genuine plaintext page's -11.35. So switching from the free alignment (K-INST-157) to the exact inverse of the chosen mechanism does not move the corpus.
   * Also recorded is what this lane's shuffle comparison must not be used for: 46 of 56 blocks score above their own shuffle's maximum, which looks like signal and is selection, because the key was fitted to the unshuffled block before being applied to the shuffles. The matched null for a fitted key has to search the shuffle the same way it searched the block (K-INST-114, K-INST-141) - evaluation-only nulls are the trap that made the corpus's medians look like a null artefact once already. Kept in the record rather than deleted because it is a live example of the mistake, with the number that mak…
   * evidence: `analysis/lane_526_masked_corpus.py`*, `analysis/lane_526_masked_corpus.json`*
+* **K-INST-159** [established]: A decode gate now exists and is referenced from AGENTS.md: a claimed decode must pass a page-level screen (twelve-rune windows passing the 0.62-power recognizer at a 1% per-window false-positive rate, threshold 1.786) and its page must carry a plant that the same pipeline recovers at 0.99 or better, or the page is not read at all. Its self-test separates: 03.jpg's own key reads 42 of 383 windows = 11.0% and passes, forty random keys on the same page read 0.0% each and none passes.
+  * The two halves are the two ways this campaign has produced false confidence. The screen half is the calibrated one: genuine plaintext pages read 4.4-12.4% here (K-INST-154) and a wrong key on a page known to be English reads 0% (K-INST-155), so 3% is a floor rather than a target. The power half is the one that has to be enforced mechanically, because a negative from an instrument without power is the failure that closed and then re-opened the glibc family (keyskip, power 0.000). Written as a script rather than as advice because advice in this repository has already been outrun by the machine …
+  * evidence: `analysis/gate_decode.py`*, `AGENTS.md`
 
 ### 3. Statistics of the enciphered block
 
@@ -2729,6 +2732,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: For each of the 56 unsolved blocks take the best twelve-rune key the corpus lanes stored, decode with lane 514's masked repair Viterbi, and score per window. Then decode five shuffles of each block with the same key, as an evaluation null.
   * result: masked scores run -13.17 to -13.81 per window (mean -13.6463, median -13.6962) and not one of the 56 comes within a nat of a genuine plaintext page's -11.35, so the mechanism-faithful decoder does not change the corpus picture. The shuffle comparison reads 46 of 56 above their null's maximum with a mean excess of +0.0947, and that number is an artefact: the key was fitted to the unshuffled block, so it carries a selection advantage of the wrong sign. The valid null searches the shuffle (K-INST-114), which this lane does not do.
   * artifacts: `analysis/lane_526_masked_corpus.json`
+* **EXP-532-DECODE-GATE** [pass] Can the page screen and the plant-power check be turned into one gate, and does that gate pass a known-true decode while failing wrong keys on the same page?
+  * method: analysis/gate_decode.py: decode with the masked repair Viterbi, count twelve-rune windows passing the 0.62-power recognizer at threshold 1.786 (1% per-window FPR), and require a length-matched plant to come back through the same pipeline at recovery 0.99 or better. Self-test: 03.jpg with its own key DIVINITY, then forty random twelve-rune keys on the same page.
+  * result: 03.jpg with its true key reads 42 of 383 windows = 11.0% and passes, with plant power true. Forty random keys read 0.0% each - worst case 0.000 - so 0 of 40 pass. The gate separates a known-true decode from chance on the same page by a factor of eleven in rate and forty in count.
+  * artifacts: `analysis/gate_decode.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
