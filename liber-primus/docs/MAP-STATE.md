@@ -4,22 +4,26 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **434** — bounded 80, established 274, open 23, superseded 50, unverified 7
+claims: **437** — bounded 81, established 276, open 23, superseded 50, unverified 7
 
-experiments: **325**
+experiments: **327**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-194 — analysis/lane_542_six_repair.json (changed)
+* K-INST-193 — analysis/lane_541_seed_catalogue.py (changed)
+* K-INST-193 — analysis/lane_541_seeds.json (changed)
+* K-INST-196 — analysis/lane_541_seed_catalogue.py (changed)
+* K-INST-196 — analysis/lane_541_read.json (changed)
+* K-INST-196 — analysis/lane_541_seeds.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -233,6 +237,8 @@ Drifted:
   * Bounded rather than established because it is one block and the top of the pool: page 16, the best 40 then 300 candidates of an enumerated space, not all 56 blocks. It does answer the question it was built for - whether the six-rune closure of K-EX-41 was an artefact of climbing a distorted landscape - and the answer is no: with the mechanism exact, the same space reads further from plaintext, not closer. The gate matters as much as the result: a periodic key read by a repair decoder recovers a repair plant exactly, which is a combination this map had not displayed before.
 * **K-INST-196** — bounded negative: The corpus's own seed list reads null: 55 distinct PGP signature timestamps across all six generator families, both stream variants and six unsolved blocks give 3960 cells with no hit, the closest 19/py27/raw at 2.1892 nats below its plant - the same distance arbitrary seeds 0-5 produce. Bounded by the blocks and the seeds actually spent: six of 54 blocks, and 55 of the catalogue's 89 corpus-evidenced entries (the 34 file hash prefixes are unspent).
   * This is the first read in the campaign whose seed list was not chosen by the people doing the reading, and its value is that the bar did not move: the generator branch's negatives were never about which six seeds were tried, at least not at this width. It also sets the shape of the next step honestly - 55 timestamps over 6 blocks is 3960 cells and roughly half an hour, so spending the remaining 34 hash prefixes and the other 48 blocks is a day of ordinary compute rather than a research question, and can be scheduled as such instead of argued about. What it does not license: a claim that the b…
+* **K-INST-199** — bounded negative: The corpus seed catalogue is fully spent on six blocks and reads null: 89 corpus-evidenced seeds (55 signature timestamps, 34 file hash prefixes) x 6 families x 2 variants x 6 blocks is 6408 cells, zero hits, closest 19/py27/raw at 2.1892 nats below its plant - the same cell that was closest when only the timestamps were spent. Bounded by the blocks: 6 of 54, with the per-block plants whole at 0.9924-1.0000.
+  * The useful content is the negative's shape rather than its size: seeds a generator could plausibly have been given, drawn from what Cicada actually signed, read at exactly the distance that arbitrary seeds 0-5 read. So the generator branch's failure so far is not about seed choice at this width, which was the hypothesis row 4 was created to test and is now answered in the negative. What it does not close: 48 blocks unread at this seed set, the 3 labelled priors are still priors, and the branch's other dimension - which mechanism, not which seed - is where K-INST-198 left the only open questio…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1091,6 +1097,15 @@ Drifted:
   * evidence: `analysis/lane_542_six_repair.py`*, `analysis/lane_417_page16_shard0.json`*
 * **K-INST-196** [bounded]: The corpus's own seed list reads null: 55 distinct PGP signature timestamps across all six generator families, both stream variants and six unsolved blocks give 3960 cells with no hit, the closest 19/py27/raw at 2.1892 nats below its plant - the same distance arbitrary seeds 0-5 produce. Bounded by the blocks and the seeds actually spent: six of 54 blocks, and 55 of the catalogue's 89 corpus-evidenced entries (the 34 file hash prefixes are unspent).
   * This is the first read in the campaign whose seed list was not chosen by the people doing the reading, and its value is that the bar did not move: the generator branch's negatives were never about which six seeds were tried, at least not at this width. It also sets the shape of the next step honestly - 55 timestamps over 6 blocks is 3960 cells and roughly half an hour, so spending the remaining 34 hash prefixes and the other 48 blocks is a day of ordinary compute rather than a research question, and can be scheduled as such instead of argued about. What it does not license: a claim that the b…
+  * evidence: `analysis/lane_541_seed_catalogue.py`*, `analysis/lane_541_read.json`*, `analysis/lane_541_seeds.json`*
+* **K-INST-197** [established]: Two lanes this turn printed counts that were not the counts they ran on, and both were caught by checking a number against what it claimed rather than by any test. (i) The joint-cursor gate printed 'body 12899, recovery 1.0000' while gating a 1 096-rune plant, because this map's cleartext source is about that long and was silently truncated. (ii) The catalogue read announced '89 seeds' and finished in seconds because its seed list filtered on one seed kind and skipped 34 of the 89 without saying so.
+  * Recorded because it is the cheapest class of defect in this campaign and the most expensive to inherit: every number downstream of a wrong dimension is wrong in a way that looks like a result. The rule it buys is that a lane asserts its own dimensions - plant length equal to the length it claims, seeds actually read equal to the seeds announced, cells written equal to seeds x pages x variants - and fails loudly otherwise. Note what caught them: a gate that finished in 154 s where 1 s was expected, and a run that announced thousands of cells and returned in seconds. Runtime is a check.
+  * evidence: `analysis/lane_543_joint_cursor.py`*, `analysis/lane_541_seed_catalogue.py`*
+* **K-INST-198** [established]: The joint-cursor continuity decode is void at body length with this map's decoder: a 12 899-rune plant carrying 371 planted repairs decodes to 0.3386 recovery with only 116 repairs found, where the same instrument is exact at 120-400 runes. So the one form of the continuity hypothesis that forbids a restart inside the search cannot be read as a negative - it has no power until the decoder tracks hundreds of repairs instead of tens.
+  * This changes what row 1 is. It is no longer 'one DP pass, expensive but doable'; it is a decoder question first: the repair count is global state, so a single misplacement near the start shifts every later position, and the number of near-equal paths grows with the repair count. Three routes are cheap to try and are named here so the next session does not re-derive them - a windowed decode that carries the found repair count across page boundaries and re-checks each join, a beam over (position, repairs) with a reserved-backtrack budget, and the vendored C9 reader's backstep beam, which alread…
+  * evidence: `analysis/lane_543_joint_cursor.py`*, `analysis/lane_543_joint_cursor.json`*
+* **K-INST-199** [bounded]: The corpus seed catalogue is fully spent on six blocks and reads null: 89 corpus-evidenced seeds (55 signature timestamps, 34 file hash prefixes) x 6 families x 2 variants x 6 blocks is 6408 cells, zero hits, closest 19/py27/raw at 2.1892 nats below its plant - the same cell that was closest when only the timestamps were spent. Bounded by the blocks: 6 of 54, with the per-block plants whole at 0.9924-1.0000.
+  * The useful content is the negative's shape rather than its size: seeds a generator could plausibly have been given, drawn from what Cicada actually signed, read at exactly the distance that arbitrary seeds 0-5 read. So the generator branch's failure so far is not about seed choice at this width, which was the hypothesis row 4 was created to test and is now answered in the negative. What it does not close: 48 blocks unread at this seed set, the 3 labelled priors are still priors, and the branch's other dimension - which mechanism, not which seed - is where K-INST-198 left the only open questio…
   * evidence: `analysis/lane_541_seed_catalogue.py`*, `analysis/lane_541_read.json`*, `analysis/lane_541_seeds.json`*
 
 ### 3. Statistics of the enciphered block
@@ -2996,10 +3011,18 @@ Drifted:
   * method: 55 distinct PGP signature-creation timestamps (unix seconds, corpus-evidenced) x 6 families x 2 stream variants x 6 unsolved blocks (16-21) = 3960 cells, each decoded by decode_stream2 and judged against a plant at the block's own length; seeds are used as that family would take them, with no rehashing.
   * result: 3960 cells, zero hits, closest 19/py27/raw at 2.1892 nats below its plant. The whole read is null at the same distance the arbitrary seeds 0-5 produced, which is the point: swapping taste for corpus evidence did not move the bar.
   * artifacts: `analysis/lane_541_read.json`
+* **EXP-541-READ-89** [negative] With both seed kinds spent - the signature timestamps and the file hash prefixes - what does the repair decoder read over the six blocks the first pass used?
+  * method: 89 corpus-evidenced seeds x 6 families x 2 stream variants x 6 unsolved blocks (16-21) = 6408 cells, each judged against a plant at the block's own length. Hash prefixes enter as their integer value masked to 31 bits, which is what a 32-bit family would actually take.
+  * result: 6408 cells read, zero hits, closest 19/py27/raw at 2.1892 nats below its plant - the identical cell that was closest when only the 55 timestamps were spent, so the 34 hash-prefix seeds (2448 new cells) added nothing.
+  * artifacts: `analysis/lane_541_read.json`
 * **EXP-542-SIX-REPAIR** [negative] Six-rune keys were closed by climbing a landscape the repair encoder had already distorted. What does the exact repair decoder say about the strong end of the enumerated pool?
   * method: Take page 16's own lane 417 pool - the top 4000 of the complete 29^6 enumeration - and decode its best candidates with decode_stream2, the six-rune key repeated as the stream, so the key is periodic and the mechanism exact. Gate first: the artifact's own winner key must recover a plant enciphered with the same repeated key under the repair rule. The index-to-rune convention was recovered before any decode, by asking which of the two base-29 readings of the artifact's winner key lands in the stored pool.
   * result: the convention is big-endian: the winner key [5, 4, 11, 0, 18, 26] maps to index 105 653 696, which is in the pool, while the little-endian reading is not. The gate passes at recovery 1.0000 with all 8 planted repairs found, per-window -11.3602. Best of the pool's top 40: the pool's own winner key at -13.5474, i.e. 2.1872 nats below the plant - which is what a closed space looks like, not what a near miss does.
   * artifacts: `analysis/lane_542_six_repair.json`
+* **EXP-543-GATE** [fail] Before reading the body with a single cursor: does this map's exact repair decoder stay exact at body length, where a plant carries hundreds of repairs to place?
+  * method: Tile the map's cleartext to 12 899 runes, encipher it with the mt19937 stream at repair probability 0.85 and decode it with decode_stream2, the instrument that is exact at 120-400 runes, keeping its default repair window.
+  * result: the instrument is not exact at this length: 371 repairs planted, 116 found, recovery 0.3386, per-window -11.0627 in 154 s. A first attempt appeared to pass at 1.0000 but had silently gated a 1 096-rune text, because the map's cleartext is only about that long and the lane assumed it was as long as the body.
+  * artifacts: `analysis/lane_543_joint_cursor.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

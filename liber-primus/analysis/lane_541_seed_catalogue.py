@@ -110,7 +110,14 @@ def mode_read(out, pages, families, variants, limit):
     if not cat:
         build_catalogue()
         cat = json.load(open(CATALOGUE_PATH))
-    seeds = [int(e["value"]) for e in cat["entries"] if e["evidence"] == "corpus" and e["kind"] == "pgp_signature_unix"]
+    seeds = []
+    for e in cat["entries"]:
+        if e["evidence"] != "corpus":
+            continue
+        if e["kind"] == "pgp_signature_unix":
+            seeds.append(int(e["value"]))
+        elif e["kind"] == "file_sha256_prefix":
+            seeds.append(int(str(e["value"]), 16) & 0x7FFFFFFF)
     seeds = seeds[:limit] if limit else seeds
     res = out.setdefault("cells", {})
     all_pages = l520.pages_ct()

@@ -1,0 +1,31 @@
+The joint cursor has no power at body length, and the catalogue is spent
+
+Two rows moved this turn, and one of them moved because an instrument failed its own gate.
+
+Joint cursor. Lane 543 runs the exact repair decoder once over the concatenated 12 899-rune body with a single family
+stream, so a page boundary is just another position and a restart at it is forbidden rather than merely not chosen - the one
+form of the continuity hypothesis that lane 539's fixed offsets could not express. It is built, and it is void: a plant with
+371 planted repairs decodes to 0.3386 recovery with only 116 repairs found, where the same instrument is exact at 120-400
+runes (K-INST-198). The repair count is global state, so one misplacement near the start shifts every later position, and the
+number of near-equal paths grows with the count. Row 1 therefore changes character: it is a decoder job now, and the record
+names the three cheapest routes so the next session does not re-derive them - a windowed decode carrying the found repair
+count across joins, a beam over (position, repairs) with a reserved backtrack budget, or the vendored C9 reader's backstep
+beam, which already carries a cursor through a whole page.
+
+Catalogue. Fully spent on six blocks: 89 corpus-evidenced seeds x 6 families x 2 variants x 6 blocks = 6408 cells, zero hits,
+closest 19/py27/raw at 2.1892 nats below its plant - the identical cell that was closest when only the 55 timestamps were
+spent, so the 34 hash-prefix seeds (2448 cells) moved nothing (K-INST-199). The hypothesis row 4 was created to test - that
+the generator branch failed because its seeds were arbitrary - is answered in the negative at this width, so the row leaves
+the front. Per-position sign switching takes its place: 14.jpg reads with c = p - v(key), so a sign that flips at an
+interrupter is a shape the book already uses and no search here has enumerated it (K-INST-175). The remaining 48 blocks of
+the catalogue drop to row 12 with that demotion measured rather than assumed.
+
+Two lanes counted the wrong thing, and both were caught by arithmetic rather than by a test. The joint gate printed "body
+12899, recovery 1.0000" while gating a 1 096-rune plant, because this map's cleartext source is only about that long and the
+lane truncated it silently; and the catalogue read announced 89 seeds and finished in seconds because its seed list filtered
+on one seed kind and skipped 34 of them (K-INST-197). What caught them was a gate taking 154 s where one second was expected,
+and a run announcing thousands of cells and returning at once. The rule now explicit: a lane asserts its plant length, its
+seed count and its cell count, and fails loudly when they disagree.
+
+Records: K-INST-197, K-INST-198, K-INST-199; experiments EXP-543-GATE, EXP-541-READ-89. Ledger 764 records (437 claims, 327
+experiments), check clean.
