@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **348** — bounded 71, established 200, open 22, superseded 48, unverified 7
+claims: **349** — bounded 71, established 201, open 22, superseded 48, unverified 7
 
-experiments: **256**
+experiments: **257**
 
 ## Frontier
 
@@ -807,6 +807,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-113** [established]: The F-aware decode matches the printed plaintext of the solved pages better than the rig the map uses as its reference: 0.9081 against 0.8940 on 03.jpg and 0.9916 against 0.9831 on 14.jpg, with the walk reproducing 'THE END OF ALL THINGS' where the rig drops the F to 'THE END O ALL THNGS'.
   * This matters beyond the two pages. Every overlap figure on the map - the ladder controls of EXP-365, the plant recoveries, the 0.968 and 0.985 of K-INST-95 - is measured against find_interrupters, and that reference is now shown to lose a rune at each bare F it does not restore. So those numbers are floors rather than ceilings, and the F-aware walk is the better reference: it is the only instrument the map has that reproduces the printed text, the rule behind it and the phase walk in one pass.
   * evidence: `analysis/lane_500_published.json`*, `analysis/lane_500_published.py`*, `analysis/lane_492_fbare.json`*
+* **K-INST-114** [established]: The campaign's key pools hold nothing the complete mechanism prefers: re-scoring each block's two hundred best keys with the F-aware likelihood puts them -0.095 to +0.317 per window above random keys, where a screen selection on a shuffled block buys +0.052 to +0.277 by itself; against that selection null the real pools stand +0.012 to +0.191 (page 38 highest), an order of magnitude below the +1.5 to +2.3 a planted six-rune key gives.
+  * Written down because the pools are the campaign's leftovers and a leftover pool is exactly what a future reader would mine first. The methodological point is the null: comparing selected keys with random keys inflates any real page, and the map has now made that mistake twice at other levels (K-INST-75's shuffle artefact, K-INST-89's z). Here the selection null is made by construction - same screen, same page size, shuffled runes - so the comparison is honest, and it still finds nothing.
+  * evidence: `analysis/lane_501_pool_rerank.json`*, `analysis/lane_501b_selection_null.json`*, `analysis/lane_501_pool_rerank.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2433,6 +2436,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Both solved pages decoded three ways - the printed plaintext from the corpus stripped to runes, the rig's find_interrupters reading with the true keyword, and the F-aware walk with the same keyword - and each pair compared.
   * result: The walk matches the book and the rig does not. On 03.jpg the walk is 0.9081 of the printed text against the rig's 0.8940; on 14.jpg 0.9916 against 0.9831. The heads show why: the printed page reads 'THE END OF ALL THINGS', the walk reproduces 'THE END OF ALL THNGS' rune for rune, and the rig drops the F, giving 'THE END O ALL THNGS'.
   * artifacts: `analysis/lane_500_published.json`
+* **EXP-496-POOL-RERANK** [negative] The campaign kept four thousand keys a block, chosen by the four-window screen, and those pools have never been read by the complete mechanism. Does any block's pool hold a key the exact model likes far better than its peers - a candidate the screen kept for the wrong reason?
+  * method: Each block's two hundred best pool keys scored with the F-aware likelihood, against two hundred random keys; and, because a screen selection beats randomness by construction, the same comparison on shuffled blocks with the pool made the same way - twenty thousand random keys ranked by the four-window screen, the best two hundred scored with the exact model.
+  * result: Nothing beyond what selection explains. The pools beat random keys by -0.095 to +0.317 per window, and a screen selection on a shuffled block buys +0.052 to +0.277 by itself. Against the shuffle-selected null the real pools stand +0.012 to +0.191 above it (page 38 highest at +0.190, then 48 at +0.111, 71 at +0.067, 18 at +0.043, 72 at +0.012) - the same order as every other real-versus-null difference on the map and an order of magnitude below what a planted six-rune key gives (+1.5 to +2.3).
+  * artifacts: `analysis/lane_501_pool_rerank.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

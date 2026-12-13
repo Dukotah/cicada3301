@@ -1,0 +1,21 @@
+Re-read the campaign's leftovers under the complete mechanism, against the right null
+
+The sweep kept four thousand keys a block, chosen by the four-window screen.  Lane 501 re-scored each block's two
+hundred best with the F-aware likelihood, and lane 501b built the null that comparison actually needs (EXP-496,
+K-INST-114): from a shuffled block, twenty thousand random keys ranked by the same screen, its best two hundred scored
+with the exact model - so the baseline is a screen selection rather than randomness.
+
+    pools over random keys        -0.095 .. +0.317 per window
+    screen selection over random  +0.052 .. +0.277   (on shuffled blocks)
+    real pool over that null      +0.012 .. +0.191   (page 38 highest, then 48, 71, 18, 72)
+
+So the pools hold nothing the exact model prefers beyond what selection buys, and the margin is an order of magnitude
+below the +1.5 to +2.3 a planted six-rune key gives.  The leftovers can be retired with the campaign.
+
+The null is the point: comparing selected keys with random keys inflates any real page, and the map has made that
+mistake twice at other levels (K-INST-75's shuffle artefact, K-INST-89's z).  Here the selection null is made by
+construction and the answer is still nothing.
+
+Running: length nine over the corpus (48 of 56 blocks) and the length-sixteen nulls.
+
+New: analysis/lane_501_pool_rerank.py, analysis/lane_501b_selection_null.py, analysis/rec_453.py

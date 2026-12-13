@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 200 |
+| ПРОВЕРЕНО | 201 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 256 |
-| **всего записей** | **604** |
+| экспериментов всего | 257 |
+| **всего записей** | **606** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -137,6 +137,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-111` | The search behind the corpus negatives is powered on real LP2 plaintext, not only on fixtures: enciphering the rig's reading of 03.jpg and 14.jpg with a fresh six-rune key under the mechanism's own s… | This closes the objection that K-INST-107's negative rests on a synthetic page: the fixture it was validated on is modern prose from the cleartext pages, while these plants are ciphertext built from the book's own plaintext, so the rune frequencies, word lengths and token structure are the corpus's. It also shows the… | `lane_497_pipeline_plant.json` |
 | `K-INST-112` | Of the four key lengths never tested - nine, twelve, fourteen and fifteen - the F-aware search at eight restarts and three sweeps decides only nine, where the plant comes back whole (hit 1.00, likeli… | The family's ninths were not left out on purpose: the surveys that closed six to thirteen took the lengths they took, and nine fell between eight and ten. Naming the three undecidable lengths matters as much as deciding nine - a map that says a family is closed should say where its instruments stop, and the stopping p… | `lane_498_power_gaps.json` |
 | `K-INST-113` | The F-aware decode matches the printed plaintext of the solved pages better than the rig the map uses as its reference: 0.9081 against 0.8940 on 03.jpg and 0.9916 against 0.9831 on 14.jpg, with the w… | This matters beyond the two pages. Every overlap figure on the map - the ladder controls of EXP-365, the plant recoveries, the 0.968 and 0.985 of K-INST-95 - is measured against find_interrupters, and that reference is now shown to lose a rune at each bare F it does not restore. So those numbers are floors rather than… | `lane_500_published.json` |
+| `K-INST-114` | The campaign's key pools hold nothing the complete mechanism prefers: re-scoring each block's two hundred best keys with the F-aware likelihood puts them -0.095 to +0.317 per window above random keys… | Written down because the pools are the campaign's leftovers and a leftover pool is exactly what a future reader would mine first. The methodological point is the null: comparing selected keys with random keys inflates any real page, and the map has now made that mistake twice at other levels (K-INST-75's shuffle artef… | `lane_501_pool_rerank.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
@@ -654,6 +655,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-493-PIPELINE-PLANT` | Every plant behind the corpus negatives is a fixture built from the cleartext pages. Does the search that produced them - the F-aware objective, eigh… | pass | `` |
 | `EXP-494-POWER-GAPS` | The repeating-key family is excluded at six, seven, eight, ten, eleven and thirteen, and sixteen is being read. Nine, twelve, fourteen and fifteen ha… | pass | `` |
 | `EXP-495-PUBLISHED` | K-INST-105 found the F-aware decode beating the rig on the solved pages where they part - 'THE END OF ALL THINGS' against 'THE END O ALL THNGS'. Whic… | pass | `` |
+| `EXP-496-POOL-RERANK` | The campaign kept four thousand keys a block, chosen by the four-window screen, and those pools have never been read by the complete mechanism. Does… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
