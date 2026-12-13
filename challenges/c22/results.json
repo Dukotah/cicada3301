@@ -1,0 +1,189 @@
+{
+ "edges_cut": [
+  2740,
+  3140,
+  3852,
+  4389
+ ],
+ "pattern_offsets": [
+  0,
+  400,
+  1112,
+  1649
+ ],
+ "n_shifts": 12956,
+ "K": 8,
+ "alpha_holm": 0.01,
+ "checker_sha256": "54b15e61634491798c15bb88fedbfc68de6c417bf88900f1d40ec9ea3af661eb",
+ "map_sha256": "ef4e644d58fce553712107ababf250cb888c14fd6a524cdef01f38b97e7e2409",
+ "types": {
+  "PAGE": {
+   "n_boundaries": 55,
+   "S_real": 77.75,
+   "S_null_mean": 61.969,
+   "p_raw": 0.7816455696202531,
+   "p_min_attainable": 0.0003859215807347947,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": true
+  },
+  "LINE": {
+   "n_boundaries": 594,
+   "S_real": 5.25,
+   "S_null_mean": 5.525,
+   "p_raw": 0.46765977153442423,
+   "p_min_attainable": 0.00015436863229391788,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": true
+  },
+  "SENTENCE": {
+   "n_boundaries": 173,
+   "S_real": 18.25,
+   "S_null_mean": 33.596,
+   "p_raw": 0.16787588761963568,
+   "p_min_attainable": 0.0004631058968817536,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": true
+  },
+  "LATTICE": {
+   "n_boundaries": 17,
+   "S_real": 585.75,
+   "S_null_mean": 367.75,
+   "p_raw": 0.9056807656684162,
+   "p_min_attainable": 0.0034732942266131523,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": false
+  },
+  "SECTION": {
+   "n_boundaries": 8,
+   "S_real": 588.75,
+   "S_null_mean": 489.436,
+   "p_raw": 0.7581043531954307,
+   "p_min_attainable": 0.008104353195430689,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": false
+  },
+  "NUMERAL": {
+   "n_boundaries": 6,
+   "S_real": 964.25,
+   "S_null_mean": 1516.158,
+   "p_raw": 0.33050324174127815,
+   "p_min_attainable": 0.022306267366471132,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": false
+  },
+  "RED": {
+   "n_boundaries": 26,
+   "S_real": 578.0,
+   "S_null_mean": 415.668,
+   "p_raw": 0.8291139240506329,
+   "p_min_attainable": 0.0006946588453226305,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": true
+  },
+  "DROPCAP": {
+   "n_boundaries": 13,
+   "S_real": 588.75,
+   "S_null_mean": 427.628,
+   "p_raw": 0.8256406298240198,
+   "p_min_attainable": 0.0034732942266131523,
+   "p_holm": 1.0,
+   "p_bonferroni": 1.0,
+   "aligned": false,
+   "can_reach_alpha": false
+  }
+ },
+ "aligned": [],
+ "edge_locations": [
+  {
+   "edge_cut": 2740,
+   "rune_after": 2740,
+   "segment": 11,
+   "book_page": 11,
+   "line_in_page": 3,
+   "section": 2,
+   "red": 0,
+   "dist": {
+    "PAGE": 80,
+    "LINE": 11,
+    "SENTENCE": 50,
+    "LATTICE": 863,
+    "SECTION": 866,
+    "NUMERAL": 174,
+    "RED": 854,
+    "DROPCAP": 866
+   }
+  },
+  {
+   "edge_cut": 3140,
+   "rune_after": 3140,
+   "segment": 12,
+   "book_page": 12,
+   "line_in_page": 9,
+   "section": 2,
+   "red": 0,
+   "dist": {
+    "PAGE": 54,
+    "LINE": 8,
+    "SENTENCE": 4,
+    "LATTICE": 463,
+    "SECTION": 472,
+    "NUMERAL": 574,
+    "RED": 463,
+    "DROPCAP": 472
+   }
+  },
+  {
+   "edge_cut": 3852,
+   "rune_after": 3852,
+   "segment": 16,
+   "book_page": 16,
+   "line_in_page": 3,
+   "section": 3,
+   "red": 0,
+   "dist": {
+    "PAGE": 90,
+    "LINE": 1,
+    "SENTENCE": 3,
+    "LATTICE": 240,
+    "SECTION": 240,
+    "NUMERAL": 1286,
+    "RED": 229,
+    "DROPCAP": 240
+   }
+  },
+  {
+   "edge_cut": 4389,
+   "rune_after": 4389,
+   "segment": 18,
+   "book_page": 18,
+   "line_in_page": 3,
+   "section": 3,
+   "red": 0,
+   "dist": {
+    "PAGE": 87,
+    "LINE": 1,
+    "SENTENCE": 16,
+    "LATTICE": 777,
+    "SECTION": 777,
+    "NUMERAL": 1823,
+    "RED": 766,
+    "DROPCAP": 777
+   }
+  }
+ ],
+ "git_head": "eb20dbab9bfcca4b2081577aed7ff7ed9ddb9f54"
+}
