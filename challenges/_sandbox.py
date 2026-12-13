@@ -48,13 +48,15 @@ class Sandbox:
     kind: "float" (C8 score), "plain" (C9 decode: dict with plain_idx, or a list), "list" (C10 attack)
     or "preimage" (C13: either {"plain_idx": [...]} or {"alt_plain": [...], "alt_shift": [...]}),
     or "c19" (C19: a list of {"plain_idx": [...], "score": float}, one per key),
+    or "sections" (C21: a list of rune-index lists in, a list of rune-index lists or None out),
     or "decode3" (C3: {"score": float, "translit": str[, "plain_idx": [...]]}).
     timeout: wall-clock seconds per call; on expiry the child is killed and restarted (fresh state) and the
     call raises SubmissionTimeout.
     """
 
-    def __init__(self, path, func, kind, attrs=(), timeout=None):
+    def __init__(self, path, func, kind, attrs=(), timeout=None, allow_dir=None):
         self.path, self.func, self.kind, self.attrs_req, self.timeout = os.path.abspath(path), func, kind, attrs, timeout
+        self.allow_dir = os.path.abspath(allow_dir) if allow_dir else None
         self.calls = 0
         self._start()
 
@@ -63,6 +65,8 @@ class Sandbox:
         import threading
         env = {k: os.environ[k] for k in _ENV_KEEP if k in os.environ}
         env["PYTHONIOENCODING"] = "utf-8"
+        if self.allow_dir:
+            env["C21_ALLOW_DIR"] = self.allow_dir      # C21: install the file/network audit hook in the child
         self.p = subprocess.Popen([sys.executable, "-I", os.path.join(HERE, "_sandbox.py"), "--child",
                                    self.path, self.func, self.kind, ",".join(self.attrs_req)],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=ROOT, env=env,
@@ -160,6 +164,19 @@ def _coerce(kind, v):
                 raise ValueError("score returned NaN")
             out.append({"plain_idx": pi, "score": sc})
         return out
+    if kind == "sections":
+        if not isinstance(v, (list, tuple)):
+            raise ValueError("return a list with one entry (list of rune indices, or None) per section")
+        out = []
+        for e in v:
+            if e is None:
+                out.append(None)
+                continue
+            e = [int(x) for x in e]
+            if any(not 0 <= x < 29 for x in e):
+                raise ValueError("rune indices must be 0-28")
+            out.append(e)
+        return out
     if kind == "decode3":
         if not isinstance(v, dict) or "score" not in v or "translit" not in v:
             raise ValueError('return {"score": float, "translit": str[, "plain_idx": [...]]}')
@@ -184,6 +201,36 @@ def _coerce(kind, v):
     return out
 
 
+def _install_audit_guard(allow_dir):
+    """C21 only. Deny the submission any file read inside the repo except its own directory, and any network,
+    subprocess or exec event (ctypes is import-banned by the checker scan; numpy itself needs it on Windows). Python's audit hook sees io.open_code too, so importing a repo module
+    (lp, skipdecode, _common, ...) from the submission is refused as well. This is a guard, not a jail: code
+    running as your user can still be hostile, which is why a crossing is also code-reviewed."""
+    allow = os.path.normcase(os.path.realpath(allow_dir))
+    root = os.path.normcase(os.path.realpath(ROOT))
+    ok_prefix = tuple(os.path.normcase(os.path.realpath(p)) for p in {sys.prefix, sys.base_prefix, sys.exec_prefix})
+    deny_events = ("socket.", "subprocess.", "os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork",
+                   "os.remove", "os.rename", "os.rmdir", "os.mkdir", "shutil.", "webbrowser.")
+
+    def hook(event, args):
+        if event == "open":
+            p = args[0]
+            if isinstance(p, int) or p is None:
+                return
+            try:
+                q = os.path.normcase(os.path.realpath(os.fsdecode(p)))
+            except Exception:
+                return
+            if q.startswith(ok_prefix):
+                return
+            if (q == root or q.startswith(root + os.sep)) and not (q == allow or q.startswith(allow + os.sep)):
+                raise PermissionError(f"C21 sandbox: {q} is outside the submission directory")
+            return
+        if event.startswith(deny_events):
+            raise PermissionError(f"C21 sandbox: {event} is not allowed")
+    sys.addaudithook(hook)
+
+
 def _child(path, func, kind, attrs):
     real_out = os.fdopen(os.dup(1), "w", encoding="utf-8", newline="\n")
     os.dup2(2, 1)                              # anything the submission prints goes to stderr, not the pipe
@@ -197,6 +244,8 @@ def _child(path, func, kind, attrs):
         real_out.flush()
 
     try:
+        if os.environ.get("C21_ALLOW_DIR"):
+            _install_audit_guard(os.environ["C21_ALLOW_DIR"])
         sys.path.insert(0, os.path.dirname(path))
         spec = importlib.util.spec_from_file_location("submission", path)
         mod = importlib.util.module_from_spec(spec)
