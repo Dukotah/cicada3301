@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **355** — bounded 71, established 207, open 22, superseded 48, unverified 7
+claims: **356** — bounded 71, established 208, open 22, superseded 48, unverified 7
 
-experiments: **261**
+experiments: **262**
 
 ## Frontier
 
@@ -828,6 +828,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-120** [established]: The cheap search is not a replacement for the screen-guided ascent: on 03.jpg, a solved page whose key is DIVINITY, hard-EM reaches -5275.28 at thirty-two restarts where the true key scores -4344.98, while the ascent recovers that key exactly (hit 1.00) in 70 s at eight restarts. On 14.jpg the cheap search finds the true key at two restarts and matches its score to the unit, -3366.02 at -10.6520 per window.
   * Both are honest about the same objective and they fail in different places, which is the point: the ascent's screen explores key positions jointly enough to enter a narrow basin that random restarts plus exact key updates walk past, and the asymmetry grows as the key shortens, because one key rune then controls a larger share of the text. A search for the body should therefore run both - many cheap restarts for the long lengths, the ascent for the short ones - and no negative in this map is to be read as complete on the strength of one of them alone.
   * evidence: `analysis/lane_503b_true_key.py`*, `analysis/lane_503c_old_on_solved.py`*, `analysis/lane_503_em_climb.json`*
+* **K-INST-121** [established]: Run in series, the two searches recover what neither does alone and at the cheaper one's price: two hundred fifty-six hard-EM restarts, then one pass of the screen-guided ascent on the winner, then exact key updates, takes 03.jpg's true key exactly (hit 1.00, -4344.98) in 42 s, 14.jpg's in 77 s, and the twelve and fourteen-rune plants whole in 54 s and 70 s, where the ascent's own stage costs only 5 to 11 s because it starts close. Fifteen still needs the thousand-restart budget.
+  * This is now the instrument to use for any further length: the ascent alone cannot reach past thirteen at an affordable budget (K-INST-99), the cheap search alone walks past short keys (K-INST-120), and the pair costs a minute a block. The honest limit is unchanged and worth restating - a null from this pair is still a null from a local search, so it says 'not found by this instrument', never 'not there'.
+  * evidence: `analysis/lane_503d_hybrid.json`*, `analysis/lane_503d_hybrid.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2474,6 +2477,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Hard-EM on the same F-aware objective: run the exact three-way Viterbi once, then set each key rune to its exact best value over all 29 by summing only the quadgram terms that touch the positions using it (a twelfth of the block times four, at length twelve), then re-align, five rounds a restart. Power measured on the ladder's own plants at twelve, fourteen and fifteen, and honesty measured on the two solved pages, where the key is known.
   * result: It reaches further per second, and it is not a replacement. The plant comes back whole at twelve (hit 1.00, 44 s at 256 restarts) and at fourteen (hit 1.00, 57 s), and at fifteen only at 1024 restarts (hit 1.00, 273 s), where the ascent's own budgets gave 0.33, 0.14 and 0.40. But on 03.jpg - a solved page whose key is DIVINITY - the cheap search at 32 restarts reaches -5275.28 against the -4344.98 the true key scores, while the screen-guided ascent finds that key exactly in 70 s at eight restarts; on 14.jpg the cheap search finds the true key at two restarts and matches its score to the unit …
   * artifacts: `analysis/lane_503_em_climb.json`
+* **EXP-501-HYBRID** [pass] K-INST-120 found the two searches failing in different places - the cheap one walks past 03.jpg's key, the screen-guided ascent walks past the long plants. Since each is cheap where the other is blind, does running them in series (cheap restarts, then the ascent on the winner, then exact key updates again) recover both, and at what price?
+  * method: Two hundred fifty-six hard-EM restarts, the screen-guided ascent run once from the winning key over two sweeps, then up to four rounds of exact key updates; timed in its three stages. Run on the two solved pages and on the ladder's own plants at twelve, fourteen and fifteen.
+  * result: It recovers what neither does alone, at the cheap search's own price. 03.jpg's key comes back exactly (hit 1.00, -4344.98) in 42 s where the cheap search alone reached only -5275.28 at thirty-two restarts; 14.jpg's comes back at 77 s; the plants at twelve and fourteen come back whole in 54 s and 70 s. Fifteen does not at this budget (hit 0.13) - that length still needs the thousand restart budget of K-INST-119. The ascent stage costs 5 to 11 s, not the minutes it costs from a random start, because it is launched from a key that is already close.
+  * artifacts: `analysis/lane_503d_hybrid.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

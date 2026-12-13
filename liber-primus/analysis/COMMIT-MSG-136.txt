@@ -1,0 +1,19 @@
+Use the two searches in series, and put the pair's price on the record
+
+K-INST-120 left a split that costs a negative its meaning: the cheap search walks past short keys, the screen-guided
+ascent walks past long ones.  Lane 503d runs them in series - two hundred fifty-six hard-EM restarts, then the ascent on
+the winner over two sweeps, then exact key updates - and the pair recovers what neither does alone (EXP-501, K-INST-121):
+
+    case                        cheap alone        pair                   price
+    03.jpg (key DIVINITY)       -5275.28           -4344.98  hit 1.00     42 s
+    14.jpg (key FIRFUMF...)     -3366.02 hit 1.00  -3366.02  hit 1.00     77 s
+    plant L=12                  hit 1.00           hit 1.00              54 s
+    plant L=14                  hit 1.00           hit 1.00              70 s
+    plant L=15                  hit 0.13           hit 0.13              79 s
+
+The ascent stage costs 5 to 11 s inside the pair, against the 70 s it costs from a random start, because it begins from a
+key that is already close.  Fifteen keeps its thousand-restart budget (K-INST-119) and nothing here changes that.
+
+Running: the corpus at twelve and fourteen, two hundred fifty-six restarts a block, checkpointed.
+
+New: analysis/lane_503d_hybrid.py, analysis/rec_458.py
