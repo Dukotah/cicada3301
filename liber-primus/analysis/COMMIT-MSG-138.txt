@@ -1,0 +1,25 @@
+Settle the one class of cipher that needs no key search, and settle it properly this time
+
+K-EX-02 excluded chain addition and autokey with the rest of the classical family, and K-EX-19 then admitted what that
+exclusion was worth: under the skip mechanism a statistic on pointwise alignment is blind, so the exclusion spoke about a
+statistic, not about the book.  K-OPEN-18 has sat open since, asking for the re-scan with a decoder.
+
+These families are the case where the question can be answered outright, because they have no key to search - and the
+search is what bound every other lane in this map:
+
+    c_i = p_i + c_{i-k}     p_i = c_i - c_{i-k}          exact, one subtraction a position
+    c_i = p_i + p_{i-k}     p_i = c_i - p_{i-k}          exact once the first k runes are fixed: 29^k seeds
+
+So lane 504 read all 56 unsolved blocks at ciphertext lags one to eight, plaintext lags one and two, both signs, and both
+readings of the bare F - written as F and skipped by the chain, or threaded through it (EXP-502, K-INST-123):
+
+    hypotheses per block        40          blocks 56         tests 2240
+    largest excess over its own shuffle      +0.1848   (page 72, plaintext lag two)
+    a genuine cleartext, same scorer         +0.4267
+    a planted periodic key                   about +1.5
+
+The decoders were checked against cleartexts built for each family: the ciphertext lags return the cleartext rune for
+rune, the plaintext lags recover its score to the fourth decimal.  Two thousand two hundred forty tests, no power loss,
+and the best of them still below half of what a real decode shows.
+
+New: analysis/lane_504_selfkey.py, analysis/lane_504_selftest.py, analysis/rec_460.py

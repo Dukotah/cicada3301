@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **357** — bounded 71, established 209, open 22, superseded 48, unverified 7
+claims: **358** — bounded 71, established 210, open 22, superseded 48, unverified 7
 
-experiments: **262**
+experiments: **263**
 
 ## Frontier
 
@@ -834,6 +834,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-122** [established]: A sweep queue that reads a live checkpoint must retry: the deletion sweep writes analysis/gl_vdelete.json in place after every chunk while the queue polls it every thirty seconds, and one read that landed mid-write raised json.JSONDecodeError and killed the whole queue at 571 940 864 seeds - 13.3 per cent of the epoch - leaving the GPU idle. The loader now retries six times at a quarter second before giving up, and a queue that cannot read an existing checkpoint refuses to restart the epoch from zero instead of silently beginning again at seed 0.
   * Worth a claim because nothing in the map's health rules covered it: K-INST-14 says watch the checkpoint's mtime and K-INST-19 says a wedged lane returns zeros, but this was neither - the lane was healthy and the observer was the failure. The generalisation is the one the map keeps relearning: the monitor shares a file with the thing it monitors, so the monitor has to be written for a partially written file. The epoch resumed from its checkpoint after the plant gate recovered, at 13.34 per cent.
   * evidence: `analysis/sweep_queue.py`*, `analysis/fix_sweep_queue_partial_read.py`*
+* **K-INST-123** [established]: No unsolved block is a chain addition c_i = p_i + c_{i-k} for lags one to eight, or a plaintext autokey c_i = p_i + p_{i-k} for lags one and two, in either sign and under both readings of the bare F: over 56 blocks and 40 hypotheses each (2240 tests) the largest excess over the block's own shuffle is +0.1848, where a genuine cleartext of the same length exceeds its shuffle by +0.4267 under the same scorer.
+  * This is the one class of test in the map with no power loss at all: these families have no key to search, so a decoder reads them outright and nothing rests on restarts, screens or variational bounds. It closes the part of K-OPEN-18 that can be closed this way, and it is why the exclusion of K-EX-02 now stands on evidence rather than on a statistic K-EX-19 showed to be blind. The families still open in that direction are the ones with a priming key too long to enumerate - which is the periodic key again, by another name.
+  * evidence: `analysis/lane_504_selfkey.json`*, `analysis/lane_504_selfkey.py`*, `analysis/lane_504_selftest.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2484,6 +2487,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Two hundred fifty-six hard-EM restarts, the screen-guided ascent run once from the winning key over two sweeps, then up to four rounds of exact key updates; timed in its three stages. Run on the two solved pages and on the ladder's own plants at twelve, fourteen and fifteen.
   * result: It recovers what neither does alone, at the cheap search's own price. 03.jpg's key comes back exactly (hit 1.00, -4344.98) in 42 s where the cheap search alone reached only -5275.28 at thirty-two restarts; 14.jpg's comes back at 77 s; the plants at twelve and fourteen come back whole in 54 s and 70 s. Fifteen does not at this budget (hit 0.13) - that length still needs the thousand restart budget of K-INST-119. The ascent stage costs 5 to 11 s, not the minutes it costs from a random start, because it is launched from a key that is already close.
   * artifacts: `analysis/lane_503d_hybrid.json`
+* **EXP-502-SELFKEY** [negative] K-EX-02 excluded substitution, Vigenere of all periods, autokey and chain addition, and K-EX-19 then withdrew the force of such exclusions under the skip mechanism: a statistic on pointwise alignment is blind there, so K-OPEN-18 asks for a re-scan with a decoder. Can the families that need no key search be settled outright?
+  * method: Chain addition c_i = p_i + c_{i-k} decodes exactly, one subtraction a position, for lags one to eight; plaintext autokey c_i = p_i + p_{i-k} decodes exactly once its first k runes are fixed, so all 29 and all 841 seeds were tried for lags one and two. Both signs, and both readings of the bare F - written as F and skipped by the chain, or threaded through it. Each decode scored by the map's own quadgram mixture per window, against three shuffles of the same block read the same way: 40 hypotheses on each of 56 blocks.
+  * result: Nothing, with a margin that leaves no room. The largest excess of any hypothesis over its block's own shuffle is +0.1848 (page 72, plaintext lag two, negative sign), and 2240 tests were made - while a genuine cleartext of the same length beats its own shuffle by +0.4267 under the same scorer, and a planted periodic key by about +1.5. Decoders were checked against cleartexts built for each family: the ciphertext lags return the cleartext rune for rune, and the plaintext lags recover its score to the fourth decimal.
+  * artifacts: `analysis/lane_504_selfkey.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
