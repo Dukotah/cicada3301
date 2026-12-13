@@ -1,0 +1,184 @@
+{
+  "rows": {
+    "03.jpg|forward": {
+      "case": "03.jpg",
+      "key_len": 8,
+      "len": 394,
+      "margin": 761.6,
+      "noise_max": -5129.8,
+      "per_window": 1.948,
+      "steps": "forward",
+      "true": -4368.2
+    },
+    "03.jpg|union": {
+      "case": "03.jpg",
+      "key_len": 8,
+      "len": 394,
+      "margin": 774.0,
+      "noise_max": -5080.9,
+      "per_window": 1.98,
+      "steps": "union",
+      "true": -4306.9
+    },
+    "03.jpg|zero": {
+      "case": "03.jpg",
+      "key_len": 8,
+      "len": 394,
+      "margin": 849.6,
+      "noise_max": -5157.3,
+      "per_window": 2.173,
+      "steps": "zero",
+      "true": -4307.7
+    },
+    "14.jpg|forward": {
+      "case": "14.jpg",
+      "key_len": 13,
+      "len": 319,
+      "margin": 764.9,
+      "noise_max": -4142.6,
+      "per_window": 2.421,
+      "steps": "forward",
+      "true": -3377.7
+    },
+    "14.jpg|union": {
+      "case": "14.jpg",
+      "key_len": 13,
+      "len": 319,
+      "margin": 728.0,
+      "noise_max": -4063.6,
+      "per_window": 2.304,
+      "steps": "union",
+      "true": -3335.5
+    },
+    "14.jpg|zero": {
+      "case": "14.jpg",
+      "key_len": 13,
+      "len": 319,
+      "margin": 840.7,
+      "noise_max": -4177.6,
+      "per_window": 2.66,
+      "steps": "zero",
+      "true": -3337.0
+    },
+    "both|forward": {
+      "case": "both",
+      "key_len": 6,
+      "len": 237,
+      "margin": 418.6,
+      "noise_max": -3108.8,
+      "per_window": 1.789,
+      "steps": "forward",
+      "true": -2690.2
+    },
+    "both|union": {
+      "case": "both",
+      "key_len": 6,
+      "len": 237,
+      "margin": 346.6,
+      "noise_max": -3024.0,
+      "per_window": 1.481,
+      "steps": "union",
+      "true": -2677.4
+    },
+    "both|zero": {
+      "case": "both",
+      "key_len": 6,
+      "len": 237,
+      "margin": 398.9,
+      "noise_max": -3082.6,
+      "per_window": 1.705,
+      "steps": "zero",
+      "true": -2683.7
+    },
+    "clean|forward": {
+      "case": "clean",
+      "key_len": 6,
+      "len": 240,
+      "margin": 462.2,
+      "noise_max": -3129.4,
+      "per_window": 1.95,
+      "steps": "forward",
+      "true": -2667.2
+    },
+    "clean|union": {
+      "case": "clean",
+      "key_len": 6,
+      "len": 240,
+      "margin": 412.5,
+      "noise_max": -3069.6,
+      "per_window": 1.74,
+      "steps": "union",
+      "true": -2657.2
+    },
+    "clean|zero": {
+      "case": "clean",
+      "key_len": 6,
+      "len": 240,
+      "margin": 486.7,
+      "noise_max": -3147.7,
+      "per_window": 2.053,
+      "steps": "zero",
+      "true": -2661.1
+    },
+    "drops 3.4%|forward": {
+      "case": "drops 3.4%",
+      "key_len": 6,
+      "len": 233,
+      "margin": 407.9,
+      "noise_max": -3047.0,
+      "per_window": 1.773,
+      "steps": "forward",
+      "true": -2639.1
+    },
+    "drops 3.4%|union": {
+      "case": "drops 3.4%",
+      "key_len": 6,
+      "len": 233,
+      "margin": 334.6,
+      "noise_max": -2962.2,
+      "per_window": 1.455,
+      "steps": "union",
+      "true": -2627.6
+    },
+    "drops 3.4%|zero": {
+      "case": "drops 3.4%",
+      "key_len": 6,
+      "len": 233,
+      "margin": 416.2,
+      "noise_max": -3053.6,
+      "per_window": 1.81,
+      "steps": "zero",
+      "true": -2637.4
+    },
+    "interrupters 1.8%|forward": {
+      "case": "interrupters 1.8%",
+      "key_len": 6,
+      "len": 240,
+      "margin": 442.2,
+      "noise_max": -3145.6,
+      "per_window": 1.866,
+      "steps": "forward",
+      "true": -2703.4
+    },
+    "interrupters 1.8%|union": {
+      "case": "interrupters 1.8%",
+      "key_len": 6,
+      "len": 240,
+      "margin": 375.4,
+      "noise_max": -3062.7,
+      "per_window": 1.584,
+      "steps": "union",
+      "true": -2687.2
+    },
+    "interrupters 1.8%|zero": {
+      "case": "interrupters 1.8%",
+      "key_len": 6,
+      "len": 240,
+      "margin": 461.2,
+      "noise_max": -3153.7,
+      "per_window": 1.946,
+      "steps": "zero",
+      "true": -2692.5
+    }
+  }
+}

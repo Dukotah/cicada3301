@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 182 |
+| ПРОВЕРЕНО | 184 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 239 |
-| **всего записей** | **568** |
+| экспериментов всего | 241 |
+| **всего записей** | **572** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -201,6 +201,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-94` | The body's own model likelihood - additive key plus phase steps, quadgram order, exact Viterbi - is a better search objective than the screens the map has used: a coordinate ascent on it with eight r… | Two things follow. First, the corpus should be searched with this objective, not with a screen, which is what lane 480 does. Second, the cost is affordable only because the screen shortlists: a likelihood call is fifty milliseconds and a screen call is microseconds, so five shortlisted candidates a position is what ma… | `lane_479_dp_objective.json` |
 | `K-INST-95` | The phase-walk decoder reads the book's two solved pages, not only this map's fixtures: given 03.jpg's true key it returns 0.907 of the rig's plaintext at a deletion prior of half a per cent and 0.95… | EXP-365 gave the older decoder the same control, so the pipeline's new last stage has the same real-page support its predecessor was made to earn. What the control does not license is reading the emitted step count as a deletion count: the decoder emits 18 to 28 forward steps on 03.jpg where the rig's interrupter sear… | `lane_481_real_control.json` |
 | `K-INST-96` | The two phase channels are separable and the solved pages carry both: a step set that allows a no-advance step reads 03.jpg to 0.968 and 14.jpg to 0.985, against 0.956 and 0.976 for a forward-only wa… | This is the caveat the forward-only results needed. With a cyclic key a shift of minus one equals a shift of L minus one, so a forward-only walk can imitate a no-advance step by accumulating compensating steps - which is what the 18 to 28 steps emitted on 03.jpg in K-INST-95 are, since the zero-step model finds thirte… | `lane_482_zero_step.json` |
+| `K-INST-97` | Of the three step sets, the union of both phase channels has the smallest margin between a true key and twenty noise keys on every case tested - 1.740 against 2.053 (clean), 1.455 against 1.810 (thre… | This is the rule K-INST-96 asked for, priced rather than argued. The zero-inclusive walk wins on the real pages and on the interrupter fixture; the forward walk wins only where the fault really is dropped runes (1.773 against 1.810 is within noise, and it is the union that is cleanly worse everywhere). Practically: re… | `lane_483_objective_margin.json` |
+| `K-INST-98` | Read with the zero-inclusive walk, no unsolved block carries a six-rune key: per-window likelihoods run -13.187 to -12.511 (median -13.038) and each of the eight highest blocks sits at or below the b… | Two calibration numbers come out of this that any future candidate should be held to. The first is the gap: a real key sits about a full likelihood unit per window above the best block. The second is the step profile, which is a cheaper tell - a page that really carries the mechanism needs a few per cent of each step… | `lane_484_zero_corpus.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -618,6 +620,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-476-DP-RESTARTS` | Lane 479's ten-per-cent failure could be too few restarts or too few sweeps. Which, and what setting should a corpus run use? | pass | `` |
 | `EXP-477-REAL-CONTROL` | Every claim about the drift decoder rests on fixtures this map built. The book has two solved pages with known keywords - 03.jpg under DIVINITY and 1… | pass | `` |
 | `EXP-478-CHANNEL-SPLIT` | A forward step (a dropped rune) and a zero step (an interrupter) are different channels, and a cyclic key makes a shift of -1 equal to a shift of L-1… | pass | `` |
+| `EXP-479-OBJECTIVE-MARGIN` | K-INST-96 shows the union of the two phase channels scores best and reads worst, so an objective cannot be chosen by maximising it. Which of the thre… | pass | `` |
+| `EXP-480-ZERO-CORPUS` | With the objective settled, does any block carry a six-rune key under the zero-inclusive walk - the channel the solved pages carry - once the eight-w… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

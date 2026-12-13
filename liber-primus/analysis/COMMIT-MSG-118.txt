@@ -1,0 +1,28 @@
+Price the objectives, then read the corpus with the one that wins
+
+Lane 483 priced the three step sets by the margin a true key holds over twenty noise keys, per window
+(EXP-479, K-INST-97):
+
+    case                    forward   zero    union
+    clean                    1.950   2.053   1.740
+    drops 3.4 %              1.773   1.810   1.455
+    interrupters 1.8 %       1.866   1.946   1.584
+    both                     1.789   1.705   1.481
+    03.jpg (real)            1.948   2.173   1.980
+    14.jpg (real)            2.421   2.660   2.304
+
+The union is worst everywhere - its freedom lifts the noise ceiling faster than the plant - and the zero-inclusive
+walk wins on the real pages and on the interrupter channel, which is the channel the map says the body uses.  So
+the corpus is read with steps {0,1,2}, not with the forward-only walk lane 480 had been running; that run is
+stopped at eleven blocks and its partial record kept.
+
+Lane 484 refined the screen's key three sweeps on that likelihood, on all fifty-six blocks, and then re-ran the
+eight highest against three shuffles each (EXP-480, K-INST-98).  Nothing: per-window likelihoods run -13.187 to
+-12.511 (median -13.038), every high block sits at or below its own shuffles' best (+0.006 to -0.294), and a
+planted key at three and a half per cent scores -11.47 by the same measure - a full unit clear.
+
+Two calibration numbers for future candidates: a real key sits about one likelihood unit per window above the best
+block, and a fitted walk that needs ten to twenty per cent of zeros and double steps is fitting noise, since the
+two solved pages need 0.6 to 3.3 per cent of zeros and 1.3 to 1.5 per cent of double steps.
+
+New: analysis/lane_483_objective_margin.py, analysis/lane_484_zero_corpus.py, analysis/rec_439.py
