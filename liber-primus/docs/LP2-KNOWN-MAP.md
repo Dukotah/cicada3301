@@ -1,8 +1,10 @@
 # LP2 — map of what is known
 
 _Living document, separate from the plan. Plan and queue: `analysis/LP2-PLAN-BY-IMPACT-2026-12.md`.
-Last revision: 2026-12-11, covering lanes up to **199** and upstream `Dukotah/cicada3301` up to
-**round 48**._
+Last revision: 2026-12-13, covering lanes up to **520** and upstream `Dukotah/cicada3301` up to
+**round 48**. Sections 1–11 are the 11-December narrative and stop at lane 199; **section 12 is the
+delta since**, and it is where the mechanism results live. Record counts move with every commit —
+read them from `analysis/map-ledger.jsonl` (671 records at this revision), never from this header._
 
 ## How to use and extend this map
 
@@ -439,3 +441,48 @@ block's flat monograms and flat bigrams leave nothing else to search: K-COR-69 c
 bytes, K-COR-70 closed the book's own text as a running pad. If all three come back empty the honest summary
 is narrower than "we are stuck": it is that the searchable space around this block is now walked, and what is
 left is outside it — an external pad, the images, or a construction nobody has proposed yet.
+
+---
+
+## 12. Delta since 11 December: the mechanism, and what it reopens
+
+Appended, in the style of the rest of the map: the rows below are the load-bearing facts from lanes
+200–520. Sections 1–11 above state the position as of lane 199 and are **not** rewritten.
+
+| id | fact | value | evidence | status |
+|---|---|---|---|---|
+| K-INST-129 | the drop machinery is model slack | read with their printed keys, 03.jpg needs **1** dropped key rune in 394 and 14.jpg **0** in 319, where five shuffles need 34–62 | `lane_509_doublets.py` | settled |
+| K-INST-130 | the missing doublets are the unsolved blocks' alone | solved 11/355 = 3.10 % (z −0.36), cleartext 2.46 %, unsolved 88/12 985 = **0.678 % (z −17.3)** | same | settled |
+| K-INST-132 | the corpus **repairs** a repeat, it does not delete a rune | retention 0.197 against the independent 0.193; the rival filtered-key reading predicts 3.36 %, 26× too many | `lane_508_skip_rule.py` | settled |
+| K-INST-136 | a repair cannot be inverted deterministically from ciphertext and key | no gate of that form can work; the class is closed | `lane_510_gated.py` | settled |
+| K-INST-138 | the repair mechanism is inverted **exactly** | Viterbi over phase, repair allowed only where `c_i == prev_c − k[j] + k[j+1]`, prior 0.028: recovery **1.0000** on six plants | `lane_514_repair_hmm.py` | settled |
+| K-INST-139 / 143 | the repair-aware search reaches six, eight and twelve | hit 1.00 at 95 s / 178 s / 447 s; text recovery at twelve 0.842 is an unrotated-decode floor | `lane_515_repair_search.py` | settled |
+| K-INST-140 | the coincidence screen is dead under the repair model | with the true key supplied it scores 0/6 and 0/10 — the repair removes exactly the events it counts | `lane_516_coincidence.py` | settled |
+| K-INST-141 | the negative medians were **not** an artefact of the null | a segment-preserving null gives +0.2669 against the shuffle's +0.2675; under the repair decoder the top blocks sit **above** their nulls | `lane_517_matched_null.py` | settled |
+| K-INST-142 | repeat suppression is real but overdispersed | pooled 0.1965 over 56 blocks, χ² 301.1 on 55 dof, Spearman +0.150, range 0.107–0.691, sharp boundary at the unsolved run | `lane_518_retention.py` | settled |
+| K-INST-128 | no twelve- or fourteen-rune repeating key under the complete mechanism | 12 median −13.2615, 14 median −13.1958; all five top blocks lose to their own shuffles | `lane_503_corpus.py` | settled |
+| K-INST-119 / 125 | the cheap search's reach | 12/14 at 256 restarts, 15 at 1024, 17 at 1024 (hit 1.00, 432 s); 18 not at 64 | `lane_503_em_climb.py` | settled |
+| K-INST-123 | no self-key family | chain addition lags 1–8 and plaintext autokey lags 1–2, both signs: 2 240 tests, max excess +0.1848 where genuine cleartext gives +0.4267 | `lane_504_selfkey.py` | settled |
+| K-INST-124 | no candidate is a number list | 54 of 56 twelve-rune candidates, 22–29 distinct runes, top-ten share 0.532–0.682 | `lane_505_register.py` | settled |
+| K-INST-127 | no near miss among the stored candidates | 142 candidates, longest shared run with the book's cleartext = **0** | `lane_506/507` | settled |
+| K-INST-134 | the GPU deletion sweep was testing a rejected construction | `lane_gpu_twooffset.py` is V-DELETE; stopped at 15.5 % of 2³², best −3.4623 against bar −3.4164 | `lane_gpu_twooffset.py` | settled |
+| K-INST-135 | the payload is not the AN END page's keystream | one 4-rune match under `b%29` at offset 153 dies under the other three mappings | `lane_512b_payload_stability.py` | settled |
+| K-INST-147 | the **stream** decoder is exact | 1.0000 on four fixtures after two local fixes: the quadgram table is oldest-rune-first (measured 2.08 nats of separation against 0.35 reversed), and a repaired position takes the stream rune **advanced by its own repair** | `lane_519b_stream.py` | settled |
+| K-INST-148 | the periodic decoder does not share that off-by-one | 1.0000, zero wrong positions at key lengths 6 and 8 on lane 513's encoder | `lane_519e_check.py` | settled |
+| K-INST-149 | the reopened branch's six families are the real generators | glibc and drand48 against libc, MT19937 against 1791095845, Java against `seed_sweep/ref.py`, py27 against CPython's C module, ANSI against arithmetic; the py27 seeding was wrong until this check | `lane_520b_familycheck.py` | settled |
+| K-INST-150 | the reopened branch has an instrument with measured power | a genuine encipherment reads **−11.37** per window at recovery 1.0000; 200 wrong seeds read −13.88 median, −13.75 max; 0.07 s/seed/page | `lane_520_families.py` | settled |
+| K-OPEN-18 | K-EX-18's exclusion of plaintext-independent keystreams is **withdrawn** | the doublet deficit is a repair signature, so a raw PRNG stream plus the repair rule produces it too; the generator branch is open again | `map-ledger.jsonl` | open |
+
+Two consequences that a reader of sections 1–11 would otherwise miss:
+
+* **The body is a different instrument from the prologue.** Five independent differences (doublet
+  suppression 5×, no bare F at −14σ, no short period, a different role for the interrupters, and
+  solved pages that repair nothing) mean solved pages calibrate transcription and instrument parity,
+  **not** the body's mechanism. A negative measured on 03/04 does not transfer to the body without
+  saying so.
+* **The search space is now named.** Entry is through the key space, and the key space is
+  filtered/repairing streams, not uniform OTP: the corpus is statistically distinguishable from
+  uniform (Δc leaking on repair positions) and the plaintext survives enciphering. What is left is
+  the generator families under the repair rule (lane 520, running), the phase-continuity question
+  across page boundaries, and the external doors (source PDF/TeX, the code pages, the images) that no
+  rune-stream instrument can see.
