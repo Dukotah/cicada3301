@@ -1,0 +1,28 @@
+{
+  "id": "R49-C22-T7-LOCATION",
+  "round": "49/C22",
+  "lane": "challenges/c22_t7_location.py",
+  "date": "2026-12-13",
+  "status": "measured",
+  "kind": "challenge-inhouse",
+  "threshold_fixed_in_advance": true,
+  "hypothesis": "T7's four bounding doublet sites (cuts 2740, 3140, 3852, 4389; gaps 400/712/537) sit on the book's physical boundaries (page breaks, line breaks, sentence separators, 13-dot lattices, '$' section delimiters, margin numerals, red-ink transitions, red drop caps) more often than the same four-edge pattern at an arbitrary position, as a session-boundary mechanism for T7 would predict if sessions are physical.",
+  "threshold": "Pre-registered in the docstring of challenges/c22_t7_location.py and committed (eb20dba) before the first real-data evaluation: statistic = mean circular distance from the four T7 edge cuts to the nearest boundary of each of 8 types; null = the identical pattern at all 12,956 circular shifts (exact enumeration, no seed); Holm correction across the family; ALIGNED iff Holm p < 0.01. Types registered later join the family and raise K.",
+  "positive_control": "passed",
+  "control_detail": "--self-test (synthetic, fixed seeds): a T7 pattern planted exactly on synthetic page-break cuts is detected at Holm p < 0.01 in 50/50 plants; with random placement the per-type false-alarm rate at raw p < 0.05 is 0.0454 (inside the 99% binomial band 0.0385-0.0615) and the family-wise rate at Holm p < 0.01 is 2/300; for a dense type (22-cut spacing) even an exactly snapped plant does not reach raw p < 0.01 (0/40), so dense and sparse types are labelled UNDERPOWERED in the output.",
+  "null": "Circular shifts of the fixed four-edge pattern over the 12,956-cut stream (internal spacings preserved). Conditions on the boundary structure; ignores any correlation between a boundary type and rune content.",
+  "result": "NO ALIGNMENT. 0 of 8 types reach Holm p < 0.01; smallest raw p 0.168 (SENTENCE), all Holm p = 1.000. PAGE: nearest page break to the four edges is 80/54/90/87 runes away (null mean S 61.97, real 77.75, raw p 0.782). RED ink transitions raw p 0.829, LATTICE 0.906, SECTION 0.758, NUMERAL 0.331, DROPCAP 0.826, LINE 0.468. T7's edges fall mid-page on book pages 11, 12, 16, 18.",
+  "coverage": "Eight physical boundary types annotated from one transcription lineage (krisyotam markers) plus the R44 red census. Types with power at a 4-edge pattern after Holm over K=8: PAGE (alignment would have needed mean distance <= 8.9 runes vs null mean 62.0) and RED (<= 73.9 vs 415.7). LINE and SENTENCE are dense (null mean distance 5.5 / 33.6 runes) and cannot reach alpha even when exactly snapped; LATTICE (17), SECTION (8), NUMERAL (6) and DROPCAP (13) are too sparse to reach alpha after Holm. Edges are doublet-site positions only.",
+  "not_covered": "Where inside the preceding/following doublet interval a rate change actually occurs (C5b: positions carry limited information); image-level geometric positions; line breaks and ornaments not yet re-read from the page images by two independent readers; p15 grid cells; margin furniture; any boundary type nobody has proposed yet. This does not refute a session mechanism for T7; it excludes coincidence with the eight registered boundary types at the stated resolution.",
+  "evidence": [
+    "challenges/c22_t7_location.py",
+    "challenges/c22/RESULTS.md",
+    "challenges/c22/results.json",
+    "challenges/c22/stream_map.json",
+    "challenges/c22/build_stream_map.py",
+    "challenges/c22/null_quantiles.json"
+  ],
+  "reproduce": "python challenges/c22/build_stream_map.py && python challenges/c22_t7_location.py --self-test && python challenges/c22_t7_location.py --real",
+  "reopens_if": "A new pre-registered boundary type (annotated from the page images with two-reader agreement, registered via --register before testing) aligns at Holm p < 0.01 over the grown family; or an independent re-read changes the line/sentence/lattice/red annotations; or a session-model null shows the circular-shift null is mis-calibrated for a boundary type that correlates with rune content.",
+  "notes": "Companion to C5b (R48-C5B-SESSION-DETECTOR) and the T7 census (R44-W2-B3, D-01 residual). In-house; CHALLENGES.md text for the outside annotation challenge is in challenges/drafts/C22-section.md. Row not appended to LEDGER.json (maintainer merge: counts 439 -> 440, by_status.measured +1); validate_ledger.py reports 0 errors with the row appended to a scratch copy."
+}
