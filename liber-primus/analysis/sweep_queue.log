@@ -61,3 +61,33 @@ json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 [queue] plant gate for glibc
 [queue] scanned 4096 in 0.5 s; best -2.7965 at 200001 -> RECOVERED
 [queue] running: /usr/bin/python3 -u analysis/lane_gpu_twooffset.py sweep glibc 0 4294967296 --ckpt analysis/gl_vdelete.json --chunk 131072 --n 1200
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/sweep_queue.py", line 201, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/sweep_queue.py", line 189, in main
+    rc = run_family(family, lo, hi, ckpt, log)
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/sweep_queue.py", line 129, in run_family
+    cur = load(ckpt) or {}
+          ~~~~^^^^^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/sweep_queue.py", line 43, in load
+    return json.load(open(p, encoding="utf-8"))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 122930 (char 122929)
+[queue] --- glibc: glibc  13.32%  best -3.4623  bar -3.4172  running  below bar
+[queue] plant gate for glibc
+[queue] scanned 4096 in 0.5 s; best -2.7965 at 200001 -> RECOVERED
+[queue] running: /usr/bin/python3 -u analysis/lane_gpu_twooffset.py sweep glibc 0 4294967296 --ckpt analysis/gl_vdelete.json --chunk 131072 --n 1200

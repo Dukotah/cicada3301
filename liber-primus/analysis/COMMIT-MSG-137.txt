@@ -1,0 +1,16 @@
+Fix the observer that killed the sweep, and say why the map had no rule for it
+
+The deletion sweep died at 571 940 864 seeds - 13.3 per cent of the epoch - with the GPU idle, and nothing was wrong with
+the sweep.  Its own queue polls the checkpoint every thirty seconds while the sweep rewrites that same file after every
+chunk; one read landed mid-write, json.load raised on the truncated JSON, and the queue exited (K-INST-122).
+
+The loader now retries six times at a quarter second before giving up, and a queue that cannot read an existing
+checkpoint refuses to restart the epoch from zero rather than silently beginning again at seed 0.  The epoch resumed from
+its checkpoint after the plant gate recovered, at 13.34 per cent, GPU at 100 per cent.
+
+The map had no health rule for this because it is not a health failure: K-INST-14 watches the checkpoint's mtime, K-INST-19
+catches a wedged lane that returns zeros, and here the lane was healthy and the observer was the fault.  The rule the map
+should carry forward is one line: whenever a monitor shares a file with the thing it monitors, the monitor must be written
+for a half-written file.
+
+Still running: the corpus at twelve (42 of 52 blocks) and fourteen, and the resumed sweep.

@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **356** — bounded 71, established 208, open 22, superseded 48, unverified 7
+claims: **357** — bounded 71, established 209, open 22, superseded 48, unverified 7
 
 experiments: **262**
 
@@ -831,6 +831,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-121** [established]: Run in series, the two searches recover what neither does alone and at the cheaper one's price: two hundred fifty-six hard-EM restarts, then one pass of the screen-guided ascent on the winner, then exact key updates, takes 03.jpg's true key exactly (hit 1.00, -4344.98) in 42 s, 14.jpg's in 77 s, and the twelve and fourteen-rune plants whole in 54 s and 70 s, where the ascent's own stage costs only 5 to 11 s because it starts close. Fifteen still needs the thousand-restart budget.
   * This is now the instrument to use for any further length: the ascent alone cannot reach past thirteen at an affordable budget (K-INST-99), the cheap search alone walks past short keys (K-INST-120), and the pair costs a minute a block. The honest limit is unchanged and worth restating - a null from this pair is still a null from a local search, so it says 'not found by this instrument', never 'not there'.
   * evidence: `analysis/lane_503d_hybrid.json`*, `analysis/lane_503d_hybrid.py`*
+* **K-INST-122** [established]: A sweep queue that reads a live checkpoint must retry: the deletion sweep writes analysis/gl_vdelete.json in place after every chunk while the queue polls it every thirty seconds, and one read that landed mid-write raised json.JSONDecodeError and killed the whole queue at 571 940 864 seeds - 13.3 per cent of the epoch - leaving the GPU idle. The loader now retries six times at a quarter second before giving up, and a queue that cannot read an existing checkpoint refuses to restart the epoch from zero instead of silently beginning again at seed 0.
+  * Worth a claim because nothing in the map's health rules covered it: K-INST-14 says watch the checkpoint's mtime and K-INST-19 says a wedged lane returns zeros, but this was neither - the lane was healthy and the observer was the failure. The generalisation is the one the map keeps relearning: the monitor shares a file with the thing it monitors, so the monitor has to be written for a partially written file. The epoch resumed from its checkpoint after the plant gate recovered, at 13.34 per cent.
+  * evidence: `analysis/sweep_queue.py`*, `analysis/fix_sweep_queue_partial_read.py`*
 
 ### 3. Statistics of the enciphered block
 

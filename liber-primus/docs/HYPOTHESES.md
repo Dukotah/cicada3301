@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 208 |
+| ПРОВЕРЕНО | 209 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
 | экспериментов всего | 262 |
-| **всего записей** | **618** |
+| **всего записей** | **619** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -146,6 +146,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-120` | The cheap search is not a replacement for the screen-guided ascent: on 03.jpg, a solved page whose key is DIVINITY, hard-EM reaches -5275.28 at thirty-two restarts where the true key scores -4344.98,… | Both are honest about the same objective and they fail in different places, which is the point: the ascent's screen explores key positions jointly enough to enter a narrow basin that random restarts plus exact key updates walk past, and the asymmetry grows as the key shortens, because one key rune then controls a larg… | `lane_503b_true_key.py` |
 | `K-INST-121` | Run in series, the two searches recover what neither does alone and at the cheaper one's price: two hundred fifty-six hard-EM restarts, then one pass of the screen-guided ascent on the winner, then e… | This is now the instrument to use for any further length: the ascent alone cannot reach past thirteen at an affordable budget (K-INST-99), the cheap search alone walks past short keys (K-INST-120), and the pair costs a minute a block. The honest limit is unchanged and worth restating - a null from this pair is still a… | `lane_503d_hybrid.json` |
+| `K-INST-122` | A sweep queue that reads a live checkpoint must retry: the deletion sweep writes analysis/gl_vdelete.json in place after every chunk while the queue polls it every thirty seconds, and one read that l… | Worth a claim because nothing in the map's health rules covered it: K-INST-14 says watch the checkpoint's mtime and K-INST-19 says a wedged lane returns zeros, but this was neither - the lane was healthy and the observer was the failure. The generalisation is the one the map keeps relearning: the monitor shares a file… | `sweep_queue.py` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
