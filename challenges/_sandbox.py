@@ -47,6 +47,7 @@ class Sandbox:
 
     kind: "float" (C8 score), "plain" (C9 decode: dict with plain_idx, or a list), "list" (C10 attack)
     or "preimage" (C13: either {"plain_idx": [...]} or {"alt_plain": [...], "alt_shift": [...]}),
+    or "c19" (C19: a list of {"plain_idx": [...], "score": float}, one per key),
     or "decode3" (C3: {"score": float, "translit": str[, "plain_idx": [...]]}).
     timeout: wall-clock seconds per call; on expiry the child is killed and restarted (fresh state) and the
     call raises SubmissionTimeout.
@@ -143,6 +144,22 @@ def _coerce(kind, v):
         v = v["plain_idx"]
     if kind == "preimage" and isinstance(v, dict) and "plain_idx" in v:
         return {"plain_idx": [int(x) for x in v["plain_idx"]]}
+    if kind == "c19":
+        # C19: a list with one {"plain_idx": [...], "score": float} per key
+        if not isinstance(v, list):
+            raise ValueError('return a list of {"plain_idx": [...], "score": float}, one per key')
+        out = []
+        for e in v:
+            if not isinstance(e, dict) or "plain_idx" not in e or "score" not in e:
+                raise ValueError('each entry must be {"plain_idx": [...], "score": float}')
+            pi = [int(x) for x in e["plain_idx"]]
+            if any(not 0 <= x < 29 for x in pi):
+                raise ValueError("rune indices must be 0-28")
+            sc = float(e["score"])
+            if sc != sc:
+                raise ValueError("score returned NaN")
+            out.append({"plain_idx": pi, "score": sc})
+        return out
     if kind == "decode3":
         if not isinstance(v, dict) or "score" not in v or "translit" not in v:
             raise ValueError('return {"score": float, "translit": str[, "plain_idx": [...]]}')
