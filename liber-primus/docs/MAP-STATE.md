@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **399** — bounded 73, established 247, open 23, superseded 49, unverified 7
+claims: **400** — bounded 73, established 248, open 23, superseded 49, unverified 7
 
-experiments: **295**
+experiments: **296**
 
 ## Frontier
 
@@ -964,6 +964,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/gate_decode.py`*
 * **K-INST-161** [established]: The cheap search's reach now runs to sixteen: with the key withheld it recovers a sixteen-rune plant whole (hit 1.00, score -2733.07) in 1042.9 s at 1024 restarts, on the same plant model the corpus rows use. Sixteen was the first length with no key-independent statistic behind it (K-INST-156) and had never been read on the corpus, so this measurement is what gives that read a stated power rather than a hope.
   * Measured before the corpus pass rather than after, which is the order this map keeps having to relearn: the keyskip episode closed a family with an instrument of power 0.000, and the stopped eight-window sweep re-derived a verdict the ledger held. The price is worth recording too - 17.4 minutes a block at this length, so 56 blocks is sixteen hours of one core, and at eighteen the same ladder fails outright at 64 restarts (K-INST-119), which is where this instrument stops being affordable rather than where it stops working.
+  * evidence: `analysis/lane_503_gaps.log`*, `analysis/lane_503_em_climb.py`*
+* **K-INST-162** [established]: Sixteen is reachable only at the top of the ladder: the same plant that comes back whole at 1024 restarts (hit 1.00, 1042.9 s) comes back at hit 0.19 in 122.4 s at 256. So the corpus read at sixteen costs 17.4 minutes a block and cannot be shortened without losing its power - a quarter of the restarts gives a fifth of the key.
+  * Recorded because the tempting economy here is a run that looks like it searched and did not: the 256-restart result scores -3080 against the 1024-restart -2733, and a per-window comparison of the two runs would put both far below the English band while only one of them had the reach to find a key at all. This is the same accounting error as the deletion sweep, which ran at a budget its instrument could not use (K-INST-134).
   * evidence: `analysis/lane_503_gaps.log`*, `analysis/lane_503_em_climb.py`*
 
 ### 3. Statistics of the enciphered block
@@ -2752,6 +2755,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **EXP-534-REACH-16** [pass] Can the cheap search find a sixteen-rune key when it is withheld?
   * method: lane_503_em_climb.py gaps at 1024 restarts on a plant built the way the corpus rows are: the book's cleartext, a random key of the asked length, F-interrupters at 1.8 % of positions, and 3.4 % dropped key runes. Hit is the best cyclic-rotation agreement with the planted key.
   * result: hit 1.00 with score -2733.07 in 1042.9 s: a sixteen-rune key is found whole at the settings the corpus read uses, so that read has power at sixteen. At 1024 restarts the cost is 17.4 minutes a block, so the full 56-block pass is about sixteen hours of one core.
+  * artifacts: `analysis/lane_503_gaps.log`
+* **EXP-535-REACH-16-LADDER** [negative] Is 256 restarts enough to find a sixteen-rune key, or does that length need 1024?
+  * method: The same plant and search as EXP-534, at 256 restarts instead of 1024.
+  * result: hit 0.19 in 122.4 s, against hit 1.00 in 1042.9 s at 1024. So sixteen needs the full thousand: at a quarter of the restarts the search recovers a fifth of the key, which is a near miss and not a read.
   * artifacts: `analysis/lane_503_gaps.log`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
