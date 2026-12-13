@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 224 |
+| ПРОВЕРЕНО | 225 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 277 |
-| **всего записей** | **652** |
+| экспериментов всего | 278 |
+| **всего записей** | **654** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -164,6 +164,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-139` | The repair-aware search recovers a planted six-rune key with the key unknown - hit 1.00 and the cleartext back to 1.0000 - at eight restarts and ninety-five seconds a plant, at repair probabilities 0… | Its price is the thing to plan around: a ninety-five second plant at two hundred forty runes and length six, against the one-minute block the slacked instrument gave at length twelve - the exact inverse is more expensive per key and cheaper per restart only because it cannot waste moves on alignment freedom. The next… | `lane_515_repair_search.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-140` | The coincidence screen cannot work under the repair model: with the true key supplied, a repair plant yields 0 of 6 and 0 of 10 decoded doublets on unturned phases that coincide with ciphertext doubl… | Recorded because it is the natural next idea after K-INST-138 and it fails for a reason that generalises: any screen built on the invariant 'repeats propagate' is void in a construction that repairs repeats. What is invariant instead is the *rate* of surviving doubles - 0.197 of what a uniform stream would give (K-INS… | `lane_516_coincidence.json` |
+| `K-INST-141` | The corpus's negative medians were not a null artefact: a null that preserves every surviving doublet - permuting only inside the runs between them - gives a median excess of +0.2669 on the five high… | Two things follow. The matched null is now the map's default for corpus work, since it costs the same and cannot be accused of breaking the mechanism's own statistic. And the change of sign is the interesting part: the repair decoder, which is exact on plants, prefers the real blocks to their nulls at every one of the… | `lane_517_matched_null.json` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
@@ -702,6 +703,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-514-REPAIR-INVERTED` | K-INST-137's hidden-transition decoder reached 0.538 to 0.804 instead of 1.0, and lane 514b localised the failure: phases agree at 0.800 and 0.688, m… | pass | `` |
 | `EXP-515-REPAIR-SEARCH` | K-INST-138 gave the mechanism an exact inverse with the key supplied. Everything downstream needs the same instrument with the key unknown: can coord… | pass | `` |
 | `EXP-516-COINCIDENCE` | Where the key turns once, a repeated plaintext rune forces a repeated ciphertext rune, so under the true key every decoded doublet should sit on an o… | negative | `` |
+| `EXP-517-MATCHED-NULL` | Shuffling a block turns a stream with 0.68 per cent doubles into one with 3.45, so a decoder that charges for repairs prefers the shuffle slightly at… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

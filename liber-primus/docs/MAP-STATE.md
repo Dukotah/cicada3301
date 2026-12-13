@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **375** — bounded 73, established 224, open 22, superseded 49, unverified 7
+claims: **376** — bounded 73, established 225, open 22, superseded 49, unverified 7
 
-experiments: **277**
+experiments: **278**
 
 ## Frontier
 
@@ -894,6 +894,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-140** [established]: The coincidence screen cannot work under the repair model: with the true key supplied, a repair plant yields 0 of 6 and 0 of 10 decoded doublets on unturned phases that coincide with ciphertext doublets - identical to twenty random keys - and the map's forty-seven twelve-rune candidates give a median of 0.000 over 314 doublets. A decoded doublet at an unturned phase is exactly the event the repair suppresses, so the mechanism removes the evidence the screen counts.
   * Recorded because it is the natural next idea after K-INST-138 and it fails for a reason that generalises: any screen built on the invariant 'repeats propagate' is void in a construction that repairs repeats. What is invariant instead is the *rate* of surviving doubles - 0.197 of what a uniform stream would give (K-INST-132) - and the repair Viterbi already normalises that away by construction, which is why its score needs no such screen. The productive residue of the idea is the constraint at the repair itself, already used inside the decoder: repair is allowed only where c_i = prev_c - k[j] …
   * evidence: `analysis/lane_516_coincidence.json`*, `analysis/lane_516_coincidence.py`*
+* **K-INST-141** [established]: The corpus's negative medians were not a null artefact: a null that preserves every surviving doublet - permuting only inside the runs between them - gives a median excess of +0.2669 on the five highest twelve-rune blocks against +0.2675 for a plain shuffle, a difference of six ten-thousandths. Under the repair decoder those blocks sit above their nulls by +0.20 to +0.53, where the slacked decoder put them below by three hundredths.
+  * Two things follow. The matched null is now the map's default for corpus work, since it costs the same and cannot be accused of breaking the mechanism's own statistic. And the change of sign is the interesting part: the repair decoder, which is exact on plants, prefers the real blocks to their nulls at every one of the five, so the family's negative no longer rests on real blocks scoring badly but on the excess being a quarter of a unit where a planted key gives ten to twenty times that - a much cleaner statement, and one that a sweep can rank against explicitly.
+  * evidence: `analysis/lane_517_matched_null.json`*, `analysis/lane_517_matched_null.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2604,6 +2607,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Decode each candidate with the repair Viterbi, then count decoded doublets on positions where the phase advanced by exactly one, and how many of those sit on a ciphertext doublet. Calibrated on repair plants whose key is known, against twenty random keys each, then run over the map's forty-seven twelve-rune candidates.
   * result: The screen is degenerate: the true key scores 0 of 6 and 0 of 10 decoded doublets coinciding, exactly like twenty random keys, and the candidates give a median of 0.000 with 314 doublets over forty-seven keys. The reason is structural - a decoded doublet at an unturned phase is precisely what the repair removes, so the mechanism deletes the events the screen was built to count, and what survives is the 0.197 tail.
   * artifacts: `analysis/lane_516_coincidence.json`
+* **EXP-517-MATCHED-NULL** [pass] Shuffling a block turns a stream with 0.68 per cent doubles into one with 3.45, so a decoder that charges for repairs prefers the shuffle slightly at every block - and the corpus's negative medians might be that charge rather than the book. Does a null that keeps the doublet structure remove the bias?
+  * method: A segment-preserving null: permute runes only inside the runs between surviving doubles, so every doublet stays where it was and the multiset is unchanged. The five highest twelve-rune blocks, scored with the repair Viterbi under the real arrangement, five plain shuffles and five matched shuffles.
+  * result: No bias. The median excess is +0.2675 against the shuffle null and +0.2669 against the matched null - a difference of six ten-thousandths - over pages 65 (+0.3976 / +0.2001), 72 (+0.4435 / +0.5318), 71 (+0.2675 / +0.2669), 67 (+0.2467 / +0.3038) and 48 (-0.0069 / +0.0436). What did change is the sign: under the repair decoder these blocks sit above their nulls by a quarter of a unit, where the slacked decoder put them below by three hundredths.
+  * artifacts: `analysis/lane_517_matched_null.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
