@@ -1,0 +1,21 @@
+Search the corpus with the model, not with a screen
+
+Lane 479 asked whether the exact likelihood lane 477 built is a better objective than the screens every corpus
+negative on the map has been read with.  It is, in both senses (EXP-475, K-INST-94).
+
+Margin: against twenty random keys the true six-rune key holds a likelihood margin of +537.99, +442.08 and
++317.10 at zero, five and ten per cent of runes dropped - +2.27, +1.97 and +1.50 per window - where the path
+screen's margin on the same ciphertext is +7.730, +6.366 and +4.619.
+
+Search: a coordinate ascent on the likelihood, the screen shortlisting five candidates per position (a
+likelihood call is fifty milliseconds, a screen call microseconds), recovers the planted key with eight restarts
+and three sweeps at ten and at fifteen per cent of runes dropped - hit 1.00, readings 0.944 and 0.892,
+likelihood -2551.42 and -2452.62, which are the true keys' own scores.  The path screen needed 512 restarts.
+
+EXP-476 fixed the one failure: at two sweeps the ten-per-cent search stopped at -2806.58, and at three sweeps
+eight restarts find -2551.42 and sixteen and thirty-two stay there.  The lesson twice over is that the cheap
+statistic proposes and the exact model decides.
+
+Lane 480 is now running this search over all fifty-six blocks.
+
+New: analysis/lane_479_dp_objective.py, analysis/lane_479b_restarts.py, analysis/rec_437.py

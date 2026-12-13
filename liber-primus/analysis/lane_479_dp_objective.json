@@ -1,0 +1,47 @@
+{
+  "margins": {
+    "0.00": {
+      "dp_hit": 1.0,
+      "dp_noise_max": -3205.11,
+      "dp_true": -2667.121,
+      "drop_rate": 0.0,
+      "len": 240,
+      "scr_noise_max": -24.065,
+      "scr_true": -16.335
+    },
+    "0.05": {
+      "dp_hit": 0.965,
+      "dp_noise_max": -3044.602,
+      "dp_true": -2602.526,
+      "drop_rate": 0.05,
+      "len": 228,
+      "scr_noise_max": -24.427,
+      "scr_true": -18.061
+    },
+    "0.10": {
+      "dp_hit": 0.944,
+      "dp_noise_max": -2868.511,
+      "dp_true": -2551.416,
+      "drop_rate": 0.1,
+      "len": 216,
+      "scr_noise_max": -24.07,
+      "scr_true": -19.45
+    }
+  },
+  "search": {
+    "0.05": {
+      "dp": -2602.53,
+      "drop_rate": 0.05,
+      "key_hit": 1.0,
+      "read": 0.965,
+      "restarts": 8
+    },
+    "0.10": {
+      "dp": -2806.58,
+      "drop_rate": 0.1,
+      "key_hit": 0.0,
+      "read": 0.0,
+      "restarts": 8
+    }
+  }
+}

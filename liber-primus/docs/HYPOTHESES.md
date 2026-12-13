@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 179 |
+| ПРОВЕРЕНО | 180 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 235 |
-| **всего записей** | **561** |
+| экспериментов всего | 237 |
+| **всего записей** | **564** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -198,6 +198,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-91` | On the eight-window phase path a real block reaches at most +0.39 over the best of twenty-four shuffles of its own runes - the nine highest blocks across key lengths seven, eight and ten give +0.39,… | This is the calibration future screens should be read against, and it settles a trap the twenty-four-null design walks into: the nulls are so tight (standard deviations 0.086 to 0.242) that any real page lands three or four standard deviations above its own mean, so a z of +4.5 on page 49 means nothing while its 0.22… | `lane_476_length_candidates.json` |
 | `K-INST-92` | The sweep's stage four is replaceable by an exact dynamic program over the key phase: allowing the phase to step by one or two at any position, with each step carrying its log prior, recovers 1.000,… | This closes the gap lane 470 found: the chain now returns both the key and the page at the rate the body's own mechanism implies, and it means a page whose key the sweep finds would be readable. The jump prior matters and is not an artefact: without it the same Viterbi invents seventy-seven deletions on a clean page a… | `lane_477_drift_decode.json` |
 | `K-INST-93` | The phase-walk decoder gives a statistic that needs no key, and it finds nothing on the body: over fifty-six blocks a page's reading improves by +0.747 quadgram units on average when the phase may st… | This is the deletion hypothesis tested without a key, which the map has not had before: the screen-based negatives all ask whether one particular key stands out, while this asks whether any drifting phase is readable in the page at all. The answer is that a real page's drift gain is indistinguishable from its own shuf… | `lane_478_drift_gain.json` |
+| `K-INST-94` | The body's own model likelihood - additive key plus phase steps, quadgram order, exact Viterbi - is a better search objective than the screens the map has used: a coordinate ascent on it with eight r… | Two things follow. First, the corpus should be searched with this objective, not with a screen, which is what lane 480 does. Second, the cost is affordable only because the screen shortlists: a likelihood call is fifty milliseconds and a screen call is microseconds, so five shortlisted candidates a position is what ma… | `lane_479_dp_objective.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -611,6 +612,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-472-DRIFT-DECODE` | Lane 470 showed the sweep's stage four breaking on the fault the body actually has: with runes dropped, the key comes back but best_repair cannot pla… | pass | `` |
 | `EXP-473-DRIFT-PRIOR` | The decoder's one free parameter is the deletion prior, which on a real page is the number the map does not know. Does profiling it over a grid recov… | inconclusive | `` |
 | `EXP-474-DRIFT-GAIN` | Lane 477's decoder prices a statistic that needs no key: how much a page's best reading improves when the key phase is allowed to step, over the best… | negative | `` |
+| `EXP-475-DP-OBJECTIVE` | Every corpus negative on the map was read with a screen - a mean of windows. Lane 477 gave the map the exact likelihood of the body's own mechanism a… | pass | `` |
+| `EXP-476-DP-RESTARTS` | Lane 479's ten-per-cent failure could be too few restarts or too few sweeps. Which, and what setting should a corpus run use? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

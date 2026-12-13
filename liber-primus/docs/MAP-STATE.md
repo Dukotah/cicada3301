@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **326** — bounded 69, established 179, open 23, superseded 48, unverified 7
+claims: **327** — bounded 69, established 180, open 23, superseded 48, unverified 7
 
-experiments: **235**
+experiments: **237**
 
 ## Frontier
 
@@ -736,6 +736,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-93** [established]: The phase-walk decoder gives a statistic that needs no key, and it finds nothing on the body: over fifty-six blocks a page's reading improves by +0.747 quadgram units on average when the phase may step, against +0.739 for a shuffle of the same runes with its own climbed key, a difference of +0.008 with a standard deviation of 0.238 and a range of -0.426 to +0.874. A planted fixture at three and a half per cent of runes dropped gains +1.934, from -13.158 to the cleartext's own -11.242.
   * This is the deletion hypothesis tested without a key, which the map has not had before: the screen-based negatives all ask whether one particular key stands out, while this asks whether any drifting phase is readable in the page at all. The answer is that a real page's drift gain is indistinguishable from its own shuffle's, so there is no reading for a drift to find. The two highest differences are on the shortest blocks (page 72 at 85 runes, page 31 at 159), which is K-INST-76's length effect again rather than a signal.
   * evidence: `analysis/lane_478_drift_gain.json`*, `analysis/lane_478_drift_gain.py`*
+* **K-INST-94** [established]: The body's own model likelihood - additive key plus phase steps, quadgram order, exact Viterbi - is a better search objective than the screens the map has used: a coordinate ascent on it with eight restarts and three sweeps recovers a planted six-rune key at ten and at fifteen per cent of runes dropped (hit 1.00, readings 0.944 and 0.892, likelihood -2551.42 and -2452.62, the true keys' own scores), where the eight-window path screen needs five hundred twelve restarts, and against twenty random keys the true key holds +2.27 to +1.50 likelihood per window at zero to ten per cent dropped.
+  * Two things follow. First, the corpus should be searched with this objective, not with a screen, which is what lane 480 does. Second, the cost is affordable only because the screen shortlists: a likelihood call is fifty milliseconds and a screen call is microseconds, so five shortlisted candidates a position is what makes a coordinate ascent possible at all - the design lesson is that the cheap statistic's job is to propose and the exact model's job is to decide. The earlier ten-per-cent failure was two sweeps rather than eight restarts being too few (EXP-476), which is the same lesson a secon…
+  * evidence: `analysis/lane_479_dp_objective.json`*, `analysis/lane_479_dp_objective.py`*, `analysis/lane_479b_restarts.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2278,6 +2281,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: For every block, the eight-window path climb returns a key; the page is decoded at all six rotations and the best mean quadgram is the base, then the phase-walk Viterbi decodes the same page and the difference is the gain. The same is done for a shuffle of the block with its own climbed key, and a planted fixture at the mechanism's three and a half per cent is the positive control.
   * result: No block distinguishes itself. Over fifty-six blocks the gain is +0.747 on average on the page and +0.739 on its shuffle, the difference averaging +0.008 with a standard deviation of 0.238; the largest difference is +0.874 on page 72 (85 runes) and the smallest -0.426 on page 70. The planted fixture gains +1.934 from a base of -13.158 to a reading of -11.242, which is the cleartext's own score exactly.
   * artifacts: `analysis/lane_478_drift_gain.json`
+* **EXP-475-DP-OBJECTIVE** [pass] Every corpus negative on the map was read with a screen - a mean of windows. Lane 477 gave the map the exact likelihood of the body's own mechanism at quadgram order. Is that likelihood a better objective, both as a margin against noise keys and as the thing a search maximises?
+  * method: On fixtures at zero, five and ten per cent of runes dropped: the true key's likelihood and the path screen's score against twenty random keys on the same ciphertext, and then a coordinate ascent on the likelihood with the screen shortlisting five candidates per position (a likelihood call costs fifty milliseconds, a screen call microseconds), eight restarts and two sweeps.
+  * result: Better in both senses. Against twenty random keys the true key holds a likelihood margin of +537.99, +442.08 and +317.10 at the three rates (+2.27, +1.97 and +1.50 per window), where the path screen's margin is +7.730, +6.366 and +4.619. And the search is far cheaper: eight restarts on the likelihood recover the key at five per cent (hit 1.00, reading 0.965) where the screen needs five hundred twelve, while at ten per cent two sweeps were not enough (hit 0.00, likelihood -2806.58 against the true key's -2551.42).
+  * artifacts: `analysis/lane_479_dp_objective.json`
+* **EXP-476-DP-RESTARTS** [pass] Lane 479's ten-per-cent failure could be too few restarts or too few sweeps. Which, and what setting should a corpus run use?
+  * method: The same coordinate ascent at three sweeps instead of two, with eight, sixteen and thirty-two restarts, on the ten and fifteen per cent fixtures.
+  * result: Sweeps, not restarts. At three sweeps eight restarts find the true key exactly at ten per cent (likelihood -2551.42, hit 1.00, reading 0.944) and it stays -2551.42 at sixteen and thirty-two, so the search has converged; at fifteen per cent eight restarts already give hit 1.00 and a reading of 0.892. Eight restarts and three sweeps is the setting.
+  * artifacts: `analysis/lane_479b_restarts.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
