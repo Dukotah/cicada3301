@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **349** — bounded 71, established 201, open 22, superseded 48, unverified 7
+claims: **350** — bounded 71, established 202, open 22, superseded 48, unverified 7
 
-experiments: **257**
+experiments: **258**
 
 ## Frontier
 
@@ -810,6 +810,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-114** [established]: The campaign's key pools hold nothing the complete mechanism prefers: re-scoring each block's two hundred best keys with the F-aware likelihood puts them -0.095 to +0.317 per window above random keys, where a screen selection on a shuffled block buys +0.052 to +0.277 by itself; against that selection null the real pools stand +0.012 to +0.191 (page 38 highest), an order of magnitude below the +1.5 to +2.3 a planted six-rune key gives.
   * Written down because the pools are the campaign's leftovers and a leftover pool is exactly what a future reader would mine first. The methodological point is the null: comparing selected keys with random keys inflates any real page, and the map has now made that mistake twice at other levels (K-INST-75's shuffle artefact, K-INST-89's z). Here the selection null is made by construction - same screen, same page size, shuffled runes - so the comparison is honest, and it still finds nothing.
   * evidence: `analysis/lane_501_pool_rerank.json`*, `analysis/lane_501b_selection_null.json`*, `analysis/lane_501_pool_rerank.py`*
+* **K-INST-115** [established]: No unsolved block carries a nine-rune repeating key read with the complete mechanism: the fifty-six blocks give -13.3551 to -12.5266 per window (median -13.2537), and the four highest - short pages 65, 71, 72, 67 - hold excesses of only +0.1904, +0.0828, +0.0667 and +0.0188 over a shuffle of themselves searched the same way, where the length is one the power ladder decides (plant recovered whole, hit 1.00, likelihood -2662.65).
+  * This closes the one gap length the instrument can actually answer for. Twelve, fourteen and fifteen stay open as questions about the search, not about the book (K-INST-112, K-EX-47). Worth noting for the pattern: the highest excess in the corpus moves to whichever short page the length favours - 65 here, as at eight (K-INST-110) and at six (K-INST-107) - and never approaches a plant.
+  * evidence: `analysis/lane_499_gaps_corpus.json`*, `analysis/lane_499_gaps_corpus.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2440,6 +2443,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Each block's two hundred best pool keys scored with the F-aware likelihood, against two hundred random keys; and, because a screen selection beats randomness by construction, the same comparison on shuffled blocks with the pool made the same way - twenty thousand random keys ranked by the four-window screen, the best two hundred scored with the exact model.
   * result: Nothing beyond what selection explains. The pools beat random keys by -0.095 to +0.317 per window, and a screen selection on a shuffled block buys +0.052 to +0.277 by itself. Against the shuffle-selected null the real pools stand +0.012 to +0.191 above it (page 38 highest at +0.190, then 48 at +0.111, 71 at +0.067, 18 at +0.043, 72 at +0.012) - the same order as every other real-versus-null difference on the map and an order of magnitude below what a planted six-rune key gives (+1.5 to +2.3).
   * artifacts: `analysis/lane_501_pool_rerank.json`
+* **EXP-497-GAPS-CORPUS** [negative] Lengths nine, twelve, fourteen and fifteen were never read over the corpus because the power ladder at eight restarts decides only nine (K-INST-112: plant whole, hit 1.00). Where do the fifty-six blocks sit at nine, and does the best of them stand out from a shuffle of itself?
+  * method: Coordinate ascent on the F-aware likelihood at length nine, eight restarts and three sweeps per block, each block's best key re-scored, then the four highest blocks read against a shuffle of themselves searched the same way - the only honest null for a search, per K-INST-114's selection null.
+  * result: Nothing. All fifty-six blocks land between -13.3551 and -12.5266 per window (median -13.2537), the same level six, seven and eight sit at, and the top blocks are again the short pages: 65 at -12.5266, 71 at -12.6204, 72 at -12.6992, 67 at -12.7924. Against a shuffle of themselves the same search buys +0.1904, +0.0667, +0.0188 and +0.0828 - the largest excess on the whole corpus at any length, and still an order of magnitude below a plant, which comes back whole at these settings (hit 1.00, likelihood -2662.65).
+  * artifacts: `analysis/lane_499_gaps_corpus.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

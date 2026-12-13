@@ -1,0 +1,25 @@
+Close the one gap length the instrument can answer for - nine - and put the deletion sweep back on the GPU
+
+The power ladder (K-INST-112) decided only one of the four untested lengths: at nine the plant comes back whole at
+eight restarts and three sweeps, while twelve, fourteen and fifteen do not.  So nine is the only gap length where a
+null says something about the book.  Lane 499 read all fifty-six unsolved blocks at nine with the F-aware likelihood,
+then read the four highest against a shuffle of themselves searched the same way (EXP-497, K-INST-115):
+
+    corpus, per window        -13.3551 .. -12.5266   (median -13.2537)
+    top blocks                65 -12.5266   71 -12.6204   72 -12.6992   67 -12.7924
+    excess over own shuffle   +0.1904      +0.0667      +0.0188      +0.0828
+    plant at these settings   hit 1.00, likelihood -2662.65
+
+The corpus sits exactly where six, seven and eight sit, and the highest excess in the whole corpus at any length
+(+0.1904, page 65) is still an order of magnitude below a plant.  Nine joins the closed lengths; twelve, fourteen and
+fifteen stay open as questions about the search rather than about the book.
+
+Separately, the map's biggest open computation was found stopped: the deletion-class sweep of glibc's whole 2^32
+(analysis/gl_vdelete.json) sat at 514 531 328 seeds - 12 % - with the GPU idle, below bar all the way (best -3.4623 at
+seed 498442643 against a bar of -3.4178).  It was relaunched through its own queue (analysis/sweep_queue.py
+--families glibc), which gates on a plant before it starts and watches the checkpoint's mtime rather than the process
+table.  The gate passed - 4096 seeds scanned in 0.5 s, best -2.7965 at 200001, RECOVERED - and the lane is now moving
+at a measured 17 467 seeds/s (1 572 864 seeds in 90 s, checkpoint read directly, not the log's own counter), GPU at
+100 %.  That leaves roughly 3.78e9 seeds and about sixty hours, all of it resumable from the checkpoint.
+
+New: analysis/rec_454.py
