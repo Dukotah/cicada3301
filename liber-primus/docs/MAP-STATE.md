@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **339** — bounded 70, established 191, open 23, superseded 48, unverified 7
+claims: **340** — bounded 70, established 192, open 23, superseded 48, unverified 7
 
-experiments: **248**
+experiments: **249**
 
 ## Frontier
 
@@ -780,6 +780,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-105** [established]: The interrupter channel belongs inside the phase walk and, once it is there, the walk gives a complete account of the two solved pages: with the option of writing a bare F and not turning the key at a ciphertext F, the exact Viterbi reads 03.jpg to 0.9951 and 14.jpg to 0.9970 of the rig's plaintext, writing eight and two bare F's, where the walk without that option reaches 0.968 and 0.985 and emits no F at all.
   * Two things this settles. K-COR-76's rule is confirmed by a decoder rather than by reading: an interrupter is a ciphertext F written bare with no key step, and the model now derives ten such positions on the two pages where the map counted nine by hand. And the walk beats the rig where they part - 'THE END OF ALL THINGS' against 'THE END O ALL THNGS', 'THE VOICE OF THE CIRCUMFERENCE' against 'THE VOICE O THE CIRCUMFERENCE' - so the reference text the map's controls are measured against is itself missing a rune at a bare F, which is worth knowing before any overlap is taken as a ceiling.
   * evidence: `analysis/lane_492_fbare.json`*, `analysis/lane_492_fbare.py`*, `analysis/lane_491_skip_structure.json`*
+* **K-INST-106** [established]: The F-aware objective - the only one that models both of the mechanism's channels - has the largest margin between a true six-rune key and noise keys of any objective on the map: per window +2.350 on a clean page, +2.058 with interrupters, +1.844 with dropped runes at three and a half per cent, +1.894 at the mechanism's own setting, and +2.414 and +2.962 on the two solved pages, each a fifth to a third of a unit above the zero-inclusive walk and further above the forward walk.
+  * This is the objective the corpus should be searched with, and it settles the line of work K-INST-97 started: each time the objective was made to carry one more real channel the margin rose, which is what a correct model does, and the union of channels bolted on without a mechanism went the other way. The margin is also the reason lane 494 exists - a key at the mechanism's setting now has a bigger gap to clear than any screen ever gave it.
+  * evidence: `analysis/lane_493_fbare_margin.json`*, `analysis/lane_493_fbare_margin.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2374,6 +2377,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same exact Viterbi with three options a position: a bare F written as F with no advance where the ciphertext is F, an ordinary rune with one advance, and an ordinary rune with a double advance for a dropped rune, each with its log prior at three and a half and three and a half per cent. Run on both solved pages with their true keys against the rig's plaintext.
   * result: It does. On 03.jpg the walk reads 0.9951 of the rig's plaintext writing eight bare F's of the sixteen F runes in the ciphertext with one double step; on 14.jpg 0.9970 writing two bare F's of five and no double step. And where the two texts part, the walk's is the better reading: 'THE END OF ALL THINGS' where the rig gives 'THE END O ALL THNGS', and 'THE VOICE OF THE CIRCUMFERENCE' where the rig gives 'THE VOICE O THE CIRCUMFERENCE' - so the exact model restores the letter the rig drops.
   * artifacts: `analysis/lane_492_fbare.json`
+* **EXP-488-FBARE-MARGIN** [pass] K-INST-105 gave the map a decoder carrying both channels of the mechanism, which accounts for the solved pages to 0.995 and 0.997. As an objective for search, how far does a true six-rune key stand above noise keys under it, against the three step sets priced in K-INST-97?
+  * method: Four fixtures - clean, the mechanism's own setting of one and a half per cent bare-F interrupters plus three and a half per cent dropped, interrupters alone, drops alone - and the two solved pages, the true key against twenty random keys under the F-aware likelihood, per window.
+  * result: It is the sharpest objective on every case: +2.350 per window clean (against +2.053 for the zero-inclusive walk), +2.058 with interrupters (+1.946), +1.844 with drops (+1.810), +1.894 at the mechanism's setting (+1.705 zero, +1.789 forward), +2.414 on 03.jpg (+2.173) and +2.962 on 14.jpg (+2.660). So the complete model is a fifth to a third of a unit better per window than the best partial one.
+  * artifacts: `analysis/lane_493_fbare_margin.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

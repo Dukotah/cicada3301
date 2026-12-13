@@ -1,0 +1,33 @@
+Put the F channel inside the walk, price it, and start searching on it
+
+Lane 491 read the solved pages' step structure position by position: the walk without an F channel explains the
+*shift* the interrupters cause but never the runes that cause it - thirteen and six zero steps, none on an F, no F
+in the decode at all (EXP-486).
+
+Lane 492 added the option the map's own rule states: at a ciphertext F, write F bare and leave the key unturned, or
+decode it as an ordinary rune and turn (EXP-487, K-INST-105).
+
+    03.jpg   overlap 0.9951   8 bare F of 16 ciphertext F,  1 double step
+    14.jpg   overlap 0.9970   2 bare F of 5,                 0 double steps
+    without the F channel: 0.968 and 0.985, no F emitted
+
+Where the readings part, the walk's is better: "THE END OF ALL THINGS" against the rig's "THE END O ALL THNGS", and
+"THE VOICE OF THE CIRCUMFERENCE" against "THE VOICE O THE CIRCUMFERENCE".  So the exact model derives ten interrupter
+positions where the map counted nine by hand, and the reference text every overlap on the map is measured against is
+itself missing a rune at a bare F.
+
+Lane 493 then priced the objective and it is the sharpest the map has (EXP-488, K-INST-106), per window:
+
+    case                F-aware   zero    forward
+    clean                2.350   2.053   1.950
+    interrupters 1.8 %   2.058   1.946   1.866
+    drops 3.4 %          1.844   1.810   1.773
+    mechanism setting    1.894   1.705   1.789
+    03.jpg (real)        2.414   2.173   1.948
+    14.jpg (real)        2.962   2.660   2.421
+
+Every time the objective was given one more real channel the margin rose - which is what a correct model does - where
+bolting channels on without a mechanism went the other way.  Lane 494 is now searching the corpus with it.
+
+New: analysis/lane_491_skip_structure.py, analysis/lane_492_fbare.py, analysis/lane_493_fbare_margin.py,
+analysis/rec_444.py, analysis/rec_445.py

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 191 |
+| ПРОВЕРЕНО | 192 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 248 |
-| **всего записей** | **587** |
+| экспериментов всего | 249 |
+| **всего записей** | **589** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -130,6 +130,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-103` | The repeating-key family now stands excluded across the range the instruments decide: length six by the exhaustive sweep over 594 823 321 keys on pages 16 to 60, lengths seven, eight and ten by the e… | Written down because the family's map had grown a claim per length and no place that says what the whole range amounts to, which is the state a reader needs before proposing another sweep. Every exclusion here is matched to the instrument that made it and to the plant that proves the instrument works at that setting -… | `lane_486b_power.json` |
 | `K-INST-104` | The map's seven instrument passes over the corpus do not agree about which block is most promising: pairwise rank correlations run -0.10 to +0.31, most near +0.05, and the blocks that rise on the mea… | Two things follow. First, this is K-INST-89's lesson at the corpus level: a single instrument's top block is not a candidate, because the per-block ranking is noise-dominated - which retires the habit of quoting page 71 or page 48 as interesting on the strength of one screen. Second, the consensus ranking is itself we… | `lane_490_consensus_blocks.json` |
 | `K-INST-105` | The interrupter channel belongs inside the phase walk and, once it is there, the walk gives a complete account of the two solved pages: with the option of writing a bare F and not turning the key at… | Two things this settles. K-COR-76's rule is confirmed by a decoder rather than by reading: an interrupter is a ciphertext F written bare with no key step, and the model now derives ten such positions on the two pages where the map counted nine by hand. And the walk beats the rig where they part - 'THE END OF ALL THING… | `lane_492_fbare.json` |
+| `K-INST-106` | The F-aware objective - the only one that models both of the mechanism's channels - has the largest margin between a true six-rune key and noise keys of any objective on the map: per window +2.350 on… | This is the objective the corpus should be searched with, and it settles the line of work K-INST-97 started: each time the objective was made to carry one more real channel the margin rose, which is what a correct model does, and the union of channels bolted on without a mechanism went the other way. The margin is als… | `lane_493_fbare_margin.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
@@ -637,6 +638,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-485-BLOCK-CONSENSUS` | The map now has seven instrument passes over the corpus - the eight-window path excess at key lengths six, seven, eight and ten, the zero-inclusive m… | negative | `` |
 | `EXP-486-SKIP-STRUCTURE` | K-INST-96 found the solved pages read better when the walk may take a no-advance step, which is the interrupter channel. Checked position by position… | pass | `` |
 | `EXP-487-FBARE` | If an interrupter is a ciphertext F written bare with no key step (K-COR-76), a walk that carries that option explicitly should give a complete accou… | pass | `` |
+| `EXP-488-FBARE-MARGIN` | K-INST-105 gave the map a decoder carrying both channels of the mechanism, which accounts for the solved pages to 0.995 and 0.997. As an objective fo… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
