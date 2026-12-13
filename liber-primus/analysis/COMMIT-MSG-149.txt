@@ -1,0 +1,26 @@
+Correct my own decoder: the gate cannot invert a repair, so two negatives are bounded, not established
+
+The reviewer's objection was algebra, and algebra is cheap to settle: build a faithful repair encoder, hand the decoder the
+true key, and see what comes back (EXP-512, K-INST-136).
+
+    L    repairs   recovery: no gate   lane 510's gate   algebraic inversion
+    6    5         0.13 / 0.11         0.30 / 0.20       0.15 / 0.15
+    8    3         0.17 / 0.07         0.10 / 0.10       0.08 / 0.08
+    13   7         0.15 / 0.12         0.26 / 0.26       0.03 / 0.03
+
+Against a bar of 100 per cent, nothing comes close - and the inversion cannot do better for a structural reason: a repair
+is *possible* wherever c_i equals prev_c - k[j] + k[j+1], which happens at 1/29 of positions by chance, so the trigger fires
+12 to 14 times on plants that hold 3 to 7 repairs.  The trigger is necessary and not sufficient.
+
+So there is no deterministic decoder of this mechanism, and lane 510's premise - that a decode is a plain function of the
+key - is wrong.  Two of my own results follow it down:
+
+    K-INST-131  "removing the DP's freedom does not separate the corpus"  -> bounded: the decoder was mis-specified
+    K-INST-133  "the zero-freedom search is faster and weaker"            -> bounded: 0.08-0.38 is what a broken inverse gives
+
+The productive conclusion is the one K-OPEN-19 already named and lane 510 rolled back: the phase is a hidden state whose
+transitions are repairs, so the decoder has to be a forward-backward over (phase, repair) with the equality constraint as a
+likelihood term.  That is the rebuild everything else now waits on - and it is the same failure mode the paper warns about,
+a model error read as a search error.
+
+New: analysis/lane_513_gate_fixture.py, analysis/rec_471.py
