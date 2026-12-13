@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **367** — bounded 71, established 219, open 22, superseded 48, unverified 7
+claims: **368** — bounded 71, established 220, open 22, superseded 48, unverified 7
 
-experiments: **270**
+experiments: **271**
 
 ## Frontier
 
@@ -864,6 +864,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-132** [established]: The corpus's missing doublets are a repaired repeat, not a deleted rune: 88 surviving doubles in 12 985 pairs is 0.678 per cent against the 3.448 a uniform stream gives, a retention of 0.197, which is the 0.193 the map measured independently from the doublet statistic (K-STAT-23). The rival reading - a key stream filtered so that no two consecutive key runes are equal - would leave the ciphertext repeating whenever the plaintext difference matches the key difference, about 3.36 per cent of positions, twenty-six times what is observed, and could only be rescued by a plaintext whose rune differ…
   * So the encoder suppressed about four repeats in five by advancing its key an extra step rather than by dropping the rune, which means the plaintext survives the suppression and a decoder only has to find the repairs. That decoder is deterministic and lane 510 built it: at each position compute c_i - key[j]; if it equals the previous output, the encipherer must have used key[j+1]. It fires on 3.05 per cent of real runes under the best known keys, so nothing separates yet - but the arithmetic here says what to change next: the prior, not the decoder's form. A drop should cost almost nothing whe…
   * evidence: `analysis/lane_509_doublets.json`*, `analysis/lane_510_gated.json`*
+* **K-INST-133** [established]: The zero-freedom search that the corrected mechanism implies is faster and much weaker: at five hundred twelve restarts a gated plant at length eight is recovered to hit 0.38 and at twelve to 0.08, against the 1.00 that the slacked dynamic-program search reaches at two hundred fifty-six, while a correct key would score the cleartext's own -13.005 against the -13.43 and -13.13 the search settles for.
+  * So the drop slack the map has been paying for is not only a cost: it is a smoothing device. Allowing the alignment to wander, and paying for it, gives the objective a gradient that a deterministic decode does not have - which is why eleven lengths could be read with the slacked search and cannot be read without it. The right reading of K-INST-129 and K-INST-132 is therefore a correction to the model and to what a negative means, not an instruction to throw the instrument away.
+  * evidence: `analysis/lane_511_gated_search.json`*, `analysis/lane_511_gated_search.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2546,6 +2549,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Two deterministic decoders applied to all unsolved blocks under their best twelve-rune keys: dropfree (one key advance a rune, bare F written as F and not turning the key) and gated (the same, except that an output rune equal to its predecessor forces one skipped key rune - the repair a no-repeat encipherer would make). Five shuffles of each block, decoded the same way, as the null.
   * result: Nothing separates. Dropfree gives -0.2437 to +0.0599 over the block's own shuffle, median -0.0483; gated -0.3373 to +0.0869, median -0.0345. The gated rule fires on 3.05 per cent of real runes and 3.08 per cent of shuffled ones, so its firing rate is not a signature either - and at the best known keys the corpus still sits below its own shuffles, with or without the freedom.
   * artifacts: `analysis/lane_510_gated.json`
+* **EXP-510-GATED-SEARCH** [negative] K-INST-132 says the mechanism is a repaired repeat, which makes a decode a plain function of the key - no dynamic program, tens of microseconds a key. If the objective is also the right one, a search under it should reach further per second than the slacked search that every negative in this map rests on.
+  * method: An encoder that implements the repair (advance the key twice when the output would repeat, at the measured 0.807), plants at lengths eight, twelve and sixteen from the map's own cleartext, then coordinate ascent on the gated score alone - no dynamic program, no alignment freedom - at sixty-four and five hundred twelve restarts.
+  * result: Faster and weaker. At sixty-four restarts the hits are 0.12, 0.08 and 0.19; at five hundred twelve, eight reaches 0.38 and twelve stays at 0.08, in 100 and 146 seconds. A correct key scores the cleartext's own -13.005, and the search settles around -13.43 and -13.13, so it improves the score without recovering the key: the objective has almost no gradient, because a wrong rune in one key position spoils only every L-th rune and neighbouring errors cost little.
+  * artifacts: `analysis/lane_511_gated_search.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

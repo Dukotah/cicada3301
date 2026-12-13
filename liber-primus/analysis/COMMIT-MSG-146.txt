@@ -1,0 +1,21 @@
+Try the search the corrected mechanism asks for - and learn why the map has been paying for slack
+
+K-INST-132 makes the decode a plain function of the key: no dynamic program, no alignment freedom, tens of microseconds a
+key.  If the objective were also right, that should reach further per second than anything the map has.  It does not
+(EXP-510, K-INST-133):
+
+    length  restarts   hit    time      a correct key would score   the search settles at
+    8       512        0.38   100 s     -13.005                     -13.43
+    12      512        0.08   146 s     -13.005                     -13.13
+
+It improves the score without recovering the key, because the objective has almost no gradient: a wrong rune in one key
+position spoils only every L-th rune, and a neighbouring error costs little.
+
+So the drop slack the map has been paying for is not only a cost - it is a smoothing device.  Letting the alignment wander,
+and charging for it, gives the objective a gradient that a deterministic decode does not have.  That is why eleven lengths
+could be read with the slacked search and cannot be read without it, and why the right reading of K-INST-129 and
+K-INST-132 is a correction to the model and to what a negative means, not an instruction to throw the instrument away.
+
+Still running: the corpus at fifteen (4 of 56), the phrase pass at 17-24 (46 of 56), the deletion sweep.
+
+New: analysis/lane_511_gated_search.py, analysis/rec_468.py
