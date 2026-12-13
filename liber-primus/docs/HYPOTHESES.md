@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 251 |
+| ПРОВЕРЕНО | 252 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 74 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 298 |
-| **всего записей** | **702** |
+| экспериментов всего | 299 |
+| **всего записей** | **704** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -194,6 +194,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-164` | The library running-key sweep's hit criterion, fixed with one of 56 pages read: a candidate counts only if (i) its stage-1 quadgram score exceeds its own page's median over all 95 texts and both sign… | Written down before the sweep completes because this map's recurring failure is a criterion chosen after seeing the numbers - the corpus medians that looked like a null artefact, the near miss that was a mapping artefact. The three conditions are deliberately conjunctive and each has a measured reference: 1.0 nat is b… | `lane_529_texts_fast.py` |
 | `K-INST-165` | The corpus has been read at 12, 14 and 15 runes and nowhere else, so 10, 11 and 13 are interior gaps of the periodic space rather than closed lengths. Their bar, registered before any of them finishe… | Two gaps are deliberate and one is an oversight worth naming: 12 and 14 were read first because 15 was expensive, and the lengths between them were simply never queued, which in a map whose whole discipline is coverage is the same error as an unclosed class. The intervals matter because a repeating-key search that ski… | `lane_503_corpus.py` |
 | `K-INST-166` | The periodic-key search reads the same band at every length tried: medians across lengths 10 to 15 span 0.114 nats (-13.1486 to -13.2628) against a plant band of -11.35, so no length stands out and t… | The point of the table is that a negative per length is weaker than a statement across lengths: if the missing thing were the key length, the right length should separate; nothing separates by 0.114 nats over six lengths, while the same instrument recovers plants of those lengths at hit 1.00. The closest block is reco… | `lane_531_bands.py` |
+| `K-INST-167` | Every corpus read in this map has been additive: lane 503's decoder computes p = c - k and nothing else, so Beaufort (c = k - p), variant Beaufort and the atbash-sign variants have never been tested… | Found by asking what the existing runs vary: they vary length, restarts, alphabet and null, and not sign. That is the third interior gap of this kind after the skipped lengths 10, 11 and 13 (K-INST-165) and the library's mechanism (K-INST-164) - the same failure mode as the unclosed class, and cheap to name and close.… | `lane_532_beaufort.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
@@ -752,6 +753,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-535-REACH-16-LADDER` | Is 256 restarts enough to find a sixteen-rune key, or does that length need 1024? | negative | `` |
 | `EXP-536-GENERATOR-GRID` | Does any generator family, raw or redrawn, read an unsolved block at 1000 seeds a page? | negative | `` |
 | `EXP-537-BANDS` | Do the corpus reads differ by key length, and does the best block anywhere survive its own searched shuffle? | negative | `` |
+| `EXP-538-BEAUFORT-PLANT` | Does negating the ciphertext turn the additive search into a Beaufort search that actually recovers a Beaufort plant? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

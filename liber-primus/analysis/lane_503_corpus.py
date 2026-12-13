@@ -27,6 +27,7 @@ from lane_503_em_climb import climb_em  # noqa: E402
 PATH = os.environ.get("LP_CORPUS_PATH") or os.path.join(HERE, "lane_503_corpus.json")
 IDX = l384.IDX
 RESTARTS = 256
+NEGATE = os.environ.get("LP_NEGATE") == "1"
 
 
 def mode_pages(out, lengths, restarts):
@@ -39,6 +40,9 @@ def mode_pages(out, lengths, restarts):
             if tag in rows:
                 continue
             ct = np.asarray([IDX[c] for c in pages[page - 1] if c in IDX], dtype=np.int64)
+            if NEGATE:
+                # Beaufort: c = k - p decodes as p = k - c, which is the same additive search on the negated ciphertext
+                ct = (-ct) % 29
             if len(ct) < L + 40:
                 continue
             t0 = time.time()

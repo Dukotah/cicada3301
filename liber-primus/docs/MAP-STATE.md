@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **404** — bounded 74, established 251, open 23, superseded 49, unverified 7
+claims: **405** — bounded 74, established 252, open 23, superseded 49, unverified 7
 
-experiments: **298**
+experiments: **299**
 
 ## Frontier
 
@@ -982,6 +982,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-166** [established]: The periodic-key search reads the same band at every length tried: medians across lengths 10 to 15 span 0.114 nats (-13.1486 to -13.2628) against a plant band of -11.35, so no length stands out and the family fails uniformly rather than at some untried length. The single closest block anywhere - page 65 at length fourteen, -11.9418, 0.59 from the plant band - is beaten by its own searched shuffles at -11.7895.
   * The point of the table is that a negative per length is weaker than a statement across lengths: if the missing thing were the key length, the right length should separate; nothing separates by 0.114 nats over six lengths, while the same instrument recovers plants of those lengths at hit 1.00. The closest block is recorded because it is the number a reader will find most suggestive - 0.59 nats is close - and the reason it is not evidence is the searched shuffle, which is the only honest null for a fitted key (K-INST-114, K-INST-141) and which reaches higher than the block itself. The null here…
   * evidence: `analysis/lane_531_bands.py`*, `analysis/lane_531_bands.json`*
+* **K-INST-167** [established]: Every corpus read in this map has been additive: lane 503's decoder computes p = c - k and nothing else, so Beaufort (c = k - p), variant Beaufort and the atbash-sign variants have never been tested against the corpus under the repair mechanism. The gap is closed for the price of a negation, because p = k - c is the same additive search on the negated ciphertext with the negated key - and that search recovers a Beaufort plant whole at length six (hit 1.000, 512 restarts, 169 s).
+  * Found by asking what the existing runs vary: they vary length, restarts, alphabet and null, and not sign. That is the third interior gap of this kind after the skipped lengths 10, 11 and 13 (K-INST-165) and the library's mechanism (K-INST-164) - the same failure mode as the unclosed class, and cheap to name and close. Recorded with its caveat: the length-twelve plant had not finished when the corpus pass at that length was launched, so the run's validity rests on the six-rune check until twelve confirms, and the run is on its own checkpoint precisely so it can be thrown away.
+  * evidence: `analysis/lane_532_beaufort.py`*, `analysis/lane_532_beaufort.json`*, `analysis/lane_503_corpus.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2782,6 +2785,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Collect every block read so far at lengths 10 to 15, report median and best per length against the -11.35 plant band, then take the single best block overall and run the same search on three shuffles of it at 256 restarts.
   * result: medians span 0.114 nats across the six lengths (-13.1486 at fifteen to -13.2628 at twelve), so no length stands out. The closest block anywhere is page 65 at length fourteen, -11.9418, only 0.59 from the plant band - and its own searched shuffles reach -11.7895, so the shuffle wins.
   * artifacts: `analysis/lane_531_bands.json`
+* **EXP-538-BEAUFORT-PLANT** [pass] Does negating the ciphertext turn the additive search into a Beaufort search that actually recovers a Beaufort plant?
+  * method: Encipher the book's cleartext as c = k - p with the repair rule (the key steps on when the rune about to be written would repeat), negate the result, then run the same hard-EM search the corpus rows use on the negated ciphertext and compare the found key with the negated true key.
+  * result: at length six with 512 restarts the plant comes back whole: hit 1.000, score -2695.73 in 169 s. The length-twelve plant was still running when this was written, so the corpus pass at that length was started against the six-rune validation and will be discarded if twelve disagrees.
+  * artifacts: `analysis/lane_532_beaufort.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
