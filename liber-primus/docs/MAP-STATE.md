@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **366** — bounded 71, established 218, open 22, superseded 48, unverified 7
+claims: **367** — bounded 71, established 219, open 22, superseded 48, unverified 7
 
 experiments: **270**
 
@@ -861,6 +861,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-131** [established]: Removing the dynamic program's freedom does not make the corpus separate from its own shuffles: a dropfree decode of every unsolved block under its best twelve-rune key sits -0.2437 to +0.0599 over the block's own shuffle (median -0.0483) and a gated decode -0.3373 to +0.0869 (median -0.0345), and the gate fires on 3.05 per cent of real runes against 3.08 per cent of shuffled ones.
   * Recorded because it is the obvious next idea after K-INST-129, and because it fails for a reason worth keeping: the repair gate is triggered by the *decoded* output repeating, and a random key makes that happen at 1/29 whatever the ciphertext is, so the gate cannot act as a signature. What would separate, if the second reading of K-INST-130 is right, is a decoder that exploits the key stream having no adjacent equal runes - a constraint on the key, not on the output.
   * evidence: `analysis/lane_510_gated.json`*, `analysis/lane_510_gated.py`*
+* **K-INST-132** [established]: The corpus's missing doublets are a repaired repeat, not a deleted rune: 88 surviving doubles in 12 985 pairs is 0.678 per cent against the 3.448 a uniform stream gives, a retention of 0.197, which is the 0.193 the map measured independently from the doublet statistic (K-STAT-23). The rival reading - a key stream filtered so that no two consecutive key runes are equal - would leave the ciphertext repeating whenever the plaintext difference matches the key difference, about 3.36 per cent of positions, twenty-six times what is observed, and could only be rescued by a plaintext whose rune differ…
+  * So the encoder suppressed about four repeats in five by advancing its key an extra step rather than by dropping the rune, which means the plaintext survives the suppression and a decoder only has to find the repairs. That decoder is deterministic and lane 510 built it: at each position compute c_i - key[j]; if it equals the previous output, the encipherer must have used key[j+1]. It fires on 3.05 per cent of real runes under the best known keys, so nothing separates yet - but the arithmetic here says what to change next: the prior, not the decoder's form. A drop should cost almost nothing whe…
+  * evidence: `analysis/lane_509_doublets.json`*, `analysis/lane_510_gated.json`*
 
 ### 3. Statistics of the enciphered block
 

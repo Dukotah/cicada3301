@@ -1,0 +1,24 @@
+Decide the fork with arithmetic: the corpus repairs its repeats, it does not delete them
+
+K-INST-130 left two readings of the corpus's missing doublets and no way to choose between them from the doublet count
+alone.  There is a way, and it is a division (K-INST-132):
+
+    observed           88 doubles in 12 985 pairs     0.678 %
+    a uniform stream                              3.448 %
+    retention                                     0.197     against the 0.193 K-STAT-23 measured independently
+
+    rival reading - key stream with no adjacent equal runes - predicts the ciphertext repeating whenever the plaintext
+    difference matches the key difference, about 3.36 % of positions, twenty-six times the observation
+
+So the encipherer suppressed about four repeats in five by advancing its key an extra step, not by deleting the rune.
+The plaintext survives the suppression; a decoder only has to find the repairs, and the repair is deterministic: compute
+c_i - key[j], and if it equals the previous output, the encipherer must have used key[j+1].  Lane 510's gated decode is
+therefore the maximum-likelihood reading under the corrected prior, not an approximation - and under it the corpus still
+sits below its own shuffles (median -0.0345).  That is the strongest form of the family's negative the map has: with the
+DP's slack removed and the mechanism's own repair rule in its place, nothing separates.
+
+An independent consequence, worth stating because it is easy to get backwards: the two solved pages do not repair
+anything (3.10 per cent doubles, normal), so the suppression was applied to the unsolved pages and not to them.  The
+unsolved pages were enciphered by a process the solved pages do not share.
+
+New: analysis/rec_467.py
