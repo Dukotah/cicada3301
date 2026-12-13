@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 260 |
+| ПРОВЕРЕНО | 262 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 74 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 306 |
-| **всего записей** | **719** |
+| экспериментов всего | 308 |
+| **всего записей** | **723** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -204,6 +204,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-173` | The interior lengths are decided and negative under the bar K-INST-165 registered before they finished: ten reads 56 blocks with a best of -12.2394 and none at the bar, eleven 56 blocks with -12.2756… | This is the closure the map owed itself: the lengths between twelve and fifteen were never queued, which in a campaign whose discipline is coverage is the same error as an unclosed class, and K-INST-165 registered the bar rather than repairing the gap after the fact. The one block that reached the bar is the shortest… | `lane_503_corpus10.json` |
 | `K-INST-174` | The corpus score rises with the key length, and the rise is the parameter count rather than the book: medians over the six lengths are monotone, -13.2797, -13.2657, -13.2628, -13.2241, -13.1977, -13.… | K-INST-166 read the flat band across lengths as the family failing uniformly; the completed reads change the sign of that statement, because the small trend is not flat and has exactly the direction a maximum over more parameters takes on the same noise. The consequence is measurable and it matters for what is running… | `lane_534_ladder.json` |
 | `K-INST-175` | The sign gap is closed on the corpus and could not have held the solution: read as Beaufort over all 56 blocks the best block is -12.1543 (page 65) with a median of -13.2391 and nothing at the bar, a… | Worth stating plainly because a coverage gap and a failed class are different things: the gap was real (every earlier read in this map computed p = c - k and nothing else, K-INST-167), and closing it was right, but an isomorphism cannot add statistical power, so the agreement of the two ceilings is an implementation c… | `lane_503_corpus12_beaufort.json` |
+| `K-INST-176` | The -12.0 bar retires at the lengths now being read, and the per-block shuffle is the whole criterion: at 1024 restarts page 65's own search on shuffles reaches -11.5584 at sixteen, -11.6259 at seven… | Registered before the sixteen, seventeen and eighteen reads finish, because the order matters: the bar was fixed at 512 restarts for the interior lengths (K-INST-165) and the reads in flight run at 1024, so carrying the number across would have been a criterion chosen after seeing which blocks clear it. What replaces… | `lane_534_ceiling.json` |
+| `K-INST-177` | The block that comes closest to the bar is at the noise floor at every length the corpus has been read at. Page 65's excess over its own searched shuffle, from ten to eighteen: +0.010, -0.300, -0.010… | One block under nine different parameter counts is a stronger statement than nine blocks each tested once, because the same text is being asked the same question and answering nothing every time: if the periodic family were right at some length, this is the block that should show it - it is the shortest, which is why… | `lane_534_ceiling.json` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
 | `K-INST-20` | Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and mer… | Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>… | `lane_340_six_keys.py` |
@@ -762,8 +764,10 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-533-PAGE-INVENTORY` | Which pages are actually present in the transcription this campaign's instruments read, and are the code pages among them? | negative | `` |
 | `EXP-533-REPRO-161` | Does lane 503's own gaps mode, run again from the tree as it stands, reproduce K-INST-161's sixteen-rune result? | pass | `` |
 | `EXP-534-BEAUFORT-CORPUS` | Does the Beaufort reading, which this map never ran on the corpus, hold anything at the bar? | negative | `` |
+| `EXP-534-CEILING` | What does the search's own noise ceiling look like at the lengths now being read, at the budget those reads use? | negative | `` |
 | `EXP-534-INTERIOR` | Do the interior lengths 10, 11 and 13, and the fifteen-rune read, clear the bar K-INST-165 registered before any of them finished? | negative | `` |
 | `EXP-534-LADDER` | Does the rise of the score with key length belong to the block or to the fit? | negative | `` |
+| `EXP-534-ONEBLOCK` | On the block that comes closest to the bar, is there any length at which the block beats its own shuffle? | negative | `` |
 | `EXP-534-REACH-16` | Can the cheap search find a sixteen-rune key when it is withheld? | pass | `` |
 | `EXP-535-REACH-16-LADDER` | Is 256 restarts enough to find a sixteen-rune key, or does that length need 1024? | negative | `` |
 | `EXP-536-GENERATOR-GRID` | Does any generator family, raw or redrawn, read an unsolved block at 1000 seeds a page? | negative | `` |

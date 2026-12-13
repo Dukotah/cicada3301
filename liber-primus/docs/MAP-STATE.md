@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **413** — bounded 74, established 260, open 23, superseded 49, unverified 7
+claims: **415** — bounded 74, established 262, open 23, superseded 49, unverified 7
 
-experiments: **306**
+experiments: **308**
 
 ## Frontier
 
@@ -1009,6 +1009,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-175** [established]: The sign gap is closed on the corpus and could not have held the solution: read as Beaufort over all 56 blocks the best block is -12.1543 (page 65) with a median of -13.2391 and nothing at the bar, and because negating the ciphertext turns the Beaufort search into the additive search with the negated key, the two readings are the same landscape - which the ceilings show, -12.1543 against -12.1476, 0.0067 apart.
   * Worth stating plainly because a coverage gap and a failed class are different things: the gap was real (every earlier read in this map computed p = c - k and nothing else, K-INST-167), and closing it was right, but an isomorphism cannot add statistical power, so the agreement of the two ceilings is an implementation check on the negation rather than a second, independent negative. The distinction matters for how the corpus of negatives is counted: this one is coverage, not evidence.
   * evidence: `analysis/lane_503_corpus12_beaufort.json`*, `analysis/lane_532_beaufort.py`*
+* **K-INST-176** [established]: The -12.0 bar retires at the lengths now being read, and the per-block shuffle is the whole criterion: at 1024 restarts page 65's own search on shuffles reaches -11.5584 at sixteen, -11.6259 at seventeen and -11.4028 at eighteen, all above the bar, while the block itself reaches -11.7281, -11.6025 and -11.4333. A bar-only rule would therefore call the same block a hit at three lengths where its own shuffle matches or beats it, which is what K-INST-174 predicted from the parameter count and this measures directly.
+  * Registered before the sixteen, seventeen and eighteen reads finish, because the order matters: the bar was fixed at 512 restarts for the interior lengths (K-INST-165) and the reads in flight run at 1024, so carrying the number across would have been a criterion chosen after seeing which blocks clear it. What replaces it is the clause K-INST-165 already carried as a conjunct - a block counts only if it beats the best of its own searched shuffles at the same budget - now promoted to the whole test at these lengths. The reads' rows are recorded with their nulls for exactly this reason.
+  * evidence: `analysis/lane_534_ceiling.json`*, `analysis/lane_534_corpus_batch.py`*
+* **K-INST-177** [established]: The block that comes closest to the bar is at the noise floor at every length the corpus has been read at. Page 65's excess over its own searched shuffle, from ten to eighteen: +0.010, -0.300, -0.010, -0.158, -0.080, -0.102, -0.170, +0.023, -0.031 - negative at eight of nine settings, mean -0.09, no trend with length, while both the block and its shuffles rise by about 0.8 nats across the same ladder.
+  * One block under nine different parameter counts is a stronger statement than nine blocks each tested once, because the same text is being asked the same question and answering nothing every time: if the periodic family were right at some length, this is the block that should show it - it is the shortest, which is why it clears the bar first, and the closest to the plant band at every length. It is also the block a reader will keep finding in the tables, so the row is worth having in one place with its nine nulls beside it.
+  * evidence: `analysis/lane_534_ceiling.json`*, `analysis/lane_534_ladder.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2813,6 +2819,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Negate every block's ciphertext, so that p = k - c becomes the additive search p = -c - k' with k' = -k, and run the same batched climb at 512 restarts over all 56 unsolved blocks.
   * result: negative, and identical in shape to the additive read: 56 blocks, best -12.1543 on page 65, median -13.2391, nothing at the -12.0 bar. The best values agree with the additive read's own ceiling (-12.1476) to 0.0067 nats, which is what the isomorphism predicts rather than a coincidence.
   * artifacts: `analysis/lane_503_corpus12_beaufort.json`
+* **EXP-534-CEILING** [negative] What does the search's own noise ceiling look like at the lengths now being read, at the budget those reads use?
+  * method: Run the same ladder on two blocks and two shuffles of each at 1024 restarts - the budget the sixteen-, seventeen- and eighteen-rune corpus reads use - at each of those three lengths, and compare the block with its own shuffles.
+  * result: the ceiling is above the registered bar at every one of the three lengths. Page 65: block and shuffle -11.7281 / -11.5584 at sixteen, -11.6025 / -11.6259 at seventeen, -11.4333 / -11.4028 at eighteen. Page 48: -12.5487 / -12.4806, -12.4771 / -12.3119, -12.4589 / -12.4309. So a bar-only rule would call page 65 a hit at all three lengths, and at seventeen its shuffle is within 0.023 nats of it.
+  * artifacts: `analysis/lane_534_ceiling.json`
 * **EXP-534-INTERIOR** [negative] Do the interior lengths 10, 11 and 13, and the fifteen-rune read, clear the bar K-INST-165 registered before any of them finished?
   * method: Read every unsolved block at each length at 512 restarts (1024 at fifteen), take each block's per-window quadgram score, and search each block that reaches -12.0 on shuffles of itself the same way, which is the only honest null for a search (K-INST-114).
   * result: negative at every length. Ten: 56 blocks, best -12.2394, none at the bar. Eleven: 56 blocks, best -12.2756, none at the bar. Fifteen: 56 blocks, best -11.8174 on page 65 - the one block over the bar - and that block's own three shuffles reach -11.7158, above it, excess -0.1016. Page 72 at -12.0177 does not reach the bar in any case and its shuffles reach -12.1786. Thirteen stands at 53 of 56 with a best of -12.7091, nowhere near the bar.
@@ -2821,6 +2831,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Run the same search at lengths 10 to 15 on page 65 - the closest block anywhere - and on two shuffles of the same block, at 512 restarts, and compare the two ladders.
   * result: the rise is the fit. The block climbs from -12.2394 at ten to -11.8174 at fifteen, +0.422; its shuffles climb from -12.2498 to -11.7158, +0.534, so the null rises at least as fast as the block, and at five of the six lengths the shuffle is at or above the block (excess +0.0104, -0.2996, -0.0098, -0.1575, -0.0795, -0.1016).
   * artifacts: `analysis/lane_534_ladder.json`
+* **EXP-534-ONEBLOCK** [negative] On the block that comes closest to the bar, is there any length at which the block beats its own shuffle?
+  * method: Ladder the same search over page 65 from length ten to eighteen - the whole periodic space the corpus has now been read at - against two or three shuffles of that block at the same budget, and tabulate the excess.
+  * result: no. Excess is +0.010 (10), -0.300 (11), -0.010 (12), -0.158 (13), -0.080 (14), -0.102 (15), -0.170 (16), +0.023 (17), -0.031 (18): negative at eight of nine settings, mean -0.09, no trend with length. Both the block and its shuffles rise with length, the block by 0.81 nats from ten to eighteen.
+  * artifacts: `analysis/lane_534_ceiling.json`
 * **EXP-534-REACH-16** [pass] Can the cheap search find a sixteen-rune key when it is withheld?
   * method: lane_503_em_climb.py gaps at 1024 restarts on a plant built the way the corpus rows are: the book's cleartext, a random key of the asked length, F-interrupters at 1.8 % of positions, and 3.4 % dropped key runes. Hit is the best cyclic-rotation agreement with the planted key.
   * result: hit 1.00 with score -2733.07 in 1042.9 s: a sixteen-rune key is found whole at the settings the corpus read uses, so that read has power at sixteen. At 1024 restarts the cost is 17.4 minutes a block, so the full 56-block pass is about sixteen hours of one core.
