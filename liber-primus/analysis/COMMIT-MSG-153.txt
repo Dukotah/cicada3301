@@ -1,0 +1,18 @@
+Coincidence cannot screen a mechanism that repairs repeats; the search now works at eight
+
+The natural screen after K-INST-138 was the coincidence test: where the key turns once, a repeated plaintext rune forces a
+repeated ciphertext rune, so the true key should score 100 per cent and wrong keys about 0.7.  It does not work, and the
+reason is structural (EXP-516, K-INST-140):
+
+    true key on a plant      0 of 6 (L=6), 0 of 10 (L=8) decoded doublets coincide
+    twenty random keys       median 0.000, max 0.000
+    47 twelve-rune candidates  median 0.000 over 314 doublets
+
+A decoded doublet at an unturned phase is exactly the event the repair removes.  The mechanism deletes the evidence the
+screen was built to count, and what survives is the 0.197 tail the map already measures - which the repair Viterbi
+normalises by construction, so its score needs no such screen.
+
+Meanwhile the search itself crossed another length: length eight comes back exactly with the key withheld - hit 1.00,
+cleartext 1.0000 - at eight restarts and 178 seconds, twice the length-six price and the same exactness.
+
+New: analysis/lane_516_coincidence.py, analysis/rec_475.py

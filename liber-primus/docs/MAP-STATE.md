@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **374** — bounded 73, established 223, open 22, superseded 49, unverified 7
+claims: **375** — bounded 73, established 224, open 22, superseded 49, unverified 7
 
-experiments: **276**
+experiments: **277**
 
 ## Frontier
 
@@ -891,6 +891,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-139** [established]: The repair-aware search recovers a planted six-rune key with the key unknown - hit 1.00 and the cleartext back to 1.0000 - at eight restarts and ninety-five seconds a plant, at repair probabilities 0.8 and 1.0. It is the first instrument in this map that both inverts the mechanism exactly (K-INST-138) and searches over keys, which is the combination every reopened family needs.
   * Its price is the thing to plan around: a ninety-five second plant at two hundred forty runes and length six, against the one-minute block the slacked instrument gave at length twelve - the exact inverse is more expensive per key and cheaper per restart only because it cannot waste moves on alignment freedom. The next measurements are its reach in length and its behaviour on the reopened generator families, both with a pre-registered bar rather than after the fact.
   * evidence: `analysis/lane_515_repair_search.py`*, `analysis/lane_515_repair_search.json`*
+* **K-INST-140** [established]: The coincidence screen cannot work under the repair model: with the true key supplied, a repair plant yields 0 of 6 and 0 of 10 decoded doublets on unturned phases that coincide with ciphertext doublets - identical to twenty random keys - and the map's forty-seven twelve-rune candidates give a median of 0.000 over 314 doublets. A decoded doublet at an unturned phase is exactly the event the repair suppresses, so the mechanism removes the evidence the screen counts.
+  * Recorded because it is the natural next idea after K-INST-138 and it fails for a reason that generalises: any screen built on the invariant 'repeats propagate' is void in a construction that repairs repeats. What is invariant instead is the *rate* of surviving doubles - 0.197 of what a uniform stream would give (K-INST-132) - and the repair Viterbi already normalises that away by construction, which is why its score needs no such screen. The productive residue of the idea is the constraint at the repair itself, already used inside the decoder: repair is allowed only where c_i = prev_c - k[j] …
+  * evidence: `analysis/lane_516_coincidence.json`*, `analysis/lane_516_coincidence.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2597,6 +2600,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Plants from the map's cleartext with the repair rule at 0.8 and 1.0, keys withheld; coordinate ascent on the repair Viterbi score - all twenty-nine values at each key position, sweep until no move helps, then a fresh random restart - at two hundred forty runes.
   * result: It recovers the key on the first length tested. At length six the planted key comes back exactly (hit 1.00) with the cleartext recovered to 1.0000, at eight restarts and ninety-five seconds a plant, at both repair rates. Longer lengths were still running when this was recorded, so the reach of the search is not yet measured; what is measured is that the inverse and the search agree on a plant whose key nothing supplied.
   * artifacts: `analysis/lane_515_repair_search.py`
+* **EXP-516-COINCIDENCE** [negative] Where the key turns once, a repeated plaintext rune forces a repeated ciphertext rune, so under the true key every decoded doublet should sit on an observed ciphertext doublet. Does that make a screen with ~100 per cent separation for the right key and ~0.7 per cent for wrong ones?
+  * method: Decode each candidate with the repair Viterbi, then count decoded doublets on positions where the phase advanced by exactly one, and how many of those sit on a ciphertext doublet. Calibrated on repair plants whose key is known, against twenty random keys each, then run over the map's forty-seven twelve-rune candidates.
+  * result: The screen is degenerate: the true key scores 0 of 6 and 0 of 10 decoded doublets coinciding, exactly like twenty random keys, and the candidates give a median of 0.000 with 314 doublets over forty-seven keys. The reason is structural - a decoded doublet at an unturned phase is precisely what the repair removes, so the mechanism deletes the events the screen was built to count, and what survives is the 0.197 tail.
+  * artifacts: `analysis/lane_516_coincidence.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
