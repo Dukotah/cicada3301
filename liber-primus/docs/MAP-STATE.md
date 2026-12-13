@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **390** — bounded 73, established 238, open 23, superseded 49, unverified 7
+claims: **391** — bounded 73, established 239, open 23, superseded 49, unverified 7
 
 experiments: **289**
 
@@ -937,6 +937,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `docs/UPSTREAM-SYNC-2026-12-13.md`*, `challenges/examples/c9_vnull_luxia.py`
 * **K-INST-154** [established]: A page-level plaintext screen with 0.62 power now exists and separates cleanly: at a threshold of 1.786 set at 1% false-positive rate over 12 001 negatives, windows of 12 runes pass at 12.4 % on 03.jpg's printed plaintext, 9.7 % on 14.jpg's and 4.4 % on a run of the book's cleartext, against 0 % for a shuffled cleartext page and 0 % for uniform runes. Against it, all 56 unsolved blocks read 0 % raw and at most 0.68 % decoded under their best stored key (mean 0.01 %) - the null's own rate.
   * This is what K-INST-152 asked for: the map's negative on twelve-, fourteen- and fifteen-rune keys was produced with a 0.408-power quadgram screen, and re-read with a 0.62-power one it does not move - the best of 56 stored decodes sits where chance puts a page, so the negative is now bounded by the stronger instrument rather than the weaker. The page-level form is what makes it decisive: at 1 % per window a wrong decode of a 250-rune page flags about 2.5 windows, a genuine plaintext page flags 25-30, and the observed maximum is 1.7. The caveat is 04.jpg, whose printed plaintext is only 25 wind…
+  * evidence: `analysis/lane_523_pagescreen.py`*, `analysis/lane_523_pagescreen.json`*
+* **K-INST-155** [established]: The decode-then-screen pipeline does not flag noise at page level: decoding 03.jpg's own English with forty random twelve-rune keys through the exact repair decoder and screening the result flags 0 of 258 windows in every trial (mean 0.0000, max 0.0000), against the 1% per-window the threshold allows. Genuine plaintext pages flag 4.4-12.4% of their windows under the same screen, so the two are separated by a factor of ten at the page level and not merely on synthetic windows.
+  * Measured because the two halves of the pipeline are separately calibrated and the product is what the corpus numbers actually rest on: the threshold is set on synthetic negatives, the repair decoder is exact on its own fixtures, and nothing until now had put the two together on real English. It is also the control that makes K-INST-154's negative readable - a stored decode flagging 0-1.7 windows of 250 is what a wrong key produces on a page that is known to be English, so the corpus's max of 0.68% is not a weak screen failing to see, it is the screen behaving exactly as it does on noise.
   * evidence: `analysis/lane_523_pagescreen.py`*, `analysis/lane_523_pagescreen.json`*
 
 ### 3. Statistics of the enciphered block

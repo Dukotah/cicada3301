@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 238 |
+| ПРОВЕРЕНО | 239 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
 | экспериментов всего | 289 |
-| **всего записей** | **679** |
+| **всего записей** | **680** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -180,6 +180,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-152` | Our own short-window screens are the weaker instrument by a measured margin: the upstream C2 recognizer reads 0.621 mean TPR at 1% false-positive rate over windows of 6-12 runes (L6 0.439, L8 0.644,… | This does not void those negatives, and it is recorded in the bounded sense rather than the established one on purpose: 'nothing in the space looks like plaintext to a 0.41-power screen' is what K-INST-127 and K-INST-128's corpus row actually say, and the space deserves a re-screen at 0.62 before it is called empty. I… | `UPSTREAM-SYNC-2026-12-13.md` |
 | `K-INST-153` | The null-insertion family now has a reader in this tree that our own gates never produced: upstream's C9 crossing recovers 0.88 and 0.95 of V-NULL plants on two fresh seeds with wrong-key false-posit… | Recorded because the stopped V-DELETE GPU sweep (K-INST-134) was circling precisely this construction with no wrong-key false-positive rate to calibrate against, and because it makes the next family campaign concrete: run the null-insertion reader over the corpus with generator streams, rather than re-running a deleti… | `UPSTREAM-SYNC-2026-12-13.md` |
 | `K-INST-154` | A page-level plaintext screen with 0.62 power now exists and separates cleanly: at a threshold of 1.786 set at 1% false-positive rate over 12 001 negatives, windows of 12 runes pass at 12.4 % on 03.j… | This is what K-INST-152 asked for: the map's negative on twelve-, fourteen- and fifteen-rune keys was produced with a 0.408-power quadgram screen, and re-read with a 0.62-power one it does not move - the best of 56 stored decodes sits where chance puts a page, so the negative is now bounded by the stronger instrument… | `lane_523_pagescreen.py` |
+| `K-INST-155` | The decode-then-screen pipeline does not flag noise at page level: decoding 03.jpg's own English with forty random twelve-rune keys through the exact repair decoder and screening the result flags 0 o… | Measured because the two halves of the pipeline are separately calibrated and the product is what the corpus numbers actually rest on: the threshold is set on synthetic negatives, the repair decoder is exact on its own fixtures, and nothing until now had put the two together on real English. It is also the control tha… | `lane_523_pagescreen.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |

@@ -160,9 +160,34 @@ def main():
     print("\nraw pass-rate mean %.4f max %.4f | decoded mean %s max %s"
           % (out["summary"]["raw_mean"], out["summary"]["raw_max"],
              out["summary"]["decoded_mean"], out["summary"]["decoded_max"]))
-    with open(PATH, "w") as fh:
-        json.dump(out, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+
+    # the control the synthetic nulls cannot give: the whole pipeline on a solved page with wrong keys
+    # decode 03.jpg with random twelve-rune keys through the repair decoder, then screen the decode - the pass
+    # count this produces is the false-positive rate of the instrument we actually use on the book
+    label = "03.jpg"
+    try:
+        txt = (corpus.page_by_label(label).get("plaintext") or "").upper()
+    except Exception:
+        txt = ""
+    if txt:
+        ct3 = np.asarray([int(x) for x in l384.names_to_idx("".join(ch for ch in txt if ch.isalpha()))], dtype=np.int64)
+        from lane_514_repair_hmm import decode_repair
+        import pscreen
+        QLOG = pscreen.mixture()
+        rates = []
+        for trial in range(40):
+            wrong = np.asarray([rng.randrange(N) for _ in range(12)], dtype=np.int64)
+            text, sc, phi = decode_repair(ct3, wrong, QLOG)
+            h, t = count_passes(score, text, thr)
+            rates.append(h / max(t, 1))
+        out["wrong_key_pipeline"] = dict(page=label, trials=len(rates), mean=round(float(np.mean(rates)), 4),
+                                         max=round(float(np.max(rates)), 4),
+                                         null_expectation=FPR)
+        print("wrong-key pipeline on %s: %d trials, mean %.4f, max %.4f (null %.3f)"
+              % (label, len(rates), np.mean(rates), np.max(rates), FPR))
+        with open(PATH, "w") as fh:
+            json.dump(out, fh, indent=2, sort_keys=True)
+            fh.write("\n")
     return 0
 
 
