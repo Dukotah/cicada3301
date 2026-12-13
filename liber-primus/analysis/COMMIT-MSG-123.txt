@@ -1,0 +1,20 @@
+Put the F channel inside the walk, and get a complete account of the solved pages
+
+Lane 491 read the solved pages' step structure position by position and found the walk without an F channel
+explaining the *shift* but not the runes that cause it (EXP-486): thirteen and six zero steps on the two pages, not
+one of them on an F, and no F in the decode at all.
+
+Lane 492 added the option the map's own rule states (K-COR-76): at a ciphertext F, either write F bare and leave the
+key unturned, or decode it as an ordinary rune and turn (EXP-487, K-INST-105).
+
+    03.jpg   overlap 0.9951   8 bare F of 16 ciphertext F,  1 double step
+    14.jpg   overlap 0.9970   2 bare F of 5,                 0 double steps
+    without the F channel: 0.968 and 0.985, no F emitted
+
+And where the two readings part, the walk's is the better one - "THE END OF ALL THINGS" where the rig gives "THE END
+O ALL THNGS", "THE VOICE OF THE CIRCUMFERENCE" where the rig gives "THE VOICE O THE CIRCUMFERENCE".  So the exact
+model derives ten interrupter positions where the map counted nine by hand, and it restores a rune the reference text
+the map measures against is missing.  That matters for every overlap number on the map: the ceiling is not 1.000
+against the rig.
+
+New: analysis/lane_491_skip_structure.py, analysis/lane_492_fbare.py, analysis/rec_444.py
