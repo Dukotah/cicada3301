@@ -1,8 +1,8 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is twenty-two problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C9, C11
-and C13 already crossed, C16 claimed and running) that each have a **checker you can run**, a
+What it offers instead is twenty-two problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C6, C9, C11,
+C13 and C18 already crossed, C16 claimed and running) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
 This is different from [`docs/OPEN-LANES.md`](docs/OPEN-LANES.md). A lane is a research
@@ -37,7 +37,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
 | *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(open since 2026-12-08, claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26))* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | family 1 (R26-C, R37-U1) merged ([#27](https://github.com/Dukotah/cicada3301/pull/27)): 21 of 22 register × construction cells negative as submitted, 1 not covered; ledger row waits on our re-run |
 | **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | **provisionally CROSSED by RETSAM3301** ([#31](https://github.com/Dukotah/cicada3301/issues/31)): V-PRODUCT, V-PREFIX, V-INTERVAL pass law, opacity (reference beam), readability and hygiene at two sealed seeds; full rev2 stage at those seeds running |
-| **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
+| **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* — **bound met by Luxia** ([#44](https://github.com/Dukotah/cicada3301/pull/44)) | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | **bound direction met**: 25/28 and 26/28 pre-registered directions clear stages 1-3 on two sealed seeds (23 on both, ≥ 22 effectively independent), 0/28 flag LP2; discovery direction still open |
 | **C19** | **Write a second implementation of a ledger negative** *([#45](https://github.com/Dukotah/cicada3301/issues/45))* | anyone who can read a spec and write 100 lines of Python | hours to days | `challenges/c19_second_impl.py` | >= 99.5 % agreement with our code on >= 2 targets at a sealed seed, **or** a disagreement that is our bug | none yet; our own reference reimplementation agrees on 6/6 targets |
 | **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | 0 of 3 tiers crossed; blind baseline reads 0/3 |
 | **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | in-house baseline **11–12 / 12 at 120 runes** (qualifier met), **10–11 / 12 at 60 runes**; Vigenère and unknown-offset streams are the gaps |
@@ -1050,6 +1050,8 @@ python challenges/c18_null_audit.py my_stat.py --nulls 1000 --flukes 100
 **Rough cost:** the slow part is stage 5's rejection sampling (about 2,200 draws per T7-carrying null). Your
 statistic is called once per null draw, so budget for roughly 7,000 calls in a scored run.
 
+> **Bound direction met 2026-12-13** by Luxia ([#44](https://github.com/Dukotah/cicada3301/pull/44)) on two sealed maintainer seeds: 25/28 and 26/28 directions clear stages 1-3, none flags LP2 (ledger `R49-C18-NULL-AUDIT-BOUND`). A statistic that clears all five stages, the discovery direction, is still open.
+
 ---
 
 ### C19 — Second implementation
@@ -1447,6 +1449,7 @@ gate does not carry that calibration, **C14 is an invitation to break it.**
 | **Luxia** (陆夏) | **Crossed C13** (COLLIDE): a jump-stratified rate-distortion Viterbi constructs an independent English plaintext + legal ≤31-jump shift that reproduces C rune-for-rune — confirmed here on two fresh maintainer seeds (0.88, 0.95). **V-TWOLAYER is non-identifiable at L=240** | [#35](https://github.com/Dukotah/cicada3301/pull/35), [#36](https://github.com/Dukotah/cicada3301/issues/36) |
 | **Luxia** (陆夏) | **Crossed C9** (V-NULL): an exact algebraic null-filter + joint GP-rune Viterbi reads the rejection loop the reference beam scores 0/40 — 0.88 / 0.95 on two fresh seeds, wrong-key FP 0.00, C3 gates 7/7 | [#37](https://github.com/Dukotah/cicada3301/pull/37), [#38](https://github.com/Dukotah/cicada3301/issues/38) |
 | **Luxia** (陆夏) | **Crossed C2**: a Neyman-Pearson LLR short-window recognizer hits 0.62–0.64 TPR@1%FPR (held-out registers 0.82–0.90) against the 0.408 quadgram baseline | [#34](https://github.com/Dukotah/cicada3301/pull/34), [#16](https://github.com/Dukotah/cicada3301/issues/16) |
+| **Luxia** (陆夏) | **Crossed C18** (bound direction): a pre-registered 28-direction battery of doublet-invariant statistics; 25/28 and 26/28 clear stages 1-3 on two sealed maintainer seeds (power 0.97-1.00) and none flags LP2, so LP2 matches the admitted law beyond the doublet count and T7 over ≥ 22 effectively independent directions. Also the first reader for V-BACK (R49-C9-REALPAGE-KEYFAMILIES, 22/22 negative) | [#44](https://github.com/Dukotah/cicada3301/pull/44), [#42](https://github.com/Dukotah/cicada3301/pull/42) |
 | **RETSAM3301** | **Crossed C1** (relikd book-page map restored, [#41](https://github.com/Dukotah/cicada3301/pull/41)) and **crossed C6**: a planted span in the head of a markerless source is missed 0/32 by R49-W2-LENMATCH's cleaner; prefix-retained rescan adds 346,351 windows, LP2 still zero hits | [#20](https://github.com/Dukotah/cicada3301/issues/20), ledger `R49-W2-LENMATCH-LIBRARY` |
 | **RETSAM3301** | **C17, provisionally crossed:** three constructions (V-PRODUCT, V-PREFIX, V-INTERVAL), shown not to be compositions of the four known members, pass law, opacity, readability and hygiene at two sealed seeds (rev2 stage confirming) — the beam negatives cover fewer constructions than the ledger assumed | [#31](https://github.com/Dukotah/cicada3301/issues/31) |
 

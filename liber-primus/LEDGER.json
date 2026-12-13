@@ -21,15 +21,15 @@
   "audit"
  ],
  "counts": {
-  "total": 441,
+  "total": 443,
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 149,
+   "negative": 150,
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 149,
+   "measured": 150,
    "audit": 63,
    "inconclusive": 14
   }
@@ -17650,6 +17650,76 @@
    "reproduce": "python challenges/c21_blind_lp1.py --window 0 challenges/examples/c21_baseline",
    "reopens_if": "An outside pipeline reads all 12 at 60 runes (C21), or the baseline is shown to leak key material.",
    "notes": "Calibration: the program's generic tooling does rediscover Cicada's published LP1 methods blind, which supports the LP2 negatives for those method families. Challenge C21 (#47)."
+  },
+  {
+   "id": "R49-C18-NULL-AUDIT-BOUND",
+   "round": "49/C18-null-audit",
+   "lane": "challenges/examples/c18_battery_luxia",
+   "date": "2026-12-13",
+   "status": "measured",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "LP2's 12,956-rune stream (_common.unsolved_stream()) deviates from the Round 48 / M1 admitted null law (zero increments at p0 = 86/12955, independent Uniform({1..28}) increments otherwise) in at least one of 28 pre-registered orthogonal directions beyond the doublet count and T7.",
+   "threshold": "PREREG.md + 28 standalone statistic modules committed at eighthball888/cicada3301:c18-null-audit (commit b13982e3, 2026-12-13T15:25:15Z, before any real LP2 evaluation), evaluated via unmodified challenges/c18_null_audit.py at --nulls 1000 --flukes 100 --fpr 0.01 --seed 20261213. Discovery: any stat passing Stages 1-5; Bound: >= 20 pre-registered stats passing Stages 1-3 (F1 size <= 0.01, max other-family size <= 0.02 across all 6 admitted null families, power >= 0.80 vs own F1-matched plant) with 0 flagging LP2 at Stage 4/5.",
+   "positive_control": "passed",
+   "control_detail": "Each of the 28 modules ships its own doublet-preserving F1-base plant(seed, page) evaluated on 250 planted streams in the isolated _sandbox.py child process. 27/28 cleared Stages 1-3 simultaneously (power 0.960-1.000; 24/27 at power 1.000; max cross-family size 0.007-0.017). The 28th (s10_rune_digram_chi2) also achieved power 1.000 but hit Beta(10,991) Stage-2 calibration variance (max_size = 0.028, LP2 p = 0.2150).",
+   "null": "All 7 admitted M1 null families validated against round48/M1-leak-census/census.json (1,000 draws/family = 7,000 pooled null draws per statistic, seed 20261213) plus 100 rejection-sampled T7-carrying chance nulls (236,408 draws, acceptance 0.0004) for Stage 5.",
+   "result": "Bound direction met. Sealed maintainer runs (checker unmodified, --nulls 1000 --flukes 100 --fpr 0.01): seed A 25/28 statistics clear stages 1-3, seed B 26/28 (contributor's own seed 27/28); 0/28 flag LP2 at stage 4/5 on any seed. Stage-2 misses are 0.021-0.025 vs the 0.020 cap and move between statistics across seeds (s01/s13/s27 on A, s11/s15 on B); 23 clear on both. Power 0.972-1.000. Lowest LP2 pooled p 0.040 (s01, s21); 2/28 under 0.05 vs 1.4 expected.",
+   "coverage": "28 pre-registered orthogonal statistics across 5 families on canonical LP2 (_common.unsolved_stream(), 12,956 runes): (A) higher-lag increment unigrams/transitions/echoes/circular ACF/periods 3..120 (s01-s08); (B) rune unigrams/digrams/trigram collisions/GP digraph share & stickiness (s09-s13); (C) doublet rune-value chi2/digraph share/palindromic flanks/consecutive value persistence (s14-s17); (D) 55-page unigram & increment heterogeneity, 8-section doublet dispersion, cross-page head IoC (s18-s21); (E) FFT spectral peak, multiscale variance-ratio DFA, DEFLATE/LZ77 compressibility, prime-index split, linear positional ramp, polarity runs, Bandt-Pompe order-3 ordinal patterns (s22-s28).",
+   "not_covered": [
+    "artwork, ink color, typography, or visual/pixel channels",
+    "word-separator, punctuation, or word-length channels",
+    "higher-order (>= 4-gram) or key-dependent cryptographic correlations indistinguishable without the key",
+    "deviations below each statistic's planted effect size at n = 12,956"
+   ],
+   "evidence": [
+    "challenges/examples/c18_battery_luxia/PREREG.md",
+    "challenges/examples/c18_battery_luxia/RESULTS.md",
+    "challenges/examples/c18_battery_luxia/c18_results_20261213.json",
+    "challenges/examples/c18_battery_luxia/ledger_row.json"
+   ],
+   "reproduce": "python3 challenges/c18_null_audit.py --battery challenges/examples/c18_battery_luxia/s*.py --nulls 1000 --flukes 100 --fpr 0.01 --seed 20261213 --json c18_results_20261213.json",
+   "reopens_if": "A new pre-registered statistic outside these 27 powered directions clears all 5 stages of challenges/c18_null_audit.py at --nulls 1000 --flukes 100 on a sealed maintainer seed.",
+   "notes": "Contributed by Luxia (陆夏, zhangkaige1226@gmail.com, GitHub eighthball888) with Google Antigravity, claiming Challenge C18 (#32) bound direction (27/28 >= 20 cleared Stages 1-3, 0/28 flagged LP2). Adjudicated 2026-12-13 on two maintainer seeds (6693879216161312149, 7240325051426276264; sha256 committed on #32 before running), full size; code reviewed (numpy/math/zlib only). Rank-correlation check over 150 coin nulls: effective dimension ~21.6 of 28; s02/s28 rho -0.84 (near-duplicate); bound holds without s28 (24/25 cleared; 22 on the both-seed intersection). Not done: independent plant reimplementation; commit timestamps self-attested. Credit: Luxia (eighthball888), PR #44."
+  },
+  {
+   "id": "R49-C9-REALPAGE-KEYFAMILIES",
+   "round": "49/C9-keyfamilies",
+   "lane": "round49/C9-realpage-keyfamilies",
+   "date": "2026-12-13",
+   "status": "negative",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "Under C9's V-NULL (null insertion + discard) or V-BACK (backstep j -= 1) rejection loops (mod 29, supp = 0.813), at least one of 2,202 key jobs (12 numeric streams x offsets 0-60, the p49-51 panel fwd/rev x offsets 0-255, 958 Cicada-authored key streams at offset 0), started at one of LP2's 8 canonical section starts (sign +-1, Atbash off/on), decrypts that section's first 240 runes into one of 11 language registers of panel-R36.",
+   "threshold": "PREREG.md (sha256 327b544f..., committed to eighthball888/cicada3301:c9-realpage-keyfamilies at 0f8f99fa, 2026-12-13T15:29:10Z, before any real or surrogate search): any real screen above its register's 5-surrogate null bar is a candidate; a hit requires a Stage-2 score >= the register's planted 5th percentile (2nd lowest of 20) AND human-readable language, flagged to HUMAN-ORACLE.md. Power floor >= 0.80.",
+   "positive_control": "passed",
+   "control_detail": "Per (variant, register), 20 held-out plants from the 30% tail of testhalves-r36.npz encrypted with random keys from the 2,202-job set using challenges/c9_rejection_loops.py enc_null / enc_backstep. Gate (median LCS of first 10 plants >= 0.70, run before --mode search): V-NULL 0.992-0.996, V-BACK 1.000, 22/22 pass. Power (planted Stage-1 screen strictly above null bar): 1.00 (20/20) in all 22/22 cells.",
+   "null": "Null of the max: the identical 70,464-alignment x 11-register search on 5 matched soft-0.813 surrogate LP2 streams (seeds 7301-7305, identical generator to round48/C11-realpage-keyfamilies/rpkf.py; 85, 77, 88, 83, 86 doublets per 12,956 runes vs LP2's 86); each (variant, register) bar is its maximum over all 5 surrogates.",
+   "result": "Negative in all 22 register x construction cells, every cell at power = 1.00. V-NULL: 0/11 candidates (real - bar -0.0719 to -0.0242 nats/rune; Stage-2 best falls short of planted 5th percentile by 1.057-1.834 nats/rune). V-BACK: 2/11 marginal Stage-1 candidates — GREEK (prime_gaps offset 60, s15+9, +0.0295) and NORSE (onion5 PGP hexnibbles offset 0, s3, +0.0197); both fail Stage 2 (beam_w = 256: -4.0079 vs -2.2212 and -3.9490 vs -2.6337, shortfalls 1.787 and 1.315 nats/rune) and decode to gibberish. Across all 22 cells, REAL ranks 1st among the 6 streams in 2/22 cells (chance expectation ~3.67).",
+   "coverage": "2,202 key jobs x 8 canonical LP2 section starts (stream positions 0, 729, 1874, 3612, 5506, 6527, 8051, 9640 of _common.unsolved_stream(); segments 0, 3, 8, 15+9, 23, 27, 33+91, 40) x 240-rune windows x sign +-1 x Atbash on/off x 11 registers of panel-R36, under V-NULL and V-BACK (mod 29, supp = 0.813).",
+   "not_covered": [
+    "hybrid F-interrupter variants",
+    "V-TWOLAYER (bounded in R49-C13-TWOLAYER-COLLIDE)",
+    "windows other than the 8 canonical section starts",
+    "numeric offsets > 60 and Cicada keys at offsets != 0",
+    "LP1_REAL as a register (too short for held-out plants)",
+    "non-additive ciphers or plaintext registers outside the 11 tested registers",
+    "language-agnostic SWEEPROW statistics were not persisted (R3 gap)"
+   ],
+   "three_conditionals": {
+    "key_space": "2,202 jobs (12 numeric streams x 0-60, p49-51 panel fwd/rev x 0-255, 958 Cicada keys at offset 0) x 8 section starts x 240 runes x sign +-1 x Atbash 0/1, mod 29",
+    "transition_model": "c9_screen.c: V-NULL exact global 2nd-order Viterbi MAP over the sparse null-admissibility DAG (max_run = 4, zero beam pruning); V-BACK backstep-aware beam (max_back = 3, beam_w = 24 Stage 1 / beam_w = 256 Stage 2); exact supp = 0.813 transition log-penalties",
+    "adjudicator_register": "11 trigram LMs from committed liber-primus/data/panels/panel-r36.npz (EN_MODERN, EN_KJV, LATIN, OE, DE, CY, EN_HALFVOWEL, EN_NOVOWEL, GREEK, HEBREW, NORSE); Stage-2 English word-Bayes check via challenges/examples/c9_vnull_luxia.py on EN_MODERN/EN_KJV"
+   },
+   "evidence": [
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/PREREG.md",
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/RESULTS.md",
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/c9_screen.c",
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/run_c9_realpage.py",
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/out/plants_gate.json",
+    "liber-primus/analysis/round49/C9-realpage-keyfamilies/out/results.json"
+   ],
+   "reproduce": "gcc -O3 -march=native -shared -fPIC -o liber-primus/analysis/round49/C9-realpage-keyfamilies/libc9_screen.so liber-primus/analysis/round49/C9-realpage-keyfamilies/c9_screen.c -lm && python3 liber-primus/analysis/round49/C9-realpage-keyfamilies/run_c9_realpage.py --mode gate && python3 liber-primus/analysis/round49/C9-realpage-keyfamilies/run_c9_realpage.py --mode search",
+   "reopens_if": "A key family outside these 2,202 jobs, a construction other than V-NULL / V-BACK, a plaintext register outside the 11 panel-R36 registers, or evidence that LP2's sections start at different offsets.",
+   "notes": "Contributed by Luxia (陆夏, zhangkaige1226@gmail.com, GitHub eighthball888) with Google Antigravity, answering the PR #35 invitation to point C9 machinery at real LP2 section starts; direct companion to Carcey's R48-C11-REALPAGE-KEYFAMILIES (PR #28 / Issue #29). Maintainer re-check 2026-12-13: pre-reg 0f8f99fa precedes results d29c89a5 with zero code/PREREG diff; PREREG sha256 327b544f... verified; 440/440 gate plants (job, offset, sign) regenerated and matched; per-register plant margins checked from committed JSON (V-NULL 1.02-1.80 nats/rune over the bar; V-BACK smallest OE 0.10, CY 0.75, EN_NOVOWEL 0.78). NOT re-run here: c9_screen.c build, gate scores, searches, surrogate nulls (no C compiler at review). Timestamps self-attested. No SWEEPROW (R3) store persisted: top-5 LM scores only. Adds the first reader for V-BACK (backstep beam, max_back 3; median LCS 1.000 at known key); V-BACK itself was already defined in challenges/c9_rejection_loops.py. Credit: Luxia (eighthball888), PR #42."
   }
  ],
  "round18_merged": "2026-08-26"
