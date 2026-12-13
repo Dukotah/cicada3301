@@ -1,0 +1,63 @@
+{
+  "note": "frozen from lane_520_families.json: the plants and the 200-seed null, before the grid ran",
+  "plant": {
+    "L120": {
+      "found": 6,
+      "per_window": -11.3755,
+      "recovery": 1.0,
+      "repairs": 6
+    },
+    "L240": {
+      "found": 8,
+      "per_window": -11.3676,
+      "recovery": 1.0,
+      "repairs": 8
+    }
+  },
+  "preflight": {
+    "16/glibc/raw": {
+      "family": "glibc",
+      "len": 262,
+      "max": -13.7451,
+      "median": -13.8819,
+      "p99": -13.7686,
+      "page": 16,
+      "per_seed": 0.073,
+      "seconds": 14.6,
+      "seeds": 200
+    },
+    "16/mt19937/raw": {
+      "family": "mt19937",
+      "len": 262,
+      "max": -13.7387,
+      "median": -13.8742,
+      "p99": -13.7712,
+      "page": 16,
+      "per_seed": 0.0695,
+      "seconds": 13.9,
+      "seeds": 200
+    },
+    "17/glibc/raw": {
+      "family": "glibc",
+      "len": 266,
+      "max": -13.7512,
+      "median": -13.879,
+      "p99": -13.76,
+      "page": 17,
+      "per_seed": 0.068,
+      "seconds": 13.6,
+      "seeds": 200
+    },
+    "17/mt19937/raw": {
+      "family": "mt19937",
+      "len": 266,
+      "max": -13.7725,
+      "median": -13.8768,
+      "p99": -13.7772,
+      "page": 17,
+      "per_seed": 0.0693,
+      "seconds": 13.9,
+      "seeds": 200
+    }
+  }
+}

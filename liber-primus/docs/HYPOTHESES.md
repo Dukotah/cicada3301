@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 234 |
+| ПРОВЕРЕНО | 235 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 286 |
-| **всего записей** | **671** |
+| экспериментов всего | 287 |
+| **всего записей** | **673** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -175,6 +175,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-149` | All six generator families of the reopened branch are the real generators, verified against authorities outside this code: glibc's random() and drand48 against libc through ctypes, MT19937 against th… | This is the audit the branch needed before any negative can be read from it, and the failure mode it guards is the one that already happened once in this map - keyskip with power 0.000 closed the glibc family and the closure had to be withdrawn. A family that is not the real generator can be scanned for a year and say… | `lane_520b_familycheck.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
 | `K-INST-150` | The reopened generator branch now has an instrument with measured power: a genuine encipherment (the book's cleartext, a real family stream, the repair rule) decodes at recovery 1.0000 and reads -11.… | Measured rather than asserted because the whole reopened branch rests on it: K-EX-18's exclusion of plaintext-independent keystreams is withdrawn (K-OPEN-18), the repair mechanism explains the doublet deficit, and lane 519b supplies the decoder that inverts the mechanism exactly (K-INST-147) - so the only thing missin… | `lane_520_families.py` |
+| `K-INST-151` | The repair decoder's 0.028 prior is not a free parameter: it equals (1 - retention)/29, because a repair can only occur where the rune about to be written would have repeated (1/29 of positions for a… | Worth recording because a prior that had to be tuned would make every bar provisional, and this map has already had one lane closed by an instrument whose behaviour nobody had measured. The block-level range is the honest caveat: retention is overdispersed (K-INST-142, chi-square 301 on 55 dof), so per block the deriv… | `lane_522_prior.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
@@ -721,6 +722,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-523-PERIODIC-CLEAN` | Does the periodic repair decoder (lane 514) have the same off-by-one at repaired positions that the stream decoder had? | pass | `` |
 | `EXP-524-FAMILY-FIDELITY` | Are the six generator families of the reopened branch actually the real generators? | pass | `` |
 | `EXP-525-STREAM-POWER` | What does the stream instrument read on a genuine encipherment, and what on a wrong seed? | pass | `` |
+| `EXP-526-PRIOR-CALIBRATION` | Is the repair decoder's 0.028 prior free, or the corpus's own retention - and does the bar move with it? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

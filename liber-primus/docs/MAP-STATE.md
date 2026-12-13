@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **385** — bounded 73, established 234, open 22, superseded 49, unverified 7
+claims: **386** — bounded 73, established 235, open 22, superseded 49, unverified 7
 
-experiments: **286**
+experiments: **287**
 
 ## Frontier
 
@@ -923,7 +923,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_520b_familycheck.py`*, `analysis/lane_520b_familycheck.json`*, `analysis/lane_520_families.py`*
 * **K-INST-150** [established]: The reopened generator branch now has an instrument with measured power: a genuine encipherment (the book's cleartext, a real family stream, the repair rule) decodes at recovery 1.0000 and reads -11.37 quadgram log-probability per window, while two unsolved pages over 200 wrong seeds read -13.88 at the median and -13.75 at their maximum. A hit must therefore reach its own page's plant within 0.05 nats, which is a bar 2.4 nats above the best of 200 wrong seeds, at 0.07 s per seed per page.
   * Measured rather than asserted because the whole reopened branch rests on it: K-EX-18's exclusion of plaintext-independent keystreams is withdrawn (K-OPEN-18), the repair mechanism explains the doublet deficit, and lane 519b supplies the decoder that inverts the mechanism exactly (K-INST-147) - so the only thing missing was a number saying what a hit looks like on this instrument as opposed to what a miss looks like. The pre-registration also fixes the reads that would weaken a negative: each page carries its own plant reference, so a page whose plant fails voids that page rather than the fami…
-  * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
+  * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_power.json`*
+* **K-INST-151** [established]: The repair decoder's 0.028 prior is not a free parameter: it equals (1 - retention)/29, because a repair can only occur where the rune about to be written would have repeated (1/29 of positions for a stream over 29 runes), and the corpus's own retention is 0.1965 pooled - giving 0.02771 against the 0.028 in use. The decoder is also insensitive to it: recovery is 1.0000 at every prior from 0.010 to 0.060, and the separation between a genuine plant and the best of 100 wrong seeds moves by 0.057 nats across that whole range (2.3324 to 2.3894), so no negative in this branch rests on the prior's v…
+  * Worth recording because a prior that had to be tuned would make every bar provisional, and this map has already had one lane closed by an instrument whose behaviour nobody had measured. The block-level range is the honest caveat: retention is overdispersed (K-INST-142, chi-square 301 on 55 dof), so per block the derived prior spans 0.011 to 0.034 - a block whose retention is 0.691 has four times the decoder's prior. Since the separation does not move over that whole span, the constant 0.028 is adequate for search; it would not be adequate for a claim about the repair rate itself, which is K-I…
+  * evidence: `analysis/lane_522_prior.py`*, `analysis/lane_522_prior.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2670,6 +2673,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Plant: the book's own cleartext enciphered with a real family stream and the repair rule, decoded with the same stream - at 120 and 240 runes. Null: the same decode on two unsolved pages (262 and 266 runes) over 200 wrong seeds each, for glibc and MT19937, scored as quadgram log-probability per window.
   * result: plants recover 1.0000 and read -11.3755 (L120) and -11.3676 (L240) per window; the wrong-seed null reads median -13.88 with a maximum of -13.75 over 200 seeds. A separation of about 2.4 nats per window between a hit and the best of 200 wrong seeds, at 0.07 s per seed per page.
   * artifacts: `analysis/lane_520_families.json`
+* **EXP-526-PRIOR-CALIBRATION** [pass] Is the repair decoder's 0.028 prior free, or the corpus's own retention - and does the bar move with it?
+  * method: Three checks. (1) Arithmetic: a repair can only occur where the rune about to be written would have repeated, which happens 1/29 of the time, so the per-position prior is (1 - retention)/29; retention is measured per block from the corpus itself. (2) Recovery on the exact fixture at priors 0.010, 0.020, 0.028, 0.040, 0.060. (3) Separation between a genuine plant and the best of 100 wrong seeds on an unsolved block, at the same five priors.
+  * result: retention pooled 0.1965 over 56 blocks gives (1 - 0.1965)/29 = 0.02771, against the decoder's 0.028; per block the range is wide (retention 0.000 to 0.691, median 0.147, so block priors 0.011 to 0.034). Fixture recovery is 1.0000 at all five priors, and the separation runs 2.3324, 2.3541, 2.3648, 2.3762, 2.3894 nats - prior-independent within 0.057 nats.
+  * artifacts: `analysis/lane_522_prior.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
