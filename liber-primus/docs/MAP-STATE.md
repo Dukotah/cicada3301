@@ -4,24 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **421** — bounded 75, established 266, open 23, superseded 50, unverified 7
+claims: **423** — bounded 75, established 268, open 23, superseded 50, unverified 7
 
-experiments: **314**
+experiments: **315**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-149 — analysis/lane_520_families.py (changed)
-* K-INST-150 — analysis/lane_520_families.py (changed)
-* K-INST-163 — analysis/lane_520_families.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1045,6 +1040,12 @@ Drifted:
 * **K-INST-183** [established]: The docstring that justifies lane 520 reading every block at key index 0 cited K-INST-215, which does not exist - the highest K-INST is 178 - and paraphrased it as 'pages do not share a keystream', while the claim that does exist, K-STAT-19, concludes the opposite: that the unsolved pages use a stream that runs continuously. The citation is corrected in place to K-STAT-19 with the distinction stated, and a cited id that is absent from the ledger is now an intake defect, not a stylistic one.
   * The phantom id did work in the tree: it made a per-page search look derived from a measurement when it was derived from a reading, and it hid the tension that intake 4 section 3.1 later found by reading the docstring against the ledger. Two claims that disagree are useful - they say what to test. One claim and one paraphrase that disagrees with it is a trap, because the paraphrase is not searchable. The correction does not change any number: K-INST-179 and K-INST-180 are what license the index-0 cells, and they postdate the reads.
   * evidence: `analysis/lane_520_families.py`*
+* **K-INST-184** [established]: The redraw reading of the suppression is not a hole in the search: its decode is the zero-repair path, and the advance decoder this tree uses takes that path whenever it is right. Thirty-six redraw plants - key aligned, the colliding rune redrawn at probabilities 0.8, 0.5 and 0.0, two lengths, six streams - all recover at 1.0000 with the chosen repair count at zero and score between -11.5505 and -11.0371, against -12.0930 to -11.3647 for the same decode with the stream shifted one rune. The advance control recovers 3 of 3 and finds exactly its planted repairs.
+  * This closes the plan's oldest I1 row, which had been carried as 'the retention number cannot tell advance from redraw, and the two decoders differ on the ~2.8 % of positions that are erasures under one and recoverable under the other, so a positive would not survive the wrong decoder'. The reasoning was right about the mechanism and wrong about the search: because redraw keeps the key aligned, the advance decoder's path space contains the redraw decode as its all-zero path, so a positive would survive. What the fork still costs is authorship, not detection - under redraw about a fifth of the …
+  * evidence: `analysis/lane_537_redraw_subsume.py`*, `analysis/lane_537_redraw_subsume.json`*
+* **K-INST-185** [established]: Of the 0.62 re-screen the plan carried as 'verified not done', one half is already recorded and the other half cannot be done from the artifact. The done half: K-INST-154 screens all 56 unsolved blocks both as ciphertext and decoded with the stored keys of lengths twelve, fourteen and fifteen, and reads 0.0068 worst-case window passes against 4.4 to 12.4 per cent for genuine plaintext. The impossible half: lane_507_wordscreen.json stores one hundred forty-two rows of length, page and shared-run and no key material and no decoded text, so those candidates cannot be put through the stronger rec…
+  * The defect is a class, not a file: an artifact that records a verdict without the object it judged cannot be re-screened when the instrument improves, and this map has just improved its instrument once (K-INST-152, 0.408 to 0.621). Storing the key and the decode costs kilobytes; regenerating a six-rune sweep to answer a question the sweep already answered costs the sweep. Recorded rather than repaired in place because the honest repair is to change what future lanes write, not to backfill one artifact with keys reconstructed from a different run.
+  * evidence: `analysis/lane_507_wordscreen.json`*, `analysis/lane_523_pagescreen.json`*, `analysis/lane_523_pagescreen.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2905,6 +2906,10 @@ Drifted:
   * method: Collect every block read so far at lengths 10 to 15, report median and best per length against the -11.35 plant band, then take the single best block overall and run the same search on three shuffles of it at 256 restarts.
   * result: medians span 0.114 nats across the six lengths (-13.1486 at fifteen to -13.2628 at twelve), so no length stands out. The closest block anywhere is page 65 at length fourteen, -11.9418, only 0.59 from the plant band - and its own searched shuffles reach -11.7895, so the shuffle wins.
   * artifacts: `analysis/lane_531_bands.json`
+* **EXP-537-REDRAW** [pass] The settled map describes the suppression as a redraw while every search here is built on the advance reading. Does the advance decoder recover a redraw corpus, or is this a real hole in the search?
+  * method: Encipher English text at 240 and 400 runes by redraw_encode - key aligned, the colliding rune redrawn from the other 28 at probability 0.8, 0.5 and 0.0 - on six streams, then decode with decode_stream2, the advance instrument this tree uses, against the text actually written. Controls: the same streams under the advance encoder, which the instrument must recover exactly and with the planted repair count; and the same decode with the stream shifted one rune, as the misalignment band.
+  * result: 36 of 36 redraw plants recover at 1.0000 with the chosen repair count at 0 (max 0), score band -11.5505 to -11.0371 against a shifted-stream band of -12.0930 to -11.3647. The advance control recovers 3 of 3 at 1.0000 and finds exactly the planted repairs (13, 8, 3). The redraw decode is the zero-repair path, which the advance decoder takes whenever it is right.
+  * artifacts: `analysis/lane_537_redraw_subsume.json`
 * **EXP-538-BEAUFORT-PLANT** [pass] Does negating the ciphertext turn the additive search into a Beaufort search that actually recovers a Beaufort plant?
   * method: Encipher the book's cleartext as c = k - p with the repair rule (the key steps on when the rune about to be written would repeat), negate the result, then run the same hard-EM search the corpus rows use on the negated ciphertext and compare the found key with the negated true key.
   * result: at length six with 512 restarts the plant comes back whole: hit 1.000, score -2695.73 in 169 s. The length-twelve plant was still running when this was written, so the corpus pass at that length was started against the six-rune validation and will be discarded if twelve disagrees.

@@ -1,0 +1,35 @@
+The redraw row is not a hole: its decode is the zero-repair path
+
+The plan carried the redraw-vs-advance fork as its oldest I1 gap, on the argument that the retention number cannot tell the
+two readings apart, that the decoders differ on the ~2.8 % of positions that are erasures under one and recoverable under
+the other, and therefore that "a positive would not survive the wrong decoder". The mechanism reading was right and the
+search conclusion was wrong, so the row was measured instead of built upon.
+
+The structural difference decides it. Advance moves the key index to i + (repairs before i); redraw keeps the key aligned
+and replaces the colliding rune, so its decode is plain subtraction - the zero-repair path. The advance decoder searches
+that path rather than excluding it. Lane 537 enciphers English by the redraw rule at 0.8, 0.5 and 0.0 on six streams at
+240 and 400 runes and decodes with the same instrument the corpus lanes use: 36 of 36 recover at 1.0000 with the chosen
+repair count at zero, scoring -11.5505 to -11.0371 against -12.0930 to -11.3647 for the same decode with the stream shifted
+one rune. The advance control recovers 3 of 3 and finds exactly the repairs it planted (13, 8, 3). A positive under redraw
+would survive (K-INST-184).
+
+What the fork still costs is authorship, not detection: under redraw about a fifth of the author's repeats are replaced
+runes, so a redraw page decodes to clean plaintext that differs from the manuscript in 2-3 % of positions. That is why the
+hit criterion stays a near-plant band rather than an exact match, and it is a reason to keep the band, not to fear the
+wrong decoder.
+
+The same pass corrected the row that claimed the 0.62 re-screen was "verified not done". Half of it is done: K-INST-154
+screens all 56 unsolved blocks, raw and decoded with the stored keys of lengths twelve, fourteen and fifteen, and reads
+0.0068 worst-case window passes where genuine plaintext reads 4.4-12.4 %. The other half cannot be done from the artifact
+at all: `lane_507_wordscreen.json` stores one hundred forty-two rows of length, page and shared run, and no key material
+and no decoded text, so those candidates cannot be put through the stronger recognizer without regenerating the sweep that
+produced them (K-INST-185). The defect is recorded as a class - an artifact that keeps a verdict without the object it
+judged is frozen at the instrument of its day - and the plan gains a row making that a rule for new lanes.
+
+Continuity row also rewritten: a page's start offset under continuity is everything consumed before it, which depends on
+the repairs before it (about 3 % of the preceding runes, so tens to hundreds), so it is not reachable by a 29-rune phase
+sweep. The sweep that was run measures a different hypothesis and is empty (K-INST-180); the continuity test proper is one
+joint decode of the 12 956-rune body with the cursor tracked, and the row now says that, with its real cost.
+
+Records: K-INST-184, K-INST-185; experiment EXP-537-REDRAW. Ledger 738 records (423 claims, 315 experiments), check clean.
+Queue: 22 rows, one I1 row closed, one demoted to a residual with its impossibility stated, one rewritten.

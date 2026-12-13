@@ -46,37 +46,28 @@ source of truth for *what is established*; this file holds *what to do next, and
 
 | rank | item | class | cost | status | id / evidence |
 |---|---|---|---|---|---|
-| 1 | The generator grid at every offset, not only at index 0: the branch's negatives are currently bounded to one slice of each stream, and a full 29-offset sweep of the corpus costs about 20 s per block per family | I1 | ~2 h for 56 × 6 | open; measured on 3 blocks × 2 families, which is where the null calibration comes from | `K-INST-179`, `K-INST-180`, `K-INST-182`, `lane_536_offset_phase.py` |
+| 1 | Cross-page continuity in its real form: a page's start offset is everything consumed before it, which depends on the repairs before it (about 3 % of the preceding runes, so tens to hundreds), and is therefore **not** reachable by a 29-rune phase sweep. The instrument is one joint decode of the whole 12 956-rune body with the repair cursor tracked, per (family, seed) | I1 | one DP pass per family-seed over 12 956 positions; the repair window makes this the most expensive single pass in the project | open; the cheap phase version of this row was measured this session and is empty (`K-INST-180`) | `K-STAT-19`, `K-INST-179`, `K-INST-180`, `CONTINUOUS-FORMULATION-RESULTS.md` |
 | 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 38/54, 43/54, queued | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
 | 3 | The library door to 54 pages: a running key is the one place a positive is possible without a new idea | I1 | running | 27/54 | `lane_529_texts_fast.py`, `K-INST-149` |
-| 4 | The redraw reading of the same suppression: the retention number cannot tell "advance the key" from "redraw the colliding rune", the settled map describes redraw while every search here is built on advance, and the two decoders differ on the ~2.8 % of positions that are erasures under one and recoverable under the other | I1 | hours to build, hours to read | open; the negatives survive either way (0.04 nat), a positive would not | `K-COR-20`, `K-STR-09`, `K-INST-132`, `K-INST-181` |
-| 5 | The vendored C9 V-NULL reader over the 56 blocks: the complementary mechanism, 0.88–0.95 recovery, 0.00 wrong-key false positives, never pointed at the book | I2 | hours | open | `K-INST-153`, `challenges/examples/c9_vnull_luxia.py` |
-| 6 | Re-screen the stored candidates with the 0.62 recognizer: 142 near-miss, 56 twelve-rune and the library outputs were all closed by a 0.41-power instrument | I2 | under an hour | open, verified not done | `K-INST-152`, `K-INST-154`, `K-INST-127` |
-| 7 | The public-pad branch, reopened under repair — and the honest finding of this intake is that it cannot be screened: with no key constraint at the doublets (`K-INST-181`) it is enumeration of 14.5 bn offsets × a repair-aware decode, which is 10⁸ CPU-hours. Parked until a screen exists, and named here so it is not "reopened" by wish | I2 | blocked on an instrument | parked | `K-INST-181`, `K-OPEN-01` |
-| 8 | A seed catalogue from the corpus's own artifacts (PGP dates, onion timestamps, sha1 sums, names, page counts): the generator branch is open and its seed list, not its decoder, is now the bottleneck | I2 | hours | open, verified absent | `K-INST-149`, `K-OPEN-18` |
-| 9 | Cited-id lint: every `K-*-NNN` written in a `.py` or `.md` exists in the ledger. `K-INST-215` did work in this tree — it made a per-page search look derived from a measurement — and a one-screen grep would have caught it | I4, defect-preventing | minutes | open | `K-INST-183` |
-| 10 | Fresh-clone reproducibility: `data/kjv.txt` is gitignored while fifteen scripts read it, and `fetch_sources.py` does not fetch it, so a clean checkout dies on any screen that calls `pscreen.mixture()` | I4 | minutes | open, verified this turn | intake 4 §3.7 |
-| 11 | A repair prior that differs at word-initial positions. The existing measurement excludes an *elevated* boundary retention at 6σ (6 observed against 50.3 predicted by a doubling), so the audit's 2× worry is already answered in that direction; what is not excluded is a further *halving* at junctions (12.6 predicted against 6 observed, 1.9σ) | I3 | hours | open, power named | `K-COR-68` |
-| 12 | Per-page construction: the solved pages are five different ciphers, so "one mechanism for 56 blocks" is an assumption the book contradicts, and page-structure doors (vision, layout, initials) outrank another stream sweep | I2 | days | open; merges with the vision pass | `K-STAT-16`, `K-COR-40`, `K-OPEN-07` |
-| 13 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses | I1 | hours | open | `K-INST-175`, `K-INST-108` |
-| 14 | Register-aware objective: nothing here has ever been scored by one, so a body that is not prose is invisible to every negative | I2 | hours for the first screen | open | `K-OPEN-21`, `K-INST-22` |
-| 15 | Reach nineteen and beyond on the cheaper climb | I2 | hours per length | open | `K-INST-171`, `K-INST-172` |
-| 16 | Regenerate `FINDINGS-FOR-SOLVERS.md` from the ledger: it still says "information-theoretically unsolvable" and "periodic 1–40 closed", which is the pre-repair frame and tells an outside solver not to look | I4 | minutes | open, verified stale | `K-EX-18` (revoked), `K-STAT-16` |
-| 17 | Sealed pre-registration per running lane, `gate_decode.py --self-test` as a CI step, and `map_ledger.py check` in CI — the check is clean at 735 records, but nothing gates it, so it cannot stay clean by itself | I3 | under an hour | open | `K-INST-159`, `ci.yml` |
-| 18 | Retention homogeneity stratified by page length, which is the residue of intake 4 §3.3 after the pooled test: the pooled χ² is 61.2 on 55 (p = 0.264), so anything left has to survive stratification to count | I3 | 20 minutes | open | `K-INST-178` |
-| 19 | Re-price the *enumeration* at seven runes with a faster screen — not a read, the read exists | I2 | hours to price | open | `K-OPEN-22`, `K-INST-110` |
-| 20 | Transcription and OCR: automatic glyph counting does not calibrate, so any prior taken from printed doublets carries an unmeasured channel term | I3 | days | open | `K-OPEN-14`, `K-COR-86` |
-| 21 | Hygiene: ~21 open lanes carry no `reopens_if`, which is not a soundness problem (unsound negatives stay at 0) but is the field a future reader needs | I4 | hours | open | `validate_ledger.py` |
-| 22 | Map hygiene: `LP2-KNOWN-MAP.md` describes the narrative up to the early lanes while the ledger is at 735 records | I4 | hours | open | this file |
-
-Dropped from the queue by this audit: **retention dispersion** (rank 9 last revision). There is no dispersion to explain —
-the 301.1 was the test's reference, not the book's, and against the suppressed rate the same counts give 61.2 on 55
-(`K-INST-178`). The item is deleted rather than re-ranked, and the direction it was pointing at (a per-block prior, EXP-526)
-is closed with it.
-
-Retired, with the id that retires them: the payload as the AN END keystream (`K-INST-135`), as an elementary stream
-(`K-EX-25`), as a modulus (`K-EX-27`); the sign gap as a corpus read (`K-INST-175`); lengths 10–15 as periodic space
-(`K-INST-173`); the fixed bar at 16+ (`K-INST-176`).
+| 4 | The vendored C9 V-NULL reader over the 56 blocks: the complementary mechanism, 0.88–0.95 recovery, 0.00 wrong-key false positives, never pointed at the book | I2 | hours | open | `K-INST-153`, `challenges/examples/c9_vnull_luxia.py` |
+| 5 | What is left of the 0.62 re-screen: the 56 blocks are already covered (`K-INST-154`, `K-INST-185`), and the hundred forty-two stored candidates cannot be re-screened because lane 507 stored verdicts without keys. Either regenerate them from lane 489 or drop the row — but do not count the row as coverage while it says neither | I2 | hours of regeneration | residual, verified | `K-INST-185`, `K-INST-154` |
+| 6 | The public-pad branch, reopened under repair — and the honest finding of this intake is that it cannot be screened: with no key constraint at the doublets (`K-INST-181`) it is enumeration of 14.5 bn offsets × a repair-aware decode. Parked until a screen exists, and named here so it is not "reopened" by wish | I2 | blocked on an instrument | parked | `K-INST-181`, `K-OPEN-01` |
+| 7 | A seed catalogue from the corpus's own artifacts (PGP dates, onion timestamps, sha1 sums, names, page counts): the generator branch is open and its seed list, not its decoder, is now the bottleneck | I2 | hours | open, verified absent | `K-INST-149`, `K-OPEN-18` |
+| 8 | Cited-id lint: every `K-*-NNN` written in a `.py` or `.md` exists in the ledger. `K-INST-215` did work in this tree — it made a per-page search look derived from a measurement — and a one-screen grep would have caught it | I4, defect-preventing | minutes | open | `K-INST-183` |
+| 9 | Fresh-clone reproducibility: `data/kjv.txt` is gitignored while fifteen scripts read it, and `fetch_sources.py` does not fetch it, so a clean checkout dies on any screen that calls `pscreen.mixture()` | I4 | minutes | open, verified | intake 4 §3.7 |
+| 10 | A repair prior that differs at word-initial positions. The existing measurement excludes an *elevated* boundary retention at 6σ (6 observed against 50.3 predicted by a doubling), so the audit's 2× worry is answered in that direction; what is not excluded is a further *halving* at junctions (12.6 predicted against 6 observed, 1.9σ) | I3 | hours | open, power named | `K-COR-68` |
+| 11 | Per-page construction: the solved pages are five different ciphers, so "one mechanism for 56 blocks" is an assumption the book contradicts, and page-structure doors (vision, layout, initials) outrank another stream sweep | I2 | days | open; merges with the vision pass | `K-STAT-16`, `K-COR-40`, `K-OPEN-07` |
+| 12 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses | I1 | hours | open | `K-INST-175`, `K-INST-108` |
+| 13 | Register-aware objective: nothing here has ever been scored by one, so a body that is not prose is invisible to every negative | I2 | hours for the first screen | open | `K-OPEN-21`, `K-INST-22` |
+| 14 | Reach nineteen and beyond on the cheaper climb | I2 | hours per length | open | `K-INST-171`, `K-INST-172` |
+| 15 | Regenerate `FINDINGS-FOR-SOLVERS.md` from the ledger: it still says "information-theoretically unsolvable" and "periodic 1–40 closed", which is the pre-repair frame and tells an outside solver not to look | I4 | minutes | open, verified stale | `K-EX-18` (revoked), `K-STAT-16` |
+| 16 | Sealed pre-registration per running lane, `gate_decode.py --self-test` as a CI step, and `map_ledger.py check` in CI — the check is clean at 738 records, but nothing gates it, so it cannot stay clean by itself | I3 | under an hour | open | `K-INST-159`, `ci.yml` |
+| 17 | Retention homogeneity stratified by page length, which is the residue of intake 4 §3.3 after the pooled test: the pooled χ² is 61.2 on 55 (p = 0.264), so anything left has to survive stratification to count | I3 | 20 minutes | open | `K-INST-178` |
+| 18 | Re-price the *enumeration* at seven runes with a faster screen — not a read, the read exists | I2 | hours to price | open | `K-OPEN-22`, `K-INST-110` |
+| 19 | Transcription and OCR: automatic glyph counting does not calibrate, so any prior taken from printed doublets carries an unmeasured channel term | I3 | days | open | `K-OPEN-14`, `K-COR-86` |
+| 20 | Hygiene: ~21 open lanes carry no `reopens_if`, which is not a soundness problem (unsound negatives stay at 0) but is the field a future reader needs | I4 | hours | open | `validate_ledger.py` |
+| 21 | Artifacts must carry the object they judged, not only the verdict (`K-INST-185` is the case in point): make it a rule for new lanes and a field in the coverage matrix | I4 | hours | open | `K-INST-185` |
+| 22 | Map hygiene: `LP2-KNOWN-MAP.md` describes the narrative up to the early lanes while the ledger is at 738 records | I4 | hours | open | this file |
 
 ## Log
 
@@ -201,3 +192,20 @@ because its price fell from "days, first step a joint run on two blocks" to "2 h
 turned out to be a loop parameter: the ranking changed with the cost, not with the argument. The rejection worth
 remembering is §3.6.1 — it is the second time in two intakes that a proposed instrument died by being checked against a
 plant, and the first time it died against the tree's own encoder rather than against the ledger.
+
+### 2026-12-13 — the redraw row closed by measurement, and the 0.62 re-screen row corrected
+
+The two rows this file carried as its oldest I1 gap and as "verified not done" were both decided by measurement, and both
+moved out of the queue.
+
+| item | disposition |
+|---|---|
+| Row 4 of the previous queue: "the redraw reading — a positive would not survive the wrong decoder" | **closed, and the reasoning was wrong in the direction that matters.** Redraw keeps the key aligned, so its decode *is* the zero-repair path, and the advance decoder searches that path rather than excluding it. Measured: 36 redraw plants (240 and 400 runes, redraw at 0.8, 0.5 and 0.0, six streams) recover at 1.0000 with the chosen repair count at zero, scoring −11.5505 to −11.0371 against −12.0930 to −11.3647 for a one-rune shift; the advance control recovers 3 of 3 and finds exactly its planted repairs (13, 8, 3). So a positive would survive. What the fork still costs is authorship, not detection: under redraw about a fifth of the author's repeats are replaced runes, so a redraw page decodes to clean plaintext that differs from the manuscript in 2–3 % of positions — the hit criterion has to stay a near-plant band, and it already does (`K-INST-184`) |
+| Row 6 of the previous queue: "re-screen the 142 near-miss, 56 twelve-rune and library outputs with the 0.62 recognizer — verified not done" | **half wrong, and verified this time.** The 56 blocks are already covered: `K-INST-154` screens every unsolved block both as ciphertext and decoded with the stored keys of lengths twelve, fourteen and fifteen, and reads 0.0068 worst-case window passes where genuine plaintext reads 4.4–12.4 %. What genuinely remains is the 142 rows of `lane_507_wordscreen.json`, and they cannot be re-screened at all: the artifact stores length, page and shared run, no key and no decoded text (`K-INST-185`). The row now says "regenerate from lane 489 or drop it" instead of counting as coverage |
+| Row 1 of the previous queue: "the generator grid at every offset, ~2 h" | **under-specified by me, corrected.** A page's start offset under continuity is everything consumed before it, and that depends on the number of repairs before it — about 3 % of the preceding runes, so tens to hundreds — not on a 29-rune phase. The cheap sweep I ran measures a *different* hypothesis and came back empty (`K-INST-180`); the continuity test proper is one joint decode of the 12 956-rune body with the cursor tracked, and that is now what row 1 says, with its real cost |
+| New row 21: artifacts must carry the object they judged | added, because `K-INST-185` is a case and not a one-off: the instrument has improved once in this campaign (0.408 → 0.621) and any verdict stored without its object is frozen at the old instrument |
+
+Queue effect: one I1 row closed by measurement (redraw), one row demoted to a residual with its impossibility stated
+(0.62 re-screen), one row rewritten because its cost model was mine and wrong (continuity). Nothing was added to the
+front of the queue: the four lanes ahead of all of this are the ones already running, and the next cheapest real door is
+still C9 at rank 4.
