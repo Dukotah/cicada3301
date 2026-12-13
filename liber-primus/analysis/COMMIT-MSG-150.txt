@@ -1,0 +1,21 @@
+Rebuild the decoder the fixture demanded: repair as a hidden transition
+
+K-INST-136 left the mechanism undecodable by design: a repair is only *possible* where c_i equals prev_c - k[j] + k[j+1],
+which happens at 1/29 of positions by chance, so no walk can decide.  That is a hidden transition, and lane 514 writes the
+decoder that treats it as one - a Viterbi over phase with a repair (advance two) allowed only where that equality holds,
+priced at its own per-position prior, against the quadgram on the decoded runes (EXP-513, K-INST-137):
+
+    L    repairs   deterministic decoders   hidden-transition decoder
+    6    5         0.13 / 0.11 / 0.15       0.767 / 0.804
+    8    3         0.17 / 0.07 / 0.08       0.775 / 0.758
+    13   7         0.15 / 0.12 / 0.03       0.538 / 0.688
+
+Three to twenty-five times the recovery of anything before it, and the score improves by about 350 units a plant when the
+repair prior is set per position (0.028) rather than per pending repeat (0.8).  It is still not an inversion: no plant
+reaches the bar, so the rebuild is incomplete and nothing should be swept through this decoder yet.
+
+What the failure looks like is instructive and mechanical: recovery is flat across lengths and repair rates while the score
+keeps rising, which is a small systematic error, not a search failure.  The first three phases are unconstrained by the
+quadgram, and the bare F rule is applied to the text after the alignment instead of inside it.  Both are next.
+
+New: analysis/lane_514_repair_hmm.py, analysis/rec_472.py

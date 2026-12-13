@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **371** — bounded 73, established 221, open 22, superseded 48, unverified 7
+claims: **372** — bounded 73, established 222, open 22, superseded 48, unverified 7
 
-experiments: **273**
+experiments: **274**
 
 ## Frontier
 
@@ -880,6 +880,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-136** [established]: A repair cannot be inverted deterministically from the ciphertext and the key, so no gate of the kind lanes 510 and 511 used is a decoder of the mechanism: on a faithful repair plant with the true key supplied, lane 510's gate recovers 0.07 to 0.30 of the cleartext, no gate 0.07 to 0.17, and the algebraically implied inversion 0.03 to 0.15, against a bar of 100 per cent. The inversion fails because its trigger (c_i = prev_c - k[j] + k[j+1]) is necessary but occurs at 1/29 of positions by chance, firing 12 to 14 times on plants holding 3 to 7 repairs.
   * This is a correction to my own work and it changes what two earlier claims mean. K-INST-131 read lane 510's failure as 'removing the DP's freedom does not separate the corpus'; the fixture shows the decoder was mis-specified, so that negative is about the decoder, not the corpus, and the same holds for lane 511's power result (K-INST-133): its 0.08 to 0.38 hits are what a broken inverse gives, not what the mechanism gives. The productive conclusion is the one K-OPEN-19 already named and lane 510 rolled back: the phase is a hidden state whose transitions are repairs, so the decoder must be a f…
   * evidence: `analysis/lane_513_gate_fixture.py`*, `analysis/lane_510_gated.py`*
+* **K-INST-137** [established]: Treating a repair as a hidden transition lifts recovery of a faithful repair plant from the 0.03 to 0.30 of every deterministic decoder to 0.538 to 0.804, with the key supplied and the repair condition as a likelihood term - and still does not invert it, so the bar of 100 per cent is unmet and the rebuild is incomplete. Setting the repair prior per position (0.028) rather than per pending repeat (0.8) improves the score by about 350 units a plant without changing the recovery.
+  * What the numbers say to do next: recovery is flat across lengths and repair rates while the score keeps improving, which is the signature of a small systematic error rather than a search failure - the first three phases are unconstrained by the quadgram, and the bare F rule is applied to the text after the alignment instead of inside it. Both are mechanical fixes to this decoder, and until they are made no sweep should be run through it.
+  * evidence: `analysis/lane_514_repair_hmm.json`*, `analysis/lane_514_repair_hmm.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2574,6 +2577,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: A repair encoder written out explicitly (write p_i + k[j]; if that rune equals the previous ciphertext rune, advance the key an extra step and write p_i + k[j+1], at 0.8 and at 1.0), plants at lengths six, eight and thirteen from the map's cleartext, then three decoders under the true key: no gate, lane 510's gate, and the deterministic inversion implied by the algebra (repair is possible only where c_i = prev_c - k[j] + k[j+1]).
   * result: All three fail, and the reason is structural. Recovery is 0.07 to 0.30 for lane 510's gate, 0.07 to 0.17 without a gate, and 0.03 to 0.15 for the deterministic inversion - never near the 100 per cent bar. The inversion cannot do better because its trigger is necessary but not sufficient: a repair is *possible* wherever c_i equals prev_c - k[j] + k[j+1], which happens at 1/29 of positions by chance, so it fires 12 to 14 times on plants that contain 3 to 7 repairs.
   * artifacts: `analysis/lane_513_gate_fixture.py`
+* **EXP-513-REPAIR-HMM** [inconclusive] K-INST-136 says no deterministic walk can invert a repair and that the phase must be a hidden state whose transitions are repairs. Does a Viterbi over (phase, repair) with the necessary condition as a likelihood term actually invert a faithful repair plant, where every deterministic decoder recovered 0.03 to 0.30?
+  * method: Options at each position: a single turn at a per-position prior, a repair (advance two) allowed only where c_i equals prev_c - k[j] + k[j+1] at the repair's own prior of 0.028, and the bare F rule; quadgram on the decoded runes, exact Viterbi over the last three phases. Plants at six, eight and thirteen runes from the map's cleartext, at 0.8 and 1.0 repair probability, key supplied.
+  * result: A large step and not yet an inversion. Recovery is 0.767, 0.804, 0.775, 0.758, 0.538 and 0.688 against the 0.03 to 0.30 of every deterministic decoder, and the score improves by about 350 units per plant when the repair prior is set per position (0.028) rather than per pending repeat (0.8) - but no plant reaches the 100 per cent bar, so the decoder is not yet the mechanism's inverse.
+  * artifacts: `analysis/lane_514_repair_hmm.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
