@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, os.path.join(ROOT, "data"))
 from lp.gematria import RUNE_TO_IDX, IDX_TO_TRANS  # noqa: E402
-from fetch_sources import ensure_sources  # noqa: E402
+from fetch_sources import RELIKD_CHUNKS, ensure_sources  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 
@@ -47,6 +47,25 @@ def load_relikd():
         if os.path.exists(fn):
             s += runes_of(open(fn, encoding="utf-8").read())
     return s
+
+
+def load_relikd_chunks():
+    """Return complete page metadata; unlike the flat loader, require every file."""
+    chunks = []
+    for name in RELIKD_CHUNKS:
+        # p40-53 spans book p50, the token table. p56_an_end and p57_parable
+        # are single pages. See data/PAGE-NUMBERING.md.
+        bounds = name.split("_", 1)[0][1:].split("-")
+        pages = [p for p in range(int(bounds[0]), int(bounds[-1]) + 1) if p != 50]
+        fn = os.path.join(DATA, "sources", f"relikd_{name}.txt")
+        with open(fn, encoding="utf-8") as src:
+            chunks.append({
+                "chunk": name,
+                "book_pages": pages,
+                "segments": [p if p < 50 else p - 1 for p in pages],
+                "runes": runes_of(src.read()),
+            })
+    return chunks
 
 
 def load_rtkd_lp2(kris):

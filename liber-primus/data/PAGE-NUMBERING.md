@@ -37,6 +37,6 @@ and every later segment renumbered down by one.
   [STREAM_TAIL_EVIDENCE.md](https://github.com/njloof/cicada-lp2-sweeps/blob/main/docs/STREAM_TAIL_EVIDENCE.md).
 - [RETSAM3301](https://github.com/RETSAM3301), [issue #12](https://github.com/Dukotah/cicada3301/issues/12),
   recorded the same image mapping on 2026-10-10.
-- Also noted in #14: `analysis/transcription/crossdiff.py` `load_relikd()` concatenates
-  relikd's page-named chunk files flat, which throws away the one correct page map in
-  the lineage. Not changed yet; anything that needs page labels should use this table.
+- For chunk-level page labels use `load_relikd_chunks()` in
+  `analysis/transcription/crossdiff.py` with all eleven sources present.
+  The original `load_relikd()` still returns the flat rune list.
