@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **344** — bounded 70, established 197, open 22, superseded 48, unverified 7
+claims: **345** — bounded 70, established 198, open 22, superseded 48, unverified 7
 
-experiments: **253**
+experiments: **254**
 
 ## Frontier
 
@@ -793,6 +793,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-110** [established]: No unsolved block carries a seven or an eight-rune repeating key read with the complete mechanism: per window the likelihoods run -13.413 to -12.741 at seven (median -13.331) and -13.394 to -12.723 at eight (median -13.293), the highest blocks at each length are the short pages 71, 65, 72 and 67 with excesses of +0.112 to -0.034 over a shuffle of themselves, and a planted key at the mechanism's setting comes back whole at both lengths (hit 1.00, excesses +374.28 and +332.27).
   * This is K-INST-90's negative re-run on the objective that replaced the screen, and it agrees. It matters because the screen and the model fail differently: the screen aggregates windows, the model carries both channels, and the model's margin per window is a fifth of a unit larger (K-INST-106). Two instruments of different construction now say the same thing at seven and eight, as they already did at six.
   * evidence: `analysis/lane_496_fbare_lengths.json`*, `analysis/lane_496c_nulls.json`*, `analysis/lane_496b_plants.json`*
+* **K-INST-111** [established]: The search behind the corpus negatives is powered on real LP2 plaintext, not only on fixtures: enciphering the rig's reading of 03.jpg and 14.jpg with a fresh six-rune key under the mechanism's own settings (bare-F interrupters at one and eight tenths per cent, drops at three and four tenths) returns the key whole in every case - hit 1.00, likelihoods -4128.61 and -3252.12 with both channels and -4182.47 with interrupters alone - and the recovered step profile matches what was planted.
+  * This closes the objection that K-INST-107's negative rests on a synthetic page: the fixture it was validated on is modern prose from the cleartext pages, while these plants are ciphertext built from the book's own plaintext, so the rune frequencies, word lengths and token structure are the corpus's. It also shows the decoder counting what it should - fourteen and nine double steps for pages that lost twelve and ten runes, and none where nothing was lost - which is the same tell K-INST-98 and K-INST-107 used to call the corpus readings fits.
+  * evidence: `analysis/lane_497_pipeline_plant.json`*, `analysis/lane_497_pipeline_plant.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2407,6 +2410,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: All fifty-six blocks at key lengths seven and eight, coordinate ascent on the F-aware likelihood with eight restarts and three sweeps, the path screen shortlisting five candidates a position; plants at the mechanism's own setting validated at the same restart count, and the three highest blocks at each length re-read against one shuffle of themselves.
   * result: Nothing, and the instrument is powered. At length seven the per-window likelihoods run -13.413 to -12.741 with a median of -13.331; at eight, -13.394 to -12.723 with a median of -13.293. The plants come back whole at both lengths (hit 1.00, likelihood -2678.26 and -2698.15 against shuffles at -3052.54 and -3030.42, excesses +374.28 and +332.27). The highest blocks are the short pages 71, 65, 72 and 67, and against a shuffle of themselves their excesses are +0.112, +0.008, -0.034 at seven and -0.024, +0.066, +0.039 at eight.
   * artifacts: `analysis/lane_496_fbare_lengths.json`
+* **EXP-493-PIPELINE-PLANT** [pass] Every plant behind the corpus negatives is a fixture built from the cleartext pages. Does the search that produced them - the F-aware objective, eight restarts, three sweeps - still recover a key when the page it reads is enciphered real LP2 plaintext, with the book's own interrupter rate and the mechanism's drop rate?
+  * method: The rig's reading of 03.jpg and 14.jpg enciphered by this lane with a fresh six-rune key and the mechanism as the map states it - a bare F written where the plaintext rune is F with no key step at one and eight tenths per cent, and drops at three and four tenths per cent - then handed to the same coordinate ascent lane 494 ran on the corpus; three cases, one of them without drops.
+  * result: The key comes back whole in every case: hit 1.00 at likelihoods -4128.61 and -3252.12 with both channels, and -4182.47 with interrupters alone. The recovered step profile matches what was planted - fourteen and nine double steps for the two drop cases and none where nothing was dropped - so the instrument is reading the mechanism as written, on a page whose rune frequencies and word structure are the book's rather than a fixture's.
+  * artifacts: `analysis/lane_497_pipeline_plant.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

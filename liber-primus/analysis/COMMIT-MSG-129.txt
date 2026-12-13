@@ -1,0 +1,17 @@
+Validate the corpus negatives on plants made from real LP2 plaintext
+
+Every plant behind the corpus negatives was a fixture built from the *cleartext* pages - the book's prose, but not its
+ciphertext statistics.  Lane 497 closed that gap (EXP-493, K-INST-111): the rig's reading of 03.jpg and 14.jpg
+enciphered with a fresh six-rune key under the mechanism's own settings, then handed to the same search lane 494 ran
+on the corpus.
+
+    03.jpg, interr 1.8 % + drops 3.4 %   hit 1.00   likelihood -4128.61   14 double steps (12 runes lost)
+    14.jpg, interr 1.8 % + drops 3.4 %   hit 1.00   likelihood -3252.12    9 double steps (10 runes lost)
+    03.jpg, interrupters only             hit 1.00   likelihood -4182.47    0 double steps
+
+The key comes back whole in every case, and the decoder counts what it should - doubles where runes were dropped and
+none where nothing was.  So the negative of K-INST-107 now rests on a page whose rune frequencies, word lengths and
+token structure are the book's rather than a fixture's, and the step profile it reports on the corpus (0.86 bare F's,
+27 doubles) is a fit by the same measure that reads 14 and 9 on these plants.
+
+New: analysis/lane_497_pipeline_plant.py, analysis/rec_450.py
