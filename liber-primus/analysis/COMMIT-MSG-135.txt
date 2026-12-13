@@ -1,0 +1,26 @@
+Make the restart cheap, and with it lift the bound on twelve, fourteen and fifteen
+
+Three lengths sat bounded rather than decided, and the bound was never about the book: it was the price of a restart
+(K-INST-112, K-EX-47).  The screen-guided ascent spends five exact dynamic programs per key position, but a single key
+rune barely moves the alignment - so lane 503 splits the two jobs.  Run the exact Viterbi once, then set each key rune
+to its exact best value over all 29 while the alignment is held, at the cost of the quadgram terms touching the
+positions that use it; re-align; repeat.  Hard-EM on the same objective (EXP-500, K-INST-119):
+
+    length  ascent at 8 restarts   cheap search              price
+    12      0.33                   1.00 at 256 restarts      44 s
+    14      0.14                   1.00 at 256 restarts      57 s
+    15      0.40                   1.00 at 1024 restarts     274 s
+
+So twelve and fourteen are readable over the corpus at a minute a block, and fifteen at four and a half.
+
+The same lane produced the caveat that keeps this honest (K-INST-120).  On 03.jpg, a solved page whose key is DIVINITY,
+the cheap search at thirty-two restarts reaches -5275.28 where the true key scores -4344.98 - it walks past the answer -
+while the old ascent finds that key exactly in 70 s at eight restarts.  On 14.jpg the cheap search finds the true key at
+two restarts and matches its score to the unit.  The two searches fail in different places, and no negative in this map
+should be read as complete on the strength of one of them alone.
+
+Running: the corpus at twelve and fourteen with two hundred fifty-six restarts (checkpointed per block), the deletion
+sweep on the GPU.
+
+New: analysis/lane_503_em_climb.py, analysis/lane_503_corpus.py, analysis/lane_503b_true_key.py,
+analysis/lane_503c_old_on_solved.py, analysis/rec_457.py

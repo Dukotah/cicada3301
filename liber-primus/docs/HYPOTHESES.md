@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 205 |
+| ПРОВЕРЕНО | 207 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 260 |
-| **всего записей** | **613** |
+| экспериментов всего | 261 |
+| **всего записей** | **616** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -142,7 +142,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-116` | No unsolved block carries a sixteen-rune repeating key read with the complete mechanism: the forty-six blocks long enough give -12.8444 to -12.5156 per window (median -12.7298), and the five highest… | This closes the last length the instrument is powered for at the mechanism's own rate. Two things are worth carrying forward. First, per-window likelihoods are not comparable across lengths - garbage at sixteen sits at -12.73 and garbage at nine at -13.25, because a longer key has more freedom - so every length has to… | `lane_489_sixteen_corpus.json` |
 | `K-INST-117` | The deletion-class sweep of glibc runs at 17 467 seeds a second on a loaded machine (1 572 864 seeds measured in 90 s by reading its checkpoint, not its log), covers twelve per cent of the 2^32 epoch… | Recorded because the sweep is the map's only computation measured in days, and because a future reader would otherwise trust the rate column and conclude the epoch finishes in minutes. The bar and the null are recomputed against all cells, so a below-bar best means the epoch so far holds nothing the instrument can dis… | `lane_502_resume_snapshot.json` |
 | `K-INST-118` | The deletion-class lane's throughput is set by what else the machine is doing: measured twice against its own checkpoint ninety seconds apart, it ran 1 572 864 seeds in 90 s (17 467 a second) with tw… | Both measurements read the checkpoint's next field rather than the log, because the log's rate column reports per-chunk figures up to 1.3e7/s - a thousandfold overstatement that would make the epoch look like minutes of work (K-INST-117). Recorded so that a later reader sizing a decision on this lane (a second family,… | `lane_502_resume_snapshot.json` |
+| `K-INST-119` | Exact key updates under a held alignment - hard-EM on the F-aware objective - decide the three lengths the screen-guided ascent could not: a planted key comes back whole at twelve (256 restarts, 44 s… | This is what K-EX-47's bound actually rested on: not the book, but the price of a restart. The three lengths are now decidable at a stated price rather than bounded, and a null at twelve or fourteen means something the map could not previously say. Fifteen stays the expensive one - four and a half minutes a block, fou… | `lane_503_em_climb.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
+| `K-INST-120` | The cheap search is not a replacement for the screen-guided ascent: on 03.jpg, a solved page whose key is DIVINITY, hard-EM reaches -5275.28 at thirty-two restarts where the true key scores -4344.98,… | Both are honest about the same objective and they fail in different places, which is the point: the ascent's screen explores key positions jointly enough to enter a narrow basin that random restarts plus exact key updates walk past, and the asymmetry grows as the key shortens, because one key rune then controls a larg… | `lane_503b_true_key.py` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
@@ -663,6 +665,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-497-GAPS-CORPUS` | Lengths nine, twelve, fourteen and fifteen were never read over the corpus because the power ladder at eight restarts decides only nine (K-INST-112:… | negative | `` |
 | `EXP-498-SIXTEEN-CORPUS` | K-INST-102 says the model likelihood reaches key length sixteen at the mechanism's three and a half per cent, where the eight-window screen never doe… | negative | `` |
 | `EXP-499-SWEEP-RESUME` | The deletion-class sweep of glibc's whole 2^32 is the map's biggest open computation and it was found stopped at twelve per cent with the GPU idle. D… | inconclusive | `` |
+| `EXP-500-EM-CLIMB` | Twelve, fourteen and fifteen are bounded only because eight restarts of the screen-guided coordinate ascent cannot recover a plant there (K-INST-112:… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
