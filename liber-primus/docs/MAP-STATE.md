@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **394** — bounded 73, established 242, open 23, superseded 49, unverified 7
+claims: **395** — bounded 73, established 243, open 23, superseded 49, unverified 7
 
-experiments: **291**
+experiments: **292**
 
 ## Frontier
 
@@ -950,6 +950,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-157** [established]: The negatives that close twelve, fourteen and fifteen rune repeating keys were produced by a decoder with free steps rather than the masked repair, and they survive that mismatch: on a genuine repair plant the free decoder recovers 0.979-1.000 of the text (masked: 0.929-1.000) and its score is within 0.041 nats per window of the masked decoder's - typically 0.03 - against a 2.15-2.22 nat separation from its own shuffle null. The model mismatch is therefore not what makes the corpus read as noise.
   * Recorded because it is the same species of doubt that undid the deletion sweep (K-INST-134) and the gated decoders (K-INST-131/136): an instrument built for one mechanism used to close another. Here the answer is measurable and benign, and it has a mechanism: a repair ciphertext read with a free step mis-decodes only the repaired positions, about 2.8 % of them, which is a fifth of one percent of the score at these lengths. The exception worth keeping is L6 at reps 1.0, where the masked decoder itself recovered only 0.929 while the free one got 0.996: at short lengths the mask costs the faithf…
   * evidence: `analysis/lane_525_model_gap.py`*, `analysis/lane_525_model_gap.json`*
+* **K-INST-158** [established]: The corpus at twelve has now been read with the mechanism-faithful masked repair decoder, and it reads as noise: at the best stored key per block the 56 unsolved blocks score -13.17 to -13.81 quadgram log-probability per window (mean -13.6463, median -13.6962), and none is within a nat of a genuine plaintext page's -11.35. So switching from the free alignment (K-INST-157) to the exact inverse of the chosen mechanism does not move the corpus.
+  * Also recorded is what this lane's shuffle comparison must not be used for: 46 of 56 blocks score above their own shuffle's maximum, which looks like signal and is selection, because the key was fitted to the unshuffled block before being applied to the shuffles. The matched null for a fitted key has to search the shuffle the same way it searched the block (K-INST-114, K-INST-141) - evaluation-only nulls are the trap that made the corpus's medians look like a null artefact once already. Kept in the record rather than deleted because it is a live example of the mistake, with the number that mak…
+  * evidence: `analysis/lane_526_masked_corpus.py`*, `analysis/lane_526_masked_corpus.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2722,6 +2725,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Encipher the book's cleartext with the repair encoder at periods 6, 12 and 15 and repair probabilities 0.8 and 1.0, then decode with both instruments under the true key: lane 514's masked repair Viterbi and lane 503's free alignment that produced the corpus rows. Report text recovery and quadgram score per window for each, plus the free decoder's own five-shuffle null on the same ciphertext.
   * result: the free decoder recovers 0.979-1.000 of a repair plant's text (the masked one 0.929-1.000) and scores -11.28 to -11.42 per window against the masked decoder's -11.28 to -11.67: a gap of -0.041 to +0.258 nats per window, typically -0.03. Both sit 2.15 to 2.22 nats above the free decoder's own shuffle null. So the mismatch costs about 0.04 of a 2.2-nat separation and does not change the sign of any comparison.
   * artifacts: `analysis/lane_525_model_gap.json`
+* **EXP-531-MASKED-CORPUS** [negative] What does the corpus read at twelve through the mechanism-faithful masked repair decoder, and does a shuffle comparison of that read mean anything?
+  * method: For each of the 56 unsolved blocks take the best twelve-rune key the corpus lanes stored, decode with lane 514's masked repair Viterbi, and score per window. Then decode five shuffles of each block with the same key, as an evaluation null.
+  * result: masked scores run -13.17 to -13.81 per window (mean -13.6463, median -13.6962) and not one of the 56 comes within a nat of a genuine plaintext page's -11.35, so the mechanism-faithful decoder does not change the corpus picture. The shuffle comparison reads 46 of 56 above their null's maximum with a mean excess of +0.0947, and that number is an artefact: the key was fitted to the unshuffled block, so it carries a selection advantage of the wrong sign. The valid null searches the shuffle (K-INST-114), which this lane does not do.
+  * artifacts: `analysis/lane_526_masked_corpus.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
