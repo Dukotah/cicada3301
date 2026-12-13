@@ -1,0 +1,20 @@
+Fill the family's gap at nine, and name the three lengths nobody can decide
+
+The repeating-key family was excluded at six, seven, eight, ten, eleven and thirteen - and nine, twelve, fourteen and
+fifteen had never been tested at all, because the surveys took the lengths they took and nine fell between eight and
+ten.  A map that calls a family closed should not have holes like that.
+
+Lane 498 measured which of the four the instrument can decide (EXP-494, K-INST-112):
+
+    length   plant at the mechanism's setting, 8 restarts
+    9        hit 1.00   (-2662.65)
+    12       hit 0.33
+    14       hit 0.14
+    15       hit 0.40
+
+So nine is decidable and is being read over the corpus now (lane 499), and twelve, fourteen and fifteen are carried
+bounded rather than silent (K-EX-47): the stopping point there is a cost - the dynamic program's state count grows with
+the cube of the key length and the restarts multiply it - not a wall, since the screen reached twelve and fourteen at
+other lengths under other settings.
+
+New: analysis/lane_498_power_gaps.py, analysis/lane_499_gaps_corpus.py, analysis/rec_451.py
