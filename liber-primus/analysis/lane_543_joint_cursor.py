@@ -76,7 +76,7 @@ def mode_gate(out, family="mt19937", seed=3301, reps=0.85):
     st = np.asarray(l520.family_stream(family, seed, n + 400), dtype=np.int64)
     t0 = time.time()
     ct, repairs = encode_stream(pt, st, reps=reps, seed=543)
-    text, score, nr = decode_stream2(ct, st, QLOG)
+    text, score, nr = decode_stream2(ct, st, QLOG, max_repairs=int(0.05 * n))
     rec = float(np.mean(text == pt))
     out.setdefault("gate", {})[("L%d/reps%.2f" % (n, reps))] = dict(
         body=n, family=family, seed=seed, reps=reps, planted_repairs=len(repairs), found=int(nr),

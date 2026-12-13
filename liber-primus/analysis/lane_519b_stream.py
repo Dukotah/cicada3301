@@ -74,7 +74,7 @@ def decode_stream2(ct, stream, QLOG, p_repair=0.028, max_repairs=None, return_ki
                     code2 = ((d << 2) | (d1 << 1) | d2) & 7
                     if val > newS[r2, code2]:
                         newS[r2, code2] = val
-                        pred[i + 1, r2, code2] = (d << 16) | (r << 8) | code
+                        pred[i + 1, r2, code2] = (d << 27) | (r << 3) | code  # r in 24 bits: 8 bits overflowed at R > 255
         S = newS
 
     flat = int(np.argmax(S))
@@ -85,8 +85,8 @@ def decode_stream2(ct, stream, QLOG, p_repair=0.028, max_repairs=None, return_ki
         p = int(pred[i, rr, cc])
         if p < 0:
             break
-        d = (p >> 16) & 1
-        rr2, cc2 = (p >> 8) & 0xFF, p & 0xFF
+        d = (p >> 27) & 1
+        rr2, cc2 = (p >> 3) & 0xFFFFFF, p & 7
         kinds[i - 1] = d
         rr, cc = rr2, cc2
     text = np.zeros(n, dtype=np.int64)

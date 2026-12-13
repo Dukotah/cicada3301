@@ -1,0 +1,31 @@
+A silent eight-bit overflow decided a verdict: the stream decoder was exact only below 2 833 runes
+
+The last turn concluded that the joint-cursor read of the body has no power at 12 899 runes, and filed it as an
+information-theoretic limit. That conclusion was wrong, and how it was wrong is worth more than the fix.
+
+The defect. decode_stream2 stores each state's predecessor packed into one int32 as (decision << 16) | (repairs << 8) |
+code, and unpacks the repair count with (p >> 8) & 0xFF - eight bits, so 256 repairs and up. The default window is 9 per
+cent of the input, which passes 255 at about 2 833 runes. Above that the backtrace silently returns a corrupted predecessor
+chain: no exception, no warning, correct scores, wrong path. K-INST-200 records it, widened to 24 bits ((d << 27) | (r <<
+3) | code).
+
+Why it matters that it was silent. A decoder that returns gibberish on a long input looks exactly like an ambiguous
+objective - which is precisely the conclusion K-INST-198 drew. The two are separated by reading the packing width, not by
+more compute, and that is the lesson kept in the ledger: the wrong verdict stays, marked superseded, because it is the shape
+of the mistake rather than a gap in the record.
+
+What the fix changes. Nothing for any existing negative: the largest block in this corpus is 277 runes, every lane that
+used this decoder read per block, and the four 240-rune fixtures reproduce byte-for-byte (lane_519d_diag.json hashes
+identically before and after). Everything for the joint formulation: the same 12 899-rune plant with 371 planted repairs now
+returns recovery 1.0000 with all 371 found in 126 s (K-INST-201). Row 1 of the plan therefore moves a second time in two
+turns - from "blocked on the decoder" back to "a pass that costs about two hours, one cell at a time".
+
+Also in this commit: intake 7. Its report body and first addendum repeat intake 6 and are triaged there; what is new is
+addendum II, an archaeology of the six-rune closure that overturns its own opening hypothesis and measures climb recovering
+40 of 40 plants with the true key at repair probabilities 0 to 1.0, because a six-rune repair shifts the phase by exactly one
+rune and the screen maximises over phases within each window. Its artifacts are again absent from this tree, so the figures
+stay unverified, but the conclusion agrees with K-INST-194, which reached it the other way round with the exact repair
+decoder at one block. Two instruments, one verdict, and the closure now rests on both.
+
+Records: K-INST-200 (new), K-INST-201 (new, supersedes K-INST-198); experiments EXP-519B-PACKING, EXP-543-GATE-FIXED.
+Ledger 768 records (439 claims, 329 experiments), check clean after re-pinning the two decoder artifacts.

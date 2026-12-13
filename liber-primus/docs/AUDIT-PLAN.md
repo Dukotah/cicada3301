@@ -43,7 +43,7 @@ source of truth for *what is established*; this file holds *what to do next, and
 
 | Corpus seed list | **built and read** (`K-INST-193`, `K-INST-196`): 89 corpus-evidenced seeds (55 PGP signature timestamps in unix seconds, 34 file sha256 prefixes) plus 3 explicitly labelled priors, each entry carrying provenance, evidence class and reading assumption. First read null: 3960 cells over all six families and both variants on six blocks, closest 19/py27/raw at 2.1892 nats below its plant — the same distance arbitrary seeds 0-5 gave |
 
-| Joint cursor over the body | **built, gated, and void at that length** (`K-INST-198`): a 12 899-rune plant with 371 planted repairs decodes to 0.3386 recovery with 116 repairs found, where the instrument is exact at 120–400 runes. The one form of continuity that forbids a restart inside the search therefore has no power yet — row 1 is now a decoder job, and the three cheapest routes are named in the record |
+| Joint cursor over the body | **readable after a decoder fix, and the earlier verdict was wrong**: the gate recovers a 12 899-rune plant at 1.0000 with 371 of 371 plants found once the backtrace packs the repair count in 24 bits instead of 8 (`K-INST-200`, `K-INST-201`). `K-INST-198` is superseded — the 'no power at body length' reading was a silent overflow, not an information-theoretic limit, and it is kept in the ledger as the shape of that mistake |
 | Catalogue fully spent at six blocks | 89 corpus-evidenced seeds x 6 families x 2 variants x 6 blocks = 6408 cells, zero hits, closest 19/py27/raw at 2.1892 nats below its plant — the same cell as when only the 55 timestamps were spent, so the 34 hash prefixes added nothing (`K-INST-199`) || Six-rune space under the exact mechanism | **closed at one block, independently of the climb.** Page 16's own pool, key repeated so the key is periodic and the mechanism exact: gate recovery 1.0000 with all 8 planted repairs found, best candidate is the pool's own winner `[5, 4, 11, 0, 18, 26]` at −13.5474 against a plant of −11.3602, gap 2.1872 nats over the best 300 (`K-INST-194`) || Is the −12.0 bar used at 17/18 | no: it is retired there (`K-INST-176`), the per-block shuffle is the whole test |
 | Beaufort | read 56/56, negative, and demoted to a coverage check rather than a second result (`K-INST-175`) |
 | Duplicate L16 read | found and killed: the old slow driver had started alongside the cheap one, doubling a core for the same rows |
@@ -54,7 +54,7 @@ source of truth for *what is established*; this file holds *what to do next, and
 
 | rank | item | class | cost | status | id / evidence |
 |---|---|---|---|---|---|
-| 1 | Continuity is now a **decoder** question, not a search question: the joint-cursor read of the body is void because this map's exact repair decoder loses the cursor at that length — a 12 899-rune plant with 371 planted repairs recovers 0.3386 with 116 found (`K-INST-198`), where the same instrument is exact at 120–400 runes. Three cheap routes are named in that record: a windowed decode carrying the found repair count across joins, a beam over (position, repairs) with a backtrack budget, or the vendored C9 backstep beam, which already carries a cursor through a page | I1 | build first, then one pass per family-seed | open, blocked on the decoder rather than on evidence | `K-INST-198`, `K-INST-192`, `K-INST-180` |
+| 1 | Continuity, readable again and now priced: the joint-cursor read **is exact** once the decoder's backtrace packing was widened — a 12 899-rune plant with 371 repairs returns 1.0000 with all 371 found in 126 s (`K-INST-201`, superseding `K-INST-198`, which had concluded 'no power at this length' from what turned out to be an eight-bit overflow, `K-INST-200`). So the remaining work is a pass, not a build: 126 s per family-seed cell, about two hours for six families × six seeds, then the same 29-offset question asked with one cursor instead of a fixed offset | I1 | ~2 h of CPU, resumable, one cell at a time | open; read in flight | `K-INST-201`, `K-INST-200`, `K-INST-192` |
 | 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 38/54, 43/54, queued | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
 | 3 | The library door to 54 pages: a running key is the one place a positive is possible without a new idea | I1 | running | 27/54 | `lane_529_texts_fast.py`, `K-INST-149` |
 | 4 | Per-position sign switching: 14.jpg reads with `c = p − v(key)`, so a sign that flips at an interrupter is a shape the book already uses, and no search here has ever enumerated it — it moves up because the seed and mechanism rows have each just returned a null at a known distance | I1 | hours | open | `K-INST-175`, `K-INST-108` |
@@ -340,3 +340,29 @@ Queue effect: row 1 rewritten as a decoder job with three named routes; row 4 ex
 to 4 and the catalogue's remaining 48 blocks drop to 12 with its demotion justified by measurement rather than taste. Two
 status rows added. Nothing was added to the front: the two corpus reads and the library door are still running, and the
 only open row that needs building is now the decoder above.
+
+### 2026-12-13 — intake 7 (the same review plus an archaeology of the six-rune closure), and a decoder bug that decided a verdict
+
+The report body and addendum I repeat intake 6 and are triaged there. What is new is **addendum II**, an archaeology of how
+six-rune keys were closed, and it arrives at the opposite conclusion to its own opening hypothesis: rather than proving
+that the climb closed a distorted landscape, it measures that climb recovers 40 of 40 plants with the true key at repair
+probabilities 0/0.5/0.83/1.0, because a six-rune repair shifts the phase by exactly one rune and the screen maximises over
+phases inside each window.
+
+| item | disposition |
+|---|---|
+| Addendum II: "climb's six-rune closure is valid — 40/40 plants found, envelope 21 of 22 cells, the only failure at key length 10 where the repo already stopped using climb" | **accepted as independent support, unverified as figures.** `analysis/aud_*` still does not exist in this tree, so the numbers stay `unverified`; but the conclusion agrees with our own `K-INST-194`, reached the other way round — page 16's pool re-read with the key repeated under the exact repair decoder puts the best candidate 2.1872 nats below its plant. Two instruments, one verdict, and the closure now rests on both. The L=10 boundary is consistent with `K-EX-40`, which moved lengths above nine to the exact DP |
+| Its process note: "I nearly published a provenance claim that −16.532 was page 16, checked the chronicle, found it was page 67, deleted the block before it went out" | **recorded as the same class this map logged twice today**: `K-INST-185` (a verdict stored without its object) and `K-INST-195` (candidate indices without runes). An audit of a closure is the only source of new findings *and* of new false findings, and the check that saves it is the same one: read the primary record before writing the citation |
+| Addendum I (A–E), the earlier duplicate | already triaged as intake 6: A and B reproduced here (`K-INST-191`, `K-INST-192`), C reproduced at one block (`K-INST-194`), D and E left unverified with their recipes |
+
+And then the turn's own finding, which belongs beside the intake because the intake's item C is what led to it: **the exact
+stream decoder was exact only for inputs shorter than about 2 833 runes.** Its backtrace packed the repair count into eight
+bits, so any decode whose window passed 255 repairs returned a corrupted path silently — no error, no diagnostic, just
+gibberish that reads as an ambiguous objective (`K-INST-200`). Widened to 24 bits, all four 240-rune fixtures reproduce
+byte-identically, so no per-block negative in this map moves: the largest block is 277 runes.
+
+The consequence is that this session's own `K-INST-198` — "the joint cursor has no power at body length" — was an artefact of
+that bug, and it is **superseded** by `K-INST-201`: after the fix the same 12 899-rune plant recovers at 1.0000 with all 371
+repairs found in 126 s. Row 1 therefore changes a second time in two turns, from "blocked on the decoder" back to "a pass
+that costs about two hours", and the ledger keeps the wrong verdict on purpose, because "a long decode that returns
+gibberish looks exactly like an ambiguous objective" is the reusable lesson.
