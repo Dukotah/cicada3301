@@ -1,0 +1,21 @@
+Stop the redundant sweep, and let the frontier have the threads
+
+An exhaustive eight-window six-rune pass had been running for eight hours on fourteen threads, at page 30 of 56, at 80 to
+98 thousand keys a second.  It was re-deriving a verdict the map already holds twice: K-INST-109's complete four-window
+campaign over all 594 823 321 keys on all fifty-six blocks, and K-INST-65's result that eight windows change no block's
+verdict.  Its remaining twenty-six pages were worth about fifty CPU hours.
+
+It is stopped, with every checkpoint intact and the resumption command written into the ledger (K-INST-126), because those
+threads are the difference between one and three blocks a minute on the lengths still open - and because the map's own
+evidence says which instrument to spend them on: the exact F-aware likelihood beats every screen by 0.18 to 0.24 of a
+unit per window (K-INST-94, K-INST-106).
+
+The effect is immediate and measured, not assumed:
+
+    corpus at fourteen     26 -> 32 blocks in four minutes   (about 40 s a block, three times faster)
+    phrase pass at 17-24    8 -> 12 pages in four minutes
+    load average           13.9 -> 4.2
+
+What stays exhaustive is K-INST-109.  What stays a screen is the pass that was stopped, and it says so in the ledger.
+
+New: analysis/rec_463.py

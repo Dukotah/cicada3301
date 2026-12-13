@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **360** — bounded 71, established 212, open 22, superseded 48, unverified 7
+claims: **361** — bounded 71, established 213, open 22, superseded 48, unverified 7
 
 experiments: **265**
 
@@ -843,6 +843,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-125** [established]: The cheap search's reach runs past sixteen: a seventeen-rune plant comes back whole at a thousand restarts (hit 1.00, likelihood -2666.44, 432 s a block) where sixty-four restarts give 0.118, while an eighteen-rune plant gives only 0.056 at sixty-four and is undecided at any budget tried. The ladder's price is now twelve and fourteen at about a minute a block, fifteen at four and a half minutes, seventeen at seven.
   * Why this matters for how the family's negatives are worded: sixteen was previously the last length the instrument could read (K-INST-102, K-INST-116), so 'the repeating-key family is closed' meant 'closed to sixteen at the mechanism's rate'. Seventeen is now inside the instrument, at six or seven hours for the corpus - affordable once, not for a ladder - and eighteen remains outside it, which is the honest edge.
   * evidence: `analysis/lane_503_em_climb.json`*, `analysis/lane_503_em_climb.py`*
+* **K-INST-126** [established]: The exhaustive eight-window six-rune re-sweep was stopped at page 30 of 56 after fifteen pages, on purpose: at 80 000 to 98 000 keys a second it needed about fifty more CPU hours to re-derive a verdict that two independent lines already hold - K-INST-109's complete four-window campaign over all 594 823 321 keys on all fifty-six blocks, and K-INST-65's finding that eight windows change no block's verdict - while those fourteen threads are the difference between one and three blocks a minute on the lengths that are still open.
+  * Recorded because a reader who finds fifteen page files and a stopped process should not have to guess whether it crashed or was judged redundant, and because the resumption is one command: python3 analysis/lane_417_queue.py --shard 0 --of 1 --threads 14 --chunk 2000000 --windows 8 --tag _w8. The principle behind the decision is the map's own: the exact F-aware likelihood beats every screen by 0.18 to 0.24 of a unit per window (K-INST-94, K-INST-106), so an exhaustive pass of a screen over a family the likelihood already reads is compute spent on the wrong instrument. What was genuinely exhaus…
+  * evidence: `analysis/lane_417_w8.log`*, `analysis/lane_417_queue.py`*
 
 ### 3. Statistics of the enciphered block
 

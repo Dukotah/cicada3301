@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 212 |
+| ПРОВЕРЕНО | 213 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
 | экспериментов всего | 265 |
-| **всего записей** | **625** |
+| **всего записей** | **626** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -150,6 +150,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-123` | No unsolved block is a chain addition c_i = p_i + c_{i-k} for lags one to eight, or a plaintext autokey c_i = p_i + p_{i-k} for lags one and two, in either sign and under both readings of the bare F:… | This is the one class of test in the map with no power loss at all: these families have no key to search, so a decoder reads them outright and nothing rests on restarts, screens or variational bounds. It closes the part of K-OPEN-18 that can be closed this way, and it is why the exclusion of K-EX-02 now stands on evid… | `lane_504_selfkey.json` |
 | `K-INST-124` | None of the map's candidates is a list: of the fifty-four twelve-rune keys that re-read cleanly, every decode shows twenty-two to twenty-nine distinct runes out of twenty-nine and a ten-rune share of… | This does not test the book against a register-aware objective - it only shows that nothing already found has the signature, so no existing candidate was discarded for the wrong reason. What it does give the map is the control: a screen for the register should be read against the shuffle's own numbers (top-ten share 0… | `lane_505_register.json` |
 | `K-INST-125` | The cheap search's reach runs past sixteen: a seventeen-rune plant comes back whole at a thousand restarts (hit 1.00, likelihood -2666.44, 432 s a block) where sixty-four restarts give 0.118, while a… | Why this matters for how the family's negatives are worded: sixteen was previously the last length the instrument could read (K-INST-102, K-INST-116), so 'the repeating-key family is closed' meant 'closed to sixteen at the mechanism's rate'. Seventeen is now inside the instrument, at six or seven hours for the corpus… | `lane_503_em_climb.json` |
+| `K-INST-126` | The exhaustive eight-window six-rune re-sweep was stopped at page 30 of 56 after fifteen pages, on purpose: at 80 000 to 98 000 keys a second it needed about fifty more CPU hours to re-derive a verdi… | Recorded because a reader who finds fifteen page files and a stopped process should not have to guess whether it crashed or was judged redundant, and because the resumption is one command: python3 analysis/lane_417_queue.py --shard 0 --of 1 --threads 14 --chunk 2000000 --windows 8 --tag _w8. The principle behind the d… | `lane_417_w8.log` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
