@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 214 |
+| ПРОВЕРЕНО | 215 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 266 |
-| **всего записей** | **628** |
+| экспериментов всего | 267 |
+| **всего записей** | **630** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -152,6 +152,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-125` | The cheap search's reach runs past sixteen: a seventeen-rune plant comes back whole at a thousand restarts (hit 1.00, likelihood -2666.44, 432 s a block) where sixty-four restarts give 0.118, while a… | Why this matters for how the family's negatives are worded: sixteen was previously the last length the instrument could read (K-INST-102, K-INST-116), so 'the repeating-key family is closed' meant 'closed to sixteen at the mechanism's rate'. Seventeen is now inside the instrument, at six or seven hours for the corpus… | `lane_503_em_climb.json` |
 | `K-INST-126` | The exhaustive eight-window six-rune re-sweep was stopped at page 30 of 56 after fifteen pages, on purpose: at 80 000 to 98 000 keys a second it needed about fifty more CPU hours to re-derive a verdi… | Recorded because a reader who finds fifteen page files and a stopped process should not have to guess whether it crashed or was judged redundant, and because the resumption is one command: python3 analysis/lane_417_queue.py --shard 0 --of 1 --threads 14 --chunk 2000000 --windows 8 --tag _w8. The principle behind the d… | `lane_417_w8.log` |
 | `K-INST-127` | None of the map's hundred forty-two stored candidates, at lengths nine, twelve and sixteen, carries a single eight-rune run that appears anywhere in the book's own decoded text - the longest run is z… | The screen exists because the map's instruments all score wholes: a decode that has found one phrase and lost the rest scores worse than a decode that has found nothing, so a partial success would be invisible in every table the map keeps. This closes that gap for the candidates on hand, at the cost of a minute of com… | `lane_507_wordscreen.json` |
+| `K-INST-128` | No unsolved block carries a twelve or a fourteen-rune repeating key read with the complete mechanism: twelve gives -13.3537 to -12.1476 per window (median -13.2615) and fourteen -13.3070 to -11.9418… | The negative at fourteen is the cleaner of the two and worth reading carefully: not 'no signal' but 'less than the block's own shuffle produces', which is what a search with too much freedom on a short block looks like, and it is why the five top blocks are the short ones at every length. Together with the minus sign… | `lane_503_corpus.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
@@ -678,6 +679,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-503-REGISTER` | K-OPEN-21's point was that a decode collapsing to ten or twelve runes - a number list, a code page, a table - would score badly on a model built for… | negative | `` |
 | `EXP-504-REACH-17` | The cheap search decided twelve and fourteen at two hundred fifty-six restarts and fifteen at a thousand (K-INST-119). Where does its reach actually… | pass | `` |
 | `EXP-505-NEARMISS` | Every candidate in this map is judged by a language score, which buries a nearly-right decode under the rest of a wrong page. If any stored candidate… | negative | `` |
+| `EXP-506-GAPS-READ` | K-INST-119 lifted the bound on twelve and fourteen by making the restart cheap; the corpus had never been read at either length. Where do the fifty-s… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

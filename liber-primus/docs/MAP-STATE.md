@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **362** — bounded 71, established 214, open 22, superseded 48, unverified 7
+claims: **363** — bounded 71, established 215, open 22, superseded 48, unverified 7
 
-experiments: **266**
+experiments: **267**
 
 ## Frontier
 
@@ -849,6 +849,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-127** [established]: None of the map's hundred forty-two stored candidates, at lengths nine, twelve and sixteen, carries a single eight-rune run that appears anywhere in the book's own decoded text - the longest run is zero, and three shuffles of each block decode to zero as well. No candidate is a near miss of a passage.
   * The screen exists because the map's instruments all score wholes: a decode that has found one phrase and lost the rest scores worse than a decode that has found nothing, so a partial success would be invisible in every table the map keeps. This closes that gap for the candidates on hand, at the cost of a minute of compute, and the same screen is the right first check for any future candidate before it is believed or discarded.
   * evidence: `analysis/lane_507_wordscreen.json`*, `analysis/lane_507_wordscreen.py`*
+* **K-INST-128** [established]: No unsolved block carries a twelve or a fourteen-rune repeating key read with the complete mechanism: twelve gives -13.3537 to -12.1476 per window (median -13.2615) and fourteen -13.3070 to -11.9418 (median -13.1958), and the five highest blocks at each length hold excesses of -0.2138 to +0.1707 at twelve and -0.2344 to -0.0315 at fourteen over the better of two shuffles of themselves - at fourteen every one of the five loses to its own shuffle.
+  * The negative at fourteen is the cleaner of the two and worth reading carefully: not 'no signal' but 'less than the block's own shuffle produces', which is what a search with too much freedom on a short block looks like, and it is why the five top blocks are the short ones at every length. Together with the minus sign at twelve this is the first time the family's two remaining lengths have been read with the instrument that decides them, and the answer matches the eleven lengths already closed.
+  * evidence: `analysis/lane_503_corpus.json`*, `analysis/lane_503_corpus.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2515,6 +2518,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The hundred forty-two candidates the map stores at lengths nine, twelve and sixteen, each used to decode its block under the F-aware model, then asked for its longest run of runes that appears anywhere in the book's own decoded text, from eight runes upward. Control: the same question on three shuffles of each block decoded with the same key.
   * result: No candidate carries a piece of the book: the longest run over all hundred forty-two is zero runes, at every length, and the shuffles also give zero. With twenty-nine runes an eight-rune coincidence has probability about 29^-8, so the screen has essentially no false positives - and it finds nothing to corroborate either.
   * artifacts: `analysis/lane_507_wordscreen.json`
+* **EXP-506-GAPS-READ** [negative] K-INST-119 lifted the bound on twelve and fourteen by making the restart cheap; the corpus had never been read at either length. Where do the fifty-six blocks sit, and does the best of each stand out from a shuffle of itself searched the same way?
+  * method: Hard-EM on the F-aware objective, two hundred fifty-six restarts a block, both lengths, checkpointed per block; then the five highest blocks at each length against two shuffles of themselves searched identically, taking the better shuffle as the null.
+  * result: Nothing, and at fourteen the real blocks lose to their own shuffles. Twelve gives -13.3537 to -12.1476 per window (median -13.2615) and fourteen -13.3070 to -11.9418 (median -13.1958); at twelve the excesses are -0.2138, -0.0960, +0.0576, +0.0617 and +0.1707, and at fourteen all five are negative: -0.0315, -0.0579, -0.1367, -0.2148 and -0.2344. The top blocks at both lengths are again the short pages 65, 71, 72, 67 and 48.
+  * artifacts: `analysis/lane_503_corpus.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

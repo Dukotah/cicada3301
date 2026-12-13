@@ -1,0 +1,18 @@
+Read the last two lengths the ascent could not decide, and read them against their own shuffles
+
+With the restart made cheap (K-INST-119), twelve and fourteen could finally be read over the corpus.  Both, all
+fifty-six blocks, two hundred fifty-six restarts a block, and the five highest at each length against two shuffles of
+themselves searched identically (EXP-506, K-INST-128):
+
+    length  corpus, per window            median      excesses of the top five over their own shuffle
+    12      -13.3537 .. -12.1476          -13.2615    -0.2138  -0.0960  +0.0576  +0.0617  +0.1707
+    14      -13.3070 .. -11.9418          -13.1958    -0.0315  -0.0579  -0.1367  -0.2148  -0.2344
+
+Fourteen is the cleaner result and the stranger one: every one of its five best blocks loses to a shuffle of itself.  That
+is not "no signal" but "less than the block's own random rearrangement produces", which is what a search with too much
+freedom on a short block looks like - and it is why the five top blocks are the short pages (65, 71, 72, 67, 48) at every
+length from nine to sixteen.
+
+The repeating-key family is now read at eleven of its lengths: six to eleven, thirteen, sixteen, and these two.
+
+New: analysis/rec_465.py
