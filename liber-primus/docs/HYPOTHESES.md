@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 268 |
+| ПРОВЕРЕНО | 270 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 75 |
 | ОПРОВЕРГНУТО | 50 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 315 |
-| **всего записей** | **738** |
+| экспериментов всего | 317 |
+| **всего записей** | **742** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -213,6 +213,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-183` | The docstring that justifies lane 520 reading every block at key index 0 cited K-INST-215, which does not exist - the highest K-INST is 178 - and paraphrased it as 'pages do not share a keystream', w… | The phantom id did work in the tree: it made a per-page search look derived from a measurement when it was derived from a reading, and it hid the tension that intake 4 section 3.1 later found by reading the docstring against the ledger. Two claims that disagree are useful - they say what to test. One claim and one par… | `lane_520_families.py` |
 | `K-INST-184` | The redraw reading of the suppression is not a hole in the search: its decode is the zero-repair path, and the advance decoder this tree uses takes that path whenever it is right. Thirty-six redraw p… | This closes the plan's oldest I1 row, which had been carried as 'the retention number cannot tell advance from redraw, and the two decoders differ on the ~2.8 % of positions that are erasures under one and recoverable under the other, so a positive would not survive the wrong decoder'. The reasoning was right about th… | `lane_537_redraw_subsume.py` |
 | `K-INST-185` | Of the 0.62 re-screen the plan carried as 'verified not done', one half is already recorded and the other half cannot be done from the artifact. The done half: K-INST-154 screens all 56 unsolved bloc… | The defect is a class, not a file: an artifact that records a verdict without the object it judged cannot be re-screened when the instrument improves, and this map has just improved its instrument once (K-INST-152, 0.408 to 0.621). Storing the key and the decode costs kilobytes; regenerating a six-rune sweep to answer… | `lane_507_wordscreen.json` |
+| `K-INST-186` | The contradiction between the main stream-decoder experiment and its own diagnostic was a stale artifact, not an unresolved ambiguity. Regenerated on the current decoder, lane_519d recovers 1.0000 on… | Recorded because the shape of the mistake recurs and because an outside reader found it: the two files sat in the tree for a day telling different stories about the same four fixtures, and the honest reading of that is not 'one of them is wrong' but 'one of them is older'. The rule this buys: a diagnostic artifact is… | `lane_519d_diag.py` |
+| `K-INST-187` | The generator grid is complete at 648 cells: 54 unsolved blocks x 6 families x 2 stream variants, with drand48's missing 25 cells read this turn and every one of them null. Completing it changes noth… | The number 648 matters because the grid has now been counted three ways in three commits - 410, 515 and 623 - and each count described a different set: the first two were snapshots of a sweep in flight and the third was the full block list with one family absent. A coverage number that changes without a corpus change… | `lane_520_families.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
 | `K-INST-20` | Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and mer… | Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>… | `lane_340_six_keys.py` |
 | `K-INST-21` | The scorer is blind to number-list plaintexts, and every negative in this map is conditional on that: it recovers a known key at rank 1 when the plaintext is prose (gap +2.33) or a digit stream (gap… | EXP-346-NONPROSE, deterministic and saved. The consequence is not decorative: the block's own plaintext register is unknown (K-UNK-03) and the book's solved pages include a table of words and numbers and a 256-entry code table, so a page whose content is a number list would be invisible to every search here - includin… | `lane_173_nonprose_power.py` |
@@ -754,6 +756,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-518-RETENTION` | K-STAT-23 read the repeat suppression as one global biased coin. If it is one coin, per-block retention should scatter around 0.197 with binomial noi… | pass | `` |
 | `EXP-519-STREAM-REPAIR` | A generator family is a non-repeating stream, so the phase is the position and the repair count is the whole hidden state - cheap enough to rescan th… | inconclusive | `` |
 | `EXP-520-ANSI` | The generator grid lists six families but the artifact carried five. What does the missing ANSI LCG read on the corpus, and does the grid's own refus… | negative | `` |
+| `EXP-520-GRID648` | The grid claimed 623 cells over six families while drand48 carried 83 of its 108. What does the completed grid read, and does finishing it move the c… | negative | `` |
 | `EXP-520-STREAM-REPAIR-2` | K-INST-145 named the missing piece: the state must carry the last three repair decisions, or the quadgram cannot choose the path. With eight decision… | pass | `` |
 | `EXP-521-STREAM-ORDER` | Which ordering does pscreen's quadgram table use - oldest rune or newest in the N**3 slot? | pass | `` |
 | `EXP-522-STREAM-EXACT` | Is the stream repair decoder exact now that the quadgram order and the repaired position's own key step are both right? | pass | `` |
@@ -788,6 +791,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-537-BANDS` | Do the corpus reads differ by key length, and does the best block anywhere survive its own searched shuffle? | negative | `` |
 | `EXP-537-REDRAW` | The settled map describes the suppression as a redraw while every search here is built on the advance reading. Does the advance decoder recover a red… | pass | `` |
 | `EXP-538-BEAUFORT-PLANT` | Does negating the ciphertext turn the additive search into a Beaufort search that actually recovers a Beaufort plant? | pass | `` |
+| `EXP-538-REPRO519D` | lane_519b_stream.json reports recovery 1.0000 on four fixtures while lane_519d_diag.json reports 0.9917, 0.9292, 0.9792 and 0.9708 on the same fixtur… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

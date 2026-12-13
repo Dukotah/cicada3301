@@ -1,0 +1,35 @@
+Intake 5: the diagnostic disagreed with its own experiment because it was older, and the grid is complete at 648
+
+An outside audit found two verifiable complaints about the tree. Both were real, both were settled by running something, and
+its own top priority was the first of them.
+
+The diagnostic. `lane_519b_stream.json` recorded recovery 1.0000 on four fixtures; `lane_519d_diag.json` recorded 0.9917,
+0.9292, 0.9792 and 0.9708 for the same fixtures with mismatched repair positions. The audit's guess was that the
+diagnostic had not been regenerated after the decoder was fixed. It had not. Regenerated on the current decoder: recovery
+1.0000 on all four, repair sets equal to the planted ones, zero wrong positions, and the found path scoring exactly the
+true path (-2685.7, -2802.9, -2720.5, -2797.7). The stored numbers and the long wrong run at positions 181-186 belong to
+the revision before the two fixes of K-INST-147 and K-INST-148 (K-INST-186).
+
+The rule that buys is now in the plan's CI row: a decoder change regenerates every artifact that quotes it, in the same
+commit. Two files telling different stories about the same fixtures do not read as an age gap to anyone outside; they read
+as a contradiction, and the audit was right to file it as one.
+
+The grid. The audit reported five families, ANSI missing and drand48 partial. ANSI had already been read (K-INST-182), but
+the drand48 gap was real and no previous count had isolated it: 83 of 108 cells. Read now, all null. The grid is complete
+at 648 cells - 54 unsolved blocks x 6 families x 2 stream variants - with the closest cell still 31/java/redraw at 1.9905
+nats below its own plant, the plant-recovery band unchanged at 0.9587 to 1.0000, and the same six cells under the lane's
+own 0.99 refuse rule (K-INST-187).
+
+648 is the number this commit fixes as the grid's shape, because it has now been reported as 410, 515 and 623 in three
+commits while describing three different sets - two snapshots of a sweep in flight and one full block list with a family
+absent. A coverage number that changes without a corpus change is a number nobody can audit.
+
+The rest of the intake is triaged in docs/AUDIT-PLAN.md item by item. Two rows are added: the four mandatory fields it asks
+for on every record (`generator_model`, `adjudicator_register`, `power_envelope`, `reopens_if` - the last is a schema field
+18 open lanes leave empty, which is now the second intake to say so), and `HYPOTHESES-RU.md`, which is hand-kept at 12 KB
+while the generated register is 272 KB and therefore drifts silently. Its three-model framing is accepted with one
+correction: advance and redraw are no longer a fork worth building for (K-INST-184), so V-NULL is the only mechanism never
+read, and that row is unchanged.
+
+Records: K-INST-186, K-INST-187; experiments EXP-538-REPRO519D, EXP-520-GRID648. Ledger 742 records (425 claims, 317
+experiments), check clean after re-pinning K-INST-147 and K-INST-182 to the regenerated artifacts.

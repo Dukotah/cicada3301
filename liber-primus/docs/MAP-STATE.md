@@ -4,19 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **423** — bounded 75, established 268, open 23, superseded 50, unverified 7
+claims: **425** — bounded 75, established 270, open 23, superseded 50, unverified 7
 
-experiments: **315**
+experiments: **317**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-147 — analysis/lane_519d_diag.json (changed)
+* K-INST-182 — analysis/lane_520_families.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -617,6 +621,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-182** [established]: The ANSI LCG is read on the corpus and reads null: 108 cells over 54 blocks in both stream variants at 6 seeds, the closest 2.1384 nats below its own plant and the farthest 2.8049, the widest gap of the six families. The grid now stands at 623 cells over glibc, mt19937, py27, java, drand48 and ansi. Six of those cells are bounded rather than closed by the lane's own refuse rule: page 48's redraw column in five families recovers at 0.9587 and page 22's mt19937 redraw at 0.9898 against the 0.99 the lane demands.
   * The defect this closes is a bookkeeping one with a real consequence: the artifact carried zero ANSI cells while FAMILIES in the same file lists six families, so every count of 'the generator grid at 515 of 606' described five families and under-reported the space by 108 cells. Same class as the phantom claim id of K-INST-183: the number looked like coverage and was coverage of something else. The six sub-0.99 cells are recorded rather than quietly averaged in, because the shortest blocks (48, 121 runes) are exactly where a redraw stream is hardest to invert, and a negative there is weaker tha…
   * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
+* **K-INST-187** [established]: The generator grid is complete at 648 cells: 54 unsolved blocks x 6 families x 2 stream variants, with drand48's missing 25 cells read this turn and every one of them null. Completing it changes nothing in the verdict and one thing in the bookkeeping: the closest cell over the whole grid is 31/java/redraw, 1.9905 nats below its own plant, and the plant-recovery band stays 0.9587 to 1.0000 with the same six cells under the lane's 0.99 refuse rule.
+  * The number 648 matters because the grid has now been counted three ways in three commits - 410, 515 and 623 - and each count described a different set: the first two were snapshots of a sweep in flight and the third was the full block list with one family absent. A coverage number that changes without a corpus change is a coverage number nobody can audit, so the shape is fixed here: blocks x families x variants, with the count of cells under the refuse rule reported beside it rather than averaged into it.
+  * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
 
 ### 3. Instruments
 
@@ -1046,6 +1053,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-185** [established]: Of the 0.62 re-screen the plan carried as 'verified not done', one half is already recorded and the other half cannot be done from the artifact. The done half: K-INST-154 screens all 56 unsolved blocks both as ciphertext and decoded with the stored keys of lengths twelve, fourteen and fifteen, and reads 0.0068 worst-case window passes against 4.4 to 12.4 per cent for genuine plaintext. The impossible half: lane_507_wordscreen.json stores one hundred forty-two rows of length, page and shared-run and no key material and no decoded text, so those candidates cannot be put through the stronger rec…
   * The defect is a class, not a file: an artifact that records a verdict without the object it judged cannot be re-screened when the instrument improves, and this map has just improved its instrument once (K-INST-152, 0.408 to 0.621). Storing the key and the decode costs kilobytes; regenerating a six-rune sweep to answer a question the sweep already answered costs the sweep. Recorded rather than repaired in place because the honest repair is to change what future lanes write, not to backfill one artifact with keys reconstructed from a different run.
   * evidence: `analysis/lane_507_wordscreen.json`*, `analysis/lane_523_pagescreen.json`*, `analysis/lane_523_pagescreen.py`*
+* **K-INST-186** [established]: The contradiction between the main stream-decoder experiment and its own diagnostic was a stale artifact, not an unresolved ambiguity. Regenerated on the current decoder, lane_519d recovers 1.0000 on all four fixtures with the repair sets equal to the planted ones and no wrong position, and the found path scores identically to the true path (-2685.7, -2802.9, -2720.5, -2797.7). The stored file's 0.9917, 0.9292, 0.9792 and 0.9708, and the wrong run at positions 181-186, came from the decoder revision before the two fixes of K-INST-147 and K-INST-148.
+  * Recorded because the shape of the mistake recurs and because an outside reader found it: the two files sat in the tree for a day telling different stories about the same four fixtures, and the honest reading of that is not 'one of them is wrong' but 'one of them is older'. The rule this buys: a diagnostic artifact is evidence only for the decoder revision that wrote it, so a decoder change has to regenerate every artifact that quotes it in the same commit - which is what this commit does. Two things it does not settle, stated so the claim is not read as more than it is: the fixtures are the m…
+  * evidence: `analysis/lane_519d_diag.py`*, `analysis/lane_519d_diag.json`*, `analysis/lane_519b_stream.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2778,6 +2788,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Run lane 520's scan for family ansi over all 54 unsolved blocks in both stream variants at 6 seeds, then read every cell against its own plant and check the lane's pre-registered rule that a family is only read if its plant recovers at >= 0.99.
   * result: 108 new cells, all null: the closest ANSI cell sits 2.1384 nats below its plant, the farthest 2.8049, so ANSI is the widest gap in the grid rather than a near miss. The grid now stands at 623 cells over six families. The refuse rule bites in six cells: page 48's redraw column in five families recovers at 0.9587 and page 22's mt19937 redraw at 0.9898, so those cells are bounded rather than closed.
   * artifacts: `analysis/lane_520_families.json`
+* **EXP-520-GRID648** [negative] The grid claimed 623 cells over six families while drand48 carried 83 of its 108. What does the completed grid read, and does finishing it move the closest cell to its plant?
+  * method: Run lane 520's scan for family drand48 on the blocks it had not reached, in both stream variants at 6 seeds, and re-read the closest cell over all 648.
+  * result: 648 cells - the grid is complete at 54 blocks x 6 families x 2 variants. drand48's missing 25 cells are all null; the closest cell over the whole grid is still 31/java/redraw at +1.9905 nats below its plant, and the plant recovery band is unchanged at 0.9587 to 1.0000 with the same six cells under 0.99.
+  * artifacts: `analysis/lane_520_families.json`
 * **EXP-520-STREAM-REPAIR-2** [pass] K-INST-145 named the missing piece: the state must carry the last three repair decisions, or the quadgram cannot choose the path. With eight decision codes in the state, does the stream decoder invert a repair plant?
   * method: The same four plants (MT19937 streams 0 and 3301, repair at 0.8 and 1.0) decoded by a Viterbi whose state is (repairs so far, last three decisions), the quadgram scored from the runes those decisions imply, the repair still allowed only where the pre-repair rune would repeat.
   * result: Nearly: recovery rises from 0.054-0.746 to 0.846-0.979, and the repair counts now agree within two (2/2, 11/13, 5/5, 8/8), so the path is being found rather than guessed. It is not exact, and what is left is concentrated where the quadgram has nothing to say - the first three positions, which the periodic decoder handles by initialising its state on the true phases.
@@ -2914,6 +2928,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Encipher the book's cleartext as c = k - p with the repair rule (the key steps on when the rune about to be written would repeat), negate the result, then run the same hard-EM search the corpus rows use on the negated ciphertext and compare the found key with the negated true key.
   * result: at length six with 512 restarts the plant comes back whole: hit 1.000, score -2695.73 in 169 s. The length-twelve plant was still running when this was written, so the corpus pass at that length was started against the six-rune validation and will be discarded if twelve disagrees.
   * artifacts: `analysis/lane_532_beaufort.json`
+* **EXP-538-REPRO519D** [pass] lane_519b_stream.json reports recovery 1.0000 on four fixtures while lane_519d_diag.json reports 0.9917, 0.9292, 0.9792 and 0.9708 on the same fixtures with mismatched repair positions. Which of the two describes the current decoder?
+  * method: Regenerate the diagnostic from the decoder as it stands, keeping the stored file for comparison: run lane_519d_diag.py again on the same four fixtures (seeds 0 and 3301 at repair probabilities 0.8 and 1.0) and compare recovery, the repair sets, the wrong-position lists and the two objective values it prints for the true and the found path.
+  * result: the stored diagnostic was stale. Regenerated: recovery 1.0000 on all four, repair sets equal to the planted ones on all four, and zero wrong positions; the found and true path score identically (-2685.7, -2802.9, -2720.5, -2797.7). The stored file's lower recoveries and its long wrong run at positions 181-186 belong to the pre-fix decoder, which is the defect lane 519d was written to locate.
+  * artifacts: `analysis/lane_519d_diag.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
