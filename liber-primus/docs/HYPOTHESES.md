@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 187 |
+| ПРОВЕРЕНО | 189 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 70 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 244 |
-| **всего записей** | **579** |
+| экспериментов всего | 245 |
+| **всего записей** | **582** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -126,6 +126,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-05` | Rune sums / primes (Miller-Rabin, deterministic below 3.3 × 10²⁴) | calibrated against the PARABLE: reproduces 1259 / 1031 / 1229 and the prime reversal · [promoted unverified -> established 2026-12-11] Miller-Rabin agreed with trial division on all 199 998 values tested in 2..200 000 | `audit_unverified.json` |
 | `K-INST-100` | No unsolved block carries an eleven-rune repeating key in the deletion regime: over fifty-two blocks the eight-window phase path gives excesses of -0.403 to +0.476 with a median of -0.016 (best page… | Together with K-INST-90 (lengths seven, eight and ten) and K-INST-83 (transpositions), this leaves the short-key family excluded at every length the screen can actually decide in the deletion regime, and the lengths it cannot - thirteen at two hundred fifty-six restarts, sixteen at any restart count - named as bounds… | `lane_486_long_keys.json` |
 | `K-INST-101` | No unsolved block carries a thirteen-rune repeating key in the deletion regime: at a thousand twenty-four restarts, where the plant is recovered whole, the fifty-two blocks give -21.751 to -18.775 (m… | This settles the row lane 486 could not read and K-EX-46 had to leave bounded. With K-INST-90 (seven, eight and ten) and K-INST-100 (eleven) the repeating-key family is now excluded at every length the instrument decides in the deletion regime, and only sixteen - out of reach at any restart count this screen has (K-IN… | `lane_487_thirteen.json` |
+| `K-INST-102` | The model likelihood reaches key length sixteen, where the eight-window path screen never does: a sixteen-rune plant at the mechanism's three and a half per cent of runes dropped comes back whole (hi… | This changes what the sixteen-rune row means: it is not out of reach, it is out of reach *for the screen*. The corpus has not been read at sixteen with the likelihood yet - that is the run this claim opens, and K-EX-46 stays bounded until it is done. What would make it affordable is a cheaper inner loop: the shortlist… | `lane_488_sixteen.json` |
+| `K-INST-103` | The repeating-key family now stands excluded across the range the instruments decide: length six by the exhaustive sweep over 594 823 321 keys on pages 16 to 60, lengths seven, eight and ten by the e… | Written down because the family's map had grown a claim per length and no place that says what the whole range amounts to, which is the state a reader needs before proposing another sweep. Every exclusion here is matched to the instrument that made it and to the plant that proves the instrument works at that setting -… | `lane_486b_power.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
@@ -629,6 +631,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-481-LONG-KEYS` | The deletion-aware screen has covered key lengths seven, eight and ten (K-INST-90) and thirteen was climbed only with the four-window mean, which is… | inconclusive | `` |
 | `EXP-482-CLIMB-POWER` | Is the thirteen and sixteen-rune silence a property of the book or of the instrument? Lane 486's plants failed there at two hundred fifty-six restart… | pass | `` |
 | `EXP-483-THIRTEEN-POWERED` | Lane 486's thirteen-rune row was underpowered - its plant fails at two hundred fifty-six restarts - and lane 486b showed a thousand twenty-four resta… | negative | `` |
+| `EXP-484-SIXTEEN` | Length sixteen is the one row the path screen cannot reach at any restart count (K-INST-99). The likelihood objective scores the whole page as one mo… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
