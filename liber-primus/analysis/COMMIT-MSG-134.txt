@@ -1,0 +1,26 @@
+Close length sixteen at the model likelihood, and record what the deletion lane actually buys
+
+Lane 489 read every unsolved block long enough to carry a sixteen-rune key with the F-aware likelihood, eight
+restarts and three sweeps, then read the five highest against two shuffles of themselves searched identically
+(EXP-498, K-INST-116):
+
+    blocks long enough           46 (six are too short)
+    corpus, per window           -12.8444 .. -12.5156   (median -12.7298)
+    five highest                 18 -12.5156  39 -12.5194  23 -12.5677  29 -12.6036  55 -12.6117
+    excess over better shuffle   +0.0879     +0.1118     -0.0016     +0.0264     -0.0052
+    plant at these settings      hit 1.00, likelihood -2620.80
+
+Read the caveat that goes with it: per-window likelihoods are not comparable across lengths - garbage at sixteen sits
+at -12.73 and garbage at nine at -13.25, because a longer key has more freedom - so each length is judged against its
+own shuffle.  The repeating-key family is now excluded wherever the instrument reaches (six to eleven, thirteen,
+sixteen at the mechanism's rate); twelve, fourteen and fifteen stay limited by restarts, not by the book.
+
+The map's biggest open computation was found stopped at twelve per cent with the GPU idle and has been put back on it
+(EXP-499, K-INST-117, K-INST-118).  It resumes through its own queue only after a plant gate recovers a real key -
+4096 seeds in half a second, best -2.7965 at seed 200001, RECOVERED - and then covers 1 572 864 seeds in 90 s
+(17 467 a second) and 1 441 792 in 90 s (16 019 a second) as the machine got busier, checked against the checkpoint's
+own counter rather than the log's rate column, which overstates the throughput a thousandfold and would make a
+sixty-hour epoch look like minutes.  Best is still -3.4623 at seed 498442643, below the bar of -3.418; 3.78e9 seeds
+remain, all resumable.
+
+New: analysis/lane_502_resume_snapshot.py, analysis/rec_455.py, analysis/rec_456.py

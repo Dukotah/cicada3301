@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 202 |
+| ПРОВЕРЕНО | 205 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 258 |
-| **всего записей** | **608** |
+| экспериментов всего | 260 |
+| **всего записей** | **613** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -139,6 +139,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-113` | The F-aware decode matches the printed plaintext of the solved pages better than the rig the map uses as its reference: 0.9081 against 0.8940 on 03.jpg and 0.9916 against 0.9831 on 14.jpg, with the w… | This matters beyond the two pages. Every overlap figure on the map - the ladder controls of EXP-365, the plant recoveries, the 0.968 and 0.985 of K-INST-95 - is measured against find_interrupters, and that reference is now shown to lose a rune at each bare F it does not restore. So those numbers are floors rather than… | `lane_500_published.json` |
 | `K-INST-114` | The campaign's key pools hold nothing the complete mechanism prefers: re-scoring each block's two hundred best keys with the F-aware likelihood puts them -0.095 to +0.317 per window above random keys… | Written down because the pools are the campaign's leftovers and a leftover pool is exactly what a future reader would mine first. The methodological point is the null: comparing selected keys with random keys inflates any real page, and the map has now made that mistake twice at other levels (K-INST-75's shuffle artef… | `lane_501_pool_rerank.json` |
 | `K-INST-115` | No unsolved block carries a nine-rune repeating key read with the complete mechanism: the fifty-six blocks give -13.3551 to -12.5266 per window (median -13.2537), and the four highest - short pages 6… | This closes the one gap length the instrument can actually answer for. Twelve, fourteen and fifteen stay open as questions about the search, not about the book (K-INST-112, K-EX-47). Worth noting for the pattern: the highest excess in the corpus moves to whichever short page the length favours - 65 here, as at eight (… | `lane_499_gaps_corpus.json` |
+| `K-INST-116` | No unsolved block carries a sixteen-rune repeating key read with the complete mechanism: the forty-six blocks long enough give -12.8444 to -12.5156 per window (median -12.7298), and the five highest… | This closes the last length the instrument is powered for at the mechanism's own rate. Two things are worth carrying forward. First, per-window likelihoods are not comparable across lengths - garbage at sixteen sits at -12.73 and garbage at nine at -13.25, because a longer key has more freedom - so every length has to… | `lane_489_sixteen_corpus.json` |
+| `K-INST-117` | The deletion-class sweep of glibc runs at 17 467 seeds a second on a loaded machine (1 572 864 seeds measured in 90 s by reading its checkpoint, not its log), covers twelve per cent of the 2^32 epoch… | Recorded because the sweep is the map's only computation measured in days, and because a future reader would otherwise trust the rate column and conclude the epoch finishes in minutes. The bar and the null are recomputed against all cells, so a below-bar best means the epoch so far holds nothing the instrument can dis… | `lane_502_resume_snapshot.json` |
+| `K-INST-118` | The deletion-class lane's throughput is set by what else the machine is doing: measured twice against its own checkpoint ninety seconds apart, it ran 1 572 864 seeds in 90 s (17 467 a second) with tw… | Both measurements read the checkpoint's next field rather than the log, because the log's rate column reports per-chunk figures up to 1.3e7/s - a thousandfold overstatement that would make the epoch look like minutes of work (K-INST-117). Recorded so that a later reader sizing a decision on this lane (a second family,… | `lane_502_resume_snapshot.json` |
 | `K-INST-12` | An iid null understates the tail of a family's score distribution; a family must be judged against a null drawn from its own generator | judged against 30 iid uniform streams, 80 of 1 065 hash decodes sat above the null maximum and the best read z +4.5, which looks like a flag. Judged against 40 hash streams from random secrets of the same shape the null is wider (sd 0.078-0.082 against 0.075) and the same three families land at family p = 1.0 / 0.019… | `_mn_chain.json` |
 | `K-INST-13` | The scorer's scale is -4.02 for English written in runes and -7.50 +- 0.06 for noise, and the readable bar is not a decryption test on its own | measured: KJV transliterated into runes (1 986 runes) reads -4.018; forty random rune streams at the same length read -7.497 +- 0.063 with a maximum of -7.367. The caveat matters more than the numbers: the *ciphertext* of page 05, a simple shift/atbash page, already scores -4.979, i.e. above the -4.24 bar that this pr… | `calibrate_scorer.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
@@ -658,6 +661,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-495-PUBLISHED` | K-INST-105 found the F-aware decode beating the rig on the solved pages where they part - 'THE END OF ALL THINGS' against 'THE END O ALL THNGS'. Whic… | pass | `` |
 | `EXP-496-POOL-RERANK` | The campaign kept four thousand keys a block, chosen by the four-window screen, and those pools have never been read by the complete mechanism. Does… | negative | `` |
 | `EXP-497-GAPS-CORPUS` | Lengths nine, twelve, fourteen and fifteen were never read over the corpus because the power ladder at eight restarts decides only nine (K-INST-112:… | negative | `` |
+| `EXP-498-SIXTEEN-CORPUS` | K-INST-102 says the model likelihood reaches key length sixteen at the mechanism's three and a half per cent, where the eight-window screen never doe… | negative | `` |
+| `EXP-499-SWEEP-RESUME` | The deletion-class sweep of glibc's whole 2^32 is the map's biggest open computation and it was found stopped at twelve per cent with the GPU idle. D… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

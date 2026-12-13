@@ -1,0 +1,31 @@
+{
+  "bar": -3.4176449105648463,
+  "best": -3.4623465538024902,
+  "best_seed": 498442643,
+  "coverage_at_resume": 0.11979866027832031,
+  "family": "glibc",
+  "flags_kept": 2621,
+  "gpu_at_measurement": "353 MiB, 100 %",
+  "hi": 4294967296,
+  "instrument": "twooffset smax=4 n=1200",
+  "lo": 0,
+  "log_note": "the sweep's own rate column reports per-chunk figures up to 1.3e7/s; the checkpoint is the truth",
+  "measurement": {
+    "next_after": 534061056,
+    "next_before": 532619264,
+    "rate_per_second": 16018.7,
+    "seconds": 90.0,
+    "seeds": 1441792
+  },
+  "n": 1200,
+  "null_median": -3.582691192626953,
+  "null_sd": 0.016646260395646095,
+  "plant_gate": {
+    "best": -2.7965,
+    "scanned": 4096,
+    "seconds": 0.5,
+    "seed": 200001,
+    "verdict": "RECOVERED"
+  },
+  "resumed_from": 514531328
+}
