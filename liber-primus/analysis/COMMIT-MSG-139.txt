@@ -1,0 +1,20 @@
+Apply the register screen the map never applied, and read the control off the book's own blocks
+
+K-OPEN-21 noted that no run in this map has ever been scored by a register-aware objective: a decode whose alphabet
+collapses to ten or twelve runes is the signature of a number list, a code page or a table, and such a decode would score
+badly on a quadgram model built for prose - invisible to every run here.  Lane 505 cannot test the book against such an
+objective, but it can ask the prior question: does any candidate the map already holds have that signature?  (EXP-503,
+K-INST-124)
+
+    twelve-rune candidates re-read   54 of 56   (two ambiguous under a greedy transliteration split)
+    distinct runes                   22 .. 29 of 29
+    top-ten share                    0.532 .. 0.682
+    extreme case                     page 65 (shortest block)
+    that block's own shuffle         24 distinct, 0.667
+
+Nothing collapses: the worst case sits inside the range its own shuffle reaches, so no candidate was ever discarded for
+the wrong reason.  What the lane does contribute is the control a future register screen must be read against - short
+blocks score high on every concentration statistic merely by being short, so 0.68 is not evidence of a list and 0.49 is
+not evidence of prose.
+
+New: analysis/lane_505_register.py, analysis/rec_461.py
