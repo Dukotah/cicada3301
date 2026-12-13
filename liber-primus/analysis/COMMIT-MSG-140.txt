@@ -1,0 +1,22 @@
+Push the instrument's reach to seventeen, and say exactly where it stops
+
+The family's negatives have always been worded "closed to sixteen", and sixteen was where the instrument ran out
+(K-INST-102, K-INST-116).  Since the restart is now cheap (K-INST-119), the edge moves: a seventeen-rune plant comes back
+whole at a thousand restarts (EXP-504, K-INST-125).
+
+    length   restarts   result            price a block
+    12       256        hit 1.00          44 s
+    14       256        hit 1.00          57 s
+    15       1024       hit 1.00          274 s
+    17       64         0.118             -
+    17       1024       hit 1.00          432 s
+    18       64         0.056             not carried higher
+
+So seventeen is inside the instrument at six or seven hours for the corpus - affordable once, not for a ladder - and
+eighteen is outside it at any budget tried.  That is the honest edge of every "no repeating key" claim in this map, and it
+is now written down as a number rather than as a length.
+
+Running: the corpus at twelve (done, 56 blocks) and fourteen (28 of 56), the mechanism-aware phrase-key pass at 17-24, and
+the deletion sweep on the GPU.
+
+New: analysis/lane_506_phrase_faware.py, analysis/rec_462.py

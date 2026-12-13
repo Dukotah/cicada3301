@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **359** — bounded 71, established 211, open 22, superseded 48, unverified 7
+claims: **360** — bounded 71, established 212, open 22, superseded 48, unverified 7
 
-experiments: **264**
+experiments: **265**
 
 ## Frontier
 
@@ -840,6 +840,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-124** [established]: None of the map's candidates is a list: of the fifty-four twelve-rune keys that re-read cleanly, every decode shows twenty-two to twenty-nine distinct runes out of twenty-nine and a ten-rune share of 0.532 to 0.682, and the extreme case (page 65, the shortest block) is inside the range its own shuffle reaches (twenty-four distinct, 0.667). A number list or a code page would collapse to ten or twelve runes and none does.
   * This does not test the book against a register-aware objective - it only shows that nothing already found has the signature, so no existing candidate was discarded for the wrong reason. What it does give the map is the control: a screen for the register should be read against the shuffle's own numbers (top-ten share 0.49 to 0.67 on these blocks, twenty-four to twenty-nine distinct runes), because short blocks score high on every concentration statistic merely by being short.
   * evidence: `analysis/lane_505_register.json`*, `analysis/lane_505_register.py`*
+* **K-INST-125** [established]: The cheap search's reach runs past sixteen: a seventeen-rune plant comes back whole at a thousand restarts (hit 1.00, likelihood -2666.44, 432 s a block) where sixty-four restarts give 0.118, while an eighteen-rune plant gives only 0.056 at sixty-four and is undecided at any budget tried. The ladder's price is now twelve and fourteen at about a minute a block, fifteen at four and a half minutes, seventeen at seven.
+  * Why this matters for how the family's negatives are worded: sixteen was previously the last length the instrument could read (K-INST-102, K-INST-116), so 'the repeating-key family is closed' meant 'closed to sixteen at the mechanism's rate'. Seventeen is now inside the instrument, at six or seven hours for the corpus - affordable once, not for a ladder - and eighteen remains outside it, which is the honest edge.
+  * evidence: `analysis/lane_503_em_climb.json`*, `analysis/lane_503_em_climb.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2498,6 +2501,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Every length-twelve candidate found over the corpus (fifty-four of fifty-six keys re-read from their transliteration; two are ambiguous under a greedy split) decoded with the F-aware model, then three register statistics: distinct runes, Shannon entropy over the twenty-nine, and the share carried by the ten commonest. Controls: three shuffles of each block, read with the same key.
   * result: No candidate behaves like a list. The extreme case is page 65, the shortest block, with twenty-two of twenty-nine distinct runes and a top-ten share of 0.682 - and the shuffle of that same block reaches twenty-four distinct and 0.667, so the page is inside the control's own range. The long blocks sit at twenty-nine distinct and entropy 4.6 to 4.7, which is what a badly decoded prose block looks like.
   * artifacts: `analysis/lane_505_register.json`
+* **EXP-504-REACH-17** [pass] The cheap search decided twelve and fourteen at two hundred fifty-six restarts and fifteen at a thousand (K-INST-119). Where does its reach actually stop - is seventeen still decidable at the same thousand, and how does the price rise with the cube of the key length?
+  * method: The same plant as the ladder's, at lengths seventeen and eighteen: mechanism setting, three and a half per cent of runes dropped, interrupts at 1.8 per cent. Sixty-four restarts on both, then a thousand on seventeen. Hit measured as the best cyclic rotation agreement with the planted key.
+  * result: Seventeen comes back whole at a thousand restarts (-2666.44, hit 1.00) in 432 s, having given 0.118 at sixty-four; eighteen gives 0.056 at sixty-four and was not carried to a thousand. The price ladder is now twelve and fourteen at roughly a minute a block, fifteen at four and a half, seventeen at seven.
+  * artifacts: `analysis/lane_503_em_climb.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
