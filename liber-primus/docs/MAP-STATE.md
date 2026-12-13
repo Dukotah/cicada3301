@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **401** — bounded 74, established 248, open 23, superseded 49, unverified 7
+claims: **402** — bounded 74, established 249, open 23, superseded 49, unverified 7
 
 experiments: **297**
 
@@ -973,6 +973,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-163** [bounded]: No generator family reads the corpus raw or redrawn: across 410 of 606 page-family-variant cells at 1000 seeds each - glibc, MT19937 and CPython 2.7 complete over 54 blocks in both variants, java complete raw and 30 blocks redrawn - the closest any cell comes to its own page's plant is 1.990 nats per window, with the median gap 2.328 and plants recovering at 0.9587 to 1.0000.
   * Bounded on purpose and not established: the grid is 410 of 606 cells, drand48 and the ANSI LCG are barely started, java redrawn is 30 of 54, and the run was stopped rather than finished because it was competing with the corpus reads for the same sixteen cores. It resumes exactly where it stopped - 'python3 analysis/lane_520_families.py scan 1000 12 glibc,mt19937,py27,java,drand48,ansi raw,redraw' skips every tag already in analysis/lane_520_families.json. The numbers that make the negative readable are in the same record: a fixed bar would be wrong here, because each page's plant is its own r…
   * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_families.json`*
+* **K-INST-164** [established]: The library running-key sweep's hit criterion, fixed with one of 56 pages read: a candidate counts only if (i) its stage-1 quadgram score exceeds its own page's median over all 95 texts and both signs by at least 1.0 nat per window, (ii) its twelve-rune windows pass the 0.62-power recognizer at 3 % or more, and (iii) the exact stream repair decoder confirms it in the plant band rather than the noise band. The plant sets the scale: a genuine running key lands at 1.38 nats above the median and rank 0 of 275 253 offsets.
+  * Written down before the sweep completes because this map's recurring failure is a criterion chosen after seeing the numbers - the corpus medians that looked like a null artefact, the near miss that was a mapping artefact. The three conditions are deliberately conjunctive and each has a measured reference: 1.0 nat is below the plant's own 1.38; 3 % is the gate's floor with real pages reading 4.4-12.4 % and wrong keys 0 % (K-INST-160); and the exact decoder is the same instrument that recovers plants at 1.0000 (K-INST-147). Page 45's top candidate, read first, sits 0.42 nats above its median wi…
+  * evidence: `analysis/lane_529_texts_fast.py`*, `analysis/lane_529_texts.json`*
 
 ### 3. Statistics of the enciphered block
 

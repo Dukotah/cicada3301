@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 248 |
+| ПРОВЕРЕНО | 249 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 74 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
 | экспериментов всего | 297 |
-| **всего записей** | **698** |
+| **всего записей** | **699** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -191,6 +191,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-160` | The decode gate's floor is calibrated on two solved pages, not one: 14.jpg with its keyword key FIRFUMFERENFE reads 23 of 308 windows = 7.5 % and passes, against 03.jpg's 11.0 % with DIVINITY and 0.0… | Recorded because a gate with one calibration point is a guess: the two real pages differ by 3.5 points between themselves, and if a future decode lands at 4 % the question is whether it belongs with the plants or with the pages. The honest reading is that 4-5 % is the plant/cleartext band and 7-12 % is the real-page b… | `gate_decode.py` |
 | `K-INST-161` | The cheap search's reach now runs to sixteen: with the key withheld it recovers a sixteen-rune plant whole (hit 1.00, score -2733.07) in 1042.9 s at 1024 restarts, on the same plant model the corpus… | Measured before the corpus pass rather than after, which is the order this map keeps having to relearn: the keyskip episode closed a family with an instrument of power 0.000, and the stopped eight-window sweep re-derived a verdict the ledger held. The price is worth recording too - 17.4 minutes a block at this length,… | `lane_503_gaps.log` |
 | `K-INST-162` | Sixteen is reachable only at the top of the ladder: the same plant that comes back whole at 1024 restarts (hit 1.00, 1042.9 s) comes back at hit 0.19 in 122.4 s at 256. So the corpus read at sixteen… | Recorded because the tempting economy here is a run that looks like it searched and did not: the 256-restart result scores -3080 against the 1024-restart -2733, and a per-window comparison of the two runs would put both far below the English band while only one of them had the reach to find a key at all. This is the s… | `lane_503_gaps.log` |
+| `K-INST-164` | The library running-key sweep's hit criterion, fixed with one of 56 pages read: a candidate counts only if (i) its stage-1 quadgram score exceeds its own page's median over all 95 texts and both sign… | Written down before the sweep completes because this map's recurring failure is a criterion chosen after seeing the numbers - the corpus medians that looked like a null artefact, the near miss that was a mapping artefact. The three conditions are deliberately conjunctive and each has a measured reference: 1.0 nat is b… | `lane_529_texts_fast.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
