@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **380** — bounded 73, established 229, open 22, superseded 49, unverified 7
+claims: **383** — bounded 73, established 232, open 22, superseded 49, unverified 7
 
-experiments: **280**
+experiments: **284**
 
 ## Frontier
 
@@ -909,6 +909,15 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-145** [established]: A stream decoder over (position, repairs so far) is cheap but not yet correct: on repair plants from MT19937 streams 0 and 3301 at 0.8 and 1.0 the recovery is 0.746, 0.646, 0.296 and 0.054, because the state carries the repair count and not the last three decoded runes, so the quadgram cannot influence the path. The fix is mechanical - the last three repair decisions belong in the state, eight combinations a position - and until it is made no generator family should be rescanned with this decoder.
   * Recorded so the reopened branch does not start on a decoder that reads as a near miss: the periodic instrument is exact (K-INST-138) and must not be confused with this one, which shares the rule and not the guarantee. The price of the fix is small, the mistake is the same one the paper names - a state that omits part of the mechanism - and it is the second time this lane family has been caught by it.
   * evidence: `analysis/lane_519_stream_repair.py`*
+* **K-INST-146** [established]: Carrying the last three repair decisions in the state lifts the stream decoder from 0.054-0.746 to 0.846-0.979 on repair plants from two MT19937 streams at both repair rates, with the recovered repair counts within two of the planted ones (2/2, 11/13, 5/5, 8/8). It is still not exact, and the residue sits in the first three positions, where the quadgram is undefined.
+  * So the reopened generator branch now has a decoder that finds the path, and one known defect before it can carry a null: the opening positions need an explicit prior over repairs, the way the periodic decoder initialises over true phases. That is the next edit and it is small; nothing should be rescanned until it is made, because a systematic three-rune error at the head of every block would bias every comparison the same way.
+  * evidence: `analysis/lane_519b_stream.py`*
+* **K-INST-147** [established]: The stream repair decoder is now exact: recovery 1.0000 on four fixtures (MT19937 stream, the book's cleartext, repair encoder at reps 0.8 and 1.0, seeds 0 and 3301), with the encoder's repair positions recovered exactly. Two defects stood between it and exactness, both local and both invisible in the aggregate recovery: the pscreen quadgram table is indexed with the OLDEST rune in the N**3 slot, and the decoder had it reversed; and a repaired position takes the stream rune ADVANCED by its own repair, which the decoder left out, so exactly the repaired positions decoded wrong (0.9917/0.9292/0…
+  * This is the instrument the reopened generator branch (K-EX-18, withdrawn by K-OPEN-18) needs: the periodic decoder is cubic in the key length, while a generator's stream makes the hidden state the repair count alone, so the DP is (position x repairs) and a family costs tens of operations per rune instead of thousands. The quadgram-order test is worth keeping as a standing check: it is two lines, it measures 2.08 nats of cleartext-versus-shuffle separation in the right order against 0.35 in the wrong one, and a reversed table degrades every decoder in the lane quietly rather than loudly. Both …
+  * evidence: `analysis/lane_519b_stream.py`*, `analysis/lane_519b_stream.json`*, `analysis/lane_519c_diag.py`*, `analysis/lane_519c_diag.json`*, `analysis/lane_519d_diag.py`*, `analysis/lane_519d_diag.json`*
+* **K-INST-148** [established]: The periodic repair decoder of lane 514 does not share the stream decoder's off-by-one: enciphering with lane 513's encoder at key lengths 6 and 8 and decoding with the true key returns recovery 1.0000 with zero wrong positions, so K-INST-138's exactness stands and the corpus decoders need no correction.
+  * Asked because the two lanes bookkeep the repair differently - 514 applies the step to the current rune as a destination phase, while 519b carries the repair count - and a lane that is exact on its own fixture is not evidence that it encodes the same cipher unless the encoders are the same one. Here they are: both lanes import lane 513's encode_repair, so the agreement is a test and not a coincidence. Recorded as a negative so that a future reader does not 'fix' a decoder that is already right, which is the mirror of the K-INST-132 hazard.
+  * evidence: `analysis/lane_519e_check.py`*, `analysis/lane_519e_diag.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2631,6 +2640,22 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Keystream from MT19937 seeds 0 and 3301, cleartext from the book, repair encoder at 0.8 and 1.0, then a Viterbi over (position, repairs so far) with the repair allowed only where the pre-repair rune would repeat the previous ciphertext rune.
   * result: Not yet exact, and the reason is specific: recovery is 0.746, 0.646, 0.296 and 0.054, because the quadgram never enters the dynamic program - the state carries the repair count but not the last three decoded runes, so the path is chosen by priors alone and merely re-scored afterwards. The periodic decoder does not have this defect because its phase triple carries the context inside the state (K-INST-138).
   * artifacts: `analysis/lane_519_stream_repair.py`
+* **EXP-520-STREAM-REPAIR-2** [pass] K-INST-145 named the missing piece: the state must carry the last three repair decisions, or the quadgram cannot choose the path. With eight decision codes in the state, does the stream decoder invert a repair plant?
+  * method: The same four plants (MT19937 streams 0 and 3301, repair at 0.8 and 1.0) decoded by a Viterbi whose state is (repairs so far, last three decisions), the quadgram scored from the runes those decisions imply, the repair still allowed only where the pre-repair rune would repeat.
+  * result: Nearly: recovery rises from 0.054-0.746 to 0.846-0.979, and the repair counts now agree within two (2/2, 11/13, 5/5, 8/8), so the path is being found rather than guessed. It is not exact, and what is left is concentrated where the quadgram has nothing to say - the first three positions, which the periodic decoder handles by initialising its state on the true phases.
+  * artifacts: `analysis/lane_519b_stream.py`
+* **EXP-521-STREAM-ORDER** [pass] Which ordering does pscreen's quadgram table use - oldest rune or newest in the N**3 slot?
+  * method: Score the same 240-rune cleartext under both index orders with pscreen.mixture(), and a shuffled control, instead of reading the table's construction and trusting it.
+  * result: oldest-first: cleartext mean -11.2191, shuffle -13.3030; newest-first: cleartext -13.0051, shuffle -13.3528. The table is oldest-first, and it separates cleartext from shuffle by 2.08 nats under that ordering against 0.35 under the reverse - the reverse ordering was the stream decoder's first bug.
+  * artifacts: `analysis/lane_519c_diag.json`
+* **EXP-522-STREAM-EXACT** [pass] Is the stream repair decoder exact now that the quadgram order and the repaired position's own key step are both right?
+  * method: Four fixtures: MT19937 stream, the book's cleartext, the repair encoder at reps 0.8 and 1.0, seeds 0 and 3301. Decode with the same stream and compare rune for rune, and separately compare the found repair positions with the encoder's own list.
+  * result: recovery 1.0000 on all four (repairs 2/2, 13/13, 5/5, 8/8 found, positions equal on the two reps-0.8 fixtures). Before the fix: 0.9917, 0.9292, 0.9792, 0.9708, with the mismatched positions exactly the repair list - the defect was local, not a phase drift.
+  * artifacts: `analysis/lane_519b_stream.json`
+* **EXP-523-PERIODIC-CLEAN** [pass] Does the periodic repair decoder (lane 514) have the same off-by-one at repaired positions that the stream decoder had?
+  * method: Encipher the book's cleartext with lane 513's encode_repair at key lengths 6 and 8, reps 0.8 and 1.0, decode with lane 514's decode_repair with the true key, and list the wrong positions beside the repair list.
+  * result: recovery 1.0000 on all four, zero wrong positions, repair counts 1, 7, 2, 5. Its bookkeeping differs from the stream lane's - the step is applied to the current rune as a destination phase - but it is consistent with the encoder, so lane 514 needs no correction and the K-INST-138 result stands.
+  * artifacts: `analysis/lane_519e_diag.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
