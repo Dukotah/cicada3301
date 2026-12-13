@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **325** — bounded 69, established 178, open 23, superseded 48, unverified 7
+claims: **326** — bounded 69, established 179, open 23, superseded 48, unverified 7
 
-experiments: **234**
+experiments: **235**
 
 ## Frontier
 
@@ -733,6 +733,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-92** [established]: The sweep's stage four is replaceable by an exact dynamic program over the key phase: allowing the phase to step by one or two at any position, with each step carrying its log prior, recovers 1.000, 0.969, 0.944, 0.838, 0.646 and 0.702 of the runes exactly at drop rates zero to thirty per cent, against 1.000, 0.618, 0.380, 0.529, 0.380 and 0.327 for repair.best_repair on the same key, and it returns the number of drops exactly at five per cent (12 of 12) and to one at ten (23 of 24).
   * This closes the gap lane 470 found: the chain now returns both the key and the page at the rate the body's own mechanism implies, and it means a page whose key the sweep finds would be readable. The jump prior matters and is not an artefact: without it the same Viterbi invents seventy-seven deletions on a clean page and loses a quarter of a perfect reading, because a free walk buys quadgrams by substituting runes. The prior cannot be estimated from the decode alone - the profile is flat to ten per cent and unreliable above (EXP-473) - so on a real page it should be held at the mechanism's thr…
   * evidence: `analysis/lane_477_drift_decode.json`*, `analysis/lane_477_drift_decode.py`*, `analysis/lane_477b_drift_prior.json`*
+* **K-INST-93** [established]: The phase-walk decoder gives a statistic that needs no key, and it finds nothing on the body: over fifty-six blocks a page's reading improves by +0.747 quadgram units on average when the phase may step, against +0.739 for a shuffle of the same runes with its own climbed key, a difference of +0.008 with a standard deviation of 0.238 and a range of -0.426 to +0.874. A planted fixture at three and a half per cent of runes dropped gains +1.934, from -13.158 to the cleartext's own -11.242.
+  * This is the deletion hypothesis tested without a key, which the map has not had before: the screen-based negatives all ask whether one particular key stands out, while this asks whether any drifting phase is readable in the page at all. The answer is that a real page's drift gain is indistinguishable from its own shuffle's, so there is no reading for a drift to find. The two highest differences are on the shortest blocks (page 72 at 85 runes, page 31 at 159), which is K-INST-76's length effect again rather than a signal.
+  * evidence: `analysis/lane_478_drift_gain.json`*, `analysis/lane_478_drift_gain.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2271,6 +2274,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same fixtures decoded with priors from half a per cent to thirty per cent, the prior whose decode scores best taken as the estimate, and the exact recovery recorded at each.
   * result: Partly. Up to ten per cent the profile is flat - every prior from half a per cent to ten gives the same decode, exact to 0.944 at ten per cent - so the rate is not identified there and does not need to be. Above it the profile moves the right way: at fifteen per cent the best prior is 0.15 with exact 0.877 against 0.838 at 0.034, and at twenty per cent a prior of 0.20 gives 0.911 against 0.646. The estimate itself is not reliable - at thirty per cent the best prior reads 0.30 with exact 0.643, worse than 0.702 at 0.034.
   * artifacts: `analysis/lane_477b_drift_prior.json`
+* **EXP-474-DRIFT-GAIN** [negative] Lane 477's decoder prices a statistic that needs no key: how much a page's best reading improves when the key phase is allowed to step, over the best single rotation of the same key. If the unsolved pages carry a drifting phase, a real block should gain more than a shuffle of itself, since a shuffle has the same runes and no order for the drift to find.
+  * method: For every block, the eight-window path climb returns a key; the page is decoded at all six rotations and the best mean quadgram is the base, then the phase-walk Viterbi decodes the same page and the difference is the gain. The same is done for a shuffle of the block with its own climbed key, and a planted fixture at the mechanism's three and a half per cent is the positive control.
+  * result: No block distinguishes itself. Over fifty-six blocks the gain is +0.747 on average on the page and +0.739 on its shuffle, the difference averaging +0.008 with a standard deviation of 0.238; the largest difference is +0.874 on page 72 (85 runes) and the smallest -0.426 on page 70. The planted fixture gains +1.934 from a base of -13.158 to a reading of -11.242, which is the cleartext's own score exactly.
+  * artifacts: `analysis/lane_478_drift_gain.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

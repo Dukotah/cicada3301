@@ -1,0 +1,17 @@
+Test the deletion hypothesis without a key
+
+Lane 478 turned the new decoder into a statistic that needs no key: how much a page's best reading improves when
+the key phase may step, over the best single rotation of the same key.  A shuffle of the block, with its own
+climbed key, is the null; a planted fixture at the mechanism's three and a half per cent is the positive control.
+
+No block distinguishes itself (EXP-474, K-INST-93).  Over fifty-six blocks the gain is +0.747 on average on the
+page and +0.739 on its shuffle - a difference of +0.008 with a standard deviation of 0.238, ranging from -0.426
+(page 70) to +0.874 (page 72, 85 runes).  The plant gains +1.934, from a base of -13.158 to a reading of
+-11.242, which is the cleartext's own score exactly.
+
+This is the deletion hypothesis asked a question the screen-based negatives cannot ask: not "is this key there"
+but "is any drifting phase readable in the page at all".  The answer is no - a real page's drift gain is its own
+shuffle's, so there is no reading for a drift to find.  The two largest differences are on the shortest blocks
+(72 at 85 runes, 31 at 159), which is K-INST-76's length effect, not a signal.
+
+New: analysis/lane_478_drift_gain.py, analysis/rec_436.py
