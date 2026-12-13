@@ -1,0 +1,142 @@
+{
+  "body": {
+    "f_excluded": {
+      "by_rune": {
+        "A": 1,
+        "AE": 5,
+        "C": 1,
+        "D": 3,
+        "E": 4,
+        "EA": 2,
+        "EO": 2,
+        "G": 5,
+        "H": 2,
+        "I": 2,
+        "IA": 2,
+        "J": 4,
+        "L": 2,
+        "M": 2,
+        "N": 5,
+        "NG": 2,
+        "O": 4,
+        "OE": 4,
+        "P": 1,
+        "R": 2,
+        "S": 2,
+        "T": 2,
+        "TH": 3,
+        "U": 2,
+        "W": 7,
+        "X": 5,
+        "Y": 2
+      },
+      "doubles": 78,
+      "pages": 51,
+      "pairs": 10916,
+      "rate": 0.00715,
+      "retention": 0.2072
+    },
+    "raw": {
+      "by_rune": {
+        "A": 1,
+        "AE": 5,
+        "C": 1,
+        "D": 3,
+        "E": 4,
+        "EA": 2,
+        "EO": 2,
+        "F": 4,
+        "G": 5,
+        "H": 2,
+        "I": 2,
+        "IA": 2,
+        "J": 4,
+        "L": 2,
+        "M": 2,
+        "N": 5,
+        "NG": 2,
+        "O": 4,
+        "OE": 4,
+        "P": 1,
+        "R": 2,
+        "S": 2,
+        "T": 2,
+        "TH": 3,
+        "U": 2,
+        "W": 7,
+        "X": 5,
+        "Y": 2
+      },
+      "doubles": 82,
+      "pages": 51,
+      "pairs": 11744,
+      "rate": 0.00698,
+      "retention": 0.2025
+    }
+  },
+  "dataset": "dataset/liber_primus.json",
+  "pages": {
+    "1": {
+      "by_rune": {
+        "EA": 1
+      },
+      "doubles": 1,
+      "expected_uniform": 9.14,
+      "method": "atbash/plain",
+      "pairs": 265,
+      "retention": 0.1094
+    },
+    "14": {
+      "by_rune": {},
+      "candidate_repeats": 1,
+      "doubles": 0,
+      "expected_uniform": 4.55,
+      "key": "FIRFUMFERENFE",
+      "key_len": 13,
+      "method": "vigenere subtract",
+      "n": 135,
+      "pairs": 132,
+      "rate": 0.0,
+      "reconstruct_exact": 135,
+      "reconstruct_of": 135,
+      "retention": 0.0
+    },
+    "3": {
+      "by_rune": {
+        "AE": 1,
+        "L": 1,
+        "S": 1
+      },
+      "candidate_repeats": 3,
+      "doubles": 3,
+      "expected_uniform": 6.97,
+      "key": "DIVINITY",
+      "key_len": 8,
+      "method": "vigenere subtract",
+      "n": 210,
+      "pairs": 202,
+      "rate": 0.01485,
+      "reconstruct_exact": 210,
+      "reconstruct_of": 210,
+      "retention": 0.4307
+    },
+    "5": {
+      "by_rune": {},
+      "doubles": 0,
+      "expected_uniform": 9.03,
+      "method": "atbash/plain",
+      "pairs": 262,
+      "retention": 0.0
+    },
+    "6": {
+      "by_rune": {
+        "AE": 1
+      },
+      "doubles": 1,
+      "expected_uniform": 6.72,
+      "method": "atbash/plain",
+      "pairs": 195,
+      "retention": 0.1487
+    }
+  }
+}

@@ -54,6 +54,7 @@ source of truth for *what is established*; this file holds *what to do next, and
 
 | rank | item | class | cost | status | id / evidence |
 |---|---|---|---|---|---|
+| A | **Settle the mechanism question before spending anything else on it, because it is the premise every decoder here rests on** — and the premise has just lost its only evidence. The two pages whose cipher is exactly reconstructable (03 under periodic DIVINITY, 14 under FIRFUMFERENFE, both 209/209 and 134/134 with no repair possible) carry 4 doubles in 343 pairs: retention 0.338 against the 1/29 null the branch is measured against, while the body carries 0.202, and the two rates are indistinguishable at exact one-sided p = 0.311. Page 14 alone sits at 0.216, which *is* the body's 0.1965 on a page no filter touched. So the deficit is not a fingerprint of a mechanism — it is what additive enciphering of this book's transliterated prose does. This is a rank-A item and not a footnote because it inverts the search order: an iid keystream predicts 3.44-3.49 % and is excluded by the ciphertext's own doublet count without any key, while the decoder that assumes repairs has a free parameter that can manufacture near-misses. The concrete work is (i) re-run the periodic and library reads with `max_repairs=0` and compare — a candidate that only recovers when repairs are free is not a candidate; (ii) add the doublet-rate check to `gate_decode.py` so any new family states its predicted rate beside its score | I1, premise | hours | open — **new, and it reorders the queue** | `K-INST-202`, `K-INST-203`, `EXP-545-DOUBLET-FINGERPRINT`, `K-STAT-23` |
 | 1 | Continuity, readable again and now priced: the joint-cursor read **is exact** once the decoder's backtrace packing was widened — a 12 899-rune plant with 371 repairs returns 1.0000 with all 371 found in 126 s (`K-INST-201`, superseding `K-INST-198`, which had concluded 'no power at this length' from what turned out to be an eight-bit overflow, `K-INST-200`). So the remaining work is a pass, not a build: 126 s per family-seed cell, about two hours for six families × six seeds, then the same 29-offset question asked with one cursor instead of a fixed offset | I1 | ~2 h of CPU, resumable, one cell at a time | open; read in flight | `K-INST-201`, `K-INST-200`, `K-INST-192` |
 | 2 | Corpus at sixteen, seventeen, eighteen, every block judged against its own searched shuffle | I1 | running | 17 complete 56/56; 18 at 34/54 | `lane_534_corpus_batch.py`, `K-INST-172`, `K-INST-176` |
 | 3 | The library door to 54 pages: a running key is the one place a positive is possible without a new idea | I1 | running | 37/54 | `lane_529_texts_fast.py`, `K-INST-149` |
@@ -387,3 +388,35 @@ carry by a numbering that belongs to a different tree.
 The queue has since moved on measurement, not on this intake: **row 1's first cell landed** — mt19937/0 scores
 −13.8413 per window with 118 repairs found, 2.7786 nats below the 12 899-rune plant's bar — and **row 2's length 17
 is complete at 56/56** while length 18 stands at 34/54; row 3's library sweep is at 37/54.
+
+### 2026-12-13 — the deficit the whole mechanism branch explains appears on two pages no mechanism could have touched
+
+This one was not asked for by an intake. It came out of a question the eighth intake's own framing made askable: if the
+mechanism split is the project's main unknown, is there any page where the mechanism cannot have operated and the deficit
+can still be measured? There are exactly two - pages 03 and 14, additive under periodic keys, reproducing rune for rune
+(209/209 and 134/134), so any repair, redraw or skip would have broken the reconstruction.
+
+| measurement | page 03 | page 14 | body |
+|---|---|---|---|
+| own plaintext doubles | 10 / 209 = 4.78 % | 5 / 134 = 3.73 % | unknown |
+| ciphertext doubles | 3 / 209 = 1.44 % | 1 / 134 = 0.75 % | 82 / 11 744 = 0.70 % |
+| retention against 1/29 | 0.416 | **0.216** | **0.202** |
+
+Page 14's retention is the body's 0.1965 to two figures, on a page where no filter ran. Pooled control 4/343, exact
+one-sided comparison with the body **p = 0.311**. The arithmetic is one line and had never been written down: a doublet
+in an additive ciphertext happens exactly when the plaintext's adjacent difference equals minus the keystream's, so the
+rate is a *product of two difference distributions* and equals 1/29 only if the plaintext's is uniform - which
+transliterated prose with TH/NG/EO collapsed and no spaces in the stream is not. The map has compared the corpus to 1/29
+for three days, which is the same defect `K-INST-142` and `K-INST-178` each caught once at other statistics.
+
+Two consequences, filed as claims rather than left in prose:
+
+- `K-INST-202` (established, bounded at n = 4 control events): the deficit is **not** a fingerprint of a filter, so no
+  unread family should be ranked by how well it explains the deficit.
+- `K-INST-203` (bounded): an iid keystream still predicts 3.44-3.49 % and is excluded by the ciphertext's own doublet
+  count with no key at all - *given* no filter. That is a prior on keystream *shape* which costs one multiplication.
+
+And the audit that keeps this from being read as "three days void": `K-INST-204` prices the decoder's repair allowance at
+0.0000-0.1317 nats on eight blocks (median 0.0252) against null gaps of two nats and up, so **every existing negative
+survives with the parameter switched off**, while a plant built with repairs cannot be read without it (0.3500 -> 1.0000).
+The searches were shaped by the assumption; they were not inflated by it. Row A on the queue is that pairing.

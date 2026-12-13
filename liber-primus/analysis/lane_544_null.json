@@ -1,0 +1,98 @@
+{
+  "body_observed": 0.00678,
+  "constant-hold (runs)": {
+    "dk_distinct": 29,
+    "doubles": 26,
+    "pairs": 1069,
+    "predicted": 0.01979,
+    "rate": 0.02432
+  },
+  "dp": {
+    "distinct": 29,
+    "n": 1070,
+    "p_top6": 0.2601,
+    "p_zero": 0.0159,
+    "top": [
+      [
+        2,
+        52
+      ],
+      [
+        8,
+        49
+      ],
+      [
+        10,
+        48
+      ],
+      [
+        1,
+        44
+      ],
+      [
+        27,
+        43
+      ],
+      [
+        16,
+        42
+      ]
+    ]
+  },
+  "generator/glibc": {
+    "dk_distinct": 29,
+    "doubles": 28,
+    "pairs": 1069,
+    "predicted": 0.0347,
+    "rate": 0.02619
+  },
+  "generator/java": {
+    "dk_distinct": 29,
+    "doubles": 37,
+    "pairs": 1069,
+    "predicted": 0.03459,
+    "rate": 0.03461
+  },
+  "generator/mt19937": {
+    "dk_distinct": 29,
+    "doubles": 52,
+    "pairs": 1069,
+    "predicted": 0.03475,
+    "rate": 0.04864
+  },
+  "generator/py27": {
+    "dk_distinct": 29,
+    "doubles": 38,
+    "pairs": 1069,
+    "predicted": 0.03472,
+    "rate": 0.03555
+  },
+  "periodic CIRCUMF": {
+    "dk_distinct": 11,
+    "doubles": 35,
+    "pairs": 1069,
+    "predicted": 0.03402,
+    "rate": 0.03274
+  },
+  "periodic DIVINITY": {
+    "dk_distinct": 8,
+    "doubles": 40,
+    "pairs": 1069,
+    "predicted": 0.03508,
+    "rate": 0.03742
+  },
+  "smooth +-1 walk": {
+    "dk_distinct": 3,
+    "doubles": 34,
+    "pairs": 1069,
+    "predicted": 0.02949,
+    "rate": 0.03181
+  },
+  "uniform OTP": {
+    "dk_distinct": 29,
+    "doubles": 34,
+    "pairs": 1069,
+    "predicted": 0.03464,
+    "rate": 0.03181
+  }
+}
