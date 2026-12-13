@@ -25,6 +25,21 @@ below is a claim id you can check in `analysis/map-ledger.jsonl`.
 | Length 18 | same | fails at 64 restarts (`K-INST-119`) | unread and unaffordable at present settings |
 | Seven-rune keys | — | 17.2 billion keys at 12.4 h a page at a sixty-rune prefix | `K-OPEN-22` |
 
+## Coverage matrix: what the existing runs actually vary
+
+Every interior gap this campaign has found was found the same way — by asking what the runs do *not* vary. As of this
+revision the periodic family has been read like this:
+
+| dimension | covered | not covered |
+|---|---|---|
+| length, additive sign | 9, 12, 14 fully; 15 at 39 of 56 blocks; 10, 11, 13 running (`K-INST-165`) | 17 read on plants only (`K-INST-125`); 18 unreachable at 64 restarts (`K-INST-119`) |
+| length, Beaufort sign (`c = k − p`) | plants at 6 and 12 recover whole (`K-INST-167`); the 12-rune corpus pass just started | no corpus length has finished under this sign |
+| restarts | the budget at 16 is 1024 and not 256 — measured, not assumed (`K-INST-162`) | whether 512 suffices at 13–15 |
+| alphabet / transcription | one transcription (73 pages, 15 933 runes), cross-checked against an independent one for the doublet statistic (`K-EXT-16`) | the page images' glyph counts (a reader's job, `K-COR-86`) |
+| null | searched shuffles for the corpus (`K-INST-114`, `K-INST-141`) | evaluation-only nulls are recorded as traps, not used (`K-INST-158`) |
+| mechanism | repair, with an exact inverse (`K-INST-147`) and a masked periodic Viterbi (`K-INST-138`) | null insertion, which upstream's C9 reader handles and we have not run (`K-INST-153`) |
+| key source | generator families at 507 of 606 cells (`K-INST-163`), library texts (sweep running, `K-INST-164`) | a source outside both, which is `K-OPEN-01` |
+
 ## Closed, with the closure's scope stated
 
 | construction | how it was closed | what it does **not** cover |
@@ -48,9 +63,14 @@ This is the honest column, and the one worth reading twice.
 
 ## What would move the answer
 
-1. **The library re-read with the masked repair decoder** — the only closed door whose instrument predates K-INST-132, and
-   the exact stream decoder makes it ~0.15 s per text-page. This is the cheapest unrun test in the map.
-2. **Length 17 on the corpus** once 16 lands, at 1024 restarts. Beyond that the search stops being affordable, which is a
+1. **Finish the three interior gaps now running** — lengths 10, 11 and 13, and the Beaufort sign at 12. Each is a hole in
+   what "the short lengths are closed" means, and each costs hours, not days.
+2. **The library re-read with the masked repair decoder** — the only closed door whose instrument predates K-INST-132, and
+   the exact stream decoder makes it ~0.15 s per text-page. Running now; its hit criterion was fixed before the answer
+   (`K-INST-164`).
+3. **Length 17 on the corpus** once 16 lands, at 1024 restarts. Beyond that the search stops being affordable, which is a
    budget fact and not a cryptographic one.
-3. **A reader for the images** — the code pages and the magic square are vision tasks with no computational door.
-4. **A RECOVER-direction result at L=240**, which is what would make a two-layer reading mean something again.
+4. **A reader for the images** — the code pages and the magic square are vision tasks with no computational door.
+5. **A RECOVER-direction result at L=240**, which is what would make a two-layer reading mean something again.
+6. **The C9 null-insertion reader over the corpus** — vendored, adjudicated elsewhere at 0.88–0.95 of plants with a 0.00
+   wrong-key false-positive rate, and never pointed at the book here.
