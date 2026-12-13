@@ -124,13 +124,13 @@ CORPORA = ['kjv.txt', 'moby.txt', 'pride.txt', 'war.txt', 'keys/king_in_yellow.t
            'keys/self_reliance.txt', 'keys/book_of_the_law.txt']
 
 
-def clean_text(t):
+def clean_text(t, strip_head=True):
     s = t.find('*** START OF'); e = t.find('*** END OF')
     if s >= 0:
         s = t.find('\n', s) + 1
         t = t[s:e if e > s else None]
-    else:
-        t = t[len(t) // 20:]
+    elif strip_head:
+        t = t[len(t) // 20:]  # legacy: blind 5% cut for files with no Gutenberg marker (drops real text)
     t = re.sub(r'\{\{.*?\}\}', ' ', t, flags=re.S)
     t = re.sub(r'<[^>]*>', ' ', t)
     t = re.sub(r'\[\d+\]', ' ', t)

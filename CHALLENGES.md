@@ -1,8 +1,8 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is sixteen problems you can start today (C5 is struck, C10 retired, C11 and C5b already
-crossed, C16 claimed and running) that each have a **checker you can run**, a
+What it offers instead is twenty-two problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C9, C11
+and C13 already crossed, C16 claimed and running) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
 This is different from [`docs/OPEN-LANES.md`](docs/OPEN-LANES.md). A lane is a research
@@ -19,13 +19,13 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | | challenge | for | effort | checker | finish line | current best |
 |---|---|---|---|---|---|---|
 | **C0** | Decode an LP2 page | anyone | unbounded | `liber-primus/verify_solution.py` | the oracle's verdict + human review | unsolved |
-| **C1** | Restore relikd's page map | first-time contributors | ~1 hour | `challenges/c1_crossdiff_test.py` | 4/4 tests pass | open |
+| **C1** | Restore relikd's page map — **CROSSED by RETSAM3301** ([#41](https://github.com/Dukotah/cicada3301/pull/41)) | first-time contributors | ~1 hour | `challenges/c1_crossdiff_test.py` | 4/4 tests pass | **4/4**, merged 2026-12-13 |
 | **C2** | Recognize plaintext in short windows — **CROSSED by Luxia** ([#34](https://github.com/Dukotah/cicada3301/pull/34)) | ML / stats people | days | `challenges/c2_short_recognizer.py` | +0.05 over baseline on a held-out text | **0.62–0.64** TPR@1%FPR vs baseline **0.408** (held-out registers 0.82–0.90) |
 | **C3** | Certify your decoder | anyone running sweeps | hours | `challenges/c3_decoder_gates.py` | 7/7 gates | reference beam |
 | **C4** | Read a page independently | humans, vision models | ~1 hour per page | `challenges/c4_transcription.py` | a full read of a page nobody has re-read | **1/57** pages |
 | ~~C5~~ | Explain the T7 anomaly *(finish line broken; re-specified as C5b)* | modelers | — | `challenges/c5_t7_mechanism.py` | none: the gate is passable on chance streams ([#19](https://github.com/Dukotah/cicada3301/issues/19)) | struck 2026-11-30 |
 | **C5b** | Tell a T7 mechanism from T7 by chance *(replaces C5 — **CROSSED by Jben34, two sealed seeds** ([#30](https://github.com/Dukotah/cicada3301/issues/30)))* | statisticians, time-series people | days to weeks | `challenges/c5b_t7_gate.py` | false-win ≤ 0.05 **and** power ≥ 0.80, 200 streams per class | **power 0.855** at false-win 0.045 (free scan 0.595, ceiling 1.00) |
-| **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | none yet |
+| **C6** | Break one of our closures | red-teamers | varies | your own reproduce command | a plant the row's own code misses | **crossed by RETSAM3301** ([#20](https://github.com/Dukotah/cicada3301/issues/20)): R49-W2 cleaner drops the head of markerless sources, plant missed 0/32 |
 | **C7** | Forge a reference corpus *(heavy lift)* | linguists, corpus builders | days | `challenges/c7_corpus_forge.py` | a validated corpus in a register nobody has covered | 6 language families covered |
 | **C8** | Score a register the panel can't *(heavy lift)* | NLP / LM people | days to weeks | `challenges/c8_register_scorer.py` | power ≥ 0.80 at 1% FPR on LP2-page windows | panel-R36: 12 registers |
 | **C9** | Recover through null insertion *(re-scoped R47-H2)* — **CROSSED by Luxia** ([#37](https://github.com/Dukotah/cicada3301/pull/37)) | search / decoding people | days | `challenges/c9_rejection_loops.py` | C3 7/7 + ≥ 0.80 of V-NULL plants recovered | **V-NULL 0.88 / 0.95** on two fresh maintainer seeds, wrong-key FP 0.00, C3 7/7 (reference beam reads V-NULL 0/40) |
@@ -36,8 +36,12 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C14** | Break one of our finish lines *(standing)* | statisticians, calibration people | hours to days | the challenge's own checker, plus your null | a gate met on chance data, false-win rate measured | C5 broken this way ([#19](https://github.com/Dukotah/cicada3301/issues/19)) |
 | **C15** | Finish a ledger row *(standing)* | anyone with compute and a day | hours to days each | the row's own `reproduce` + `analysis/handoff/validate_ledger.py` | the row's stated coverage completed, with a plant | 10 `never-run` + 25 `partially-run` rows; 13 are compute-shaped (list below) |
 | *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(open since 2026-12-08, claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26))* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | family 1 (R26-C, R37-U1) merged ([#27](https://github.com/Dukotah/cicada3301/pull/27)): 21 of 22 register × construction cells negative as submitted, 1 not covered; ledger row waits on our re-run |
-| **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | 4 known members, 2 of them readable |
+| **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | **provisionally CROSSED by RETSAM3301** ([#31](https://github.com/Dukotah/cicada3301/issues/31)): V-PRODUCT, V-PREFIX, V-INTERVAL pass law, opacity (reference beam), readability and hygiene at two sealed seeds; full rev2 stage at those seeds running |
 | **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | never tested |
+| **C19** | **Write a second implementation of a ledger negative** *([#45](https://github.com/Dukotah/cicada3301/issues/45))* | anyone who can read a spec and write 100 lines of Python | hours to days | `challenges/c19_second_impl.py` | >= 99.5 % agreement with our code on >= 2 targets at a sealed seed, **or** a disagreement that is our bug | none yet; our own reference reimplementation agrees on 6/6 targets |
+| **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | 0 of 3 tiers crossed; blind baseline reads 0/3 |
+| **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | in-house baseline **11–12 / 12 at 120 runes** (qualifier met), **10–11 / 12 at 60 runes**; Vigenère and unknown-offset streams are the gaps |
+| **C22** | Find T7 on the page *([#48](https://github.com/Dukotah/cicada3301/issues/48); in-house result: no alignment, [`RESULTS.md`](challenges/c22/RESULTS.md))* | humans with the page images, vision models, anyone who reads books | an hour to days | `challenges/c22_t7_location.py` | a boundary type aligning with T7 at Holm-corrected p < 0.01, **or** a complete annotation set and the bound it gives | 0 of 8 types, smallest raw p 0.17 |
 
 ## How it works
 
@@ -1048,13 +1052,364 @@ statistic is called once per null draw, so budget for roughly 7,000 calls in a s
 
 ---
 
+### C19 — Second implementation
+
+A ledger negative is only as good as the code that produced it, and a lot of that code is shared. In
+December an outside audit (PR [#39](https://github.com/Dukotah/cicada3301/pull/39), mak777uh) found three
+real defects in our instrument: an escalation gate nothing could reach (`score >= 5.0` on a score that is
+always negative), the King James Bible used as the key where the solved pages were meant, and trial-division
+primes under a sweep. RETSAM3301 ([#20](https://github.com/Dukotah/cicada3301/issues/20)) found a cleaner that
+silently dropped the first 5% of markerless sources. Each of those sat under negatives we had written down as
+closed. We fixed them in c1be92b. The way to find the next one is not to read our code harder; it is to write the
+same computation again, from the description, and see whether the two agree.
+
+**Task:** pick a target row, read its spec in `challenges/c19/specs/<row_id>.md` (and `_COMMON.md`, which
+defines the alphabet, the ciphertext and the score), and write `run(row_id, keys, ciphertext)`. It returns, for
+each key, the decrypt the spec describes and its score. Do **not** read our code for that row; the point is that
+you did not. Raise `NotImplementedError` for rows you skip.
+
+Six targets, chosen because each has committed code, a cheap per-key computation and a key space big enough that a
+fresh random draw means something:
+
+| row | what it computes | key space |
+|---|---|---|
+| `R11-N1-NUMBER-CHANNEL` | cumulative-gematria feedback autokey over the 12,956-rune stream | 48 configs |
+| `R11-N5-NUMBER-CHANNEL` | totient-ladder keystreams (phi, phi-phi, Carmichael, running sums), additive offset | 8 gens x 2 x 29 |
+| `R26-C-SEMANTIC-SEED-ZOO` | the prime / totient / prime-totient generators, start up to 19,999 | 3 x 20,000 x 2 |
+| `R44-W2C6-P49-CLASSICAL` | reverse, negate and periodic additive key (k = 1..3) on page 49 | 4 x 29^k |
+| `R44-W2C2-PAGE-PAIRS` | one unsolved page as a running key over another | 55 x 54 pairs x 2 x 3 x 3 x offset |
+| `R44-W2C2-CANON-AS-KEY` | the whole canon as a running key over one page | 55 x 3 x 3 x ~13,000 offsets |
+
+```bash
+python challenges/c19_second_impl.py --self-test                      # our reference, and what it must catch
+python challenges/c19_second_impl.py --list                          # targets and their specs
+python challenges/c19_second_impl.py my_impl.py                      # all six, 64 random keys each
+python challenges/c19_second_impl.py my_impl.py --targets R11-N5-NUMBER-CHANNEL --keys 64 --seed <maintainer seed>
+```
+
+**Check:** each run draws a fresh random subset of each target's key space from `--seed` (64 random bits if you
+give none; it is printed). The checker runs **our** committed code for those keys, runs your file in the
+`python -I` sandbox, and compares: decrypts must match **exactly**, scores to **1e-6**. It prints the agreement
+rate per target and lists every disagreement with the key and both outputs. Your source is refused if it
+imports anything but the standard library, numpy, scipy, sympy, numba or gmpy2 (so no repo modules), uses
+`importlib`, `exec`, `eval`, `compile` or `subprocess`, touches `sys.path`, or names a path into
+`liber-primus/analysis`, the ledger or `challenges/`. It may read the public data files the specs name.
+
+**Finish line:** either of
+
+- **(a)** at least **99.5 %** agreement on **at least two** targets, with no disagreement on any target you
+  attempted, at a seed we choose (we post `sha256(seed)` first). At the default 64 keys this means zero
+  disagreements; one miss is 98.4 %. Result: the rows are marked *independently reproduced* in the ledger, with
+  your name and the commit of your implementation.
+- **(b)** any disagreement that, on our adjudication, is a bug in **our** code (or in the row's description). That
+  is a crossing with credit, as for #39, whether or not you reach (a).
+
+Exit codes: `0` for (a), `2` with "DISAGREEMENT - submit for adjudication" when any key disagrees, `1` for
+everything else. Disagreeing is not a failure: it is the thing we are asking for. But check the spec first, and
+say in your submission which of three it is: you misread the spec (not a finding), the spec is ambiguous or wrong
+(a spec fix and a ledger note), or our code does something the spec does not say (a finding).
+
+**Calibration (`--self-test`).** A reference implementation written from the specs alone,
+`challenges/examples/c19_reference_all.py` (standard library only, no repo imports), must agree with our code on
+all six targets. A copy of it with one deliberate off-by-one per target (the autokey's running sum fed from the
+wrong rune, the prime index shifted by one, the totient start moved by one, the key column phase, the key offset,
+the shift) must be caught on its own target. At the time of writing the reference agrees on 6 of 6 targets and
+6 of 6 mutations are caught, so a bug of that size cannot hide in a 64-key draw. What the check does **not**
+show: that our code is right where the spec and our code both inherit the same misreading of the ledger row. A
+second implementation shares your assumptions with its author. That is why the specs are short and public:
+disputing one is also a contribution.
+
+**What it does not cover.** Each target compares the *decrypt and the score* for a key, not the adjudicator, the
+null or the beam search that ran above them. The scorer is the plain quadgram mean, because that is specifiable;
+the panel-R36 adjudicator used by the Round 44 lanes is not part of this target and is a candidate for a later
+one. R26-C is the generator layer only (not the skip-aware decode, which the lane used).
+
+**Before you start:** read `challenges/c19/specs/_COMMON.md` (ten minutes), then one row's spec. `--keys 8` is
+enough to find most spec misreadings. Rough cost: 0.2-1 M agent tokens for a first target, a few seconds of CPU per
+checker run, under 1 GB of memory.
+
+**What a crossing changes:** the ledger rows it covers gain an `independent_reproduction` note naming the
+implementer and seed. A disagreement that is our bug reopens every row that shares the code, and goes to C15.
+
+---
+
+### C20 — Break a sealed mock book *(heavy lift, opened 2026-12-13)*
+
+Every other challenge here hands you the construction family. C11 says "the encipherer deleted runes", C9 says
+"the encipherer inserted nulls", C17 asks you to *invent* the family. Real Liber Primus 2 hands you none of that:
+it hands you 12,956 runes and nothing else. So the question the whole programme rests on has never been asked in
+the form we'd need it: **given only a ciphertext that looks like LP2, can any of our tools, or yours, get the
+plaintext out?** Ledger row `H-01` named the idea (a mock book with a known answer) and never ran it. This is it.
+
+We made three ciphertexts of 1,500 to 2,000 runes each, shaped like LP2 pages: Gematria Primus runes, word marks
+(`-`), sentence marks (`.`), line breaks (`/`), page breaks (`%`), a doublet rate in LP2's range (0.66 % to
+0.85 %; LP2 is 0.66 %), and a few spliced `ᚠ` interrupters that do not advance the key, as on the solved pages.
+Each has a secret construction and a secret key, and a plaintext that is lightly edited public-domain English
+that is **not** in this repository. We committed to the plaintexts by hash before publishing anything. Nobody,
+us included, can move the answer now.
+
+| tier | what we tell you | what we don't |
+|---|---|---|
+| **1** | the construction comes from a **published** family: a periodic-keyword Vigenere cipher, run through the LP2 doublet filter, with F interrupters | the keyword, and the exact filter |
+| **2** | the construction is a member of **C17's known construction space** | which one, and where the key comes from |
+| **3** | the construction is **not on any list we have published**; it is hand-plausible for 2013-era Cicada and keyed from something a solver could in principle find | everything else |
+
+All three plaintexts are English (the register is a clue, not a secret: it is the one we can score).
+
+**Task:** produce the plaintext of a tier. Any method. The ciphertext is `challenges/c20/tier{1,2,3}.txt` in the
+transcription format of `liber-primus/data/krisyotam_runes.txt`.
+
+**Check:**
+
+```bash
+python challenges/c20_mock_book.py --tier 2 --plaintext my_reading.txt     # runes or Latin letters
+python challenges/c20_mock_book.py --self-test                            # no private files needed
+```
+
+The checker normalizes your text (runes as they are; Latin letters through the repo's own transliteration, one
+word at a time, so a digraph never straddles a word), hashes it, and tells you whether the **whole** plaintext
+matches and how many of your **100-rune blocks** match a committed block. The commitments are in
+`challenges/c20/COMMITMENTS.json`: plaintext = Gematria Primus rune indices 0 to 28, each as two ASCII decimal
+digits, concatenated, SHA-256 of that string; blocks are runes `[100b, 100b+100)` of the same string. Per tier the
+block hashes sit among random decoys in a sorted set of 30, so the plaintext length is not given away. We also
+commit to the SHA-256 of the private generator source, the SHA-256 of each tier's parameters (with a private
+128-bit nonce), and the date. Exit `0` = full match, `2` = at least one block, `1` = none.
+
+**Finish line:** the **full plaintext of one tier**, hash matched. The plaintext of a tier is the rune string its construction actually enciphered and printed (if a construction discards plaintext runes, the survivors). Partial-block matches are not a finish line;
+we note them on the board by tier and method, because a method that reads half a tier is information about
+where the cipher stops being readable. Per tier: the first to cross gets credit in the ledger, the hall of fame
+and the reveal.
+
+**What a crossing changes:** a crossed tier 1 or 2 means a decoder was built that reads an LP2-shaped cipher it
+was not told the construction of, and the open question becomes what LP2 needed that the tier did not. A crossed
+tier 3 would be the first end-to-end evidence that this class of cipher is breakable blind at all. **If nobody
+crosses tier 2 or 3**, that is the honest outcome we are most prepared for: it bounds what our tools and yours
+can do against a cipher of LP2's shape with the construction withheld, which is a better statement of the
+programme's reach than another negative that assumed the construction.
+
+**Reveal policy:** a tier is revealed (generator source, secrets, plaintext, construction) when it is cracked and
+the method has been reviewed, or **12 months after 2026-12-13**, whichever is first. Anyone can then verify
+that the generator's hash, the tier's file hash and the plaintext hash all match what was committed on the
+opening date. Until then the generator and secrets exist only on the maintainer's machine.
+
+**Calibration (the rule on us):** the gate is a hash comparison, so its false-win rate is 2^-256 per attempt,
+not something to tune. `--self-test` builds a synthetic tier at run time and shows what the gate does: a full
+match exits `0`; one wrong rune fails the full hash and still credits the other blocks (exit `2`); one inserted
+rune destroys every later block (so partial credit means *aligned* partial credit); unrelated text exits `1`;
+runes, Latin, case and punctuation normalize to the same plaintext. It also checks the published tier files and
+commitments against each other. What a hash cannot guard against is a plaintext found by *other* means than
+breaking the cipher, e.g. searching a text archive for the passage; the plaintexts are edited (about one word in
+ten dropped and one pair in twelve swapped) so that search does not match.
+
+**Before you start:**
+- This is C0 with a ground truth. You are not asked to solve LP2, and nothing here tells you anything about LP2's
+  plaintext. What it measures is your tool.
+- The first thing to read is what the ledger has already shown about instruments that assume a construction:
+  [`AGENTS.md`](AGENTS.md) section 1 and rows `L7-B-BEAM-ENVELOPE`, `R48-M1-C11-ALT-CONSTRUCTION-BASELINE`, `H-01`.
+- The decoders already committed (`c3`/`c9` reference beam, `examples/c11_beam_hidden_rev2.py`,
+  `examples/c9_vnull_luxia.py`) all take a key as input. None of them takes a ciphertext alone. Recovering the
+  key, not applying it, is the heavy part of tiers 2 and 3.
+- No sandbox: this is pure analysis, so `c20_mock_book.py` takes a plaintext, not code. Say which tools you used.
+- Don't submit guesses to probe the hashes. The checker prints nothing but how many of your blocks match, but a
+  determined prober who learns a block matches has learned that block's plaintext. We will not pretend that is
+  not information; it is credited as what it is (a partial block), not as a crossing.
+
+**Baseline (blind, run in-house 2026-12-13, `python challenges/examples/c20_baseline.py`):**
+
+| attacker (maintainers, 2026-12-13) | tier 1 | tier 2 | tier 3 |
+|---|---|---|---|
+| C3 reference beam handed each of the 41 `data/keys/thematic.txt` words as a repeating key (first 120 runes), best English score per quadgram; noise is below -6 | -6.76 no read | -6.81 no read | -6.95 no read |
+| every committed decoder that reads a ciphertext without a key | none exists | none exists | none exists |
+| family-aware key scans we are not publishing (they would name the families), 40- and 120-rune windows, replication required across windows | **not located** | **not located** | **not located** |
+
+Read this honestly. The first row is a floor: no committed tool reads a tier blind, which is what we expected. The
+third row is the finding that sets the difficulty: **our in-house family-aware scans do not locate tiers 2-3; the
+dictionary baseline does not read tier 1.** The scans cover every key text in this repository as a running key at
+every offset, every word in the repository's keyword lists as a repeating key at every phase, and prime-derived
+and totient-derived streams (with every affine re-labelling) at every start, and a candidate counts as located only
+if it replicates across windows. (An oracle scan that is told tier 3's exact construction family does find its key, as it should: that tier is crossable by someone who guesses the family, and not by a scan of what we already hold.) Tiers 2 and 3 were deliberately made so that no key material in this repository
+and no standard arithmetic stream is the key. That is the point: C20 measures what our search space misses, so
+a tier that our own search space finds would measure nothing. Tier 1 is a published family with a keyword outside
+every list we hold. Our own baseline does not read it either, and it is the only tier where a cleverer attack
+on a *known* construction is the whole question.
+The tiers are ordered by how much we disclose, not by how hard they are.
+
+---
+
+### C21 — Blind re-solve of LP1
+
+Every LP2 negative here rests on pipelines that were validated by being **handed the answer**:
+`tests/validate.py` gives the Vigenère key (DIVINITY, FIRFUMFERENFE) and brute-forces only shifts, and the
+AN-END anchor is handed the φ(prime) stream. Nobody had shown the same tooling can rediscover Cicada's *own* methods
+from the ciphertext alone (we searched `LEDGER.json` for blind / LP1 / solved / holdout rows: R45-W1-BOUNDARY-LEAKAGE,
+R44-R1-SEVENGRAM and R45-S1-CANON-ERROR-RATE are about spaces, key resets and transcription; none is an end-to-end
+re-solve). If a pipeline cannot find LP1 with no key, its LP2 negatives are weaker than we claim. This is the
+calibration on real Cicada-made ciphertext.
+
+**Task:** you get the ciphertext of the **12 solved LP1 sections** (plain shift, atbash + shift, Vigenère with a keyword and
+F-rune interrupters, and the φ(prime) stream), as unlabelled rune-index lists in an order shuffled from the seed, with
+section boundaries given. No titles, no page numbers, no method. Submit a **directory** holding `solve.py` with
+
+```python
+def solve(sections: list[list[int]]) -> list[list[int] | None]   # one list of rune indices (0-28) per section, or None
+```
+
+```bash
+python challenges/c21_blind_lp1.py --self-test                          # oracle 12/12, do-nothing 0, cheats rejected
+python challenges/c21_blind_lp1.py challenges/examples/c21_baseline     # the in-house baseline, window 60
+python challenges/c21_blind_lp1.py challenges/examples/c21_baseline --window 120
+python challenges/c21_blind_lp1.py my_dir --seed <maintainer seed>
+```
+
+**Rules, in the checker's own words.**
+
+* **Isolation.** `solve` runs once in a `python -I` child (`challenges/_sandbox.py`) with a **wall-clock budget of 900 s**
+  for the whole call, one process. An audit guard denies it any repo file outside its own directory (so no
+  `SOLVED-PAGES.json`, no `lp`, no `skipdecode`), the network and subprocesses.
+* **No key material.** Before it runs, every file in your directory is scanned. Rejected: the keywords DIVINITY,
+  FIRFUMFERENFE or CIRCUMFERENCE in any `.py` file in any case, split, runic or respelled form; any integer or rune
+  literal equal to those keys' gematria forms (6 in a row) or to 12 runes of LP1 ciphertext (a lookup table); **any
+  file with ≥ 25 exact characters of LP1 plaintext** (A-Z folded, K=C V=U Z=S Q=C); imports outside numpy and the standard
+  library list in the checker, or `eval` / `exec` / `getattr` / `__import__`-style escapes.
+* **Generic corpora are allowed**, but a wordlist, quadgram table or language model must ship as a file inside your
+  directory, so the overlap scan can read it. Keeping LP text out of it is your job. Generic arithmetic keystream
+  *families* (primes, totients, polynomials, Fibonacci) are allowed; a constant that exists only because of an LP1 page is not.
+* The scan and the guard are not a proof. Every crossing is code-reviewed before credit.
+
+**Windows.** LP2 negatives were certified at L = 120 and 240, so the scored run (`--window 60`, the default) cuts every
+section longer than 60 runes to a seeded random window: key phase, keystream start and F positions are unknown, as they would
+be for an LP2 page, and the input differs per seed. `--window 120` is the **qualifier tier**; `--window 0` gives whole sections.
+
+**Check:** per section, normalised LCS against the plaintext the published method yields (F interrupters removed) ≥ **0.90**
+= recovered. The report gives recovered / total, the same **per method class** (so you can see which of Cicada's methods a
+pipeline can and cannot find) and every section's LCS (the partial board).
+
+**Finish line:** at `--window 60` on a sealed seed, **all 12 sections**, then code review. At `--window 0` or ≥ 100, ≥ 80 %
+(10 of 12) is the **qualifier**: a pipeline that misses it cannot claim its LP2 negatives were tested by a decoder that
+sees Cicada's own methods. The qualifier is not open: the in-house baseline already clears it, so the original "80 % blind"
+line is met in-house and the open line is the harder one.
+
+**The baseline (current best).** `challenges/examples/c21_baseline/` is deliberately plain: shift and atbash with a quadgram
+gate; a stream stage over generic sequences with greedy F-interrupter decisions; Vigenère by lag-coincidence key length,
+column-frequency initial key and quadgram hill-climb with F toggles; a found key tried at every phase on the sections still
+unsolved. It runs in 5–25 s and finds a length-13 key blind. Four seeds each:
+
+| window | recovered / 12 | plain shift | atbash + shift | Vigenère + F | φ(prime) stream |
+|---|---|---|---|---|---|
+| whole sections | 11, 11, 11, 11 | 20/20 | 12/12 | 8/12 | 4/4 |
+| 120 (qualifier) | 12, 11, 11, 11 | 20/20 | 12/12 | 9/12 | 4/4 |
+| **60 (open)** | 11, 10, 10, 10 | 20/20 | 12/12 | 8/12 | **1/4** |
+
+What this says: on LP1 the generic tools are enough, which is evidence for, not against, our LP2 negatives *for the method
+families LP1 uses*. What the baseline misses is informative: Vigenère with interrupters when the key search lands in a local
+optimum, and any arithmetic stream whose **start offset is unknown** (it only tries offset 0). Both are conditions an LP2 page
+would impose.
+
+**Before you start.** Caveats we want you to know: (1) the stream family list in the baseline was chosen knowing Cicada's lore
+("the primes are sacred, the totient function is sacred"), so a stricter blind reading scores it lower on that class; (2) the 12
+sections are all classical, so passing says nothing about OTP-class ciphertext; (3) the shuffle alone is weak sealing, and the
+seeded windows are what stop a ciphertext fingerprint from carrying over between seeds; (4) the truth (`c21_lp1_truth.json`) is in
+the repo, so the plaintext-overlap scan is what keeps it out of submissions, and code review is the backstop. **What a crossing
+changes:** it adds a *blind* qualifier to the recovery side of `L7-B-BEAM-ENVELOPE`, and a pipeline that passes the 120-rune tier
+is the one future ledger negatives should cite.
+
+---
+
+### C22 — Find T7 on the page *(opened 2026-12-13)*
+
+C5b asked for an instrument that tells a hidden-session mechanism for T7 from chance, and
+Jben34 built one. That makes a question we have been unable to put sharply finally
+falsifiable: **if T7 is a session, where does it start and stop on the physical book?** A
+slip-rate change that begins on a page turn, a new section, a lattice or a red run is a
+statement about how the ciphertext was produced; one that begins in the middle of a line is
+a statement too.
+
+The in-house run says: **not at any of the eight boundary types we could annotate.** The
+four bounding doublets (cuts 2740, 3140, 3852, 4389; gaps 400 / 712 / 537) fall mid-page on
+book pages 11, 12, 16 and 18. PAGE, RED, LATTICE, SECTION, NUMERAL and DROPCAP are all at raw
+p between 0.33 and 0.91 and the best of the eight is 0.17, and every Holm-adjusted p is 1.0.
+That is a real null with measured limits, and the limits are the challenge: LINE and SENTENCE
+are too dense to say anything, LATTICE, SECTION, NUMERAL and DROPCAP are too sparse, and every
+annotation except red ink comes from **one** transcription lineage.
+
+**Task:** extend what the checker can see. Two routes, either counts.
+
+1. **Annotate.** Read a page's physical structure from the image
+   (`liber-primus/data/relikd/p<N>.jpg`, after `python liber-primus/data/fetch_sources.py`) *without
+   looking at our map first*: where each printed line starts, where each sentence separator, lattice,
+   ornament, numeral and red run sits, as cuts (cut `c` is immediately before rune `c` of the stream; the
+   page starts are in `challenges/c22/stream_map.json`). Two independent readers agreeing, as in C4, is
+   the bar. A disagreement with our map that you confirm with a pixel crop is a data correction and a
+   ledger row of its own.
+2. **Propose a type.** A new physical boundary type nobody has tested (an ornament class, the p15 grid
+   cell edges, a margin feature, an ink or paper change, a bundle seam). Write the rationale **before**
+   you look at where T7 is, with the provenance of every cut.
+
+```bash
+python challenges/c22_t7_location.py --self-test                # the checker's own calibration
+python challenges/c22_t7_location.py --real                     # the registered family, real data
+python challenges/c22_t7_location.py --register mytype.json     # name, rationale (>= 80 chars), provenance, cuts
+python challenges/c22_t7_location.py --real                     # now with your type in the family
+```
+
+**Check:** the statistic is the mean circular distance from the four T7 edges to the nearest cut of the
+type; the null is the same pattern at all 12,956 circular shifts (exact, no seed, nothing to tune); p is
+Holm-adjusted across the **whole family**, and **every type ever registered stays in it, whether or not it
+worked**. That last rule is the guard against forking paths: you can propose as many types as you like,
+and each one raises the bar for all of them. The output also tells you whether your type can reach the
+bar at all (`p_min_attainable` x K), so you do not spend a day on a boundary set that is too sparse or too
+dense to ever tell. The preregistration is in the checker's docstring and its edge definition is fixed,
+so the checker will not change under you; a maintainer re-runs at the final family before crediting.
+
+**Finish line:** either
+
+- a registered type with **Holm-adjusted p < 0.01** over the final family. That is a physical feature of
+  the book that T7's session boundaries are tied to; it goes to the human oracle
+  ([`liber-primus/HUMAN-ORACLE.md`](liber-primus/HUMAN-ORACLE.md)) and reopens the T7-mechanism lane. Or
+- a **complete annotation set**: every page of the stream annotated by two readers for at least line
+  starts, sentence separators, lattices, ornaments, numerals and red runs, with no registered type
+  reaching Holm p < 0.01. State the bound it gives (`challenges/c22/null_quantiles.py` prints, per type, the mean edge
+  distance an alignment would have needed; the real run prints the one observed). That retires physical coincidence for T7
+  at the stated resolution, which is a ledger row, not a shrug.
+
+**Before you start:**
+
+- This test sees **doublet sites**, not rate change points. C5b showed that positions at n = 86 carry
+  limited information about where a rate changes, so a real session boundary can sit anywhere in the
+  interval between two doublets. A boundary type that aligns "within 100 runes" and one that aligns "to
+  the rune" are different claims; say which you are making. We pre-registered the sites and are not
+  adding a tolerance after the fact.
+- Dense types (line starts, sentence separators) are weak instruments: even a perfect plant cannot reach
+  alpha on a 22-rune lattice. If you annotate lines, the interesting thing is a **subset** you can justify
+  in advance (for example, lines that begin a new ink or a new section), not all of them.
+- Do not tune cuts to T7. A type whose rationale is dated after the T7 edges were visible to its author is read by a
+  maintainer, and the registry's order and sha256 are the record of what was registered when.
+- If your type is correlated with rune content (anything derived from the runes themselves), the shift null
+  is the wrong null; say so in the rationale and we will rerun it under the C5b session-model nulls.
+- Say which tools you used. A vision model reading the images is welcome; two *different* models count as
+  two readers only if neither was shown the other's output.
+
+**Calibration (`--self-test`, fixed seeds):**
+
+| reference | result |
+|---|---|
+| T7 pattern planted exactly on synthetic page-break cuts | detected 50/50 at Holm p < 0.01 |
+| the same pattern at a random position, per type at raw p < 0.05 | 0.0454 (band 0.0385-0.0615) |
+| random position, family-wise at Holm p < 0.01 | 2 of 300 |
+| a dense lattice (spacing 22), pattern snapped exactly onto it | never reaches raw p < 0.01 (0/40) — labelled underpowered |
+
+**Rough cost:** the checker runs in a second. The cost is the annotation: about an hour per page
+with the image open, and two readers.
+
+---
+
 ## Rules that apply to every challenge
 
 - **Check the ledgers first.** Ours (`liber-primus/LEDGER.json`) and njloof's
   ([`docs/LEDGER.md`](https://github.com/njloof/cicada-lp2-sweeps/blob/main/docs/LEDGER.md));
   [`docs/CROSS-LEDGER.md`](docs/CROSS-LEDGER.md) maps one onto the other.
 - **Don't tune to the checker's fixed inputs.** C2 and C5 are re-run on inputs you haven't
-  seen before we credit them; C8, C9, C11, C13, C17 and C18 are re-run at a sealed seed on held-out text (C5b at a sealed seed), and C7's
+  seen before we credit them; C8, C9, C11, C13, C17 and C18 are re-run at a sealed seed on held-out text (C5b, C19 and C21 at a sealed seed), and C7's
   register is checked by a human reading your source and table.
 - **A clean negative counts.** If you work a challenge properly and it doesn't go, file what
   you tried; for C6, C13 and C14 a documented failure is a ledger row, and for C13 a *bound* is the result.
@@ -1092,6 +1447,8 @@ gate does not carry that calibration, **C14 is an invitation to break it.**
 | **Luxia** (陆夏) | **Crossed C13** (COLLIDE): a jump-stratified rate-distortion Viterbi constructs an independent English plaintext + legal ≤31-jump shift that reproduces C rune-for-rune — confirmed here on two fresh maintainer seeds (0.88, 0.95). **V-TWOLAYER is non-identifiable at L=240** | [#35](https://github.com/Dukotah/cicada3301/pull/35), [#36](https://github.com/Dukotah/cicada3301/issues/36) |
 | **Luxia** (陆夏) | **Crossed C9** (V-NULL): an exact algebraic null-filter + joint GP-rune Viterbi reads the rejection loop the reference beam scores 0/40 — 0.88 / 0.95 on two fresh seeds, wrong-key FP 0.00, C3 gates 7/7 | [#37](https://github.com/Dukotah/cicada3301/pull/37), [#38](https://github.com/Dukotah/cicada3301/issues/38) |
 | **Luxia** (陆夏) | **Crossed C2**: a Neyman-Pearson LLR short-window recognizer hits 0.62–0.64 TPR@1%FPR (held-out registers 0.82–0.90) against the 0.408 quadgram baseline | [#34](https://github.com/Dukotah/cicada3301/pull/34), [#16](https://github.com/Dukotah/cicada3301/issues/16) |
+| **RETSAM3301** | **Crossed C1** (relikd book-page map restored, [#41](https://github.com/Dukotah/cicada3301/pull/41)) and **crossed C6**: a planted span in the head of a markerless source is missed 0/32 by R49-W2-LENMATCH's cleaner; prefix-retained rescan adds 346,351 windows, LP2 still zero hits | [#20](https://github.com/Dukotah/cicada3301/issues/20), ledger `R49-W2-LENMATCH-LIBRARY` |
+| **RETSAM3301** | **C17, provisionally crossed:** three constructions (V-PRODUCT, V-PREFIX, V-INTERVAL), shown not to be compositions of the four known members, pass law, opacity, readability and hygiene at two sealed seeds (rev2 stage confirming) — the beam negatives cover fewer constructions than the ledger assumed | [#31](https://github.com/Dukotah/cicada3301/issues/31) |
 
 | **branchjosh-arch** | Resolved the Round 47/48 D/M ambiguity at rune 9877 against the pinned full-res scan: the glyph matches **ᛞ D** (binary-mask IoU **0.931** vs 0.720 for M, threshold-invariant) — confirmed here independently. Canon retained | [#40](https://github.com/Dukotah/cicada3301/issues/40) |
 
