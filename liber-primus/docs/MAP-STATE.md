@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **361** — bounded 71, established 213, open 22, superseded 48, unverified 7
+claims: **362** — bounded 71, established 214, open 22, superseded 48, unverified 7
 
-experiments: **265**
+experiments: **266**
 
 ## Frontier
 
@@ -846,6 +846,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-126** [established]: The exhaustive eight-window six-rune re-sweep was stopped at page 30 of 56 after fifteen pages, on purpose: at 80 000 to 98 000 keys a second it needed about fifty more CPU hours to re-derive a verdict that two independent lines already hold - K-INST-109's complete four-window campaign over all 594 823 321 keys on all fifty-six blocks, and K-INST-65's finding that eight windows change no block's verdict - while those fourteen threads are the difference between one and three blocks a minute on the lengths that are still open.
   * Recorded because a reader who finds fifteen page files and a stopped process should not have to guess whether it crashed or was judged redundant, and because the resumption is one command: python3 analysis/lane_417_queue.py --shard 0 --of 1 --threads 14 --chunk 2000000 --windows 8 --tag _w8. The principle behind the decision is the map's own: the exact F-aware likelihood beats every screen by 0.18 to 0.24 of a unit per window (K-INST-94, K-INST-106), so an exhaustive pass of a screen over a family the likelihood already reads is compute spent on the wrong instrument. What was genuinely exhaus…
   * evidence: `analysis/lane_417_w8.log`*, `analysis/lane_417_queue.py`*
+* **K-INST-127** [established]: None of the map's hundred forty-two stored candidates, at lengths nine, twelve and sixteen, carries a single eight-rune run that appears anywhere in the book's own decoded text - the longest run is zero, and three shuffles of each block decode to zero as well. No candidate is a near miss of a passage.
+  * The screen exists because the map's instruments all score wholes: a decode that has found one phrase and lost the rest scores worse than a decode that has found nothing, so a partial success would be invisible in every table the map keeps. This closes that gap for the candidates on hand, at the cost of a minute of compute, and the same screen is the right first check for any future candidate before it is believed or discarded.
+  * evidence: `analysis/lane_507_wordscreen.json`*, `analysis/lane_507_wordscreen.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2508,6 +2511,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: The same plant as the ladder's, at lengths seventeen and eighteen: mechanism setting, three and a half per cent of runes dropped, interrupts at 1.8 per cent. Sixty-four restarts on both, then a thousand on seventeen. Hit measured as the best cyclic rotation agreement with the planted key.
   * result: Seventeen comes back whole at a thousand restarts (-2666.44, hit 1.00) in 432 s, having given 0.118 at sixty-four; eighteen gives 0.056 at sixty-four and was not carried to a thousand. The price ladder is now twelve and fourteen at roughly a minute a block, fifteen at four and a half, seventeen at seven.
   * artifacts: `analysis/lane_503_em_climb.json`
+* **EXP-505-NEARMISS** [negative] Every candidate in this map is judged by a language score, which buries a nearly-right decode under the rest of a wrong page. If any stored candidate had found part of a passage - wrong key, wrong offset, wrong interrupter rule - it would carry a run of the book's own runes. Does any?
+  * method: The hundred forty-two candidates the map stores at lengths nine, twelve and sixteen, each used to decode its block under the F-aware model, then asked for its longest run of runes that appears anywhere in the book's own decoded text, from eight runes upward. Control: the same question on three shuffles of each block decoded with the same key.
+  * result: No candidate carries a piece of the book: the longest run over all hundred forty-two is zero runes, at every length, and the shuffles also give zero. With twenty-nine runes an eight-rune coincidence has probability about 29^-8, so the screen has essentially no false positives - and it finds nothing to corroborate either.
+  * artifacts: `analysis/lane_507_wordscreen.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

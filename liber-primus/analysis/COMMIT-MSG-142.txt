@@ -1,0 +1,19 @@
+Ask the plainest question of every candidate: does it carry a piece of the book?
+
+Every instrument in this map scores a decode as a whole, which means a decode that has found one phrase and lost the rest
+scores worse than a decode that has found nothing - a partial success would be invisible in every table the map keeps.
+Lane 507 closes that gap with a screen that needs no model at all (EXP-505, K-INST-127):
+
+    candidates tested            142   (lengths nine, twelve, sixteen, all blocks)
+    longest run shared with
+      the book's own cleartext   0 runes, at every length
+    three shuffles per block     0 runes
+
+With twenty-nine runes, an eight-rune coincidence has probability about 29^-8, so the screen has essentially no false
+positives: if a candidate had found part of a passage - wrong key, wrong offset, wrong interrupter rule - it would have
+lit up.  None did, and the same screen is now the first check any future candidate should pass before it is believed or
+thrown away.
+
+Running: the corpus at fourteen (42 of 56), the mechanism-aware phrase pass at 17-24, the deletion sweep on the GPU.
+
+New: analysis/lane_507_wordscreen.py, analysis/rec_464.py
