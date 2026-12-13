@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **410** — bounded 74, established 257, open 23, superseded 49, unverified 7
+claims: **412** — bounded 74, established 259, open 23, superseded 49, unverified 7
 
-experiments: **303**
+experiments: **305**
 
 ## Frontier
 
@@ -1000,6 +1000,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-172** [established]: The reach ladder now runs to eighteen: with the key withheld the cheap search recovers an eighteen-rune plant whole (hit 1.00, score -2681.13) at 1024 restarts in 84 s, and seventeen at the same budget (-2666.44, hit 1.00, 95 s), where the map records eighteen as failing outright at 64 restarts and had measured seventeen on plants only. Sixteen still costs what K-INST-162 said it costs, but the price of the restart is now a quarter of it, so the corpus read at seventeen and eighteen is hours rather than days and has been started.
   * This is the first length added to the ladder since the ladder was built, and the reason it was out of reach was arithmetic rather than structure: the same search, cheaper. What it does not change is what the ladder is for - a read at eighteen is a read of the periodic space at eighteen, no key-independent statistic has power there (K-INST-156), and the 56-block pass is stated before its result as usual.
   * evidence: `analysis/lane_533_sparse_align.py`*, `analysis/lane_533_sparse_align.json`*, `analysis/lane_534_corpus_batch.py`*
+* **K-INST-173** [established]: The interior lengths are decided and negative under the bar K-INST-165 registered before they finished: ten reads 56 blocks with a best of -12.2394 and none at the bar, eleven 56 blocks with -12.2756 and none at the bar, thirteen 53 of 56 with -12.7091, and fifteen 56 blocks whose one block over the bar - page 65 at -11.8174 - is beaten by its own three shuffles at -11.7158 (excess -0.1016), with page 72's -12.0177 short of the bar and beaten by its shuffles too (-12.1786). So the periodic space is read at ten, eleven, twelve, fourteen and fifteen and closes at each of them, and thirteen is t…
+  * This is the closure the map owed itself: the lengths between twelve and fifteen were never queued, which in a campaign whose discipline is coverage is the same error as an unclosed class, and K-INST-165 registered the bar rather than repairing the gap after the fact. The one block that reached the bar is the shortest block in the corpus, which is what a maximum over fewer windows does, and its shuffles say so. Recorded with the sampling caveat stated: the nulls here are three shuffles, enough to exclude this block and not enough to make a distribution (the same caveat as K-INST-166).
+  * evidence: `analysis/lane_503_corpus10.json`*, `analysis/lane_503_corpus11.json`*, `analysis/lane_503_corpus.json`*, `analysis/lane_534_corpus_batch.py`*
+* **K-INST-174** [established]: The corpus score rises with the key length, and the rise is the parameter count rather than the book: medians over the six lengths are monotone, -13.2797, -13.2657, -13.2628, -13.2241, -13.1977, -13.1317, and on page 65 the same ladder on the block's own shuffles rises further than the block does (+0.534 against +0.422 from ten to fifteen), with the shuffle at or above the block at five of the six lengths.
+  * K-INST-166 read the flat band across lengths as the family failing uniformly; the completed reads change the sign of that statement, because the small trend is not flat and has exactly the direction a maximum over more parameters takes on the same noise. The consequence is measurable and it matters for what is running now: the -12.0 bar is fixed while the search's own ceiling rises with length, so a sixteen-, seventeen- or eighteen-rune read is progressively easier to push over a fixed bar by overfitting alone. Comparisons at those lengths therefore have to be made against each block's own se…
+  * evidence: `analysis/lane_534_ladder.json`*, `analysis/lane_534_corpus_batch.py`*, `analysis/lane_503_corpus10.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2800,6 +2806,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Re-run lane_503_em_climb.mode_gaps at length 16 with 1024 restarts into a separate checkpoint, and compare with the recorded row in lane_503_em_climb.json.
   * result: yes, to the digit: hit 1.00 and score -2733.07 in 440.9 s against the recorded 1042.9 s, the difference being machine load (the recorded run was made at load average 35). Run because the batched climb first returned 0.06 on the same plant and the question was whether the claim or the code had drifted; the answer was neither - the batched climb had a bug, recorded in K-INST-171.
   * artifacts: `analysis/lane_533_repro_gaps.json`
+* **EXP-534-INTERIOR** [negative] Do the interior lengths 10, 11 and 13, and the fifteen-rune read, clear the bar K-INST-165 registered before any of them finished?
+  * method: Read every unsolved block at each length at 512 restarts (1024 at fifteen), take each block's per-window quadgram score, and search each block that reaches -12.0 on shuffles of itself the same way, which is the only honest null for a search (K-INST-114).
+  * result: negative at every length. Ten: 56 blocks, best -12.2394, none at the bar. Eleven: 56 blocks, best -12.2756, none at the bar. Fifteen: 56 blocks, best -11.8174 on page 65 - the one block over the bar - and that block's own three shuffles reach -11.7158, above it, excess -0.1016. Page 72 at -12.0177 does not reach the bar in any case and its shuffles reach -12.1786. Thirteen stands at 53 of 56 with a best of -12.7091, nowhere near the bar.
+  * artifacts: `analysis/lane_503_corpus10.json`
+* **EXP-534-LADDER** [negative] Does the rise of the score with key length belong to the block or to the fit?
+  * method: Run the same search at lengths 10 to 15 on page 65 - the closest block anywhere - and on two shuffles of the same block, at 512 restarts, and compare the two ladders.
+  * result: the rise is the fit. The block climbs from -12.2394 at ten to -11.8174 at fifteen, +0.422; its shuffles climb from -12.2498 to -11.7158, +0.534, so the null rises at least as fast as the block, and at five of the six lengths the shuffle is at or above the block (excess +0.0104, -0.2996, -0.0098, -0.1575, -0.0795, -0.1016).
+  * artifacts: `analysis/lane_534_ladder.json`
 * **EXP-534-REACH-16** [pass] Can the cheap search find a sixteen-rune key when it is withheld?
   * method: lane_503_em_climb.py gaps at 1024 restarts on a plant built the way the corpus rows are: the book's cleartext, a random key of the asked length, F-interrupters at 1.8 % of positions, and 3.4 % dropped key runes. Hit is the best cyclic-rotation agreement with the planted key.
   * result: hit 1.00 with score -2733.07 in 1042.9 s: a sixteen-rune key is found whole at the settings the corpus read uses, so that read has power at sixteen. At 1024 restarts the cost is 17.4 minutes a block, so the full 56-block pass is about sixteen hours of one core.
