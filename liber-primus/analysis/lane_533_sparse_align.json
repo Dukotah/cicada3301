@@ -151,6 +151,137 @@
       "speedup": 0.46
     }
   },
+  "climbbench": {},
+  "densecheck": {
+    "plant16": {
+      "batch": 8,
+      "kinds_identical": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "length": 16,
+      "n": 238,
+      "paths_identical": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rescore_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rand12": {
+      "batch": 8,
+      "kinds_identical": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "length": 12,
+      "n": 200,
+      "paths_identical": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rescore_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "equiv": {
+    "L16@256": {
+      "batch_hit": 0.188,
+      "batch_s": 18.6,
+      "batch_score": -3080.45,
+      "dense_hit": 0.188,
+      "dense_s": 72.9,
+      "dense_score": -3080.45,
+      "length": 16,
+      "restarts": 256,
+      "same_key": true,
+      "speedup": 3.92
+    },
+    "L16@64": {
+      "batch_hit": 0.125,
+      "batch_s": 4.8,
+      "batch_score": -3101.55,
+      "dense_hit": 0.125,
+      "dense_s": 16.7,
+      "dense_score": -3101.55,
+      "length": 16,
+      "restarts": 64,
+      "same_key": true,
+      "speedup": 3.44
+    },
+    "L16@8": {
+      "batch_hit": 0.125,
+      "batch_s": 0.7,
+      "batch_score": -3126.7,
+      "dense_hit": 0.125,
+      "dense_s": 1.9,
+      "dense_score": -3126.7,
+      "length": 16,
+      "restarts": 8,
+      "same_key": true,
+      "speedup": 2.62
+    }
+  },
   "fcheck": {
     "L12_200": {
       "f_positions": 4,
@@ -220,14 +351,45 @@
       "naive": -1593.644219
     }
   },
+  "reach": {
+    "L16@1024@503": {
+      "chunk": 32,
+      "hit": 1.0,
+      "len": 238,
+      "length": 16,
+      "restarts": 1024,
+      "score": -2733.07,
+      "seconds": 89.2
+    },
+    "L17@1024@503": {
+      "chunk": 32,
+      "hit": 1.0,
+      "len": 232,
+      "length": 17,
+      "restarts": 1024,
+      "score": -2666.44,
+      "seconds": 95.1
+    },
+    "L18@1024@503": {
+      "chunk": 32,
+      "hit": 1.0,
+      "len": 230,
+      "length": 18,
+      "restarts": 1024,
+      "score": -2681.13,
+      "seconds": 84.2
+    }
+  },
+  "reach_dense": {},
+  "reach_dense_batch": {},
   "selftest": {
     "L12_n200": {
       "delta": 0.0,
       "dense": -2689.492771,
-      "kinds_identical": false,
+      "kinds_identical": true,
       "length": 12,
       "n": 200,
-      "paths_identical": false,
+      "paths_identical": true,
       "rescores": [
         -2689.492771,
         -2689.492771
@@ -237,10 +399,10 @@
     "L16_n240": {
       "delta": 0.0,
       "dense": -3218.654688,
-      "kinds_identical": false,
+      "kinds_identical": true,
       "length": 16,
       "n": 240,
-      "paths_identical": false,
+      "paths_identical": true,
       "rescores": [
         -3218.654688,
         -3218.654688
@@ -276,10 +438,10 @@
     "L8_n120": {
       "delta": 0.0,
       "dense": -1604.294838,
-      "kinds_identical": false,
+      "kinds_identical": true,
       "length": 8,
       "n": 120,
-      "paths_identical": false,
+      "paths_identical": true,
       "rescores": [
         -1604.294838,
         -1604.294838

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 255 |
+| ПРОВЕРЕНО | 257 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 74 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 301 |
-| **всего записей** | **709** |
+| экспериментов всего | 303 |
+| **всего записей** | **713** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -199,6 +199,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-169` | The alignment scores a different text from the one it prints. At a position whose ciphertext rune is F the decode reports the rune F, but only the window that closes there sees F; the three windows t… | Not a search bug and not a reopened negative: the direction is that the instrument is slightly too kind to a wrong key, the size is 1.3 per cent of the plant margin, and every corpus read in this map uses one convention throughout, so the nulls stand as measured. What it does mean is that the translit column in the co… | `lane_533_sparse_align.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-170` | Lane 503's alignment returns a path that attains the maximum it reports: an independently written DP over the same states, keeping whole paths and using no vectorisation, agrees with it to 1e-12 on e… | Recorded as a validation rather than a result, because the question is the one that has already cost this map two instruments (K-INST-147): a decoder whose reported number is not the number its own decode earns cannot be trusted as a screen. The apparent counter-example is instructive - re-scoring the returned path un… | `lane_533_sparse_align.py` |
+| `K-INST-171` | The restart can be made four to twelve times cheaper without changing the search: the batched climb returns the same key as climb_em from the same starts at 8, 64 and 256 restarts on the sixteen-rune… | The trap is worth recording more than the speed: polish tests `phi == v`, which is elementwise only for an array, so handing it a list makes every candidate position set empty, the key-setting step a no-op, and the climb nothing but random sampling. That version read 0.06 to 0.19 at 1024 restarts on a plant the real c… | `lane_533_sparse_align.py` |
+| `K-INST-172` | The reach ladder now runs to eighteen: with the key withheld the cheap search recovers an eighteen-rune plant whole (hit 1.00, score -2681.13) at 1024 restarts in 84 s, and seventeen at the same budg… | This is the first length added to the ladder since the ladder was built, and the reason it was out of reach was arithmetic rather than structure: the same search, cheaper. What it does not change is what the ladder is for - a read at eighteen is a read of the periodic space at eighteen, no key-independent statistic ha… | `lane_533_sparse_align.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
 | `K-INST-19` | A wedged GPU lane returns all-zero scores rather than stopping, and a sweep that stops on 'best beats the bar' then reports a candidate. The signature is unmistakable and must be checked before any f… | EXP-344-WEDGE, on the glibc deletion-class sweep at seed 80 814 080: log mtime twenty-two minutes stale and nvidia-smi at 0 per cent while the process stayed alive, then one chunk of zeros. The queue now carries both guards - a stall watchdog that restarts from the checkpoint when `next` has not moved for fifteen minu… | `repair_gl_ckpt.py` |
 | `K-INST-20` | Seven shards of a page enumeration were writing one result file, so each overwrote the others and the run would have kept only the last shard's pages. A sharded run must write per-shard files and mer… | Found while checking lane 340's outputs, before any page had completed, so the cost was about an hour of wall-clock and no results: lane_340_six_keys.py took one module-level path and all seven shards plus the control dumped their whole state to it on every page. The fix is a per-shard path (lane_340_six_keys_shard<N>… | `lane_340_six_keys.py` |
@@ -752,8 +754,10 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-531-MASKED-CORPUS` | What does the corpus read at twelve through the mechanism-faithful masked repair decoder, and does a shuffle comparison of that read mean anything? | negative | `` |
 | `EXP-532-DECODE-GATE` | Can the page screen and the plant-power check be turned into one gate, and does that gate pass a known-true decode while failing wrong keys on the sa… | pass | `` |
 | `EXP-533-ALIGN-COST` | Does holding only the reachable states in the alignment dynamic program make the search cheaper, and does running the restarts of a climb through one… | negative | `` |
+| `EXP-533-BATCH-CLIMB` | Does running the restarts of the climb through a batched alignment return the same key as climb_em, and if so how far does the ladder now reach? | pass | `` |
 | `EXP-533-FCONVENTION` | Does the alignment score the text its own decode prints? | negative | `` |
 | `EXP-533-PAGE-INVENTORY` | Which pages are actually present in the transcription this campaign's instruments read, and are the code pages among them? | negative | `` |
+| `EXP-533-REPRO-161` | Does lane 503's own gaps mode, run again from the tree as it stands, reproduce K-INST-161's sixteen-rune result? | pass | `` |
 | `EXP-534-REACH-16` | Can the cheap search find a sixteen-rune key when it is withheld? | pass | `` |
 | `EXP-535-REACH-16-LADDER` | Is 256 restarts enough to find a sixteen-rune key, or does that length need 1024? | negative | `` |
 | `EXP-536-GENERATOR-GRID` | Does any generator family, raw or redrawn, read an unsolved block at 1000 seeds a page? | negative | `` |

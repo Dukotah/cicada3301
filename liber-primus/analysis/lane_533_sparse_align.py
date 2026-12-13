@@ -72,7 +72,7 @@ def decode_align_sparse(ct, key, QLOG, p_f=P_F, p_drop=P_DROP):
                 if cand is None:
                     cand, arg = v.copy(), np.zeros((L, 3), dtype=np.int8)
                 else:
-                    upd = v > cand
+                    upd = v >= cand
                     arg[upd] = s1
                     cand[upd] = v[upd]
             newSV[:, :, s] = cand
@@ -182,7 +182,7 @@ def decode_align_batch(ct, keys, QLOG, p_f=P_F, p_drop=P_DROP):
                 if cand is None:
                     cand, arg = v.copy(), np.zeros((B, L, 3), dtype=np.int8)
                 else:
-                    upd = v > cand
+                    upd = v >= cand
                     arg[upd] = s1
                     cand[upd] = v[upd]
             newSV[:, :, :, s] = cand
@@ -208,7 +208,11 @@ def decode_align_batch(ct, keys, QLOG, p_f=P_F, p_drop=P_DROP):
 
 
 def climb_batch(ct, L, QLOG, restarts=8, outers=5, rounds=6, seed=503, chunk=32):
-    """climb_em with the restarts run `chunk` at a time through the batched alignment."""
+    """climb_em with the restarts run `chunk` at a time through the batched alignment.
+
+    The acceptance rule is lane 503's, not an improvement on it: climb_em takes the new key whether or not it scores
+    better and stops only when the key stops changing, so a climb can step downhill and climb again.  A monotone variant
+    looks equivalent and is not - at 1024 restarts it read 0.19 where climb_em reads 1.00 (K-INST-171)."""
     rng = np.random.default_rng(seed)
     best, best_key = -np.inf, None
     done = 0
@@ -218,14 +222,12 @@ def climb_batch(ct, L, QLOG, restarts=8, outers=5, rounds=6, seed=503, chunk=32)
         keys = rng.integers(0, N, size=(B, L)).astype(np.int64)
         vals, phis, kinds = decode_align_batch(ct, keys, QLOG)
         for _o in range(outers):
-            k2 = np.stack([l503.polish(ct, keys[b], QLOG, list(phis[b]), list(kinds[b]), rounds=rounds)
+            k2 = np.stack([l503.polish(ct, keys[b], QLOG, np.asarray(phis[b]), list(kinds[b]), rounds=rounds)
                            for b in range(B)])
             val2, phi2, kind2 = decode_align_batch(ct, k2, QLOG)
-            better = val2 > vals + 1e-9
-            if better.any():
-                keys[better], vals[better] = k2[better], val2[better]
-                phis[better], kinds[better] = phi2[better], kind2[better]
-            if not better.any():
+            stuck = (val2 <= vals + 1e-9) & np.all(k2 == keys, axis=1)
+            keys, vals, phis, kinds = k2, val2, phi2, kind2
+            if bool(stuck.all()):
                 break
         b = int(np.argmax(vals))
         if vals[b] > best:
@@ -350,7 +352,7 @@ def mode_batchbench(out):
 
 def mode_reach(out, L, restarts, seed):
     rows = out.setdefault("reach", {})
-    tag = "L%d@%d" % (L, restarts)
+    tag = "L%d@%d@%d" % (L, restarts, seed)
     if tag in rows:
         return 0
     QLOG = pscreen.mixture()
@@ -516,6 +518,242 @@ def mode_naive(out):
     return 0
 
 
+def mode_climbbench(out, L=16, restarts=8):
+    """Does running the restarts of a climb through the batched alignment buy throughput?  Same fixture, same budget."""
+    rows = out.setdefault("climbbench", {})
+    tag = "L%d_r%d" % (L, restarts)
+    if tag in rows:
+        return 0
+    QLOG = pscreen.mixture()
+    import lane_409_deletions as l409
+    import lane_477_drift_decode as l477
+    pt = l477.cleartext(240)
+    rng = np.random.default_rng(4980 + L)
+    key = rng.integers(0, N, size=L)
+    spots = set(int(x) for x in rng.choice(len(pt), size=int(0.018 * len(pt)), replace=False))
+    ct = np.asarray(l409.encipher(pt, key, np.random.default_rng(4990 + L), interrupters=spots,
+                                  drop_rate=0.034), dtype=np.int64)
+    t0 = time.time()
+    vd, kd = l503.climb_em(ct, L, QLOG, restarts=restarts, seed=5150)
+    t_dense = time.time() - t0
+    t0 = time.time()
+    vb, kb = climb_batch(ct, L, QLOG, restarts=restarts, seed=5150, chunk=min(32, restarts))
+    t_batch = time.time() - t0
+    rows[tag] = dict(length=L, n=int(len(ct)), restarts=restarts,
+                     dense_s=round(t_dense, 1), batch_s=round(t_batch, 1),
+                     speedup=round(t_dense / t_batch, 2),
+                     dense_score=round(vd, 2), batch_score=round(vb, 2),
+                     dense_hit=round(l503.hit_of(kd, key), 3), batch_hit=round(l503.hit_of(kb, key), 3))
+    print("L=%d restarts=%d  dense %.0fs (hit %.2f)  batch %.0fs (hit %.2f)  x%.1f"
+          % (L, restarts, t_dense, rows[tag]["dense_hit"], t_batch, rows[tag]["batch_hit"],
+             rows[tag]["speedup"]), flush=True)
+    with open(PATH, "w") as fh:
+        json.dump(out, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    return 0
+
+
+def _plant(L):
+    """The reach-ladder fixture, built exactly as lane 503's mode_gaps builds it."""
+    import lane_409_deletions as l409
+    import lane_477_drift_decode as l477
+    pt = l477.cleartext(240)
+    rng = np.random.default_rng(4980 + L)
+    key = rng.integers(0, N, size=L)
+    spots = set(int(x) for x in rng.choice(len(pt), size=int(0.018 * len(pt)), replace=False))
+    ct = np.asarray(l409.encipher(pt, key, np.random.default_rng(4990 + L), interrupters=spots,
+                                  drop_rate=0.034), dtype=np.int64)
+    return ct, key
+
+
+def mode_reach_dense(out, L, restarts, seed):
+    """The reference: lane 503's own climb_em, at the same budget, on the same plant as `reach`."""
+    rows = out.setdefault("reach_dense", {})
+    tag = "L%d@%d@%d" % (L, restarts, seed)
+    if tag in rows:
+        return 0
+    QLOG = pscreen.mixture()
+    ct, key = _plant(L)
+    t0 = time.time()
+    val, guess = l503.climb_em(ct, L, QLOG, restarts=restarts, seed=seed)
+    rows[tag] = dict(length=L, len=int(len(ct)), score=round(val, 2), restarts=restarts,
+                     hit=round(l503.hit_of(guess, key), 3), seconds=round(time.time() - t0, 1))
+    print("dense L=%-2d len=%3d score %9.2f hit %.2f  %.0fs for %d restarts"
+          % (L, len(ct), val, rows[tag]["hit"], rows[tag]["seconds"], restarts), flush=True)
+    with open(PATH, "w") as fh:
+        json.dump(out, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    return 0
+
+
+def decode_align_batch_dense(ct, keys, QLOG, p_f=P_F, p_drop=P_DROP):
+    """lane 503's decode_align with a leading batch axis: the same table, the same states, the same tie-breaking.
+
+    This is the port the fast search has to use.  The sparse rewrite is exact in value and near-exact in path, but the
+    path it returns on a real ciphertext is sometimes a different optimal path (ties), and the key-setting step follows
+    the path it is given, so a climb on the sparse alignment is a different search - at 1024 restarts it read 0.19
+    where climb_em read 1.00 on the same starts (K-INST-171).  Copying the dense recursion instead removes that class:
+    every argmax is over the same axis in the same order, so ties resolve identically by construction."""
+    keys = np.asarray(keys, dtype=np.int64)
+    ct = np.asarray(ct, dtype=np.int64)
+    B, L = keys.shape
+    n = len(ct)
+    P = (ct[None, :, None] - keys[:, None, :]) % N
+    log_single, log_double, log_f = np.log(1.0 - p_f - p_drop), np.log(p_drop), np.log(p_f)
+    grid = np.arange(L)
+    steps = (0, 1, 2)
+    valid = np.zeros((L, L, L), dtype=bool)
+    for a in grid:
+        for b in grid:
+            if (b - a) % L in steps:
+                for c in grid:
+                    if (c - b) % L in steps:
+                        valid[a, b, c] = True
+    S = np.where(valid[None], 0.0, -np.inf)
+    args = [None] * n
+    for j in range(3, n):
+        A_, B_, C_ = P[:, j - 3], P[:, j - 2], P[:, j - 1]
+        options = [(1, P[:, j], log_single)]
+        if ct[j] == F_RUNE:
+            options.append((0, np.zeros((B, L), dtype=np.int64), log_f))
+        options.append((2, P[:, j], log_double))
+        newS = np.full((B, L, L, L), -np.inf)
+        arg_s = np.zeros((3, B, L, L), dtype=np.int16)
+        for s, runes, lp in options:
+            D_ = runes[:, (grid + s) % L] if s else runes
+            idx = (A_[:, :, None, None] * N ** 3 + B_[:, None, :, None] * N ** 2
+                   + C_[:, None, None, :] * N + D_[:, None, None, :])
+            tot = S + QLOG[idx] + lp
+            arg_s[s] = np.argmax(tot, axis=1)
+            newS[:, grid[:, None], grid[None, :], ((grid + s) % L)[None, :]] = np.max(tot, axis=1)
+        S = newS
+        args[j] = arg_s
+    flat = S.reshape(B, -1).argmax(axis=1)
+    vals = S.reshape(B, -1)[np.arange(B), flat]
+    a_arr, b_arr, c_arr = np.unravel_index(flat, (L, L, L))
+    a_arr, b_arr, c_arr = a_arr.astype(np.int64), b_arr.astype(np.int64), c_arr.astype(np.int64)
+    bidx = np.arange(B)
+    phi = np.zeros((B, n), dtype=np.int64)
+    phi[:, n - 1], phi[:, n - 2], phi[:, n - 3] = c_arr, b_arr, a_arr
+    kind = np.empty((B, n), dtype=object)
+    kind[:, :] = None
+    for j in range(n - 1, 2, -1):
+        c_ = phi[:, j - 1]
+        d_ = phi[:, j]
+        s_arr = (d_ - c_) % L
+        b_ = phi[:, j - 2]
+        kind[:, j] = np.array([KIND[int(x)] for x in s_arr], dtype=object)
+        phi[:, j - 3] = args[j][s_arr, bidx, b_, c_]
+    return vals, phi, kind
+
+
+def climb_batch_dense(ct, L, QLOG, restarts=8, outers=5, rounds=6, seed=503, chunk=32):
+    """climb_em, restarts at a time, through the dense recursion.  Same acceptance rule, same tie-breaking."""
+    rng = np.random.default_rng(seed)
+    best, best_key = -np.inf, None
+    done = 0
+    while done < restarts:
+        B = min(chunk, restarts - done)
+        done += B
+        keys = rng.integers(0, N, size=(B, L)).astype(np.int64)
+        vals, phis, kinds = decode_align_batch_dense(ct, keys, QLOG)
+        for _o in range(outers):
+            k2 = np.stack([l503.polish(ct, keys[b], QLOG, np.asarray(phis[b]), list(kinds[b]), rounds=rounds)
+                           for b in range(B)])
+            val2, phi2, kind2 = decode_align_batch_dense(ct, k2, QLOG)
+            stuck = (val2 <= vals + 1e-9) & np.all(k2 == keys, axis=1)
+            keys, vals, phis, kinds = k2, val2, phi2, kind2
+            if bool(stuck.all()):
+                break
+        b = int(np.argmax(vals))
+        if vals[b] > best:
+            best, best_key = float(vals[b]), [int(x) for x in keys[b]]
+    return best, best_key
+
+
+def mode_densecheck(out):
+    """The batched dense port must return the same value, the same path and the same kind labels as lane 503, key by key."""
+    rows = out.setdefault("densecheck", {})
+    QLOG = pscreen.mixture()
+    rng = np.random.default_rng(5333)
+    cases = [("plant16", _plant(16)[0], 16, 8),
+             ("rand12", rng.integers(0, N, size=200).astype(np.int64), 12, 8)]
+    for tag, ct, L, B in cases:
+        if tag in rows:
+            continue
+        keys = rng.integers(0, N, size=(B, L)).astype(np.int64)
+        vals, phis, kinds = decode_align_batch_dense(ct, keys, QLOG)
+        same_val, same_path, same_kind, rescores = [], [], [], []
+        for b in range(B):
+            vd, pd, kd = l503.decode_align(ct, keys[b], QLOG)
+            same_val.append(round(float(vals[b]) - vd, 12))
+            same_path.append(bool(np.array_equal(phis[b], pd)))
+            same_kind.append(bool(list(kinds[b]) == list(kd)))
+            rescores.append(round(rescore_dp(ct, keys[b], phis[b], list(kinds[b]), QLOG) - float(vals[b]), 9))
+        rows[tag] = dict(length=L, batch=B, n=int(len(ct)), value_deltas=same_val,
+                         paths_identical=same_path, kinds_identical=same_kind, rescore_deltas=rescores)
+        print("%-8s L=%d B=%d  max value delta %.2e  paths %s  kinds %s"
+              % (tag, L, B, max(abs(x) for x in same_val), all(same_path), all(same_kind)), flush=True)
+        with open(PATH, "w") as fh:
+            json.dump(out, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+    return 0
+
+
+def mode_reach_dense_batch(out, L, restarts, seed):
+    """The reach ladder, run through the batched dense port."""
+    rows = out.setdefault("reach_dense_batch", {})
+    tag = "L%d@%d@seed%d" % (L, restarts, seed)
+    if tag in rows:
+        return 0
+    QLOG = pscreen.mixture()
+    ct, key = _plant(L)
+    t0 = time.time()
+    val, guess = climb_batch_dense(ct, L, QLOG, restarts=restarts, seed=seed, chunk=min(32, restarts))
+    rows[tag] = dict(length=L, len=int(len(ct)), score=round(val, 2), restarts=restarts,
+                     hit=round(l503.hit_of(guess, key), 3), seconds=round(time.time() - t0, 1))
+    print("dense-batch L=%-2d len=%3d score %9.2f hit %.2f  %.0fs for %d restarts"
+          % (L, len(ct), val, rows[tag]["hit"], rows[tag]["seconds"], restarts), flush=True)
+    with open(PATH, "w") as fh:
+        json.dump(out, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    return 0
+
+
+def mode_equiv(out, L=16):
+    """Does the batched climb return the same key as climb_em from the same starts?  Same plant, same seeds, same budget.
+
+    The trap this measures around: `polish` tests `phi == v`, which is elementwise only for an array.  Handing it a list
+    makes every `pos` empty, the key-setting step a no-op, and the climb pure random sampling - which reads 0.06 to 0.19
+    at 1024 restarts on a plant the real climb reads whole (K-INST-171)."""
+    rows = out.setdefault("equiv", {})
+    QLOG = pscreen.mixture()
+    ct, key = _plant(L)
+    for restarts in (8, 64, 256):
+        tag = "L%d@%d" % (L, restarts)
+        if tag in rows:
+            continue
+        t0 = time.time()
+        vd, kd = l503.climb_em(ct, L, QLOG, restarts=restarts, seed=503)
+        t_dense = time.time() - t0
+        t0 = time.time()
+        vb, kb = climb_batch(ct, L, QLOG, restarts=restarts, seed=503)
+        t_batch = time.time() - t0
+        rows[tag] = dict(length=L, restarts=restarts,
+                         dense_score=round(vd, 2), batch_score=round(vb, 2),
+                         dense_hit=round(l503.hit_of(kd, key), 3), batch_hit=round(l503.hit_of(kb, key), 3),
+                         same_key=bool(np.array_equal(np.asarray(kd), np.asarray(kb))),
+                         dense_s=round(t_dense, 1), batch_s=round(t_batch, 1),
+                         speedup=round(t_dense / t_batch, 2))
+        print("L=%d R=%-3d dense %9.2f hit %.3f %5.1fs | batch %9.2f hit %.3f %5.1fs x%.1f same %s"
+              % (L, restarts, vd, rows[tag]["dense_hit"], t_dense, vb, rows[tag]["batch_hit"], t_batch,
+                 rows[tag]["speedup"], rows[tag]["same_key"]), flush=True)
+        with open(PATH, "w") as fh:
+            json.dump(out, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+    return 0
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "selftest"
     out = {}
@@ -528,6 +766,18 @@ def main():
         return mode_bench(out)
     if mode == "batchtest":
         return mode_batchtest(out)
+    if mode == "equiv":
+        return mode_equiv(out)
+    if mode == "densecheck":
+        return mode_densecheck(out)
+    if mode == "reach_dense_batch":
+        return mode_reach_dense_batch(out, int(sys.argv[2]), int(sys.argv[3]),
+                                      int(sys.argv[4]) if len(sys.argv) > 4 else 503)
+    if mode == "reach_dense":
+        return mode_reach_dense(out, int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 533)
+    if mode == "climbbench":
+        return mode_climbbench(out, int(sys.argv[2]) if len(sys.argv) > 2 else 16,
+                               int(sys.argv[3]) if len(sys.argv) > 3 else 8)
     if mode == "naive":
         return mode_naive(out)
     if mode == "fcheck":
