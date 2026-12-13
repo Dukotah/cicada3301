@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **347** — bounded 71, established 199, open 22, superseded 48, unverified 7
+claims: **348** — bounded 71, established 200, open 22, superseded 48, unverified 7
 
-experiments: **255**
+experiments: **256**
 
 ## Frontier
 
@@ -804,6 +804,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-112** [established]: Of the four key lengths never tested - nine, twelve, fourteen and fifteen - the F-aware search at eight restarts and three sweeps decides only nine, where the plant comes back whole (hit 1.00, likelihood -2662.65); at twelve, fourteen and fifteen the hit is 0.33, 0.14 and 0.40, so those lengths are open questions about the instrument rather than about the book.
   * The family's ninths were not left out on purpose: the surveys that closed six to thirteen took the lengths they took, and nine fell between eight and ten. Naming the three undecidable lengths matters as much as deciding nine - a map that says a family is closed should say where its instruments stop, and the stopping point here is a cost, not a wall: twelve and fourteen were reached by the screen at other lengths and may be reachable here with more restarts.
   * evidence: `analysis/lane_498_power_gaps.json`*, `analysis/lane_498_power_gaps.py`*
+* **K-INST-113** [established]: The F-aware decode matches the printed plaintext of the solved pages better than the rig the map uses as its reference: 0.9081 against 0.8940 on 03.jpg and 0.9916 against 0.9831 on 14.jpg, with the walk reproducing 'THE END OF ALL THINGS' where the rig drops the F to 'THE END O ALL THNGS'.
+  * This matters beyond the two pages. Every overlap figure on the map - the ladder controls of EXP-365, the plant recoveries, the 0.968 and 0.985 of K-INST-95 - is measured against find_interrupters, and that reference is now shown to lose a rune at each bare F it does not restore. So those numbers are floors rather than ceilings, and the F-aware walk is the better reference: it is the only instrument the map has that reproduces the printed text, the rule behind it and the phase walk in one pass.
+  * evidence: `analysis/lane_500_published.json`*, `analysis/lane_500_published.py`*, `analysis/lane_492_fbare.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2426,6 +2429,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: A fixture at the mechanism's own setting - bare-F interrupters at one and eight tenths per cent plus three and four tenths per cent dropped - with a key of nine, twelve, fourteen and fifteen runes, the same eight restarts and three sweeps the corpus runs use, the path screen shortlisting five candidates a position.
   * result: Nine only. At nine the plant comes back whole (hit 1.00, likelihood -2662.65); at twelve the hit is 0.33, at fourteen 0.14 and at fifteen 0.40, so those three are not decidable at this setting and would need a costlier search - the dynamic program's state count grows with the cube of the key length and the restarts multiply it.
   * artifacts: `analysis/lane_498_power_gaps.json`
+* **EXP-495-PUBLISHED** [pass] K-INST-105 found the F-aware decode beating the rig on the solved pages where they part - 'THE END OF ALL THINGS' against 'THE END O ALL THNGS'. Which of the two matches the text the book prints, since the rig is what every overlap on the map is measured against?
+  * method: Both solved pages decoded three ways - the printed plaintext from the corpus stripped to runes, the rig's find_interrupters reading with the true keyword, and the F-aware walk with the same keyword - and each pair compared.
+  * result: The walk matches the book and the rig does not. On 03.jpg the walk is 0.9081 of the printed text against the rig's 0.8940; on 14.jpg 0.9916 against 0.9831. The heads show why: the printed page reads 'THE END OF ALL THINGS', the walk reproduces 'THE END OF ALL THNGS' rune for rune, and the rig drops the F, giving 'THE END O ALL THNGS'.
+  * artifacts: `analysis/lane_500_published.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

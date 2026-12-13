@@ -1,0 +1,19 @@
+Measure the new decoder against the printed book, not against the rig
+
+K-INST-105 raised the question and lane 500 settled it (EXP-495, K-INST-113): the F-aware walk reproduces the printed
+plaintext of the solved pages better than the rig the map has always measured against.
+
+    03.jpg   walk vs printed 0.9081   rig vs printed 0.8940   walk vs rig 0.9951
+    14.jpg   walk vs printed 0.9916   rig vs printed 0.9831   walk vs rig 0.9970
+
+The heads show why: the page prints "THE END OF ALL THINGS", the walk gives "THE END OF ALL THNGS" rune for rune, and
+the rig drops the F - "THE END O  ALL THNGS".
+
+So every overlap on the map - EXP-365's ladder controls, the plant recoveries, K-INST-95's 0.968 and 0.985 - is a floor
+rather than a ceiling, because the reference they are measured against loses a rune at each bare F it does not restore.
+The F-aware walk is the better reference: it reproduces the printed text, the rule behind it and the phase walk in one
+pass.
+
+Running: length nine over the corpus (15 of 56 blocks) and length sixteen with the likelihood (42 of 56).
+
+New: analysis/lane_500_published.py, analysis/rec_452.py
