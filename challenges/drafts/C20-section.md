@@ -50,7 +50,7 @@ block hashes sit among random decoys in a sorted set of 30, so the plaintext len
 commit to the SHA-256 of the private generator source, the SHA-256 of each tier's parameters (with a private
 128-bit nonce), and the date. Exit `0` = full match, `2` = at least one block, `1` = none.
 
-**Finish line:** the **full plaintext of one tier**, hash matched. Partial-block matches are not a finish line;
+**Finish line:** the **full plaintext of one tier**, hash matched. The plaintext of a tier is the rune string its construction actually enciphered and printed (if a construction discards plaintext runes, the survivors). Partial-block matches are not a finish line;
 we note them on the board by tier and method, because a method that reads half a tier is information about
 where the cipher stops being readable. Per tier: the first to cross gets credit in the ledger, the hall of fame
 and the reveal.
@@ -95,13 +95,16 @@ ten dropped and one pair in twelve swapped) so that search does not match.
 |---|---|---|---|
 | C3 reference beam handed each of the 41 `data/keys/thematic.txt` words as a repeating key (first 120 runes), best English score per quadgram; noise is below -6 | -6.76 no read | -6.81 no read | -6.95 no read |
 | every committed decoder that reads a ciphertext without a key | none exists | none exists | none exists |
-| a family-aware key search we are not publishing (it would name the families), confirmed on several windows | key **not** located | key located | key located |
+| family-aware key scans we are not publishing (they would name the families), 40- and 120-rune windows, replication required across windows | **not located** | **not located** | **not located** |
 
-Read this honestly. The first row is a floor: no committed tool reads a tier blind, which is what we expected.
-The third row is the real finding for you to know about: the tiers are **not** OTP-class. A solver who guesses the
-right *kind* of key finds it on two of the three, and a committed decoder reads one of those two as soon as it has
-the key. We are not saying which two or which kinds. What no one has shown is that a solver who is **not told** the
-family can get there, and that is what C20 measures. Tier 1 is the one our own search did not crack; its key is
-outside every list this repository holds.
-
+Read this honestly. The first row is a floor: no committed tool reads a tier blind, which is what we expected. The
+third row is the finding that sets the difficulty: **our in-house family-aware scans do not locate tiers 2-3; the
+dictionary baseline does not read tier 1.** The scans cover every key text in this repository as a running key at
+every offset, every word in the repository's keyword lists as a repeating key at every phase, and prime-derived
+and totient-derived streams (with every affine re-labelling) at every start, and a candidate counts as located only
+if it replicates across windows. (An oracle scan that is told tier 3's exact construction family does find its key, as it should: that tier is crossable by someone who guesses the family, and not by a scan of what we already hold.) Tiers 2 and 3 were deliberately made so that no key material in this repository
+and no standard arithmetic stream is the key. That is the point: C20 measures what our search space misses, so
+a tier that our own search space finds would measure nothing. Tier 1 is a published family with a keyword outside
+every list we hold. Our own baseline does not read it either, and it is the only tier where a cleverer attack
+on a *known* construction is the whole question.
 The tiers are ordered by how much we disclose, not by how hard they are.
