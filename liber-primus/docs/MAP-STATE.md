@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **341** — bounded 70, established 193, open 23, superseded 48, unverified 7
+claims: **342** — bounded 70, established 194, open 23, superseded 48, unverified 7
 
-experiments: **250**
+experiments: **251**
 
 ## Frontier
 
@@ -497,7 +497,7 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_366_f_positions.py`*
 * **K-COR-76** [established]: An interrupter is the plaintext F written as a bare rune: it consumes no key step, it emits nothing, and the reader restores the letter. Verified by reading, not by inference, at nine positions on the two solved Vigenere pages.
   * 03.jpg with DIVINITY: five of seven slots read exactly - 'THE END O[F] ALL', 'BUT [F]OR THOSE', 'WHO [F]IND THEIR WAY', 'WILL [F]IND AN END', 'SEL[F]' - and the other two fall inside one garbled stretch where the beam's choice, not the rule, is at fault. 14.jpg with FIRFUMFERENFE: both slots exact, 'O[F] THE CIRCUM[F]ERENCE'. This is the mechanism K-COR-38 recovered from AN END and K-COR-19 from the totient page, now confirmed on a page whose key and length are known, and it is the first of the solved pages' structural rules to be established from inside the plaintext rather than from the dec…
-  * evidence: `analysis/lane_367_interrupter_context.py`*, `analysis/lane_492_fbare.json`*
+  * evidence: `analysis/lane_367_interrupter_context.py`*, `analysis/lane_492_fbare.json`*, `analysis/lane_495_frule.json`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
@@ -786,6 +786,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-107** [established]: Searched with the complete mechanism - bare F with no key step, single advance, double advance for a dropped rune, all in one exact Viterbi - no unsolved block carries a six-rune key: over fifty-six blocks the per-window likelihood runs -13.452 to -12.768 (median -13.351) and the eight highest sit at excesses of +0.163 to -0.132 over three shuffles of themselves, where a planted key at the mechanism's setting reaches -11.662. The fitted walks write 0.86 bare F's and 27 double steps a page where the solved pages need 8 or 2 and 1 or 0.
   * This is the negative the whole instrument line was built for: the first search of the corpus under a model that carries both of the channels the map says the book uses, on the objective that separates a true key better than any other (K-INST-106). It agrees with the exhaustive sweep over 594 823 321 keys on six-rune keys (K-OPEN-20), with the path screen in the deletion regime (K-INST-87), and with the cross-instrument consensus that found no block rising anywhere (K-INST-104) - four instruments of different kinds, one answer. The step profile is the cheapest tell for any future candidate and…
   * evidence: `analysis/lane_494_fbare_corpus.json`*, `analysis/lane_494_fbare_corpus.py`*
+* **K-INST-108** [established]: The bare-F rule is pinned against its rival: on both solved pages a ciphertext F read as a written F with no key step reads 0.9951 and 0.9970 of the plaintext at likelihood -4344.98 and -3366.02, while reading it as a written F that does turn the key gives 0.9438 and 0.9734 at -4523.88 and -3417.61, writing no bare F at all and compensating with thirty-three and eleven double steps. So an interrupter consumes no key step, and the double-step channel is not a substitute for it.
+  * K-COR-76 said this from reading nine positions by hand; this says it from two likelihoods and two overlaps, and it excludes the only rival formulation a decoder of this kind can hold. It also removes a standing ambiguity in the instrument: a walk that turns at the F can imitate the right rule by accumulating doubles, which is exactly what happened in K-INST-95 before the F option existed, so any step profile read off this decoder now depends on the rule being the right one - and it is.
+  * evidence: `analysis/lane_495_frule.json`*, `analysis/lane_495_frule.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2388,6 +2391,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: All fifty-six blocks: coordinate ascent on the F-aware likelihood at key length six, eight restarts and three sweeps, the path screen shortlisting five candidates a position; per-window likelihood, the number of bare F's written and the number of double steps recorded; the eight highest blocks re-read against three shuffles of themselves each.
   * result: Nothing. Per-window likelihoods run -13.452 to -12.768 with a median of -13.351, and the eight highest blocks sit at excesses of +0.163, +0.070, +0.058, +0.022, +0.005, -0.060, -0.084 and -0.132 against their own shuffles (page 65 highest at -12.768). A planted six-rune key at the mechanism's setting scores -11.662 per window, about a unit above the best block. The step profile says the same: on real blocks the fitted walk writes 0.86 bare F's on average (range 0 to 4) and takes 27 double steps (range 9 to 47) over a page of 240 to 270 runes, where the two solved pages need 8 and 2 bare F's a…
   * artifacts: `analysis/lane_494_fbare_corpus.json`
+* **EXP-490-F-RULE** [pass] The F-aware walk can express two rival rules at the same cost - write the F bare and stand still, or write the F bare and turn the key - and they differ on every rune after the first bare F. Which does the book use?
+  * method: Both rules through the same exact Viterbi on both solved pages with their true keys, same prior, same double-step and ordinary-step options; overlap with the rig's plaintext and the likelihood compared, with the count of bare F's written as the tell.
+  * result: Standing still wins on both pages, by a wide margin. On 03.jpg the standing walk reads 0.9951 with eight bare F's and one double step, against 0.9438 for the turning walk, which writes no bare F at all and compensates with thirty-three double steps; likelihood -4344.98 against -4523.88. On 14.jpg 0.9970 against 0.9734, -3366.02 against -3417.61, with two bare F's against none and eleven doubles.
+  * artifacts: `analysis/lane_495_frule.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

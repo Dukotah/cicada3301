@@ -1,0 +1,19 @@
+Pin the bare-F rule against its only rival
+
+The F-aware walk can express two rules at the same cost - write the F bare and stand still, or write it bare and turn
+the key - and they differ on every rune after the first bare F, so the solved pages can say which the book uses
+(EXP-490, K-INST-108).
+
+    03.jpg   bare, no step   0.9951   likelihood -4344.98   8 bare F,  1 double
+             bare, with step 0.9438   likelihood -4523.88   0 bare F, 33 doubles
+    14.jpg   bare, no step   0.9970   likelihood -3366.02   2 bare F,  0 doubles
+             bare, with step 0.9734   likelihood -3417.61   0 bare F, 11 doubles
+
+Standing still wins on both pages by 5 percentage points of overlap and 52 to 179 likelihood units, and the rival rule
+cannot even write a bare F - it compensates with doubles, which is exactly the failure mode K-INST-95 recorded before
+the F option existed.  So K-COR-76's rule is now pinned by two likelihoods and two overlaps rather than by reading, and
+the only rival a decoder of this kind can hold is excluded.
+
+Lane 496 now reads key lengths seven and eight with this model, where the map has only screens.
+
+New: analysis/lane_495_frule.py, analysis/rec_447.py
