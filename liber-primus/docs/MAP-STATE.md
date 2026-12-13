@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **389** — bounded 73, established 237, open 23, superseded 49, unverified 7
+claims: **390** — bounded 73, established 238, open 23, superseded 49, unverified 7
 
-experiments: **288**
+experiments: **289**
 
 ## Frontier
 
@@ -935,6 +935,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-153** [established]: The null-insertion family now has a reader in this tree that our own gates never produced: upstream's C9 crossing recovers 0.88 and 0.95 of V-NULL plants on two fresh seeds with wrong-key false-positive 0.00 and C3 7/7, with KEYSKIP as a 1.000 control, where the C3 reference beam reads V-NULL 0/40. It is the complementary construction to our exact repair decoder: ours inverts the encoder advancing on a would-be repeat (K-INST-147), theirs inverts null insertion - the skip family that our deterministic gates failed on (K-INST-131, K-INST-133, K-INST-136).
   * Recorded because the stopped V-DELETE GPU sweep (K-INST-134) was circling precisely this construction with no wrong-key false-positive rate to calibrate against, and because it makes the next family campaign concrete: run the null-insertion reader over the corpus with generator streams, rather than re-running a deletion sweep that was already rejected. Untested here so far - nothing in this lane has executed the submission against the book, only reproduced the C2 recognizer's number; the C9 reader is vendored and its own adjudicated numbers are upstream's.
   * evidence: `docs/UPSTREAM-SYNC-2026-12-13.md`*, `challenges/examples/c9_vnull_luxia.py`
+* **K-INST-154** [established]: A page-level plaintext screen with 0.62 power now exists and separates cleanly: at a threshold of 1.786 set at 1% false-positive rate over 12 001 negatives, windows of 12 runes pass at 12.4 % on 03.jpg's printed plaintext, 9.7 % on 14.jpg's and 4.4 % on a run of the book's cleartext, against 0 % for a shuffled cleartext page and 0 % for uniform runes. Against it, all 56 unsolved blocks read 0 % raw and at most 0.68 % decoded under their best stored key (mean 0.01 %) - the null's own rate.
+  * This is what K-INST-152 asked for: the map's negative on twelve-, fourteen- and fifteen-rune keys was produced with a 0.408-power quadgram screen, and re-read with a 0.62-power one it does not move - the best of 56 stored decodes sits where chance puts a page, so the negative is now bounded by the stronger instrument rather than the weaker. The page-level form is what makes it decisive: at 1 % per window a wrong decode of a 250-rune page flags about 2.5 windows, a genuine plaintext page flags 25-30, and the observed maximum is 1.7. The caveat is 04.jpg, whose printed plaintext is only 25 wind…
+  * evidence: `analysis/lane_523_pagescreen.py`*, `analysis/lane_523_pagescreen.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2695,6 +2698,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Vendored challenges/examples/c2_llr_luxia.py and the panel it loads (panel-r36.npz) from upstream d2d930e, then ran our own copy of the checker: challenges/c2_short_recognizer.py with --seed 1337042, 2000 windows per class, lengths 6/8/10/12.
   * result: headline 0.621 (mean TPR at 1% FPR, vs both nulls): L6 0.439, L8 0.644, L10 0.693, L12 0.708, against the 0.408 quadgram baseline. Identical to the number upstream adjudicated for that seed, so the claim holds here and the instrument is now available locally.
   * artifacts: `docs/UPSTREAM-SYNC-2026-12-13.md`
+* **EXP-528-PAGE-SCREEN** [negative] Does a page-level count of 12-rune windows passing the stronger recognizer separate plaintext pages from the corpus's stored decodes - and what does every stored decode read?
+  * method: Calibrate the threshold at 1% FPR on 12 001 negatives (uniform runes, shuffles of real text and windows of the book's own cleartext), then count passing windows over a whole page. Controls first: the printed plaintext of 03.jpg and 14.jpg, a 240-rune run of the book's cleartext, a shuffle of it and uniform runes. Then every unsolved block twice - raw ciphertext, and decoded with the best key the corpus lanes stored for it (lengths 12, 14, 15) through the exact repair decoder.
+  * result: cleartext 03.jpg 32/258 = 12.4 %, 14.jpg 20/207 = 9.7 %, a cleartext run 10/229 = 4.4 %, while shuffled cleartext and uniform runes give 0/229. All 56 unsolved blocks read 0 passes raw; decoded under their best stored key they read mean 0.0001 and max 0.0068 - i.e. at the null's own rate of 1 % per window. No stored decode is within an order of magnitude of a genuine plaintext page.
+  * artifacts: `analysis/lane_523_pagescreen.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
