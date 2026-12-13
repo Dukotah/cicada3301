@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **378** — bounded 73, established 227, open 22, superseded 49, unverified 7
+claims: **379** — bounded 73, established 228, open 22, superseded 49, unverified 7
 
 experiments: **279**
 
@@ -903,6 +903,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-143** [established]: The repair-aware search reaches key length twelve: with the key withheld, a twelve-rune repair plant comes back exactly (hit 1.00, score -2803.5) at eight restarts and 447 s, after six (95 s) and eight (178 s). Its text recovery at twelve is 0.842 rather than 1.0000 - the key is found up to a cyclic rotation, and the reported recovery is the unrotated decode, so the text number at that length is a floor, not the decoder's accuracy.
   * Three lengths now measured at the same eight restarts: six, eight and twelve, with the price rising 95 s, 178 s, 447 s - roughly linear in the key length at this block size, which is what the Viterbi's L-cubed state would not predict and is worth knowing before sizing a corpus run. The rotation caveat matters for any sweep built on this: a block recovered with hit 1.00 must have its rotation fixed against the phase before its text is scored or believed, or a correct key will read as an 84 per cent decode and be thrown away.
   * evidence: `analysis/lane_515_repair_search.json`*, `analysis/lane_515_repair_search.py`*
+* **K-INST-144** [established]: Seven commits sat unpushed for hours because WSL has no working outbound path: from inside it, curl reaches neither github.com nor example.com, while Windows' own curl gets 200 from github.com, DNS resolves correctly (140.82.121.3) and no proxy is configured anywhere - Windows ProxyEnable is 0, winhttp says direct, no proxy variables in the WSL environment, and no local proxy port is listening. The workaround that works is to push with the Windows client, '/mnt/c/Program Files/Git/cmd/git.exe', on the same repository, which brought both refs to the local head.
+  * Written down because the obvious diagnosis was wrong twice: the first guess was a proxy on the Windows side and the second was a Windows proxy the WSL side could not see - both false, and the distinguishing test is one line, curl from each side against the same host. The general rule for this repository: when a push fails, do not retry it in a loop, test reachability from both operating systems and use the client that reaches. Nothing was lost: all seven commits were local and the push was a fast-forward, e885ab4..bb204a6 on master and on the audit branch.
+  * evidence: `analysis/PUSH-DIAGNOSIS-2026-12.md`*
 
 ### 3. Statistics of the enciphered block
 
