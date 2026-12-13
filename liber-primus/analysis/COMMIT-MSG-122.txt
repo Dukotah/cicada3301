@@ -1,0 +1,21 @@
+Rank the blocks across every instrument, and find that no instrument agrees with any other
+
+Lane 490 did no computation beyond reading artifacts: it turned the map's seven instrument passes over the corpus
+into ranks and compared them (EXP-485, K-INST-104).
+
+    pairwise rank correlation between passes   -0.10 .. +0.31, most near +0.05
+    top blocks by mean rank                    page 38 (13.67), 71 (14.00), 69 (14.50), 67 (15.60)
+    their lengths                              131, 76, 179, 92 runes
+
+So the passes are nearly independent and the blocks that rise are the short ones, whose maxima are set by their
+length (K-INST-76).  A block carrying a key would rank near the top on every pass - a key is a key whatever the
+objective - and none does.
+
+Two habits this retires.  A single instrument's top block is not a candidate: page 71 and page 48 have each been
+quoted as interesting on the strength of one screen, and on this evidence that is noise.  And the consensus ranking
+is itself weak evidence, precisely because the passes barely correlate; what makes it worth running is that a real
+key is the one thing that would correlate them.
+
+Lane 489 continues the sixteen-rune likelihood pass, a block at a time.
+
+New: analysis/lane_490_consensus_blocks.py, analysis/rec_443.py

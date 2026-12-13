@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **337** — bounded 70, established 189, open 23, superseded 48, unverified 7
+claims: **338** — bounded 70, established 190, open 23, superseded 48, unverified 7
 
-experiments: **245**
+experiments: **246**
 
 ## Frontier
 
@@ -774,6 +774,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-103** [established]: The repeating-key family now stands excluded across the range the instruments decide: length six by the exhaustive sweep over 594 823 321 keys on pages 16 to 60, lengths seven, eight and ten by the eight-window path in the deletion regime (K-INST-90), eleven at two hundred fifty-six restarts (K-INST-100), thirteen at a thousand (K-INST-101), and transpositions of width three to five separately (K-INST-83). Sixteen is the single length still open, and only because the corpus has not yet been read there with the likelihood that can decide it (K-INST-102).
   * Written down because the family's map had grown a claim per length and no place that says what the whole range amounts to, which is the state a reader needs before proposing another sweep. Every exclusion here is matched to the instrument that made it and to the plant that proves the instrument works at that setting - that pairing is what distinguishes these negatives from the ones the map retired earlier.
   * evidence: `analysis/lane_486b_power.json`*, `analysis/lane_487b_plant.json`*, `analysis/lane_488_sixteen.json`*
+* **K-INST-104** [established]: The map's seven instrument passes over the corpus do not agree about which block is most promising: pairwise rank correlations run -0.10 to +0.31, most near +0.05, and the blocks that rise on the mean rank - pages 38, 71, 69 and 67, at 131, 76, 179 and 92 runes - are the short ones whose maxima are set by their length. A block carrying a key would rank near the top on every pass, and none does.
+  * Two things follow. First, this is K-INST-89's lesson at the corpus level: a single instrument's top block is not a candidate, because the per-block ranking is noise-dominated - which retires the habit of quoting page 71 or page 48 as interesting on the strength of one screen. Second, the consensus ranking is itself weak evidence, precisely because the passes are so nearly independent; what makes it worth doing is that a real key is the one thing that would correlate them.
+  * evidence: `analysis/lane_490_consensus_blocks.json`*, `analysis/lane_490_consensus_blocks.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2356,6 +2359,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: A sixteen-rune plant on the cleartext fixture at five and at three and a half per cent of runes dropped, coordinate ascent on the zero-inclusive likelihood with eight restarts and three sweeps, the path screen shortlisting five candidates a position.
   * result: At the mechanism's rate, yes. At three and a half per cent the climb returns the plant whole (hit 1.00, likelihood -2620.80); at five per cent it does not (hit 0.12, likelihood -2829.80). So the likelihood decides sixteen where the screen cannot, but only up to the deletion rate the map's own mechanism implies, and it costs about six minutes a block.
   * artifacts: `analysis/lane_488_sixteen.json`
+* **EXP-485-BLOCK-CONSENSUS** [negative] The map now has seven instrument passes over the corpus - the eight-window path excess at key lengths six, seven, eight and ten, the zero-inclusive model likelihood per window, the thirteen-rune score and part of the sixteen-rune likelihood. Does any block rise on all of them, as a block with a key should, and how much do their per-block rankings agree at all?
+  * method: The artifacts are read and nothing is re-run: each pass is turned into a rank over the blocks it covers, the ranks are averaged, and every pair of passes is correlated over the blocks they share.
+  * result: The rankings barely agree, and the blocks that rise are the short ones. Pairwise correlations run -0.10 to +0.31 with most near +0.05 (sixteen is too partial to correlate), and by mean rank the top blocks are page 38 (13.67), page 71 (14.00), page 69 (14.50) and page 67 (15.60) - 131, 76, 179 and 92 runes, which is K-INST-76's length effect rather than a signal. No block ranks near the top on every pass; the best individual ranks belong to different pages on different instruments.
+  * artifacts: `analysis/lane_490_consensus_blocks.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
