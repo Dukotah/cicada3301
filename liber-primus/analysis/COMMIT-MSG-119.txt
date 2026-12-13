@@ -1,0 +1,19 @@
+Climb the long key lengths, and measure how far the screen can be powered
+
+Lane 486 read lengths eleven, thirteen and sixteen on all fifty-two blocks of a hundred twenty runes and up with
+the deletion-aware screen, each against a shuffle of itself; lane 486b then asked whether the thirteen and
+sixteen-rune silence was the book or the instrument.
+
+    length   corpus excesses                      plant at 5 % dropped
+    11       -0.403 .. +0.476 (median -0.016)      256 restarts: hit 1.00, excess +1.909
+    13       -0.334 .. +0.512 (median -0.011)      256: hit 0.231 | 1024: hit 1.00 (229 and 453 runes)
+    16       -0.577 .. +0.573 (median -0.033)      256: hit 0.25 | 1024: hit 0.12 (226 and 459 runes)
+
+So eleven is a powered negative (EXP-481, K-INST-100): no block carries an eleven-rune key in the deletion
+regime, where a planted one shows +1.909 and comes back whole.  Thirteen is decidable at a thousand restarts and
+sixteen is not decidable at all with this screen, so those rows are recorded as bounds, not as silence (K-EX-46,
+K-INST-99).  The reach is now named: 256 restarts to length eleven, 1024 to thirteen, nothing to sixteen -
+where the phase count per key symbol fails, not the runes available, since the plant fails on 459 runes as surely
+as on 226.
+
+New: analysis/lane_486_long_keys.py, analysis/lane_486b_power.py, analysis/rec_440.py
