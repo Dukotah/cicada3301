@@ -1,0 +1,29 @@
+Give the new stage four the control its predecessor had, and find which channel the pages carry
+
+Two lanes put the drift decoder to the book instead of to fixtures.
+
+Lane 481 (EXP-477, K-INST-95) handed it the two real solved pages with their real keys.  On 03.jpg under
+DIVINITY it returns 0.907 of the rig's plaintext at a deletion prior of half a per cent and 0.956 at three and a
+half; on 14.jpg under FIRFUMFERENFE, 0.976 at both.  The best single fixed phase reaches 0.494 and 0.867, and a
+wrong key of the same length 0.191 and 0.175.  So the last stage reads the real book, which is the control
+EXP-365 made its predecessor earn.
+
+But it emits 18 to 28 forward steps on 03.jpg where the rig's interrupter search found seven no-advance
+positions, so lane 482 (EXP-478, K-INST-96) asked which channel is actually there.  With a cyclic key a shift
+of minus one equals a shift of L minus one, so a forward-only walk can imitate a no-advance step by accumulating
+compensation - which is what those steps were:
+
+    step set           03.jpg    14.jpg    deletion fixture (12 drops)
+    forward {1,2,3}    0.956     0.976     0.969 exact
+    zero {0,1,2}       0.968     0.985     0.956   (invents three zeros)
+    union {0,1,2,3}    0.956     0.982     0.939
+
+The pages carry both channels and the objective tells them apart: allow no-advance and the solved pages read
+better with thirteen and six zeros, exactly the interrupter mechanism; hand it a page whose fault is dropped
+runes and the forward model wins.  The union scores best on likelihood on all three cases and reads worse than
+the correct constraint on two - so likelihood must not choose the model, the channel must.
+
+Lane 480, the corpus searched with the model likelihood instead of a screen, is ten blocks in of fifty-six.
+
+New: analysis/lane_481_real_control.py, analysis/lane_482_zero_step.py, analysis/lane_482b_both.py,
+analysis/rec_438.py

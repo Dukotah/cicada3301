@@ -70,22 +70,23 @@ def drift_decode(ct, key, QLOG, drop_prior=0.034):
     key = np.asarray(key, dtype=np.int64)
     ct = np.asarray(ct, dtype=np.int64)
     n = len(ct)
-    P = (ct[:, None] - key[None, :]) % N            # (n, L): plaintext rune if phase j is phi
-    S = np.full((L, L, L), -np.inf)
-    phis = np.arange(L)
+    Lk = len(key)
+    P = (ct[:, None] - key[None, :]) % N            # (n, Lk): plaintext rune if phase j is phi
+    S = np.full((Lk, Lk, Lk), -np.inf)
+    phis = np.arange(Lk)
     for a in phis:
         for b in phis:
-            if (b - a) % L not in (1, 2, 3):
+            if (b - a) % Lk not in (1, 2, 3):
                 continue
             for c in phis:
-                if (c - b) % L in (1, 2, 3):
+                if (c - b) % Lk in (1, 2, 3):
                     S[a, b, c] = 0.0
     args = [None] * n
-    grid = np.arange(L)
+    grid = np.arange(Lk)
     prior = {0: np.log(1.0 - drop_prior), 1: np.log(drop_prior), 2: 2.0 * np.log(drop_prior)}
     for j in range(3, n):
         A_, B_, C_ = P[j - 3], P[j - 2], P[j - 1]
-        newS = np.full((L, L, L), -np.inf)
+        newS = np.full((Lk, Lk, Lk), -np.inf)
         arg_e = {}
         for e in range(3):
             D_ = P[j][(grid + 1 + e) % L]
@@ -94,20 +95,20 @@ def drift_decode(ct, key, QLOG, drop_prior=0.034):
             tot = S + QLOG[idx] + prior[e]
             arg = np.argmax(tot, axis=0)
             best = np.max(tot, axis=0)
-            newS[grid[:, None], grid[None, :], ((grid + 1 + e) % L)[None, :]] = best
+            newS[grid[:, None], grid[None, :], ((grid + 1 + e) % Lk)[None, :]] = best
             arg_e[e] = arg
         S = newS
         args[j] = arg_e
     flat = int(np.argmax(S))
-    a, b, c = np.unravel_index(flat, (L, L, L))
+    a, b, c = np.unravel_index(flat, (Lk, Lk, Lk))
     phi = [None] * n
     phi[n - 1], phi[n - 2], phi[n - 3] = int(c), int(b), int(a)
     for j in range(n - 1, 2, -1):
         b_, c_, d_ = phi[j - 2], phi[j - 1], phi[j]
-        e = (d_ - c_ - 1) % L
+        e = (d_ - c_ - 1) % Lk
         phi[j - 3] = int(args[j][e][b_, c_])
     text = np.array([(ct[j] - key[phi[j]]) % N for j in range(n)], dtype=np.int64)
-    jumps = sum(1 for j in range(1, n) if (phi[j] - phi[j - 1]) % L != 1)
+    jumps = sum(1 for j in range(1, n) if (phi[j] - phi[j - 1]) % Lk != 1)
     return text, float(np.max(S)), jumps
 
 
