@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **403** — bounded 74, established 250, open 23, superseded 49, unverified 7
+claims: **404** — bounded 74, established 251, open 23, superseded 49, unverified 7
 
-experiments: **297**
+experiments: **298**
 
 ## Frontier
 
@@ -975,10 +975,13 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_520_families.py`*, `analysis/lane_520_grid_snapshot.json`*
 * **K-INST-164** [established]: The library running-key sweep's hit criterion, fixed with one of 56 pages read: a candidate counts only if (i) its stage-1 quadgram score exceeds its own page's median over all 95 texts and both signs by at least 1.0 nat per window, (ii) its twelve-rune windows pass the 0.62-power recognizer at 3 % or more, and (iii) the exact stream repair decoder confirms it in the plant band rather than the noise band. The plant sets the scale: a genuine running key lands at 1.38 nats above the median and rank 0 of 275 253 offsets.
   * Written down before the sweep completes because this map's recurring failure is a criterion chosen after seeing the numbers - the corpus medians that looked like a null artefact, the near miss that was a mapping artefact. The three conditions are deliberately conjunctive and each has a measured reference: 1.0 nat is below the plant's own 1.38; 3 % is the gate's floor with real pages reading 4.4-12.4 % and wrong keys 0 % (K-INST-160); and the exact decoder is the same instrument that recovers plants at 1.0000 (K-INST-147). Page 45's top candidate, read first, sits 0.42 nats above its median wi…
-  * evidence: `analysis/lane_529_texts_fast.py`*, `analysis/lane_529_texts.json`*
+  * evidence: `analysis/lane_529_texts_fast.py`*, `analysis/lane_529_snapshot.json`*
 * **K-INST-165** [established]: The corpus has been read at 12, 14 and 15 runes and nowhere else, so 10, 11 and 13 are interior gaps of the periodic space rather than closed lengths. Their bar, registered before any of them finishes: a block counts only if its per-window quadgram score reaches -12.0 - which is 1.2 nats above the -13.2 band the existing lengths occupy and 0.7 below the -11.3 plant band - and only if its own searched shuffle null stays below it, and only if the decode then passes the decode gate.
   * Two gaps are deliberate and one is an oversight worth naming: 12 and 14 were read first because 15 was expensive, and the lengths between them were simply never queued, which in a map whose whole discipline is coverage is the same error as an unclosed class. The intervals matter because a repeating-key search that skips a length closes nothing about it: K-INST-128's sentence is about twelve and fourteen, and a reader who takes it as 'the short lengths are closed' is wrong about 10, 11 and 13. The bar is fixed now, at 512 restarts, with each block's own shuffle null to be searched the same way…
   * evidence: `analysis/lane_503_corpus.py`*
+* **K-INST-166** [established]: The periodic-key search reads the same band at every length tried: medians across lengths 10 to 15 span 0.114 nats (-13.1486 to -13.2628) against a plant band of -11.35, so no length stands out and the family fails uniformly rather than at some untried length. The single closest block anywhere - page 65 at length fourteen, -11.9418, 0.59 from the plant band - is beaten by its own searched shuffles at -11.7895.
+  * The point of the table is that a negative per length is weaker than a statement across lengths: if the missing thing were the key length, the right length should separate; nothing separates by 0.114 nats over six lengths, while the same instrument recovers plants of those lengths at hit 1.00. The closest block is recorded because it is the number a reader will find most suggestive - 0.59 nats is close - and the reason it is not evidence is the searched shuffle, which is the only honest null for a fitted key (K-INST-114, K-INST-141) and which reaches higher than the block itself. The null here…
+  * evidence: `analysis/lane_531_bands.py`*, `analysis/lane_531_bands.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2775,6 +2778,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Every unsolved block decoded with the exact stream repair decoder against a stream from each family at each of 1000 seeds, both signs of construction unchanged, with each page carrying its own plant reference - a length-matched encipherment of the book's cleartext under a real family stream and the repair rule, read back through the same pipeline.
   * result: 410 of 606 cells at the time of writing: glibc, MT19937 and CPython 2.7 complete over 54 pages in both raw and redrawn variants, java complete raw and 30 pages redrawn, drand48 only started. No cell comes within 1.99 nats of its own page's plant: gaps run 1.990 to 2.678, median 2.328. Plants recovered at 0.9587 to 1.0000 depending on page length.
   * artifacts: `analysis/lane_520_families.json`
+* **EXP-537-BANDS** [negative] Do the corpus reads differ by key length, and does the best block anywhere survive its own searched shuffle?
+  * method: Collect every block read so far at lengths 10 to 15, report median and best per length against the -11.35 plant band, then take the single best block overall and run the same search on three shuffles of it at 256 restarts.
+  * result: medians span 0.114 nats across the six lengths (-13.1486 at fifteen to -13.2628 at twelve), so no length stands out. The closest block anywhere is page 65 at length fourteen, -11.9418, only 0.59 from the plant band - and its own searched shuffles reach -11.7895, so the shuffle wins.
+  * artifacts: `analysis/lane_531_bands.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
