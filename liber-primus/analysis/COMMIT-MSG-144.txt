@@ -1,0 +1,33 @@
+Read the mechanism off the pages where the key is printed - and find that the corpus is not the same animal
+
+Everything in this map fits the mechanism: a drop prior of 3.4 per cent, an interrupter prior of 1.8.  On 03.jpg and
+14.jpg the key is printed and the plaintext is known, so the alignment is a fact.  Read with the same three-way Viterbi,
+the truth needs almost no drops at all (EXP-507, K-INST-129):
+
+    page     runes  single turns  bare F  dropped key runes   five shuffles of the same block, same key
+    03.jpg    394    382           8       1                   62, 58, 53, 50, 47
+    14.jpg    319    314           2       0                   47, 34, 34, 45, 38
+
+The bare F rule is exact on both - every plaintext F written as a bare ciphertext F, 8 of 8 and 2 of 2 - so the
+interrupters are mechanism and the drops are model slack, the room a wrong key needs to breathe.
+
+That pointed at the corpus's missing doublets, and lane 509 asked the question the map had never put in this form: do the
+pages we can read share the deficiency?  They do not (EXP-508, K-INST-130):
+
+    solved pages        11 doubles in   355 pairs   3.10 %   (uniform 3.45, z -0.36)   normal
+    cleartext blocks    62 doubles in  2521 pairs   2.46 %   (z -2.72)                near normal
+    unsolved blocks     88 doubles in 12985 pairs   0.68 %   (z -17.3)               suppressed fivefold
+
+Whatever suppresses repeats belongs to what was done to the unsolved pages alone.  Two readings survive and they are
+testable: if those runes were deleted from the ciphertext the plaintext they carried is gone and no decoder can reach it;
+if instead the *key stream* is filtered so that no two consecutive key runes are equal, then a ciphertext repeat means a
+plaintext repeat, 0.68 per cent being exactly what English doubles would give - and both solved keys are consistent with
+that, neither having adjacent equal runes.  The map has been assuming the first in every deletion model it has built.
+
+The obvious next idea - take the dynamic program's freedom away and decode deterministically - buys nothing, and the
+reason is worth keeping (EXP-509, K-INST-131): a dropfree decode sits -0.2437 to +0.0599 over the block's own shuffle
+(median -0.0483), a gated one -0.3373 to +0.0869 (median -0.0345), and the gate fires on 3.05 per cent of real runes
+against 3.08 per cent of shuffled ones, because a random key makes the decoded output repeat at 1/29 whatever the
+ciphertext is.  A constraint that could separate is one on the *key*, not on the output.
+
+New: analysis/lane_508_skip_rule.py, analysis/lane_509_doublets.py, analysis/lane_510_gated.py, analysis/rec_466.py
