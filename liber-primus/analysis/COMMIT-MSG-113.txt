@@ -1,0 +1,18 @@
+Set the candidate bar, and reprice z
+
+Lane 476 re-read the nine blocks lane 475 raised - three each at key lengths seven, eight and ten - against
+twenty-four shuffles of their own rune multiset.
+
+None clears the bar, and the run prices the bar (EXP-471, K-INST-91).  Excess over the best null runs +0.39,
++0.22, +0.14, +0.11, +0.07, -0.06, -0.18, -0.18 and -0.18, while a planted key at ten per cent of runes
+dropped reaches +1.10 at length ten, +2.25 at eight and +3.32 at seven.
+
+The lesson is about z, not about the blocks: the nulls are so tight - standard deviations 0.086 to 0.242 - that
+every real page lands +1.3 to +4.5 standard deviations above its own mean.  Page 49's z of +4.48 comes with an
+excess of +0.217; page 33's +3.00 came with +0.061.  So the candidate bar for this screen is about half a unit
+and z is not a currency here.  A small positive excess is expected from any real page, since shuffling destroys
+the ordering a plaintext leaves in the ciphertext; a key adds an order of magnitude more.
+
+K-OPEN-20 updated: pages 16 to 48 closed, thirty-three of fifty-six blocks, page 49 in flight.
+
+New: analysis/lane_476_length_candidates.py, analysis/rec_434.py

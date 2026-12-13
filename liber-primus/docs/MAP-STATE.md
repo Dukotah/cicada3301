@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **323** — bounded 69, established 176, open 23, superseded 48, unverified 7
+claims: **324** — bounded 69, established 177, open 23, superseded 48, unverified 7
 
-experiments: **231**
+experiments: **232**
 
 ## Frontier
 
@@ -726,7 +726,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_474_candidate_nulls.json`*, `analysis/lane_474_candidate_nulls.py`*
 * **K-INST-90** [established]: No unsolved block carries a repeating key of seven, eight or ten runes read with the screen that survives deletions: over fifty-six blocks the eight-window phase path gives excesses of -0.300 to +0.841 at length seven (median -0.016), -0.369 to +0.393 at eight (median +0.016) and -1.391 to +0.606 at ten (median -0.002), where a planted key at ten per cent of runes dropped sits at +3.32, +2.25 and +1.10 at those lengths.
   * This is the deletion-regime counterpart of lane 437's negative, which was read with the four-window mean and so inherited the sweep's blind spot. It extends the exclusion past the six-rune space the exhaustive sweep can reach, and it is the first statement on the map about lengths seven to ten that does not depend on a screen that stops working at eleven per cent. The best blocks are re-read against twenty-four shuffles each in lane 476, since one shuffle is one draw (K-INST-89).
-  * evidence: `analysis/lane_475_path8_lengths.json`*, `analysis/lane_475_path8_lengths.py`*, `analysis/lane_475b_plants.py`*
+  * evidence: `analysis/lane_475_path8_lengths.json`*, `analysis/lane_475_path8_lengths.py`*, `analysis/lane_475b_plants.py`*, `analysis/lane_476_length_candidates.json`*
+* **K-INST-91** [established]: On the eight-window phase path a real block reaches at most +0.39 over the best of twenty-four shuffles of its own runes - the nine highest blocks across key lengths seven, eight and ten give +0.39, +0.22, +0.14, +0.11, +0.07, -0.06, -0.18, -0.18 and -0.18 - while a planted key at ten per cent of runes dropped reaches +1.10 at length ten, +2.25 at eight and +3.32 at seven. So the candidate bar for this screen is about half a unit, an order of magnitude below what a real key produces, and no block reaches it.
+  * This is the calibration future screens should be read against, and it settles a trap the twenty-four-null design walks into: the nulls are so tight (standard deviations 0.086 to 0.242) that any real page lands three or four standard deviations above its own mean, so a z of +4.5 on page 49 means nothing while its 0.22 excess means it is not a key. K-INST-89's page 33 case is the same lesson at +3.00 and +0.061. A real page's small positive excess over its own shuffle is expected, since shuffling destroys the ordering a plaintext leaves in the ciphertext; a key adds an order of magnitude more.
+  * evidence: `analysis/lane_476_length_candidates.json`*, `analysis/lane_476_length_candidates.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2253,6 +2256,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: All fifty-six blocks, a coordinate ascent on the eight-window phase path (512 restarts, six sweeps, slack three) at key lengths seven, eight and ten, each block against a shuffle of itself. The plants were re-validated at the same restart count on a cleartext fixture dropping ten per cent of its runes, and come back whole at every length with excesses of +3.32, +2.25 and +1.10.
   * result: Nothing, at any of the three lengths. Excesses run -0.300 to +0.841 at seven (median -0.016, best page 67 on 92 runes), -0.369 to +0.393 at eight (median +0.016, best page 62), and -1.391 to +0.606 at ten (median -0.002, best page 49 and page 57 at +0.569). A planted key at ten per cent of runes dropped sits at +1.10 to +3.32 on the same screen, so the best block at every length falls short of a plant at the deletion rate the body's own mechanism implies.
   * artifacts: `analysis/lane_475_path8_lengths.json`
+* **EXP-471-LENGTH-CANDIDATES** [negative] Lane 475 raised three blocks at each of lengths seven, eight and ten, against one shuffle each. Against twenty-four shuffles, do any of those nine stand out?
+  * method: Pages 67, 43 and 38 at length seven, 62, 71 and 33 at eight, 49, 57 and 28 at ten, re-climbed on the eight-window phase path (512 restarts, six sweeps) and against twenty-four shuffles of their own rune multiset; z against that distribution and the excess over the best of the twenty-four.
+  * result: None clears the bar. The excess over the best null runs +0.388 (page 67 at length seven), +0.107 (43), -0.055 (38), -0.177 (62), -0.058 (71), +0.070 (33), +0.217 (49), +0.144 (57) and -0.182 (28). Every z is large - +1.32 to +4.48 - because the nulls are tight, with standard deviations of 0.086 to 0.242, so z says nothing here and the maximum does.
+  * artifacts: `analysis/lane_476_length_candidates.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
