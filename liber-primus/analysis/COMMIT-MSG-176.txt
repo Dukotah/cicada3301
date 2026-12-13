@@ -1,0 +1,50 @@
+Intake 4: the offset slice measured, the ANSI family read, and a proposed screen killed by the tree's own encoder
+
+An outside audit arrived with three claims the other reviews did not make. Two were settled by measurement here, one
+was rejected by measurement, and one turned out to be a real defect that had been doing work in the tree.
+
+The offset slice. Lane 520 reads every block at key index 0 of its own stream, justified by a docstring citing
+"K-INST-215". No such claim exists - the highest K-INST is 177 - and the claim that does exist, K-STAT-19, concludes the
+opposite: that the unsolved pages use a stream that runs continuously. The audit's inference was that an index-0 plant
+therefore fails to certify the page it gates. Measured, it does not fail: twelve plants at 120 and 240 runes, decoded
+from streams sliced at offsets 0, 1, 2, 7, 16 and 28, come back at recovery 0.9958 to 1.0000 (K-INST-179). Power is
+offset-invariant; what continuity changes is which slice a cell covers. So the coverage question was measured directly
+instead - pages 16, 17, 18, families mt19937 and glibc, seeds 0-5, every offset 0-28, against a known-wrong stream over
+the same offsets. Corpus best-over-offsets beats best-at-zero by +0.0141 to +0.1855; the wrong stream gains +0.0556 to
++0.1410 over the same freedom. Offset freedom is a search dimension, not signal, and the 623 grid cells become bounded
+negatives over 29 slices rather than closures (K-INST-180, recorded bounded because the sample is three blocks).
+
+The proposed screen. The audit's most enthusiastic item was a free pre-screen: the 86 surviving corpus doublets read as
+86 equations k_i = k_{i-1}, since a repeat should survive only when the key did not advance. Against this repository's
+own encoder that is false, and falsifiable in one run: at a surviving doublet the two key runes are equal at 0 of 5, 0 of
+7, 1 of 54 and 0 of 1 positions at repair probabilities 0.85, 0.80, 0.00 and 1.00 (K-INST-181). A survivor is a collision
+whose repair was skipped, and the cursor still advanced one step per written rune, so no key equality is created. The
+screen rejects the true stream, which is the one thing a screen may never do. The consequence is recorded rather than
+dropped: with no cheap key constraint at the doublets, the public-pad branch cannot be screened at all and has to be
+enumerated, so its row now names 14.5 bn offsets times a repair-aware decode instead of being called "reopened".
+
+The missing family. The grid listed six families and carried five: `_ansi_raw` existed and had never been written,
+because the scan had been launched with an explicit family list. ANSI is now read - 108 cells over 54 blocks in both
+stream variants at 6 seeds, all null, closest 2.1384 nats below its plant, the widest gap of the six (K-INST-182). The
+grid stands at 623 cells. The same run exposed the lane's own refuse rule biting six cells that had been counted closed:
+page 48's redraw column in five families recovers its plant at 0.9587 and page 22's mt19937 redraw at 0.9898, both under
+the 0.99 the docstring demands, so those cells are bounded and are now recorded that way.
+
+The citation. `lane_520` justified the per-page read with a claim id that does not exist, paraphrased as the opposite of
+what the real claim says (K-INST-183). Corrected in place, with the distinction stated, and an absent cited id is now an
+intake defect rather than a stylistic one.
+
+Also triaged from the same audit and closed against the ledger rather than against the audit's word: its K-INST-142
+recomputation agrees with ours (61.2 on 55, p = 0.264, already superseded by K-INST-178 in this session); its claim that
+`lane_518_retention.py` is absent is wrong, and `map_ledger.py check` does not report 27 problems - it is clean, and the
+only drift of the turn was self-inflicted by this commit's docstring edit and re-pinned. Accepted and queued: the
+length-stratified retention test (row 18), a word-initial repair prior with its power computed - the elevation direction
+is already excluded at 6 sigma, the halving direction is only at 1.9 sigma (row 11), a seed catalogue built from the
+corpus's own artifacts (row 8), a cited-id lint (row 9), and the fresh-clone defect it found: `data/kjv.txt` is
+gitignored while fifteen scripts read it and `fetch_sources.py` does not fetch it (row 10).
+
+`PICKUP-HERE.md` no longer tells a December reader that nothing is running; the October banner is kept underneath as
+history, with the live checkpoints and the resume route above it.
+
+Records: K-INST-179, K-INST-180, K-INST-181, K-INST-182, K-INST-183; experiments EXP-536-POWER, EXP-536-OFFSET,
+EXP-536-KEYEQ, EXP-520-ANSI. Ledger 735 records (421 claims, 314 experiments), check clean.

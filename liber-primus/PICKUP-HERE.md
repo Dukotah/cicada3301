@@ -1,12 +1,34 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-10-05**. Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
-and query [`LEDGER.json`](LEDGER.json) `coverage`/`not_covered` (never the bare `status`)._
+_Refreshed **2026-12-13** (the October text below the running banner is kept as the record of the parked sweeps).
+Read this first, then [`docs/AUDIT-PLAN.md`](docs/AUDIT-PLAN.md) for the queue and
+[`analysis/map-ledger.jsonl`](analysis/map-ledger.jsonl) for what is established: query it with
+`python3 analysis/map_ledger.py open | frontier | search`. The older pair
+[`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md) and [`LEDGER.json`](LEDGER.json) predates the December mechanism and
+should not be read as current — it still carries the pre-repair frame in which a plaintext-independent stream was
+thought to be excluded._
 
-> ## 🛑 NOTHING IS RUNNING. Read this before any block below that says IN-FLIGHT.
+> ## ✅ RUNNING as of 2026-12-13 — the block below this one is October history, not the current state
 >
-> Every sweep in this repository was killed by a host reboot on **2026-09-15** and **none has
-> been resumed**. Every PID in the tree is dead. Until 2026-10-05 this document and the ledger
+> The December campaign reopened the mechanism (`K-INST-132`, `K-INST-138`, `K-INST-147`) and has four lanes with live,
+> resumable checkpoints. This banner is the one to trust; the "NOTHING IS RUNNING" block underneath describes
+> 2026-10-05 and is kept because the sweeps it lists really are parked.
+>
+> | lane | state at 2026-12-13 | resume |
+> |---|---|---|
+> | `analysis/lane_534_corpus_batch.py 17` | 43 of 54 blocks, batched climb at 1024 restarts | rerun the same command; it resumes from `lane_534_corpus_batch.json` |
+> | `analysis/lane_503_corpus16.py 16` | 38 of 54 blocks | rerun; resumes from `lane_503_corpus16.json` |
+> | `analysis/lane_529_texts_fast.py sweep` | 27 of 54 pages on the library door | rerun; resumes |
+> | `analysis/lane_520_families.py scan` | 623 cells over six families, paused | resume with the same family/variant arguments; ANSI is now included (`K-INST-182`) |
+>
+> The ledger is `analysis/map-ledger.jsonl` (query it with `python3 analysis/map_ledger.py open | frontier | search`),
+> and `docs/AUDIT-PLAN.md` is the queue: every incoming audit is triaged there and the order is re-ranked after each.
+> `docs/MAP-STATE.md` is generated from the ledger — never edit it by hand.
+
+> ## 🛑 NOTHING WAS RUNNING on 2026-10-05 (historical). Read this before any block below that says IN-FLIGHT.
+>
+> Every sweep in this repository had been killed by a host reboot on **2026-09-15** and **none had
+> been resumed** as of that date. Every PID in the tree is dead. Until 2026-10-05 this document and the ledger
 > both still described three of them as in-flight, which told anyone arriving that those
 > branches were being handled. They are not. They are **parked and available**:
 >

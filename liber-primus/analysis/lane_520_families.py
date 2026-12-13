@@ -10,8 +10,16 @@ What is pre-registered before the numbers are seen:
 
   instrument   decode_stream2 of lane 519b - quadgram Viterbi over (position x repairs), repair allowed only where
                c_i == prev_c - s[i+r] + s[i+r+1], prior 0.028 per position.
-  reads        every unsolved block, its own stream, index 0 (K-INST-215's finding that pages do not share a keystream
-               is why this is a per-page search and not a chain).
+  reads        every unsolved block, its own stream, index 0.  K-STAT-19 is what makes this a per-page search: it
+               finds no pair of pages sharing a keystream at equal offsets (`IoC x 29` reads 1.15658 against a uniform
+               1.15632 +- 0.00127), so there is no chain to follow.  Note what that does *not* say.  K-STAT-19's own
+               conclusion is that the stream runs continuously across the body, which is a different statement and the
+               one lane 536 tests: under continuity the page's key index is everything consumed before it, so these
+               index-0 cells are a bounded negative over one slice rather than a closure of the family.  Lane 536
+               measured both halves of that: the instrument's power does not depend on the offset (12 of 12 plants
+               recover at >= 0.9958 at offsets 0-28), and offset freedom buys the corpus nothing a known-wrong stream
+               does not also get (K-INST-179, K-INST-180).  An earlier revision of this docstring cited
+               "K-INST-215" for the per-page reading; no such claim exists, and K-STAT-19 says the opposite.
   families     glibc random(), MT19937 (numpy seeding), CPython 2.7's random, java.util.Random, drand48, ANSI LCG, and
                each in two stream variants: raw, and redrawn so that adjacent runes never repeat.
   bar          a hit must reach the cleartext reference - the same instrument on a plant of the same length, whose text
