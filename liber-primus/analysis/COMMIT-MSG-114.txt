@@ -1,0 +1,24 @@
+Replace the pipeline's last stage with a decoder that follows the phase
+
+Lane 470 found the pipeline breaking exactly where the body is hardest: with runes dropped, the climb returns
+the six-rune key and best_repair cannot place it, because one global rotation cannot follow a phase that moves
+by one at every dropped rune.
+
+Lane 477 rebuilds that stage as an exact dynamic program (EXP-472, K-INST-92): phi(j+1) = phi(j) + 1 + e with
+e in {0,1,2}, each step carrying its log prior, maximising the quadgram of the decode over a Viterbi on the
+last three phases - 29^3 states, three transitions each, no beam.  On fixtures whose deletions this lane chose
+itself, so the text they must leave is known exactly:
+
+    drop rate      0 %     5 %     10 %    15 %    20 %    30 %
+    drift decode  1.000   0.969   0.944   0.838   0.646   0.702
+    best_repair   1.000   0.618   0.380   0.529   0.380   0.327
+
+Identical with the key the climb returns, so the chain now returns both the key and the page at the rate the
+body's mechanism implies.  The jump count comes back exactly at five per cent (12 of 12) and to one at ten
+(23 of 24).
+
+The prior is load-bearing, not decoration: with a free walk the same Viterbi invents 77 deletions on a clean
+page and loses a quarter of a perfect reading.  Profiling it (EXP-473) is flat to ten per cent and unreliable
+above, so hold it at three and a half per cent unless the doublet count says otherwise.
+
+New: analysis/lane_477_drift_decode.py, analysis/lane_477b_drift_prior.py, analysis/rec_435.py

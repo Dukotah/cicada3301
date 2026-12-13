@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 177 |
+| ПРОВЕРЕНО | 178 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 69 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 232 |
-| **всего записей** | **556** |
+| экспериментов всего | 234 |
+| **всего записей** | **559** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -196,6 +196,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-89` | Against twenty-four shuffles of its own rune multiset, none of the ten blocks lane 473 raised stands out: on the eight-window path pages 71, 69, 65, 20 and 28 give z +0.10 to +1.20 and all sit below… | This is the map's second correction of the same mistake, after K-INST-75's page 65 artefact: a maximum is only as good as the nulls it is read against, and one shuffle per block (lane 473) is one draw. With twenty-four the short blocks fall furthest - page 30's own shuffle beats the page by 1.6 units - which is K-INST… | `lane_474_candidate_nulls.json` |
 | `K-INST-90` | No unsolved block carries a repeating key of seven, eight or ten runes read with the screen that survives deletions: over fifty-six blocks the eight-window phase path gives excesses of -0.300 to +0.8… | This is the deletion-regime counterpart of lane 437's negative, which was read with the four-window mean and so inherited the sweep's blind spot. It extends the exclusion past the six-rune space the exhaustive sweep can reach, and it is the first statement on the map about lengths seven to ten that does not depend on… | `lane_475_path8_lengths.json` |
 | `K-INST-91` | On the eight-window phase path a real block reaches at most +0.39 over the best of twenty-four shuffles of its own runes - the nine highest blocks across key lengths seven, eight and ten give +0.39,… | This is the calibration future screens should be read against, and it settles a trap the twenty-four-null design walks into: the nulls are so tight (standard deviations 0.086 to 0.242) that any real page lands three or four standard deviations above its own mean, so a z of +4.5 on page 49 means nothing while its 0.22… | `lane_476_length_candidates.json` |
+| `K-INST-92` | The sweep's stage four is replaceable by an exact dynamic program over the key phase: allowing the phase to step by one or two at any position, with each step carrying its log prior, recovers 1.000,… | This closes the gap lane 470 found: the chain now returns both the key and the page at the rate the body's own mechanism implies, and it means a page whose key the sweep finds would be readable. The jump prior matters and is not an artefact: without it the same Viterbi invents seventy-seven deletions on a clean page a… | `lane_477_drift_decode.json` |
 | `K-STAT-03` | Doublet rate for an additive-keystream control | 3.464 % · same lane, same code path · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 1 of 1 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: the additive iid control reads 3.4532 %… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-06` | First rune of a word is not privileged | first/IoC interior = **1.003** (1.000 predicted) · same script · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> established 2026-12-11] recomputed: first-rune I… | `CONTINUOUS-FORMULATION-RESULTS.md` |
 | `K-STAT-09` | Monogram distribution | flat; no frequency attack · `analysis/CONTINUOUS-FORMULATION-RESULTS.md` §§1–4 · [promoted unverified -> established 2026-12-11] the monogram result is K-STAT-01's, recomputed to IoC x 29 = 1.00203 on the current corpus | `CONTINUOUS-FORMULATION-RESULTS.md` |
@@ -606,6 +607,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-469-CANDIDATE-NULLS` | Lane 473 raised its five highest blocks on each screen against a single shuffle each, and this map has already been caught once by a maximum taken ov… | negative | `` |
 | `EXP-470-PATH8-LENGTHS` | Lane 437 climbed key lengths seven to thirteen with the four-window mean and found nothing, but that screen is blind past about eleven per cent of ru… | negative | `` |
 | `EXP-471-LENGTH-CANDIDATES` | Lane 475 raised three blocks at each of lengths seven, eight and ten, against one shuffle each. Against twenty-four shuffles, do any of those nine st… | negative | `` |
+| `EXP-472-DRIFT-DECODE` | Lane 470 showed the sweep's stage four breaking on the fault the body actually has: with runes dropped, the key comes back but best_repair cannot pla… | pass | `` |
+| `EXP-473-DRIFT-PRIOR` | The decoder's one free parameter is the deletion prior, which on a real page is the number the map does not know. Does profiling it over a grid recov… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

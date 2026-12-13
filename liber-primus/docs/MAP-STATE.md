@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **324** — bounded 69, established 177, open 23, superseded 48, unverified 7
+claims: **325** — bounded 69, established 178, open 23, superseded 48, unverified 7
 
-experiments: **232**
+experiments: **234**
 
 ## Frontier
 
@@ -730,6 +730,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-91** [established]: On the eight-window phase path a real block reaches at most +0.39 over the best of twenty-four shuffles of its own runes - the nine highest blocks across key lengths seven, eight and ten give +0.39, +0.22, +0.14, +0.11, +0.07, -0.06, -0.18, -0.18 and -0.18 - while a planted key at ten per cent of runes dropped reaches +1.10 at length ten, +2.25 at eight and +3.32 at seven. So the candidate bar for this screen is about half a unit, an order of magnitude below what a real key produces, and no block reaches it.
   * This is the calibration future screens should be read against, and it settles a trap the twenty-four-null design walks into: the nulls are so tight (standard deviations 0.086 to 0.242) that any real page lands three or four standard deviations above its own mean, so a z of +4.5 on page 49 means nothing while its 0.22 excess means it is not a key. K-INST-89's page 33 case is the same lesson at +3.00 and +0.061. A real page's small positive excess over its own shuffle is expected, since shuffling destroys the ordering a plaintext leaves in the ciphertext; a key adds an order of magnitude more.
   * evidence: `analysis/lane_476_length_candidates.json`*, `analysis/lane_476_length_candidates.py`*
+* **K-INST-92** [established]: The sweep's stage four is replaceable by an exact dynamic program over the key phase: allowing the phase to step by one or two at any position, with each step carrying its log prior, recovers 1.000, 0.969, 0.944, 0.838, 0.646 and 0.702 of the runes exactly at drop rates zero to thirty per cent, against 1.000, 0.618, 0.380, 0.529, 0.380 and 0.327 for repair.best_repair on the same key, and it returns the number of drops exactly at five per cent (12 of 12) and to one at ten (23 of 24).
+  * This closes the gap lane 470 found: the chain now returns both the key and the page at the rate the body's own mechanism implies, and it means a page whose key the sweep finds would be readable. The jump prior matters and is not an artefact: without it the same Viterbi invents seventy-seven deletions on a clean page and loses a quarter of a perfect reading, because a free walk buys quadgrams by substituting runes. The prior cannot be estimated from the decode alone - the profile is flat to ten per cent and unreliable above (EXP-473) - so on a real page it should be held at the mechanism's thr…
+  * evidence: `analysis/lane_477_drift_decode.json`*, `analysis/lane_477_drift_decode.py`*, `analysis/lane_477b_drift_prior.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2260,6 +2263,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Pages 67, 43 and 38 at length seven, 62, 71 and 33 at eight, 49, 57 and 28 at ten, re-climbed on the eight-window phase path (512 restarts, six sweeps) and against twenty-four shuffles of their own rune multiset; z against that distribution and the excess over the best of the twenty-four.
   * result: None clears the bar. The excess over the best null runs +0.388 (page 67 at length seven), +0.107 (43), -0.055 (38), -0.177 (62), -0.058 (71), +0.070 (33), +0.217 (49), +0.144 (57) and -0.182 (28). Every z is large - +1.32 to +4.48 - because the nulls are tight, with standard deviations of 0.086 to 0.242, so z says nothing here and the maximum does.
   * artifacts: `analysis/lane_476_length_candidates.json`
+* **EXP-472-DRIFT-DECODE** [pass] Lane 470 showed the sweep's stage four breaking on the fault the body actually has: with runes dropped, the key comes back but best_repair cannot place it, because one global rotation cannot follow a phase that moves by one at every dropped rune. Does an exact dynamic program over the phase walk read the page the way the mechanism wrote it?
+  * method: A Viterbi over the last three key phases, 29^3 states with three transitions each, maximising the quadgram of the decode plus the log prior of each phase step; fixtures built by this lane itself (cleartext page, known six-rune key, deletions chosen here) so the text the deletions must leave is known exactly, at six drop rates, decoded with the true key and with the key lane 475's climb returns, and compared rune for rune with best_repair on the same key.
+  * result: The decoder reads what the encipherer wrote. Exact recovery is 1.000, 0.969, 0.944, 0.838, 0.646 and 0.702 at drop rates zero to thirty per cent, and identical with the climbed key, against 1.000, 0.618, 0.380, 0.529, 0.380 and 0.327 for best_repair. The number of phase jumps comes back exactly at five per cent (12 of 12) and nearly at ten (23 of 24), and the decoding is exact on a clean page only once a jump carries its prior cost: without it the walk invented seventy-seven deletions on a clean fixture and lost a quarter of a perfect reading.
+  * artifacts: `analysis/lane_477_drift_decode.json`
+* **EXP-473-DRIFT-PRIOR** [inconclusive] The decoder's one free parameter is the deletion prior, which on a real page is the number the map does not know. Does profiling it over a grid recover the rate that was planted?
+  * method: The same fixtures decoded with priors from half a per cent to thirty per cent, the prior whose decode scores best taken as the estimate, and the exact recovery recorded at each.
+  * result: Partly. Up to ten per cent the profile is flat - every prior from half a per cent to ten gives the same decode, exact to 0.944 at ten per cent - so the rate is not identified there and does not need to be. Above it the profile moves the right way: at fifteen per cent the best prior is 0.15 with exact 0.877 against 0.838 at 0.034, and at twenty per cent a prior of 0.20 gives 0.911 against 0.646. The estimate itself is not reliable - at thirty per cent the best prior reads 0.30 with exact 0.643, worse than 0.702 at 0.034.
+  * artifacts: `analysis/lane_477b_drift_prior.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
