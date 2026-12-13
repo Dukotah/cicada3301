@@ -35,9 +35,14 @@ def main():
         ct = np.asarray(l409.encipher(pt, key, np.random.default_rng(4760 + L), drop_rate=0.10), dtype=np.int64)
         val, guess = climb(ct, score, L, restarts=RESTARTS)
         hit = float(max(np.mean(np.roll(np.asarray(guess), s) == key) for s in range(L)))
+        shuffled = ct.copy()
+        np.random.default_rng(4755 + L).shuffle(shuffled)
+        noise, _ = climb(shuffled, score, L, restarts=RESTARTS)
         plants[str(L)] = dict(len=int(len(ct)), score=round(float(val), 3), hit=round(hit, 3),
-                              restarts=RESTARTS, drop_rate=0.10)
-        print("plant L=%-3d restarts %d hit %.2f at %.3f" % (L, RESTARTS, hit, val), flush=True)
+                              restarts=RESTARTS, drop_rate=0.10, shuffled=round(float(noise), 3),
+                              excess=round(float(val) - float(noise), 3))
+        print("plant L=%-3d restarts %d hit %.2f at %.3f, shuffle %.3f, excess %+.3f"
+              % (L, RESTARTS, hit, val, noise, float(val) - float(noise)), flush=True)
     json.dump(out, open(PATH, "w"), indent=2, sort_keys=True)
     return 0
 
