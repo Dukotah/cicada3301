@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **369** — bounded 71, established 221, open 22, superseded 48, unverified 7
+claims: **370** — bounded 71, established 222, open 22, superseded 48, unverified 7
 
-experiments: **271**
+experiments: **272**
 
 ## Frontier
 
@@ -870,6 +870,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-134** [established]: The GPU sweep that was running covered V-DELETE - a rune deleted from the ciphertext, the information destroyed - not the keyskip repair that K-INST-129 and K-INST-132 leave standing: its own header says every other sweep in the project scores with a keyskip instrument and lane 112 built the exact V-DELETE dynamic program so that one construction out of four would not go unmeasured. It was stopped at 666 836 992 of 4 294 967 296 seeds (15.5 per cent), below bar throughout (best -3.4623 against -3.4164), with its checkpoint intact.
   * The audit is the point, not the stopping. Two of the map's four constructions are now measured: keyskip everywhere, V-DELETE to fifteen per cent. The arithmetic of K-INST-132 prefers the repair reading by a wide margin, so sixty more GPU hours on the deletion reading is spend on the construction the evidence has moved away from - the same judgement that stopped the eight-window pass (K-INST-126). Resume with python3 analysis/sweep_queue.py --families glibc, which gates on a plant first. What the freed GPU should carry instead is the consequence nobody has run: the same generator families with…
   * evidence: `analysis/lane_gpu_twooffset.py`*, `analysis/gl_vdelete.json`*
+* **K-INST-135** [established]: The payload carried in the book's own code pages is not the AN END page's keystream: laid against the true key over that stanza at all 256 cyclic offsets, both signs and four byte-to-rune mappings, the best run of consecutive matches is four, and that one exists only under b %% 29 at offset 153 while the other three mappings give runs of 3, 2 and 3 at different offsets - a grid artefact, since a run of four arises in 3.5 per cent of grids this size by chance.
+  * Recorded with the near-miss visible on purpose. The four-run is exactly the kind of thing that has been announced as a solution in this puzzle's history, and the reason it is not one is the mapping test: a keystream hypothesis has to survive the way the bytes are labelled, and this one does not. The same test - run under every plausible mapping before anything is called - should be the gate for the other payload hypotheses the map still lists as open.
+  * evidence: `analysis/lane_512_payload_crib.py`*, `analysis/lane_512b_payload_stability.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2556,6 +2559,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: An encoder that implements the repair (advance the key twice when the output would repeat, at the measured 0.807), plants at lengths eight, twelve and sixteen from the map's own cleartext, then coordinate ascent on the gated score alone - no dynamic program, no alignment freedom - at sixty-four and five hundred twelve restarts.
   * result: Faster and weaker. At sixty-four restarts the hits are 0.12, 0.08 and 0.19; at five hundred twelve, eight reaches 0.38 and twelve stays at 0.08, in 100 and 146 seconds. A correct key scores the cleartext's own -13.005, and the search settles around -13.43 and -13.13, so it improves the score without recovering the key: the objective has almost no gradient, because a wrong rune in one key position spoils only every L-th rune and neighbouring errors cost little.
   * artifacts: `analysis/lane_511_gated_search.json`
+* **EXP-511-PAYLOAD-CRIB** [negative] The book carries a 256-byte blob in its own code pages - 253 of 256 bytes, every delta 26. AN END is the one place inside the unsolved block where the plaintext is known, so it hands over the true key over 48 positions. Is the blob that keystream, used cyclically?
+  * method: The key over the stanza from lane 260's verified prime rule (c_i - p_i there, since the rule reproduces the plaintext), laid against the payload's 256 bytes at all 256 cyclic offsets and both signs under four byte-to-rune mappings, with the longest run of consecutive matches as the statistic and the grid's own family-wise rate as the bar.
+  * result: No, and the one candidate died under scrutiny. Under b %% 29 there is a run of four at offset 153, sign -1 (6 matches of 48) - but a run of four appears in 3.5 per cent of such grids by chance, and the other three mappings put their best runs at different offsets and at length 3, 2 and 3. A signal that moves when the mapping moves is noise.
+  * artifacts: `analysis/lane_512b_payload_stability.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 22 |
-| ПРОВЕРЕНО | 221 |
+| ПРОВЕРЕНО | 222 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 71 |
 | ОПРОВЕРГНУТО | 48 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 271 |
-| **всего записей** | **640** |
+| экспериментов всего | 272 |
+| **всего записей** | **642** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -160,6 +160,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-132` | The corpus's missing doublets are a repaired repeat, not a deleted rune: 88 surviving doubles in 12 985 pairs is 0.678 per cent against the 3.448 a uniform stream gives, a retention of 0.197, which i… | So the encoder suppressed about four repeats in five by advancing its key an extra step rather than by dropping the rune, which means the plaintext survives the suppression and a decoder only has to find the repairs. That decoder is deterministic and lane 510 built it: at each position compute c_i - key[j]; if it equa… | `lane_509_doublets.json` |
 | `K-INST-133` | The zero-freedom search that the corrected mechanism implies is faster and much weaker: at five hundred twelve restarts a gated plant at length eight is recovered to hit 0.38 and at twelve to 0.08, a… | So the drop slack the map has been paying for is not only a cost: it is a smoothing device. Allowing the alignment to wander, and paying for it, gives the objective a gradient that a deterministic decode does not have - which is why eleven lengths could be read with the slacked search and cannot be read without it. Th… | `lane_511_gated_search.json` |
 | `K-INST-134` | The GPU sweep that was running covered V-DELETE - a rune deleted from the ciphertext, the information destroyed - not the keyskip repair that K-INST-129 and K-INST-132 leave standing: its own header… | The audit is the point, not the stopping. Two of the map's four constructions are now measured: keyskip everywhere, V-DELETE to fifteen per cent. The arithmetic of K-INST-132 prefers the repair reading by a wide margin, so sixty more GPU hours on the deletion reading is spend on the construction the evidence has moved… | `lane_gpu_twooffset.py` |
+| `K-INST-135` | The payload carried in the book's own code pages is not the AN END page's keystream: laid against the true key over that stanza at all 256 cyclic offsets, both signs and four byte-to-rune mappings, t… | Recorded with the near-miss visible on purpose. The four-run is exactly the kind of thing that has been announced as a solution in this puzzle's history, and the reason it is not one is the mapping test: a keystream hypothesis has to survive the way the bytes are labelled, and this one does not. The same test - run un… | `lane_512_payload_crib.py` |
 | `K-INST-14` | A GPU lane can die silently: the process stays alive and busy while making no progress, so lane health has to be read from the log mtime and nvidia-smi, never from the process list | Observed 2026-12-11 at 22:46 on this machine: three sweeps froze together, 34 minutes without a log line or a checkpoint, CPU 82-92 %, GPU 0 %, while a fresh cupy matmul still completed in 0.72 s and a restart on the same slice ran at 100 % GPU. A restart from the checkpoint costs at most one chunk. The glibc two-offs… | `record_lane253.py` |
 | `K-INST-15` | GPU lane throughput on this machine is not additive: three concurrent lanes ran at 44-46 k seeds/s each and wedged the WSL service completely, while one lane on a fresh distro runs at 161-213 k/s | Measured 2026-12-11. Three lanes (two twooffset plus the py27s2 driver) each reported 44-46 k/s and, after the 22:46 freeze, made no progress while the WSL service stopped answering wsl -e with WSAETIMEDOUT for about 15 minutes; after wsl --shutdown and a single driver restart the same specs run at 161 673 and 212 953… | `record_lane253.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
@@ -690,6 +691,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-508-DOUBLETS` | K-STAT-23 established that the unsolved blocks hold 86 doubled runes where 445 are expected, and K-INST-88 read that as about 3.4 per cent of runes b… | pass | `` |
 | `EXP-509-DETERMINISTIC` | On a short block the dynamic program's freedom is what lets a shuffle score above a real block (K-INST-128). If the drop machinery is model slack rat… | negative | `` |
 | `EXP-510-GATED-SEARCH` | K-INST-132 says the mechanism is a repaired repeat, which makes a decode a plain function of the key - no dynamic program, tens of microseconds a key… | negative | `` |
+| `EXP-511-PAYLOAD-CRIB` | The book carries a 256-byte blob in its own code pages - 253 of 256 bytes, every delta 26. AN END is the one place inside the unsolved block where th… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

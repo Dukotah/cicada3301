@@ -1,0 +1,22 @@
+Run the cheapest decisive test on the map: is the payload the AN END keystream?
+
+AN END is the one place inside the unsolved block where the plaintext is known, and lane 260's rule reproduces it, so that
+stanza hands over the true key over 48 positions.  The book carries a 256-byte blob in its own code pages - 253 of 256
+bytes, every delta 26.  Laid against each other at all 256 cyclic offsets, both signs and four byte-to-rune mappings
+(EXP-511, K-INST-135):
+
+    mapping        best run   matches        where
+    b % 29         4          6 of 48        sign -1, offset 153     <- the near miss
+    (b-1) % 29     3          5 of 48        sign +1, offset 148
+    b // 9         2          6 of 48        sign +1, offset 251
+    (b % 29) + 1   3          7 of 48        sign +1, offset 40
+
+The four-run exists under one mapping only, and the other three put their best runs at different offsets and shorter.  A
+keystream hypothesis has to survive the way the bytes are labelled, and this one does not - so it is a grid artefact, and
+the grid's own arithmetic says so: a run of four appears in 3.5 per cent of grids this size by chance.
+
+Recorded with the near miss visible on purpose.  It is exactly the shape that has been announced as a solution in this
+puzzle's history, and the mapping test is what separates it from one.  That test should be the gate for the map's
+remaining payload hypotheses.
+
+New: analysis/lane_512_payload_crib.py, analysis/lane_512b_payload_stability.py, analysis/rec_470.py
