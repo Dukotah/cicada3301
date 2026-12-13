@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 241 |
+| ПРОВЕРЕНО | 242 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 73 |
 | ОПРОВЕРГНУТО | 49 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 290 |
-| **всего записей** | **683** |
+| экспериментов всего | 291 |
+| **всего записей** | **685** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -183,6 +183,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `K-INST-154` | A page-level plaintext screen with 0.62 power now exists and separates cleanly: at a threshold of 1.786 set at 1% false-positive rate over 12 001 negatives, windows of 12 runes pass at 12.4 % on 03.j… | This is what K-INST-152 asked for: the map's negative on twelve-, fourteen- and fifteen-rune keys was produced with a 0.408-power quadgram screen, and re-read with a 0.62-power one it does not move - the best of 56 stored decodes sits where chance puts a page, so the negative is now bounded by the stronger instrument… | `lane_523_pagescreen.py` |
 | `K-INST-155` | The decode-then-screen pipeline does not flag noise at page level: decoding 03.jpg's own English with forty random twelve-rune keys through the exact repair decoder and screening the result flags 0 o… | Measured because the two halves of the pipeline are separately calibrated and the product is what the corpus numbers actually rest on: the threshold is set on synthetic negatives, the repair decoder is exact on its own fixtures, and nothing until now had put the two together on real English. It is also the control tha… | `lane_523_pagescreen.py` |
 | `K-INST-156` | The key-independent exclusion of a periodic key under the repair rule has power only up to about period 15 and none beyond it: measuring the external toolkit's lag-kappa statistic on a repair enciphe… | This matters because the map has been reading two closures as if they covered the whole range: upstream's K-COR-69 excludes every rigid period to 300, and the external toolkit excludes periods to 300 by coincidence-at-lag, both on statistics that a repair destroys - the toolkit says so itself for periodic IoC. Against… | `lane_524_repair_kappa.py` |
+| `K-INST-157` | The negatives that close twelve, fourteen and fifteen rune repeating keys were produced by a decoder with free steps rather than the masked repair, and they survive that mismatch: on a genuine repair… | Recorded because it is the same species of doubt that undid the deletion sweep (K-INST-134) and the gated decoders (K-INST-131/136): an instrument built for one mechanism used to close another. Here the answer is measurable and benign, and it has a mechanism: a repair ciphertext read with a free step mis-decodes only… | `lane_525_model_gap.py` |
 | `K-INST-16` | The deletion-class sweep runs as a queue with a gate per family and a stop rule: glibc over the whole 2^32 from seed 0, then tex over the build window from second 1 394 298 496, each resumed from its… | EXP-336-VDELETE-PLANT and EXP-337-VDELETE-GATES: plants recovered at rank 1 of 4 096 for glibc (-2.7965), py27 (-2.8176) and tex (-2.8031). analysis/sweep_queue.py enforces the order, the plant gate, the per-chunk checkpoint and the stop-on-candidate rule, and `--status` reports fraction done, best score, bar and the… | `sweep_queue.py` |
 | `K-INST-17` | Six-rune keys are affordable: the per-page prefix screen runs at 387 732 keys a second single-core, so one page's 594 823 381 keys cost 25.6 minutes and the corpus 24.7 hours, or about six under seve… | EXP-340-RATE. Measured twice: the probe on one page, then the running shards read from their logs (213 000-223 000 keys/s each under contention). The gate is not assumed: lane 340 runs the same enumeration over a page generated from a known six-rune key and reports the rank of that key, and the corpus half is reported… | `lane_340_six_keys.py` |
 | `K-INST-18` | The repair decoder's certificate does not depend on the repair rate it is given: over q_true and q_model each in 0.50, 0.65, 0.775 and 0.85, a known four-rune key comes back at rank 1 of 707 281 in a… | EXP-342-QROBUST. This matters because the rate is only known to about +-0.1: the transcription shows a retention of 0.225 (K-STAT-21) while the printed pages show about 0.96 per cent against 3.45 per cent for a random stream, i.e. a retention near 0.28 (K-COR-31, K-COR-33), and the difference is reading loss, not ciph… | `lane_342_qrobust.py` |
@@ -733,6 +734,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-13 из `a
 | `EXP-527-C2-REPRODUCED` | Does the upstream C2 recognizer reproduce its adjudicated power inside this tree? | pass | `` |
 | `EXP-528-PAGE-SCREEN` | Does a page-level count of 12-rune windows passing the stronger recognizer separate plaintext pages from the corpus's stored decodes - and what does… | negative | `` |
 | `EXP-529-KAPPA-POWER` | Does the lag-kappa signature of a periodic key survive the repair mechanism - and at which periods does that key-independent test still have power? | pass | `` |
+| `EXP-530-MODEL-GAP` | The corpus reads at twelve, fourteen and fifteen used a decoder with free steps; the mechanism is a masked repair. Does that mismatch invalidate thos… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

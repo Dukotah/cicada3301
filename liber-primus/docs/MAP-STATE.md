@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **393** — bounded 73, established 241, open 23, superseded 49, unverified 7
+claims: **394** — bounded 73, established 242, open 23, superseded 49, unverified 7
 
-experiments: **290**
+experiments: **291**
 
 ## Frontier
 
@@ -947,6 +947,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-156** [established]: The key-independent exclusion of a periodic key under the repair rule has power only up to about period 15 and none beyond it: measuring the external toolkit's lag-kappa statistic on a repair encipherment of the book's own cleartext gives z 3.75-4.44 at period 13 (null 3.03 +- 0.45 over 200 random streams), 2.88-4.23 at period 7, and 0.73-1.99 at period 20 - invisible at the period in every cell, at 729 and 3000 runes, at repair probabilities 0.8 and 1.0. So partial-period statistics close short periods under the repair rule and say nothing about long ones.
   * This matters because the map has been reading two closures as if they covered the whole range: upstream's K-COR-69 excludes every rigid period to 300, and the external toolkit excludes periods to 300 by coincidence-at-lag, both on statistics that a repair destroys - the toolkit says so itself for periodic IoC. Against a repairing stream, coincidence at lag is diluted by the alignment shift and by English coincidence decaying with lag, so by period 20 the leak is below the null band. What is left is exact search: periods 12, 14 and 15 are closed that way here (K-INST-128) and the cheap search'…
   * evidence: `analysis/lane_524_repair_kappa.py`*, `analysis/lane_524_repair_kappa.json`*
+* **K-INST-157** [established]: The negatives that close twelve, fourteen and fifteen rune repeating keys were produced by a decoder with free steps rather than the masked repair, and they survive that mismatch: on a genuine repair plant the free decoder recovers 0.979-1.000 of the text (masked: 0.929-1.000) and its score is within 0.041 nats per window of the masked decoder's - typically 0.03 - against a 2.15-2.22 nat separation from its own shuffle null. The model mismatch is therefore not what makes the corpus read as noise.
+  * Recorded because it is the same species of doubt that undid the deletion sweep (K-INST-134) and the gated decoders (K-INST-131/136): an instrument built for one mechanism used to close another. Here the answer is measurable and benign, and it has a mechanism: a repair ciphertext read with a free step mis-decodes only the repaired positions, about 2.8 % of them, which is a fifth of one percent of the score at these lengths. The exception worth keeping is L6 at reps 1.0, where the masked decoder itself recovered only 0.929 while the free one got 0.996: at short lengths the mask costs the faithf…
+  * evidence: `analysis/lane_525_model_gap.py`*, `analysis/lane_525_model_gap.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2715,6 +2718,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Encode the book's own cleartext under a periodic key with lane 513's repair encoder, then measure the external toolkit's statistic exactly as it defines it (coincidence at distance, z against 1/29), at periods 7, 13 and 20, repair probabilities 0.8 and 1.0, and lengths 729 and 3000. Null: the best-lag z over 200 random streams of 729 runes, which is their own null.
   * result: null mean 3.03 sd 0.45. Period 13: z at the period 3.75 (reps 0.8, n=729), 3.94 (0.8, 3000), 4.36 (1.0, 729), 4.44 (1.0, 3000), best-lag 5.45-6.70 - visible. Period 7: 3.69, 4.23, 2.88, 3.56 - visible only at n=3000 and then marginally. Period 20: 0.94, 1.99, 0.73, 1.49 with best-lag 3.59-6.34 - not visible at the period in any cell. Four of twelve cells clear the null band.
   * artifacts: `analysis/lane_524_repair_kappa.json`
+* **EXP-530-MODEL-GAP** [pass] The corpus reads at twelve, fourteen and fifteen used a decoder with free steps; the mechanism is a masked repair. Does that mismatch invalidate those negatives?
+  * method: Encipher the book's cleartext with the repair encoder at periods 6, 12 and 15 and repair probabilities 0.8 and 1.0, then decode with both instruments under the true key: lane 514's masked repair Viterbi and lane 503's free alignment that produced the corpus rows. Report text recovery and quadgram score per window for each, plus the free decoder's own five-shuffle null on the same ciphertext.
+  * result: the free decoder recovers 0.979-1.000 of a repair plant's text (the masked one 0.929-1.000) and scores -11.28 to -11.42 per window against the masked decoder's -11.28 to -11.67: a gap of -0.041 to +0.258 nats per window, typically -0.03. Both sit 2.15 to 2.22 nats above the free decoder's own shuffle null. So the mismatch costs about 0.04 of a 2.2-nat separation and does not change the sign of any comparison.
+  * artifacts: `analysis/lane_525_model_gap.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

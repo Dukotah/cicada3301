@@ -1,0 +1,84 @@
+{
+  "rows": {
+    "L12@0.8": {
+      "free_above_shuffle": 2.2158,
+      "gap_nats": -0.0411,
+      "period": 12,
+      "recovery_free_decoder": 1.0,
+      "recovery_repair_decoder": 1.0,
+      "repairs": 2,
+      "reps": 0.8,
+      "score_free_on_shuffles": -13.5343,
+      "score_free_per_window": -11.3185,
+      "score_repair_per_window": -11.2774
+    },
+    "L12@1.0": {
+      "free_above_shuffle": 2.1801,
+      "gap_nats": -0.0341,
+      "period": 12,
+      "recovery_free_decoder": 1.0,
+      "recovery_repair_decoder": 1.0,
+      "repairs": 9,
+      "reps": 1.0,
+      "score_free_on_shuffles": -13.5964,
+      "score_free_per_window": -11.4163,
+      "score_repair_per_window": -11.3822
+    },
+    "L15@0.8": {
+      "free_above_shuffle": 2.1974,
+      "gap_nats": -0.0329,
+      "period": 15,
+      "recovery_free_decoder": 0.9792,
+      "recovery_repair_decoder": 1.0,
+      "repairs": 7,
+      "reps": 0.8,
+      "score_free_on_shuffles": -13.5826,
+      "score_free_per_window": -11.3852,
+      "score_repair_per_window": -11.3523
+    },
+    "L15@1.0": {
+      "free_above_shuffle": 2.2001,
+      "gap_nats": -0.0351,
+      "period": 15,
+      "recovery_free_decoder": 1.0,
+      "recovery_repair_decoder": 1.0,
+      "repairs": 8,
+      "reps": 1.0,
+      "score_free_on_shuffles": -13.6024,
+      "score_free_per_window": -11.4023,
+      "score_repair_per_window": -11.3672
+    },
+    "L6@0.8": {
+      "free_above_shuffle": 2.2086,
+      "gap_nats": -0.0285,
+      "period": 6,
+      "recovery_free_decoder": 0.9958,
+      "recovery_repair_decoder": 1.0,
+      "repairs": 3,
+      "reps": 0.8,
+      "score_free_on_shuffles": -13.5295,
+      "score_free_per_window": -11.3209,
+      "score_repair_per_window": -11.2924
+    },
+    "L6@1.0": {
+      "free_above_shuffle": 2.1512,
+      "gap_nats": 0.2575,
+      "period": 6,
+      "recovery_free_decoder": 0.9958,
+      "recovery_repair_decoder": 0.9292,
+      "repairs": 9,
+      "reps": 1.0,
+      "score_free_on_shuffles": -13.5621,
+      "score_free_per_window": -11.4109,
+      "score_repair_per_window": -11.6684
+    }
+  },
+  "summary": {
+    "free_above_shuffle_max": 2.2158,
+    "free_above_shuffle_min": 2.1512,
+    "free_recovery_max": 1.0,
+    "free_recovery_min": 0.9792,
+    "gap_max": 0.2575,
+    "gap_min": -0.0411
+  }
+}
