@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **376** — bounded 73, established 225, open 22, superseded 49, unverified 7
+claims: **377** — bounded 73, established 226, open 22, superseded 49, unverified 7
 
-experiments: **278**
+experiments: **279**
 
 ## Frontier
 
@@ -897,6 +897,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-141** [established]: The corpus's negative medians were not a null artefact: a null that preserves every surviving doublet - permuting only inside the runs between them - gives a median excess of +0.2669 on the five highest twelve-rune blocks against +0.2675 for a plain shuffle, a difference of six ten-thousandths. Under the repair decoder those blocks sit above their nulls by +0.20 to +0.53, where the slacked decoder put them below by three hundredths.
   * Two things follow. The matched null is now the map's default for corpus work, since it costs the same and cannot be accused of breaking the mechanism's own statistic. And the change of sign is the interesting part: the repair decoder, which is exact on plants, prefers the real blocks to their nulls at every one of the five, so the family's negative no longer rests on real blocks scoring badly but on the excess being a quarter of a unit where a planted key gives ten to twenty times that - a much cleaner statement, and one that a sweep can rank against explicitly.
   * evidence: `analysis/lane_517_matched_null.json`*, `analysis/lane_517_matched_null.py`*
+* **K-INST-142** [established]: The repeat suppression is real and pooled at 0.1965 over the fifty-six unsolved blocks, but it is not one global coin: per-block retention runs from 0.107 to 0.691 with a chi-square of 301.1 on 55 degrees of freedom (5.47 per dof), so it varies far beyond binomial noise, and it shows no trend in page order (Spearman +0.150). The boundary between regimes is sharp - cleartext and solved pages hold 0.31 to 0.99, the unsolved run starts at 0.11 to 0.40.
+  * What this changes about K-STAT-23: the pooled number stands, the description as a single coin does not, and the overdispersion has an obvious candidate under the repair model - a surviving doublet happens where the plaintext difference matches the key difference, so each block's retention depends on its own hidden key's difference structure, not on the book's. That makes per-block retention a weak but free fingerprint of a block's key, and it means a sweep should compare each block against its own matched null rather than against 0.197, which is what K-INST-141 already moved the map to.
+  * evidence: `analysis/lane_518_retention.json`*, `analysis/lane_518_retention.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2611,6 +2614,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: A segment-preserving null: permute runes only inside the runs between surviving doubles, so every doublet stays where it was and the multiset is unchanged. The five highest twelve-rune blocks, scored with the repair Viterbi under the real arrangement, five plain shuffles and five matched shuffles.
   * result: No bias. The median excess is +0.2675 against the shuffle null and +0.2669 against the matched null - a difference of six ten-thousandths - over pages 65 (+0.3976 / +0.2001), 72 (+0.4435 / +0.5318), 71 (+0.2675 / +0.2669), 67 (+0.2467 / +0.3038) and 48 (-0.0069 / +0.0436). What did change is the sign: under the repair decoder these blocks sit above their nulls by a quarter of a unit, where the slacked decoder put them below by three hundredths.
   * artifacts: `analysis/lane_517_matched_null.json`
+* **EXP-518-RETENTION** [pass] K-STAT-23 read the repeat suppression as one global biased coin. If it is one coin, per-block retention should scatter around 0.197 with binomial noise; if the encipherer tightened it as the book went on, retention should trend with page index. Which is it, and where does the regime begin?
+  * method: Retention per block as observed doubles over pairs/29, from lane 509's counts; chi-square of homogeneity across the fifty-six unsolved blocks and a rank correlation with page index, with the cleartext and solved pages read the same way as the boundary.
+  * result: One number, but not one coin. The pooled retention is 0.1965 - the map's 0.197 again - while the chi-square is 301.1 on 55 degrees of freedom, 5.47 per dof, so the per-block values vary far beyond binomial noise: they run from 0.107 (pages 27, 37, 58, 62, 64) to 0.691 (page 72), with 43, 40, 35 and 48 next. There is no trend in page order (Spearman +0.150), and the boundary is sharp: the cleartext and solved pages sit at 0.31 to 0.99 (pages 11, 12, 13, 14, 15, 73) and the unsolved run starts at 0.11 to 0.40 (pages 16 to 20).
+  * artifacts: `analysis/lane_518_retention.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

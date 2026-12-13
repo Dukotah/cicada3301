@@ -1,0 +1,21 @@
+Measure the suppression across the book: one number, not one coin
+
+K-STAT-23 described the repeat suppression as a single global biased coin with retention 0.193.  The counts already on disk
+answer whether that description holds (EXP-518, K-INST-142):
+
+    unsolved blocks      56
+    pooled retention     0.1965
+    chi-square           301.1 on 55 dof   (5.47 per dof)
+    Spearman(page, ret)  +0.150
+    per block            0.107 (pages 27, 37, 58, 62, 64) .. 0.691 (page 72)
+    boundary              cleartext and solved 0.31 .. 0.99   |   unsolved run starts 0.11 .. 0.40
+
+The pooled number stands - it is the map's 0.197 for the third time - but the per-block values vary five times more than
+binomial noise allows, so the coin is not global, and there is no trend with page order to date the rule.
+
+What the overdispersion points at is the repair model's own arithmetic: a doublet survives where the plaintext difference
+matches the key difference, so each block's retention depends on its hidden key's difference structure rather than on the
+book's.  That makes per-block retention a weak but free fingerprint of a block's key - and it says a sweep must compare each
+block against its own matched null, which K-INST-141 already moved the map to.
+
+New: analysis/lane_518_retention.py, analysis/rec_477.py
