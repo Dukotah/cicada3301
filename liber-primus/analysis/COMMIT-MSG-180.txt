@@ -1,0 +1,38 @@
+Intake 6: its addendum claimed four runs, two reproduced here and both null - and one of them demotes a standing claim
+
+The report body is intake 4's text again and was triaged there. The addendum is new: the auditor says it ran four
+experiments and left artifacts at analysis/aud_[A-E]_*.{py,json}. Those files are not in this tree, so by this file's own
+rule every figure in the addendum starts unverified. Two of the four were rows of our queue, so they were run here.
+
+Retention power. The addendum reports a power curve for the homogeneity test (7/37/76 per cent at cross-page scatter
+0.05/0.10/0.15). Reproduced on the book's own 56 block sizes with the 5 per cent critical value 73.3 at 55 degrees of
+freedom: detection 0.0 per cent at 0.025, 0.8 at 0.05, 3.5 at 0.075, 13.3 at 0.10, 60.1 at 0.15, 90.4 at 0.20, mean
+chi-square 42.9 rising to 98.4 (K-INST-191). The test is at chance under its null and blinder than the addendum's numbers
+suggest. Consequence, and it is the substantive part: K-STAT-23's "one global coin" is a statement about the pooled mean and
+nothing else - page-to-page scatter up to about 0.10 is not excluded by these counts - so the claim is promoted down to
+bounded with that reason written in. The per-block prior K-INST-142 proposed stays dead: a scatter of a tenth of 0.1965 is
+not a fingerprint channel, and K-INST-178's correction of the reference rate still stands.
+
+Continuous offsets. The addendum reports a 896-cell grid and concludes the two readings are indistinguishable. Reproduced
+independently at the same offsets - 0, 262, 528, 729, 946 ... 12 899 over the body - with four families, seeds 0-5 and both
+modes: 432 cells, every one null, and the continuous mode is not better (minimum gap 2.2099 against page mode's 2.1672,
+medians 2.4981 against 2.5026), so the page read wins by four hundredths of a nat (K-INST-192). This closes the plan's
+oldest I1 row in the form it could afford, and it closes it against the row's own argument: the case for continuity was that
+a per-page search is structurally blind to a key that continues across a boundary, and it is not blind - at these offsets
+the two modes are the same measurement.
+
+What that leaves of the row is narrower and is now written that way: the joint decode of the whole body with one cursor,
+where a restart is forbidden *inside* the search rather than excluded by choosing an offset in advance. That version differs
+from what was run because repairs consume stream positions, so an offset computed from block lengths alone drifts by about
+3 per cent.
+
+Items C, D and E of the addendum are left unverified on purpose. C (6 640 six-rune candidates under the exact repair
+Viterbi) and D (the 0.62 re-screen of 6 720 candidates) are claims about closures of key space, and a closure reproduced
+from someone else's summary is not a closure; both are cheap and queued. E (a 63-stamp seed catalogue) is half verified: the
+material exists in corpus/A-primary-artifacts/SIGNATURE-TIMELINE.json - 56 distinct signatures, 139 rows, 55
+inter-signature gaps - and the coverage cross-tab does not exist here at all. Its two principles are adopted into row 4: a
+numeric seed (3301, 1033, YYYYMMDD) is a prior and not a corpus-evidenced seed, and each cell must say whether it assumes a
+page restart or a continuous stream instead of mixing the two.
+
+Records: K-INST-191, K-INST-192; experiments EXP-540-RETENTION-POWER, EXP-539-CONTINUOUS; K-STAT-23 promoted to bounded.
+Ledger 752 records (430 claims, 322 experiments), check clean.
