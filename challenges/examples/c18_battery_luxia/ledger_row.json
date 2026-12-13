@@ -1,0 +1,30 @@
+{
+ "id": "R49-C18-NULL-AUDIT-BOUND",
+ "round": "49/C18-null-audit",
+ "lane": "challenges/examples/c18_battery_luxia",
+ "date": "2026-12-13",
+ "status": "measured",
+ "threshold_fixed_in_advance": true,
+ "hypothesis": "LP2's 12,956-rune stream (_common.unsolved_stream()) deviates from the Round 48 / M1 admitted null law (zero increments at p0 = 86/12955, independent Uniform({1..28}) increments otherwise) in at least one of 28 pre-registered orthogonal directions beyond the doublet count and T7.",
+ "threshold": "PREREG.md + 28 standalone statistic modules committed at eighthball888/cicada3301:c18-null-audit (commit b13982e3, 2026-12-13T15:25:15Z, before any real LP2 evaluation), evaluated via unmodified challenges/c18_null_audit.py at --nulls 1000 --flukes 100 --fpr 0.01 --seed 20261213. Discovery: any stat passing Stages 1-5; Bound: >= 20 pre-registered stats passing Stages 1-3 (F1 size <= 0.01, max other-family size <= 0.02 across all 6 admitted null families, power >= 0.80 vs own F1-matched plant) with 0 flagging LP2 at Stage 4/5.",
+ "positive_control": "passed",
+ "control_detail": "Each of the 28 modules ships its own doublet-preserving F1-base plant(seed, page) evaluated on 250 planted streams in the isolated _sandbox.py child process. 27/28 cleared Stages 1-3 simultaneously (power 0.960-1.000; 24/27 at power 1.000; max cross-family size 0.007-0.017). The 28th (s10_rune_digram_chi2) also achieved power 1.000 but hit Beta(10,991) Stage-2 calibration variance (max_size = 0.028, LP2 p = 0.2150).",
+ "null": "All 7 admitted M1 null families validated against round48/M1-leak-census/census.json (1,000 draws/family = 7,000 pooled null draws per statistic, seed 20261213) plus 100 rejection-sampled T7-carrying chance nulls (236,408 draws, acceptance 0.0004) for Stage 5.",
+ "result": "C18 BOUND DIRECTION MET: 27/28 pre-registered orthogonal statistics cleared Stages 1-3 simultaneously (>= 20 required), and 0/28 flagged LP2 at Stage 4 or Stage 5. Pooled empirical p-values across all 28 directions span 0.0401 to 0.9354 (median 0.5898; 2/28 below 0.05 vs 1.40 expected; 3/28 below 0.10 vs 2.80 expected). LP2 is consistent with the admitted M1 null law beyond the doublet count and T7 at measured power 0.960-1.000 across 27 orthogonal directions.",
+ "coverage": "28 pre-registered orthogonal statistics across 5 families on canonical LP2 (_common.unsolved_stream(), 12,956 runes): (A) higher-lag increment unigrams/transitions/echoes/circular ACF/periods 3..120 (s01-s08); (B) rune unigrams/digrams/trigram collisions/GP digraph share & stickiness (s09-s13); (C) doublet rune-value chi2/digraph share/palindromic flanks/consecutive value persistence (s14-s17); (D) 55-page unigram & increment heterogeneity, 8-section doublet dispersion, cross-page head IoC (s18-s21); (E) FFT spectral peak, multiscale variance-ratio DFA, DEFLATE/LZ77 compressibility, prime-index split, linear positional ramp, polarity runs, Bandt-Pompe order-3 ordinal patterns (s22-s28).",
+ "not_covered": [
+  "artwork, ink color, typography, or visual/pixel channels",
+  "word-separator, punctuation, or word-length channels",
+  "higher-order (>= 4-gram) or key-dependent cryptographic correlations indistinguishable without the key",
+  "deviations below each statistic's planted effect size at n = 12,956"
+ ],
+ "evidence": [
+  "challenges/examples/c18_battery_luxia/PREREG.md",
+  "challenges/examples/c18_battery_luxia/RESULTS.md",
+  "challenges/examples/c18_battery_luxia/c18_results_20261213.json",
+  "challenges/examples/c18_battery_luxia/ledger_row.json"
+ ],
+ "reproduce": "python3 challenges/c18_null_audit.py --battery challenges/examples/c18_battery_luxia/s*.py --nulls 1000 --flukes 100 --fpr 0.01 --seed 20261213 --json c18_results_20261213.json",
+ "reopens_if": "A new pre-registered statistic outside these 27 powered directions clears all 5 stages of challenges/c18_null_audit.py at --nulls 1000 --flukes 100 on a sealed maintainer seed.",
+ "notes": "Contributed by Luxia (陆夏, zhangkaige1226@gmail.com, GitHub eighthball888) with Google Antigravity, claiming Challenge C18 (#32) bound direction (27/28 >= 20 cleared Stages 1-3, 0/28 flagged LP2)."
+}

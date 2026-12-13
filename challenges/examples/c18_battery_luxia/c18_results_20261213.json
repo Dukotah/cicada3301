@@ -1,0 +1,786 @@
+[
+ {
+  "name": "s01_inc_unigram_chi2 [s01_inc_unigram_chi2.py]",
+  "claim": "Non-zero increments (x[t]-x[t-1]) mod 29 deviate from Uniform({1..28})",
+  "threshold": 47.34038910505837,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.003,
+   "soft anti-repeat 0.813 (#29)": 0.013,
+   "Z4 picker m=35": 0.014,
+   "Z4 picker m=36": 0.006,
+   "F2 deletion": 0.011,
+   "F3 two layers": 0.013
+  },
+  "calib_size": 0.009,
+  "max_size": 0.014,
+  "power": 1.0,
+  "lp2": 41.38029372911649,
+  "p_emp": 0.042422511069847166,
+  "fluke_max": 57.466475021365866,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s02_inc_lag1_eq [s02_inc_lag1_eq.py]",
+  "claim": "Consecutive non-zero increments repeat (affine/linear key progression) more often than 1/28",
+  "threshold": 2.5200706534823647,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.009,
+   "soft anti-repeat 0.813 (#29)": 0.01,
+   "Z4 picker m=35": 0.005,
+   "Z4 picker m=36": 0.007,
+   "F2 deletion": 0.006,
+   "F3 two layers": 0.002
+  },
+  "calib_size": 0.009,
+  "max_size": 0.01,
+  "power": 1.0,
+  "lp2": -0.9297006835963117,
+  "p_emp": 0.8264533638051706,
+  "fluke_max": 2.10515343113382,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s03_inc_trans_chi2 [s03_inc_trans_chi2.py]",
+  "claim": "Consecutive non-zero increments (nz[t-1], nz[t]) exhibit non-uniform 28x28 transition coupling",
+  "threshold": 887.4537540805223,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.009,
+   "soft anti-repeat 0.813 (#29)": 0.006,
+   "Z4 picker m=35": 0.003,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.008,
+   "F3 two layers": 0.003
+  },
+  "calib_size": 0.009,
+  "max_size": 0.009,
+  "power": 1.0,
+  "lp2": 765.3627603357166,
+  "p_emp": 0.6673332381088416,
+  "fluke_max": 896.845066045066,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s04_inc_lag2_eq [s04_inc_lag2_eq.py]",
+  "claim": "Non-zero increments repeat at lag 2 (interleaved/two-stream memory) more often than 1/28",
+  "threshold": 2.5416055943634928,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.007,
+   "soft anti-repeat 0.813 (#29)": 0.006,
+   "Z4 picker m=35": 0.002,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.006,
+   "F3 two layers": 0.007
+  },
+  "calib_size": 0.009,
+  "max_size": 0.007,
+  "power": 1.0,
+  "lp2": 0.4971038054661439,
+  "p_emp": 0.3142408227396086,
+  "fluke_max": 2.7388446269611415,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s05_lag2_aba_echo [s05_lag2_aba_echo.py]",
+  "claim": "Non-doublet cipher pairs return to x[t-2] (d[t]+d[t-1]==0 mod 29, A-B-A echo) more often than 1/28",
+  "threshold": 2.5347063414396103,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.006,
+   "soft anti-repeat 0.813 (#29)": 0.003,
+   "Z4 picker m=35": 0.008,
+   "Z4 picker m=36": 0.009,
+   "F2 deletion": 0.009,
+   "F3 two layers": 0.007
+  },
+  "calib_size": 0.009,
+  "max_size": 0.009,
+  "power": 1.0,
+  "lp2": -0.738768621355535,
+  "p_emp": 0.7711755463505213,
+  "fluke_max": 2.5399569487889497,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s06_lag3_cipher_eq [s06_lag3_cipher_eq.py]",
+  "claim": "Three-step non-doublet spans return to x[t-3] more often than exact null 27/784",
+  "threshold": 2.374251673918551,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.01,
+   "soft anti-repeat 0.813 (#29)": 0.011,
+   "Z4 picker m=35": 0.01,
+   "Z4 picker m=36": 0.01,
+   "F2 deletion": 0.008,
+   "F3 two layers": 0.009
+  },
+  "calib_size": 0.009,
+  "max_size": 0.011,
+  "power": 1.0,
+  "lp2": -0.10708852208729393,
+  "p_emp": 0.536923296671904,
+  "fluke_max": 2.582259330508458,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s07_inc_circ_acf_max [s07_inc_circ_acf_max.py]",
+  "claim": "Non-zero increments carry circular phase autocorrelation at some lag in 1..12",
+  "threshold": 2.663639269295661,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.011,
+   "soft anti-repeat 0.813 (#29)": 0.011,
+   "Z4 picker m=35": 0.009,
+   "Z4 picker m=36": 0.008,
+   "F2 deletion": 0.016,
+   "F3 two layers": 0.007
+  },
+  "calib_size": 0.009,
+  "max_size": 0.016,
+  "power": 1.0,
+  "lp2": 1.5497047255827965,
+  "p_emp": 0.6766176260534209,
+  "fluke_max": 2.2988168246998057,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s08_period_max_eq [s08_period_max_eq.py]",
+  "claim": "Cipher stream exhibits periodic symbol echo x[t]==x[t-L] at some period L in 3..120",
+  "threshold": 3.8540517316899514,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.007,
+   "soft anti-repeat 0.813 (#29)": 0.013,
+   "Z4 picker m=35": 0.005,
+   "Z4 picker m=36": 0.009,
+   "F2 deletion": 0.008,
+   "F3 two layers": 0.007
+  },
+  "calib_size": 0.009,
+  "max_size": 0.013,
+  "power": 1.0,
+  "lp2": 3.3183517686721453,
+  "p_emp": 0.06570489930009998,
+  "fluke_max": 4.192016015891482,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s09_rune_unigram_chi2 [s09_rune_unigram_chi2.py]",
+  "claim": "Printed rune marginal frequencies depart from Uniform(0..28)",
+  "threshold": 47.26782957702995,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.003,
+   "soft anti-repeat 0.813 (#29)": 0.003,
+   "Z4 picker m=35": 0.009,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.006,
+   "F3 two layers": 0.006
+  },
+  "calib_size": 0.009,
+  "max_size": 0.009,
+  "power": 1.0,
+  "lp2": 26.36168570546465,
+  "p_emp": 0.4676474789315812,
+  "fluke_max": 56.91957394257487,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s10_rune_digram_chi2 [s10_rune_digram_chi2.py]",
+  "claim": "Non-doublet cipher rune pairs (x[t-1], x[t]) deviate from uniform off-diagonal transitions",
+  "threshold": 896.3423423423424,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.024,
+   "soft anti-repeat 0.813 (#29)": 0.028,
+   "Z4 picker m=35": 0.021,
+   "Z4 picker m=36": 0.019,
+   "F2 deletion": 0.017,
+   "F3 two layers": 0.02
+  },
+  "calib_size": 0.009,
+  "max_size": 0.028,
+  "power": 1.0,
+  "lp2": 841.2373144766493,
+  "p_emp": 0.21496929010141408,
+  "fluke_max": 925.7110455180984,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": false,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s11_rune_trigram_coll [s11_rune_trigram_coll.py]",
+  "claim": "Repeated 3-rune non-doublet motifs occur more often than uniform collision expectation",
+  "threshold": 2.37933760631137,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.015,
+   "soft anti-repeat 0.813 (#29)": 0.007,
+   "Z4 picker m=35": 0.005,
+   "Z4 picker m=36": 0.008,
+   "F2 deletion": 0.011,
+   "F3 two layers": 0.013
+  },
+  "calib_size": 0.009,
+  "max_size": 0.015,
+  "power": 1.0,
+  "lp2": -0.3284792505328545,
+  "p_emp": 0.6186259105842022,
+  "fluke_max": 2.518766801695075,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s12_digraph_frac_dev [s12_digraph_frac_dev.py]",
+  "claim": "The 7 two-letter Gematria Primus digraph runes (TH,EO,NG,OE,AE,IA,EA) deviate from 7/29 share",
+  "threshold": 2.695883431547786,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.005,
+   "soft anti-repeat 0.813 (#29)": 0.01,
+   "Z4 picker m=35": 0.005,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.008,
+   "F3 two layers": 0.005
+  },
+  "calib_size": 0.009,
+  "max_size": 0.01,
+  "power": 1.0,
+  "lp2": 0.9790984206487855,
+  "p_emp": 0.3115269247250393,
+  "fluke_max": 2.059434060496984,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s13_digraph_stickiness [s13_digraph_stickiness.py]",
+  "claim": "A GP digraph rune is followed by another digraph rune (non-doublet) more/less often than exact 6/28",
+  "threshold": 2.804176209835003,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.005,
+   "soft anti-repeat 0.813 (#29)": 0.007,
+   "Z4 picker m=35": 0.005,
+   "Z4 picker m=36": 0.002,
+   "F2 deletion": 0.01,
+   "F3 two layers": 0.006
+  },
+  "calib_size": 0.009,
+  "max_size": 0.01,
+  "power": 1.0,
+  "lp2": 0.9892578644595207,
+  "p_emp": 0.31595486359091557,
+  "fluke_max": 2.3274029319637584,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s14_doublet_val_chi2 [s14_doublet_val_chi2.py]",
+  "claim": "Rune values occurring at doublet sites deviate from Uniform(0..28) (e.g. interrupter or key bias)",
+  "threshold": 51.72727272727273,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.006,
+   "soft anti-repeat 0.813 (#29)": 0.008,
+   "Z4 picker m=35": 0.006,
+   "Z4 picker m=36": 0.005,
+   "F2 deletion": 0.007,
+   "F3 two layers": 0.006
+  },
+  "calib_size": 0.009,
+  "max_size": 0.008,
+  "power": 0.992,
+  "lp2": 25.95348837209302,
+  "p_emp": 0.5934866447650335,
+  "fluke_max": 43.84375000000001,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s15_doublet_val_digraph [s15_doublet_val_digraph.py]",
+  "claim": "Doublet sites disproportionately occur on the 7 two-letter GP digraph runes vs 7/29",
+  "threshold": 2.7261487966863616,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.005,
+   "soft anti-repeat 0.813 (#29)": 0.004,
+   "Z4 picker m=35": 0.01,
+   "Z4 picker m=36": 0.005,
+   "F2 deletion": 0.011,
+   "F3 two layers": 0.006
+  },
+  "calib_size": 0.009,
+  "max_size": 0.011,
+  "power": 0.996,
+  "lp2": 0.8168047742655904,
+  "p_emp": 0.4135123553778032,
+  "fluke_max": 2.482387945557646,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s16_doublet_flank_sym [s16_doublet_flank_sym.py]",
+  "claim": "Left and right flanking runes around doublet sites match (A-B-B-A symmetry) more often than 1/28",
+  "threshold": 3.098386676965934,
+  "sizes": {
+   "F1 coin (calibration family)": 0.008,
+   "D-01 flat filter": 0.007,
+   "soft anti-repeat 0.813 (#29)": 0.006,
+   "Z4 picker m=35": 0.006,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.005,
+   "F3 two layers": 0.003
+  },
+  "calib_size": 0.008,
+  "max_size": 0.007,
+  "power": 1.0,
+  "lp2": -1.2036407589717346,
+  "p_emp": 0.9021568347378945,
+  "fluke_max": 2.7539552761294703,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s17_doublet_val_ac1 [s17_doublet_val_ac1.py]",
+  "claim": "Consecutive doublet sites share the same rune value more often than 1/29 (state persistence)",
+  "threshold": 3.076935564410225,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.017,
+   "soft anti-repeat 0.813 (#29)": 0.013,
+   "Z4 picker m=35": 0.011,
+   "Z4 picker m=36": 0.009,
+   "F2 deletion": 0.015,
+   "F3 two layers": 0.009
+  },
+  "calib_size": 0.009,
+  "max_size": 0.017,
+  "power": 1.0,
+  "lp2": -0.5534460416412816,
+  "p_emp": 0.7841736894729324,
+  "fluke_max": 3.0907808058277078,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s18_page_unigram_hetero [s18_page_unigram_hetero.py]",
+  "claim": "Individual LP2 pages exhibit local rune-frequency skew even when global marginals appear flat",
+  "threshold": 1580.523245012503,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.009,
+   "soft anti-repeat 0.813 (#29)": 0.01,
+   "Z4 picker m=35": 0.013,
+   "Z4 picker m=36": 0.01,
+   "F2 deletion": 0.007,
+   "F3 two layers": 0.006
+  },
+  "calib_size": 0.009,
+  "max_size": 0.013,
+  "power": 1.0,
+  "lp2": 1374.8117984448627,
+  "p_emp": 0.9354377946007714,
+  "fluke_max": 1602.5033781412367,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s19_page_inc_hetero [s19_page_inc_hetero.py]",
+  "claim": "Individual LP2 pages exhibit page-specific non-zero increment bias invisible in the global sum",
+  "threshold": 1613.3488244834216,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.008,
+   "soft anti-repeat 0.813 (#29)": 0.013,
+   "Z4 picker m=35": 0.01,
+   "Z4 picker m=36": 0.008,
+   "F2 deletion": 0.011,
+   "F3 two layers": 0.008
+  },
+  "calib_size": 0.009,
+  "max_size": 0.013,
+  "power": 1.0,
+  "lp2": 1530.8333734821426,
+  "p_emp": 0.19711469790029995,
+  "fluke_max": 1655.9538545075166,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s20_section_doublet_disp [s20_section_doublet_disp.py]",
+  "claim": "Doublet suppression strength differs across the 8 canonical LP2 sections",
+  "threshold": 18.576972026688313,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.009,
+   "soft anti-repeat 0.813 (#29)": 0.012,
+   "Z4 picker m=35": 0.009,
+   "Z4 picker m=36": 0.014,
+   "F2 deletion": 0.009,
+   "F3 two layers": 0.01
+  },
+  "calib_size": 0.009,
+  "max_size": 0.014,
+  "power": 1.0,
+  "lp2": 5.583877410265531,
+  "p_emp": 0.586201971146979,
+  "fluke_max": 29.998635488238182,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s21_page_head_ioc [s21_page_head_ioc.py]",
+  "claim": "Multiple LP2 pages share a correlated or reused keystream aligned at page starts (depth test)",
+  "threshold": 0.03582184325108853,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.006,
+   "soft anti-repeat 0.813 (#29)": 0.011,
+   "Z4 picker m=35": 0.002,
+   "Z4 picker m=36": 0.008,
+   "F2 deletion": 0.008,
+   "F3 two layers": 0.008
+  },
+  "calib_size": 0.009,
+  "max_size": 0.011,
+  "power": 0.96,
+  "lp2": 0.03545899854862119,
+  "p_emp": 0.040137123268104556,
+  "fluke_max": 0.03624818577648766,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s22_fft_inc_spectral_max [s22_fft_inc_spectral_max.py]",
+  "claim": "Non-zero increments contain a hidden periodic or sinusoidal modulation at any frequency 1..M/2",
+  "threshold": 13.998728421633047,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.008,
+   "soft anti-repeat 0.813 (#29)": 0.012,
+   "Z4 picker m=35": 0.012,
+   "Z4 picker m=36": 0.006,
+   "F2 deletion": 0.012,
+   "F3 two layers": 0.009
+  },
+  "calib_size": 0.009,
+  "max_size": 0.012,
+  "power": 1.0,
+  "lp2": 8.487132267803947,
+  "p_emp": 0.9278674475074989,
+  "fluke_max": 14.99700959406643,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s23_long_range_dfa [s23_long_range_dfa.py]",
+  "claim": "Non-zero increment polarity (nz < 14) carries slow long-range drift across scales 64..1024",
+  "threshold": 4.706098058513035,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.012,
+   "soft anti-repeat 0.813 (#29)": 0.008,
+   "Z4 picker m=35": 0.011,
+   "Z4 picker m=36": 0.007,
+   "F2 deletion": 0.007,
+   "F3 two layers": 0.012
+  },
+  "calib_size": 0.009,
+  "max_size": 0.012,
+  "power": 1.0,
+  "lp2": 2.437784901804175,
+  "p_emp": 0.8347378945864876,
+  "fluke_max": 5.191961790652488,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s24_lz_compress_ratio [s24_lz_compress_ratio.py]",
+  "claim": "Non-zero increment stream is more algorithmically compressible than i.i.d. Uniform({0..27})",
+  "threshold": -0.6320161478146107,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.014,
+   "soft anti-repeat 0.813 (#29)": 0.015,
+   "Z4 picker m=35": 0.008,
+   "Z4 picker m=36": 0.012,
+   "F2 deletion": 0.013,
+   "F3 two layers": 0.012
+  },
+  "calib_size": 0.009,
+  "max_size": 0.015,
+  "power": 1.0,
+  "lp2": -0.6331494288600513,
+  "p_emp": 0.811169832881017,
+  "fluke_max": -0.631959564541213,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s25_prime_pos_inc_chi2 [s25_prime_pos_inc_chi2.py]",
+  "claim": "Non-zero increments at prime rune indices differ in distribution from composite indices",
+  "threshold": 48.27883685110238,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.006,
+   "soft anti-repeat 0.813 (#29)": 0.008,
+   "Z4 picker m=35": 0.003,
+   "Z4 picker m=36": 0.007,
+   "F2 deletion": 0.015,
+   "F3 two layers": 0.011
+  },
+  "calib_size": 0.009,
+  "max_size": 0.015,
+  "power": 1.0,
+  "lp2": 35.249372983128524,
+  "p_emp": 0.1285530638480217,
+  "fluke_max": 45.79105284417039,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s26_pos_linear_ramp_chi2 [s26_pos_linear_ramp_chi2.py]",
+  "claim": "Printed runes exhibit progressive index-ramp coupling (x[t] - t) mod 29",
+  "threshold": 47.773695585057126,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.009,
+   "soft anti-repeat 0.813 (#29)": 0.016,
+   "Z4 picker m=35": 0.017,
+   "Z4 picker m=36": 0.008,
+   "F2 deletion": 0.007,
+   "F3 two layers": 0.014
+  },
+  "calib_size": 0.009,
+  "max_size": 0.017,
+  "power": 1.0,
+  "lp2": 19.167644334671195,
+  "p_emp": 0.8895872018283102,
+  "fluke_max": 52.9263661623958,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s27_inc_polarity_runs [s27_inc_polarity_runs.py]",
+  "claim": "Consecutive non-zero increments cluster or alternate in magnitude (low <14 vs high >=14)",
+  "threshold": 2.731304035759351,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.007,
+   "soft anti-repeat 0.813 (#29)": 0.007,
+   "Z4 picker m=35": 0.008,
+   "Z4 picker m=36": 0.004,
+   "F2 deletion": 0.005,
+   "F3 two layers": 0.001
+  },
+  "calib_size": 0.009,
+  "max_size": 0.008,
+  "power": 1.0,
+  "lp2": 0.35261798974167813,
+  "p_emp": 0.7133266676189116,
+  "fluke_max": 2.2398205882382887,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ },
+ {
+  "name": "s28_ordinal_pattern_chi2 [s28_ordinal_pattern_chi2.py]",
+  "claim": "Strict 3-step ordinal patterns of non-zero increments depart from uniform 1/6 permutation law",
+  "threshold": 3878.693856479091,
+  "sizes": {
+   "F1 coin (calibration family)": 0.009,
+   "D-01 flat filter": 0.008,
+   "soft anti-repeat 0.813 (#29)": 0.008,
+   "Z4 picker m=35": 0.007,
+   "Z4 picker m=36": 0.016,
+   "F2 deletion": 0.005,
+   "F3 two layers": 0.004
+  },
+  "calib_size": 0.009,
+  "max_size": 0.016,
+  "power": 1.0,
+  "lp2": 3854.769157502814,
+  "p_emp": 0.22096843308098843,
+  "fluke_max": 3896.716779327458,
+  "stages": {
+   "1 threshold": true,
+   "2 cross-family size": true,
+   "3 power vs own plant": true,
+   "4 LP2 flagged": false,
+   "5 survives T7 nulls": false
+  },
+  "passed": false
+ }
+]
