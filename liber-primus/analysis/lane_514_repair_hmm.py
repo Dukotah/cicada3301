@@ -78,7 +78,7 @@ def decode_repair(ct, key, QLOG, p_repair=0.028, p_f=0.018):
             if mask is not None:
                 # the destination phase (grid + s) must satisfy the repair condition
                 dest_ok = mask[(grid + s) % L]
-                best = np.where(dest_ok[None, :], best, -np.inf)
+                best = np.where(dest_ok[:, None], best, -np.inf)
             arg_s[s] = arg
             newS[grid[:, None], grid[None, :], ((grid + s) % L)[None, :]] = best
         S = newS

@@ -1,0 +1,25 @@
+Decode the mechanism exactly: one transposed mask was the whole gap
+
+K-INST-137 left the hidden-transition decoder at 0.538 to 0.804 and named two mechanical suspects.  Lane 514b settled
+which by comparing the fitted phase with the encoder's true phase: they agree at 0.800 and 0.688, the mismatches cluster
+immediately after each repair, and the first bad phase is the first repair position in both plants.  That is a mask error,
+not a language-model error - the repair condition was being applied along the destination-phase axis instead of the
+previous-phase axis in the Viterbi update.
+
+Corrected, the same six plants come back exact (EXP-514, K-INST-138):
+
+    L    repairs   repair probability   recovery   score
+    6    5         0.8 / 1.0            1.0000     -2683.4
+    8    3         0.8 / 1.0            1.0000     -2676.3
+    13   7         0.8 / 1.0            1.0000     -2690.5
+
+So the mechanism has an inverse: a Viterbi over phase, a repair allowed only where c_i equals prev_c - k[j] + k[j+1], priced
+at its own per-position prior, returns the cleartext exactly given the key.  This is what the last five claims were waiting
+on, and it retires three earlier readings - lane 510's premise that a decode is a plain function of the key (K-INST-136), and
+the two negatives that rested on deterministic decoders (K-INST-131, K-INST-133, both bounded), with K-INST-137 superseded.
+
+What it is not yet: a search.  Recovery here is with the key supplied, and the likelihood still has to become a climb over
+keys carrying the same structure.  Nothing should be swept through this until that exists - the whole point of building it
+first is that everything downstream inherits an inverse rather than a slack.
+
+New: analysis/lane_514b_diagnose.py, analysis/rec_473.py
