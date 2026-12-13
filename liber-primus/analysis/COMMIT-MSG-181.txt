@@ -1,0 +1,36 @@
+Seeds the corpus actually wrote: catalogue built, first read null, and the six-rune space re-read exactly
+
+Row 4 of the plan was "the generator branch's whole remaining width is that every claim about it rests on six arbitrary
+seeds per family". It is executed now.
+
+The catalogue. Built from corpus/A-primary-artifacts/SIGNATURE-TIMELINE.json rather than from taste: 89 corpus-evidenced
+seeds - 55 distinct PGP signature-creation timestamps in unix seconds, and 34 file sha256 prefixes behind those packets -
+plus the three priors the branch has been using by habit (3301, 1033, 2012), each labelled `prior` so a later scan cannot
+mix evidence with decoration. Every entry also carries the reading it assumes, because a continuous-stream hypothesis can be
+tested on one page and a page-restart hypothesis cannot (K-INST-193).
+
+The first read. 55 timestamps x 6 families x 2 stream variants x 6 unsolved blocks = 3960 cells, decoded by the repair
+decoder and judged against a plant at each block's own length. Zero hits; closest 19/py27/raw at 2.1892 nats below its
+plant, which is the same distance arbitrary seeds 0-5 produced (K-INST-196). The bar did not move - that is the useful part,
+and it also fixes the price of finishing: 34 hash prefixes and 48 more blocks is about a day of ordinary compute, so the row
+now reads as scheduling rather than as a research question.
+
+The addendum's item C, reproduced at one block. Page 16's own lane 417 pool re-read with the six-rune key *repeated*, so the
+key is periodic and the mechanism is the exact repair decoder - precisely the combination K-EX-41's climb never tested. Gate
+first: the artifact's own winner key recovers a plant enciphered with the same repeated key at 1.0000 with all 8 planted
+repairs found. Then the pool: best of the top 300 is the pool's own winner [5, 4, 11, 0, 18, 26] at -13.5474 against a plant
+of -11.3602, a gap of 2.1872 nats (K-INST-194). So the six-rune closure was not an artefact of climbing a landscape the
+repair encoder had distorted: with the mechanism exact the space reads further from plaintext, not closer.
+
+A defect with its recipe. The pool could not be re-read at all until the index convention was recovered, because lane 417
+stores [index, score] and no key. It is big-endian, confirmed without ambiguity: the artifact's own winner key maps to index
+105 653 696 and lands in the stored pool, while the little-endian reading does not (K-INST-195). Third witness for the class
+that row 21 tracks, and the four-line recovery is the argument for the rule rather than against it.
+
+One process failure, fixed at the root. The first catalogue read was killed mid-write and left its own checkpoint
+unparseable, because the lane rewrote the whole file after every cell and kept the catalogue in the file it was rewriting.
+Catalogue and results are now separate files and writes go through a sibling-then-rename, so a killed writer cannot truncate
+a checkpoint. The rule was already in this campaign's notes; it took breaking it here to apply it.
+
+Records: K-INST-193, K-INST-194, K-INST-195, K-INST-196; experiments EXP-541-CATALOGUE, EXP-541-READ, EXP-542-SIX-REPAIR.
+Ledger 759 records (434 claims, 325 experiments), check clean.
