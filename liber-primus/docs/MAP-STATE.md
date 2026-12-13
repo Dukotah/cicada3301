@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **379** — bounded 73, established 228, open 22, superseded 49, unverified 7
+claims: **380** — bounded 73, established 229, open 22, superseded 49, unverified 7
 
-experiments: **279**
+experiments: **280**
 
 ## Frontier
 
@@ -906,6 +906,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-144** [established]: Seven commits sat unpushed for hours because WSL has no working outbound path: from inside it, curl reaches neither github.com nor example.com, while Windows' own curl gets 200 from github.com, DNS resolves correctly (140.82.121.3) and no proxy is configured anywhere - Windows ProxyEnable is 0, winhttp says direct, no proxy variables in the WSL environment, and no local proxy port is listening. The workaround that works is to push with the Windows client, '/mnt/c/Program Files/Git/cmd/git.exe', on the same repository, which brought both refs to the local head.
   * Written down because the obvious diagnosis was wrong twice: the first guess was a proxy on the Windows side and the second was a Windows proxy the WSL side could not see - both false, and the distinguishing test is one line, curl from each side against the same host. The general rule for this repository: when a push fails, do not retry it in a loop, test reachability from both operating systems and use the client that reaches. Nothing was lost: all seven commits were local and the push was a fast-forward, e885ab4..bb204a6 on master and on the audit branch.
   * evidence: `analysis/PUSH-DIAGNOSIS-2026-12.md`*
+* **K-INST-145** [established]: A stream decoder over (position, repairs so far) is cheap but not yet correct: on repair plants from MT19937 streams 0 and 3301 at 0.8 and 1.0 the recovery is 0.746, 0.646, 0.296 and 0.054, because the state carries the repair count and not the last three decoded runes, so the quadgram cannot influence the path. The fix is mechanical - the last three repair decisions belong in the state, eight combinations a position - and until it is made no generator family should be rescanned with this decoder.
+  * Recorded so the reopened branch does not start on a decoder that reads as a near miss: the periodic instrument is exact (K-INST-138) and must not be confused with this one, which shares the rule and not the guarantee. The price of the fix is small, the mistake is the same one the paper names - a state that omits part of the mechanism - and it is the second time this lane family has been caught by it.
+  * evidence: `analysis/lane_519_stream_repair.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2624,6 +2627,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Retention per block as observed doubles over pairs/29, from lane 509's counts; chi-square of homogeneity across the fifty-six unsolved blocks and a rank correlation with page index, with the cleartext and solved pages read the same way as the boundary.
   * result: One number, but not one coin. The pooled retention is 0.1965 - the map's 0.197 again - while the chi-square is 301.1 on 55 degrees of freedom, 5.47 per dof, so the per-block values vary far beyond binomial noise: they run from 0.107 (pages 27, 37, 58, 62, 64) to 0.691 (page 72), with 43, 40, 35 and 48 next. There is no trend in page order (Spearman +0.150), and the boundary is sharp: the cleartext and solved pages sit at 0.31 to 0.99 (pages 11, 12, 13, 14, 15, 73) and the unsolved run starts at 0.11 to 0.40 (pages 16 to 20).
   * artifacts: `analysis/lane_518_retention.json`
+* **EXP-519-STREAM-REPAIR** [inconclusive] A generator family is a non-repeating stream, so the phase is the position and the repair count is the whole hidden state - cheap enough to rescan the branch K-EX-18 withdrew. Does a stream decoder invert a repair plant?
+  * method: Keystream from MT19937 seeds 0 and 3301, cleartext from the book, repair encoder at 0.8 and 1.0, then a Viterbi over (position, repairs so far) with the repair allowed only where the pre-repair rune would repeat the previous ciphertext rune.
+  * result: Not yet exact, and the reason is specific: recovery is 0.746, 0.646, 0.296 and 0.054, because the quadgram never enters the dynamic program - the state carries the repair count but not the last three decoded runes, so the path is chosen by priors alone and merely re-scored afterwards. The periodic decoder does not have this defect because its phase triple carries the context inside the state (K-INST-138).
+  * artifacts: `analysis/lane_519_stream_repair.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
