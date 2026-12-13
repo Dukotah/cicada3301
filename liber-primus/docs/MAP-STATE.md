@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **391** — bounded 73, established 239, open 23, superseded 49, unverified 7
+claims: **393** — bounded 73, established 241, open 23, superseded 49, unverified 7
 
-experiments: **289**
+experiments: **290**
 
 ## Frontier
 
@@ -509,6 +509,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
+* **K-EXT-16** [established]: Three results of an independent toolkit (Leo-Y-Zhang/LiberPrimusAnalysis, one session, September 2026) replicate what this map measured: the doublet statistic on a separate transcription source is 86 of 12 955 pairs = 0.66 %, z -17.4, against our 88 of 12 985 = 0.678 %, z -17.3; key-skip-on-collision is, in their words, the only ciphertext-independent-key construction matching the fingerprint, which is our K-INST-132 reached independently; and their crops of the surviving doublet sites from the page images show both runes normal and identical, so the transcription did not merge them.
+  * Their overall conclusion is narrower than their headline - they say only a chain cipher reproduces the fingerprint while their own fingerprint run says key-skip-on-collision reproduces it too - but the measurements are careful and independently sourced, which is what makes them worth recording: the doublet statistic is the single number this whole campaign's mechanism rests on, and it now has a second transcription behind it. The crop result also bears on K-OPEN-14: the doublets that survive are genuine in the images, so the transcription's retention of 0.1965 is a measurement of the cipher a…
+  * evidence: `docs/UPSTREAM-SYNC-2026-12-13.md`*
 
 ### 2. Excluded families
 
@@ -941,6 +944,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-155** [established]: The decode-then-screen pipeline does not flag noise at page level: decoding 03.jpg's own English with forty random twelve-rune keys through the exact repair decoder and screening the result flags 0 of 258 windows in every trial (mean 0.0000, max 0.0000), against the 1% per-window the threshold allows. Genuine plaintext pages flag 4.4-12.4% of their windows under the same screen, so the two are separated by a factor of ten at the page level and not merely on synthetic windows.
   * Measured because the two halves of the pipeline are separately calibrated and the product is what the corpus numbers actually rest on: the threshold is set on synthetic negatives, the repair decoder is exact on its own fixtures, and nothing until now had put the two together on real English. It is also the control that makes K-INST-154's negative readable - a stored decode flagging 0-1.7 windows of 250 is what a wrong key produces on a page that is known to be English, so the corpus's max of 0.68% is not a weak screen failing to see, it is the screen behaving exactly as it does on noise.
   * evidence: `analysis/lane_523_pagescreen.py`*, `analysis/lane_523_pagescreen.json`*
+* **K-INST-156** [established]: The key-independent exclusion of a periodic key under the repair rule has power only up to about period 15 and none beyond it: measuring the external toolkit's lag-kappa statistic on a repair encipherment of the book's own cleartext gives z 3.75-4.44 at period 13 (null 3.03 +- 0.45 over 200 random streams), 2.88-4.23 at period 7, and 0.73-1.99 at period 20 - invisible at the period in every cell, at 729 and 3000 runes, at repair probabilities 0.8 and 1.0. So partial-period statistics close short periods under the repair rule and say nothing about long ones.
+  * This matters because the map has been reading two closures as if they covered the whole range: upstream's K-COR-69 excludes every rigid period to 300, and the external toolkit excludes periods to 300 by coincidence-at-lag, both on statistics that a repair destroys - the toolkit says so itself for periodic IoC. Against a repairing stream, coincidence at lag is diluted by the alignment shift and by English coincidence decaying with lag, so by period 20 the leak is below the null band. What is left is exact search: periods 12, 14 and 15 are closed that way here (K-INST-128) and the cheap search'…
+  * evidence: `analysis/lane_524_repair_kappa.py`*, `analysis/lane_524_repair_kappa.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2705,6 +2711,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Calibrate the threshold at 1% FPR on 12 001 negatives (uniform runes, shuffles of real text and windows of the book's own cleartext), then count passing windows over a whole page. Controls first: the printed plaintext of 03.jpg and 14.jpg, a 240-rune run of the book's cleartext, a shuffle of it and uniform runes. Then every unsolved block twice - raw ciphertext, and decoded with the best key the corpus lanes stored for it (lengths 12, 14, 15) through the exact repair decoder.
   * result: cleartext 03.jpg 32/258 = 12.4 %, 14.jpg 20/207 = 9.7 %, a cleartext run 10/229 = 4.4 %, while shuffled cleartext and uniform runes give 0/229. All 56 unsolved blocks read 0 passes raw; decoded under their best stored key they read mean 0.0001 and max 0.0068 - i.e. at the null's own rate of 1 % per window. No stored decode is within an order of magnitude of a genuine plaintext page.
   * artifacts: `analysis/lane_523_pagescreen.json`
+* **EXP-529-KAPPA-POWER** [pass] Does the lag-kappa signature of a periodic key survive the repair mechanism - and at which periods does that key-independent test still have power?
+  * method: Encode the book's own cleartext under a periodic key with lane 513's repair encoder, then measure the external toolkit's statistic exactly as it defines it (coincidence at distance, z against 1/29), at periods 7, 13 and 20, repair probabilities 0.8 and 1.0, and lengths 729 and 3000. Null: the best-lag z over 200 random streams of 729 runes, which is their own null.
+  * result: null mean 3.03 sd 0.45. Period 13: z at the period 3.75 (reps 0.8, n=729), 3.94 (0.8, 3000), 4.36 (1.0, 729), 4.44 (1.0, 3000), best-lag 5.45-6.70 - visible. Period 7: 3.69, 4.23, 2.88, 3.56 - visible only at n=3000 and then marginally. Period 20: 0.94, 1.99, 0.73, 1.49 with best-lag 3.59-6.34 - not visible at the period in any cell. Four of twelve cells clear the null band.
+  * artifacts: `analysis/lane_524_repair_kappa.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
