@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **377** — bounded 73, established 226, open 22, superseded 49, unverified 7
+claims: **378** — bounded 73, established 227, open 22, superseded 49, unverified 7
 
 experiments: **279**
 
@@ -13,10 +13,13 @@ experiments: **279**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 26 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-139 — analysis/lane_515_repair_search.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -900,6 +903,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-142** [established]: The repeat suppression is real and pooled at 0.1965 over the fifty-six unsolved blocks, but it is not one global coin: per-block retention runs from 0.107 to 0.691 with a chi-square of 301.1 on 55 degrees of freedom (5.47 per dof), so it varies far beyond binomial noise, and it shows no trend in page order (Spearman +0.150). The boundary between regimes is sharp - cleartext and solved pages hold 0.31 to 0.99, the unsolved run starts at 0.11 to 0.40.
   * What this changes about K-STAT-23: the pooled number stands, the description as a single coin does not, and the overdispersion has an obvious candidate under the repair model - a surviving doublet happens where the plaintext difference matches the key difference, so each block's retention depends on its own hidden key's difference structure, not on the book's. That makes per-block retention a weak but free fingerprint of a block's key, and it means a sweep should compare each block against its own matched null rather than against 0.197, which is what K-INST-141 already moved the map to.
   * evidence: `analysis/lane_518_retention.json`*, `analysis/lane_518_retention.py`*
+* **K-INST-143** [established]: The repair-aware search reaches key length twelve: with the key withheld, a twelve-rune repair plant comes back exactly (hit 1.00, score -2803.5) at eight restarts and 447 s, after six (95 s) and eight (178 s). Its text recovery at twelve is 0.842 rather than 1.0000 - the key is found up to a cyclic rotation, and the reported recovery is the unrotated decode, so the text number at that length is a floor, not the decoder's accuracy.
+  * Three lengths now measured at the same eight restarts: six, eight and twelve, with the price rising 95 s, 178 s, 447 s - roughly linear in the key length at this block size, which is what the Viterbi's L-cubed state would not predict and is worth knowing before sizing a corpus run. The rotation caveat matters for any sweep built on this: a block recovered with hit 1.00 must have its rotation fixed against the phase before its text is scored or believed, or a correct key will read as an 84 per cent decode and be thrown away.
+  * evidence: `analysis/lane_515_repair_search.json`*, `analysis/lane_515_repair_search.py`*
 
 ### 3. Statistics of the enciphered block
 

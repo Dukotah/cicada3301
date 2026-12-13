@@ -1,0 +1,18 @@
+Reach the repair search at twelve, and name the rotation trap before it costs a corpus run
+
+Three lengths now measured at the same eight restarts with the key withheld (EXP-515, K-INST-139, K-INST-143):
+
+    length  repairs  hit    text recovery   price
+    6       5        1.00   1.0000          95 s
+    8       3        1.00   1.0000          178 s
+    12      10       1.00   0.842           447 s
+
+The price rises roughly linearly in the key length at this block size, not with the cube the Viterbi state would suggest -
+useful before sizing a corpus run.
+
+And the twelve-rune result carries a trap worth writing down: the key is recovered up to a cyclic rotation, so the reported
+text recovery is the unrotated decode and reads 0.842 for a key that is exactly right.  Any sweep on this instrument must
+fix each block rotation against the phase before scoring or believing its text, or a correct key will look like an
+eighty-four per cent decode and be discarded.
+
+New: analysis/rec_478.py
