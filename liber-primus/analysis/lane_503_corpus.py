@@ -24,7 +24,7 @@ import lane_417_queue as l417  # noqa: E402
 import pscreen  # noqa: E402
 from lane_503_em_climb import climb_em  # noqa: E402
 
-PATH = os.path.join(HERE, "lane_503_corpus.json")
+PATH = os.environ.get("LP_CORPUS_PATH") or os.path.join(HERE, "lane_503_corpus.json")
 IDX = l384.IDX
 RESTARTS = 256
 
