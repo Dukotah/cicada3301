@@ -1,0 +1,19 @@
+Search the corpus on the complete mechanism
+
+Lane 494 ran the first corpus search under a model that carries both channels the map says the book uses - a bare
+F with no key step, a single advance, a double advance for a dropped rune, all inside one exact Viterbi - on the
+objective K-INST-106 showed to be the sharpest there is (EXP-489, K-INST-107).
+
+Nothing.  Over fifty-six blocks the per-window likelihood runs -13.452 to -12.768 (median -13.351) and the eight
+highest blocks sit at excesses of +0.163, +0.070, +0.058, +0.022, +0.005, -0.060, -0.084 and -0.132 over three
+shuffles of themselves, where a planted key at the mechanism's setting reaches -11.662 - about a unit clear.
+
+The step profile is the cheapest tell and it is now recorded for future candidates: on real blocks the fitted walk
+writes 0.86 bare F's on average (0 to 4) and takes 27 double steps (9 to 47) over a page, where the two solved pages
+need 8 or 2 bare F's and 1 or 0 doubles.  A page that really carries the mechanism shows the book's own F count and a
+handful of doubles; a fitted one shows the opposite.
+
+Four instruments of different kinds - the exhaustive sweep over 594 823 321 keys, the path screen in the deletion
+regime, the cross-instrument consensus, and now the complete mechanism - give one answer on six-rune keys.
+
+New: analysis/lane_494_fbare_corpus.py, analysis/rec_446.py

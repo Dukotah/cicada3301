@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **340** — bounded 70, established 192, open 23, superseded 48, unverified 7
+claims: **341** — bounded 70, established 193, open 23, superseded 48, unverified 7
 
-experiments: **249**
+experiments: **250**
 
 ## Frontier
 
@@ -783,6 +783,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-INST-106** [established]: The F-aware objective - the only one that models both of the mechanism's channels - has the largest margin between a true six-rune key and noise keys of any objective on the map: per window +2.350 on a clean page, +2.058 with interrupters, +1.844 with dropped runes at three and a half per cent, +1.894 at the mechanism's own setting, and +2.414 and +2.962 on the two solved pages, each a fifth to a third of a unit above the zero-inclusive walk and further above the forward walk.
   * This is the objective the corpus should be searched with, and it settles the line of work K-INST-97 started: each time the objective was made to carry one more real channel the margin rose, which is what a correct model does, and the union of channels bolted on without a mechanism went the other way. The margin is also the reason lane 494 exists - a key at the mechanism's setting now has a bigger gap to clear than any screen ever gave it.
   * evidence: `analysis/lane_493_fbare_margin.json`*, `analysis/lane_493_fbare_margin.py`*
+* **K-INST-107** [established]: Searched with the complete mechanism - bare F with no key step, single advance, double advance for a dropped rune, all in one exact Viterbi - no unsolved block carries a six-rune key: over fifty-six blocks the per-window likelihood runs -13.452 to -12.768 (median -13.351) and the eight highest sit at excesses of +0.163 to -0.132 over three shuffles of themselves, where a planted key at the mechanism's setting reaches -11.662. The fitted walks write 0.86 bare F's and 27 double steps a page where the solved pages need 8 or 2 and 1 or 0.
+  * This is the negative the whole instrument line was built for: the first search of the corpus under a model that carries both of the channels the map says the book uses, on the objective that separates a true key better than any other (K-INST-106). It agrees with the exhaustive sweep over 594 823 321 keys on six-rune keys (K-OPEN-20), with the path screen in the deletion regime (K-INST-87), and with the cross-instrument consensus that found no block rising anywhere (K-INST-104) - four instruments of different kinds, one answer. The step profile is the cheapest tell for any future candidate and…
+  * evidence: `analysis/lane_494_fbare_corpus.json`*, `analysis/lane_494_fbare_corpus.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -2381,6 +2384,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Four fixtures - clean, the mechanism's own setting of one and a half per cent bare-F interrupters plus three and a half per cent dropped, interrupters alone, drops alone - and the two solved pages, the true key against twenty random keys under the F-aware likelihood, per window.
   * result: It is the sharpest objective on every case: +2.350 per window clean (against +2.053 for the zero-inclusive walk), +2.058 with interrupters (+1.946), +1.844 with drops (+1.810), +1.894 at the mechanism's setting (+1.705 zero, +1.789 forward), +2.414 on 03.jpg (+2.173) and +2.962 on 14.jpg (+2.660). So the complete model is a fifth to a third of a unit better per window than the best partial one.
   * artifacts: `analysis/lane_493_fbare_margin.json`
+* **EXP-489-FBARE-CORPUS** [negative] K-INST-106 made the F-aware likelihood the sharpest objective on the map - both channels, a margin a fifth to a third of a unit per window better than any partial model. Searched with it, does any block carry a six-rune key at the mechanism's own setting?
+  * method: All fifty-six blocks: coordinate ascent on the F-aware likelihood at key length six, eight restarts and three sweeps, the path screen shortlisting five candidates a position; per-window likelihood, the number of bare F's written and the number of double steps recorded; the eight highest blocks re-read against three shuffles of themselves each.
+  * result: Nothing. Per-window likelihoods run -13.452 to -12.768 with a median of -13.351, and the eight highest blocks sit at excesses of +0.163, +0.070, +0.058, +0.022, +0.005, -0.060, -0.084 and -0.132 against their own shuffles (page 65 highest at -12.768). A planted six-rune key at the mechanism's setting scores -11.662 per window, about a unit above the best block. The step profile says the same: on real blocks the fitted walk writes 0.86 bare F's on average (range 0 to 4) and takes 27 double steps (range 9 to 47) over a page of 240 to 270 runes, where the two solved pages need 8 and 2 bare F's a…
+  * artifacts: `analysis/lane_494_fbare_corpus.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
