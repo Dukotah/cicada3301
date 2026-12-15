@@ -42,11 +42,11 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* — **tier 1 CROSSED twice, independently, 2026-12-14** | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | **tier 1: RETSAM3301 ([#49](https://github.com/Dukotah/cicada3301/issues/49), first by sealed digest, 05:38 UTC) and mak777uh ([#52](https://github.com/Dukotah/cicada3301/issues/52), first open reading, 17:00 UTC)**, one calendar day after opening; tiers 2–3 open, blind baseline still reads 0/3 |
 | **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* — **CROSSED by y22t19053** *([PR #54](https://github.com/Dukotah/cicada3301/pull/54))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | **12/12 at window 60 on two fresh maintainer seeds, mean LCS 1.000, ~10 s** (also 12/12 at 120 and whole sections); contributor reports 113/113 seeds |
 | **C22** | Find T7 on the page *([#48](https://github.com/Dukotah/cicada3301/issues/48); in-house result: no alignment, [`RESULTS.md`](challenges/c22/RESULTS.md))* | humans with the page images, vision models, anyone who reads books | an hour to days | `challenges/c22_t7_location.py` | a boundary type aligning with T7 at Holm-corrected p < 0.01, **or** a complete annotation set and the bound it gives | 0 of 8 types, smallest raw p 0.17 |
-| **C23** | Read a running key you don't have *(heavy lift, opened 2026-12-14)* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | none crossed; in-house pair beam reads sealed tier A 25 %, B 13 %, C 0 % |
-| **C24** | Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14)* | cryptanalysts, lattice and GF(2) people | seconds (tier 1) to open research | `challenges/c24_prng_state.py` | a state whose keystream deciphers a tier exactly (hash match), then a re-run | tier 1 (qualifier) crossed in-house in 2.5 s; tiers 2-4 open |
-| **C25** | The shortest key *(standing, opened 2026-12-14)* | program-search people, anyone with a large model budget | open-ended | `challenges/c25_shortest_key.py` | excess ≥ 20 bits on 3 of 5 sealed mocks; ≥ 30 bits on LP2 is flagged-for-oracle | 0 / 5 mocks; best LP2 excess **−11,366.5 bits** |
-| **C26** | Find the pad in depth *(heavy lift, opened 2026-12-14)* | search and decoding people | days to weeks | `challenges/c26_depth.py` | recall ≥ 0.80 for reuse of ≥ 300 key positions, false-win ≤ 0.05, 40 sealed books | both reference finders 0.00; ceiling 1.00 |
-| **C27** | One door *(organizational, standing, opened 2026-12-14)* | anyone; several good first issues | an hour per gate to a weekend | `challenges/c27_repo_shape.py` | all eight gates green after merge | 1 of 8 gates green (G7) |
+| **C23** | Read a running key you don't have *(heavy lift, [#55](https://github.com/Dukotah/cicada3301/issues/55))* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | none crossed; in-house pair beam reads sealed tier A 25 %, B 13 %, C 0 % |
+| **C24** | Recover a PRNG past its seed space *(heavy lift, [#56](https://github.com/Dukotah/cicada3301/issues/56))* | cryptanalysts, lattice and GF(2) people | seconds (tier 1) to open research | `challenges/c24_prng_state.py` | a state whose keystream deciphers a tier exactly (hash match), then a re-run | tier 1 (qualifier) crossed in-house in 2.5 s; tiers 2-4 open |
+| **C25** | The shortest key *(standing, [#57](https://github.com/Dukotah/cicada3301/issues/57))* | program-search people, anyone with a large model budget | open-ended | `challenges/c25_shortest_key.py` | excess ≥ 20 bits on 3 of 5 sealed mocks; ≥ 30 bits on LP2 is flagged-for-oracle | 0 / 5 mocks; best LP2 excess **−11,366.5 bits** |
+| **C26** | Find the pad in depth *(heavy lift, [#58](https://github.com/Dukotah/cicada3301/issues/58))* | search and decoding people | days to weeks | `challenges/c26_depth.py` | recall ≥ 0.80 for reuse of ≥ 300 key positions, false-win ≤ 0.05, 40 sealed books | both reference finders 0.00; ceiling 1.00 |
+| **C27** | One door *(organizational, standing, [#59](https://github.com/Dukotah/cicada3301/issues/59))* | anyone; several good first issues | an hour per gate to a weekend | `challenges/c27_repo_shape.py` | all eight gates green after merge | 1 of 8 gates green (G7) |
 
 ## How it works
 
@@ -1465,7 +1465,7 @@ The build record and the draft they came from are in [`challenges/drafts/C23-C27
 
 ---
 
-### C23 — Read a running key you don't have *(heavy lift, opened 2026-12-14)*
+### C23 — Read a running key you don't have *(heavy lift, opened 2026-12-14, [#55](https://github.com/Dukotah/cicada3301/issues/55))*
 
 Every running-key negative in this repo names its text: R12-C2's esoteric texts, R26-B's 33 keytexts,
 R42-C1/C3, R44-W2C2. None says anything about a text we never held. When plaintext and key are both natural
@@ -1567,7 +1567,7 @@ method has been reviewed, or on 2027-12-14, whichever is first.
 
 ---
 
-### C24 — Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14)*
+### C24 — Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14, [#56](https://github.com/Dukotah/cicada3301/issues/56))*
 
 Every generator negative in this repo is a **seed sweep**:
 - Round 8 tried 10 validated generators over every Unix-second seed from 2011 to 2015.
@@ -1695,7 +1695,7 @@ excluded for LP2, and the derived-key branch of `VERDICT-OTP-CLASS` stays open f
 
 ---
 
-### C25 — The shortest key *(standing, opened 2026-12-14)*
+### C25 — The shortest key *(standing, opened 2026-12-14, [#57](https://github.com/Dukotah/cicada3301/issues/57))*
 
 LP1's last solved section was keyed by a formula, `φ(prime(n))`: 33 bits of program at an arbitrary start. If LP2's
 pad is anything like that, the key has **low description length**, and that can be tested without guessing the
@@ -1795,7 +1795,7 @@ budget can usefully burn it.
 
 ---
 
-### C26 — Find the pad in depth *(heavy lift, opened 2026-12-14)*
+### C26 — Find the pad in depth *(heavy lift, opened 2026-12-14, [#58](https://github.com/Dukotah/cicada3301/issues/58))*
 
 One-time pads have fallen for exactly one reason in practice: **reuse**. Venona read Soviet traffic because pages of
 pad were used twice. LP2 gives us a reason to suspect sessions. T7 is a 1,649-rune stretch where the filter behaves
@@ -1871,7 +1871,7 @@ per book. The grading run is 40 books.
 
 ---
 
-### C27 — One door *(organizational, standing, opened 2026-12-14)*
+### C27 — One door *(organizational, standing, opened 2026-12-14, [#59](https://github.com/Dukotah/cicada3301/issues/59))*
 
 **This one is housekeeping, and we want it back as a PR.**
 
