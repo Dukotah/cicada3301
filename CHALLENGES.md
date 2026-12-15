@@ -38,9 +38,9 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | *C16* | Re-adjudicate the beam negatives under V-DELETE / V-SILENT *(open since 2026-12-08, claimed by Carcey, [#26](https://github.com/Dukotah/cicada3301/issues/26))* | decoding people | days | `challenges/c11_alt_constructions.py` + the ledger's plant sets | every beam negative re-run under both readable constructions | family 1 (R26-C, R37-U1) merged ([#27](https://github.com/Dukotah/cicada3301/pull/27)): 21 of 22 register × construction cells negative as submitted, 1 not covered; ledger row waits on our re-run |
 | **C17** | Measure the construction space the negatives do not cover *(heavy lift, [#31](https://github.com/Dukotah/cicada3301/issues/31))* | cipher designers, cryptanalysts | weeks | `challenges/c17_construction_space.py` | 3 inequivalent constructions no committed decoder can read | **provisionally CROSSED by RETSAM3301** ([#31](https://github.com/Dukotah/cicada3301/issues/31)): V-PRODUCT, V-PREFIX, V-INTERVAL pass law, opacity (reference beam), readability and hygiene at two sealed seeds; full rev2 stage at those seeds awaiting independent verification ([#31](https://github.com/Dukotah/cicada3301/issues/31)) |
 | **C18** | Audit our own nulls *(heavy lift, [#32](https://github.com/Dukotah/cicada3301/issues/32))* — **bound met by Luxia** ([#44](https://github.com/Dukotah/cicada3301/pull/44)) | statisticians, time-series people | days to weeks | `challenges/c18_null_audit.py` | a statistic separating LP2 from the admitted law, or a 20-direction bound | **bound direction met**: 25/28 and 26/28 pre-registered directions clear stages 1-3 on two sealed seeds (23 on both, ≥ 22 effectively independent), 0/28 flag LP2; discovery direction still open |
-| **C19** | **Write a second implementation of a ledger negative** *([#45](https://github.com/Dukotah/cicada3301/issues/45))* | anyone who can read a spec and write 100 lines of Python | hours to days | `challenges/c19_second_impl.py` | >= 99.5 % agreement with our code on >= 2 targets at a sealed seed, **or** a disagreement that is our bug | none yet; our own reference reimplementation agrees on 6/6 targets |
-| **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | 0 of 3 tiers crossed; blind baseline reads 0/3 |
-| **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | in-house baseline **11–12 / 12 at 120 runes** (qualifier met), **10–11 / 12 at 60 runes**; Vigenère and unknown-offset streams are the gaps |
+| **C19** | **Write a second implementation of a ledger negative** — **CROSSED by branchjosh-arch** *([#45](https://github.com/Dukotah/cicada3301/issues/45), [PR #53](https://github.com/Dukotah/cicada3301/pull/53))* | anyone who can read a spec and write 100 lines of Python | hours to days | `challenges/c19_second_impl.py` | >= 99.5 % agreement with our code on >= 2 targets at a sealed seed, **or** a disagreement that is our bug | **64/64 + 64/64** on `R11-N5-NUMBER-CHANNEL` and `R44-W2C6-P49-CLASSICAL` at the sealed seed (commitment posted first); both rows marked *independently reproduced* |
+| **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* — **tier 1 CROSSED twice, independently, 2026-12-14** | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | **tier 1: RETSAM3301 ([#49](https://github.com/Dukotah/cicada3301/issues/49), first by sealed digest, 05:38 UTC) and mak777uh ([#52](https://github.com/Dukotah/cicada3301/issues/52), first open reading, 17:00 UTC)**, one calendar day after opening; tiers 2–3 open, blind baseline still reads 0/3 |
+| **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* — **CROSSED by y22t19053** *([PR #54](https://github.com/Dukotah/cicada3301/pull/54))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | **12/12 at window 60 on two fresh maintainer seeds, mean LCS 1.000, ~10 s** (also 12/12 at 120 and whole sections); contributor reports 113/113 seeds |
 | **C22** | Find T7 on the page *([#48](https://github.com/Dukotah/cicada3301/issues/48); in-house result: no alignment, [`RESULTS.md`](challenges/c22/RESULTS.md))* | humans with the page images, vision models, anyone who reads books | an hour to days | `challenges/c22_t7_location.py` | a boundary type aligning with T7 at Holm-corrected p < 0.01, **or** a complete annotation set and the bound it gives | 0 of 8 types, smallest raw p 0.17 |
 | **C23** | Read a running key you don't have *(heavy lift, opened 2026-12-14)* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | none crossed; in-house pair beam reads sealed tier A 25 %, B 13 %, C 0 % |
 | **C24** | Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14)* | cryptanalysts, lattice and GF(2) people | seconds (tier 1) to open research | `challenges/c24_prng_state.py` | a state whose keystream deciphers a tier exactly (hash match), then a re-run | tier 1 (qualifier) crossed in-house in 2.5 s; tiers 2-4 open |
@@ -1061,6 +1061,15 @@ statistic is called once per null draw, so budget for roughly 7,000 calls in a s
 
 ### C19 — Second implementation
 
+> **Status 2026-12-15: CROSSED (finish line a) by branchjosh-arch.** Their frozen `my_impl.py`
+> ([PR #53](https://github.com/Dukotah/cicada3301/pull/53), sha256 `d1b23373…c33b81`, committed as
+> `challenges/examples/c19_branchjosh_arch.py`) agrees **64/64 on `R11-N5-NUMBER-CHANNEL` and 64/64 on
+> `R44-W2C6-P49-CLASSICAL`** — decrypts rune-exact, scores to 1e-6, zero disagreements — at the sealed
+> maintainer seed `6308535895204236419`, whose sha256 commitment was posted on
+> [#45](https://github.com/Dukotah/cicada3301/issues/45) before the implementation was frozen. Both ledger
+> rows now carry an `independent_reproduction` note. The other four targets remain open to anyone, as does
+> finish line (b): a disagreement that is our bug.
+
 A ledger negative is only as good as the code that produced it, and a lot of that code is shared. In
 December an outside audit (PR [#39](https://github.com/Dukotah/cicada3301/pull/39), mak777uh) found three
 real defects in our instrument: an escalation gate nothing could reach (`score >= 5.0` on a score that is
@@ -1140,7 +1149,22 @@ implementer and seed. A disagreement that is our bug reopens every row that shar
 
 ---
 
-### C20 — Break a sealed mock book *(heavy lift, opened 2026-12-13)*
+### C20 — Break a sealed mock book *(heavy lift, opened 2026-12-13; **tier 1 CROSSED 2026-12-14**)*
+
+> **Status 2026-12-15: tier 1 was crossed twice, independently, one calendar day after opening.**
+> **RETSAM3301** (+ Dingzhen, [#49](https://github.com/Dukotah/cicada3301/issues/49)) crossed first: at
+> 05:38 UTC they posted a sealed digest, sha256 of `C20-T1/RETSAM3301/2026-12-14:` + the canonical
+> two-digit stream, deliberately withholding the plaintext; verified here 2026-12-15 against the confirmed
+> plaintext — exact match, so they held the committed answer at that timestamp. **mak777uh**
+> ([#50](https://github.com/Dukotah/cicada3301/issues/50) → [#52](https://github.com/Dukotah/cicada3301/issues/52))
+> posted the first open reading at 17:00 UTC: `tier1_read_full.txt`, run here through the committed checker —
+> 1,881 runes, 19/19 blocks, **FULL MATCH**, exit 0. Both pipelines recovered the period-8 key (it spells
+> **MARIGOLD**, rotated) and the 8 spliced interrupters with no key material and no construction details
+> beyond "published family". Ledger row `R49-C20-TIER1-CROSSED`; the reveal record is
+> [`challenges/c20/TIER1-REVEAL.md`](challenges/c20/TIER1-REVEAL.md) (generator source + nonce'd parameters
+> follow from the machine that sealed them). **Tiers 2 and 3 are open and untouched**, and they are where
+> the question now lives: tier 1 says a *published* family of LP2's shape falls in a day; what does LP2
+> have that tier 1 did not?
 
 Every other challenge here hands you the construction family. C11 says "the encipherer deleted runes", C9 says
 "the encipherer inserted nulls", C17 asks you to *invent* the family. Real Liber Primus 2 hands you none of that:
@@ -1243,7 +1267,18 @@ The tiers are ordered by how much we disclose, not by how hard they are.
 
 ---
 
-### C21 — Blind re-solve of LP1
+### C21 — Blind re-solve of LP1 *(**CROSSED 2026-12-15**)*
+
+> **Status 2026-12-15: CROSSED by y22t19053** ([PR #54](https://github.com/Dukotah/cicada3301/pull/54),
+> `challenges/examples/c21_blind_yao/`). Graded here on two fresh maintainer seeds outside the
+> contributor's reported set: **12/12 recovered at window 60 on both, mean normalised LCS 1.000, 9.6 s
+> wall-clock** of the 900 s budget; the 120-rune and whole-section tiers are also 12/12. Anti-cheat scan
+> clean, code reviewed (generic search only: 58 affine maps, keystream families over swept offsets,
+> Vigenère period 2–16 by cycle DP + 4-gram ascent + word-snap polish; LM built from 23 Gutenberg
+> classics shipped in-directory). Ledger row `R49-C21-BLIND-LP1`. **What it changes:** the standing
+> caveat that no pipeline had ever re-derived Cicada's own methods blind is closed — LP1's four method
+> classes are fully recoverable from 60 unlabelled runes. The LP2 negatives can no longer be discounted
+> on "the tools were never calibrated end-to-end"; whatever LP2 is, it is not merely *unattempted*.
 
 Every LP2 negative here rests on pipelines that were validated by being **handed the answer**:
 `tests/validate.py` gives the Vigenère key (DIVINITY, FIRFUMFERENFE) and brute-forces only shifts, and the
@@ -1955,5 +1990,10 @@ gate does not carry that calibration, **C14 is an invitation to break it.**
 | **RETSAM3301** | **C17, provisionally crossed:** three constructions (V-PRODUCT, V-PREFIX, V-INTERVAL), shown not to be compositions of the four known members, pass law, opacity, readability and hygiene at two sealed seeds (rev2 stage awaiting independent verification) — the beam negatives cover fewer constructions than the ledger assumed | [#31](https://github.com/Dukotah/cicada3301/issues/31) |
 
 | **branchjosh-arch** | Resolved the Round 47/48 D/M ambiguity at rune 9877 against the pinned full-res scan: the glyph matches **ᛞ D** (binary-mask IoU **0.931** vs 0.720 for M, threshold-invariant) — confirmed here independently. Canon retained | [#40](https://github.com/Dukotah/cicada3301/issues/40) |
+| **branchjosh-arch** | **Crossed C19**, the first independent reproduction of ledger negatives: a 99-line frozen implementation written from the specs alone agrees **64/64 + 64/64** with our committed code on two target rows at a sealed maintainer seed (decrypts rune-exact, scores to 1e-6) | [PR #53](https://github.com/Dukotah/cicada3301/pull/53), [#45](https://github.com/Dukotah/cicada3301/issues/45), rows `R11-N5-NUMBER-CHANNEL`, `R44-W2C6-P49-CLASSICAL` |
+| **branchjosh-arch** | Exact algebraic exclusion: the lag-six affine map `F(x) = (24−2x) mod 29` has **no fixed one-rune permutation root** (F is a 28-cycle + fixed point H; any G⁶ is an even permutation; the only cycle-type candidate fails gcd), verified here. The intermittent-repair and hidden-state readings stay open | [#51](https://github.com/Dukotah/cicada3301/issues/51) |
+| **RETSAM3301** (+ Dingzhen) | **First to cross C20 tier 1**, one day after it opened: lag-8 coincidence peak → 8-symbol key cycle by short-word shift votes → DP over interrupter/advance choices under a clean-text LM; sealed the answer as a salted digest at 05:38 UTC rather than spoil the tier — verified here, exact match with the committed plaintext | [#49](https://github.com/Dukotah/cicada3301/issues/49), ledger `R49-C20-TIER1-CROSSED` |
+| **mak777uh** | **Crossed C20 tier 1** the same day (first open reading, 17:00 UTC): quadgram climb to the period-8 key — which they then read out as **MARIGOLD** — 8 spliced interrupters located exactly, last block opened as a 52-leaf strict-doublet filter walk; full 19/19 hash match run here from our own tree. Third contribution after the #39 instrument audit | [#50](https://github.com/Dukotah/cicada3301/issues/50), [#52](https://github.com/Dukotah/cicada3301/issues/52), ledger `R49-C20-TIER1-CROSSED` |
+| **y22t19053** | **Crossed C21**: a blind pipeline (affine sweep, offset-swept keystream families, Vigenère cycle-DP + 4-gram ascent + dictionary word-snap) re-solves **all 12 LP1 sections from 60-rune unlabelled windows, 12/12 on two fresh maintainer seeds, mean LCS 1.000, in ~10 s** — the end-to-end calibration the LP2 negatives were missing | [PR #54](https://github.com/Dukotah/cicada3301/pull/54), [#47](https://github.com/Dukotah/cicada3301/issues/47), ledger `R49-C21-BLIND-LP1` |
 
 Your name goes here when a checker says you're done and we confirm it.

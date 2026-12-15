@@ -21,7 +21,7 @@
   "audit"
  ],
  "counts": {
-  "total": 443,
+  "total": 445,
   "by_status": {
    "open": 20,
    "superseded": 5,
@@ -29,7 +29,7 @@
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 150,
+   "measured": 152,
    "audit": 63,
    "inconclusive": 14
   }
@@ -8016,7 +8016,8 @@
     "adjudicator_register": "panel-R36, 12 registers; positive controls planted EN_MODERN/LATIN/GREEK only"
    },
    "x1_r37": "X1/R37: C3's patch text 'English-only/legacy-beam conditional replaced ... remains negative' is corrected: the ORIGINAL result stays an English-only/legacy-beam result (kept above); R37 C3 ADDS a second, re-scored result under the 12-register conditional (three_conditionals_r37_c3, coverage); status unchanged (`measured`).",
-   "r38_c2": "R38 C2 n5n4: top-50 rows re-run at L=240 (L=120 reproduction 200/200 exact): best N5 7.446 (LATIN; screen-N bar 7.376), N4 8.553/8.572 (EN_HALFVOWEL; screen-N bar 6.45); below the N=1e6 bars (9.51/9.15); inside a cipher-derived-key matched null (fixed-config, D=22/30: p 0.74-0.78 / 0.16; X1 recomputed from null_N4/N5.jsonl); decodes are non-language. Flagged-for-oracle bundle pending owner. Verdict unchanged (negative, conditional)."
+   "r38_c2": "R38 C2 n5n4: top-50 rows re-run at L=240 (L=120 reproduction 200/200 exact): best N5 7.446 (LATIN; screen-N bar 7.376), N4 8.553/8.572 (EN_HALFVOWEL; screen-N bar 6.45); below the N=1e6 bars (9.51/9.15); inside a cipher-derived-key matched null (fixed-config, D=22/30: p 0.74-0.78 / 0.16; X1 recomputed from null_N4/N5.jsonl); decodes are non-language. Flagged-for-oracle bundle pending owner. Verdict unchanged (negative, conditional).",
+   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b233736d97bad91bfa0cc5df8b1659e07270df46a5f6cc7e6c57b8c5c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 (decrypts exact, scores to 1e-6) at the sealed maintainer seed 6308535895204236419 (commitment sha256 2fd74db92ee9a69c posted on #45 before the file was frozen)."
   },
   {
    "id": "R11-S1-NUMBER-CHANNEL",
@@ -14510,7 +14511,8 @@
     "p50/p54/p55 classical (p49 only per the X0 item)"
    ],
    "reproduce": "cd liber-primus/analysis/round44/W2-C6-short-pages && python3 classical.py",
-   "reopens_if": "a beam-free full exhaust at k in 4..8 becomes affordable (29^k adjudications), or a non-EN unigram guide is preregistered for the beam"
+   "reopens_if": "a beam-free full exhaust at k in 4..8 becomes affordable (29^k adjudications), or a non-EN unigram guide is preregistered for the beam",
+   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b23373...c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 at the sealed maintainer seed 6308535895204236419 (commitment posted on #45 first)."
   },
   {
    "id": "R44-W2C6-READJUDICATION",
@@ -17720,6 +17722,52 @@
    "reproduce": "gcc -O3 -march=native -shared -fPIC -o liber-primus/analysis/round49/C9-realpage-keyfamilies/libc9_screen.so liber-primus/analysis/round49/C9-realpage-keyfamilies/c9_screen.c -lm && python3 liber-primus/analysis/round49/C9-realpage-keyfamilies/run_c9_realpage.py --mode gate && python3 liber-primus/analysis/round49/C9-realpage-keyfamilies/run_c9_realpage.py --mode search",
    "reopens_if": "A key family outside these 2,202 jobs, a construction other than V-NULL / V-BACK, a plaintext register outside the 11 panel-R36 registers, or evidence that LP2's sections start at different offsets.",
    "notes": "Contributed by Luxia (陆夏, zhangkaige1226@gmail.com, GitHub eighthball888) with Google Antigravity, answering the PR #35 invitation to point C9 machinery at real LP2 section starts; direct companion to Carcey's R48-C11-REALPAGE-KEYFAMILIES (PR #28 / Issue #29). Maintainer re-check 2026-12-13: pre-reg 0f8f99fa precedes results d29c89a5 with zero code/PREREG diff; PREREG sha256 327b544f... verified; 440/440 gate plants (job, offset, sign) regenerated and matched; per-register plant margins checked from committed JSON (V-NULL 1.02-1.80 nats/rune over the bar; V-BACK smallest OE 0.10, CY 0.75, EN_NOVOWEL 0.78). NOT re-run here: c9_screen.c build, gate scores, searches, surrogate nulls (no C compiler at review). Timestamps self-attested. No SWEEPROW (R3) store persisted: top-5 LM scores only. Adds the first reader for V-BACK (backstep beam, max_back 3; median LCS 1.000 at known key); V-BACK itself was already defined in challenges/c9_rejection_loops.py. Credit: Luxia (eighthball888), PR #42."
+  },
+  {
+   "id": "R49-C20-TIER1-CROSSED",
+   "round": "49/C20",
+   "lane": "challenges/c20",
+   "date": "2026-12-14",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C20 tier 1: given only an LP2-shaped ciphertext (1,889 printed runes, doublet rate in LP2's band, spliced F interrupters) and the fact that the family is a published one (periodic-keyword Vigenere through the LP2 doublet filter), can anyone recover the full plaintext? Committed by sha256 before opening (challenges/c20/COMMITMENTS.json).",
+   "threshold": "Full plaintext of the tier, sha256 match against the pre-committed hash (false-win 2^-256 per attempt). Fixed in CHALLENGES.md C20 on 2026-12-13, before any submission.",
+   "positive_control": "passed",
+   "control_detail": "c20_mock_book.py --self-test: a synthetic tier full-matches (exit 0), one wrong rune fails the full hash but credits aligned blocks (exit 2), unrelated text exits 1; published tier files and commitments verify against each other.",
+   "result": "CROSSED twice, independently, on 2026-12-14. (1) RETSAM3301 + Dingzhen (#49, 05:38 UTC, GPT-6.3 Astra Ultra + an independent reimplementation): full digest match, submitted sealed as sha256('C20-T1/RETSAM3301/2026-12-14:'+canonical stream) = 9272970926d3c90f..., verified here 2026-12-15 against the confirmed plaintext - exact match, so they held the committed plaintext at 05:38. Method: lag-8 coincidence peak -> 8-symbol cycle by short-word shift votes -> DP over interrupter/advance choices under a 5-text LM; 2 complete candidates total (16/19 then 19/19), no hash probing. (2) mak777uh (#50 -> #52 17:00 UTC, Mistral Vibe, autonomous): full reading tier1_read_full.txt, run here through the committed checker from our own tree: 1881 runes, 19/19 blocks, FULL MATCH, exit 0. Method: quadgram climb to the period-8 key [20,23,19,24,4,10,6,3], 8 spliced interrupters at printed 77/84/306/325/977/1169/1700/1845, last block opened as a 52-leaf strict-doublet filter walk. Post-hoc readout (mak777uh): the key spells MARIGOLD rotated to start on L; 1,829 one-symbol steps + 51 two-symbol steps = 1,932 key symbols, every (c-p) mod 29 in the cycle.",
+   "coverage": "One tier, one construction (published family, keyword withheld). Says a keyword-Vigenere-through-filter cipher of LP2's shape IS blind-readable by two independent outside pipelines in under a day. Does NOT cover tiers 2-3 (C17-space and off-list constructions), which remain open, and says nothing about LP2's plaintext.",
+   "null": "Blind in-house baseline read 0/3 tiers (challenges/examples/c20_baseline.py); family-aware in-house scans did not locate tier 1's keyword (outside every list held).",
+   "reproduce": "python3 -I -S -B challenges/c20_mock_book.py --tier 1 --plaintext <tier1_read_full.txt from mak777uh/cicada3301 liber-primus/analysis/c20/>",
+   "evidence": [
+    "challenges/c20/COMMITMENTS.json",
+    "challenges/c20/TIER1-REVEAL.md"
+   ],
+   "reopens_if": "The revealed generator source or parameters fail to reproduce the committed hashes (reveal pending from the sealing machine; see TIER1-REVEAL.md).",
+   "notes": "Adjudication order note: both crossings are independent; RETSAM3301's sealed digest timestamp (05:38 UTC) precedes mak777uh's full match (17:00 UTC), and the sealed digest verified exactly, so first-cross credit is RETSAM3301's, with mak777uh's the first open reading and the richer post-hoc analysis (MARIGOLD; no doublet-triggered advance rule in either direction: 0/51 strict advances, 16/16 would-be doublets printed). Instructive nonuniqueness: RETSAM3301's path description (51 advances at would-be repeats) and mak777uh's measurement (0/51 strict) disagree about the advance rule while BOTH re-encode all 1,889 printed runes and hash-match - the digest certifies the plaintext, not the path; several advance schedules produce the same printed stream."
+  },
+  {
+   "id": "R49-C21-BLIND-LP1",
+   "round": "49/C21",
+   "lane": "challenges/examples/c21_blind_yao",
+   "date": "2026-12-15",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C21: can any pipeline re-discover Cicada's OWN published methods (plain shift, atbash+shift, keyword Vigenere with F interrupters, phi(prime) stream) from unlabelled LP1 ciphertext alone - 60-rune windows, shuffled order, zero key material? Every LP2 negative rests on pipelines that were handed the key; this is the end-to-end calibration.",
+   "threshold": "All 12 sections recovered (normalised LCS >= 0.90 each) at --window 60 on a fresh maintainer seed; the in-house baseline best was 10-11/12 at 60. Fixed in challenges/c21_blind_lp1.py before submission.",
+   "positive_control": "passed",
+   "control_detail": "Checker --self-test: oracle 12/12, do-nothing 0/12, key-smuggling cheats rejected by scan_submission; anti-cheat scan of this submission returns [] (no Cicada key in any form, no 6+-rune gematria key run, no 25-char LP1 plaintext overlap; imports numpy + allow-listed stdlib only).",
+   "result": "CROSSED. y22t19053 (PR #54, challenges/examples/c21_blind_yao): graded here on two fresh maintainer seeds not in the contributor's reported set - seed 16677930011475692482: 12/12, mean LCS 1.000, 9.6 s wall of 900; seed 2048226524169118358: 12/12, mean LCS 1.000. Qualifier tiers also clear: --window 120 12/12, --window 0 12/12. Per class at window 60: plain shift 5/5, atbash 3/3, keyed Vigenere+F 3/3, arithmetic keystream+F 1/1. Contributor reported 113/113 seeds at 12/12 including 50 consecutive holdout seeds.",
+   "coverage": "Blind recovery of LP1's four published method classes at L=60 with unknown key phase, stream start (0..5000 swept) and F positions. Does NOT say LP2 is readable: LP2's construction is outside these families (that is what C20 tiers 2-3 and C17 measure). What it changes: the 'our tools were never shown to re-solve LP1 blind' caveat on the LP2 negatives is closed - a committed, key-free pipeline now exists that reads every LP1 method class from 60 runes.",
+   "null": "In-house baseline best 10-11/12 at window 60 (gaps: Vigenere phase and unknown-offset streams), 11-12/12 at 120.",
+   "reproduce": "python3 challenges/c21_blind_lp1.py challenges/examples/c21_blind_yao --seed 16677930011475692482",
+   "evidence": [
+    "challenges/examples/c21_blind_yao/solve.py",
+    "challenges/c21_blind_lp1.py"
+   ],
+   "reopens_if": "A fresh-seed run below 12/12 at window 60, or code review finding key material the scan missed.",
+   "notes": "Contributor: y22t19053 (MacGuffin Works). Security review here: imports numpy + allow-listed stdlib; reads only its own two shipped data files (gp_ngrams.txt 108k lines, gp_words.txt 25k, built from 23 public-domain Gutenberg classics per README); no eval/exec/getattr/dunder escapes; no hardcoded key arrays - the Vigenere key is recovered by cycle DP + 4-gram ascent, the stream family by offset sweep. Runs in the checker's python -I sandbox with the repo-read guard."
   }
  ],
  "round18_merged": "2026-08-26"
