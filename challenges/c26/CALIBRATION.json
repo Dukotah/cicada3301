@@ -1,0 +1,693 @@
+{
+ "measured": "2026-12-14, dev English (_heavy.DEV_ENGLISH), thresholds frozen on tuning seed 7 (80 books), measured on different seeds",
+ "table": [
+  "keyskip, seed 2026121400, 100 books (50 reuse / 50 free)                             | 150-300 | 300-600 | 600-1000 | scored (L>=300) | false-win",
+  "kappa baseline (per-lag coincidence scan, no slides)                                 | 0/30 = 0.00 | 0/33 = 0.00 | 0/43 = 0.00 | L>=300 0/76 = 0.00 [0.0, 0.048] | false-win 0/50",
+  "walk finder (difference-LLR Smith-Waterman, stay/slide)                              | 0/30 = 0.00 | 0/33 = 0.00 | 0/43 = 0.00 | L>=300 0/76 = 0.00 [0.0, 0.048] | false-win 0/50",
+  "perfect walk tracker, must search (oracle z vs Bonferroni bar over 8.4e7 offset pairs) | 0/30 = 0.00 | 7/33 = 0.21 | 25/43 = 0.58 | L>=300 32/76 = 0.42 [0.316, 0.533] | false-win 0/50",
+  "ORACLE: told the true walk, single test (ceiling)                                    | 28/30 = 0.93 | 33/33 = 1.00 | 43/43 = 1.00 | L>=300 76/76 = 1.00 [0.952, 1.0] | false-win 0/50",
+  "V-DELETE (diagnostic), seed 2026121401, 40 books                                    ",
+  "kappa baseline (per-lag coincidence scan, no slides)                                 | 0/11 = 0.00 | 0/14 = 0.00 | 0/10 = 0.00 | L>=300 0/24 = 0.00 [0.0, 0.138] | false-win 1/20",
+  "walk finder (difference-LLR Smith-Waterman, stay/slide)                              | 0/11 = 0.00 | 0/14 = 0.00 | 0/10 = 0.00 | L>=300 0/24 = 0.00 [0.0, 0.138] | false-win 1/20",
+  "perfect walk tracker, must search (oracle z vs Bonferroni bar over 8.4e7 offset pairs) | 0/11 = 0.00 | 0/14 = 0.00 | 3/10 = 0.30 | L>=300 3/24 = 0.12 [0.043, 0.31] | false-win 0/20",
+  "ORACLE: told the true walk, single test (ceiling)                                    | 8/11 = 0.73 | 14/14 = 1.00 | 10/10 = 1.00 | L>=300 24/24 = 1.00 [0.862, 1.0] | false-win 2/20"
+ ],
+ "finish_line": "FINISH LINE: recall >= 0.80 for L >= 300 key positions AND false-win <= 0.05 (40 sealed books, keyskip). Unmoved: the oracle crosses 0.80 between L = 150-200 (0.65) and 200-250 (0.85) (oracle_curve, 1,600 books), so 300 has margin; both reference finders score 0.",
+ "keyskip": {
+  "baseline": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 33,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.104
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 43,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.082
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 76,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.048
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    15.91,
+    16.05,
+    16.2,
+    16.25,
+    16.3
+   ],
+   "threshold": 17.09,
+   "seconds": 254
+  },
+  "walk": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 33,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.104
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 43,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.082
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 76,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.048
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    67.61,
+    67.91,
+    68.08,
+    68.52,
+    69.72
+   ],
+   "threshold": 71.37,
+   "seconds": 483
+  },
+  "perfect_walk_search": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 7,
+     "planted": 33,
+     "recall": 0.212,
+     "wilson": [
+      0.107,
+      0.378
+     ],
+     "detect_recall": 0.212
+    },
+    "600-1000": {
+     "found": 25,
+     "planted": 43,
+     "recall": 0.581,
+     "wilson": [
+      0.433,
+      0.716
+     ],
+     "detect_recall": 0.581
+    }
+   },
+   "finish_recall": {
+    "found": 32,
+    "planted": 76,
+    "recall": 0.421,
+    "wilson": [
+     0.316,
+     0.533
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false
+  },
+  "oracle": {
+   "bands": {
+    "150-300": {
+     "found": 28,
+     "planted": 30,
+     "recall": 0.933,
+     "wilson": [
+      0.787,
+      0.982
+     ],
+     "detect_recall": 0.933
+    },
+    "300-600": {
+     "found": 33,
+     "planted": 33,
+     "recall": 1.0,
+     "wilson": [
+      0.896,
+      1.0
+     ],
+     "detect_recall": 1.0
+    },
+    "600-1000": {
+     "found": 43,
+     "planted": 43,
+     "recall": 1.0,
+     "wilson": [
+      0.918,
+      1.0
+     ],
+     "detect_recall": 1.0
+    }
+   },
+   "finish_recall": {
+    "found": 76,
+    "planted": 76,
+    "recall": 1.0,
+    "wilson": [
+     0.952,
+     1.0
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": true
+  }
+ },
+ "delete": {
+  "baseline": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 11,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.259
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 14,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.215
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 10,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.278
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 24,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ]
+   },
+   "false_win": {
+    "wins": 1,
+    "books": 20,
+    "rate": 0.05,
+    "wilson": [
+     0.009,
+     0.236
+    ]
+   },
+   "n_books": 40,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    14.25,
+    14.47,
+    15.5,
+    15.55,
+    17.5
+   ],
+   "threshold": 17.09,
+   "seconds": 108
+  },
+  "walk": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 11,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.259
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 14,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.215
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 10,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.278
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 24,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ]
+   },
+   "false_win": {
+    "wins": 1,
+    "books": 20,
+    "rate": 0.05,
+    "wilson": [
+     0.009,
+     0.236
+    ]
+   },
+   "n_books": 40,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    64.26,
+    66.69,
+    67.72,
+    69.35,
+    73.19
+   ],
+   "threshold": 71.37,
+   "seconds": 244
+  },
+  "perfect_walk_search": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 11,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.259
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 14,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.215
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 3,
+     "planted": 10,
+     "recall": 0.3,
+     "wilson": [
+      0.108,
+      0.603
+     ],
+     "detect_recall": 0.3
+    }
+   },
+   "finish_recall": {
+    "found": 3,
+    "planted": 24,
+    "recall": 0.125,
+    "wilson": [
+     0.043,
+     0.31
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 20,
+    "rate": 0.0,
+    "wilson": [
+     -0.0,
+     0.161
+    ]
+   },
+   "n_books": 40,
+   "errors": 0,
+   "finish_met": false
+  },
+  "oracle": {
+   "bands": {
+    "150-300": {
+     "found": 8,
+     "planted": 11,
+     "recall": 0.727,
+     "wilson": [
+      0.434,
+      0.903
+     ],
+     "detect_recall": 0.727
+    },
+    "300-600": {
+     "found": 14,
+     "planted": 14,
+     "recall": 1.0,
+     "wilson": [
+      0.785,
+      1.0
+     ],
+     "detect_recall": 1.0
+    },
+    "600-1000": {
+     "found": 10,
+     "planted": 10,
+     "recall": 1.0,
+     "wilson": [
+      0.722,
+      1.0
+     ],
+     "detect_recall": 1.0
+    }
+   },
+   "finish_recall": {
+    "found": 24,
+    "planted": 24,
+    "recall": 1.0,
+    "wilson": [
+     0.862,
+     1.0
+    ]
+   },
+   "false_win": {
+    "wins": 2,
+    "books": 20,
+    "rate": 0.1,
+    "wilson": [
+     0.028,
+     0.301
+    ]
+   },
+   "n_books": 40,
+   "errors": 0,
+   "finish_met": false
+  }
+ },
+ "oracle_curve": {
+  "seed": 99,
+  "books": 1600,
+  "bins": [
+   {
+    "L": "150-200",
+    "n": 202,
+    "median_pairs": 165,
+    "oracle_recall": 0.649,
+    "search_bar_z": 6.41,
+    "perfect_walk_search_recall": 0.0
+   },
+   {
+    "L": "200-250",
+    "n": 178,
+    "median_pairs": 213,
+    "oracle_recall": 0.854,
+    "search_bar_z": 6.37,
+    "perfect_walk_search_recall": 0.0
+   },
+   {
+    "L": "250-300",
+    "n": 170,
+    "median_pairs": 262,
+    "oracle_recall": 0.9,
+    "search_bar_z": 6.34,
+    "perfect_walk_search_recall": 0.012
+   },
+   {
+    "L": "300-350",
+    "n": 89,
+    "median_pairs": 310,
+    "oracle_recall": 0.966,
+    "search_bar_z": 6.32,
+    "perfect_walk_search_recall": 0.022
+   },
+   {
+    "L": "350-400",
+    "n": 71,
+    "median_pairs": 357,
+    "oracle_recall": 0.972,
+    "search_bar_z": 6.31,
+    "perfect_walk_search_recall": 0.014
+   },
+   {
+    "L": "400-450",
+    "n": 92,
+    "median_pairs": 402,
+    "oracle_recall": 0.978,
+    "search_bar_z": 6.29,
+    "perfect_walk_search_recall": 0.076
+   },
+   {
+    "L": "450-500",
+    "n": 87,
+    "median_pairs": 448,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.28,
+    "perfect_walk_search_recall": 0.115
+   },
+   {
+    "L": "500-550",
+    "n": 85,
+    "median_pairs": 496,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.27,
+    "perfect_walk_search_recall": 0.188
+   },
+   {
+    "L": "550-600",
+    "n": 102,
+    "median_pairs": 542,
+    "oracle_recall": 0.99,
+    "search_bar_z": 6.27,
+    "perfect_walk_search_recall": 0.294
+   },
+   {
+    "L": "600-650",
+    "n": 65,
+    "median_pairs": 591,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.26,
+    "perfect_walk_search_recall": 0.385
+   },
+   {
+    "L": "650-700",
+    "n": 62,
+    "median_pairs": 632,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.25,
+    "perfect_walk_search_recall": 0.323
+   },
+   {
+    "L": "700-750",
+    "n": 79,
+    "median_pairs": 686,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.25,
+    "perfect_walk_search_recall": 0.481
+   },
+   {
+    "L": "750-800",
+    "n": 66,
+    "median_pairs": 735,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.24,
+    "perfect_walk_search_recall": 0.5
+   },
+   {
+    "L": "800-850",
+    "n": 56,
+    "median_pairs": 781,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.24,
+    "perfect_walk_search_recall": 0.536
+   },
+   {
+    "L": "850-900",
+    "n": 71,
+    "median_pairs": 826,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.23,
+    "perfect_walk_search_recall": 0.69
+   },
+   {
+    "L": "900-950",
+    "n": 70,
+    "median_pairs": 871,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.23,
+    "perfect_walk_search_recall": 0.729
+   },
+   {
+    "L": "950-1000",
+    "n": 66,
+    "median_pairs": 922,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.23,
+    "perfect_walk_search_recall": 0.803
+   },
+   {
+    "L": "1000-1000",
+    "n": 3,
+    "median_pairs": 946,
+    "oracle_recall": 1.0,
+    "search_bar_z": 6.22,
+    "perfect_walk_search_recall": 0.667
+   }
+  ],
+  "note": "oracle_recall: single-test oracle (z > 2.33) by 50-key-position bin; perfect_walk_search_recall: same statistic, exact-tail Bonferroni bar at alpha = 0.05 / 8.39e7 (walk known, offsets searched)"
+ },
+ "thresholds": {
+  "tuning_seed": 7,
+  "tuning_books": 80,
+  "baseline": {
+   "threshold": 17.09,
+   "null_maxima_top5": [
+    16.065,
+    16.289,
+    17.084,
+    17.422,
+    17.725
+   ]
+  },
+  "walk": {
+   "threshold": 71.37,
+   "gap": 2.0,
+   "bias": 0.0,
+   "null_maxima_top5": [
+    67.231,
+    70.351,
+    71.365,
+    75.996,
+    79.119
+   ],
+   "grid": "gap {1,2,4} x bias {0,0.02,0.04} on seed 11 (8 books): no setting put any plant record above the null maxima"
+  },
+  "oracle": {
+   "z_single": 2.33
+  }
+ },
+ "information_budget": {
+  "walk_slide_rate_per_rune": "~0.056 (each side skips ~0.028/rune at EXACT_SUPP)",
+  "walk_entropy_nats_per_rune": "~0.25",
+  "difference_statistic_info_nats_per_rune": {
+   "unigram": 0.026,
+   "bigram": 0.028,
+   "trigram": 0.031,
+   "4gram(biased up, sparse)": 0.046
+  },
+  "consequence": "any statistic on C[t]-C[s] alone carries ~10x less information per rune than the walk costs to track; even a finder handed the walk (row 3) reaches 0.80 only at L ~ 950-1000. Crossing at L >= 300 needs a joint two-plaintext language model (C23-type machinery)."
+ },
+ "lp2": {
+  "baseline": "no claims above 17.09 (max raw 13.36 fwd and rev; 21/40 dev null books score higher)",
+  "walk": "no claims above 71.37 (max raw 68.01 fwd / 67.06 rev; 4/40 and 5/40 dev null books score higher)"
+ },
+ "compute": "baseline ~4 s/book, walk ~10 s/book, oracle < 0.1 s/book (one laptop core, numpy)"
+}

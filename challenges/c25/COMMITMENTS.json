@@ -1,0 +1,66 @@
+{
+ "challenge": "C25 The shortest key",
+ "date": "2026-12-14",
+ "generator_source_sha256": "43211dd015709cdbc8ce9d31e76c4da421a3ab03989b4ae9e068769ef104b0fb",
+ "keylang_sha256": "c15b1a0e7a85779e7180066638994ff6ce752b3157c063fd907f0d0fd0bc6407",
+ "codelength_sha256": "fbf953db9d6b08b0c682329d4697f476b5e906482fac8f9e868a004db8dabe44",
+ "encipher_sha256": "2fecc5e33c3f0c390c7aeea17a699486d224c92bea666cb65131ae9bc901d83e",
+ "mocks": {
+  "1": {
+   "cipher_file": "mock1.txt",
+   "cipher_file_sha256": "415370b3196d205afd4283bc0b3543dbf1923f0deab73de063e81055c18cb667",
+   "printed_runes": 2400,
+   "plaintext_sha256": "e4b8e468c6c2aedb66e444be2b5ea4961c1def7831ea6c22913af6432d2e0ddb",
+   "plaintext_serialization": "every plaintext symbol enciphered up to the last printed rune, 2 decimal digits each (00-28 runes, 29 = word space where the construction has one)",
+   "key_sha256": "c0719ee8a65514db72f9a392da212333420a13d8cf131a93198d8473aac60467",
+   "key_serialization": "sha256(nonce_hex + '|' + canonical program string as keylang.Program.__str__)",
+   "program_bits_band": "30-39",
+   "params_sha256": "922217b7dc3d88eadb055c424512190d1815aa9c21e9b083c3da0f0a57a0aa5f"
+  },
+  "2": {
+   "cipher_file": "mock2.txt",
+   "cipher_file_sha256": "71a002bf894b7643a62aa0a665e78244ebf8a75514c9aa3abf650a3ac69f2af8",
+   "printed_runes": 3100,
+   "plaintext_sha256": "f1246c59d9030a47f36bbadf6d8e64d1604826da010f7d62629424906f1cc99c",
+   "plaintext_serialization": "every plaintext symbol enciphered up to the last printed rune, 2 decimal digits each (00-28 runes, 29 = word space where the construction has one)",
+   "key_sha256": "06d355432027dae5ab733e36f9a365897b33caae3387026579b61af8beb1f015",
+   "key_serialization": "sha256(nonce_hex + '|' + canonical program string as keylang.Program.__str__)",
+   "program_bits_band": "50-59",
+   "params_sha256": "cfaa6bbf18d7e41e3f9f3cd50c1144cf43897330d7ed9d0234e1be70ca3f43e0"
+  },
+  "3": {
+   "cipher_file": "mock3.txt",
+   "cipher_file_sha256": "ed0f8fc9679a0438e07736ffd52567994e7153658a8895112f28c058e3598b1a",
+   "printed_runes": 2800,
+   "plaintext_sha256": "a20b6da4301ec94168b1636a7cb34e0156307a4a07d0e0e78f53655f79d65273",
+   "plaintext_serialization": "every plaintext symbol enciphered up to the last printed rune, 2 decimal digits each (00-28 runes, 29 = word space where the construction has one)",
+   "key_sha256": "c2c8d51a9c638ab49c45474d27047a20a84fbce219ea1ce59847d84992a8d0b7",
+   "key_serialization": "sha256(nonce_hex + '|' + canonical program string as keylang.Program.__str__)",
+   "program_bits_band": "60-69",
+   "params_sha256": "b16427efa04990fb320c715bd827c1202314c765f5cca7037bc2e8069ee3e4ad"
+  },
+  "4": {
+   "cipher_file": "mock4.txt",
+   "cipher_file_sha256": "fab4af957e8c1fcbfd8368a1490449747e08983734f5e8cf31fe9cbe1b93fc22",
+   "printed_runes": 3600,
+   "plaintext_sha256": "7d5d6b0d313b0a5b5d05bca28c52d9988fecbd81226cdd4558f106417c5b21b8",
+   "plaintext_serialization": "every plaintext symbol enciphered up to the last printed rune, 2 decimal digits each (00-28 runes, 29 = word space where the construction has one)",
+   "key_sha256": "230cc1b4959e6c1757c21979654be84d34d8d2fd510931a2b2340ee6941c52ed",
+   "key_serialization": "sha256(nonce_hex + '|' + canonical program string as keylang.Program.__str__)",
+   "program_bits_band": "50-59",
+   "params_sha256": "8839ce58d66185fb3f2f769431b3facdae7c8dd6e97bdd60dc0b897513562d4d"
+  },
+  "5": {
+   "cipher_file": "mock5.txt",
+   "cipher_file_sha256": "664f60ad58884dda54e8b43841d494c866325f020a86017fd6df9e426baf39e5",
+   "printed_runes": 4000,
+   "plaintext_sha256": "3a7346b172fda21199c0c5a52e56c14d652925186641496bbaf1e9a214af39d2",
+   "plaintext_serialization": "every plaintext symbol enciphered up to the last printed rune, 2 decimal digits each (00-28 runes, 29 = word space where the construction has one)",
+   "key_sha256": "b0a74a3fc0e9eeccaa6c1c878f6424a85f401f297ee4d61a20750d3716cdf57e",
+   "key_serialization": "sha256(nonce_hex + '|' + canonical program string as keylang.Program.__str__)",
+   "program_bits_band": "70-79",
+   "params_sha256": "70cf8d2e2f65b7b8d805095730f47e59702c4fc618f72a93cdae3f7316c7796f"
+  }
+ },
+ "reveal": "each mock's program, nonce, params and plaintext are revealed when it is crossed and reviewed, or 12 months after 2026-12-14, whichever is first"
+}

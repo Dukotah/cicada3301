@@ -1,7 +1,7 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is twenty-two problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C6, C9, C11,
+What it offers instead is twenty-seven problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C6, C9, C11,
 C13 and C18 already crossed, C16 claimed and running) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
@@ -42,6 +42,11 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | 0 of 3 tiers crossed; blind baseline reads 0/3 |
 | **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | in-house baseline **11–12 / 12 at 120 runes** (qualifier met), **10–11 / 12 at 60 runes**; Vigenère and unknown-offset streams are the gaps |
 | **C22** | Find T7 on the page *([#48](https://github.com/Dukotah/cicada3301/issues/48); in-house result: no alignment, [`RESULTS.md`](challenges/c22/RESULTS.md))* | humans with the page images, vision models, anyone who reads books | an hour to days | `challenges/c22_t7_location.py` | a boundary type aligning with T7 at Holm-corrected p < 0.01, **or** a complete annotation set and the bound it gives | 0 of 8 types, smallest raw p 0.17 |
+| **C23** | Read a running key you don't have *(heavy lift, opened 2026-12-14)* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | none crossed; in-house pair beam reads sealed tier A 25 %, B 13 %, C 0 % |
+| **C24** | Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14)* | cryptanalysts, lattice and GF(2) people | seconds (tier 1) to open research | `challenges/c24_prng_state.py` | a state whose keystream deciphers a tier exactly (hash match), then a re-run | tier 1 (qualifier) crossed in-house in 2.5 s; tiers 2-4 open |
+| **C25** | The shortest key *(standing, opened 2026-12-14)* | program-search people, anyone with a large model budget | open-ended | `challenges/c25_shortest_key.py` | excess ≥ 20 bits on 3 of 5 sealed mocks; ≥ 30 bits on LP2 is flagged-for-oracle | 0 / 5 mocks; best LP2 excess **−11,366.5 bits** |
+| **C26** | Find the pad in depth *(heavy lift, opened 2026-12-14)* | search and decoding people | days to weeks | `challenges/c26_depth.py` | recall ≥ 0.80 for reuse of ≥ 300 key positions, false-win ≤ 0.05, 40 sealed books | both reference finders 0.00; ceiling 1.00 |
+| **C27** | One door *(organizational, standing, opened 2026-12-14)* | anyone; several good first issues | an hour per gate to a weekend | `challenges/c27_repo_shape.py` | all eight gates green after merge | 1 of 8 gates green (G7) |
 
 ## How it works
 
@@ -1402,6 +1407,502 @@ so the checker will not change under you; a maintainer re-runs at the final fami
 
 **Rough cost:** the checker runs in a second. The cost is the annotation: about an hour per page
 with the image open, and two readers.
+
+---
+
+## Five harder ones (opened 2026-12-14)
+
+Outside contributors now arrive with frontier models and real compute: C2, C5b, C9, C11, C13 and C18 each fell
+within days of opening. C23-C26 are built to take serious compute, and each one aims at a **solve path**. A crossing
+gives an attack that we then run on LP2 itself. If nobody crosses, the measured bound replaces a stack of
+narrower negatives:
+
+| | the solve path it opens | what a crossing (or a measured bound) replaces |
+|---|---|---|
+| **C23** | the key is a text we never held | ~10 named-text running-key rows (R12-C2, R26-B, R40-C1, R42-C1/C3 ...) |
+| **C24** | the key is a generator with a big state | seed-space-bounded sweeps (R8 SEED, R19-G1, R32-R38 orbits, M1 8 x 2^32, R49 PHP) |
+| **C25** | the key is a short formula, as LP1's φ(prime) was | per-family arithmetic sweeps (B-03, C21's stream class) |
+| **C26** | the pad, or part of it, was reused | page-pair and page-reset tests (R44-W2C2, the R39 page reset) |
+| **C27** | every contributor's agent stops burning its budget on navigation | n/a: this one is housekeeping, and we want it back as PRs |
+
+Every one shipped with its `--self-test` and a calibration measured before publication (the rule on us, below).
+The build record and the draft they came from are in [`challenges/drafts/C23-C27-DRAFT.md`](challenges/drafts/C23-C27-DRAFT.md).
+
+---
+
+### C23 — Read a running key you don't have *(heavy lift, opened 2026-12-14)*
+
+Every running-key negative in this repo names its text: R12-C2's esoteric texts, R26-B's 33 keytexts,
+R42-C1/C3, R44-W2C2. None says anything about a text we never held. When plaintext and key are both natural
+language, `c = p + k (mod 29)` is a sum of two streams with strong statistics, and a decoder that models both can
+pull them apart without the key text (Viterbi over pairs of language-model states; Griffing 2006). LP2 adds the
+**doublet filter**: a would-be doublet makes the encipherer skip key characters (keyskip) or the cipher loses runes
+(V-DELETE). Carcey's hidden-step beam (C11) handles that **with the key in hand**. C23 asks for it with **neither
+stream known**.
+
+**What you get.** `challenges/c23/tier{A..E}.txt`, 2,811 to 3,336 printed runes each, LP2 transcription format
+(`-` word and `.` sentence, which are the plaintext's boundaries; `/` line; `%` page; `#` lines are a header note).
+Plaintext and key are **different** public-domain texts, neither in this repo, lightly edited as in C20. Sign
+`c = p + k mod 29`, Gematria Primus, letters only in the key.
+
+| tier | plaintext | key | construction |
+|---|---|---|---|
+| **A** | English | English | none (classical running key; the **qualifier**) |
+| **B** | English | English | keyskip at LP2's strength (`EXACT_SUPP` 0.807; prints 0.59 % doublets) |
+| **C** | English | English | V-DELETE: strict filter, then each cipher rune deleted (with its plaintext and key symbol) with p = 0.187 |
+| **D** | English | **Latin** | keyskip |
+| **E** | English | English, **KJV register** | keyskip, plus null **F-interrupters** (~2 per 100 printed runes) |
+
+**Interrupters (tier E), LP1's rule:** an extra ᚠ printed inside a word, not enciphered, consuming no key symbol,
+carrying no plaintext, never next to a printed ᚠ. Not every ᚠ is one.
+
+**The plaintext** is the rune string actually enciphered and printed: for C the survivors of the deletion, for E
+the plaintext without interrupters. It always has exactly one rune per enciphered printed rune.
+
+**Task:** recover the plaintext of a tier. Any method, any model, any hardware. The recovered key is not graded,
+but it is the evidence that your decode is not the language model talking to itself, and we will ask for it.
+
+**Check:**
+
+```bash
+python challenges/c23_running_key.py --tier B --plaintext my_reading.txt       # runes or Latin letters
+python challenges/c23_running_key.py --dev-tier B --seed 7                     # unsealed practice tier
+python challenges/c23_running_key.py --dev-tier B --seed 7 --plaintext r.txt   # score it locally
+python challenges/c23_running_key.py --self-test
+```
+
+Commitments (`challenges/c23/COMMITMENTS.json`): SHA-256 of the whole plaintext (C20's serialization), plus one hash
+per **25-rune block**, computed as SHA-256 of `"C23|<tier>|<b>|" + block`. Because the block index is inside the hash,
+a block counts only at its own position, and only once. The real hashes sit among decoys in a sorted set of 180.
+Also committed: the generator's SHA-256, the construction module's SHA-256, per-tier parameter hashes with a private
+128-bit nonce, a salted hash of each tier's real block count, and the date. The plaintext length is no secret: it
+equals the printed count for A-D and is at most that for E. So the checker reports matched blocks over
+ceil(printed / 25), which is exact for A-D and a lower bound for E. Exit `0` = full match, `2` = ≥ 60 % of blocks,
+`3` = some blocks, `1` = none. Submitting the key stream earns nothing.
+
+`--dev-tier` builds unsealed tiers from any seed with the same code. It uses the repo's dev English
+(`_heavy.DEV_ENGLISH`), the Latin Aeneid (D) and the KJV (E), and scores a reading by positional accuracy, LCS and
+aligned blocks.
+
+**Finish line:** a tier with **≥ 60 % of its 25-rune blocks matched** (about 95 % per-rune accuracy). We then re-run
+your code on a freshly sealed tier of the same construction, and it must clear 60 % again. **Tier B or C crossed is
+the headline.** Our measurement says what each means: B is the first filtered rung, and C is the wall. Tier A is the
+qualifier.
+
+**Calibration (the rule on us, measured 2026-12-14):**
+- **Unrelated text:** 248,000 blocks against all five tiers gave 0 matches.
+- **Key as plaintext:** submitting the true key gave 0 blocks on every tier.
+- **In-house baseline** (`challenges/examples/c23_baseline.py`): a 6-gram Witten-Bell pair beam, width 3,000, about 3
+  CPU-minutes per tier. The plaintext model puts word spaces at the printed marks and the key model doesn't, which
+  breaks the P/K swap. It was trained only on repo texts that are not tier sources.
+
+| tier | dev tiers (2 seeds): positional accuracy / blocks | sealed tier: blocks |
+|---|---|---|
+| A | 0.86, 0.74 / 42 %, 17 % | **33 / 131 (25 %)** |
+| B | 0.76, 0.78 / 21 %, 23 % | 16 / 122 (13 %) |
+| C | 0.31, 0.34 / 0 %, 0 % | 0 / 134 |
+| D (Latin model) | 0.52, 0.53 / 3 %, 4 % | 15 / 113 (13 %) |
+| E (null-aware) | LCS 0.84, 0.83, but misjudged nulls break alignment / 5 %, 4 % | 1 / 121 |
+
+On the same passage and key, keyskip costs this decoder ~8 points of accuracy and a third of its blocks, and
+V-DELETE takes it to zero. A blind decoder never anchors on the key's position, so keyskip only thins the key
+stream; deletion damages both streams. No tier is crossed by our baseline.
+
+**What a crossing changes.** We run your decoder over LP2 under keyskip and V-DELETE, with the panel's 12 registers
+as plaintext models. A read goes to `verify_solution.py` and the human oracle. No read at measured power is the first
+*text-agnostic* running-key negative, which replaces roughly ten text-specific rows and closes R12-C2. If nobody
+crosses B or C, every running-key row stays text-specific and the corpus lanes stay alive.
+
+**Reveal policy:** a tier is revealed (generator, texts, nonce, salts, plaintext, key) when it is cracked and the
+method has been reviewed, or on 2027-12-14, whichever is first.
+
+**Before you start:**
+- Read `AGENTS.md` §1 and §4, rows `L7-B-BEAM-ENVELOPE`, `R26-B-KEYTEXT-RUNNINGKEY-SKIPAWARE` and
+  `R44-W2C2-PAGE-PAIRS`, and §C11 (`examples/c11_beam_hidden_rev2.py`).
+- `P + K = K + P`. If your streams come back swapped, swap them yourself: the key earns nothing.
+- A neural LM is welcome, but it must not be trained or prompted on text found after seeing a partial read (C20's
+  rule). Say which models you used.
+
+**Copy-paste prompt for your agent:**
+
+> Read CHALLENGES.md §C23 in github.com/Dukotah/cicada3301. Build a decoder that separates a running-key cipher
+> c = p + k mod 29 (Gematria Primus) into its two natural-language streams when the encipherer skipped key
+> characters (keyskip) or deleted runes (V-DELETE) to avoid doublets. Beat `examples/c23_baseline.py` on
+> `--dev-tier` first. Report per-tier block matches from the checker, the models used, and the recovered key.
+
+---
+
+### C24 — Recover a PRNG past its seed space *(heavy lift, opened 2026-12-14)*
+
+Every generator negative in this repo is a **seed sweep**:
+- Round 8 tried 10 validated generators over every Unix-second seed from 2011 to 2015.
+- M1 did 8 generators x 2^32 seeds.
+- Round 49 did PHP `mt_rand` over the full 2^32.
+- R32-R38 walked the bash `$RANDOM` auto-seed orbits.
+
+All of them assume the state comes from a **small seed** and that the keystream starts at or near the first output.
+None of them covers a generator whose state is **larger than its seed**: Python 2.7 `random` seeded from
+`os.urandom` (19,937 bits), glibc `random()` after `setstate()` (31 x 32 bits), or Java's 48-bit `Random` from an
+arbitrary long. And none of them solves for the state **algebraically**.
+
+A 2013 script that does `random.choice(RUNES)` is the most plausible way a programmer would have made a pad, and its
+state cannot be brute-forced. But these generators are not cryptographic. glibc's `random()` is an additive lagged
+Fibonacci generator, so its keystream obeys `k[i] - k[i-3] - k[i-31] (mod 29) ∈ {0, 1, 21, 22}` whatever the state.
+We measured that on real glibc: 0 and 21 each come up about 37.5 % of the time, 1 and 22 each about 12.5 %, and
+nothing else ever appears.
+
+**What you get.** Four sealed ciphertexts, `challenges/c24/tier{1..4}.txt`. Each is enciphered `c = p + k mod 29`
+over held-out, lightly edited English under the keyskip filter at `EXACT_SUPP`, with a keystream from a named
+generator and a **secret, full-size state**. Under the filter, a key symbol that would print a doublet is skipped
+with probability ~0.807, and printed rune i always carries plaintext rune i.
+
+| tier | generator, exactly as called | state | runes | extra |
+|---|---|---|---|---|
+| **1** | Java `new Random(seed).nextInt(29)` | 48-bit | 2,000 | a 60-rune crib (`tier1_crib.json`) at cipher position 1108 |
+| **2** | Java, as tier 1 | 48-bit | 4,000 | no crib, **no word marks** |
+| **3** | glibc `random() % 29` after `setstate()` on a 128-byte TYPE_3 buffer of random words | 31 x 32 bits | 4,000 | none |
+| **4** | Python 2.7 `random.choice(29 runes)` (`int(random() * 29)`, MT19937) after `random.seed()` from urandom | 19,937 bits | 12,956 (LP2's length) | none |
+
+`challenges/c24/generators.py` holds pure-Python ports, byte-exact against outputs produced by the real runtimes and
+pinned in `challenges/c24/vectors.json`:
+- **Java:** OpenJDK 1.7.0_352 and 25.0.5.
+- **glibc:** EGLIBC 2.15 (Ubuntu 12.04) and glibc 2.43.
+- **Python:** 2.7.18.
+
+The cases include Java's `nextInt` rejection loop, srandom seeds ≥ 2^31 and explicit `setstate` buffers. You don't
+have to trust our port: `make_vectors.py` rebuilds the vectors.
+
+**Task:** recover the generator state and submit it as JSON. The schema is in the checker's docstring: `state48`
+for Java, `words31` for glibc, `mt` + `pos` = `getstate()[1]` for Python 2.7, and an optional `discard`. Any state
+whose keystream deciphers the tier counts.
+
+```bash
+python challenges/c24_prng_state.py --tier 3 --state my_state.json
+python challenges/c24_prng_state.py --dev-tier 3 --seed 11 --write dev3/    # unsealed practice tier + its answer
+python challenges/c24_prng_state.py --dev-tier 3 --seed 11 --state s.json   # check a state on that dev tier
+python challenges/c24_prng_state.py --self-test
+```
+
+**How the check is exact.** Even with the right key, a keyskip cipher is ambiguous at about 1 rune in 29: "key j used"
+and "key j skipped because it would have printed a doublet, key j+1 used" both fit. The checker does not guess. It
+lists **every** skip pattern consistent with your keystream inside each 100-rune block (about 35 per block) and keeps
+the one that hashes to the committed block hash (`COMMITMENTS.json`, ordered; same serialization as C20). There is no
+language model and no beam, and the filter's coin plays no part. Exit `0` = the whole tier deciphers and the
+plaintext hash matches; `1` = it doesn't (you are told how many leading blocks deciphered); `3` = malformed state file.
+
+**Calibration (the rule on us):** the gate is a chain of SHA-256 matches, so a false win is a hash collision.
+`--self-test` shows it working:
+- every port matches every real-runtime vector;
+- the true state passes on dev tiers of every generator;
+- one flipped state bit, or a discard off by one, fails;
+- 200 random glibc states decipher 0 blocks;
+- malformed files are rejected with a message saying what is wrong.
+
+**Finish line:** for a tier, the plaintext hash match from your state, then a write-up of the method. We re-run the
+method on a freshly sealed tier of the same generator, within 10x your reported compute. **Tiers 3 and 4 are the
+prize.** Neither can be enumerated, so crossing one means the attack really solves for state.
+
+**Baseline (in-house, 2026-12-14):**
+
+| attacker | tier 1 | tier 2 | tier 3 | tier 4 |
+|---|---|---|---|---|
+| the repo's seed sweeps (2^32 seeds, offset ≤ 2^20) | out of reach: the state is not seed-derived | 0: the sealed seed was checked to be ≥ 2^32 | 0: 2^52 of 2^992 states | 0: 2^52 of 2^19,937 |
+| `examples/c24_tier1_attack.py` (lattice, one CPU core) | **crossed in 2.5 s** (10/10 dev tiers in 1.5-9.7 s) | needs a crib | n/a | n/a |
+| `examples/c24_tier2_wordcrib.py` (long-word dictionary crib + the same lattice) | n/a | **6/6 dev tiers in 5-16 s when word marks are printed**, so the sealed tier 2 prints none; the obvious extension without marks is estimated (not run) at 0.1-4.6 CPU-hours | n/a | n/a |
+
+Read this honestly:
+- **Tier 1 is a qualifier that is already met.** `nextInt(29)` is the state's top 31 bits mod 29. With the low 17
+  bits fixed, each output pins an affine function of the high bits mod 2^31 into a window 1/29 wide. That is a
+  hidden-number lattice: reduced once, then solved for all 2^17 low parts at once.
+- **Tier 2 is a crib-free 48-bit problem.** We removed the word marks, because with them it is tier 1 again.
+
+**The fingerprint survives the filter, weakly** (`examples/c24_glibc_lag_distinguisher.py`, 200 plants per row). The
+statistic is a log-likelihood ratio on `c[i] - c[i-3] - c[i-31]`, against a uniform-key null under the same filter.
+Power is the per-plant detection rate at a 5 % false-positive rate:
+
+| runes | no filter | keyskip, blind | keyskip, skips told (ceiling) |
+|---|---|---|---|
+| 4,000 | z 3.84, power 0.98 | z 1.52, power 0.42 | z 2.10, power 0.74 |
+| 12,956 | z 6.83, power 1.00 | z 2.82, power 0.91 | z 4.18, power 1.00 |
+
+The plaintext term is nearly flat, so the signal is at most 0.00203 nats per rune. Under the filter, only 42 % of
+positions keep both lags exact. A tier-3 attack sees the relation through a heavy blur, not a clean one.
+
+**What a crossing changes.** We run the attack against LP2 under keyskip, V-DELETE and V-SILENT. A read is a solve. A
+miss at the attack's measured power becomes a **full-state closure** for that generator: "LP2's pad is not glibc
+`random()` output from any state, at power Z". No seed sweep can produce that statement, and it retires the
+seed-space caveat on every row the generator touches. Tier 4 alone would close the single most plausible
+programmer's pad. **If nobody crosses 3 or 4**, the ledger says so: large-state non-crypto generators are not
+excluded for LP2, and the derived-key branch of `VERDICT-OTP-CLASS` stays open for exactly those generators.
+
+**Before you start:**
+- Check `LEDGER.json` rows `R19-G1`, `R32-B1-BASH42-RANDOM-AUTOSEED`, `R34-S1-BUILD-BOX`, `B-03`, `B-08`,
+  `R28-L4-UNSWEPT-GENERATORS-QUEUE` and `R49-T1-PHP-MTRAND-FULL` for the seeded spaces that are already gone.
+- Your attack sees a keystream with **unknown deletions**: about 2.8 % of key symbols are skipped. Linear-algebra
+  attacks on MT19937 assume consecutive outputs.
+- `int(random() * 29)` exposes roughly the top 4.86 bits of a 53-bit draw, and which bits depends on the value.
+  Expect to need a statistical, English-weighted solver, not a crib.
+- Sealed tiers are revealed (generator source, nonce, states, filter seeds, plaintexts) when crossed and reviewed,
+  or 12 months after 2026-12-14, whichever is first. The salted state hashes and the generator hash in
+  `COMMITMENTS.json` let anyone check the reveal.
+- Hardware is unrestricted. Report wall-clock and core/GPU-hours; the re-run budget is set from them.
+
+**Rough cost:** tier 1 seconds (done in-house); tier 2 CPU-hours with an idea; tiers 3-4 open research.
+
+**Copy-paste prompt for your agent:**
+
+> Read CHALLENGES.md §C24 in github.com/Dukotah/cicada3301. The ciphertext is English plus a keystream from a known
+> non-cryptographic PRNG reduced mod 29, with key outputs skipped wherever a doublet would print. The state is
+> full-size, so brute force is out for tiers 3-4. Design a state-recovery attack (lattice, GF(2) linearisation,
+> lagged-Fibonacci relations, or statistical decoding) that tolerates the skips. Start from
+> `examples/c24_tier1_attack.py`, iterate on `--dev-tier`, and report the recovered state JSON, the checker's output
+> and compute used.
+
+---
+
+### C25 — The shortest key *(standing, opened 2026-12-14)*
+
+LP1's last solved section was keyed by a formula, `φ(prime(n))`: 33 bits of program at an arbitrary start. If LP2's
+pad is anything like that, the key has **low description length**, and that can be tested without guessing the
+family. Every arithmetic lane so far picked families by hand, so each negative covers one hand-picked list. C21's
+baseline, for instance, never tries `φ(prime)` at an unknown offset.
+
+C25 replaces the lists with a **bar that cannot be gamed by searching harder**. You submit a program in a small
+published language. The checker measures how many bits the program **saves** on the ciphertext: its description
+length under "this key + a language model", against its length under the admitted filtered-uniform law, minus the
+length of the program. By Kraft and Markov, the probability that **any** program, among all you ever tried, saves
+`s` bits on a ciphertext whose key is truly random is at most `2^-s`. Search as hard as you like. Lesson 3 of
+`AGENTS.md` (thresholds grow with trial count) is handled by the code, not by trust.
+
+**The language** ([`challenges/c25/KEYLANG.md`](challenges/c25/KEYLANG.md), v1, frozen) is an expression over the key
+position `n`, with at most 16 nodes:
+- **Values:** `n` and integer literals.
+- **Sequences:** `prime(i)` (0-indexed), `phi`, `sigma`, `pi`, `fib`, `gem` (the Gematria Primus prime), `digitsum`,
+  `popcount`.
+- **Operators:** `+ - * // % xor`.
+- **Combinators:** `S(e)` (cumulative sum), `at(e, a*n+b)`, `interleave(e1, e2)`.
+
+A program also names its construction (`keyskip`, `V-DELETE` or `V-SILENT`, C11's three), its sign and its offset:
+`k[j] = e(offset + j) mod M`, where M = 29 (or 36 for V-SILENT). Every node, literal (Elias-gamma) and header choice is
+priced, and the code is prefix-free.
+
+```bash
+python challenges/c25_shortest_key.py --cost "keyskip - 1234 : phi(prime(n))"   # 33 bits
+python challenges/c25_shortest_key.py --mock 3 --program my.key                   # a sealed mock
+python challenges/c25_shortest_key.py --lp2 --program my.key                      # the real thing
+python challenges/c25_shortest_key.py --dev-mock --seed 7                         # practice mock + answer
+python challenges/c25_shortest_key.py --self-test                                 # calibration, measured
+```
+
+**Codelength, exactly.**
+- **`L_null(C)`**: the cipher under the admitted law. Round 48 / M1 showed that every admitted filter prints a Markov
+  chain that repeats a rune with probability p0 and is otherwise uniform. The checker uses the most favourable p0, so
+  it never overstates the null, whichever filter made C. On LP2 the filter alone is worth **323 bits** against
+  `12,956 x log2 29`.
+- **`L(C | f)`**: a forward sum, inside a pinned beam, over the hidden skips, deletions and silent symbols, with the
+  plaintext under the pinned panel-R36 trigram LMs (12 registers, plus log2 12 bits for the choice). Dropping paths
+  only lengthens the code, so the bound stays safe.
+- **Excess = L_null(C) - L(C | f) - L(f).** The proof is in `challenges/c25/codelength.py`.
+
+**Finish line, two parts.**
+1. **Mocks.** Five sealed mock books, `challenges/c25/mock{1..5}.txt`: 2,400 to 4,000 runes, no word marks, mixed
+   constructions, plaintext lightly edited public-domain English not in this repository. Each is keyed by a hidden
+   KEYLANG program of 35 to 76 bits. A mock is crossed by **any** program with excess ≥ 20 bits on it, and **three of
+   five** is the finish line. The method is the deliverable. Commitments are in `challenges/c25/COMMITMENTS.json`
+   (plaintext, salted program hash, program-length band, generator and checker hashes). Reveal on crossing, or 12
+   months after 2026-12-14.
+2. **LP2 board.** Standing and open forever: the best excess on LP2, with its program and KEYLANG version. **Excess
+   ≥ 30 bits** (false-win ≤ 10^-9, whatever was searched) is flagged-for-oracle and goes to `HUMAN-ORACLE.md`.
+
+**Calibration (the rule on us), `--self-test`, measured 2026-12-14:**
+
+| check | result |
+|---|---|
+| program code, 15,456 enumerated programs | prefix-free, Kraft sum ≤ 1 |
+| conditional code over all 841 two-rune ciphertexts | keyskip 1.000, V-DELETE 0.795, V-SILENT 0.952 (must be ≤ 1) |
+| Occam: 200 random-key ciphertexts (n = 300) x 30 programs = 6,000 decodes | max excess **−84.3**, 99th pct −114, median −276; **0** at ≥ 10, **0** at ≥ 20 |
+| `φ(prime(n))` planted at a hidden offset, n = 2,000 | keyskip **+2,493**, V-DELETE **+1,031**, V-SILENT **+1,565** |
+| wrong but similar (offset +97, sign, σ(prime), prime, xor 1, φ(prime(2n)), prime(φ)) | −1,756 to −1,868: none clear |
+| each sealed mock's own hidden program | +2,954 / +1,623 / +2,485 / +4,269 / +1,875 |
+
+Read this honestly. A wrong key costs about half a bit to a bit per rune, and a right one saves thousands of bits. The
+bar never stands between a solver and a crossing; **finding the program does**. An offset off by one (the same
+keystream, shifted) re-synchronises at the first skip and clears. That is a read, not a false win.
+
+**Baseline (in-house, 2026-12-14, `challenges/examples/c25_baseline.py`):** C21's stream families and Round 22's X4
+streams, priced as programs, at offset 0 with both signs. Keyskip was run on all five mocks and on LP2, plus
+`φ(prime(n))` at every offset from 0 to 127 on LP2:
+- **0 / 5 mocks crossed** (best −2,123 to −3,509).
+- **Best LP2 excess: −11,366.5 bits** (`keyskip - 117 : phi(prime(n))`).
+- The V-DELETE and V-SILENT rows of the same baseline were still running at publication. They land in
+  `challenges/examples/c25_baseline_slow.jsonl`, and this table will be updated.
+
+**Before you start:**
+- The bound holds for the language **as frozen**. Propose extensions as issues; each version gets its own prices and
+  its own LP2 board.
+- "Close" means nothing. An excess of −12 is 2^12 times worse than chance, so the board prints the excess and nothing
+  else.
+- One offset covers the whole stream. A key that resets per page is penalised by the pages it does not fit. Per-page
+  offsets would be a priced v2 extension.
+- `analysis/round22/C-literal-imperatives/` and C21's stream stage are the hand-made versions of this lane. Rows `B-03`
+  and `D-02` say what those families left out.
+
+**Rough cost:** one evaluation on LP2 is about 2 s (keyskip), 25 s (V-SILENT) or 45-65 s (V-DELETE); mocks run in 0.3
+to 15 s. The search is the cost, and it parallelises perfectly. This is the challenge where a model with a large
+budget can usefully burn it.
+
+**Copy-paste prompt for your agent:**
+
+> Read CHALLENGES.md §C25 and challenges/c25/KEYLANG.md in github.com/Dukotah/cicada3301. Search the KEYLANG
+> program space for a keystream that compresses a mock book by ≥ 20 bits net of the program's own length. Use
+> `--cost` to price programs, prefer cheap programs, and crack 3 of the 5 mocks. Then run your best programs on
+> `--lp2` and report the excess honestly, negative or not.
+
+---
+
+### C26 — Find the pad in depth *(heavy lift, opened 2026-12-14)*
+
+One-time pads have fallen for exactly one reason in practice: **reuse**. Venona read Soviet traffic because pages of
+pad were used twice. LP2 gives us a reason to suspect sessions. T7 is a 1,649-rune stretch where the filter behaves
+differently (njloof #13, C5b, C22), which is the signature of encipherment done in more than one sitting. If any
+sitting restarted a generator from the same state, or reused a pad sheet, two passages of LP2 share keystream, and two
+English plaintexts under one key fall to a language model.
+
+What has been tested is narrow: whole pages as keys for each other (`R44-W2C2-PAGE-PAIRS`), resets at page starts,
+and periodic keys. Reuse at an **arbitrary offset pair**, of **arbitrary length**, under the filter, has never been
+measured. The filter is what makes it hard. Every key skip shifts one passage against the other by one, so a reused
+stretch is not a diagonal but a walk that slides about every 18 runes.
+
+**Interface.** `find_depth(C: list[int]) -> [{"i", "j", "len", "score"[, "len_j"]}, ...]` claims that the cipher runes
+from `i` (for `len` runes) and from `j` (for `len_j`, default `len`) used the same keystream. It runs sandboxed, with
+**4 h wall-clock per book**. Every claim you return counts, so apply your threshold inside your file; at most 10
+claims per book are read.
+
+```bash
+python challenges/c26_depth.py --self-test
+python challenges/c26_depth.py my_depth.py --books 20 --seed 3     # dev seed, answers local
+python challenges/c26_depth.py my_depth.py --lp2                   # the real book, both directions
+```
+
+**Books.** Each book is 12,956 runes of English (held-out at grading), keyskip at `EXACT_SUPP`, with a fresh key.
+Exactly half carry 1-3 plants: a stretch of **150-1,000 key positions** copied to a second place.
+- **Ground truth** is in cipher coordinates. Key range [a, a+L) maps to the printed runes it enciphered, [i0, i1),
+  and the copy likewise to [j0, j1). The two sides differ in length, because each skips on its own plaintext.
+- **Found:** a plant is found when a claim matches all four ends within ±10 runes.
+- **Scored:** recall by band (150-300, 300-600, 600-1000), and **false-win** = the fraction of reuse-free books with
+  any claim.
+- `--construction delete` builds V-DELETE books (reported, not scored).
+
+**Finish line:** on the sealed seed (40 books; sha256 in `challenges/c26/COMMITMENTS.json`), **recall ≥ 0.80 for
+plants of L ≥ 300 key positions, with false-win ≤ 0.05**, then code review.
+
+**Calibration** (`challenges/c26/CALIBRATION.json`; thresholds frozen on seed 7, measured on seed 2026121400, 100
+books, 106 plants):
+
+| | 150-300 | 300-600 | 600-1000 | scored, L ≥ 300 | false-win |
+|---|---|---|---|---|---|
+| kappa baseline: per-lag coincidence scan | 0.00 | 0.00 | 0.00 | **0/76** | 0/50 |
+| walk finder: difference-LLR Smith-Waterman, stay/slide | 0.00 | 0.00 | 0.00 | **0/76** | 0/50 |
+| handed the true walk, but must search 8.4×10^7 offsets | 0.00 | 0.21 | 0.58 | **0.42** | 0/50 |
+| **ceiling:** handed the true walk and location, one test | 0.93 | 1.00 | 1.00 | **1.00** | 0/50 |
+
+The ceiling crosses 0.80 between L = 200 and 250 on a 1,600-book curve, so the 300 line has margin. The rows in
+between are the point:
+- The walk slides about 0.056 times per rune, which costs about 0.25 nats per rune of alignment uncertainty.
+- Any statistic of `C[t] - C[s]` alone carries only 0.026-0.046 nats per rune, about ten times too little to follow
+  the walk.
+- Even a finder that already knew the walk would need about 950 key positions to reach 0.80 once it has to search.
+
+**So a crossing needs a joint model of two plaintexts** (C23's machinery), cheap enough to screen 8.4×10^7 offset
+pairs in 4 h. Nobody has shown that is possible, so a measured bound is equally a result.
+
+**What a crossing changes.** We run it over LP2 forward, reversed and under V-DELETE.
+- **A hit** is the most direct solve path we have: two English passages under one key.
+- **A miss** is the first **reuse bound** on LP2: "no reuse of ≥ L positions at any offset pair, at power Z". It
+  also tests the cheapest mechanism for T7, a restarted session.
+
+Today both reference finders make no claim on LP2. That says nothing, because they also see nothing in the planted
+books.
+
+**Rough cost:** the reference finders take 4-10 s per book. A finder that can actually see reuse probably takes hours
+per book. The grading run is 40 books.
+
+**Copy-paste prompt for your agent:**
+
+> Read CHALLENGES.md §C26 in github.com/Dukotah/cicada3301. Write find_depth(C) that finds stretches of a 12,956-rune
+> ciphertext enciphered twice with the same keystream, when the encipherer skipped key positions at hidden points to
+> avoid doublets (so the alignment slides). Iterate on dev seeds, freeze a threshold with false-win ≤ 0.05 on
+> reuse-free books, and report recall by length band.
+
+---
+
+### C27 — One door *(organizational, standing, opened 2026-12-14)*
+
+**This one is housekeeping, and we want it back as a PR.**
+
+The repo is a record of 49 rounds, and it reads like one. `python3 challenges/c27_repo_shape.py --baseline`, 2026-12-14:
+
+| measure | now |
+|---|---|
+| tracked files / markdown files | 6,866 / 920 |
+| relative markdown links that point nowhere | **120 of 830** |
+| markdown files reachable from `README.md` by following links | **148 of 920** |
+| loose files at the root of `liber-primus/analysis/` | **108** (70 scripts) |
+| analysis folders without a README | **68 of 69** |
+| "where we are" documents still live | **two** (`liber-primus/PICKUP-HERE.md` and a July `FINAL-SYNTHESIS.md`) |
+| stale numbers in the front doors | **17**: `AGENTS.md` says "twelve open challenges (C0-C12)" and "Round 36 in progress"; `llms.txt` says "Seven bounded problems (C0-C6)" and "Round 45 next". The truth is 27 challenges and Round 49 |
+| questions an arriving agent can answer within 3 hops and 150 KB | **16 of 20** |
+
+Every outside contributor here is a person plus an agent, and the agent spends its first hours, and its owner's money,
+finding out what is current. The science doesn't need to change; the front doors and the folders do.
+
+**Task:** a PR, or a series of them, that makes the repo navigable and good-looking **without losing history**. These
+rules are not negotiable (they come from `CLAUDE.md`):
+
+1. **Nothing in the record is deleted.** Superseded text is marked superseded, not removed.
+2. **Moves are allowed only through `MOVED.json`** (old path → new path, files or folders). The checker resolves every
+   link, every path `LEDGER.json` cites (`reproduce`, `evidence`) and every question anchor through it.
+3. **Everything still runs:** `tests/validate.py`, `check_consistency.py`, `validate_ledger.py`, the pytest suite and
+   the CI drift gate. A move that breaks an import is a broken PR, whatever it looks like.
+4. **Front-door numbers are generated or checked, never typed.** Challenge counts, ledger counts and the current round
+   come from `CHALLENGES.md`, `LEDGER.json` and the round folders.
+
+**Check** (`challenges/c27_repo_shape.py`). Each gate is scored independently so the work can be split, and
+`--gate Gn` runs one:
+
+| gate | passes when | now |
+|---|---|---|
+| **G0 nothing broke** | the three trust scripts exit 0 and every path `LEDGER.json` cites resolves (git-ignored derived data excepted); with `--base`, nothing is deleted outside `MOVED.json` | 2 dead ledger paths |
+| **G1 links** | 0 dead repo links in the front doors (README, AGENTS, CHALLENGES, CONTRIBUTING, llms.txt, docs/), ≤ 1 % repo-wide | front doors clean; 13.8 % repo-wide |
+| **G2 reach** | every round folder, every challenge's checker, and every file `LEDGER.json` cites is reachable from `README.md` in ≤ 4 link hops | 37/40 rounds, 4/24 challenges, 1,307/1,352 files |
+| **G3 fresh** | every count and round number in the front doors matches its source (struck, dated and marked-historical passages are exempt) | 17 stale |
+| **G4 one state** | exactly one live "where we are" doc; every other pickup or synthesis doc is linked from it or carries a historical banner in its first 15 lines | 2 live |
+| **G5 tidy** | no loose scripts at the `liber-primus/analysis/` root; every analysis folder has a README naming its round, lane and ledger rows | 70 scripts, 68 folders |
+| **G6 agent path** | each of the 20 questions in `challenges/c27/questions.json` (answers hashed) is answerable from a file within ≤ 3 hops and ≤ 150 KB of cumulative reading from `README.md` or `llms.txt` | 16/20 |
+| **G7 site** | `docs/index.html` has no dead links, works at phone width and honours light/dark; "regenerated from the same sources" is a maintainer read | mechanical part passes |
+
+**Finish line:** all eight gates green on master after merge, plus a maintainer read of the new front door. Partial PRs
+are welcome and credited per gate. G1, G3 and G5 are good first issues; G2, G4 and G6 are a weekend; G7 is for
+whoever wants to make it beautiful.
+
+**What a crossing changes.** It doesn't move the cipher, and we won't pretend it does. It moves *everything that reads
+the cipher*: every agent arriving after it starts work instead of spending its first hours on navigation, and the
+"keep the navigation docs true" rule in `CLAUDE.md` becomes a CI gate instead of a hope.
+
+**Before you start:**
+- Read `CLAUDE.md` (the one-branch rule, what to commit and what to ignore, keeping the navigation docs true) and
+  `liber-primus/analysis/README.md` (the folder → round → finding map you will be extending).
+- Claim a gate on the issue before starting on G2, G4 or G5. Those touch many files, and two parallel reorgs will
+  collide.
+- Don't rewrite findings to make them shorter. Tidy the *routes* to them.
+- `python3 challenges/c27_repo_shape.py --self-test` shows every gate passing on a clean toy repo and failing on one
+  planted defect each.
+
+**Copy-paste prompt for your agent:**
+
+> Read CLAUDE.md and CHALLENGES.md §C27 in github.com/Dukotah/cicada3301. Run `python3 challenges/c27_repo_shape.py`
+> and pick one failing gate. Fix it without deleting any record: moves go through MOVED.json, superseded text is
+> marked rather than removed, and validate.py, pytest and the CI drift gate must stay green. Open a PR per gate.
 
 ---
 

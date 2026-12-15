@@ -1,0 +1,148 @@
+{
+  "about": "C27 G6: twenty questions an arriving AI agent asks. Each answer is a short phrase that appears verbatim (after normalization) in the anchor file. Answers are stored only as hashes so contributors can self-check without the key being printed here.",
+  "normalize": "lowercase; replace every run of characters outside [a-z0-9] with one space; strip. Non-ASCII letters (e.g. the phi sign, the minus sign) become spaces. sha256 over the UTF-8 bytes of the result.",
+  "self_check": "python3 challenges/c27_repo_shape.py --gate G6 (an anchor answers its question when some window of answer_words consecutive normalized words in it hashes to answer_sha256)",
+  "moving_an_answer": "If you move or split an anchor, update `anchor` (or add the move to MOVED.json). The new file must still contain the answer phrase; the checker verifies it by hash.",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Has the Liber Primus been solved?",
+      "anchor": "llms.txt",
+      "answer_words": 6,
+      "answer_sha256": "2720521f6d9c8e4baa487d517963673c00e2d48f4257eeb29bedb0c199c05d89"
+    },
+    {
+      "id": "Q02",
+      "question": "What does 'OTP-class' mean for this ciphertext?",
+      "anchor": "llms.txt",
+      "answer_words": 6,
+      "answer_sha256": "1bd83f3c44727c6dfb0fcca5ea988503c87a89513d17b86c316087cf6d91ca54"
+    },
+    {
+      "id": "Q03",
+      "question": "Can I say the cipher is information-theoretically unsolvable?",
+      "anchor": "llms.txt",
+      "answer_words": 7,
+      "answer_sha256": "dc37cb20762162af3e853f35fe359aec3051f0eea3b27d00fdabd724fb473130"
+    },
+    {
+      "id": "Q04",
+      "question": "How many runes of LP2 are unsolved?",
+      "anchor": "llms.txt",
+      "answer_words": 4,
+      "answer_sha256": "fbc52a50588edee48ba497b1298b813d4e13a8ef8403df191d9943afcc80463a"
+    },
+    {
+      "id": "Q05",
+      "question": "Is a key hidden in the page images (steganography)?",
+      "anchor": "llms.txt",
+      "answer_words": 9,
+      "answer_sha256": "f6171cf65d8f8cfe4612658e684c45f3df45b22dd15a9f9a34bff2230cf9a7c3"
+    },
+    {
+      "id": "Q06",
+      "question": "What is T7?",
+      "anchor": "docs/OPEN-LANES.md",
+      "answer_words": 5,
+      "answer_sha256": "1e252cdced36922cde78aab5f23ea953bf214e7580159c06ee6339e94c16b788"
+    },
+    {
+      "id": "Q07",
+      "question": "What is the doublet filter?",
+      "anchor": "AGENTS.md",
+      "answer_words": 8,
+      "answer_sha256": "f2fdd46b1e1789e8a275dff49826238694b2ab4afcbd76bed22226bd2e14162f"
+    },
+    {
+      "id": "Q08",
+      "question": "How do I verify a claimed solve?",
+      "anchor": "AGENTS.md",
+      "answer_words": 7,
+      "answer_sha256": "17eecdc757f4e64b8b9f82a845a21de267d11546d6d5391c0c6c5cc236a7059c"
+    },
+    {
+      "id": "Q09",
+      "question": "Who certifies a solve if the oracle passes it?",
+      "anchor": "AGENTS.md",
+      "answer_words": 11,
+      "answer_sha256": "49d74d216fda83ce027e565434dbb8d6869740552259202b2916365b6e77160c"
+    },
+    {
+      "id": "Q10",
+      "question": "Has anyone tried running keys from the texts Cicada pointed at (Self-Reliance, The King in Yellow, the Book of the Law)?",
+      "anchor": "liber-primus/ELIMINATION-LEDGER.md",
+      "answer_words": 6,
+      "answer_sha256": "f2adb7ab845995d5be700d812bf3fa44cc0f0d8a015e6908fe5f2d644b002259"
+    },
+    {
+      "id": "Q11",
+      "question": "Which decoder is the current instrument, so I don't use a retired one?",
+      "anchor": "CLAUDE.md",
+      "answer_words": 9,
+      "answer_sha256": "06a67ea005a165abda5d3ca5d6429197fe046c8a11fdf42b2940d57ccdd04daf"
+    },
+    {
+      "id": "Q12",
+      "question": "Book page numbers at or above 50 look off by one. Where is that explained?",
+      "anchor": "liber-primus/data/PAGE-NUMBERING.md",
+      "answer_words": 5,
+      "answer_sha256": "985cff4df0ceb833630612c5277bd8e6a8028fe482ad96f2593348f107d9e233"
+    },
+    {
+      "id": "Q13",
+      "question": "How was the solved 'A WARNING' page decoded?",
+      "anchor": "liber-primus/SOLVED-PAGES.json",
+      "answer_words": 6,
+      "answer_sha256": "2ced05023b1d4a6333801d53c028c550fc1d66488b76d0fa24335b3f7e00697f"
+    },
+    {
+      "id": "Q14",
+      "question": "How do I claim a challenge?",
+      "anchor": "CHALLENGES.md",
+      "answer_words": 10,
+      "answer_sha256": "b08aa09da9e9b0b66f2de88d43b49ded67eb3f0120f7134ae4dbccf9ec64f6e1"
+    },
+    {
+      "id": "Q15",
+      "question": "Why should I trust any negative result in this repo?",
+      "anchor": "README.md",
+      "answer_words": 5,
+      "answer_sha256": "87ef2da62ea508e51cfb968b94f5cc64b46999b39b092212e66922f56d068352"
+    },
+    {
+      "id": "Q16",
+      "question": "Where is the other public LP2 ledger, so I don't redo its work?",
+      "anchor": "CONTRIBUTING.md",
+      "answer_words": 4,
+      "answer_sha256": "60a377031858fefce29adc27ccc85e563da4f96294118421978c27df4c367cfa"
+    },
+    {
+      "id": "Q17",
+      "question": "What must a lane answer in writing before it may run?",
+      "anchor": "liber-primus/ARMADA-DOCTRINE.md",
+      "answer_words": 10,
+      "answer_sha256": "3d31a0d21415cbe8f69a9d189431bfd0a3fd4bb7820f9c695e6ed50d73ee637c"
+    },
+    {
+      "id": "Q18",
+      "question": "What did the latest round (Round 49) set out to do?",
+      "anchor": "liber-primus/analysis/round49/SYNTHESIS.md",
+      "answer_words": 4,
+      "answer_sha256": "0842718e84315dea2507d4b9f1799099ac42f49f942e336c8fc77f2bb6262027"
+    },
+    {
+      "id": "Q19",
+      "question": "Has the PHP mt_rand seed space been swept?",
+      "anchor": "liber-primus/PICKUP-HERE.md",
+      "answer_words": 10,
+      "answer_sha256": "8582f33caee57704e740e6e5cf1eba69f48783201e6049f7a338f34880c82ac5"
+    },
+    {
+      "id": "Q20",
+      "question": "Can I donate CPU instead of writing code?",
+      "anchor": "liber-primus/volunteer/README.md",
+      "answer_words": 6,
+      "answer_sha256": "96b08d3a2bb1644732a4b73aad55d72c3fe5a4ed07286c0a7c64e834579753a2"
+    }
+  ]
+}

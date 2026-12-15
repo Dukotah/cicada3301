@@ -1,0 +1,245 @@
+{
+ "seed": 2026121400,
+ "books": 100,
+ "construction": "keyskip",
+ "results": {
+  "oracle": {
+   "bands": {
+    "150-300": {
+     "found": 28,
+     "planted": 30,
+     "recall": 0.933,
+     "wilson": [
+      0.787,
+      0.982
+     ],
+     "detect_recall": 0.933
+    },
+    "300-600": {
+     "found": 33,
+     "planted": 33,
+     "recall": 1.0,
+     "wilson": [
+      0.896,
+      1.0
+     ],
+     "detect_recall": 1.0
+    },
+    "600-1000": {
+     "found": 43,
+     "planted": 43,
+     "recall": 1.0,
+     "wilson": [
+      0.918,
+      1.0
+     ],
+     "detect_recall": 1.0
+    }
+   },
+   "finish_recall": {
+    "found": 76,
+    "planted": 76,
+    "recall": 1.0,
+    "wilson": [
+     0.952,
+     1.0
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": true
+  },
+  "perfect_walk_search": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 7,
+     "planted": 33,
+     "recall": 0.212,
+     "wilson": [
+      0.107,
+      0.378
+     ],
+     "detect_recall": 0.212
+    },
+    "600-1000": {
+     "found": 25,
+     "planted": 43,
+     "recall": 0.581,
+     "wilson": [
+      0.433,
+      0.716
+     ],
+     "detect_recall": 0.581
+    }
+   },
+   "finish_recall": {
+    "found": 32,
+    "planted": 76,
+    "recall": 0.421,
+    "wilson": [
+     0.316,
+     0.533
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false
+  },
+  "baseline": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 33,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.104
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 43,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.082
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 76,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.048
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    15.91,
+    16.05,
+    16.2,
+    16.25,
+    16.3
+   ],
+   "threshold": 17.09,
+   "seconds": 254
+  },
+  "walk": {
+   "bands": {
+    "150-300": {
+     "found": 0,
+     "planted": 30,
+     "recall": 0.0,
+     "wilson": [
+      -0.0,
+      0.114
+     ],
+     "detect_recall": 0.0
+    },
+    "300-600": {
+     "found": 0,
+     "planted": 33,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.104
+     ],
+     "detect_recall": 0.0
+    },
+    "600-1000": {
+     "found": 0,
+     "planted": 43,
+     "recall": 0.0,
+     "wilson": [
+      0.0,
+      0.082
+     ],
+     "detect_recall": 0.0
+    }
+   },
+   "finish_recall": {
+    "found": 0,
+    "planted": 76,
+    "recall": 0.0,
+    "wilson": [
+     0.0,
+     0.048
+    ]
+   },
+   "false_win": {
+    "wins": 0,
+    "books": 50,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.071
+    ]
+   },
+   "n_books": 100,
+   "errors": 0,
+   "finish_met": false,
+   "null_maxima_top5": [
+    67.61,
+    67.91,
+    68.08,
+    68.52,
+    69.72
+   ],
+   "threshold": 71.37,
+   "seconds": 483
+  }
+ }
+}

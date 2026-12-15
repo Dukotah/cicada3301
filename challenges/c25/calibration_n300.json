@@ -1,0 +1,209 @@
+{
+ "kraft": {
+  "programs_enumerated": 15456,
+  "prefix_free": true,
+  "codeword_length_equals_L_f": true,
+  "kraft_sum_slice": 0.4037585385958664,
+  "pass": true
+ },
+ "subprob": {
+  "sums": {
+   "keyskip": 1.0000000000000138,
+   "V-DELETE": 0.795143593428977,
+   "V-SILENT": 0.9517637060866606
+  },
+  "pass": true
+ },
+ "null_law": {
+  "by_construction": {
+   "keyskip": {
+    "n": 20000,
+    "doublets": 127,
+    "expected": 136.6,
+    "z": -0.82
+   },
+   "V-DELETE": {
+    "n": 20000,
+    "doublets": 132,
+    "expected": 132.7,
+    "z": -0.06
+   },
+   "V-SILENT": {
+    "n": 20000,
+    "doublets": 137,
+    "expected": 137.9,
+    "z": -0.08
+   }
+  },
+  "pass": true
+ },
+ "plants": {
+  "offset": 7637,
+  "n": 2000,
+  "rows": [
+   {
+    "construction": "keyskip",
+    "program": "TRUE phi(prime(n))",
+    "L_f": 37,
+    "excess": 2492.5312076681757,
+    "should_clear": true
+   },
+   {
+    "construction": "keyskip",
+    "program": "offset + 97",
+    "L_f": 37,
+    "excess": -1807.259258019334,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "sign flipped",
+    "L_f": 37,
+    "excess": -1835.2325596462706,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "sigma(prime(n)) (= key + 2)",
+    "L_f": 38,
+    "excess": -1828.5694021300606,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "prime(n) (= key + 1)",
+    "L_f": 33,
+    "excess": -1756.27945926551,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "phi(prime(n)) xor 1",
+    "L_f": 48,
+    "excess": -1771.27945926551,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "phi(prime(2n))",
+    "L_f": 47,
+    "excess": -1825.3294404842636,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "prime(phi(n))",
+    "L_f": 37,
+    "excess": -1867.891560225089,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "phi(prime(n)) offset 0 (C21's blind spot)",
+    "L_f": 13,
+    "excess": -1805.6713468102062,
+    "should_clear": false
+   },
+   {
+    "construction": "keyskip",
+    "program": "[read] offset + 1 (same keystream, shifted)",
+    "L_f": 37,
+    "excess": 2415.5782296307707,
+    "should_clear": null
+   },
+   {
+    "construction": "keyskip",
+    "program": "[read] right key, V-DELETE model",
+    "L_f": 38,
+    "excess": -717.9889776619693,
+    "should_clear": null
+   },
+   {
+    "construction": "V-DELETE",
+    "program": "TRUE phi(prime(n))",
+    "L_f": 38,
+    "excess": 1031.3480555267051,
+    "should_clear": true
+   },
+   {
+    "construction": "V-SILENT",
+    "program": "TRUE phi(prime(n))",
+    "L_f": 38,
+    "excess": 1564.7972719831414,
+    "should_clear": true
+   }
+  ],
+  "pass": true
+ },
+ "occam": {
+  "ciphertexts": 200,
+  "n": 300,
+  "programs_per_cipher": 30,
+  "decodes": 6000,
+  "valid_programs": 4627,
+  "max_excess": -84.29203818959058,
+  "max_excess_program": "V-DELETE - 0 : phi(prime(n))",
+  "median_excess": -275.98649830352906,
+  "p99_excess": -114.08413825130219,
+  "by_construction_max": {
+   "keyskip": -84.29203818959058,
+   "V-DELETE": -91.75160584429614,
+   "V-SILENT": -90.7526034713851
+  },
+  "tail_of_per_cipher_max": [
+   {
+    "s": -50,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 1.0
+   },
+   {
+    "s": -20,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 1.0
+   },
+   {
+    "s": -10,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 1.0
+   },
+   {
+    "s": -5,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 1.0
+   },
+   {
+    "s": 0,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 1.0
+   },
+   {
+    "s": 5,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 0.03125
+   },
+   {
+    "s": 10,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 0.0009765625
+   },
+   {
+    "s": 15,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 3.0517578125e-05
+   },
+   {
+    "s": 20,
+    "P_emp(max excess >= s)": 0.0,
+    "bound 2^-s": 9.5367431640625e-07
+   }
+  ],
+  "count_ge_20": 0,
+  "count_ge_10": 0
+ },
+ "commitments": {
+  "pass": true,
+  "problems": []
+ },
+ "pass": true,
+ "seconds": 1770
+}

@@ -1,0 +1,14 @@
+{
+ "challenge": "C26 find the pad in depth",
+ "date": "2026-12-14",
+ "sealed_seed_sha256": "d00390b67cb888674b007a69158c519144efeafa61ce8d3006ff2e00c8dcfbeb",
+ "sealed_seed_hash_rule": "sha256 of the decimal seed string, no newline: hashlib.sha256(str(seed).encode()).hexdigest() (the same string c26_depth.py --json reports as seed_sha256)",
+ "construction": "keyskip at _heavy.EXACT_SUPP (scored); V-DELETE (--construction delete) reported, not scored",
+ "books": 40,
+ "reuse_books": 20,
+ "budget_seconds_per_book": 14400,
+ "text": "held-out English chosen by the maintainers at grading (--text); its sha256 is posted with the verdict, as in C11",
+ "finish_line": "recall >= 0.80 over all planted stretches of L >= 300 key positions AND false-win <= 0.05 on the 20 reuse-free books, then code review",
+ "checker": "challenges/c26_depth.py",
+ "reveal": "the seed is revealed with the first verdict on a submission; a new seed is sealed after that"
+}
