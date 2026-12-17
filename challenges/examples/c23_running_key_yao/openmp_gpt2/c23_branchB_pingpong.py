@@ -1,10 +1,8 @@
-"""11E Branch-B v2 Fast Booster:
-  - Zero-Bias L2-Key-Trigram Full-185k Pool + 1-Edit Cross-Document Proper-Name Consensus
+"""C23 Dual-Stream GPT-2 Ping-Pong Booster:
+  - Zero-Bias Key-Trigram 185k Pool + 1-Edit Cross-Document Proper-Name Consensus
   - 44-Word Paragraph GPT-2 Medium 1-Word Priors (window_nats=9.5, top-10 alts)
   - GPT-2 Medium Coupled 2-Word Pair Priors (4x4 pairs across ambiguous adjacent words)
-  - 3-Cycle RTX 4060 <-> 32-Core C++17 Keyskip Ping-Pong Loop
-
-Strictly zero external lookup, zero web/corpus search, <= 340 lines.
+  - 3-Cycle GPU <-> Multi-Core C++17 Keyskip Ping-Pong Loop
 """
 import argparse
 import hashlib
@@ -52,9 +50,9 @@ def _resolve_cpp_bin(work_dir: str, stem: str, cpp_file: str) -> str:
 
 REPO = _find_repo_root(WORK)
 WORK = os.path.dirname(os.path.abspath(__file__))
-MODELS = os.path.join(WORK, "c23_models_en_v5.bin")
+MODELS = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_models_en_clean_v2.bin")
 PP_EXE = None  # resolved dynamically via _resolve_cpp_bin
-HOMO_PATH = os.path.join(WORK, "c23_lexicon_homographs.json")
+HOMO_PATH = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_lexicon_homographs_v2.json")
 READINGS_DIR = os.path.join(WORK, "readings")
 
 sys.path.insert(0, os.path.join(REPO, "challenges"))

@@ -59,8 +59,62 @@ ROMAN_NOISE_22 = {
 }
 EXCLUDE_SUBSTR = (
     "self_reliance", "emerson", "on_liberty", "mill_", "frankenstein", "shelley",
-    "cicada", "lp1_", "lp2_", "solved", "virgil_aeneid_latin", "latin_", "welsh", "mabinogion", "kjv.txt",
+    "cicada", "lp1_", "lp2_", "solved", "virgil", "aeneid", "latin_", "welsh", "mabinogion",
+    "kjv", "douay", "rheims",
 )
+
+
+def strip_gutenberg_strict(raw: str) -> str:
+    start_idx = 0
+    for sm in ("*** START OF", "***START OF", "START OF THIS PROJECT GUTENBERG", "START OF THE PROJECT GUTENBERG"):
+        pos = raw.find(sm)
+        if pos >= 0:
+            nl = raw.find("\n", pos)
+            if nl >= 0:
+                start_idx = max(start_idx, nl + 1)
+    end_idx = len(raw)
+    for em in ("*** END OF", "***END OF", "End of the Project Gutenberg", "End of Project Gutenberg", "END OF THIS PROJECT GUTENBERG", "END OF THE PROJECT GUTENBERG"):
+        pos = raw.find(em, start_idx)
+        if pos >= 0:
+            end_idx = min(end_idx, pos)
+    return raw[start_idx:end_idx] if end_idx > start_idx else ""
+
+
+def build_forbidden_15shingles() -> set[tuple[str, ...]]:
+    forb: set[tuple[str, ...]] = set()
+    sources = list(H.DEV_ENGLISH) + [C23.DEV_LATIN, C23.DEV_KJV]
+    for rel in sources:
+        fp = H.repo_path(rel)
+        if os.path.exists(fp):
+            txt = strip_gutenberg_strict(H.read_text(rel))
+            ws = [w.replace("'", "") for s in C23.sentences(txt) for w in s]
+            for i in range(max(0, len(ws) - 14)):
+                forb.add(tuple(ws[i : i + 15]))
+    sp_json = os.path.join(REPO, "liber-primus", "SOLVED-PAGES.json")
+    if os.path.exists(sp_json):
+        raw_sp = open(sp_json, "r", encoding="utf-8", errors="ignore").read()
+        ws = [w.replace("'", "") for s in C23.sentences(raw_sp) for w in s]
+        for i in range(max(0, len(ws) - 14)):
+            forb.add(tuple(ws[i : i + 15]))
+    return forb
+
+
+def scrub_clean_sentences(raw_text: str, forb: set[tuple[str, ...]]) -> list[list[str]]:
+    sents = [[w for w in s if w] for s in C23.sentences(strip_gutenberg_strict(raw_text))]
+    for _ in range(4):
+        flat, s_idx = [], []
+        for si, s in enumerate(sents):
+            for w in s:
+                flat.append(w.replace("'", ""))
+                s_idx.append(si)
+        bad = set()
+        for i in range(max(0, len(flat) - 14)):
+            if tuple(flat[i : i + 15]) in forb:
+                bad.update(s_idx[i : i + 15])
+        if not bad:
+            break
+        sents = [s for si, s in enumerate(sents) if si not in bad]
+    return sents
 
 
 def fold_word_22(w: str) -> str:
@@ -76,11 +130,11 @@ def generate_regular_inflections(stem: str) -> list[str]:
         b = stem[:-1]
         forms.extend([b + "ies", b + "ied", b + "ier", b + "iest", stem + "ing"])
     elif stem.endswith("e"):
-        forms.extend([stem + "d", stem + "r", stem[:-1] + "ing"])
+        forms.extend([stem + "d", stem + "r", stem + "th", stem + "st", stem[:-1] + "ing"])
     elif stem.endswith(("s", "x", "z", "ch", "sh")):
-        forms.extend([stem + "es", stem + "ed", stem + "ing"])
+        forms.extend([stem + "es", stem + "ed", stem + "eth", stem + "est", stem + "ing"])
     else:
-        forms.extend([stem + "ed", stem + "ing"])
+        forms.extend([stem + "ed", stem + "eth", stem + "est", stem + "ing"])
     return [w for w in forms if 4 <= len(w) <= 22]
 
 
@@ -97,24 +151,18 @@ def optional_gpt2_words() -> list[str]:
 
 
 def collect_clean_files(train_list: str | None, corpus_dir: str | None) -> list[str]:
-    dev_shingles = set()
-    for p in H.DEV_ENGLISH:
-        ws = [w.replace("'", "") for s in C23.sentences(H.read_text(p)) for w in s]
-        for i in range(0, len(ws) - 15, 3):
-            dev_shingles.add(tuple(ws[i : i + 15]))
-
     cands = []
-    if train_list and os.path.exists(train_list):
+    if train_list and train_list != "NONE" and os.path.exists(train_list):
         for ln in open(train_list, "r", encoding="utf-8"):
             ln = ln.strip()
             if ln:
                 fp = ln if os.path.isabs(ln) else os.path.join(REPO, ln)
                 if os.path.exists(fp):
                     cands.append(fp)
-    for rel in ("data/pride.txt", "data/moby.txt", "data/war.txt", "data/keys/campaign12/walden.txt"):
-        fp = H.repo_path(rel)
-        if os.path.exists(fp):
-            cands.append(fp)
+        for rel in ("data/pride.txt", "data/moby.txt", "data/war.txt", "data/keys/campaign12/walden.txt"):
+            fp = H.repo_path(rel)
+            if os.path.exists(fp):
+                cands.append(fp)
     if corpus_dir and os.path.isdir(corpus_dir):
         cands.extend(sorted(glob.glob(os.path.join(corpus_dir, "*.txt"))))
 
@@ -124,16 +172,14 @@ def collect_clean_files(train_list: str | None, corpus_dir: str | None) -> list[
         if any(bad in bn for bad in EXCLUDE_SUBSTR):
             continue
         raw = open(fp, "rb").read()
-        if len(raw) < 15000:
+        if len(raw) < 12000:
             continue
-        txt = H.strip_gutenberg(raw.decode("utf-8", errors="replace"))
+        txt = strip_gutenberg_strict(raw.decode("utf-8", errors="replace"))
         full_w = [w.replace("'", "") for s in C23.sentences(txt) for w in s]
         if len(full_w) < 1000:
             continue
-        sig = tuple(full_w[100:130])
+        sig = tuple(full_w[60:90])
         if sig in seen:
-            continue
-        if sum(1 for i in range(0, len(full_w) - 15, 25) if tuple(full_w[i : i + 15]) in dev_shingles) >= 2:
             continue
         seen.add(sig)
         clean.append(fp)
@@ -260,13 +306,14 @@ def main():
     ap = argparse.ArgumentParser(description="Build C23 OpenMP+GPT-2 language model from clean public-domain texts")
     ap.add_argument("--train-list", default=os.path.join(WORK, "..", "wfst_cpu", "train_files.txt"))
     ap.add_argument("--corpus-dir", default=os.environ.get("C23_CORPUS_DIR", ""))
-    ap.add_argument("--out-bin", default=os.path.join(WORK, "c23_models_en_v5.bin"))
-    ap.add_argument("--out-homo", default=os.path.join(WORK, "c23_lexicon_homographs.json"))
+    ap.add_argument("--out-bin", default=os.path.join(WORK, "c23_models_en_clean_v2.bin"))
+    ap.add_argument("--out-homo", default=os.path.join(WORK, "c23_lexicon_homographs_v2.json"))
     a = ap.parse_args()
 
     t0 = time.time()
+    forb_shingles = build_forbidden_15shingles()
     files = collect_clean_files(a.train_list, a.corpus_dir or None)
-    print(f"[build-c23] Training on {len(files)} clean books (0 DEV_ENGLISH 15-gram overlap)...", flush=True)
+    print(f"[build-c23] Training on {len(files)} clean public-domain books (enforcing 0/0 15-shingle overlap)...", flush=True)
 
     w_idx, w_f22 = {}, {}
     gp_cnt, gp_ss, f22_cnt, surf_cnt = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
@@ -275,9 +322,9 @@ def main():
     sp_chunks, ks_chunks, all_sents = [], [], []
 
     for fp in files:
-        txt = H.strip_gutenberg(open(fp, "rb").read().decode("utf-8", errors="replace"))
+        raw_txt = open(fp, "rb").read().decode("utf-8", errors="replace")
         doc_s, doc_sp, doc_let = [], [], []
-        for s in C23.sentences(txt):
+        for s in scrub_clean_sentences(raw_txt, forb_shingles):
             gs = []
             for wi, w in enumerate(s):
                 wc = w.replace("'", "")

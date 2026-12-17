@@ -2,7 +2,7 @@
 and run the official challenges/c23_running_key.py SHA-256 block-commitment checker.
 
 Strict Anti-Spoiler Compliance:
-  - Uses ONLY the zero-overlap general language model (c23_models_en_v3.bin).
+  - Uses ONLY the zero-overlap public-domain Project Gutenberg language model (c23_models_en_clean_v2.bin).
   - Performs ZERO corpus/web search on decoded fragments and ZERO source-text feedback.
 """
 import argparse
@@ -51,7 +51,7 @@ def _resolve_cpp_bin(work_dir: str, stem: str, cpp_file: str) -> str:
 
 REPO = _find_repo_root(WORK)
 WORK = os.path.dirname(os.path.abspath(__file__))
-HOMO_PATH = os.path.join(WORK, "c23_lexicon_homographs.json")
+HOMO_PATH = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_lexicon_homographs_v2.json")
 READINGS_DIR = os.path.join(WORK, "readings")
 
 sys.path.insert(0, os.path.join(REPO, "challenges"))

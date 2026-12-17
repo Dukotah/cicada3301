@@ -45,7 +45,7 @@ def _resolve_cpp_bin(work_dir: str, stem: str, cpp_file: str) -> str:
 REPO = _find_repo_root(WORK)
 WORK = os.path.dirname(os.path.abspath(__file__))
 EXE = None  # resolved dynamically via _resolve_cpp_bin
-MODELS = os.path.join(WORK, "c23_models_en_v5.bin")
+MODELS = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_models_en_clean_v2.bin")
 
 sys.path.insert(0, os.path.join(REPO, "challenges"))
 import _heavy as H  # noqa: E402

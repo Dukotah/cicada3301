@@ -173,7 +173,8 @@ static std::vector<uint8_t> run_joint_wfst_beam_rev(
     const std::vector<std::array<float, N_RUNES>>& L_guide,
     int beam_w,
     float w_guide,
-    std::vector<std::array<float, N_RUNES>>* out_path_post = nullptr)
+    std::vector<std::array<float, N_RUNES>>* out_path_post = nullptr,
+    bool cross_lang_key = false)
 {
     const int T = (int)pc.C.size();
     const int M = (int)pc.slots.size();
@@ -183,8 +184,9 @@ static std::vector<uint8_t> run_joint_wfst_beam_rev(
 
     const float WP_WORD = 0.93f;
     const float WP_CHAR = 0.07f;
-    const float WK_WORD = 0.76f;
-    const float WK_CHAR = 0.24f;
+    const float WK_WORD = cross_lang_key ? 0.34f : 0.76f;
+    const float WK_CHAR = cross_lang_key ? 0.66f : 0.24f;
+    const float K_OOV_PEN = cross_lang_key ? -0.90f : -2.45f;
 
     std::vector<int> slot_of_t(T, 0), pos_in_slot(T, 0);
     for (int m = 0; m < M; ++m) {
@@ -263,7 +265,7 @@ static std::vector<uint8_t> run_joint_wfst_beam_rev(
         if (ks.k_sub == 0) {
             step_in_subtrie(0, ks.k_node, ks.prev_k_wid, ks.prev2_k_wid, ks.forbid_tc, sc_in);
             if (ks.k_node == 0) {
-                float entry_pen = near_edge ? -0.25f : -2.45f;
+                float entry_pen = near_edge ? -0.25f : K_OOV_PEN;
                 float sc_oov = sc_in + entry_pen + char_lp;
                 KStreamState ko{0, UINT32_MAX, ks.prev_k_wid, next_ck, 7, 0};
                 out.emplace_back(ko, sc_oov);

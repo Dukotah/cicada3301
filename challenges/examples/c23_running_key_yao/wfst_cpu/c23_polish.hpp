@@ -30,8 +30,9 @@ struct BilateralPolisher {
 
     static constexpr float WP_WORD = 0.93f;
     static constexpr float WP_CHAR = 0.07f;
-    static constexpr float WK_WORD = 0.76f;
-    static constexpr float WK_CHAR = 0.24f;
+    float WK_WORD = 0.76f;
+    float WK_CHAR = 0.24f;
+    float K_OOV_PEN = -2.45f;
     static constexpr int K_LOC_BEAM = 28;
 
     using KPair = std::pair<KStreamState, float>;
@@ -46,13 +47,15 @@ struct BilateralPolisher {
         const std::vector<float>& up_,
         const CipherT& pc_,
         const std::vector<std::array<float, N_RUNES>>& l7_,
-        float supp_)
+        float supp_,
+        bool cross_lang_key_ = false)
         : mb(mb_), ktries(kt_), ktries_rev(ktr_), bghash(bg_), tghash(tg_),
           wmap(wm_), uni_P(up_), pc(pc_), L_bidir7(l7_), supp(supp_)
     {
         has_skip = (supp > 1e-6f);
         log_supp = has_skip ? std::log(supp) : NEG_INF;
         log_1msupp = has_skip ? std::log(1.0f - supp) : 0.0f;
+        if (cross_lang_key_) { WK_WORD = 0.34f; WK_CHAR = 0.66f; K_OOV_PEN = -0.90f; }
     }
 
     inline uint32_t lookup_slot_wid(const std::vector<uint8_t>& P, int m) const {
@@ -184,7 +187,7 @@ struct BilateralPolisher {
             if (ks.k_sub == 0) {
                 step_sub(0, ks.k_node, ks.prev2_k_wid, ks.prev_k_wid, ks.forbid_tc, sc_in);
                 if (ks.k_node == 0) {
-                    float so = sc_in + (near_win_edge ? -0.20f : -2.45f) + clp;
+                    float so = sc_in + (near_win_edge ? -0.20f : K_OOV_PEN) + clp;
                     dst.emplace_back(KStreamState{0, UINT32_MAX, ks.prev_k_wid, nck, 7, 0}, so);
                     emit_eps(KStreamState{0, UINT32_MAX, ks.prev_k_wid, nck, 0, 0}, so - 0.15f, 0, UINT32_MAX, ks.prev_k_wid, dst);
                 }
@@ -277,7 +280,7 @@ struct BilateralPolisher {
             if (ks.k_sub == 0) {
                 step_sub(0, ks.k_node, ks.prev_k_wid, ks.prev2_k_wid, ks.forbid_tc, sc_in);
                 if (ks.k_node == 0) {
-                    float so = sc_in + (near_win_edge ? -0.20f : -2.45f) + clp;
+                    float so = sc_in + (near_win_edge ? -0.20f : K_OOV_PEN) + clp;
                     dst.emplace_back(KStreamState{0, UINT32_MAX, ks.prev_k_wid, nck, 7, 0}, so);
                     emit_eps(KStreamState{0, UINT32_MAX, ks.prev_k_wid, nck, 0, 0}, so - 0.15f, 0, UINT32_MAX, ks.prev_k_wid, 0, dst);
                 }

@@ -1,10 +1,9 @@
-"""Stage-4 RTX 4060 CUDA Pretrained GPT-2 Dual-Stream Joint Tie-Breaker & Key De-Skipper for C23.
+"""Stage-4 Pretrained GPT-2 Dual-Stream Joint Tie-Breaker & Key De-Skipper for C23.
 
-Invoked via python (torch 2.6.0+cu124 + transformers, strictly read-only venv usage).
 Strictly obeys C23 anti-spoiler rules:
   - Frozen public pretrained causal LM ('gpt2-medium') with ZERO prompting, ZERO fine-tuning, and ZERO corpus search.
-  - Exact 1D Viterbi word segmentation + keyskip clash recovery on 22-letter Key stream (zero unsegmented blobs!).
-  - Conservative dual-stream tie adjudication: only adjudicates genuine close C++17 ambiguities (margin < 4.5 nats),
+  - Exact 1D Viterbi word segmentation + keyskip clash recovery on 22-letter Key stream.
+  - Conservative dual-stream tie adjudication: only adjudicates close C++17 ambiguities (margin < 4.5 nats),
     requiring joint agreement across C++17 posterior, GPT-2(Plaintext), GPT-2(Key), and Key Viterbi word-seg score.
 """
 import argparse
@@ -19,7 +18,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 WORK = os.path.dirname(os.path.abspath(__file__))
-HOMO_PATH = os.path.join(WORK, "c23_lexicon_homographs.json")
+HOMO_PATH = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_lexicon_homographs_v2.json")
 
 GP_TOKENS = [
     "F", "U", "TH", "O", "R", "C", "G", "W", "H", "N",

@@ -7,15 +7,20 @@
 using namespace c23;
 
 static std::string strip_gutenberg(const std::string& raw) {
-    size_t s = raw.find("*** START OF");
-    size_t e = raw.find("*** END OF");
-    if (s != std::string::npos) {
-        size_t nl = raw.find('\n', s);
-        s = (nl != std::string::npos) ? (nl + 1) : 0;
-        if (e != std::string::npos && e > s) return raw.substr(s, e - s);
-        return raw.substr(s);
+    size_t start_idx = 0;
+    for (const char* sm : {"*** START OF", "***START OF", "START OF THIS PROJECT GUTENBERG", "START OF THE PROJECT GUTENBERG"}) {
+        size_t s = raw.find(sm);
+        if (s != std::string::npos) {
+            size_t nl = raw.find('\n', s);
+            if (nl != std::string::npos) start_idx = std::max(start_idx, nl + 1);
+        }
     }
-    return raw;
+    size_t end_idx = raw.size();
+    for (const char* em : {"*** END OF", "***END OF", "End of the Project Gutenberg", "End of Project Gutenberg", "END OF THIS PROJECT GUTENBERG", "END OF THE PROJECT GUTENBERG"}) {
+        size_t e = raw.find(em, start_idx);
+        if (e != std::string::npos) end_idx = std::min(end_idx, e);
+    }
+    return (end_idx > start_idx) ? raw.substr(start_idx, end_idx - start_idx) : std::string();
 }
 
 static std::string fold_text_clean(const std::string& raw) {

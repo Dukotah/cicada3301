@@ -67,9 +67,10 @@ def solve_ciphertext_end_to_end(
 ) -> dict:
     t0 = time.time()
     import fetch_models as fm
-    fm.ensure_models(WORK)
+    cache_d = os.environ.get("C23_MODEL_CACHE_DIR", WORK)
+    fm.ensure_models(cache_d)
     if homo is None:
-        homo = json.load(open(os.path.join(WORK, "c23_lexicon_homographs.json"), "r", encoding="utf-8"))
+        homo = json.load(open(os.path.join(cache_d, "c23_lexicon_homographs_v2.json"), "r", encoding="utf-8"))
     if scorer is None:
         scorer = npg.NeuralDualScorer("gpt2-medium")
 
