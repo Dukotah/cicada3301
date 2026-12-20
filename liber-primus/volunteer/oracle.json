@@ -1,0 +1,12 @@
+{
+ "about": "Oracle verdicts for claim-bar crossers found by volunteer shards. coverage.py prints them next to each flagged seed. Only the maintainer adds entries here, after running the oracle gate (HUMAN-ORACLE.md); a PR result never does.",
+ "S2": {
+  "1288211095": {
+   "shard": "S2-010",
+   "date": "2026-12-20",
+   "verdict": "NOISE-CROSSER",
+   "summary": "parity C vs Python 0.0; hitfn20 gate at L=240 FAIL clause 1 (pmax 5.222 < bar 7.634); panel-R36 at L=240 5.222 / beam_v3 6.139 vs bar of record 10.05",
+   "record": "analysis/round27/ORACLE-1288211095.md"
+  }
+ }
+}

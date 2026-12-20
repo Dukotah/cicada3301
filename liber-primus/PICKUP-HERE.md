@@ -4,7 +4,12 @@ _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete wit
 
 > ## 2026-12-20 — open next steps from today's adjudications (owner actions; nothing here is running)
 >
-> - **S2 oracle gate (NOT run).** Volunteer S2 is complete (36/36 shards, `VOL-S2-COMPLETE`, `volunteer/COVERAGE.md`), but seed
+> - ~~**S2 oracle gate (NOT run).**~~ **DONE 2026-12-20: seed 1288211095 is a NOISE-CROSSER** (`analysis/round27/ORACLE-1288211095.md`,
+>   driver `oracle_s2_crosser.py`): parity C vs Python 0.0 under panel-R36; hitfn20 gate at L=240 FAIL clause 1, pmax 5.222 vs
+>   bar 7.634 (-2.41 z); panel-R36 at L=240 5.222 / beam_v3 6.139 vs bar of record 10.05. `VOL-S2-COMPLETE` is now `negative`
+>   (conditional, mixed instrument); `MEASURED-CEILING.md` rows updated. aadct (#68) independently reported z 3.006 on their own
+>   instrument (not used). Remaining optional: re-score the Round 19-judged 44.14 pp under panel-R36. Original todo kept below.
+> - ~~**S2 oracle gate (NOT run).**~~ Volunteer S2 is complete (36/36 shards, `VOL-S2-COMPLETE`, `volunteer/COVERAGE.md`), but seed
 >   **1288211095** (shard S2-010, pmax 7.839 vs claim bar 7.634) is flagged-for-oracle. Run it through the oracle gate per
 >   `HUMAN-ORACLE.md` (same route as `analysis/round27/ORACLE-35563892.md`: hitfn20 at L=240, parity) before calling the lane
 >   negative. Then update `VOL-S2-COMPLETE` and `MEASURED-CEILING.md` (its "about 48 % of the Py2.7-MT `exact` space not excluded"

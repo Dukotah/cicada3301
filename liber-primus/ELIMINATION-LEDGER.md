@@ -23,8 +23,8 @@ row (~83% suppression — Campaign XI). "OTP-class" is a precise claim and it is
 brute-forceable)**. The derived-key dictionary lane is **bounded, not untested** — it is now
 one of the most-swept families in the repo (R16-KDF 692k configs; R20/21/25/27 Py2.7-MT
 pair-decoder over [0,2³²) at coverage 1.00 / power 1.00 **under the `pair` relation only (R27-S1)** — the same
-space under the `exact`/keyskip1 relation (R27-S2) is PARKED at 44.14 % (1,895,728,884 / 2³²; R35-P1: resume still blocked, the Welsh corpus behind the engine's panel gate is unrecoverable) with one unresolved
-flag (seed 35563892), and the R28-L4 25-cell generator queue has ZERO coverage; "coverage 1.00" is a per-relation
+space under the `exact`/keyskip1 relation (R27-S2) ~~is PARKED at 44.14 % (1,895,728,884 / 2³²; R35-P1: resume still blocked, the Welsh corpus behind the engine's panel gate is unrecoverable) with one unresolved
+flag (seed 35563892)~~ **[superseded 2026-12-20: swept to 100 % of 2³² by the volunteer lane, its one crosser 1288211095 adjudicated NOISE-CROSSER (`analysis/round27/ORACLE-1288211095.md`); negative under its three conditionals, mixed instrument (44.14 pp Round 19 panel only); `VOL-S2-COMPLETE`]**, and the R28-L4 25-cell generator queue has ZERO coverage; "coverage 1.00" is a per-relation
 figure, not closure of the Py2.7-MT space [X1/R32 restatement]; R24/R26 semantic-seed zoo 323/323
 incl. 3301 / 0x7A35090F / page hashes / primes / totients; R19-L2 confirmed the standing null
 with a DK-PC2 positive control). What remains open is enumerated in R19-L2's `not_covered`
@@ -1480,3 +1480,9 @@ Record: `analysis/round49/SYNTHESIS.md`; rows `R49-*` in `LEDGER.json`.
 | R49-T1-TEXTS-EVERYOFFSET | every library text (99) as running key at every offset × 8 starts × 2 signs | partially-run: 84/99 texts, 551 M decodes, 0 flags (stage-2 best 1.149) |
 | R49-W1-LENORDER-REGISTERS | word-length order of LP2's spacing vs 10 registers | measured: less order than 79/80 prose windows |
 | R49-W2-LENMATCH-LIBRARY | LP2's length sequence copied from a library text | negative (0 runs ≥ 14 in 106 texts) |
+
+## Volunteer S2 (2026-12-20) — the Py2.7-MT `exact` lane, finished
+
+| row | what | verdict |
+|---|---|---|
+| VOL-S2-COMPLETE | Py2.7 MT `init_by_array([w])` → `random29`, keyskip1 `exact`, offset 0, sign −1: the 2,059,271,710 seeds Rounds 27-42 never reached (36 volunteer shards, PR #66; replicated on aarch64, PR #67) | negative (conditional, mixed instrument): 100 % of 2³² swept, the one claim-bar crosser 1288211095 adjudicated NOISE-CROSSER (L=240 gate pmax 5.222 vs bar 7.634; `analysis/round27/ORACLE-1288211095.md`); 44.14 pp judged only by the retired Round 19 panel |

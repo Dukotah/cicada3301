@@ -9,8 +9,10 @@ parked part-way, with results anyone can recheck.
 > ([PR #66](https://github.com/Dukotah/cicada3301/pull/66)); m74448384-sudo independently re-swept S2-003..S2-036 on
 > aarch64/clang ([PR #67](https://github.com/Dukotah/cicada3301/pull/67), closed) with bit-identical candidate lists
 > (histograms differ by ±1 in scattered bins from platform floating point; totals identical). One seed crosses the claim
-> bar: **1288211095 in S2-010 at 7.839**, flagged-for-oracle and **pending**. 100 % of 2³² is covered, mixed instrument
-> (see `COVERAGE.md`). Ledger `VOL-S2-COMPLETE`. Known kit limitation: `verify_shard.py --full` demands identical
+> bar: **1288211095 in S2-010 at 7.839**, flagged-for-oracle and **adjudicated NOISE-CROSSER on 2026-12-20**
+> (`../analysis/round27/ORACLE-1288211095.md`: parity exact, L=240 gate pmax 5.222 vs bar 7.634). The lane is therefore a
+> **negative under its three conditionals**, and a mixed-instrument one: 100 % of 2³² is covered, ~55.9 pp under panel-R36,
+> 44.14 pp under the retired Round 19 panel only (see `COVERAGE.md`). Ledger `VOL-S2-COMPLETE`. Known kit limitation: `verify_shard.py --full` demands identical
 > histograms, so it would reject a genuine ARM run like #67's; not fixed yet.
 
 **Be clear-eyed about the odds.** This lane tests one specific generator hypothesis
@@ -76,6 +78,7 @@ it as a test.
 | `coverage.py` | rewrites `COVERAGE.md` from `shards.json` + `results/` |
 | `make_shards.py` | how the 36 shards were cut from the six Round 27 worker gaps (do not re-run) |
 | `_kit.py` | shared build/gate/engine helpers |
+| `oracle.json` | maintainer-recorded oracle verdicts for flagged seeds (read by `coverage.py`) |
 | `results/` | submitted shard results (one JSON per shard) |
 
 `build/`, `runs/` and `__pycache__/` regenerate and are gitignored.

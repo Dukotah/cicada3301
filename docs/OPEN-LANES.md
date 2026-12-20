@@ -17,7 +17,7 @@ with a checker and a fixed finish line? See [`CHALLENGES.md`](../CHALLENGES.md).
 
 | lane | what to do | starting point |
 |---|---|---|
-| ~~**S2 seed sweep**~~ **done 2026-12-20** | All 36 shards (2,059,271,710 seeds) run by r2s8w52n86-source ([PR #66](https://github.com/Dukotah/cicada3301/pull/66)); S2-003..S2-036 independently re-swept on aarch64/clang by m74448384-sudo ([PR #67](https://github.com/Dukotah/cicada3301/pull/67), bit-identical candidate lists). 100 % of 2³² is now covered, but only ~56 pp under panel-R36 (44.14 pp is Round 19-panel only). **One seed (1288211095, S2-010, pmax 7.839) crosses the claim bar and is pending the oracle**, so the lane is not negative yet. Nothing left to claim; ledger `VOL-S2-COMPLETE`. | [`liber-primus/volunteer/COVERAGE.md`](../liber-primus/volunteer/COVERAGE.md) |
+| ~~**S2 seed sweep**~~ **done 2026-12-20** | All 36 shards (2,059,271,710 seeds) run by r2s8w52n86-source ([PR #66](https://github.com/Dukotah/cicada3301/pull/66)); S2-003..S2-036 independently re-swept on aarch64/clang by m74448384-sudo ([PR #67](https://github.com/Dukotah/cicada3301/pull/67), bit-identical candidate lists). 100 % of 2³² is now covered, but only ~56 pp under panel-R36 (44.14 pp is Round 19-panel only). One seed (1288211095, S2-010, pmax 7.839) crossed the claim bar and was **adjudicated NOISE-CROSSER on 2026-12-20** (`liber-primus/analysis/round27/ORACLE-1288211095.md`), so the lane is a **negative under its three conditionals** (mixed instrument). Nothing left to claim; ledger `VOL-S2-COMPLETE`. Still open and claimable as instrument work: re-score the Round 19-judged 44.14 pp under panel-R36. | [`liber-primus/volunteer/COVERAGE.md`](../liber-primus/volunteer/COVERAGE.md) |
 
 ## Tier 2 — instrument work
 

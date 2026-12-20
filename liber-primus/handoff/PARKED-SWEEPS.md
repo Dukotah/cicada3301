@@ -24,9 +24,9 @@ branches of the derived-key family. The honest summary of why they are parked is
 > **Update, 2026-12-20: §1 (S2) is fully swept.** All 36 volunteer shards are done (r2s8w52n86-source, PR #66;
 > S2-003..S2-036 independently re-swept on aarch64/clang by m74448384-sudo, PR #67, bit-identical candidate lists).
 > 100 % of 2³² is now covered for this lane, mixed instrument: ~56 pp under panel-R36, 44.14 pp under the Round 19
-> panel only. **One claim-bar crosser, seed 1288211095 (S2-010, pmax 7.839), is pending the oracle gate**; the lane is
-> not negative until it is adjudicated. `liber-primus/volunteer/COVERAGE.md`, ledger `VOL-S2-COMPLETE`. Nothing in
-> §1 is left to resume; what remains is the oracle and, optionally, re-scoring the Round 19-judged 44.14 pp.
+> panel only. One claim-bar crosser, seed 1288211095 (S2-010, pmax 7.839), was **adjudicated NOISE-CROSSER on 2026-12-20**
+> (`analysis/round27/ORACLE-1288211095.md`); the lane is a negative under its three conditionals, mixed instrument. `liber-primus/volunteer/COVERAGE.md`, ledger `VOL-S2-COMPLETE`. Nothing in
+> §1 is left to resume; what remains (optional) is re-scoring the Round 19-judged 44.14 pp.
 
 > **Update, 2026-11-17: §1 (S2) is now open to volunteers.** The remaining 47.95 % is cut into 36 claimable
 > shards with a gated runner and a CI verifier: `liber-primus/volunteer/`. Measured 62,000 seeds/s on 6 threads.

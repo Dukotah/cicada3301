@@ -25,11 +25,11 @@
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 150,
+   "negative": 151,
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 154,
+   "measured": 153,
    "audit": 63,
    "inconclusive": 14
   }
@@ -17778,8 +17778,8 @@
    "lane": "liber-primus/volunteer (S2 shards S2-001..S2-036)",
    "date": "2026-12-20",
    "hypothesis": "The LP2 keystream is Python 2.7 MT19937 init_by_array([w]) -> random29 under the keyskip1 'exact' relation (max_skip 3), offset 0, sign -1, for some 32-bit seed w in the 2,059,271,710 seeds the Rounds 27-42 sweeps never reached (the parked Round 27 S2 lane).",
-   "status": "measured",
-   "raw_status": "COMPLETE (36/36 volunteer shards, 2,059,271,710 seeds); 1 seed flagged-for-oracle and PENDING the oracle gate. Not a negative until that seed is adjudicated.",
+   "status": "negative",
+   "raw_status": "COMPLETE (36/36 volunteer shards, 2,059,271,710 seeds); the one claim-bar crosser (S2-010 seed 1288211095) adjudicated NOISE-CROSSER by the oracle gate 2026-12-20 (analysis/round27/ORACLE-1288211095.md). NEGATIVE under the three conditionals only, and MIXED-INSTRUMENT: ~55.9 pp of 2^32 by panel-R36, 44.14 pp by the Round 19 9-register panel.",
    "threshold": "claim bar pmax >= 7.6341931878728095 (12-register panel-R36, L=120, the S2 bar pinned in volunteer/shards.json); a crosser is flagged-for-oracle per HUMAN-ORACLE.md, never auto-certified.",
    "threshold_fixed_in_advance": true,
    "positive_control": "passed",
@@ -17794,11 +17794,12 @@
      "shard": "S2-010",
      "seed": 1288211095,
      "pmax": 7.839010536552472,
-     "state": "PENDING oracle gate (HUMAN-ORACLE.md); not run as of 2026-12-20"
+     "state": "ADJUDICATED 2026-12-20: NOISE-CROSSER. Parity C vs Python 0.0 (panel-R36, L=120, LATIN 7.839); hitfn20 gate at L=240 (exact, N=1e6, Round 19 panel of record) FAIL clause 1: pmax 5.222 < bar 7.634 (-2.41 z), clauses 2/3 1.0/1.0 (self-consistency, no language evidence); panel-R36 at L=240: 5.222 (hit-window decode), beam_v3 re-screen 6.139 vs survivor12 bar 10.05 (N=1e6) / 13.03 (N=2^32), below the known-noise calibration seed 35563892 (7.511). analysis/round27/ORACLE-1288211095.md"
     },
-    "verdict": "none yet: the lane is not negative while the S2-010 seed is unadjudicated"
+    "verdict": "NEGATIVE (conditional, mixed instrument): no seed in the volunteer remainder survives the oracle; with the prior Rounds 27-42 work (0 crossers there besides the already-adjudicated 35563892) the S2 lane has no surviving crosser over 100 % of 2^32.",
+    "claim_bar_crossers_surviving_oracle": 0
    },
-   "coverage": "With the prior Rounds 27-42 cursor work (2,235,695,586 seeds, 52.05 %), 100 % of 2^32 is now swept for this one generator/relation/offset/sign. NOT a clean single-instrument negative: the volunteer 47.95 pp and ~7.9 pp of the prior work were judged by panel-R36 (~56 pp of 2^32 in all); the 44.14 pp below each worker's R36 resume cursor were judged only by the Round 19 9-register panel and never re-scored. Coverage table: liber-primus/volunteer/COVERAGE.md.",
+   "coverage": "With the prior Rounds 27-42 cursor work (2,235,695,586 seeds, 52.05 %), 100 % of 2^32 is now swept for this one generator/relation/offset/sign. A conditional negative but NOT a clean single-instrument one: the volunteer 47.95 pp and ~7.9 pp of the prior work were judged by panel-R36 (~56 pp of 2^32 in all); the 44.14 pp below each worker's R36 resume cursor were judged only by the Round 19 9-register panel and never re-scored. Coverage table: liber-primus/volunteer/COVERAGE.md.",
    "not_covered": [
     "the 44.14 % of 2^32 judged only by the Round 19 panel (not re-scored under panel-R36; that panel's Welsh corpus is unrecoverable, R35 P1)",
     "other offsets, sign +1, relations other than keyskip1 'exact', other MT seeding paths (seed(), string seeds)",
@@ -17810,22 +17811,25 @@
     "transition_model": "keyskip1 'exact' relation, max_skip 3, beam 64 (grind27.c)",
     "adjudicator_register": "panel-R36 (12 registers) pmax at L=120 for the volunteer shards; the prior 44.14 pp is Round 19 9-register only"
    },
-   "independent_replication": "PR #67 (m74448384-sudo, closed, not merged) independently re-swept S2-003..S2-036 on aarch64/clang: candidate lists bit-identical to PR #66's x86/gcc results; histograms differ by +-1 in scattered bins (platform floating point), totals identical. Kit issue found by it: verify_shard.py --full demands identical histograms, so it would reject a genuine ARM run (logged as a todo in PICKUP-HERE; not fixed).",
+   "independent_replication": "PR #67 (m74448384-sudo, closed, not merged) independently re-swept S2-003..S2-036 on aarch64/clang: candidate lists bit-identical to PR #66's x86/gcc results; histograms differ by +-1 in scattered bins (platform floating point), totals identical. Kit issue found by it: verify_shard.py --full demands identical histograms, so it would reject a genuine ARM run (logged as a todo in PICKUP-HERE; not fixed). Outside check of the crosser: aadct (#68, stage CD) tested seed 1288211095 on their own instrument (full LP2 + per-section, 3 combiners x 5 relations x 8 registers, 4,986 trials), best z 3.006, reported as noise; different z scale, not used in the verdict, direction agrees.",
    "evidence": [
     "liber-primus/volunteer/COVERAGE.md",
     "liber-primus/volunteer/shards.json",
     "liber-primus/volunteer/results/S2-010.json",
     "liber-primus/volunteer/README.md",
-    "liber-primus/analysis/round42/S1-s2-recovery/state_recovered/STATUS.json"
+    "liber-primus/analysis/round42/S1-s2-recovery/state_recovered/STATUS.json",
+    "liber-primus/analysis/round27/ORACLE-1288211095.md",
+    "liber-primus/analysis/round27/oracle_1288211095.json",
+    "liber-primus/analysis/round27/oracle_s2_crosser.py"
    ],
-   "reproduce": "cd liber-primus/volunteer && python3 coverage.py && python3 verify_shard.py results/S2-010.json  (full re-sweep of a shard: python3 run_shard.py S2-010)",
-   "reopens_if": "The oracle gate adjudicates S2-010 seed 1288211095 (NOISE-CROSSER -> the row becomes a conditional negative over the panel-R36 ~56 pp; anything else -> HUMAN-ORACLE.md), or the Round 19-judged 44.14 pp is re-scored under panel-R36.",
+   "reproduce": "cd liber-primus/volunteer && python3 coverage.py && python3 verify_shard.py results/S2-010.json  (full re-sweep of a shard: python3 run_shard.py S2-010); oracle: cd liber-primus/analysis/round27 && python3 oracle_s2_crosser.py 1288211095 7.839010536552472",
+   "reopens_if": "The Round 19-judged 44.14 pp is re-scored under panel-R36 (or any successor panel), or a register outside panel-R36 / a construction outside keyskip1 'exact' is argued for this generator. (Former trigger, the S2-010 oracle gate, was run 2026-12-20: NOISE-CROSSER.)",
    "related": [
     "R36-S1-S2-WINDOW",
     "R38-S1-S2-WINDOWS",
     "R42-S1-S2-WINDOW2-RECOVERED"
    ],
-   "notes": "Volunteer lane. All 36 shards run and submitted by r2s8w52n86-source (PR #66, merged 2026-12-20). Independent replication of S2-003..S2-036 by m74448384-sudo (PR #67, aarch64/clang, bit-identical candidate lists). The oracle has NOT been run on the S2-010 crosser; it is the open next step (PICKUP-HERE). Do not call the lane negative before it is."
+   "notes": "Volunteer lane. All 36 shards run and submitted by r2s8w52n86-source (PR #66, merged 2026-12-20). Independent replication of S2-003..S2-036 by m74448384-sudo (PR #67, aarch64/clang, bit-identical candidate lists). Oracle run 2026-12-20 on the S2-010 crosser: NOISE-CROSSER (ORACLE-1288211095.md). Status 'negative' is conditional on the three conditionals and mixed-instrument; read coverage and not_covered, not the status."
   },
   {
    "id": "R49-C23-BLIND-RUNNINGKEY-KEYSKIP",

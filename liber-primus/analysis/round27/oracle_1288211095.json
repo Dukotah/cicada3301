@@ -1,0 +1,150 @@
+{
+ "seed": 1288211095,
+ "lane": "S2",
+ "relation": "exact",
+ "c_pmax": 7.839010536552472,
+ "claim_bar": 7.6341931878728095,
+ "panel_r36_registers": [
+  "EN_MODERN",
+  "EN_KJV",
+  "LP1_REAL",
+  "LATIN",
+  "OE",
+  "DE",
+  "CY",
+  "EN_HALFVOWEL",
+  "EN_NOVOWEL",
+  "GREEK",
+  "HEBREW",
+  "NORSE"
+ ],
+ "panel_r19_registers": [
+  "EN_MODERN",
+  "EN_KJV",
+  "LP1_REAL",
+  "LATIN",
+  "OE",
+  "DE",
+  "CY",
+  "EN_HALFVOWEL",
+  "EN_NOVOWEL"
+ ],
+ "py_stage_a_pmax_r36": "7.839010536552472",
+ "parity_abs_delta": "0.0",
+ "parity_ok": true,
+ "stage_a": {
+  "n": 120,
+  "n_skips": 3,
+  "ptr_end": 122,
+  "r36": {
+   "pmax": 7.839010536552472,
+   "preg_name": "LATIN",
+   "z": [
+    5.499,
+    5.19,
+    3.972,
+    7.839,
+    3.408,
+    5.195,
+    3.023,
+    4.533,
+    0.813,
+    5.236,
+    4.619,
+    3.958
+   ]
+  },
+  "r19": {
+   "pmax": 7.839010536552472,
+   "preg_name": "LATIN",
+   "z": [
+    5.499,
+    5.19,
+    3.972,
+    7.839,
+    3.408,
+    5.195,
+    3.367,
+    4.533,
+    0.813
+   ]
+  },
+  "en": -6.744624924072213,
+  "ioc": 1.1819327731092437,
+  "mds": 17,
+  "h2": 0.19283802967935149,
+  "zl": 0.825,
+  "translit_full": "PTHOOIPSDEMIRALETERWEEDILAEXEATMBFCENUJBEOAENALBEAPEOGSDFCUATINEASOSFPLAAECPCESEIMWHJLETJOELOJRLNGSBSCMUSIPALTHYONHMAORSEREUTCTEACPEOR"
+ },
+ "stage_b": {
+  "hit": false,
+  "reason": "FAIL clause1: pmax 5.222 < panel-max bar 7.634",
+  "clause1_pmax": 5.221988928560865,
+  "clause1_bar": 7.6341931878728095,
+  "clause1_clears_null": false,
+  "clause2_recovery": 1.0,
+  "clause2_ok": true,
+  "clause2_source": "heldout_selfconsistency",
+  "clause3_heldout": 1.0,
+  "clause3_ok": true,
+  "preg": 3,
+  "preg_name": "LATIN",
+  "beam_score": -7.074158585696404,
+  "n": 240,
+  "ioc": 1.0455369595536959,
+  "mds": 15,
+  "h2": 0.24686927521917568,
+  "zl": 0.7291666666666666,
+  "z": [
+   4.162,
+   4.198,
+   3.144,
+   5.222,
+   2.58,
+   4.027,
+   3.706,
+   3.402,
+   0.741
+  ]
+ },
+ "supplementary_r36_L240": {
+  "hitwin_decode_r36": {
+   "pmax": 5.221988928560868,
+   "preg_name": "LATIN",
+   "z": [
+    4.162,
+    4.198,
+    3.144,
+    5.222,
+    2.58,
+    4.027,
+    2.228,
+    3.402,
+    0.741,
+    4.1,
+    3.159,
+    3.044
+   ]
+  },
+  "beam_v3_L240_seed1288211095": {
+   "z_max": 6.1389427905246565,
+   "register": "LATIN",
+   "n_skips": 3
+  },
+  "beam_v3_L240_seed35563892": {
+   "z_max": 7.510645690464343,
+   "register": "LP1_REAL",
+   "n_skips": 3
+  },
+  "bar_v3_survivor12_L240_keyskip1": {
+   "N=1e6": 10.05290147776906,
+   "N=2^32": 13.032244397179236
+  },
+  "bar_v3_lp2_L240_keyskip1": {
+   "N=1e6": 9.51447393723138,
+   "N=2^32": 12.463787994959668
+  }
+ },
+ "decoded_sample_240win_first200": "PTHOOIPSDEMIRALETERWEEDILAEXEATMBFCENUJBEOAENALBEAPEOGSDFCUATINEASOSFPLAAECPCESEIMWHJLETJOELOJRLNGSBSCMUSIPALTHYONHMAORSEREUTCTEACPEORGOGNGMTFEOTHXGRSEATHNGJUEOMYCTTOEHEOSWISWDEONNAEIRJPDNGOFRASIPHUMF",
+ "verdict": "NOISE-CROSSER"
+}

@@ -21,4 +21,4 @@ Note: prior work, not volunteer work. Mixed instrument: seeds below each worker'
 
 **Flagged for oracle (NOT solves; see HUMAN-ORACLE.md):**
 
-- S2-010 seed 1288211095 pmax 7.839010536552472
+- S2-010 seed 1288211095 pmax 7.839010536552472 -- oracle 2026-12-20: **NOISE-CROSSER** (parity C vs Python 0.0; hitfn20 gate at L=240 FAIL clause 1 (pmax 5.222 < bar 7.634); panel-R36 at L=240 5.222 / beam_v3 6.139 vs bar of record 10.05; `analysis/round27/ORACLE-1288211095.md`)
