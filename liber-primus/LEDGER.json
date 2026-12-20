@@ -21,7 +21,7 @@
   "audit"
  ],
  "counts": {
-  "total": 445,
+  "total": 447,
   "by_status": {
    "open": 20,
    "superseded": 5,
@@ -29,7 +29,7 @@
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 152,
+   "measured": 154,
    "audit": 63,
    "inconclusive": 14
   }
@@ -339,7 +339,7 @@
    ],
    "reproduce": "bash liber-primus/analysis/round12/C2/fetch.sh  # then no sweep exists yet",
    "reopens_if": "Low prior: Round 7 + D1 established the keytext class is closed by exhaustion, verified robust to both filter constructions. Running C2 adds 29 texts to a ~200-text exhaustion, which does not change the argument.",
-   "notes": "Left unfinished when the campaign ended. Documented rather than quietly dropped.",
+   "notes": "Left unfinished when the campaign ended. Documented rather than quietly dropped. R49-C23 (2026-12-20): reopened - this negative names its key text(s), and C23 tier B is now crossed (y22t19053, PR #61, graded on a freshly sealed tier): a blind decoder reads an English running key under keyskip at LP2's strength WITHOUT the key text (B 93/146 blocks = 63.7 %, A 111/140 = 79.3 %; see R49-C23-BLIND-RUNNINGKEY-KEYSKIP). A text-agnostic run of that decoder over LP2 under keyskip is therefore possible and not yet done; until it is, this row covers only its named texts. Status left as recorded; read it as conditional.",
    "control_detail": null,
    "null": null,
    "not_covered": null,
@@ -5294,8 +5294,9 @@
    "priority": "high-prior-bounded-novel",
    "source_register": "language-agnostic order/identity statistics (gap-variance, presence compressibility, centroid rank-correlation, illuminated-rune entropy); no English scorer",
    "raw_status": "NEGATIVE on the drop-cap channel (min p=0.18), control-validated. RUNNABLE, not blocked on assets. Figural-motif channel not yet coded.",
-   "notes": "Roadmap lens S3, NEVER run before this round -- first LP2 drop-cap catalog. Distinct from Round-11 S2 (inline separator glyphs, not page-scan illustrations; red-team R22-R confirmed no overlap). Doctrine R7: BOUND on the drop-cap channel, not 'S3 closed' -- the figural-motif channel is the live reopener.",
-   "evidence_missing": null
+   "notes": "Roadmap lens S3, NEVER run before this round -- first LP2 drop-cap catalog. Distinct from Round-11 S2 (inline separator glyphs, not page-scan illustrations; red-team R22-R confirmed no overlap). Doctrine R7: BOUND on the drop-cap channel, not 'S3 closed' -- the figural-motif channel is the live reopener. CORRECTED 2026-12-20 (issue #64, credit arbelonson-source): the drop-cap set and the illuminated-rune string are wrong; see correction_2026_12_20 and Round 44 P1. Verdict unchanged.",
+   "evidence_missing": null,
+   "correction_2026_12_20": "DATA CORRECTION (issue #64, arbelonson-source, confirmed here 2026-12-20): this lane's drop-cap detection was wrong. The correct illuminated initials are 15 initials on 13 pages: [0,3,3,6,8,15,23,27,33,33,39,40,54,56,57] = Round 44 P1's 13 red drop-caps (R44-P1-RED-CENSUS, analysis/round44/P1-red-ink/channel.json) + pages 56, 57. R22 flagged pages 7 and 53, which carry no enlarged letter (tallest red band 115 px), and missed the second initials on pages 3 and 33. The result.illuminated_runes_read string 'SLXHXFUMDSFAINGP' was read from those page flags and is WRONG; it is kept above only as the record of what was filed. Use Round 44 P1's drop-cap reading instead. The verdict (no signal in the drop-cap channel) stands; the order/identity tests were not re-run on the corrected set here."
   },
   {
    "id": "R22-R-REDTEAM",
@@ -6257,7 +6258,7 @@
     "Plaintext languages outside the 9-register panel (EN_MODERN/EN_KJV/LP1_REAL/LATIN/OE/DE/CY/EN_HALFVOWEL/EN_NOVOWEL)."
    ],
    "reproduce": "cd analysis/round26/B && python3 control.py && python3 sweep.py && python3 finalize.py  (control.json proves recovery=1.00; sweep.jsonl holds per-decode rows; finalize.py rebuilds sweep_summary.json + honest per-page coverage from whatever rows completed).",
-   "notes": "EXTENDS R12-C2 ('Texts fetched (29 files ~12 MB); the sweep was never run', not_covered:None) -- the never-run keytext sweep is now run and validated. Distinct from R12-A1 (those swept the 6 AUTHOR PADS as literal byte->symbol reductions into the RIGID stream, not letters-only running keys into the skip-aware decoder). Consumes the 'sha256_ctr keytexts' item that R24-C2-EXT-SKIP-GENERATORS explicitly left open in its not_covered. Reuses driftbeam presets exact/pair + hitfn20 + panelmax20 verbatim; no instrument rebuilt.",
+   "notes": "EXTENDS R12-C2 ('Texts fetched (29 files ~12 MB); the sweep was never run', not_covered:None) -- the never-run keytext sweep is now run and validated. Distinct from R12-A1 (those swept the 6 AUTHOR PADS as literal byte->symbol reductions into the RIGID stream, not letters-only running keys into the skip-aware decoder). Consumes the 'sha256_ctr keytexts' item that R24-C2-EXT-SKIP-GENERATORS explicitly left open in its not_covered. Reuses driftbeam presets exact/pair + hitfn20 + panelmax20 verbatim; no instrument rebuilt. R49-C23 (2026-12-20): reopened - this negative names its key text(s), and C23 tier B is now crossed (y22t19053, PR #61, graded on a freshly sealed tier): a blind decoder reads an English running key under keyskip at LP2's strength WITHOUT the key text (B 93/146 blocks = 63.7 %, A 111/140 = 79.3 %; see R49-C23-BLIND-RUNNINGKEY-KEYSKIP). A text-agnostic run of that decoder over LP2 under keyskip is therefore possible and not yet done; until it is, this row covers only its named texts. Status left as recorded; read it as conditional.",
    "reopens_if": "The large un-swept pages (20-mostly, 22, 25, 27, 29) are run at 4+ offsets/text -- a cheap identical-in-kind extension; or a keytext outside the R12-C2 set of 33 is proposed."
   },
   {
@@ -12064,7 +12065,7 @@
    "reopens_if": "the missing artefact (round12/C2/texts (the 29-33 curated key texts, ~12 MB) are not in the repo and fetch.sh needs network; texts not hash-pinned) is supplied or committed",
    "lane_dir": "C1-rescore-46",
    "x1_r40": "X1/R40: see R40-C1-R13-R9-DIRECTION-WALKS x1_r40 for the lane-level audit.",
-   "notes": "R41-C1: stays inconclusive R41-X1B: the applied R41-C1 coverage line ('verified absent from working tree, archive/ and corpus/') was true of the lane's fresh clone only; the canonical tree holds all 33 texts (gitignored). See R41-C1-R35-KEYTEXTS-VERIFIED notes."
+   "notes": "R41-C1: stays inconclusive R41-X1B: the applied R41-C1 coverage line ('verified absent from working tree, archive/ and corpus/') was true of the lane's fresh clone only; the canonical tree holds all 33 texts (gitignored). See R41-C1-R35-KEYTEXTS-VERIFIED notes. R49-C23 (2026-12-20): reopened - this negative names its key text(s), and C23 tier B is now crossed (y22t19053, PR #61, graded on a freshly sealed tier): a blind decoder reads an English running key under keyskip at LP2's strength WITHOUT the key text (B 93/146 blocks = 63.7 %, A 111/140 = 79.3 %; see R49-C23-BLIND-RUNNINGKEY-KEYSKIP). A text-agnostic run of that decoder over LP2 under keyskip is therefore possible and not yet done; until it is, this row covers only its named texts. Status left as recorded; read it as conditional."
   },
   {
    "round": 40,
@@ -12912,7 +12913,7 @@
     "analysis/round10b/B1-overlooked-artifact/b1_keys.py",
     "analysis/armada_osint/artifacts/raw/2012.md"
    ],
-   "notes": "Closes the round41-C1 'artefact absent (clone-scoped)' verification for this cell. The raw IS present; the cell is a measured negative, not blocked."
+   "notes": "Closes the round41-C1 'artefact absent (clone-scoped)' verification for this cell. The raw IS present; the cell is a measured negative, not blocked. R49-C23 (2026-12-20): reopened - this negative names its key text(s), and C23 tier B is now crossed (y22t19053, PR #61, graded on a freshly sealed tier): a blind decoder reads an English running key under keyskip at LP2's strength WITHOUT the key text (B 93/146 blocks = 63.7 %, A 111/140 = 79.3 %; see R49-C23-BLIND-RUNNINGKEY-KEYSKIP). A text-agnostic run of that decoder over LP2 under keyskip is therefore possible and not yet done; until it is, this row covers only its named texts. Status left as recorded; read it as conditional."
   },
   {
    "id": "R42-C1-R35-KEYTEXTS-RUN",
@@ -12941,7 +12942,7 @@
     "analysis/round42/C1-keytexts/c1_results.json",
     "analysis/round12/C2/texts"
    ],
-   "notes": "Data-integrity finding: 10 of the 33 R35 keytexts are stale globalgrey 404 HTML pages, not the esoteric books. The intact 23 are a measured negative under panel-R36."
+   "notes": "Data-integrity finding: 10 of the 33 R35 keytexts are stale globalgrey 404 HTML pages, not the esoteric books. The intact 23 are a measured negative under panel-R36. R49-C23 (2026-12-20): reopened - this negative names its key text(s), and C23 tier B is now crossed (y22t19053, PR #61, graded on a freshly sealed tier): a blind decoder reads an English running key under keyskip at LP2's strength WITHOUT the key text (B 93/146 blocks = 63.7 %, A 111/140 = 79.3 %; see R49-C23-BLIND-RUNNINGKEY-KEYSKIP). A text-agnostic run of that decoder over LP2 under keyskip is therefore possible and not yet done; until it is, this row covers only its named texts. Status left as recorded; read it as conditional."
   },
   {
    "id": "R42-C2-R36-DATED-PADS-RUN",
@@ -14242,7 +14243,8 @@
    "r3_store": "summary JSON only, not a SWEEPROW per-cell store; the summary was mislabelled as sweep_store (fixed 2026-11-20). This lane is not R3-compliant until re-run with SWEEPROW persistence.",
    "reproduce": "cd liber-primus/analysis/round44/W2-C2-page-pairs; python3 plant_run.py && python3 run_pairs.py",
    "lane_dir": "W2-C2-page-pairs",
-   "notes": "Discharges the 'all-pairs page XOR' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped in run.log before first execution (R44 X1 hygiene). Reopens if: a skip-tolerant instrument is applied to page-pair keys, a new register is added with measured power, or the full shift layer is argued above flat prior."
+   "notes": "Discharges the 'all-pairs page XOR' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped in run.log before first execution (R44 X1 hygiene). Reopens if: a skip-tolerant instrument is applied to page-pair keys, a new register is added with measured power, or the full shift layer is argued above flat prior.",
+   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver."
   },
   {
    "round": 44,
@@ -14272,7 +14274,8 @@
    "r3_store": "summary JSON only, not a SWEEPROW per-cell store; the summary was mislabelled as sweep_store (fixed 2026-11-20). This lane is not R3-compliant until re-run with SWEEPROW persistence.",
    "reproduce": "cd liber-primus/analysis/round44/W2-C2-page-pairs; python3 plant_run.py && python3 run_canon.py",
    "lane_dir": "W2-C2-page-pairs",
-   "notes": "Discharges the 'canon-as-key' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped before first execution. Reopens if: reversed/atbash canon lane or full shift layer argued above flat prior; skip-tolerant instrument applied to canon-as-key."
+   "notes": "Discharges the 'canon-as-key' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped before first execution. Reopens if: reversed/atbash canon lane or full shift layer argued above flat prior; skip-tolerant instrument applied to canon-as-key.",
+   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver."
   },
   {
    "id": "R44-W2C3-TRAILING-RESIDUE-IDENTIFIED",
@@ -17768,6 +17771,86 @@
    ],
    "reopens_if": "A fresh-seed run below 12/12 at window 60, or code review finding key material the scan missed.",
    "notes": "Contributor: y22t19053 (MacGuffin Works). Security review here: imports numpy + allow-listed stdlib; reads only its own two shipped data files (gp_ngrams.txt 108k lines, gp_words.txt 25k, built from 23 public-domain Gutenberg classics per README); no eval/exec/getattr/dunder escapes; no hardcoded key arrays - the Vigenere key is recovered by cycle DP + 4-gram ascent, the stream family by offset sweep. Runs in the checker's python -I sandbox with the repo-read guard."
+  },
+  {
+   "id": "VOL-S2-COMPLETE",
+   "round": "volunteer/S2",
+   "lane": "liber-primus/volunteer (S2 shards S2-001..S2-036)",
+   "date": "2026-12-20",
+   "hypothesis": "The LP2 keystream is Python 2.7 MT19937 init_by_array([w]) -> random29 under the keyskip1 'exact' relation (max_skip 3), offset 0, sign -1, for some 32-bit seed w in the 2,059,271,710 seeds the Rounds 27-42 sweeps never reached (the parked Round 27 S2 lane).",
+   "status": "measured",
+   "raw_status": "COMPLETE (36/36 volunteer shards, 2,059,271,710 seeds); 1 seed flagged-for-oracle and PENDING the oracle gate. Not a negative until that seed is adjudicated.",
+   "threshold": "claim bar pmax >= 7.6341931878728095 (12-register panel-R36, L=120, the S2 bar pinned in volunteer/shards.json); a crosser is flagged-for-oracle per HUMAN-ORACLE.md, never auto-certified.",
+   "threshold_fixed_in_advance": true,
+   "positive_control": "passed",
+   "control_detail": "Every shard ran the kit's gates before sweeping (volunteer/run_shard.py refuses to sweep otherwise): panel gate, engine self-test, the Round 38 planted control reproduced to the last digit, and the known anchor seed 35563892. Engine grind27.c compiled unmodified, every input sha256-pinned in shards.json; results rechecked by verify_shard.py in CI (volunteer-verify).",
+   "null": "the S2 lane's own claim bar (as pinned for Round 27 S2 / panel-R36); no new null was fitted for this row.",
+   "result": {
+    "seeds": 2059271710,
+    "shards_done": "36/36",
+    "candidates_ge_5": 234296,
+    "claim_bar_crossers": 1,
+    "flagged_for_oracle": {
+     "shard": "S2-010",
+     "seed": 1288211095,
+     "pmax": 7.839010536552472,
+     "state": "PENDING oracle gate (HUMAN-ORACLE.md); not run as of 2026-12-20"
+    },
+    "verdict": "none yet: the lane is not negative while the S2-010 seed is unadjudicated"
+   },
+   "coverage": "With the prior Rounds 27-42 cursor work (2,235,695,586 seeds, 52.05 %), 100 % of 2^32 is now swept for this one generator/relation/offset/sign. NOT a clean single-instrument negative: the volunteer 47.95 pp and ~7.9 pp of the prior work were judged by panel-R36 (~56 pp of 2^32 in all); the 44.14 pp below each worker's R36 resume cursor were judged only by the Round 19 9-register panel and never re-scored. Coverage table: liber-primus/volunteer/COVERAGE.md.",
+   "not_covered": [
+    "the 44.14 % of 2^32 judged only by the Round 19 panel (not re-scored under panel-R36; that panel's Welsh corpus is unrecoverable, R35 P1)",
+    "other offsets, sign +1, relations other than keyskip1 'exact', other MT seeding paths (seed(), string seeds)",
+    "registers outside panel-R36; V-DELETE / V-SILENT / V-TWOLAYER constructions",
+    "seeds below the claim bar are kept only as histograms + >= 5.0 candidate lists (results/*.json), not full SWEEPROW stores"
+   ],
+   "three_conditionals": {
+    "key_space": "Py2.7 MT19937 init_by_array([w]), w in the 36 volunteer shards (2,059,271,710 seeds), random29, offset 0, sign -1",
+    "transition_model": "keyskip1 'exact' relation, max_skip 3, beam 64 (grind27.c)",
+    "adjudicator_register": "panel-R36 (12 registers) pmax at L=120 for the volunteer shards; the prior 44.14 pp is Round 19 9-register only"
+   },
+   "independent_replication": "PR #67 (m74448384-sudo, closed, not merged) independently re-swept S2-003..S2-036 on aarch64/clang: candidate lists bit-identical to PR #66's x86/gcc results; histograms differ by +-1 in scattered bins (platform floating point), totals identical. Kit issue found by it: verify_shard.py --full demands identical histograms, so it would reject a genuine ARM run (logged as a todo in PICKUP-HERE; not fixed).",
+   "evidence": [
+    "liber-primus/volunteer/COVERAGE.md",
+    "liber-primus/volunteer/shards.json",
+    "liber-primus/volunteer/results/S2-010.json",
+    "liber-primus/volunteer/README.md",
+    "liber-primus/analysis/round42/S1-s2-recovery/state_recovered/STATUS.json"
+   ],
+   "reproduce": "cd liber-primus/volunteer && python3 coverage.py && python3 verify_shard.py results/S2-010.json  (full re-sweep of a shard: python3 run_shard.py S2-010)",
+   "reopens_if": "The oracle gate adjudicates S2-010 seed 1288211095 (NOISE-CROSSER -> the row becomes a conditional negative over the panel-R36 ~56 pp; anything else -> HUMAN-ORACLE.md), or the Round 19-judged 44.14 pp is re-scored under panel-R36.",
+   "related": [
+    "R36-S1-S2-WINDOW",
+    "R38-S1-S2-WINDOWS",
+    "R42-S1-S2-WINDOW2-RECOVERED"
+   ],
+   "notes": "Volunteer lane. All 36 shards run and submitted by r2s8w52n86-source (PR #66, merged 2026-12-20). Independent replication of S2-003..S2-036 by m74448384-sudo (PR #67, aarch64/clang, bit-identical candidate lists). The oracle has NOT been run on the S2-010 crosser; it is the open next step (PICKUP-HERE). Do not call the lane negative before it is."
+  },
+  {
+   "id": "R49-C23-BLIND-RUNNINGKEY-KEYSKIP",
+   "round": "49/C23",
+   "lane": "challenges/c23 (PR #61, challenges/examples/c23_running_key_yao, NOT merged)",
+   "date": "2026-12-20",
+   "status": "measured",
+   "kind": "challenge-cross",
+   "threshold_fixed_in_advance": true,
+   "hypothesis": "C23: can a blind decoder recover the plaintext of a running-key cipher c = p + k mod 29 (Gematria Primus) when NEITHER stream is known, including under LP2's keyskip filter? Every running-key negative in this repo names its key text; a crossing makes a text-agnostic running-key negative possible.",
+   "threshold": ">= 60 % of a tier's 25-rune blocks matched against the pre-committed per-block hashes, then a re-run of the contributor's code on a freshly sealed tier of the same construction must clear 60 % again. Fixed in CHALLENGES.md C23 on 2026-12-14, before any submission.",
+   "positive_control": "passed",
+   "control_detail": "Checker calibration (CHALLENGES.md C23, 2026-12-14): 248,000 unrelated-text blocks against all five tiers gave 0 matches; the true key submitted as plaintext gave 0 blocks on every tier; in-house 6-gram pair beam baseline read sealed A 25 %, B 13 %, C 0 %.",
+   "null": "In-house baseline (challenges/examples/c23_baseline.py): sealed A 33/131 (25 %), B 16/122 (13 %), C 0/134, D 15/113 (13 %), E 1/121.",
+   "result": "CROSSED on Tier B (the headline: first filtered rung) with Tier A (qualifier) also crossed, by y22t19053 (PR #61), graded here with the contributor's CPU wfst engine on FRESH maintainer-sealed tiers: A 111/140 blocks = 79.3 %, B 93/146 = 63.7 %. Not crossed: E on CPU 17/134 (the full neural engine is ungraded); C ungraded (4/134 partial on the original sealed tier, V-DELETE remains the wall); D ungraded, and the original SEALED Tier D is BURNED: its key text (Gutenberg #828) is inside the contributor's Latin model bundle (word-pair coverage 0.953 vs 0.21-0.34 for excluded Latin texts), so a D read from that bundle is not blind.",
+   "coverage": "English plaintext + English running key, classical (A) and keyskip at LP2's strength (B, EXACT_SUPP 0.807), one fresh sealed tier each. Does NOT cover V-DELETE (C), a Latin key (D, resealing required), F-interrupters (E, CPU engine), non-English plaintext, or LP2 itself: no run of this decoder over LP2 exists yet.",
+   "reproduce": "PR #61 (not merged): python challenges/examples/c23_running_key_yao/solve_c23.py --engine wfst-cpu --mode auto --cipher <fresh sealed tier> --out reading.txt; python challenges/c23_running_key.py --tier <X> --plaintext reading.txt (fresh tiers and their commitments are maintainer-private until reveal).",
+   "evidence": [
+    "challenges/c23_running_key.py",
+    "challenges/c23/COMMITMENTS.json",
+    "https://github.com/Dukotah/cicada3301/pull/61"
+   ],
+   "reopens_if": "A fresh-tier re-run of the merged code below 60 % on A or B, or code/model review finding tier text in the model bundle for A/B (as was found for D).",
+   "crossing_changes": "Reopens the text-specific running-key rows under keyskip: R12-C2, R26-B-KEYTEXT-RUNNINGKEY-SKIPAWARE, R40-C1-INCONCLUSIVE-R35, R42-C1-R35-KEYTEXTS-RUN, R42-C3-B1-43-AUTO-KEYS-RUN (each carries an R49-C23 note; status left as recorded). Per CHALLENGES.md C23, the next step is to run the decoder over LP2 under keyskip with the panel's registers as plaintext models; a read goes to verify_solution.py and the human oracle; no read at measured power would be the first text-agnostic running-key negative.",
+   "notes": "Contributor: y22t19053 (MacGuffin Works), PR #61, changes requested, NOT merged. Sealed Tier D must be resealed with a key text outside the contributor's bundle; the C/E policy is undecided. To do (owner): mirror the c23-models-v2 model bundle to a Dukotah release; reseal D (and decide C/E); write the A/B reveal record when the owner OKs. No sealed plaintext, key or nonce is recorded in this row."
   }
  ],
  "round18_merged": "2026-08-26"

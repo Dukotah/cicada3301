@@ -1,6 +1,27 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
-_Refreshed **2026-12-15** (C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+_Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete with one seed pending the oracle, C19 at 4/6, #64 drop-cap correction; C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
+
+> ## 2026-12-20 — open next steps from today's adjudications (owner actions; nothing here is running)
+>
+> - **S2 oracle gate (NOT run).** Volunteer S2 is complete (36/36 shards, `VOL-S2-COMPLETE`, `volunteer/COVERAGE.md`), but seed
+>   **1288211095** (shard S2-010, pmax 7.839 vs claim bar 7.634) is flagged-for-oracle. Run it through the oracle gate per
+>   `HUMAN-ORACLE.md` (same route as `analysis/round27/ORACLE-35563892.md`: hitfn20 at L=240, parity) before calling the lane
+>   negative. Then update `VOL-S2-COMPLETE` and `MEASURED-CEILING.md` (its "about 48 % of the Py2.7-MT `exact` space not excluded"
+>   line). Even after a NOISE verdict the negative is mixed-instrument: only ~56 pp of 2³² under panel-R36, 44.14 pp under the
+>   Round 19 panel.
+> - **Kit todo (not fixed):** `volunteer/verify_shard.py --full` requires identical histograms, so it would reject a genuine
+>   aarch64/clang run such as PR #67's (candidate lists bit-identical, histogram bins ±1 from platform FP). Compare candidate lists
+>   and totals exactly and histograms with a ±1-per-bin tolerance, or document the platform pin.
+> - **C23 (PR #61, y22t19053, not merged):** mirror the contributor's `c23-models-v2` model bundle to a Dukotah release (so the
+>   graded engine stays reproducible); **reseal Tier D** with a key text outside that bundle (the sealed D is burned), and decide
+>   C and E; write the A/B reveal record when the owner OKs. Then run the decoder over LP2 under keyskip with panel-R36 registers as
+>   plaintext models (CHALLENGES.md C23 "What a crossing changes"); that run decides the five reopened text-specific
+>   running-key rows (see `R49-C23-BLIND-RUNNINGKEY-KEYSKIP.crossing_changes`).
+> - **C19:** 4 of 6 targets reproduced (branchjosh-arch, PRs #53 and #60); `R11-N1-NUMBER-CHANNEL` and `R26-C-SEMANTIC-SEED-ZOO`
+>   remain open.
+> - **R22-D drop-cap set corrected** (#64, arbelonson-source): use Round 44 P1's 13 drop-caps + pages 56, 57; R22's
+>   `illuminated_runes_read` string is wrong. Verdict unchanged; the R22 order/identity tests were not re-run on the corrected set.
 
 > ## Round 49 (2026-12-11) — STOP NAMING THE GENERATOR. Read `analysis/round49/SYNTHESIS.md`.
 >
@@ -699,7 +720,7 @@ the one runnable branch left — the Py2.7-MT 2³² seed tail under the skip-awa
 | **A** self-embedded read | X2 | **NULL, control-validated** | 3,508 selection functions (every-k / reversed / diagonal folds) over the 5 rig-solved pages' DECRYPTED plaintext; Phase-0 planted-acrostic recovery **1.000**; **0 family-wise survivors** (6 per-cell FPs vs 3.5 by chance = noise). "Seek within" as an acrostic-of-the-solution is clean-negative. **Sharpest reopener:** first-rune-of-each-PRINTED-LINE acrostic using real page-image line geometry (this lane had only the concatenated transliteration). `sweep_results.json`. |
 | **B** turtle + spatial | G1, G3 | **CLEAN NULL, 0 flagged-for-oracle** | The value / π(p) / φ(p) stream drawn as a turtle path across **72 render combos**; Phase-0 planted square fires 5/6 geometry stats; 6 shape-stat p<0.01 candidates all fail Bonferroni (2.3e-5) as multiple-comparisons noise; G3 base32/onion/lat-long **POINTER_FOUND=False**. Already merged R22-B + R22-C into `LEDGER.json`. **Reopeners:** G2 non-turtle 2D/columnar reads, other moduli/step-fns, 3D lifts. `g3_results.json`. |
 | **C** literal imperatives | X1, X3, X4 | **NEGATIVE, 0 survivors** | **185 enumerated operations** (decimation, cipher-iterate, interleave, reversal, running-key, prime-value/index/totient keystreams) under the 9-register panel-max bar; all 4 Phase-0 controls recover 1.000 (X3b/X4 held-out 1.000). 4 keyed decodes cleared 0.90 recovery but were **correctly rejected at panel-max** — the exact hallucination the recovery gate exists to catch. **X4-totient re-adjudicates Round-11 N5 under the repaired instrument, re-confirms NEGATIVE.** `ledger.json`. |
-| **D** illustration / drop-cap | S3 | **NEGATIVE (min p=0.18); RUNNABLE** | First LP2 drop-cap catalog (15/58 illuminated, runes `SLXHXFUMDSFAINGP`); presence/order/gap/centroid/identity clear no p<0.01 Bonferroni bar; controls 4/4 + page0=S. **NOT blocked on assets — page scans are in-repo.** **Reopener:** figural-motif channel (crosses/trees/shrouded-corpse/mayflies) not yet coded as data. `features.json`. |
+| **D** illustration / drop-cap | S3 | **NEGATIVE (min p=0.18); RUNNABLE** | First LP2 drop-cap catalog (15/58 illuminated, runes `SLXHXFUMDSFAINGP` _(wrong drop-cap set: corrected 2026-12-20, #64 — 15 initials on 13 pages, see Round 44 P1; verdict unchanged)_); presence/order/gap/centroid/identity clear no p<0.01 Bonferroni bar; controls 4/4 + page0=S. **NOT blocked on assets — page scans are in-repo.** **Reopener:** figural-motif channel (crosses/trees/shrouded-corpse/mayflies) not yet coded as data. `features.json`. |
 | **R** red-team | R6 | **NO-ERROR-FOUND** | Independently reconfirmed B's family-wise 0-survivor (P(≥6)=0.072, noise; the 4.7σ 'components' candidate is a discrete-stat z-tail artifact). No lane silently re-reads a Round-11 negative; all nulls seed-3301; no −5.5 relapse; no lane on an unvalidated instrument. One low-severity non-blocking disclosure gap (B's G3 coord-pair ~ Round-11 N2 route (d)) — **fix applied** (B now cites N2). `RESULTS.md`. |
 
 Standing OTP-class verdict unchanged. All five lanes' positive controls fired first; `validate.py`

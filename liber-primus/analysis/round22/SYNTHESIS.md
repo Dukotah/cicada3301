@@ -83,7 +83,7 @@ tested resolution.
   a colour mask with no OCR (the old 0.145 vision-OCR closure does not apply).
 - **Coverage:** the first LP2 drop-cap catalog (`features.json`): **15/58 pages illuminated**
   (0, 3, 6, 7, 8, 15, 23, 27, 33, 39, 40, 53, 54, 56, 57 — 15 is not prime, not 29, not a
-  distinguished value); illuminated runes in page order read `SLXHXFUMDSFAINGP` — not English,
+  distinguished value); illuminated runes in page order read `SLXHXFUMDSFAINGP` _(wrong drop-cap set: corrected 2026-12-20, #64 — 15 initials on 13 pages, see Round 44 P1; verdict unchanged)_ — not English,
   not base-29/ASCII. Presence, order, gap, centroid, and identity each tested against a
   size-matched seed-3301 null (10,000 shuffles).
 - **Power:** extractor reproduces 4/4 hand-read pages and page 0's red **S**.

@@ -5,6 +5,14 @@ might be *derived from a short seed* rather than being a true one-time pad. If i
 2³² seed sweep can find it. This kit lets anyone donate CPU to the one such sweep that is
 parked part-way, with results anyone can recheck.
 
+> **Status 2026-12-20: all 36 shards are done.** r2s8w52n86-source ran S2-001..S2-036
+> ([PR #66](https://github.com/Dukotah/cicada3301/pull/66)); m74448384-sudo independently re-swept S2-003..S2-036 on
+> aarch64/clang ([PR #67](https://github.com/Dukotah/cicada3301/pull/67), closed) with bit-identical candidate lists
+> (histograms differ by ±1 in scattered bins from platform floating point; totals identical). One seed crosses the claim
+> bar: **1288211095 in S2-010 at 7.839**, flagged-for-oracle and **pending**. 100 % of 2³² is covered, mixed instrument
+> (see `COVERAGE.md`). Ledger `VOL-S2-COMPLETE`. Known kit limitation: `verify_shard.py --full` demands identical
+> histograms, so it would reject a genuine ARM run like #67's; not fixed yet.
+
 **Be clear-eyed about the odds.** This lane tests one specific generator hypothesis
 (Python 2.7 Mersenne Twister, `init_by_array`, `random29`, the `exact` skip relation). Most
 likely it comes back empty, and an empty result is still a real, citable negative. Nothing
@@ -71,3 +79,10 @@ it as a test.
 | `results/` | submitted shard results (one JSON per shard) |
 
 `build/`, `runs/` and `__pycache__/` regenerate and are gitignored.
+
+## Credits
+
+| who | what |
+|---|---|
+| **r2s8w52n86-source** | ran and submitted all 36 S2 shards, S2-001..S2-036 (PR #66, merged 2026-12-20) |
+| **m74448384-sudo** | independent re-sweep of S2-003..S2-036 on aarch64/clang, candidate lists bit-identical to #66's x86/gcc run (PR #67) |

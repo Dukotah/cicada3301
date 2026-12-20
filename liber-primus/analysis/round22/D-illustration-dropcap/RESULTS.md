@@ -2,6 +2,16 @@
 
 _Ran 2026-08-29. Pre-registration: `PREREG.md`. Doctrine: `../../../ARMADA-DOCTRINE.md`._
 
+> **Corrected 2026-12-20 (issue [#64](https://github.com/Dukotah/cicada3301/issues/64), credit arbelonson-source;
+> confirmed here).** This lane's drop-cap detection was wrong. The illuminated initials are **15 initials on 13
+> pages**: `[0, 3, 3, 6, 8, 15, 23, 27, 33, 33, 39, 40, 54, 56, 57]`, which is Round 44 P1's 13 red drop-caps
+> ([`../../round44/P1-red-ink/RESULTS.md`](../../round44/P1-red-ink/RESULTS.md), `channel.json`, ledger
+> `R44-P1-RED-CENSUS`) plus pages 56 and 57. Below, pages **7 and 53** are flagged although neither carries an enlarged
+> letter (tallest red band 115 px), and the **second initials on pages 3 and 33** are missed. The page list, the
+> presence bitstring and the reading `SLXHXFUMDSFAINGP` in the next section are therefore wrong and are kept only as
+> the record of what was filed; use Round 44 P1's drop-cap reading. **The verdict (no signal in the drop-cap
+> channel) stands**; the five order/identity tests were not re-run on the corrected set.
+
 ## Trust anchor
 
 `liber-primus/tests/validate.py` → **ALL VALIDATIONS PASSED** (reproduces all solved pages).
@@ -31,6 +41,7 @@ seen in the scan. The instrument reproduces every hand-count → silence is trus
 
 ## The drop-cap channel, coded as data (`features.json`)
 
+- _(Superseded 2026-12-20, issue #64: see the correction at the top. The true set is 15 initials on 13 pages.)_
 - **15 of 58 pages are illuminated** (a red drop-cap): pages
   **0, 3, 6, 7, 8, 15, 23, 27, 33, 39, 40, 53, 54, 56, 57**.
   - 15 is **not** prime, **not** 29, not a distinguished value (S3 recognizer: null).

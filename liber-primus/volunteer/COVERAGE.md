@@ -9,12 +9,16 @@ Round 27 S2: Py2.7 MT19937 init_by_array([w]) -> random29 -> keyskip1 'exact' re
 | | seeds | % of 2^32 |
 |---|---:|---:|
 | prior work, Rounds 27-42 (round42/S1-s2-recovery/state_recovered/STATUS.json, 0 claim-bar hits) | 2,235,695,586 | 52.0538 % |
-| volunteer shards done | 0 | 0.0000 % |
-| **total** | **2,235,695,586** | **52.0538 %** |
-| remaining (volunteer shards not done) | 2,059,271,710 | 47.9462 % |
+| volunteer shards done | 2,059,271,710 | 47.9462 % |
+| **total** | **4,294,967,296** | **100.0000 %** |
+| remaining (volunteer shards not done) | 0 | 0.0000 % |
 
-Shards: 0 done, 0 claimed, 36 unclaimed (of 36).
+Shards: 36 done, 0 claimed, 0 unclaimed (of 36).
 
-Volunteer shards so far: 0 candidates >= 5.0, 0 at/above the claim bar 7.634193, best None.
+Volunteer shards so far: 234,296 candidates >= 5.0, 1 at/above the claim bar 7.634193, best [1288211095, 7.839010536552472].
 
 Note: prior work, not volunteer work. Mixed instrument: seeds below each worker's R36 resume cursor (44.14 % of 2^32) were judged by the Round 19 9-register panel; only ~7.9 pp by panel-R36 (analysis/round42/SYNTHESIS.md). Volunteer shards are all panel-R36.
+
+**Flagged for oracle (NOT solves; see HUMAN-ORACLE.md):**
+
+- S2-010 seed 1288211095 pmax 7.839010536552472

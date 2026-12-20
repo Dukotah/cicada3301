@@ -11,7 +11,7 @@ this document to it._
 > **Targeting update, 2026-11-09 (through Round 43 closeout + Round 44 wave 1).** The ranking
 > below survives, with four corrections a solver should load before spending an hour:
 >
-> 1. **Scale correction.** This is now **47 rounds** (Round 47 filed 2026-11-25) and `LEDGER.json` holds **445 rows** (2026-12-15)
+> 1. **Scale correction.** This is now **47 rounds** (Round 47 filed 2026-11-25) and `LEDGER.json` holds **447 rows** (2026-12-20)
 >    (was "36 rounds / 220 entries" in §1, "25 rounds" in §3/§6). And the §4.1/§5.2 figure "~0.50 %
 >    swept" is long stale: the Py2.7-MT `exact` cursor is at **52.05 % cumulative** after the
 >    R36–R42 sandbox windows (mixed-instrument; `analysis/round42/SYNTHESIS.md`). The GPU/C-port
@@ -276,7 +276,7 @@ succeed** — the prior mass sits on "external or unseeded pad." These are ranke
    sweep. **Prior: LOW** (instrument work, not a solve, but it hardens the one runnable lane).
 
 5. **Figural-motif channel.** Round 22-D built the first drop-cap catalog and read it out
-   (`SLXHXFUMDSFAINGP` — null against a 10,000-shuffle size-matched null;
+   (`SLXHXFUMDSFAINGP` _(wrong drop-cap set: corrected 2026-12-20, #64 — 15 initials on 13 pages, see Round 44 P1; verdict unchanged)_ — null against a 10,000-shuffle size-matched null;
    `analysis/round22/D-illustration-dropcap/RESULTS.md`). The broader figural illustrations
    (trees, crosses, turtle/spatial renders) as a data channel **never opened** — but the extractor
    must be **control-validated first**: Round 22-B's turtle/spatial render (Q1) is a weak,

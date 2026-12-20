@@ -6,11 +6,13 @@ instead of rediscovered.
 
 | ledger | where | unit | rows (2026-11-17) |
 |---|---|---|---|
-| **Dukotah/cicada3301** | [`liber-primus/LEDGER.json`](../liber-primus/LEDGER.json) | one row per lane/cell, `id` like `R44-W2B3-D01-FALSIFIER` | 420 (2026-11-25) |
+| **Dukotah/cicada3301** | [`liber-primus/LEDGER.json`](../liber-primus/LEDGER.json) | one row per lane/cell, `id` like `R44-W2B3-D01-FALSIFIER` | 447 (2026-12-20) |
 | **njloof/cicada-lp2-sweeps** | [`docs/LEDGER.md`](https://github.com/njloof/cicada-lp2-sweeps/blob/main/docs/LEDGER.md) | one row per campaign `#N`, with per-family verdicts | 17 campaigns |
 | **RiskAverseTech/cicada-ioc** | [`README.md`](https://github.com/RiskAverseTech/cicada-ioc) (numbered §§), [`results/`](https://github.com/RiskAverseTech/cicada-ioc/tree/main/results) | one numbered section per study | paused 2026-11-01 |
 | **micheloosterhof/aldegonde** | [`hypotheses/`](https://github.com/micheloosterhof/aldegonde/tree/master/hypotheses) ([`INDEX.md`](https://github.com/micheloosterhof/aldegonde/blob/master/hypotheses/INDEX.md)) | one file per hypothesis, from `TEMPLATE.md` | active 2026-11 |
 | **FlareZ123/liber-primus** | [`im-results/`](https://github.com/FlareZ123/liber-primus/tree/main/im-results), synthesis [`results/README.md`](https://github.com/FlareZ123/liber-primus/blob/main/results/README.md) | one study per `im-results/*.md` (≈50 agents, 2026-11-08 →). **Its rune corpus is derived from our `dataset/liber_primus.json`**, so it is not an independent transcription | reviewed at `65b9c44` (2026-11-23); 14 rows imported as `R45-IMPORT-*`, see [`round45/M0-imports`](../liber-primus/analysis/round45/M0-imports/RESULTS.md) |
+| **zoran-kirsic-IR/liber-primus-lp2-research** | [repo](https://github.com/zoran-kirsic-IR/liber-primus-lp2-research) (log in Croatian, README in English), summarized in [#62](https://github.com/Dukotah/cicada3301/issues/62) | one numbered § per study | linked 2026-12-20. KEYSKIP-only scans (Viterbi with the exact retry rule) of Cicada OS `560.13` at full length and of ~800 Cicada-artefact streams as per-page keys, with compositions; all negative. **English-only** (rune quadgram); preregistration date not yet stated. Not imported as ledger rows |
+| **aadct/cicada3301-lp2-exclusions** | [repo](https://github.com/aadct/cicada3301-lp2-exclusions), summarized in [#68](https://github.com/Dukotah/cicada3301/issues/68) | per-stage JSON reports in `results/` | linked 2026-12-20. R1 (AL–AT) + R2 (D1–D7) exclusion sweep, 300.1 M trials, 0 hits. **Not preregistered** (harness specs fixed before final acceptance, not committed before the first run, as the author states); weak keyskip control (C26 drifted-keyskip detection 3/20 at 5 % FPR). Not imported as ledger rows |
 
 Individual contributors whose corrections landed here: **RETSAM3301** (page numbering and the seg 8 / seg 40
 separators, #12), **njloof** (#13, #14), **mariostabile1** (#11).
