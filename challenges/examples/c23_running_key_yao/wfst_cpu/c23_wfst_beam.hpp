@@ -329,7 +329,7 @@ static std::vector<uint8_t> run_joint_wfst_beam(
     std::vector<std::vector<uint8_t>> back_emit(T);
 
     uint32_t hcap = 1;
-    while ((int)hcap < beam_w * 32) hcap <<= 1;
+    while ((int)hcap < std::max(262144, beam_w * 64)) hcap <<= 1;
     const uint32_t hmask = hcap - 1;
     std::vector<uint64_t> h_key(hcap, UINT64_MAX);
     std::vector<uint32_t> h_idx(hcap, 0);
@@ -369,6 +369,7 @@ static std::vector<uint8_t> run_joint_wfst_beam(
                 return;
             }
             if (h_key[h] == UINT64_MAX) {
+                if (touched.size() + 64 >= hcap) return;
                 uint32_t idx = (uint32_t)cands.size();
                 h_key[h] = key;
                 h_idx[h] = idx;
@@ -521,6 +522,17 @@ static std::vector<uint8_t> run_joint_wfst_beam(
                     }
                 }
             }
+        }
+
+        if (cands.empty() && !beam.empty()) {
+            const JointHyp& hb = beam[0];
+            uint32_t next_sp_st = 0;
+            mb.char_p_fwd.step(hb.st_p_char, 0, next_sp_st);
+            if (is_last_in_word) mb.char_p_fwd.step(next_sp_st, SP_SYM, next_sp_st);
+            int32_t next_p_node = is_last_in_word ? 0 : -1;
+            KStreamState ko{0, UINT32_MAX, hb.ks.prev2_k_wid, 0u, 7, 0};
+            JointHyp nh{next_p_node, UINT32_MAX, is_last_in_word ? hb.prev_p_wid : hb.prev2_p_wid, next_sp_st, ko, hb.score - 20.0f};
+            cands.push_back(CandHyp{nh, 0, 0});
         }
 
         int nc = (int)cands.size();

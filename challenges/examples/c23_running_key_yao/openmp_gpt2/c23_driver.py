@@ -105,7 +105,8 @@ def decode_c23(text: str, mode: str = "auto", char_beam: int = 16384, word_beam:
             for s, L, ss in words:
                 f.write(f"{s} {L} {ss}\n")
         t0 = time.time()
-        p = subprocess.run([_resolve_cpp_bin(WORK, "c23_turbo_32core", "c23_turbo_32core.cpp"), MODELS, in_p, out_p, str(char_beam), str(word_beam)], capture_output=True, text=True)
+        models_path = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_models_en_clean_v2.bin")
+        p = subprocess.run([_resolve_cpp_bin(WORK, "c23_turbo_32core", "c23_turbo_32core.cpp"), models_path, in_p, out_p, str(char_beam), str(word_beam)], capture_output=True, text=True)
         if p.returncode != 0:
             raise RuntimeError(f"c23_turbo_32core failed ({p.returncode}):\n{p.stderr}")
         res = json.load(open(out_p, "r", encoding="utf-8"))

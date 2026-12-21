@@ -108,7 +108,7 @@ static void run_pair_beam_fb_dir(
     counts[0] = 1;
 
     uint32_t hcap = 1;
-    while ((int)hcap < beam_w * 32) hcap <<= 1;
+    while ((int)hcap < std::max(262144, beam_w * 64)) hcap <<= 1;
     const uint32_t hmask = hcap - 1;
     std::vector<uint64_t> h_key(hcap, UINT64_MAX);
     std::vector<uint32_t> h_idx(hcap, 0);
@@ -128,6 +128,7 @@ static void run_pair_beam_fb_dir(
         while (true) {
             if (h_key[h] == key) { cand_scores[h_idx[h]] = logaddexp(cand_scores[h_idx[h]], sc); return; }
             if (h_key[h] == UINT64_MAX) {
+                if (touched.size() + 64 >= hcap) return;
                 uint32_t idx = (uint32_t)cand_keys.size();
                 h_key[h] = key; h_idx[h] = idx;
                 touched.push_back(h); cand_keys.push_back(key); cand_scores.push_back(sc);

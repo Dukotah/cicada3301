@@ -49,10 +49,9 @@ sys.path.insert(0, os.path.join(REPO, "challenges"))
 sys.path.insert(0, WORK)
 
 import _heavy as H  # noqa: E402
-import c23_branchB_pingpong as pp  # noqa: E402
 import c23_driver as drv  # noqa: E402
 import c23_neural_polish_gpu as npg  # noqa: E402
-import c23_solve_sealed as css  # noqa: E402
+import c23_pingpong_helpers as pph  # noqa: E402
 from lp import gematria as gp  # noqa: E402
 
 
@@ -75,15 +74,15 @@ def solve_ciphertext_end_to_end(
         scorer = npg.NeuralDualScorer("gpt2-medium")
 
     init_res = drv.decode_c23(cipher_text, mode=mode, char_beam=char_beam, word_beam=word_beam)
-    boost_res = pp.run_pingpong_on_cipher(cipher_text, init_res, mode, scorer, homo, rounds=pingpong_rounds)
+    boost_res = pph.run_pingpong_on_cipher(cipher_text, init_res, mode, scorer, homo, rounds=pingpong_rounds)
 
-    gp_id_to_surf, _ = pp.build_surf_maps(homo)
+    gp_id_to_surf, _ = pph.build_surf_maps(homo)
     P = boost_res["final_P"]
     C = boost_res["C"]
     supp = drv.auto_supp(C, mode)
-    plain_runes_txt = css.format_runes_preserving_layout(cipher_text, P)
-    plain_en_txt, dict_hits = css.render_plain_english(boost_res, gp_id_to_surf)
-    seg_k = css.KeyDeSkipperSegmenter(homo)
+    plain_runes_txt = pph.format_runes_preserving_layout(cipher_text, P)
+    plain_en_txt, dict_hits = pph.render_plain_english(boost_res, gp_id_to_surf)
+    seg_k = pph.KeyDeSkipperSegmenter(homo)
     deskipped_k_runes, key_en_txt, n_skips = seg_k.reconstruct_full_key(C, P, supp)
 
     return {

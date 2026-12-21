@@ -1,12 +1,6 @@
-"""C23 Dual-Stream GPT-2 Ping-Pong Booster:
-  - Zero-Bias Key-Trigram 185k Pool + 1-Edit Cross-Document Proper-Name Consensus
-  - 44-Word Paragraph GPT-2 Medium 1-Word Priors (window_nats=9.5, top-10 alts)
-  - GPT-2 Medium Coupled 2-Word Pair Priors (4x4 pairs across ambiguous adjacent words)
-  - 3-Cycle GPU <-> Multi-Core C++17 Keyskip Ping-Pong Loop
-"""
-import argparse
-import hashlib
+"""Pure blind-decoding helpers for the C23 OpenMP+GPU Ping-Pong pipeline."""
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -15,6 +9,8 @@ import tempfile
 import time
 
 WORK = os.path.dirname(os.path.abspath(__file__))
+
+
 def _find_repo_root(start_dir: str) -> str:
     env_r = os.environ.get("CICADA3301_ROOT")
     if env_r and os.path.exists(os.path.join(env_r, "challenges", "c23_running_key.py")):
@@ -35,7 +31,6 @@ def _resolve_cpp_bin(work_dir: str, stem: str, cpp_file: str) -> str:
     alt_path = os.path.join(work_dir, stem)
     if os.path.exists(alt_path):
         return alt_path
-    import subprocess
     src_path = os.path.join(work_dir, cpp_file)
     for cxx in ("g++", "clang++"):
         if shutil.which(cxx):
@@ -48,22 +43,159 @@ def _resolve_cpp_bin(work_dir: str, stem: str, cpp_file: str) -> str:
             return bin_path
     raise RuntimeError(f"Missing compiled binary {bin_path}; compile {cpp_file} with g++ -O3 -fopenmp -std=c++17.")
 
+
 REPO = _find_repo_root(WORK)
-WORK = os.path.dirname(os.path.abspath(__file__))
-MODELS = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_models_en_clean_v2.bin")
-PP_EXE = None  # resolved dynamically via _resolve_cpp_bin
-HOMO_PATH = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_lexicon_homographs_v2.json")
-READINGS_DIR = os.path.join(WORK, "readings")
+for _p in (os.path.join(REPO, "challenges"), os.path.join(REPO, "liber-primus"), WORK):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-sys.path.insert(0, os.path.join(REPO, "challenges"))
-sys.path.insert(0, WORK)
-
-import _heavy as H  # noqa: E402
 import c23_driver as drv  # noqa: E402
 import c23_neural_polish_gpu as npg  # noqa: E402
-import c23_running_key as C23  # noqa: E402
-import c23_solve_sealed as css  # noqa: E402
 from lp import gematria as gp  # noqa: E402
+
+GP_TOKENS = [
+    "F", "U", "TH", "O", "R", "C", "G", "W", "H", "N",
+    "I", "J", "EO", "P", "X", "S", "T", "B", "E", "M",
+    "L", "NG", "OE", "D", "A", "AE", "Y", "IA", "EA",
+]
+
+
+class KeyDeSkipperSegmenter:
+    """Reconstructs skipped keyskip clash runes and segments the 22-letter key stream into English words."""
+
+    def __init__(self, homo_data: dict):
+        self.f22_surface: dict[str, str] = {}
+        self.f22_logp: dict[str, float] = {}
+        tot = 0.0
+        counts: dict[str, int] = {}
+        for w22, forms in homo_data["f22_words"].items():
+            c = sum(x[1] for x in forms)
+            counts[w22] = c
+            tot += c + 0.5
+            self.f22_surface[w22] = forms[0][0]
+        for w22, c in counts.items():
+            self.f22_logp[w22] = math.log((c + 0.5) / tot)
+        self.max_wlen = 20
+
+    def segment_22(self, s22: str) -> tuple[list[str], float]:
+        n = len(s22)
+        if n == 0:
+            return [], 0.0
+        dp = [-1e30] * (n + 1)
+        back = [0] * (n + 1)
+        tok_out = [""] * (n + 1)
+        dp[0] = 0.0
+        f22_lp = self.f22_logp
+        f22_surf = self.f22_surface
+        mwl = self.max_wlen
+
+        for i in range(1, n + 1):
+            best_v = -1e30
+            best_j = i - 1
+            best_w = s22[i - 1 : i].lower()
+            lo = max(0, i - mwl)
+            for j in range(lo, i):
+                sub = s22[j:i]
+                wlp = f22_lp.get(sub)
+                if wlp is not None:
+                    v = dp[j] + wlp
+                    if v > best_v:
+                        best_v = v
+                        best_j = j
+                        best_w = f22_surf[sub]
+                else:
+                    L = i - j
+                    if L <= 8:
+                        v = dp[j] - (8.5 + 4.1 * L)
+                        if v > best_v:
+                            best_v = v
+                            best_j = j
+                            best_w = sub.lower()
+            dp[i] = best_v
+            back[i] = best_j
+            tok_out[i] = best_w
+
+        words = []
+        cur = n
+        while cur > 0:
+            words.append(tok_out[cur])
+            cur = back[cur]
+        words.reverse()
+        return words, dp[n]
+
+    def reconstruct_full_key(self, C: list[int], P: list[int], supp: float) -> tuple[list[int], str, int]:
+        """Returns (deskipped_key_runes, segmented_key_english, num_inserted_skips)."""
+        T = len(C)
+        use_skip = supp > 1e-6
+        log_supp = math.log(supp) if use_skip else -1e9
+        chunks = [GP_TOKENS[(C[t] - P[t]) % 29] for t in range(T)]
+        used_runes = [(C[t] - P[t]) % 29 for t in range(T)]
+        if not use_skip:
+            words, _ = self.segment_22("".join(chunks))
+            return used_runes, " ".join(words), 0
+
+        chosen_strs = chunks[:]
+        chosen_runes = [[r] for r in used_runes]
+        n_skips = 0
+        for t in range(1, T):
+            k_cl = (C[t - 1] - P[t]) % 29
+            cl_str = GP_TOKENS[k_cl]
+            w_lo = max(0, t - 9)
+            w_hi = min(T, t + 10)
+            s_no = "".join(chosen_strs[w_lo:w_hi])
+            _, sc_no = self.segment_22(s_no)
+            s_yes = "".join(chosen_strs[w_lo:t]) + cl_str + "".join(chosen_strs[t:w_hi])
+            _, sc_yes = self.segment_22(s_yes)
+            if (sc_yes + log_supp + 1.72 * len(cl_str)) > sc_no + 0.55:
+                chosen_strs[t] = cl_str + chosen_strs[t]
+                chosen_runes[t] = [k_cl] + chosen_runes[t]
+                n_skips += 1
+
+        flat_k_runes = [r for sub in chosen_runes for r in sub]
+        words, _ = self.segment_22("".join(chosen_strs))
+        return flat_k_runes, " ".join(words), n_skips
+
+
+def format_runes_preserving_layout(cipher_text: str, P: list[int]) -> str:
+    """Substitute recovered plaintext runes P[0..T-1] into the exact printed word/line/page layout."""
+    out_lines = []
+    pos = 0
+    for line in cipher_text.splitlines():
+        if line.startswith("#"):
+            continue
+        buf = []
+        for ch in line:
+            if ch in gp.RUNE_TO_IDX:
+                buf.append(gp.IDX_TO_RUNE[P[pos]])
+                pos += 1
+            else:
+                buf.append(ch)
+        out_lines.append("".join(buf))
+    assert pos == len(P), f"Layout rune mismatch: {pos} vs {len(P)}"
+    return "\n".join(out_lines) + "\n"
+
+
+def render_plain_english(res: dict, gp_id_to_surface: dict[int, str]) -> tuple[str, int]:
+    slots = res["slots"]
+    parts = []
+    dict_hits = 0
+    for idx, sl in enumerate(slots):
+        wid = int(sl["chosen_wid"])
+        best_alt = next((a for a in sl["alts"] if a["wid"] == wid), sl["alts"][0])
+        if wid in gp_id_to_surface:
+            w = gp_id_to_surface[wid]
+            dict_hits += 1
+        else:
+            w = "".join(GP_TOKENS[r] for r in best_alt["r"]).lower()
+        if idx > 0 and sl["ss"] == 1:
+            parts[-1] = parts[-1] + "."
+            w = w.capitalize()
+        elif idx == 0:
+            w = w.capitalize()
+        parts.append(w)
+    if parts and not parts[-1].endswith("."):
+        parts[-1] = parts[-1] + "."
+    return " ".join(parts), dict_hits
 
 
 def build_surf_maps(homo: dict):
@@ -130,7 +262,6 @@ def compute_gpu_1w_and_2w_priors(
             parts.append(w)
         return " ".join(parts)
 
-    # 1. Wide 40-word paragraph 1-word priors across all slots with rel >= -window_nats (top 9 alts)
     all_p_txts, all_k_txts, meta_1w = [], [], []
     for m in range(NW):
         alts = [a for a in slots[m]["alts"] if float(a["rel"]) >= -window_nats]
@@ -172,7 +303,6 @@ def compute_gpu_1w_and_2w_priors(
                 entries.append((wid, round(max(-5.0, min(5.0, bonus)), 4)))
             slot_neural[m] = entries
 
-    # 2. Coupled 2-word GPT-2 pair priors across adjacent ambiguous boundaries
     p2_txts, k2_txts, meta_2w = [], [], []
     for m in range(NW - 1):
         a0 = [a for a in slots[m]["alts"] if float(a["rel"]) >= -6.8][:4]
@@ -242,6 +372,7 @@ def write_pp_in(path: str, cur_res: dict, k_cache, slot_neural, pair_neural):
 
 
 def run_pingpong_on_cipher(cipher_text: str, init_res: dict, mode: str, scorer: npg.NeuralDualScorer, homo: dict, rounds: int = 3) -> dict:
+    models_path = os.path.join(os.environ.get("C23_MODEL_CACHE_DIR", WORK), "c23_models_en_clean_v2.bin")
     gp_id_to_surf, surf_to_gp_id = build_surf_maps(homo)
     seg = npg.ExactKeySegmenter(homo)
     C, words = drv.parse_cipher_words(cipher_text)
@@ -256,12 +387,11 @@ def run_pingpong_on_cipher(cipher_text: str, init_res: dict, mode: str, scorer: 
             for s, L, ss in words:
                 f.write(f"{s} {L} {ss}\n")
 
-        # Warmup C++ zero-bias L2-key-trigram pool expansion (round 0)
         t_w = time.time()
         k_cache = extract_k_cache_positions(C, cur_res["final_P"], supp, seg, surf_to_gp_id)
         pp0_in, pp0_out = os.path.join(td, "pp_w.in"), os.path.join(td, "pp_w.json")
         write_pp_in(pp0_in, cur_res, k_cache, {}, {})
-        proc = subprocess.run([_resolve_cpp_bin(WORK, "c23_pingpong_polish", "c23_pingpong_polish.cpp"), MODELS, cip_in, pp0_in, pp0_out], capture_output=True, text=True, check=True)
+        proc = subprocess.run([_resolve_cpp_bin(WORK, "c23_pingpong_polish", "c23_pingpong_polish.cpp"), models_path, cip_in, pp0_in, pp0_out], capture_output=True, text=True, check=True)
         cur_res = json.load(open(pp0_out, "r", encoding="utf-8"))
         print(f"  [PingPong warmup] {proc.stderr.strip()} | wall={time.time()-t_w:.1f}s", flush=True)
 
@@ -271,85 +401,9 @@ def run_pingpong_on_cipher(cipher_text: str, init_res: dict, mode: str, scorer: 
             k_cache = extract_k_cache_positions(C, cur_res["final_P"], supp, seg, surf_to_gp_id)
             p_in, p_out = os.path.join(td, f"pp_{r}.in"), os.path.join(td, f"pp_{r}.json")
             write_pp_in(p_in, cur_res, k_cache, slot_n, pair_n)
-            proc = subprocess.run([_resolve_cpp_bin(WORK, "c23_pingpong_polish", "c23_pingpong_polish.cpp"), MODELS, cip_in, p_in, p_out], capture_output=True, text=True, check=True)
+            proc = subprocess.run([_resolve_cpp_bin(WORK, "c23_pingpong_polish", "c23_pingpong_polish.cpp"), models_path, cip_in, p_in, p_out], capture_output=True, text=True, check=True)
             cur_res = json.load(open(p_out, "r", encoding="utf-8"))
             print(f"  [PingPong cycle={r}] 1w_slots={len(slot_n)} 2w_pairs={len(pair_n)} | {proc.stderr.strip()} | wall={time.time()-t_r:.1f}s", flush=True)
 
     cur_res["C"] = C
     return cur_res
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--sealed", default="B,A")
-    ap.add_argument("--rounds", type=int, default=3)
-    a = ap.parse_args()
-
-    homo = json.load(open(HOMO_PATH, "r", encoding="utf-8"))
-    gp_id_to_surf, _ = build_surf_maps(homo)
-    scorer = npg.NeuralDualScorer("gpt2-medium")
-    summary_path = os.path.join(READINGS_DIR, "sealed_verification_summary.json")
-    summary = json.load(open(summary_path, "r", encoding="utf-8")) if os.path.exists(summary_path) else {}
-
-    for tier in [x.strip() for x in a.sealed.split(",") if x.strip()]:
-        t0 = time.time()
-        cipher_path = os.path.join(REPO, "challenges", "c23", f"tier{tier}.txt")
-        cipher_text = open(cipher_path, "r", encoding="utf-8").read()
-        init_json = os.path.join(READINGS_DIR, f"tier{tier}_solver_output.json")
-        init_res = json.load(open(init_json, "r", encoding="utf-8"))
-        mode = "none" if tier == "A" else "keyskip"
-
-        print(f"\n=== 11E Branch-B v2 Booster on Sealed Tier {tier} ===", flush=True)
-        boost_res = run_pingpong_on_cipher(cipher_text, init_res, mode, scorer, homo, rounds=a.rounds)
-
-        P = boost_res["final_P"]
-        C = boost_res["C"]
-        K_aligned = [(c - p) % 29 for c, p in zip(C, P)]
-        plain_runes_txt = css.format_runes_preserving_layout(cipher_text, P)
-        plain_en_txt, dict_hits = css.render_plain_english(boost_res, gp_id_to_surf)
-        seg_k = css.KeyDeSkipperSegmenter(homo)
-        supp = 0.0 if tier == "A" else float(H.EXACT_SUPP)
-        deskipped_k_runes, key_en_txt, n_skips = seg_k.reconstruct_full_key(C, P, supp)
-
-        p_rune_file = os.path.join(READINGS_DIR, f"tier{tier}_plain_runes.txt")
-        open(p_rune_file, "w", encoding="utf-8").write(plain_runes_txt)
-        open(os.path.join(READINGS_DIR, f"tier{tier}_plain_english.txt"), "w", encoding="utf-8").write(plain_en_txt + "\n")
-        open(os.path.join(READINGS_DIR, f"tier{tier}_key_aligned_runes.txt"), "w", encoding="utf-8").write(gp.indices_to_runes(K_aligned) + "\n")
-        open(os.path.join(READINGS_DIR, f"tier{tier}_key_deskipped_runes.txt"), "w", encoding="utf-8").write(gp.indices_to_runes(deskipped_k_runes) + "\n")
-        open(os.path.join(READINGS_DIR, f"tier{tier}_key_english.txt"), "w", encoding="utf-8").write(key_en_txt + "\n")
-
-        chk_script = os.path.join(REPO, "challenges", "c23_running_key.py")
-        proc = subprocess.run([sys.executable, chk_script, "--tier", tier, "--plaintext", p_rune_file], capture_output=True, text=True)
-        tc = C23.load_commit()["tiers"][tier]
-        full_match, hit_blocks, den_blocks = C23.score(P, tc, tier)
-        pct = round(100.0 * len(hit_blocks) / den_blocks, 2)
-
-        print(proc.stdout.strip(), flush=True)
-        print(f"  -> [11E-BOOST-v2 Tier {tier}] exit_code={proc.returncode} | matched_blocks={len(hit_blocks)}/{den_blocks} ({pct}%) | dict_words={dict_hits}/{len(boost_res['slots'])} | wall={time.time()-t0:.1f}s", flush=True)
-
-        summary[tier] = {
-            "tier": tier,
-            "mode": mode,
-            "printed_runes": len(P),
-            "total_words": len(boost_res["slots"]),
-            "dict_word_hits": dict_hits,
-            "reconstructed_keyskips": n_skips,
-            "deskipped_key_runes": len(deskipped_k_runes),
-            "matched_blocks": len(hit_blocks),
-            "denominator_blocks": den_blocks,
-            "block_match_pct": pct,
-            "full_match": full_match,
-            "checker_exit_code": proc.returncode,
-            "checker_stdout": proc.stdout.strip(),
-            "matched_block_indices": hit_blocks,
-            "plain_runes_sha256": hashlib.sha256(open(p_rune_file, "rb").read()).hexdigest(),
-            "plain_serialized_sha256_prefix16": C23.full_hash(P)[:16],
-            "wall_sec": round(time.time() - t0, 2),
-        }
-
-    json.dump(summary, open(summary_path, "w", encoding="utf-8"), indent=2)
-    print(f"\n[11E-BRANCH-B-v2 DONE] Updated {summary_path}", flush=True)
-
-
-if __name__ == "__main__":
-    main()
