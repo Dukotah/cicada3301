@@ -19,7 +19,9 @@ _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete wit
 >   aarch64/clang run such as PR #67's (candidate lists bit-identical, histogram bins ±1 from platform FP). Compare candidate lists
 >   and totals exactly and histograms with a ±1-per-bin tolerance, or document the platform pin.
 > - **C23 (PR #61, y22t19053, not merged):** mirror the contributor's `c23-models-v2` model bundle to a Dukotah release (so the
->   graded engine stays reproducible); **reseal Tier D** with a key text outside that bundle (the sealed D is burned), and decide
+>   graded engine stays reproducible); ~~**reseal Tier D** with a key text outside that bundle (the sealed D is burned)~~ **Tier D
+>   resealed 2026-12-20** (v2: new nonce, new texts, key 0.283 word-pair coverage vs the bundle's Latin model; v1 kept VOID as
+>   `challenges/c23/tierD-v1-VOID.txt`; CHALLENGES.md §C23 "Tier D reseal"); next: grade the contributor's engine on v2 D, and decide
 >   C and E; write the A/B reveal record when the owner OKs. Then run the decoder over LP2 under keyskip with panel-R36 registers as
 >   plaintext models (CHALLENGES.md C23 "What a crossing changes"); that run decides the five reopened text-specific
 >   running-key rows (see `R49-C23-BLIND-RUNNINGKEY-KEYSKIP.crossing_changes`).

@@ -42,7 +42,7 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C20** | Break a sealed mock book *(heavy lift, [#46](https://github.com/Dukotah/cicada3301/issues/46))* — **tier 1 CROSSED twice, independently, 2026-12-14** | cryptanalysts, decoding people, anyone with a good idea | days to open-ended | `challenges/c20_mock_book.py` | the full plaintext of one tier (sha256 match) | **tier 1: RETSAM3301 ([#49](https://github.com/Dukotah/cicada3301/issues/49), first by sealed digest, 05:38 UTC) and mak777uh ([#52](https://github.com/Dukotah/cicada3301/issues/52), first open reading, 17:00 UTC)**, one calendar day after opening; tiers 2–3 open, blind baseline still reads 0/3 |
 | **C21** | Blind re-solve of LP1 *(calibration, [#47](https://github.com/Dukotah/cicada3301/issues/47))* — **CROSSED by y22t19053** *([PR #54](https://github.com/Dukotah/cicada3301/pull/54))* | decoding people, cryptanalysts | days | `challenges/c21_blind_lp1.py` | all 12 LP1 sections recovered from 60-rune windows with no key material (qualifier: ≥ 80 % at 120 runes) | **12/12 at window 60 on two fresh maintainer seeds, mean LCS 1.000, ~10 s** (also 12/12 at 120 and whole sections); contributor reports 113/113 seeds |
 | **C22** | Find T7 on the page *([#48](https://github.com/Dukotah/cicada3301/issues/48); in-house result: no alignment, [`RESULTS.md`](challenges/c22/RESULTS.md))* | humans with the page images, vision models, anyone who reads books | an hour to days | `challenges/c22_t7_location.py` | a boundary type aligning with T7 at Holm-corrected p < 0.01, **or** a complete annotation set and the bound it gives | 0 of 8 types, smallest raw p 0.17 |
-| **C23** | Read a running key you don't have *(heavy lift, [#55](https://github.com/Dukotah/cicada3301/issues/55))* — **Tier A + B crossed by y22t19053** *([PR #61](https://github.com/Dukotah/cicada3301/pull/61), graded on fresh tiers)* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | **Tier A + B crossed by y22t19053** ([PR #61](https://github.com/Dukotah/cicada3301/pull/61), graded on fresh tiers): A 79.3 %, B 63.7 % (CPU engine); C, D, E not crossed or ungraded; sealed D burned, to be resealed. In-house pair beam: A 25 %, B 13 %, C 0 % |
+| **C23** | Read a running key you don't have *(heavy lift, [#55](https://github.com/Dukotah/cicada3301/issues/55))* — **Tier A + B crossed by y22t19053** *([PR #61](https://github.com/Dukotah/cicada3301/pull/61), graded on fresh tiers)* | decoding people, language-model people | days to weeks | `challenges/c23_running_key.py` | ≥ 60 % of a tier's 25-rune blocks, then a re-run on a freshly sealed tier | **Tier A + B crossed by y22t19053** ([PR #61](https://github.com/Dukotah/cicada3301/pull/61), graded on fresh tiers): A 79.3 %, B 63.7 % (CPU engine); C, D, E not crossed or ungraded; the burned Tier D was resealed 2026-12-20 (v1 VOID). In-house pair beam: A 25 %, B 13 %, C 0 % |
 | **C24** | Recover a PRNG past its seed space *(heavy lift, [#56](https://github.com/Dukotah/cicada3301/issues/56))* | cryptanalysts, lattice and GF(2) people | seconds (tier 1) to open research | `challenges/c24_prng_state.py` | a state whose keystream deciphers a tier exactly (hash match), then a re-run | tier 1 (qualifier) crossed in-house in 2.5 s; tiers 2-4 open |
 | **C25** | The shortest key *(standing, [#57](https://github.com/Dukotah/cicada3301/issues/57))* | program-search people, anyone with a large model budget | open-ended | `challenges/c25_shortest_key.py` | excess ≥ 20 bits on 3 of 5 sealed mocks; ≥ 30 bits on LP2 is flagged-for-oracle | 0 / 5 mocks; best LP2 excess **−11,366.5 bits** |
 | **C26** | Find the pad in depth *(heavy lift, [#58](https://github.com/Dukotah/cicada3301/issues/58))* | search and decoding people | days to weeks | `challenges/c26_depth.py` | recall ≥ 0.80 for reuse of ≥ 300 key positions, false-win ≤ 0.05, 40 sealed books | both reference finders 0.00; ceiling 1.00 |
@@ -1480,10 +1480,23 @@ The build record and the draft they came from are in [`challenges/drafts/C23-C27
 > keyskip at LP2's strength without the key text. Not crossed: **E** on the CPU engine (17/134; the full neural
 > engine is ungraded); **C** ungraded (4/134 partial on the original sealed tier; V-DELETE is still the wall);
 > **D** ungraded, and the original **sealed Tier D is burned**: its key text is inside the contributor's Latin model
-> bundle (word-pair coverage 0.953 against 0.21–0.34 for Latin texts outside it), so it must be **resealed** before
-> anyone's D read counts. PR #61 is not merged (changes requested). Ledger `R49-C23-BLIND-RUNNINGKEY-KEYSKIP`; the
+> bundle (word-pair coverage 0.953 against 0.21–0.34 for Latin texts outside it), ~~so it must be **resealed** before
+> anyone's D read counts~~ **resealed 2026-12-20** (see "Tier D reseal" below). PR #61 is not merged (changes requested). Ledger `R49-C23-BLIND-RUNNINGKEY-KEYSKIP`; the
 > text-specific running-key rows (R12-C2, R26-B, R40-C1-INCONCLUSIVE-R35, R42-C1, R42-C3) are marked reopened under
 > keyskip until the decoder is run over LP2. The A/B reveal follows the reveal policy below.
+
+> **Tier D reseal (2026-12-20).** `challenges/c23/tierD.txt` is now **tier D v2**: same construction (English
+> plaintext, Latin key, keyskip), a **new private 128-bit nonce**, and a new plaintext text and Latin key text, neither in
+> this repository; the key text scores **0.283** word-pair coverage against the contributor's Latin model
+> (`c23_wfst_latin_clean_v2.bin`; the used key window 0.298), inside the 0.21–0.34 range of Latin known to be outside
+> it (the burned v1 key: 0.953). 3,298 printed runes. Its record in `COMMITMENTS.json` (`tiers.D`) carries its own seal
+> date, generator sha256, construction-module sha256 and `params_sha256` (**`fed8b350...`**, nonce inside), plus
+> `"supersedes": "D-v1"`. The v1 tier is **VOID, not deleted**: its ciphertext is kept byte-identical as
+> `challenges/c23/tierD-v1-VOID.txt` and its full commitment under `void_tiers["D-v1"]` (status, date, reason), so a
+> v1 read can still be verified against it, but it is not graded. A D read counts only against v2. One caveat we can
+> measure but not remove: the contributor's English model saturates English word pairs (0.85–0.91 for every English
+> text tried, in-model or not), so the same test cannot clear the **plaintext** text against it; the plaintext was
+> chosen from outside the repo and outside every tier used so far.
 
 Every running-key negative in this repo names its text: R12-C2's esoteric texts, R26-B's 33 keytexts,
 R42-C1/C3, R44-W2C2. None says anything about a text we never held. When plaintext and key are both natural
@@ -1493,7 +1506,7 @@ pull them apart without the key text (Viterbi over pairs of language-model state
 (V-DELETE). Carcey's hidden-step beam (C11) handles that **with the key in hand**. C23 asks for it with **neither
 stream known**.
 
-**What you get.** `challenges/c23/tier{A..E}.txt`, 2,811 to 3,336 printed runes each, LP2 transcription format
+**What you get.** `challenges/c23/tier{A..E}.txt`, 3,025 to 3,336 printed runes each (tier D resealed 2026-12-20; the void v1 D had 2,811), LP2 transcription format
 (`-` word and `.` sentence, which are the plaintext's boundaries; `/` line; `%` page; `#` lines are a header note).
 Plaintext and key are **different** public-domain texts, neither in this repo, lightly edited as in C20. Sign
 `c = p + k mod 29`, Gematria Primus, letters only in the key.
@@ -1503,7 +1516,7 @@ Plaintext and key are **different** public-domain texts, neither in this repo, l
 | **A** | English | English | none (classical running key; the **qualifier**) |
 | **B** | English | English | keyskip at LP2's strength (`EXACT_SUPP` 0.807; prints 0.59 % doublets) |
 | **C** | English | English | V-DELETE: strict filter, then each cipher rune deleted (with its plaintext and key symbol) with p = 0.187 |
-| **D** | English | **Latin** | keyskip |
+| **D** | English | **Latin** | keyskip (**v2**, resealed 2026-12-20; v1 VOID) |
 | **E** | English | English, **KJV register** | keyskip, plus null **F-interrupters** (~2 per 100 printed runes) |
 
 **Interrupters (tier E), LP1's rule:** an extra ᚠ printed inside a word, not enciphered, consuming no key symbol,
@@ -1554,7 +1567,7 @@ qualifier.
 | A | 0.86, 0.74 / 42 %, 17 % | **33 / 131 (25 %)** |
 | B | 0.76, 0.78 / 21 %, 23 % | 16 / 122 (13 %) |
 | C | 0.31, 0.34 / 0 %, 0 % | 0 / 134 |
-| D (Latin model) | 0.52, 0.53 / 3 %, 4 % | 15 / 113 (13 %) |
+| D (Latin model) | 0.52, 0.53 / 3 %, 4 % | 15 / 113 (13 %) on the v1 tier, now VOID; v2 not run |
 | E (null-aware) | LCS 0.84, 0.83, but misjudged nulls break alignment / 5 %, 4 % | 1 / 121 |
 
 On the same passage and key, keyskip costs this decoder ~8 points of accuracy and a third of its blocks, and

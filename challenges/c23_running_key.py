@@ -15,7 +15,8 @@ plaintext and the key are two different natural-language texts, neither in this 
   C  English / English            V-DELETE: strict filter (a would-be doublet always skips the key symbol), then
                                   each cipher rune is deleted with probability 0.187 together with its plaintext
                                   and key symbol (c11_alt_constructions.enc_delete)
-  D  English / Latin              keyskip as B
+  D  English / Latin              keyskip as B (resealed 2026-12-20; the first tier D is VOID, kept as
+                                  c23/tierD-v1-VOID.txt under COMMITMENTS.json "void_tiers")
   E  English / KJV-register Eng.  keyskip as B, plus null F-interrupters (see INTERRUPTERS below)
 
 Transcription format: Gematria Primus runes, '-' after a word, '.' after a sentence-final word, '/' + newline at a
@@ -438,6 +439,19 @@ def self_test():
             check(f"tier {t}: 2,000-4,000 runes", 2000 <= tc["printed_runes"] <= 4000)
         check("generator_sha256, date and reveal policy present",
               bool(com.get("generator_sha256")) and com.get("date") == "2026-12-14" and bool(com.get("reveal_policy")))
+        # 6 resealed tiers carry their own seal record; voided tiers stay published, hash-checked and marked VOID
+        for t, tc in com["tiers"].items():
+            if "sealed" in tc:
+                check(f"tier {t} (resealed {tc['sealed']}): own generator/construction sha and params hash present",
+                      all(re.fullmatch(r"[0-9a-f]{64}", tc.get(k, "")) for k in
+                          ("generator_sha256", "construction_module_sha256", "params_sha256"))
+                      and tc.get("supersedes") in com.get("void_tiers", {}))
+        for vid, vc in com.get("void_tiers", {}).items():
+            p = os.path.join(HERE, "c23", vc["cipher_file"])
+            data = open(p, "rb").read() if os.path.exists(p) else b""
+            check(f"void tier {vid}: status VOID with date and reason, file kept and sha256 matches",
+                  vc.get("status") == "VOID" and bool(vc.get("voided")) and bool(vc.get("reason"))
+                  and hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == vc["cipher_file_sha256"])
     else:
         print("  (no challenges/c23/COMMITMENTS.json yet: tier-file checks skipped)")
     print("SELF-TEST " + ("PASS" if ok else "FAIL"))
@@ -486,7 +500,11 @@ def main():
     if not idx:
         print("no runes or letters found in the plaintext file")
         sys.exit(1)
-    tc = load_commit(a.commitments)["tiers"][a.tier]
+    com = load_commit(a.commitments)
+    tc = com["tiers"][a.tier]
+    if "sealed" in tc:
+        print(f"tier {a.tier} was resealed {tc['sealed']}; the earlier tier {tc['supersedes']} is VOID "
+              f"({com['void_tiers'][tc['supersedes']]['reason']}) and is not graded")
     full, hit, den = score(idx, tc, a.tier)
     print(f"tier {a.tier} ({tc['construction']}): {len(idx)} runes read; sha256 {full_hash(idx)[:16]}...")
     print(f"  {len(hit)} of ceil({tc['printed_runes']}/25) = {den} blocks match "
