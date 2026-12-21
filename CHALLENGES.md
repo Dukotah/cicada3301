@@ -1481,7 +1481,7 @@ The build record and the draft they came from are in [`challenges/drafts/C23-C27
 > engine is ungraded); **C** ungraded (4/134 partial on the original sealed tier; V-DELETE is still the wall);
 > **D** ungraded, and the original **sealed Tier D is burned**: its key text is inside the contributor's Latin model
 > bundle (word-pair coverage 0.953 against 0.21–0.34 for Latin texts outside it), ~~so it must be **resealed** before
-> anyone's D read counts~~ **resealed 2026-12-20** (see "Tier D reseal" below). PR #61 is not merged (changes requested). Ledger `R49-C23-BLIND-RUNNINGKEY-KEYSKIP`; the
+> anyone's D read counts~~ **resealed 2026-12-20** (see "Tier D reseal" below). PR #61 merged 2026-12-21 after review: the solver is in `challenges/examples/c23_running_key_yao/`, with Tier A + B readings only and full Gutenberg manifests. Ledger `R49-C23-BLIND-RUNNINGKEY-KEYSKIP`; the
 > text-specific running-key rows (R12-C2, R26-B, R40-C1-INCONCLUSIVE-R35, R42-C1, R42-C3) are marked reopened under
 > keyskip until the decoder is run over LP2. The A/B reveal follows the reveal policy below.
 
