@@ -21,11 +21,11 @@
   "audit"
  ],
  "counts": {
-  "total": 461,
+  "total": 462,
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 157,
+   "negative": 158,
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
@@ -6301,7 +6301,8 @@
    "reproduce": "cd analysis/round26/C && python3 build_seeds.py && python3 sweep.py",
    "anti_repeat": "Extends R16-PRNG not_covered ('secrets outside the tested list', 'rejection samplers consuming more than one draw per rejection'), R16-KDF not_covered ('secrets outside the 534-item list', 'multi-stage constructions'), and R21-L3-PY27-REDUCERS (which swept RAW init_by_array word-integers, NOT semantic values through the py27_seed hash/abs+chunk SEED path, and never the glibc or ladder generators). Does NOT duplicate R25-COMPUTE-TAIL-CHUNK1 (contiguous 2^32 word-integer tail, offset 0, py27 random29 only) -- different generators + a different (semantic, enumerated) seed source. R11 tested corpus numbers as DATA/feedback channels, not as SEEDS of a generator zoo.",
    "evidence": "analysis/round26/C/RESULTS.md",
-   "r40_c1": "see R40-C1 rows (C1 patch audited by X1: the ids O4-matrix, R9-DIRECTION, R10b-B1-ARTIFACT-KEYS, R10b-B5-COMPOSED-KEYS do not exist and were not applied)"
+   "r40_c1": "see R40-C1 rows (C1 patch audited by X1: the ids O4-matrix, R9-DIRECTION, R10b-B1-ARTIFACT-KEYS, R10b-B5-COMPOSED-KEYS do not exist and were not applied)",
+   "independent_reproduction": "C19 (a), 2026-12-22: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 64/64 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first. Scope as for every C19 target: the decrypt and plain quadgram score per key, not the adjudicator, the null or the sweep driver. Covers the three prime-family ladder generators in the C19 spec only."
   },
   {
    "id": "R26-D-REDTEAM",
@@ -7879,7 +7880,8 @@
     "transition_model": "keyskip1 + keyskip2 under beam_v3 panel_max for beam families; skip-free for N1-PT PT-feedback and for all direct (key-free) streams",
     "adjudicator_register": "panel-R36, 12 registers; positive controls planted EN_MODERN/LATIN/GREEK only"
    },
-   "x1_r37": "X1/R37: C3's patch text 'English-only/legacy-beam conditional replaced ... remains negative' is corrected: the ORIGINAL result stays an English-only/legacy-beam result (kept above); R37 C3 ADDS a second, re-scored result under the 12-register conditional (three_conditionals_r37_c3, coverage); status unchanged (`measured`). The R37 verdict for the data-dependent / derived-stream halves uses a doublet-matched null chosen after the first pass (see the R37-C3 rows)."
+   "x1_r37": "X1/R37: C3's patch text 'English-only/legacy-beam conditional replaced ... remains negative' is corrected: the ORIGINAL result stays an English-only/legacy-beam result (kept above); R37 C3 ADDS a second, re-scored result under the 12-register conditional (three_conditionals_r37_c3, coverage); status unchanged (`measured`). The R37 verdict for the data-dependent / derived-stream halves uses a doublet-matched null chosen after the first pass (see the R37-C3 rows).",
+   "independent_reproduction": "C19 (a), 2026-12-22: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 48/48 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first. 48 is the whole configuration space of this row, not a sample. Scope as for every C19 target: the decrypt and plain quadgram score per key, not the adjudicator, the null or the sweep driver."
   },
   {
    "id": "R11-N2-NUMBER-CHANNEL",
@@ -8018,7 +8020,7 @@
    },
    "x1_r37": "X1/R37: C3's patch text 'English-only/legacy-beam conditional replaced ... remains negative' is corrected: the ORIGINAL result stays an English-only/legacy-beam result (kept above); R37 C3 ADDS a second, re-scored result under the 12-register conditional (three_conditionals_r37_c3, coverage); status unchanged (`measured`).",
    "r38_c2": "R38 C2 n5n4: top-50 rows re-run at L=240 (L=120 reproduction 200/200 exact): best N5 7.446 (LATIN; screen-N bar 7.376), N4 8.553/8.572 (EN_HALFVOWEL; screen-N bar 6.45); below the N=1e6 bars (9.51/9.15); inside a cipher-derived-key matched null (fixed-config, D=22/30: p 0.74-0.78 / 0.16; X1 recomputed from null_N4/N5.jsonl); decodes are non-language. Flagged-for-oracle bundle pending owner. Verdict unchanged (negative, conditional).",
-   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b233736d97bad91bfa0cc5df8b1659e07270df46a5f6cc7e6c57b8c5c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 (decrypts exact, scores to 1e-6) at the sealed maintainer seed 6308535895204236419 (commitment sha256 2fd74db92ee9a69c posted on #45 before the file was frozen)."
+   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b233736d97bad91bfa0cc5df8b1659e07270df46a5f6cc7e6c57b8c5c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 (decrypts exact, scores to 1e-6) at the sealed maintainer seed 6308535895204236419 (commitment sha256 2fd74db92ee9a69c posted on #45 before the file was frozen). Second independent reproduction: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 64/64 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first."
   },
   {
    "id": "R11-S1-NUMBER-CHANNEL",
@@ -14244,7 +14246,7 @@
    "reproduce": "cd liber-primus/analysis/round44/W2-C2-page-pairs; python3 plant_run.py && python3 run_pairs.py",
    "lane_dir": "W2-C2-page-pairs",
    "notes": "Discharges the 'all-pairs page XOR' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped in run.log before first execution (R44 X1 hygiene). Reopens if: a skip-tolerant instrument is applied to page-pair keys, a new register is added with measured power, or the full shift layer is argued above flat prior.",
-   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver."
+   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver. Second independent reproduction: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 64/64 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first."
   },
   {
    "round": 44,
@@ -14275,7 +14277,7 @@
    "reproduce": "cd liber-primus/analysis/round44/W2-C2-page-pairs; python3 plant_run.py && python3 run_canon.py",
    "lane_dir": "W2-C2-page-pairs",
    "notes": "Discharges the 'canon-as-key' clause of R40-C1-R47-F01-LP2-AS-PAD not_covered. PREREG sha256 2d980e5da9adfd60754f523f3926eb29e96597dec94668d6790cecab285d5d5b hash-stamped before first execution. Reopens if: reversed/atbash canon lane or full shift layer argued above flat prior; skip-tolerant instrument applied to canon-as-key.",
-   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver."
+   "independent_reproduction": "C19 (a) follow-up crossed 2026-12-20: branchjosh-arch's frozen my_impl_followup.py (PR #60, sha256 165d4340616ca939ae0147968a58bd071bd5acd05b53d55ccd4532e947069bc0, committed as challenges/examples/c19_branchjosh_arch_followup.py) agrees 64/64 on R44-W2C2-PAGE-PAIRS and 64/64 on R44-W2C2-CANON-AS-KEY (decrypts exact, scores to 1e-6) at the sealed maintainer seed 3338234996335205607 (commitment sha256 76f80d283d386e2e6e62c685f44d8654f43714d4d0b35341c8dbb9d042cc8bb4 posted on #45 before the grade). Scope as for every C19 target: the decrypt and plain quadgram score per key, not the panel-R36 adjudicator, the bars or the sweep driver. Second independent reproduction: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 64/64 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first."
   },
   {
    "id": "R44-W2C3-TRAILING-RESIDUE-IDENTIFIED",
@@ -14515,7 +14517,7 @@
    ],
    "reproduce": "cd liber-primus/analysis/round44/W2-C6-short-pages && python3 classical.py",
    "reopens_if": "a beam-free full exhaust at k in 4..8 becomes affordable (29^k adjudications), or a non-EN unigram guide is preregistered for the beam",
-   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b23373...c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 at the sealed maintainer seed 6308535895204236419 (commitment posted on #45 first)."
+   "independent_reproduction": "C19 (a) crossed 2026-12-15: branchjosh-arch's frozen my_impl.py (PR #53, sha256 d1b23373...c33b81, committed as challenges/examples/c19_branchjosh_arch.py) agrees 64/64 at the sealed maintainer seed 6308535895204236419 (commitment posted on #45 first). Second independent reproduction: mak777uh's frozen file (https://github.com/mak777uh/cicada3301-lanes/blob/a2beb15/liber-primus/analysis/c19_second_impl_mak.py, sha256 c4fde543bb5cc8a09fc4472a1dc55b52dd2e7b449a9542f67d8666d5fc244760, posted on #45 2026-12-16) agrees 64/64 (decrypts exact, scores to 1e-6) at the fresh maintainer seed 2663601287087298200, run 2026-12-22. The seed was drawn after the code was public and frozen; no commitment was posted first."
   },
   {
    "id": "R44-W2C6-READJUDICATION",
@@ -18367,6 +18369,35 @@
    "reproduce": "cd liber-primus/analysis/round51/R1-redteam; bash fetch_corpora.sh; python -X utf8 t1_registers.py; python -X utf8 t2_identify.py 3000; python -X utf8 t3_mkplants.py; wsl python3 t3_power.py 100 5103; python -X utf8 t3_weight.py; python -X utf8 t4_unshuffle_bar.py; python -X utf8 t4b_cicada_register.py; python -X utf8 t5_letterwise_rivals.py 200; python -X utf8 build_results.py",
    "reopens_if": "A non-English or rune-counted register reaches G<=30; a ciphertext statistic separates M3L from coin/picker/delete at useful power; a register-matched unshuffle statistic restores power for LP1-like plaintext.",
    "notes": "Downstream: treat the 86 doublet anchors as model-conditional (r in [0.70,1.05]); re-label L1 unshuffle coverage as 'novel-prose plaintext only'; quote OEIS power per register (letter-wise 0.69)."
+  },
+  {
+   "id": "R51-COMM-C12-GPU-6FAM",
+   "lane": "community/C12",
+   "round": "51/community",
+   "date": "2026-12-22",
+   "hypothesis": "The unsolved LP2 stream is the direct output (no plaintext) of one of six seeded PRNG families driving a no-repeat picker (m = 29..37, draws >= 29 dropped) or a direct mod-29 picker: MT19937 init_genrand, PHP mt_rand (legacy and standard twist), CPython 3 random.seed(int) + randrange, TeX/pgf Lehmer, pdfTeX uniformdeviate, Lua/awk rand. Contributed by y22t19053 (#70, YAO-C12-GPU-6FAM-2POW32).",
+   "status": "negative",
+   "threshold": "C12 checker: >= 14 consecutive printed runes reproduced exactly from the stream's first emitted rune, at log2 search 39.136 (chance count < 1e-3).",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "Contributor's GPU receipts: 8/8 known-seed 16-rune plants recovered before and 8/8 after the sweep, covering all six kernels. Not re-run here (no GPU sweep run).",
+   "null": "exact match; 44 near-misses of >= 10 runes against about 37 (uniform) to 51 (no-repeat picker) by chance",
+   "result": "0 hits; longest chance run 10. 19,595,788,287 seeds, 603,979,775,960 streams, as reported by the contributor.",
+   "coverage": "Full seed range of each family: 2^32 for MT19937, PHP, CPython 3 and Lua/awk; 2^31-1 for the TeX Lehmer generator; 2^28 for pdfTeX. Both rune orders, every alignment in the 12,956-rune stream, match starting at the first emitted rune within 64 draws.",
+   "not_covered": [
+    "48-bit states (drand48, java.util.Random)",
+    "Python seeds >= 2^32 and long/string seeds",
+    "shuffle pickers and symbol tables other than the ones named",
+    "a generator already advanced before the first printed rune of its run",
+    "any PRNG outside the six named families"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/70",
+    "https://github.com/y22t19053/cicada3301-lp2-exclusions/tree/49651b8/c12_gpu_full_2pow32"
+   ],
+   "reproduce": "In y22t19053/cicada3301-lp2-exclusions at 49651b8: python c12_gpu_full_2pow32/verify_and_plant_c12.py (plants), then run_all_c12_gpu_waves.py (full sweep; needs an OpenCL GPU)",
+   "reopens_if": "A plant is missed on re-run, or an artifact names a generator, seed width or picker outside the coverage.",
+   "notes": "POST-HOC flag: the contributor's thresholds had no public commit before the run. Checked here 2026-12-22: input stream identical to ours; seed and stream totals add up; the best MT19937 record (seed 297878658) reproduces with NumPy and the best CPython record (seed 2777775896) with random.Random. The full sweep itself is the contributor's and was not re-run."
   }
  ],
  "round18_merged": "2026-08-26"
