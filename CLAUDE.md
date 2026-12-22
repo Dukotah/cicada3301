@@ -78,12 +78,13 @@ The test is: *could someone re-derive this file by running committed code?* If y
 
 ## Keep the navigation docs true
 
-Four docs carry the project's state. A finished round is not finished until these agree with
+Five docs carry the project's state. A finished round is not finished until these agree with
 it — a result that only exists in its own folder is a result nobody will find:
 
 | Doc | Holds |
 |---|---|
-| `README.md` | The entry point and honest headline |
+| `README.md` | The short front page. Keep it short: per round, update only the date, round and row count |
+| `docs/HISTORY.md` | Full round-by-round status notes and superseded headlines; new round notes go at the top |
 | `liber-primus/ELIMINATION-LEDGER.md` | Everything tried, why it's dead — the complete index |
 | `liber-primus/analysis/README.md` | Folder → campaign/round → what it settled |
 | `PICKUP-HERE.md` | Where the work left off and what is still open |
