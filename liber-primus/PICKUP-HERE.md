@@ -2,6 +2,14 @@
 
 _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete with one seed pending the oracle, C19 at 4/6, #64 drop-cap correction; C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
 
+> ## 2026-12-21 — Round 50 (fresh eyes) filed. Read `analysis/round50/PAPER.md`.
+>
+> - **Printed word lengths are Latin-letter counts** (R50-L3, replicated, red-teamed). Rebuild printed-length instruments (R8 skeleton, R45-W1, length-scheduled key lanes) with letter counts; add a letter-wise English/Latin register to panel-R36 and re-measure standing margins.
+> - **Unused constraints:** under the M3L program each of the 86 doublets starts a true word; 1-length printed words are A/I (~318 positions). Feed both to key-family decoders as filters.
+> - **The 19 % leak as a fingerprint** (R50-L2 notes §5): compute natural leaks of filters run in another representation (Latin letters, prime values, bytes before mod 29); follow up lag-1 difference d=9/d=17.
+> - **Side-channel sweep resumable** (`round50/L1-spacegen/run2.sh`): remaining generators, small seeds, per-section shuffles, Py3.
+> - **Instrument cautions:** line-start runes are glyph-width biased (R50-L5); IoC on an F-interrupter branch needs a structure-matched null (R50-L4 CROSSER.md).
+
 > ## 2026-12-20 — open next steps from today's adjudications (owner actions; nothing here is running)
 >
 > - ~~**S2 oracle gate (NOT run).**~~ **DONE 2026-12-20: seed 1288211095 is a NOISE-CROSSER** (`analysis/round27/ORACLE-1288211095.md`,

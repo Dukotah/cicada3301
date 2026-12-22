@@ -1,0 +1,71 @@
+{
+ "P1": {
+  "king_in_yellow": {
+   "n_words": 75659,
+   "rune_count_LL": -6222.217706835514,
+   "letter_count_LL": -6147.398256522011,
+   "letter_wins": true,
+   "mean_rune": 4.032435004427762,
+   "mean_letter": 4.269128590121466,
+   "f2_rune": 0.22695251060680158,
+   "f2_letter": 0.1604567863704252
+  },
+  "mabinogion": {
+   "n_words": 111028,
+   "rune_count_LL": -6285.611503416825,
+   "letter_count_LL": -6195.041268050283,
+   "letter_wins": true,
+   "mean_rune": 3.8328349605504917,
+   "mean_letter": 4.09271535108261,
+   "f2_rune": 0.24410058723925496,
+   "f2_letter": 0.17051554562812984
+  },
+  "self_reliance": {
+   "n_words": 10195,
+   "rune_count_LL": -6225.722664786334,
+   "letter_count_LL": -6146.910036415677,
+   "letter_wins": true,
+   "mean_rune": 4.067778322707209,
+   "mean_letter": 4.298577734183423,
+   "f2_rune": 0.2629720451201569,
+   "f2_letter": 0.20274644433545855
+  },
+  "book_of_the_law": {
+   "n_words": 6069,
+   "rune_count_LL": -6401.108638158396,
+   "letter_count_LL": -6261.942193787936,
+   "letter_wins": true,
+   "mean_rune": 3.6693030153237767,
+   "mean_letter": 3.9332674246169055,
+   "f2_rune": 0.2901631240731587,
+   "f2_letter": 0.20761245674740483
+  },
+  "LP1_solved": {
+   "n_words": 790,
+   "rune_count_LL": -6277.971577626746,
+   "letter_count_LL": -6224.330391729027,
+   "letter_wins": true,
+   "mean_rune": 3.8974683544303796,
+   "mean_letter": 4.111392405063291,
+   "f2_rune": 0.2240506329113924,
+   "f2_letter": 0.17721518987341772
+  },
+  "verdict": "CONFIRMED",
+  "wins": 5
+ },
+ "P2": {
+  "logL_WR_zero_param": -88.43706836856288,
+  "logL_coin_fitted": -86.2971796951593,
+  "logL_WR_rescaled": -87.42706534788941,
+  "dlogL_WR_minus_coin": -2.1398886734035756,
+  "dlogL_WRrescaled_minus_coin": -1.1298856527301098,
+  "cv_mean_wordlen_by_page": 0.07831277415923761,
+  "corr_doubletrate_vs_wordrate": -0.259463061726829
+ },
+ "P4": {
+  "n_words": 2896,
+  "expected": 99.86206896551724,
+  "observed": 86,
+  "p_two_sided": 0.1764878708207799
+ }
+}

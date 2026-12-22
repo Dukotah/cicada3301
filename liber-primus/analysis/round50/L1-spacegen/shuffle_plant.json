@@ -1,0 +1,122 @@
+{
+ "lp2_null": {
+  "mu0": 0.008555094369545529,
+  "sd0": 0.0017387190169980051,
+  "max_z_in_20000_perms": 5.075474511525791,
+  "observed_z": 0.051503922399347764
+ },
+ "plants": [
+  {
+   "gen": "py27",
+   "seed": 1389057947,
+   "z_true_order": 26.861503944310865,
+   "window": [
+    1389044226,
+    1389064226
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS py27 1389046591 z=4.669"
+   ],
+   "hit": [
+    "PASS py27 1389057947 z=26.862"
+   ],
+   "summary": "SUMMARY gen=py27 lo=1389044226 hi=1389064226 n=2896 passes=2 zmax=26.862 seed_zmax=1389057947 zhist(z+10 floor 0..39)=0,0,0,0,0,0,2,200,2858,7118,6448,2647,622,"
+  },
+  {
+   "gen": "py27",
+   "seed": 1327285337,
+   "z_true_order": 16.827632227358766,
+   "window": [
+    1327272449,
+    1327292449
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS py27 1327280547 z=4.614"
+   ],
+   "hit": [
+    "PASS py27 1327285337 z=16.828"
+   ],
+   "summary": "SUMMARY gen=py27 lo=1327272449 hi=1327292449 n=2896 passes=2 zmax=16.828 seed_zmax=1327285337 zhist(z+10 floor 0..39)=0,0,0,0,0,0,0,231,3038,7179,6311,2560,579,"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1346917182,
+   "z_true_order": 20.730165230347705,
+   "window": [
+    1346908068,
+    1346928068
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS glibc 1346913310 z=4.714"
+   ],
+   "hit": [
+    "PASS glibc 1346917182 z=20.730"
+   ],
+   "summary": "SUMMARY gen=glibc lo=1346908068 hi=1346928068 n=2896 passes=2 zmax=20.730 seed_zmax=1346917182 zhist(z+10 floor 0..39)=0,0,0,0,0,0,3,256,3000,7427,6182,2469,576"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1359973553,
+   "z_true_order": 16.745368780239676,
+   "window": [
+    1359957278,
+    1359977278
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS glibc 1359962257 z=5.634",
+    "PASS glibc 1359965120 z=4.606",
+    "PASS glibc 1359967743 z=4.787",
+    "PASS glibc 1359973298 z=4.716"
+   ],
+   "hit": [
+    "PASS glibc 1359973553 z=16.745"
+   ],
+   "summary": "SUMMARY gen=glibc lo=1359957278 hi=1359977278 n=2896 passes=5 zmax=16.745 seed_zmax=1359973553 zhist(z+10 floor 0..39)=0,0,0,0,0,0,2,270,3142,7567,6067,2367,505"
+  },
+  {
+   "gen": "d48",
+   "seed": 1379980692,
+   "z_true_order": 17.043077767560685,
+   "window": [
+    1379965219,
+    1379985219
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS d48 1379967953 z=4.849",
+    "PASS d48 1379974741 z=4.599",
+    "PASS d48 1379975821 z=4.873",
+    "PASS d48 1379980353 z=5.161",
+    "PASS d48 1379980416 z=4.653"
+   ],
+   "hit": [
+    "PASS d48 1379980692 z=17.043"
+   ],
+   "summary": "SUMMARY gen=d48 lo=1379965219 hi=1379985219 n=2896 passes=6 zmax=17.043 seed_zmax=1379980692 zhist(z+10 floor 0..39)=0,0,0,0,0,0,0,183,2680,7420,6484,2532,600,9"
+  },
+  {
+   "gen": "d48",
+   "seed": 1335833599,
+   "z_true_order": 16.171374204056843,
+   "window": [
+    1335814697,
+    1335834697
+   ],
+   "recovered": true,
+   "wrong_passes": [
+    "PASS d48 1335820926 z=4.507",
+    "PASS d48 1335827580 z=5.103",
+    "PASS d48 1335828996 z=4.567",
+    "PASS d48 1335830681 z=4.577"
+   ],
+   "hit": [
+    "PASS d48 1335833599 z=16.171"
+   ],
+   "summary": "SUMMARY gen=d48 lo=1335814697 hi=1335834697 n=2896 passes=5 zmax=16.171 seed_zmax=1335833599 zhist(z+10 floor 0..39)=0,0,0,0,0,0,0,238,2996,7443,6261,2418,540,8"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "R50-L1-SPACEGEN",
+ "round": "50/L1-spacegen",
+ "lane": "round50/L1-spacegen",
+ "date": "2026-12-21",
+ "status": "negative",
+ "hypothesis": "LP2's printed word spacing (2,896 words) is generator output, not plaintext boundaries. Either (a) i.i.d. length draws from a seeded PRNG through an unknown table, or (b, Addendum A, from L3) the true word lengths printed after one whole-text Fisher-Yates shuffle with a seeded PRNG.",
+ "threshold": "(a) table-free: INTERVAL E<=3 over 64 words (offsets 0..15) or BIN <=3 violations over 256 words (n in 8..40,48,50,64,80,96,100,128,200,256; scale and mod), then a crosser needs E or V <=12 over 1,024 words. (b) unshuffled adjacent length-class MI z>=10 (stage-1 print z>=7).",
+ "threshold_fixed_in_advance": true,
+ "positive_control": "passed",
+ "control_detail": "plant_results.json: 35/35 planted spacings recovered at the exact seed. Covers 9 generators x {CDF table in random order at offset 0..15, CDF with 1 corrupted length, bin n in {12,23,37,64,100}, mod-bin} + interleave mode 1. 0 wrong-seed passes in 1.4M seeds; re-run on the final binary. shuffle_plant.json: 6/6 planted shuffles of English letter-count lengths (py27, PHP5, Perl) recovered at z 16.2-26.9; wrong-seed max 5.63 in 120k. All generators validated against independent references (validate_gens.json): CPython, numpy, real glibc, real perl, the round32 PHP port and the round19 bash ports.",
+ "null": "Shuffled LP2 lengths, 1e6 seeds x 9 generators: 0 passes, max interval survival 25/64 words. Real sweeps: max survival 29/64. Unshuffle null = 20,000 permutations of LP2's multiset (mu0 0.0085551, sd0 0.0017387). The empirical tail over 6.6e7 seeds per generator reaches z 8.0-8.6.",
+ "result": "Negative. 0 crossers. i.i.d. py27 TIME: 1.05e9 interval + 2.77e9 bin tests, 0 stage-1 passes. i.i.d. php5: 1e7 TIME seeds, 0 passes. Unshuffle over TIME (6.58e7 seeds each): py27 max z 8.59, Perl d48 max 8.03, PHP5 glibc max 8.10, against a bar of 10 and plants >=16. The 14 py27 z>=7 seeds show no prose lag-1 signature (z -3.9..+3.9). Phase A: the length sequence is consistent with i.i.d. draws or a permutation on every order statistic (lag-1 z -0.71 vs English -5.7..-11.2; page homogeneity z -0.67). Excluded by composition: per-rune Bernoulli (G 1,331), uniform randint (3,019), fixed corpus rune-length tables (G>=284).",
+ "coverage": "int(time.time()) seeds 2012-01-01..2014-02-01 (65,836,800): Python 2.7/3.x random.seed(int) as i.i.d. draws (interval o=0..15 + 42 bin sizes) and as random.shuffle (2.7 algorithm); Perl srand+List::Util::shuffle; PHP5 srand+shuffle(). PHP5 mt_srand i.i.d. on the first 1e7 TIME seeds only. Segmentation: '-', '.', '&', '$' split words; line and page breaks do not (= r49lib).",
+ "not_covered": [
+  "i.i.d. tests for d48, glibc, mtg53/mt32, bash42/50, msvc over TIME, and php5 beyond 1e7 seeds (budget; run2.sh resumes)",
+  "SMALL seeds [0,2^25) and full 2^32 for any generator",
+  "interleave mode 1 (length draw + L key draws) on real LP2 (plants pass); interleaves with key-filter redraws; spacing drawn after the whole keystream",
+  "urandom / float-time / PHP auto-seed / bash auto-seed / Java ms seedings",
+  "Python 3 _randbelow shuffle, numpy shuffle, PHP>=7.1 shuffle; shuffles of sub-units (page/section/sentence/line) or two-pass shuffles",
+  "bin tables n>256 or outside the set; Python 3 randrange getrandbits rejection; numpy randint masks",
+  "page-break-splits-words segmentation (2,928 words)"
+ ],
+ "three_conditionals": {
+  "key_space": "listed generators x integer-second time seeds 2012-01..2014-02 (py27 full; PHP5 mt partial; shuffles: py27, Perl, PHP5 full)",
+  "transition_model": "spacing = i.i.d. draws through a step/lookup table (own stream, offset 0..15), or one whole-text Fisher-Yates of the true lengths; the rune stream is not used",
+  "adjudicator_register": "none for the i.i.d. test (exact, table-free). For the unshuffle test: adjacent word-length order (MI), which is strong in English (z 6-27) and weaker in some Latin/OE/DE windows"
+ },
+ "evidence": "analysis/round50/L1-spacegen/RESULTS.md, results.json, sweep_results.json, plant_results.json, shuffle_plant.json, validate_gens.json, phaseA.json, phaseA2.json, sh_stage2.json, out/*.txt",
+ "reproduce": "cd analysis/round50/L1-spacegen; python -X utf8 phaseA.py; python -X utf8 phaseA2.py; (WSL) bash build.sh && gcc -O3 -march=native -fopenmp -o sh sh.c -lm; python -X utf8 validate_gens.py; python -X utf8 plant.py; python -X utf8 shuffle_plant.py; (WSL) bash run2.sh; python -X utf8 aggregate.py; python -X utf8 sh_stage2.py; python -X utf8 finalize.py",
+ "reopens_if": "Evidence for one of the uncovered seedings or generators; evidence that the shuffle unit is smaller than the whole text; or evidence that lengths were interleaved with key redraws. The binaries take any seed range.",
+ "notes": "Lane wall time was budget-limited: the shared machine ran at load 12-21 and was suspended about 3.5 h mid-run. The driver was stopped during php5 i.i.d.; resume is chunk-level. sh.c/sg.c v1 sources were kept as sh_v1.c/sg_v1.c; the optimised versions gave identical outputs on plants and identical survival histograms."
+}

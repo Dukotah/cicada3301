@@ -1,0 +1,581 @@
+{
+ "lane": "R50-L2-coldread",
+ "descriptive": {
+  "n_runes": 12956,
+  "pages": 55,
+  "ioc_x29": 0.99987,
+  "unigram_chi2": 26.36,
+  "lag1_equal": 86,
+  "lag1_expected": 446.7,
+  "lag1_rate_within_word": 0.00622,
+  "lag1_rate_across_word": 0.00784,
+  "lag1_nonzero_diff_chi2": 41.38,
+  "lag1_nonzero_df": 27,
+  "other_lags_1_6000_max_chi2_diff_or_sum": "none >75 except lag1 (344)",
+  "period_ioc_1_599_max": [
+   539,
+   1.044
+  ],
+  "page_doublet_dispersion_chi2": [
+   58.8,
+   54
+  ],
+  "doublet_gap_mean_sd": [
+   150.8,
+   142.4
+  ],
+  "word_len_frac_1to5": [
+   0.096,
+   0.187,
+   0.238,
+   0.168,
+   0.106
+  ],
+  "english_running_key_pred_ioc_x29": 1.0487,
+  "digit_key_pred_ioc_x29": 1.0346
+ },
+ "test1_depth": {
+  "page": {
+   "n_segments": 55,
+   "real_start": 1.0020795032333543,
+   "real_end": 0.9934111566794801,
+   "null_q995_start": 1.0322593599994823,
+   "null_q995_end": 1.0313091045803933,
+   "p_start": 0.495,
+   "p_end": 0.69,
+   "reps": 200,
+   "cross": false
+  },
+  "section": {
+   "n_segments": 8,
+   "real_start": 1.0875,
+   "real_end": 1.0011904761904762,
+   "null_q995_start": 1.2015516427766144,
+   "null_q995_end": 1.1539778014394215,
+   "p_start": 0.11,
+   "p_end": 0.535,
+   "reps": 200,
+   "cross": false
+  },
+  "para": {
+   "n_segments": 17,
+   "real_start": 0.9609738946998331,
+   "real_end": 1.0170519469104333,
+   "null_q995_start": 1.0891863405359636,
+   "null_q995_end": 1.0876800903097608,
+   "p_start": 0.89,
+   "p_end": 0.28,
+   "reps": 200,
+   "cross": false
+  },
+  "sentence": {
+   "n_segments": 217,
+   "real_start": 1.0092658671672587,
+   "real_end": 0.9942687890117959,
+   "null_q995_start": 1.0149747179921127,
+   "null_q995_end": 1.0153383789276385,
+   "p_start": 0.1,
+   "p_end": 0.8166666666666667,
+   "reps": 60,
+   "cross": false
+  },
+  "line": {
+   "n_segments": 594,
+   "real_start": 1.0078026456560925,
+   "real_end": 0.9995048934785535,
+   "null_q995_start": 1.0094388548946716,
+   "null_q995_end": 1.0089105885016125,
+   "p_start": 0.05,
+   "p_end": 0.48333333333333334,
+   "reps": 60,
+   "cross": false
+  }
+ },
+ "test2_doublet_models": {
+  "real": {
+   "chi": 26.361685705464648,
+   "d0": 0.00663836356619066,
+   "d0_within": 0.006224066390041493,
+   "d0_across": 0.00784313725490196
+  },
+  "otp": {
+   "band": {
+    "chi": [
+     16.109079962951526,
+     46.90817227539363
+    ],
+    "d0": [
+     0.03051833269008105,
+     0.03711539945966808
+    ],
+    "d0_within": [
+     0.02963492337159792,
+     0.037835370842888204
+    ],
+    "d0_across": [
+     0.02843908575877238,
+     0.040300203631504584
+    ]
+   },
+   "compatible": false
+  },
+  "otp_reroll_q0.81": {
+   "band": {
+    "chi": [
+     14.507543995060207,
+     48.49994905835134
+    ],
+    "d0": [
+     0.005124662292551139,
+     0.008182169046700116
+    ],
+    "d0_within": [
+     0.004954753438158475,
+     0.008613536775040691
+    ],
+    "d0_across": [
+     0.0039015966396457385,
+     0.009931959291004112
+    ]
+   },
+   "compatible": true
+  },
+  "running_key_english": {
+   "band": {
+    "chi": [
+     590.8915421426367,
+     806.8831884841001
+    ],
+    "d0": [
+     0.031813585488228484,
+     0.03793245851022771
+    ],
+    "d0_within": [
+     0.032240230597400235,
+     0.038783228383412145
+    ],
+    "d0_across": [
+     0.02948386106913913,
+     0.04107284521239928
+    ]
+   },
+   "compatible": false
+  },
+  "plain_autokey_lag1": {
+   "band": {
+    "chi": [
+     1228.6483459401047,
+     1962.4716563754246
+    ],
+    "d0": [
+     0.038640293323041294,
+     0.045482053261289075
+    ],
+    "d0_within": [
+     0.036889143809145375,
+     0.04601960015471798
+    ],
+    "d0_across": [
+     0.036147457563638845,
+     0.05048417831974456
+    ]
+   },
+   "compatible": false
+  },
+  "progressive_b=7": {
+   "band": {
+    "chi": [
+     17.055676134609445,
+     44.73585828959555
+    ],
+    "d0": [
+     0.019482053261289076,
+     0.030098803550752604
+    ],
+    "d0_within": [
+     0.014055270544733992,
+     0.027886346006882425
+    ],
+    "d0_across": [
+     0.0275897649755843,
+     0.04596224337152465
+    ]
+   },
+   "compatible": false
+  },
+  "zero_letter_NG_mult_diff": {
+   "band": {
+    "chi": [
+     17.301289749922816,
+     45.14543068848409
+    ],
+    "d0": [
+     0.007285989965264377,
+     0.014250096487842532
+    ],
+    "d0_within": [
+     0.009652868891193997,
+     0.018981172024959386
+    ],
+    "d0_across": [
+     0.0,
+     0.0
+    ]
+   },
+   "compatible": false
+  },
+  "zero_letter_EA_mult_diff": {
+   "band": {
+    "chi": [
+     13.989389472059276,
+     49.220338067304716
+    ],
+    "d0": [
+     0.004970281744500193,
+     0.008308375144731763
+    ],
+    "d0_within": [
+     0.006152317289143242,
+     0.01045281963163157
+    ],
+    "d0_across": [
+     0.00030165926446600435,
+     0.00325112634193169
+    ]
+   },
+   "compatible": false
+  }
+ },
+ "test3": {
+  "controls": [
+   {
+    "case": "real_page55_AnEnd",
+    "top": [
+     [
+      -2.636874694482373,
+      "prime_minus1",
+      "c-k",
+      "rune_Fskip",
+      0
+     ],
+     [
+      -3.3644032052476534,
+      "prime_minus1",
+      "c-k",
+      "rune",
+      0
+     ],
+     [
+      -3.9451184363845972,
+      "phi_prime_gem",
+      "c-k",
+      "rune_Fskip",
+      0
+     ]
+    ]
+   },
+   {
+    "planted": [
+     "n_sq",
+     "k-c",
+     "rune",
+     139
+    ],
+    "top": [
+     [
+      -2.2061101297889114,
+      "n_sq",
+      "k-c",
+      "rune_Fskip",
+      226
+     ],
+     [
+      -2.2061101297889123,
+      "n_sq",
+      "k-c",
+      "rune",
+      23
+     ],
+     [
+      -4.171466763048142,
+      "prime_sq",
+      "c-k",
+      "diff",
+      1775
+     ]
+    ],
+    "ok": false
+   },
+   {
+    "planted": [
+     "prime_gap",
+     "c-k",
+     "rune_Fskip",
+     638
+    ],
+    "top": [
+     [
+      -2.2061101297889114,
+      "prime_gap",
+      "c-k",
+      "rune_Fskip",
+      638
+     ],
+     [
+      -3.901441426270841,
+      "prime_gap",
+      "c-k",
+      "rune",
+      635
+     ],
+     [
+      -4.168220151418412,
+      "prime_cumsum",
+      "c-k",
+      "diff",
+      1563
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "planted": [
+     "phi_prime_gem",
+     "k-c",
+     "diff",
+     686
+    ],
+    "top": [
+     [
+      -2.2061101297889123,
+      "phi_prime_gem",
+      "k-c",
+      "diff",
+      19
+     ],
+     [
+      -4.231076288247957,
+      "prime",
+      "c-k",
+      "diff",
+      11
+     ],
+     [
+      -4.242574700812515,
+      "prime",
+      "k-c",
+      "diff",
+      1083
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "planted": [
+     "ndiv",
+     "c-k",
+     "rune",
+     1205
+    ],
+    "top": [
+     [
+      -2.2061101297889114,
+      "ndiv",
+      "c-k",
+      "rune_Fskip",
+      1205
+     ],
+     [
+      -2.2061101297889123,
+      "ndiv",
+      "c-k",
+      "rune",
+      1205
+     ],
+     [
+      -4.168698755807866,
+      "prime",
+      "k-c",
+      "rune",
+      531
+     ]
+    ],
+    "ok": false
+   },
+   {
+    "planted": [
+     "fib",
+     "c-k",
+     "rune_Fskip",
+     285
+    ],
+    "top": [
+     [
+      -2.2061101297889114,
+      "fib",
+      "c-k",
+      "rune_Fskip",
+      999
+     ],
+     [
+      -3.93445348431553,
+      "fib",
+      "c-k",
+      "rune",
+      0
+     ],
+     [
+      -4.2136249559027235,
+      "prime_idx_prime",
+      "k-c",
+      "rune",
+      666
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "planted": [
+     "sigma_n",
+     "c-k",
+     "diff",
+     987
+    ],
+    "top": [
+     [
+      -2.2061101297889123,
+      "sigma_n",
+      "c-k",
+      "diff",
+      987
+     ],
+     [
+      -4.157472732361336,
+      "prime_gap",
+      "c*kinv",
+      "diff",
+      1304
+     ],
+     [
+      -4.203656970811079,
+      "prime_gap",
+      "c-k",
+      "rune",
+      846
+     ]
+    ],
+    "ok": true
+   }
+  ],
+  "real_best": -3.9106990409552496,
+  "real_top": [
+   {
+    "seg": "page31",
+    "top": [
+     -3.9106990409552496,
+     "pi_dig",
+     "c-k",
+     "diff",
+     1365
+    ]
+   },
+   {
+    "seg": "page54",
+    "top": [
+     -3.9116056093680367,
+     "prime",
+     "c*kinv",
+     "rune",
+     12
+    ]
+   },
+   {
+    "seg": "page37",
+    "top": [
+     -3.943327988607047,
+     "sigma_n",
+     "c*kinv",
+     "diff",
+     2638
+    ]
+   },
+   {
+    "seg": "page5",
+    "top": [
+     -3.9452063768796246,
+     "pi_dig",
+     "k-c",
+     "rune",
+     2267
+    ]
+   },
+   {
+    "seg": "page6",
+    "top": [
+     -3.9467954480837935,
+     "phi_dig",
+     "c-k",
+     "diff",
+     72
+    ]
+   },
+   {
+    "seg": "page39",
+    "top": [
+     -3.953906363567936,
+     "phi_dig",
+     "c-k",
+     "diff",
+     2160
+    ]
+   },
+   {
+    "seg": "page52",
+    "top": [
+     -3.960105068097639,
+     "prime_idx_prime",
+     "c*kinv",
+     "diff",
+     829
+    ]
+   },
+   {
+    "seg": "page16",
+    "top": [
+     -3.9770280370313764,
+     "prime_sq",
+     "k-c",
+     "diff",
+     2050
+    ]
+   },
+   {
+    "seg": "page20",
+    "top": [
+     -3.981027745270582,
+     "prime_minus1",
+     "c-k",
+     "rune_Fskip",
+     865
+    ]
+   },
+   {
+    "seg": "page2",
+    "top": [
+     -3.982871960994599,
+     "pi_dig",
+     "k-c",
+     "rune",
+     2263
+    ]
+   }
+  ],
+  "real_median_best": -4.029463970802818,
+  "null_max": -3.827891714238857,
+  "null_median_best": -4.035568500509541,
+  "bar": "crosser iff real_best >= max(null_max+0.15, -3.60)",
+  "coverage": "26 sequences x 3 ops x {rune, diff, rune+F-interrupter DP} x offsets 0..2999 (global: 0..1999, first 1000 runes) x resets {global, 8 sections, 55 pages}; segment scored on first 100 (page) / 150 (section) runes",
+  "power": "7/7 planted controls recovered to exact plaintext (trigram -2.21); real An End page decodes at -2.64 via prime_minus1 F-interrupter DP",
+  "crosser": false
+ }
+}

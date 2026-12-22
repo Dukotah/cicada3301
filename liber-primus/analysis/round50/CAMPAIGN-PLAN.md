@@ -18,6 +18,8 @@ contradicts an older claim, the older passage is marked superseded, not removed.
 1. Doublets are suppressed **across word gaps** (23/2,895 = 0.79 %) as well as **inside words** (63/10,060 = 0.63 %).
    So the anti-repeat filter ran on the rune stream with no space symbol in it: the printed spaces are a separate
    layer added after, or independent of, the filtered stream. (Bears on L1 and L3.)
+   _[Inference SUPERSEDED by R50-L5 (FOUND-ERROR): equal suppression is also what a filter comparing with the last
+   emitted rune gives when plaintext spaces are carried through. The numbers stand; the 'separate layer' reading does not follow.]_
 2. LP2 is not over-uniform: unigram chi² 26.4 (null of filtered random streams 26.0 ± 6.9, 56th pct); off-diagonal
    bigram chi² 841 (null 810 ± 40, 79th pct). No sign of a balanced/permutation-block key.
 

@@ -1,0 +1,654 @@
+{
+ "total": {
+  "n_cases": 35,
+  "recovered": 35,
+  "wrong_seed_passes": 0,
+  "seeds_tested": 1400000
+ },
+ "cases": [
+  {
+   "gen": "py27",
+   "seed": 1339823834,
+   "model": "interval",
+   "param": 2,
+   "corrupt": 0,
+   "window": [
+    1339820008,
+    1339860008
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS py27 1339823834 mode0 interval 0 2 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=py27 lo=1339820008 hi=1339860008 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=1 survive_hist=0,0,0,0,0,0,0,146477,123966,44690,38621,32737,169424,39551,19618,17628,2190"
+  },
+  {
+   "gen": "py27",
+   "seed": 1350084280,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1350053034,
+    1350093034
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS py27 1350084280 mode0 interval 0 0 E=2",
+    "PASS py27 1350084280 mode0 bin 128 0 V=3",
+    "PASS py27 1350084280 mode0 bin 200 0 V=3",
+    "PASS py27 1350084280 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=py27 lo=1350053034 hi=1350093034 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=4 survive_hist=0,0,0,0,0,0,0,40773,24996,249638,160426,29941,94959,9176,15717,10289,2723,7"
+  },
+  {
+   "gen": "py27",
+   "seed": 1371787786,
+   "model": "bin",
+   "param": 37,
+   "corrupt": 0,
+   "window": [
+    1371763021,
+    1371803021
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS py27 1371787786 mode0 bin 37 0 V=0",
+    "PASS py27 1371787786 mode0 bin 200 0 V=1",
+    "PASS py27 1371787786 mode0 bin 256 0 V=3"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=py27 lo=1371763021 hi=1371803021 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=3 survive_hist=0,0,0,0,0,0,0,0,0,0,294497,177836,98930,44530,18865,3819,1148,312,42,15,4,1"
+  },
+  {
+   "gen": "mtg53",
+   "seed": 1349862637,
+   "model": "interval",
+   "param": 2,
+   "corrupt": 0,
+   "window": [
+    1349851160,
+    1349891160
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mtg53 1349862637 mode0 interval 0 2 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mtg53 lo=1349851160 hi=1349891160 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=1 survive_hist=0,0,0,0,0,0,0,0,175353,245501,92890,23817,18574,14388,52623,11866,3714,107"
+  },
+  {
+   "gen": "mtg53",
+   "seed": 1339107308,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1339077527,
+    1339117527
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mtg53 1339107308 mode0 interval 0 0 E=2",
+    "PASS mtg53 1339107308 mode0 bin 256 0 V=2"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mtg53 lo=1339077527 hi=1339117527 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=2 survive_hist=0,0,0,0,0,0,0,0,176431,188815,110590,93477,31969,29381,3162,2055,1303,1935"
+  },
+  {
+   "gen": "mtg53",
+   "seed": 1343701955,
+   "model": "bin",
+   "param": 23,
+   "corrupt": 0,
+   "window": [
+    1343667216,
+    1343707216
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mtg53 1343701955 mode0 bin 23 0 V=0",
+    "PASS mtg53 1343701955 mode0 bin 256 0 V=2"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mtg53 lo=1343667216 hi=1343707216 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=2 survive_hist=0,0,0,0,0,0,0,0,65897,81298,263269,40216,110928,17658,46122,9288,3144,1823"
+  },
+  {
+   "gen": "mt32",
+   "seed": 1327853582,
+   "model": "interval",
+   "param": 11,
+   "corrupt": 0,
+   "window": [
+    1327852322,
+    1327892322
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mt32 1327853582 mode0 interval 0 11 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mt32 lo=1327852322 hi=1327892322 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,5020,10265,13783,210005,244142,56970,65532,24007,4580,4724,"
+  },
+  {
+   "gen": "mt32",
+   "seed": 1337869637,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1337840118,
+    1337880118
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mt32 1337869637 mode0 interval 0 0 E=1",
+    "PASS mt32 1337869637 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mt32 lo=1337840118 hi=1337880118 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=2 survive_hist=0,0,0,0,0,0,0,0,175596,26796,196114,28657,144253,38535,23281,4294,1886,359,"
+  },
+  {
+   "gen": "mt32",
+   "seed": 1330355904,
+   "model": "bin",
+   "param": 100,
+   "corrupt": 0,
+   "window": [
+    1330324331,
+    1330364331
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mt32 1330355904 mode0 bin 100 0 V=0",
+    "PASS mt32 1330355904 mode0 bin 200 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mt32 lo=1330324331 hi=1330364331 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=2 survive_hist=0,0,0,0,0,0,0,0,0,15312,207717,62733,226372,93158,23943,4664,2519,2489,488,"
+  },
+  {
+   "gen": "mt32",
+   "seed": 1377341930,
+   "model": "modbin",
+   "param": 29,
+   "corrupt": 0,
+   "window": [
+    1377320977,
+    1377360977
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS mt32 1377341930 mode0 modbin 29 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=mt32 lo=1377320977 hi=1377360977 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,0,227002,245403,116876,38390,8624,2418,763,192,269,45,12,"
+  },
+  {
+   "gen": "php5",
+   "seed": 1373507050,
+   "model": "interval",
+   "param": 12,
+   "corrupt": 0,
+   "window": [
+    1373489690,
+    1373529690
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS php5 1373507050 mode0 interval 0 12 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=php5 lo=1373489690 hi=1373529690 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,146302,28684,189308,33855,157999,52093,7606,14515,7751,611,39"
+  },
+  {
+   "gen": "php5",
+   "seed": 1346020088,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1346011017,
+    1346051017
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS php5 1346020088 mode0 interval 0 0 E=1",
+    "PASS php5 1346020088 mode0 bin 256 0 V=2"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=php5 lo=1346011017 hi=1346051017 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=2 survive_hist=0,0,0,0,0,0,0,0,66498,192686,215803,30192,95306,29905,2806,4363,1474,537,28"
+  },
+  {
+   "gen": "php5",
+   "seed": 1348087296,
+   "model": "bin",
+   "param": 64,
+   "corrupt": 0,
+   "window": [
+    1348074748,
+    1348114748
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS php5 1348087296 mode0 bin 64 0 V=0",
+    "PASS php5 1348087296 mode0 bin 128 0 V=0",
+    "PASS php5 1348087296 mode0 bin 256 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=php5 lo=1348074748 hi=1348114748 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=3 survive_hist=0,0,0,0,0,0,0,41031,228960,44607,95465,40354,111147,17597,40757,12659,2218,"
+  },
+  {
+   "gen": "php5",
+   "seed": 1347604678,
+   "model": "modbin",
+   "param": 16,
+   "corrupt": 0,
+   "window": [
+    1347589296,
+    1347629296
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS php5 1347604678 mode0 modbin 16 0 V=0",
+    "PASS php5 1347604678 mode0 modbin 32 0 V=0",
+    "PASS php5 1347604678 mode0 modbin 48 0 V=0",
+    "PASS php5 1347604678 mode0 modbin 64 0 V=0",
+    "PASS php5 1347604678 mode0 modbin 80 0 V=0",
+    "PASS php5 1347604678 mode0 modbin 96 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=php5 lo=1347589296 hi=1347629296 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=8 survive_hist=0,0,0,0,0,0,0,0,0,202438,24777,245516,116604,8783,32262,6130,2065,1086,290,"
+  },
+  {
+   "gen": "d48",
+   "seed": 1359569648,
+   "model": "interval",
+   "param": 15,
+   "corrupt": 0,
+   "window": [
+    1359554783,
+    1359594783
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS d48 1359569648 mode0 interval 0 15 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=d48 lo=1359554783 hi=1359594783 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=1 survive_hist=0,0,0,0,0,0,0,0,174778,189193,171986,73153,20153,6524,2693,1005,383,58,49,13"
+  },
+  {
+   "gen": "d48",
+   "seed": 1350809982,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1350797064,
+    1350837064
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS d48 1350809982 mode0 interval 0 0 E=2",
+    "PASS d48 1350809982 mode0 bin 256 0 V=3"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=d48 lo=1350797064 hi=1350837064 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=2 survive_hist=0,0,0,0,0,0,0,0,0,202571,195502,106876,23743,81046,23413,4967,1398,339,95,35"
+  },
+  {
+   "gen": "d48",
+   "seed": 1368095564,
+   "model": "bin",
+   "param": 12,
+   "corrupt": 0,
+   "window": [
+    1368068704,
+    1368108704
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS d48 1368095564 mode0 interval 0 0 E=3",
+    "PASS d48 1368095564 mode0 bin 12 0 V=0",
+    "PASS d48 1368095564 mode0 bin 24 0 V=0",
+    "PASS d48 1368095564 mode0 bin 36 0 V=0",
+    "PASS d48 1368095564 mode0 bin 48 0 V=0",
+    "PASS d48 1368095564 mode0 bin 96 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=d48 lo=1368068704 hi=1368108704 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=1680000 passes=10 survive_hist=0,0,0,0,0,0,0,0,0,15235,13783,210658,203018,137014,35248,19793,2741,2111,31"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1345013090,
+   "model": "interval",
+   "param": 12,
+   "corrupt": 0,
+   "window": [
+    1345001153,
+    1345041153
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS glibc 1345013090 mode0 interval 0 12 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=glibc lo=1345001153 hi=1345041153 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,174591,26892,196272,130410,20062,50434,24580,9390,4437,201"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1328647486,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1328641351,
+    1328681351
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS glibc 1328647486 mode0 interval 0 0 E=2"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=glibc lo=1328641351 hi=1328681351 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,96543,56044,70291,251309,99994,43340,8902,10865,1843,548,2"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1387413604,
+   "model": "bin",
+   "param": 12,
+   "corrupt": 0,
+   "window": [
+    1387412179,
+    1387452179
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS glibc 1387413604 mode0 bin 12 0 V=0",
+    "PASS glibc 1387413604 mode0 bin 24 0 V=0",
+    "PASS glibc 1387413604 mode0 bin 36 0 V=0",
+    "PASS glibc 1387413604 mode0 bin 48 0 V=0",
+    "PASS glibc 1387413604 mode0 bin 96 0 V=0",
+    "PASS glibc 1387413604 mode0 bin 200 0 V=3"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=glibc lo=1387412179 hi=1387452179 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=7 survive_hist=0,0,0,0,0,0,115333,30705,29052,188853,33762,158278,60839,13646,6047,2066,1"
+  },
+  {
+   "gen": "glibc",
+   "seed": 1382046062,
+   "model": "modbin",
+   "param": 50,
+   "corrupt": 0,
+   "window": [
+    1382032846,
+    1382072846
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS glibc 1382046062 mode0 modbin 50 0 V=0",
+    "PASS glibc 1382046062 mode0 modbin 100 0 V=0",
+    "PASS glibc 1382046062 mode0 modbin 200 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=glibc lo=1382032846 hi=1382072846 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=3 survive_hist=0,0,0,0,0,0,0,0,174790,188870,33692,130666,79884,7528,19187,4324,788,195,5"
+  },
+  {
+   "gen": "bash42",
+   "seed": 1334111585,
+   "model": "interval",
+   "param": 8,
+   "corrupt": 0,
+   "window": [
+    1334099589,
+    1334139589
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash42 1334111585 mode0 interval 0 8 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash42 lo=1334099589 hi=1334139589 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,272269,176446,107283,44324,9237,20770,7757,597,892,283,"
+  },
+  {
+   "gen": "bash42",
+   "seed": 1327628490,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1327592617,
+    1327632617
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash42 1327628490 mode0 interval 0 0 E=2",
+    "PASS bash42 1327628490 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash42 lo=1327592617 hi=1327632617 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=2 survive_hist=0,0,0,0,0,0,0,0,0,202075,151454,33393,28197,24237,142268,39822,14910,2449"
+  },
+  {
+   "gen": "bash42",
+   "seed": 1330564032,
+   "model": "bin",
+   "param": 23,
+   "corrupt": 0,
+   "window": [
+    1330537002,
+    1330577002
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash42 1330564032 mode0 bin 23 0 V=0",
+    "PASS bash42 1330564032 mode0 bin 128 0 V=3",
+    "PASS bash42 1330564032 mode0 bin 200 0 V=3",
+    "PASS bash42 1330564032 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash42 lo=1330537002 hi=1330577002 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=4 survive_hist=0,0,0,0,0,0,0,0,0,202501,150894,151507,68668,49631,11702,2954,1445,392,20"
+  },
+  {
+   "gen": "bash42",
+   "seed": 1360616019,
+   "model": "modbin",
+   "param": 16,
+   "corrupt": 0,
+   "window": [
+    1360599844,
+    1360639844
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash42 1360616019 mode0 modbin 16 0 V=0",
+    "PASS bash42 1360616019 mode0 modbin 32 0 V=0",
+    "PASS bash42 1360616019 mode0 modbin 48 0 V=0",
+    "PASS bash42 1360616019 mode0 modbin 64 0 V=0",
+    "PASS bash42 1360616019 mode0 modbin 80 0 V=0",
+    "PASS bash42 1360616019 mode0 modbin 96 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash42 lo=1360599844 hi=1360639844 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=8 survive_hist=0,0,0,0,0,0,0,0,65915,81297,47894,255389,131118,38207,15725,2901,800,373,"
+  },
+  {
+   "gen": "bash50",
+   "seed": 1333630496,
+   "model": "interval",
+   "param": 6,
+   "corrupt": 0,
+   "window": [
+    1333622093,
+    1333662093
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash50 1333630496 mode0 interval 0 6 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash50 lo=1333622093 hi=1333662093 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,91905,103872,89971,53362,200705,75066,20008,3818,667,22"
+  },
+  {
+   "gen": "bash50",
+   "seed": 1381611640,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1381585200,
+    1381625200
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash50 1381611640 mode0 interval 0 0 E=2",
+    "PASS bash50 1381611640 mode0 bin 256 0 V=3"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash50 lo=1381585200 hi=1381625200 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=2 survive_hist=0,0,0,0,0,0,0,146161,124084,44371,38751,96883,111348,58274,5542,11640,973"
+  },
+  {
+   "gen": "bash50",
+   "seed": 1340568048,
+   "model": "bin",
+   "param": 23,
+   "corrupt": 0,
+   "window": [
+    1340554124,
+    1340594124
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash50 1340568048 mode0 bin 23 0 V=0",
+    "PASS bash50 1340568048 mode0 bin 200 0 V=2",
+    "PASS bash50 1340568048 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash50 lo=1340554124 hi=1340594124 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=3 survive_hist=0,0,0,0,0,0,0,0,66092,192040,40322,206491,23679,60030,39360,9635,1807,420"
+  },
+  {
+   "gen": "bash50",
+   "seed": 1342741281,
+   "model": "modbin",
+   "param": 29,
+   "corrupt": 0,
+   "window": [
+    1342708826,
+    1342748826
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS bash50 1342741281 mode0 modbin 29 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=bash50 lo=1342708826 hi=1342748826 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,106413,300645,64867,119930,16361,10294,7784,10166,1303,"
+  },
+  {
+   "gen": "msvc",
+   "seed": 1327215624,
+   "model": "interval",
+   "param": 2,
+   "corrupt": 0,
+   "window": [
+    1327184710,
+    1327224710
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS msvc 1327215624 mode0 interval 0 2 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=msvc lo=1327184710 hi=1327224710 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,0,116440,269988,169078,53931,23632,4999,1586,255,67,16,4,"
+  },
+  {
+   "gen": "msvc",
+   "seed": 1374067152,
+   "model": "interval",
+   "param": 0,
+   "corrupt": 1,
+   "window": [
+    1374033354,
+    1374073354
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS msvc 1374067152 mode0 interval 0 0 E=2",
+    "PASS msvc 1374067152 mode0 bin 200 0 V=3",
+    "PASS msvc 1374067152 mode0 bin 256 0 V=1"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=msvc lo=1374033354 hi=1374073354 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=3 survive_hist=0,0,0,0,0,0,0,0,0,153602,145784,104770,71238,117113,36698,8721,994,497,444,"
+  },
+  {
+   "gen": "msvc",
+   "seed": 1344942443,
+   "model": "bin",
+   "param": 23,
+   "corrupt": 0,
+   "window": [
+    1344913491,
+    1344953491
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS msvc 1344942443 mode0 bin 23 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=msvc lo=1344913491 hi=1344953491 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,15221,13839,48486,261672,200929,65291,24136,8427,1676,181"
+  },
+  {
+   "gen": "msvc",
+   "seed": 1345628921,
+   "model": "modbin",
+   "param": 16,
+   "corrupt": 0,
+   "window": [
+    1345615478,
+    1345655478
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS msvc 1345628921 mode0 modbin 16 0 V=0",
+    "PASS msvc 1345628921 mode0 modbin 32 0 V=0",
+    "PASS msvc 1345628921 mode0 modbin 48 0 V=0",
+    "PASS msvc 1345628921 mode0 modbin 64 0 V=0",
+    "PASS msvc 1345628921 mode0 modbin 80 0 V=0",
+    "PASS msvc 1345628921 mode0 modbin 96 0 V=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=msvc lo=1345615478 hi=1345655478 mode=0 OI=16 OB=1 interval_tests=640000 bin_tests=3360000 passes=8 survive_hist=0,0,0,0,0,0,82036,22698,110026,222285,108435,23438,32151,29796,5747,1292,11"
+  },
+  {
+   "gen": "py27",
+   "seed": 1325769869,
+   "model": "mode1",
+   "param": 0,
+   "corrupt": 0,
+   "window": [
+    1325730914,
+    1325770914
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS py27 1325769869 mode1 interval 0 0 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=py27 lo=1325730914 hi=1325770914 mode=1 OI=16 OB=1 interval_tests=640000 bin_tests=0 passes=1 survive_hist=0,0,0,0,0,0,0,41164,24717,248844,38478,184056,18524,39819,19677,19673,3738,654,26"
+  },
+  {
+   "gen": "php5",
+   "seed": 1356703311,
+   "model": "mode1",
+   "param": 0,
+   "corrupt": 0,
+   "window": [
+    1356665923,
+    1356705923
+   ],
+   "recovered": true,
+   "hit_lines": [
+    "PASS php5 1356703311 mode1 interval 0 0 E=0"
+   ],
+   "wrong_seed_passes": 0,
+   "summary": "SUMMARY gen=php5 lo=1356665923 hi=1356705923 mode=1 OI=16 OB=1 interval_tests=640000 bin_tests=0 passes=1 survive_hist=0,0,0,0,0,0,0,0,0,91311,24883,270379,141982,18771,52457,21531,13493,3153,1721,277"
+  }
+ ]
+}

@@ -1391,6 +1391,7 @@ key-space sweep; verdict **OTP-class, unchanged**. Per-row record in `LEDGER.jso
   - R40-R31: not word-indexed; the conditional does not apply.
   - Under (b′), every word-indexed row is at ≤ 0.033 power. _[Qualified by Round 47: that is each row's own
     printed-length decoder; a segmentation beam recovers U2b plants under (b′) (R47-X1, R47-H2). Decoder conditional, not blindness.]_
+- _[Superseded in reading by Round 50 (R50-L3, R50-L5): the deficit is the signature of Latin-letter word-length counting; LP2's printed lengths fit letter-count English, not rune-count English. The measurement below stands.]_
 - **2-rune deficit** (`R46-P1-TWO-RUNE-DEFICIT-REPLICATION`, `R46-P1-TWO-RUNE-EXPLANATIONS`): it replicates in
   every held-out part, and the text is homogeneous.
   - The fresh-English test is **uninformative** (size 0.033; *Paradise Lost* reaches 16.06 %), so its extremity
@@ -1480,6 +1481,18 @@ Record: `analysis/round49/SYNTHESIS.md`; rows `R49-*` in `LEDGER.json`.
 | R49-T1-TEXTS-EVERYOFFSET | every library text (99) as running key at every offset × 8 starts × 2 signs | partially-run: 84/99 texts, 551 M decodes, 0 flags (stage-2 best 1.149) |
 | R49-W1-LENORDER-REGISTERS | word-length order of LP2's spacing vs 10 registers | measured: less order than 79/80 prose windows |
 | R49-W2-LENMATCH-LIBRARY | LP2's length sequence copied from a library text | negative (0 runs ≥ 14 in 106 texts) |
+
+## Round 50 (2026-12-21) — FRESH EYES
+
+Record: `analysis/round50/PAPER.md`; rows `R50-*` in `LEDGER.json`.
+
+| row | what | verdict |
+|---|---|---|
+| R50-L1-SPACEGEN | printed spacing as output of the key PRNG (draw→length; whole-text unshuffle), Py2.7/Perl/PHP5 time seeds 2012-2014 | negative, 0 passes (unshuffle best z 8.59 vs bar 10; plants 16-27) |
+| R50-L2-COLDREAD | anchor-free read; key reuse at restarts; doublet mechanisms; 26 math keystreams | measured (math keys rigid/F-null only: no key-skip coverage) |
+| R50-L3-AUTHORPROGRAM-JOINTFIT | 10 encryption programs vs all LP2 statistics; letter vs rune counting | measured: **printed lengths are Latin-letter counts**; M3L fits all but T7 |
+| R50-L4-SEQUENCEZOO-OEIS-SKIPAWARE | all 312,897 OEIS mod-29 keystreams + 144-sequence arithmetic zoo, skip-aware, 62 starts | negative, 0 crossers (real max 7.17 < null max 7.70 < bar 8.36; power ~0.75) |
+| R50-L5-REDTEAM-CONSENSUS | attack on OTP-class, machine-filter, transcription, pre-checks, L3 | OTP-class/transcription/L3 NO-ERROR-FOUND; machine-filter and coordinator inferences FOUND-ERROR |
 
 ## Volunteer S2 (2026-12-20) — the Py2.7-MT `exact` lane, finished
 

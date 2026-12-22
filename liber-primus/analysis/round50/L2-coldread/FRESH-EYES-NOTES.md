@@ -1,0 +1,23 @@
+# FRESH-EYES-NOTES — L2 cold read (Round 50)
+
+Written without reading any of the repo's .md files or prior analysis. Things I would tell a long-running team.
+
+## 1. The doublet hole is the only real signal, and it is plaintext-independent
+- Lag-1 equal-rune rate is 86/12955 = 0.66% against 3.45% expected (about 19% of the expected doublets are present). No other lag from 1 to 6000 shows anything, for differences or for sums.
+- The rate is the same inside words (0.62%), across word breaks (0.81%), across line breaks and across sentence breaks. Plaintext letter pairs inside and across words are very different, so **no mechanism that ties doublets to a plaintext relation can produce this**. That rules out a single "zero letter" (TEST 2), autokey and per-word keys. Every single-letter "zero-letter" candidate fails, because no English rune has ~0.7% frequency both word-initially and word-internally.
+- The rate is homogeneous across all 55 pages (dispersion chi² 58.8 on df 54). The gaps between doublets are geometric (mean 151, sd 142). So it is one rule, applied evenly through the whole book, that lets about 19% of doublets through.
+- A "uniform key plus re-roll when a doublet would appear, with leak q≈0.19" model reproduces every statistic I measured. That is what a **program-generated (likely random) key with an output filter** looks like. A filter like that has no reason to exist unless the author was *looking at the ciphertext* while enciphering. Under-explored question: which concrete encipherment procedures leak **exactly ~19%**? A deterministic rule leaks either 0% or ~1/29. 19% points to a rule that runs in only part of the process. For example: (a) re-roll only when the doublet falls inside the same key block, (b) the check is done on a different representation (prime values, Latin letters, bytes before reduction mod 29) and collides only sometimes, or (c) the check is done before a later step such as interrupter insertion or a word-level operation that partly undoes it. Option (b) is testable: work out what a doublet check on Latin transliteration, or on prime values mod 256, would leak, and compare with 0.19.
+
+## 2. The ciphertext is too flat for a text-derived key
+- Unigram chi² is 26.4 on df 28, and IoC×29 = 0.9999 ± 0.0006. An English running key predicts IoC×29 ≈ 1.049 (chi² ~600–800; simulated band 591–807). **Any running key taken from natural-language text is excluded by about 80σ**, and so is any key whose letter distribution is noticeably uneven. A raw decimal-digit key (values 0–9 only, e.g. π digits used directly) is also excluded: it predicts IoC×29 ≈ 1.035 (chi² ≈ 476). Keys that survive this: equidistributed math sequences mod 29, PRNG/hash output, or a natural-language key run through an extra whitening layer. Spending effort on "find the book that is the key" without a whitening step is fighting this number.
+
+## 3. Structure that survives encipherment
+- Word lengths, sentence dots, paragraph/section marks and the numerals on pp.10 and 36–38 are kept in place. Word lengths match the solved pages' own style (about 10% one-rune words, the same as the koans). So this is in-place substitution with real word boundaries. Under a uniform key those boundaries carry almost no exploitable information. They become valuable only once a candidate key family exists: one-rune words must decrypt to A or I, which is a strong crib filter at about 318 positions.
+
+## 4. No depth anywhere
+- Rune-equality between segments aligned at page, section, paragraph, sentence or line starts (or ends) sits at null. Per-family p-values: page 0.50, section 0.11, paragraph 0.89, sentence 0.10, line 0.05 (start-aligned). If even ~10% of page pairs reused a key with English plaintext, the page test would have caught it. Key reuse at structural restarts is dead.
+
+## 5. What I would look at next (and did not have time for)
+- Treat the doublet filter as an **instrument**. Model candidate encipherment programs (Vigenère/OTP over Latin letters then transliterated; arithmetic on prime values; byte-level XOR then mod 29) and compute each one's natural doublet leak. Any procedure that gives 19% "for free" is a real lead on how the key was applied. The leak number is a measurable fingerprint, and I have not seen it used as one.
+- The slight non-flatness of the non-zero lag-1 differences (chi² 41 on df 27, p≈0.04; d=9 high at 510, d=17 low at 404) is cheap to follow up. A real filter in another representation would leave a signature in exactly this vector.
+- Check whether the 86 surviving doublets sit preferentially at or near F runes, numerals or punctuation once a positional model exists. At the coarse level they don't: no single rune acts as a doublet breaker.

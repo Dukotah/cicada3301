@@ -1,0 +1,206 @@
+[
+ {
+  "id": "R50-L1-SPACEGEN",
+  "round": "50/L1-spacegen",
+  "lane": "round50/L1-spacegen",
+  "date": "2026-12-21",
+  "status": "negative",
+  "hypothesis": "LP2's printed word spacing (2,896 words) is generator output, not plaintext boundaries. Either (a) i.i.d. length draws from a seeded PRNG through an unknown table, or (b, Addendum A, from L3) the true word lengths printed after one whole-text Fisher-Yates shuffle with a seeded PRNG.",
+  "threshold": "(a) table-free: INTERVAL E<=3 over 64 words (offsets 0..15) or BIN <=3 violations over 256 words (n in 8..40,48,50,64,80,96,100,128,200,256; scale and mod), then a crosser needs E or V <=12 over 1,024 words. (b) unshuffled adjacent length-class MI z>=10 (stage-1 print z>=7).",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "control_detail": "plant_results.json: 35/35 planted spacings recovered at the exact seed. Covers 9 generators x {CDF table in random order at offset 0..15, CDF with 1 corrupted length, bin n in {12,23,37,64,100}, mod-bin} + interleave mode 1. 0 wrong-seed passes in 1.4M seeds; re-run on the final binary. shuffle_plant.json: 6/6 planted shuffles of English letter-count lengths (py27, PHP5, Perl) recovered at z 16.2-26.9; wrong-seed max 5.63 in 120k. All generators validated against independent references (validate_gens.json): CPython, numpy, real glibc, real perl, the round32 PHP port and the round19 bash ports.",
+  "null": "Shuffled LP2 lengths, 1e6 seeds x 9 generators: 0 passes, max interval survival 25/64 words. Real sweeps: max survival 29/64. Unshuffle null = 20,000 permutations of LP2's multiset (mu0 0.0085551, sd0 0.0017387). The empirical tail over 6.6e7 seeds per generator reaches z 8.0-8.6.",
+  "result": "Negative. 0 crossers. i.i.d. py27 TIME: 1.05e9 interval + 2.77e9 bin tests, 0 stage-1 passes. i.i.d. php5: 1e7 TIME seeds, 0 passes. Unshuffle over TIME (6.58e7 seeds each): py27 max z 8.59, Perl d48 max 8.03, PHP5 glibc max 8.10, against a bar of 10 and plants >=16. The 14 py27 z>=7 seeds show no prose lag-1 signature (z -3.9..+3.9). Phase A: the length sequence is consistent with i.i.d. draws or a permutation on every order statistic (lag-1 z -0.71 vs English -5.7..-11.2; page homogeneity z -0.67). Excluded by composition: per-rune Bernoulli (G 1,331), uniform randint (3,019), fixed corpus rune-length tables (G>=284).",
+  "coverage": "int(time.time()) seeds 2012-01-01..2014-02-01 (65,836,800): Python 2.7/3.x random.seed(int) as i.i.d. draws (interval o=0..15 + 42 bin sizes) and as random.shuffle (2.7 algorithm); Perl srand+List::Util::shuffle; PHP5 srand+shuffle(). PHP5 mt_srand i.i.d. on the first 1e7 TIME seeds only. Segmentation: '-', '.', '&', '$' split words; line and page breaks do not (= r49lib).",
+  "not_covered": [
+   "i.i.d. tests for d48, glibc, mtg53/mt32, bash42/50, msvc over TIME, and php5 beyond 1e7 seeds (budget; run2.sh resumes)",
+   "SMALL seeds [0,2^25) and full 2^32 for any generator",
+   "interleave mode 1 (length draw + L key draws) on real LP2 (plants pass); interleaves with key-filter redraws; spacing drawn after the whole keystream",
+   "urandom / float-time / PHP auto-seed / bash auto-seed / Java ms seedings",
+   "Python 3 _randbelow shuffle, numpy shuffle, PHP>=7.1 shuffle; shuffles of sub-units (page/section/sentence/line) or two-pass shuffles",
+   "bin tables n>256 or outside the set; Python 3 randrange getrandbits rejection; numpy randint masks",
+   "page-break-splits-words segmentation (2,928 words)"
+  ],
+  "three_conditionals": {
+   "key_space": "listed generators x integer-second time seeds 2012-01..2014-02 (py27 full; PHP5 mt partial; shuffles: py27, Perl, PHP5 full)",
+   "transition_model": "spacing = i.i.d. draws through a step/lookup table (own stream, offset 0..15), or one whole-text Fisher-Yates of the true lengths; the rune stream is not used",
+   "adjudicator_register": "none for the i.i.d. test (exact, table-free). For the unshuffle test: adjacent word-length order (MI), which is strong in English (z 6-27) and weaker in some Latin/OE/DE windows"
+  },
+  "evidence": [
+   "liber-primus/analysis/round50/L1-spacegen/analysis/round50/L1-spacegen/RESULTS.md, results.json, sweep_results.json, plant_results.json, shuffle_plant.json, validate_gens.json, phaseA.json, phaseA2.json, sh_stage2.json, out/*.txt"
+  ],
+  "reproduce": "cd analysis/round50/L1-spacegen; python -X utf8 phaseA.py; python -X utf8 phaseA2.py; (WSL) bash build.sh && gcc -O3 -march=native -fopenmp -o sh sh.c -lm; python -X utf8 validate_gens.py; python -X utf8 plant.py; python -X utf8 shuffle_plant.py; (WSL) bash run2.sh; python -X utf8 aggregate.py; python -X utf8 sh_stage2.py; python -X utf8 finalize.py",
+  "reopens_if": "Evidence for one of the uncovered seedings or generators; evidence that the shuffle unit is smaller than the whole text; or evidence that lengths were interleaved with key redraws. The binaries take any seed range.",
+  "notes": "Lane wall time was budget-limited: the shared machine ran at load 12-21 and was suspended about 3.5 h mid-run. The driver was stopped during php5 i.i.d.; resume is chunk-level. sh.c/sg.c v1 sources were kept as sh_v1.c/sg_v1.c; the optimised versions gave identical outputs on plants and identical survival histograms."
+ },
+ {
+  "id": "R50-L3-AUTHORPROGRAM-JOINTFIT",
+  "round": "50/L3-authorprogram",
+  "lane": "round50/L3-authorprogram",
+  "date": "2026-12-21",
+  "status": "measured",
+  "threshold_fixed_in_advance": true,
+  "hypothesis": "A single simple 2013 program (uniform key + filter + spacing step) reproduces LP2's leak rate, doublet placement vs printed gaps, T7, orderless English-like printed lengths and the 2-rune-word deficit jointly.",
+  "threshold": "PREREG.md: a program survives iff LP2 lies inside its central 99% for every statistic (400 replicates); P1 confirmed iff letter-count lengths beat rune-count lengths on >=4/5 held-out texts; P2 |dlogL|>=2; P4 reject iff Poisson p<0.01.",
+  "positive_control": "passed",
+  "control_detail": "Increment simulator vs literal key-skip encoder (60k runes): D 464 vs 499 (expected 502), 100% of doublets on true boundaries in both. Planted WR construction with known key read at 100% rune accuracy (6/6 per cell, letter-wise and digraph LMs). Letter-count length search: 45-word planted run found whole.",
+  "null": "Per-program Monte Carlo (400 reps) on real English windows (moby/pride/war/kjv) with uniform keys; held-out texts for P1.",
+  "result": "10 programs simulated. Only M3L (filter state cleared at every true plaintext word boundary, letter-wise transliteration, printed lengths = shuffled true lengths; zero free parameters) is inside every band except T7 (D 103 [79,137], LP2 at 4.9th pct; f2 0.172, mean len 4.31). Coin/picker/deletion/session programs fit D but need letter-count spacing; per-line and per-punctuation resets fail D (16-21). P1 CONFIRMED 5/5: LP2's printed lengths fit English Latin-letter counts far better than GP rune counts (dLL +54..+139 nats; 2-rune share 15.5% vs letter 16-21% vs rune 23-29%) -- the 2-rune deficit is the letter-count convention, and it differs from LP1, whose printed lengths are rune counts 739/739. P2 dlogL -2.14 (local WR disfavoured). P4 p=0.18 (WR rate not rejected). P5: no 14-run of LP2 letter-count lengths in 126 texts / 12.0M words (0 vs 0.079 expected). T7 = 0.380 reached by 0/400 replicates of every program that fits D (M5: 1/400).",
+  "coverage": "10 generative programs x 11 statistics; 5 held-out texts for P1; 126 library texts for P5.",
+  "not_covered": [
+   "T7 mechanism (none found)",
+   "non-English registers for letter-count spacing",
+   "spacing drawn iid by a PRNG from a letter-count table (indistinguishable from shuffled true lengths here; L1's domain)",
+   "letter-wise register in the beam_v3 panel (proxy LM only)"
+  ],
+  "evidence": [
+   "liber-primus/analysis/round50/L3-authorprogram/PREREG.md",
+   "liber-primus/analysis/round50/L3-authorprogram/RESULTS.md",
+   "liber-primus/analysis/round50/L3-authorprogram/results.json",
+   "liber-primus/analysis/round50/L3-authorprogram/l3lib.py",
+   "liber-primus/analysis/round50/L3-authorprogram/sim.py",
+   "liber-primus/analysis/round50/L3-authorprogram/predict.py",
+   "liber-primus/analysis/round50/L3-authorprogram/p1_gof.py",
+   "liber-primus/analysis/round50/L3-authorprogram/p1_merge.py",
+   "liber-primus/analysis/round50/L3-authorprogram/lenmatch_letters.py",
+   "liber-primus/analysis/round50/L3-authorprogram/planted_decoder.py",
+   "liber-primus/analysis/round50/L3-authorprogram/register_check.py",
+   "liber-primus/analysis/round50/L3-authorprogram/page_shuffle.py",
+   "liber-primus/analysis/round50/L3-authorprogram/explore.py"
+  ],
+  "notes": "Lane-proposed status 'partial-positive (descriptive structure); negative for T7' normalised to 'measured' (controlled vocabulary). Letter-count spacing (P1) independently replicated by the coordinator on moby/pride/war/kjv and by R50-L5 on 10 English texts (NO-ERROR-FOUND).",
+  "reproduce": "cd liber-primus/analysis/round50/L3-authorprogram; python p1_gof.py; python sim.py; python predict.py",
+  "reopens_if": "A rune-counted register fits LP2's length multiset as well as Latin-letter counts, or a mechanism reproduces T7 with the doublet count.",
+  "three_conditionals": {
+   "key_space": "n/a (mechanism simulation)",
+   "transition_model": "10 candidate programs",
+   "adjudicator_register": "joint fit on D, f2, mean length, T7, page covariation"
+  }
+ },
+ {
+  "id": "R50-L4-SEQUENCEZOO-OEIS-SKIPAWARE",
+  "round": "50/L4-sequencezoo",
+  "lane": "round50/L4-sequencezoo",
+  "date": "2026-12-21",
+  "status": "negative",
+  "threshold_fixed_in_advance": true,
+  "hypothesis": "An LP2 page, section or paragraph is opened by a keystream that is an OEIS integer sequence (or a long arithmetic-function sequence) mod 29, applied under the key-skip anti-repeat filter; the community LiberPrayground OEIS closure decoded rigidly and could not see such a key.",
+  "threshold": "PREREG.md: OEIS bar = exponential tail fit to the top 1% of null trial scores extrapolated to 0.05 expected exceedances among 2,503,176 real trials -> BAR 8.36 (fixed from the null before real results were read). Zoo: null maximum of z_LL and z_IoC over a matched random-key null.",
+  "positive_control": "passed",
+  "control_detail": "power.json: 60 plants per cell (real OEIS keys truncated to K terms, held-out EN_MODERN/EN_KJV/LP1_REAL/LATIN, key-skip, random sign, intr off/on, real LP2 starts). Detection at BAR: K=20 0.00-0.15, K=30 0.23-0.90, K=40 0.83-0.97, K=60 0.92-0.98, K=100 0.82-0.98; length-distribution-weighted 0.75. Zoo: 18/18 section-length plants recovered (IoC*29 1.61-2.18, -2.2..-2.6 nats/rune).",
+  "null": "OEIS: 104,000 uniform random keys with the OEIS length distribution (seed 50404), identical sweep: 832,000 trials, 309M decodes, max 7.70. Zoo: 144 random keys, identical procedure.",
+  "result": "Negative. OEIS: 0 crossers; real max 7.17 (A377871, v-1, s=-1, LAT, start 2397) < null max 7.70 < BAR 8.36; real trial-z quantiles equal the null's (99%: 4.47 vs 4.48; 99.99%: 5.76 vs 5.79; >=5: 4,341 vs 4,272 scaled). Zoo: LM z max 4.99 < 5.63; IoC z: 27 crossers (max 7.23 vs 6.72), all F-interrupter cells, 6 distinct decodes (constant diff[n], p_n, sigma(p_n-1)) with raw IoC 1.05-1.12, -4.1..-4.3 nats/rune, IoC ->1.02 at 3,400 runes, intr-off twins ~1.00: an interrupter-branch F-inflation artifact under structured keys (CROSSER.md).",
+  "coverage": "OEIS stripped 2026-12-21: all 312,897 unique mod-29 residue keys from 314,059 entries with >=20 terms (first <=200 terms) x 62 starts (55 page, 8 section, 17 paragraph) x offsets 0-2 x {v, v-1} x sign +- x F-interrupters off/on x ENG/LAT trigram LM: 930,936,640 decodes. Zoo: 144 arithmetic sequences (20,000 terms) x 62 starts to section end x offsets 0-9 x 8 cells x 2 LMs.",
+  "not_covered": [
+   "OEIS entries with <20 terms; power ~0 at 20-25 terms",
+   "terms beyond those in stripped (b-files)",
+   "sequence offsets >2 (OEIS), >9 (zoo)",
+   "keys starting other than at page/section/paragraph starts",
+   "registers other than English/Latin for OEIS windows",
+   "value transforms other than v and v-1",
+   ">=3 consecutive rejections; keyskip2 / value-rewrite filters",
+   "zoo IoC with interrupters (artifact; needs a key-structure-matched null or F-excluded IoC)"
+  ],
+  "three_conditionals": {
+   "key_space": "OEIS sequences (>=20 terms, mod 29, v or v-1, offsets 0-2) and 144 generated arithmetic sequences",
+   "transition_model": "output-side key-skip, self-consistent skips, <=2 consecutive rejections, LM-ranked beam W=4, optional F-interrupters; rigid path included",
+   "adjudicator_register": "interpolated trigram LM, ENG (EN_MODERN+EN_KJV+LP1_REAL) and LATIN, length-calibrated z; zoo also IoC*29"
+  },
+  "evidence": [
+   "liber-primus/analysis/round50/L4-sequencezoo/PREREG.md",
+   "liber-primus/analysis/round50/L4-sequencezoo/RESULTS.md",
+   "liber-primus/analysis/round50/L4-sequencezoo/results.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/results_oeis.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/results_zoo.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/bar.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/power.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/zoo_power.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/calib_summary.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/trial_best.csv.gz",
+   "liber-primus/analysis/round50/L4-sequencezoo/CROSSER.md",
+   "liber-primus/analysis/round50/L4-sequencezoo/recheck_zoo.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/recheck2.json",
+   "liber-primus/analysis/round50/L4-sequencezoo/zoo.c",
+   "liber-primus/analysis/round50/L4-sequencezoo/run_scan.py",
+   "liber-primus/analysis/round50/L4-sequencezoo/run_zoo.py"
+  ],
+  "reproduce": "cd liber-primus/analysis/round50/L4-sequencezoo; curl -sLO https://oeis.org/stripped.gz; python prep.py; then in WSL: gcc -O3 -march=native -shared -fPIC -o bin/zoo.so zoo.c -lm && cp bin/zoo.so bin/zoo2.so && python3 run_scan.py calib && python3 power.py 60 && python3 run_scan.py null 2 && python3 run_scan.py merge null && python3 bar.py && python3 run_scan.py real 2 && python3 run_scan.py merge real && python3 analyze.py oeis && python3 run_zoo.py power && python3 run_zoo.py real && python3 run_zoo.py null && python3 analyze.py zoo && python3 recheck2.py (OEIS is a live database: the stripped file changes daily)",
+  "reopens_if": "A skip-aware decode of a <20-term or b-file-extended sequence, an offset >2, a different value transform or a non-EN/LAT register crosses a matched null; or a key-structure-matched zoo IoC null is crossed with intr off.",
+  "notes": "Audits the LiberPrayground OEIS closure (rigid). Real/null tails coincide, so the result is a clean negative at ~0.75 power. Instrument lesson: free interrupter branch + IoC vs random-key null is invalid for structured keys."
+ },
+ {
+  "id": "R50-L5-REDTEAM-CONSENSUS",
+  "round": "50/L5-redteam",
+  "lane": "round50/L5-redteam",
+  "date": "2026-12-21",
+  "status": "measured",
+  "threshold_fixed_in_advance": false,
+  "hypothesis": "RED-TEAM: one of the consensus claims is wrong - (1) the R50 coordinator pre-checks, (2) LP2 is OTP-class, (3) the anti-repeat filter is machine-applied, (4) the transcription/separators the spacing lanes rely on, (6) L3's 'printed lengths are Latin-letter counts'.",
+  "threshold": "Per family: family-wise empirical p vs filtered-random-stream (G) or circular-shift (S) nulls, then Bonferroni across ~14 families; inference claims judged by measured power of the cited statistics against a named alternative.",
+  "positive_control": "passed",
+  "control_detail": "Lag scan: planted key reuse at lag 6000 on English GP plaintext detected at power 0.8 (3,000 runes) and 1.0 (6,900), 0.05 at 1,500, 0 at 600 (t2_control.json). Letter-vs-rune instrument: LP1 printed lengths (known rune counts) fit runes G 10-13 vs letters 30. Line-start width effect reproduced split-half (rho 0.62).",
+  "null": "G: soft anti-repeat filtered uniform streams (supp 0.8075) laid into the real layout (30-500 per family); S: 300 circular shifts of the real stream against the layout; hand-filter simulation for (3).",
+  "result": "(1) numbers NO-ERROR-FOUND under 4 segmentations (gap 0.78-0.80% vs in-word 0.62-0.63%, Fisher p 0.32-0.37); inference 'spaces are a separate layer' FOUND-ERROR: equal suppression is what a filter comparing with the last emitted rune gives under plaintext spacing. (2) NO-ERROR-FOUND: 14 families (lag 2..12556 coincidence/diff/sum/affine, periods 2..2000, layout factors, 2D neighbours, doublet placement, gematria prime sums, all page pairs x offsets x reversal, spectrum, Kasiski, word repeats) - none survives correction; the one real non-uniformity, first rune of a printed line (chi2 81.4/28, p 4e-7), is explained by glyph width (r 0.73, split-half 0.62): greedy typesetting, not key. (3) FOUND-ERROR (inference): bleed z and line-cross share have power 0.033/0.057 against a hand applier on a continuous worksheet; the evidence fixes pad entropy as non-human and the filter as pre-layout, not the applier. (4) NO-ERROR-FOUND: krisyotam/relikd/rtkd identical at 12,956 runes, 2,895 word breaks and all line turns; clause-class diffs 26/5 only. (6) NO-ERROR-FOUND: letters beat GP runes in 10/10 English registers incl. 1651 Agrippa/Blavatsky/KJV, with minimal TH/NG digraphs, under 4/5 segmentations; the 5th (all line turns are breaks) is refuted by spanning-word lengths (6.03 vs size-biased 5.99, p 0.37).",
+  "coverage": "Whole unsolved stream (12,956 runes, 55 segments, 594 lines, 2,895 printed breaks); three transcription lineages; 15 registers x 3 counting conventions x 5 segmentations.",
+  "not_covered": [
+   "page-scale key reuse under key-skip desync (R49-D1 power limits)",
+   "global partial key reuse shorter than ~3,000 runes",
+   "separator-level check against the independent cicada-ioc blind re-read",
+   "nonlinear/key-dependent transforms between pages beyond b = m*a + t",
+   "glyph widths from images (estimated from line composition only)"
+  ],
+  "three_conditionals": {
+   "key_space": "generator-agnostic structure tests (no key sweep)",
+   "transition_model": "soft anti-repeat filtered uniform stream as null",
+   "adjudicator_register": "register-free statistics; English/Latin/German corpora for the length test"
+  },
+  "evidence": [
+   "liber-primus/analysis/round50/L5-redteam/RESULTS.md",
+   "liber-primus/analysis/round50/L5-redteam/results.json",
+   "liber-primus/analysis/round50/L5-redteam/t2_battery.json",
+   "liber-primus/analysis/round50/L5-redteam/t2f_linestart.json",
+   "liber-primus/analysis/round50/L5-redteam/t3_handmodel.json",
+   "liber-primus/analysis/round50/L5-redteam/t4_separators.json",
+   "liber-primus/analysis/round50/L5-redteam/t6_lettercount.json",
+   "liber-primus/analysis/round50/L5-redteam/t6b_linespan.json"
+  ],
+  "reproduce": "cd liber-primus/analysis/round50/L5-redteam; python -X utf8 t2_battery.py 30 300 && python -X utf8 t2_battery_part2.py 30 300 && for f in t1_precheck t2b_repeats t2c_segrepeat t2d_breakdep t2e_wordrepeats t2f_linestart t2g_col_excl t2h_period30 t2_control t3_handmodel t4_separators t6_lettercount t6b_linespan build_results; do python -X utf8 $f.py; done",
+  "reopens_if": "A structure test survives a width-aware layout null and family-wise correction; or an image-based separator re-read disagrees with the shared 2017 root; or a rune-count register fits LP2 lengths as well as letter counts.",
+  "notes": "Cautions for future lanes: (a) any line-position instrument (acrostics, per-line resets) needs a glyph-width-aware null; (b) r49lib joins 32 words across separator-less page turns; report both conventions in spacing work."
+ },
+ {
+  "id": "R50-L2-COLDREAD",
+  "round": "50/L2-coldread",
+  "lane": "round50/L2-coldread",
+  "date": "2026-12-21",
+  "status": "measured",
+  "threshold_fixed_in_advance": true,
+  "hypothesis": "Anchor-free read (no repo prose consulted): what does the raw transcription say about the encipherment, and do key reuse at structural restarts, simple doublet-producing mechanisms, or Cicada-style mathematical keystreams explain or decode LP2?",
+  "threshold": "PREREG.md (written before real-text tests): reuse at restarts p < 0.005 vs random-cut null; math keys must beat the shuffled-ciphertext maximum and the fixed bar -3.60 nats/rune.",
+  "positive_control": "passed",
+  "control_detail": "Math keys: 7/7 planted texts recovered exactly (-2.21); the real AN END page decoded blind at -2.64. Doublet models: simulated against LP2's 86/12,956.",
+  "null": "Random-cut segment pairs (reuse); shuffled ciphertext (math keys).",
+  "result": "IoC*29 0.9999 +- 0.0006 (excludes natural-language running key by ~80 sigma, raw digit key 1.035); no autokey/lag reuse at lags 1-6000, no period 1-599. Reuse at page/section/paragraph/sentence/line restarts: null (start-aligned p 0.05-0.89). Of 8 doublet models only 'uniform key + re-roll with ~19% leak' matches. Math keys (26 sequences x 3 ops x {runes, differences, F-null} x 3,000 offsets x global/8 section/55 page resets): best -3.911 vs shuffled max -3.828 and bar -3.60: null.",
+  "coverage": "Whole LP2; structural restarts; 26 Cicada-style numeric sequences x 3,000 offsets.",
+  "not_covered": [
+   "math keys under output-side KEY-SKIP: the L2 decoder models F-as-null only, not the anti-repeat key-skip, so on LP2 it loses alignment after the first rejection (the R18 L7-B failure); its math-key null therefore covers only filter-free alignment. OEIS-wide skip-aware coverage is R50-L4.",
+   "registers other than English",
+   "keystreams beyond 3,000 offsets"
+  ],
+  "three_conditionals": {
+   "key_space": "26 numeric sequences x 3 ops x 3,000 offsets; restart pairs",
+   "transition_model": "rigid with optional F-as-null; NO key-skip",
+   "adjudicator_register": "English quadgram model"
+  },
+  "evidence": [
+   "liber-primus/analysis/round50/L2-coldread/PREREG.md",
+   "liber-primus/analysis/round50/L2-coldread/RESULTS.md",
+   "liber-primus/analysis/round50/L2-coldread/FRESH-EYES-NOTES.md",
+   "liber-primus/analysis/round50/L2-coldread/results.json"
+  ],
+  "reproduce": "cd liber-primus/analysis/round50/L2-coldread; python test1_depth.py; python test2_doublet.py; python test3_mathkeys.py",
+  "reopens_if": "A skip-aware re-run of the same 26 sequences beyond offset 3,000, or a non-English register.",
+  "notes": "Fresh-eyes hypothesis ranking and under-explored list in FRESH-EYES-NOTES.md. The lane did not read ARMADA-DOCTRINE.md by design (brief banned prose)."
+ }
+]

@@ -1,0 +1,67 @@
+{
+ "r49 (page break NOT a word break)": {
+  "in_pairs": 10060,
+  "in_eq": 63,
+  "in_rate": 0.006262425447316104,
+  "gap_pairs": 2895,
+  "gap_eq": 23,
+  "gap_rate": 0.007944732297063902,
+  "fisher_p_equal_rates": 0.3625087153136013,
+  "gap_rate_vs_chance_binom_z": -7.825496234429818
+ },
+ "page break = word break": {
+  "in_pairs": 10028,
+  "in_eq": 63,
+  "in_rate": 0.006282409254088552,
+  "gap_pairs": 2927,
+  "gap_eq": 23,
+  "gap_rate": 0.007857874957294158,
+  "fisher_p_equal_rates": 0.3652635591857486,
+  "gap_rate_vs_chance_binom_z": -7.894380630954575
+ },
+ "+ line break = word break": {
+  "in_pairs": 9640,
+  "in_eq": 60,
+  "in_rate": 0.006224066390041493,
+  "gap_pairs": 3315,
+  "gap_eq": 26,
+  "gap_rate": 0.00784313725490196,
+  "fisher_p_equal_rates": 0.32239072333414864,
+  "gap_rate_vs_chance_binom_z": -8.405988594906793
+ },
+ "only '-','$','&' (clause '.' NOT a break)": {
+  "in_pairs": 10211,
+  "in_eq": 64,
+  "in_rate": 0.006267750465184605,
+  "gap_pairs": 2744,
+  "gap_eq": 22,
+  "gap_rate": 0.008017492711370262,
+  "fisher_p_equal_rates": 0.35307108321630715,
+  "gap_rate_vs_chance_binom_z": -7.597790210096271
+ },
+ "null_check": {
+  "real_unichi": 26.361685705464648,
+  "null_uni": [
+   26.308225069465887,
+   6.923068372515285
+  ],
+  "uni_pct": 0.548,
+  "real_bichi": 841.2373144766493,
+  "null_bi": [
+   808.347462967101,
+   41.278715396393466
+  ],
+  "bi_pct": 0.778,
+  "null_doublets": [
+   88.398,
+   8.996421288490218
+  ],
+  "real_doublets": 86,
+  "real_bichi_ind": 784.5196199760431,
+  "null_bi_ind": [
+   748.6459249457345,
+   39.49468031749786
+  ],
+  "bi_ind_pct": 0.82
+ }
+}
