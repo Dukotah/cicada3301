@@ -66,8 +66,16 @@ def compile_cpp(work_dir: str, src_name: str, bin_stem: str, use_openmp: bool) -
         return out_bin
     for cxx in ("g++", "clang++"):
         if shutil.which(cxx):
-            flags = ["-O3", "-march=native", "-std=c++17", "-fopenmp" if use_openmp else "-pthread"]
-            cmd = [cxx, *flags, src_path, "-o", out_bin]
+            base_flags = ["-O3", "-march=native", "-std=c++17"]
+            if use_openmp:
+                omp_cmd = [cxx, *base_flags, "-fopenmp", src_path, "-o", out_bin]
+                print(f"[compile] {' '.join(omp_cmd)}", flush=True)
+                try:
+                    subprocess.run(omp_cmd, cwd=work_dir, check=True)
+                    return out_bin
+                except subprocess.CalledProcessError:
+                    pass
+            cmd = [cxx, *base_flags, "-pthread", src_path, "-o", out_bin]
             print(f"[compile] {' '.join(cmd)}", flush=True)
             subprocess.run(cmd, cwd=work_dir, check=True)
             return out_bin
@@ -147,7 +155,7 @@ def ensure_models_ready(repo_root: str, profile: str, build_local: bool) -> dict
     os.makedirs(cache_dir, exist_ok=True)
     paths = {
         "wfst_en": os.path.join(cache_dir, "c23_wfst_en_clean_v2.bin"),
-        "wfst_la": os.path.join(cache_dir, "c23_wfst_latin_clean_v2.bin"),
+        "wfst_la": os.path.join(cache_dir, "c23_wfst_latin_clean_v3.bin"),
         "omp_en": os.path.join(cache_dir, "c23_models_en_clean_v2.bin"),
         "homo": os.path.join(cache_dir, "c23_lexicon_homographs_v2.json"),
     }
@@ -277,7 +285,10 @@ def run_dual_lattice_and_judge(
                 for a in alts:
                     f.write(f"{float(a['rel']):.4f} " + " ".join(map(str, a["r"])) + "\n")
 
-        subprocess.run([fusion_exe, models["wfst_en"], cipher_path, omp_prior, fus_json, "--supp", f"{supp:.7f}", "--beam", str(beam)], check=True)
+        fus_cmd = [fusion_exe, models["wfst_en"], cipher_path, omp_prior, fus_json, "--supp", f"{supp:.7f}", "--beam", str(beam)]
+        if not torch_py:
+            fus_cmd.append("--skip-export")
+        subprocess.run(fus_cmd, check=True)
 
         if torch_py:
             cmd = [
@@ -290,13 +301,24 @@ def run_dual_lattice_and_judge(
             subprocess.run(cmd, check=True)
         else:
             # Pure-CPU fallback from fused P_base
-            sys.path.insert(0, JUDGE_DIR)
-            import c23_heavy_judge as HJ
+            sys.path.insert(0, os.path.join(repo_root, "challenges"))
+            from lp import gematria as gp
 
             fus = json.load(open(fus_json, "r", encoding="utf-8"))
             P = fus["P_base"]
-            ro = ["".join(HJ.GP_RUNES[r] for r in P[sl["start"] : sl["start"] + sl["len"]]) + ("." if sl["per"] == 1 else "-") for sl in fus["slots"]]
+            ro = ["".join(gp.IDX_TO_RUNE[r] for r in P[sl["start"] : sl["start"] + sl["len"]]) + ("." if sl["per"] == 1 else "-") for sl in fus["slots"]]
             open(out_plain, "w", encoding="utf-8").write("\n".join("".join(ro[i : i + 12]) for i in range(0, len(ro), 12)) + "\n")
+            if out_key:
+                write_key_from_fusion(gp, fus, P, out_key)
+
+
+def write_key_from_fusion(gp, fus: dict, P: list[int], out_key_path: str) -> None:
+    k_aligned = [(c - p) % 29 for c, p in zip(fus["C"], P)]
+    k_runes = "".join(gp.IDX_TO_RUNE[k] for k in k_aligned)
+    raw22 = "".join(gp.IDX_TO_TRANS[k].lower() for k in k_aligned)
+    body = "\n".join(raw22[i : i + 96] for i in range(0, len(raw22), 96))
+    with open(out_key_path, "w", encoding="utf-8") as f:
+        f.write(f"[Recovered Key Stream]\n{body}\n\n[Aligned Key Runes]\n{k_runes}\n")
 
 
 def main():
@@ -359,14 +381,16 @@ def main():
                 cmd.extend(["--out-key", out_key_abs])
             subprocess.run(cmd, check=True)
         elif mode == "latin":
-            fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=False)
+            fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=True)
             with tempfile.TemporaryDirectory() as td:
                 lat_fus = os.path.join(td, "latin_fusion.json")
-                subprocess.run([fus_exe, models["wfst_en"], cipher_abs, "NONE", lat_fus, "--key-model", models["wfst_la"], "--supp", f"{supp_exact:.7f}", "--beam", str(a.beam)], check=True)
+                subprocess.run([fus_exe, models["wfst_en"], cipher_abs, "NONE", lat_fus, "--key-model", models["wfst_la"], "--supp", f"{supp_exact:.7f}", "--beam", str(a.beam), "--skip-export"], check=True)
                 fus = json.load(open(lat_fus, "r", encoding="utf-8"))
                 P = fus["P_base"]
                 ro = ["".join(gp.IDX_TO_RUNE[r] for r in P[sl["start"] : sl["start"] + sl["len"]]) + ("." if sl["per"] == 1 else "-") for sl in fus["slots"]]
                 open(out_abs, "w", encoding="utf-8").write("\n".join("".join(ro[i : i + 12]) for i in range(0, len(ro), 12)) + "\n")
+                if out_key_abs:
+                    write_key_from_fusion(gp, fus, P, out_key_abs)
         elif mode == "interrupter":
             subprocess.run([fint_exe, models["wfst_en"], cipher_abs, out_abs, "--supp", f"{supp_exact:.7f}", "--f-rate", "0.032", "--beam", str(a.beam)], check=True)
         else:
@@ -380,21 +404,21 @@ def main():
 
     if mode in ("none", "keyskip"):
         omp_exe = compile_cpp(OMP_DIR, "c23_turbo_32core.cpp", "c23_turbo_32core", use_openmp=True)
-        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=False)
+        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=True)
         supp = 0.0 if mode == "none" else supp_exact
         run_dual_lattice_and_judge(repo_root, cipher_abs, supp, models, omp_exe, fus_exe, torch_py, a.beam, out_abs, out_key_abs)
     elif mode == "latin":
-        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=False)
+        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=True)
         with tempfile.TemporaryDirectory() as td:
             lat_fus = os.path.join(td, "latin_fusion.json")
-            subprocess.run(
-                [
-                    fus_exe, models["wfst_en"], cipher_abs, "NONE", lat_fus,
-                    "--key-model", models["wfst_la"], "--extra-lex", extra_lex,
-                    "--supp", f"{supp_exact:.7f}", "--beam", str(a.beam),
-                ],
-                check=True,
-            )
+            lat_cmd = [
+                fus_exe, models["wfst_en"], cipher_abs, "NONE", lat_fus,
+                "--key-model", models["wfst_la"], "--extra-lex", extra_lex,
+                "--supp", f"{supp_exact:.7f}", "--beam", str(a.beam),
+            ]
+            if not torch_py:
+                lat_cmd.append("--skip-export")
+            subprocess.run(lat_cmd, check=True)
             if torch_py:
                 cmd = [
                     torch_py, os.path.join(JUDGE_DIR, "run_judge_cli.py"),
@@ -409,9 +433,11 @@ def main():
                 P = fus["P_base"]
                 ro = ["".join(gp.IDX_TO_RUNE[r] for r in P[sl["start"] : sl["start"] + sl["len"]]) + ("." if sl["per"] == 1 else "-") for sl in fus["slots"]]
                 open(out_abs, "w", encoding="utf-8").write("\n".join("".join(ro[i : i + 12]) for i in range(0, len(ro), 12)) + "\n")
+                if out_key_abs:
+                    write_key_from_fusion(gp, fus, P, out_key_abs)
     elif mode == "interrupter":
         omp_exe = compile_cpp(OMP_DIR, "c23_turbo_32core.cpp", "c23_turbo_32core", use_openmp=True)
-        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=False)
+        fus_exe = compile_cpp(WFST_DIR, "c23_wfst_fusion.cpp", "c23_wfst_fusion", use_openmp=True)
         with tempfile.TemporaryDirectory() as td:
             raw_p = os.path.join(td, "raw_fint_plain.txt")
             deint_c = os.path.join(td, "deint_cipher.txt")

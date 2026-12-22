@@ -1,4 +1,4 @@
-"""Auditable manifest verifier & clean-room rebuild script for `c23-models-v2`.
+"""Auditable manifest verifier & clean-room rebuild script for `c23-models-v3`.
 
 Author: Jason Yao (@y22t19053) <jason.yao@users.noreply.github.com>
 
@@ -6,15 +6,18 @@ Usage:
   # Verify both Gutenberg ID manifests and print sorted PG ID lists:
   python openmp_gpt2/rebuild_c23_models_v2.py --verify-manifests
 
-  # Rebuild all four v2 model files from Project Gutenberg (optionally excluding PG IDs, e.g. 828):
-  python openmp_gpt2/rebuild_c23_models_v2.py --out-dir ./rebuilt_v2 --exclude-gutenberg-ids 828
+  # Rebuild all four v3 model files from Project Gutenberg (excludes PG #828 by default):
+  python openmp_gpt2/rebuild_c23_models_v2.py --out-dir ./rebuilt_v3
 """
 import argparse
 import csv
+import glob
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 WORK = os.path.dirname(os.path.abspath(__file__))
@@ -154,6 +157,36 @@ def _scrub_sentences(raw_text: str, forb: set[tuple[str, ...]], C23, latin_only:
     return "\n".join(" ".join(s) + "." for s in sents) + "\n" if sents else ""
 
 
+def _compile_build_lm(build_lm_cpp: str, build_lm_bin: str, out_dir: str) -> None:
+    for cxx in ("g++", "clang++"):
+        if shutil.which(cxx):
+            subprocess.run([cxx, "-O3", "-std=c++17", "-march=native", build_lm_cpp, "-o", build_lm_bin], check=True)
+            return
+    if os.name == "nt":
+        flags = ["/nologo", "/utf-8", "/O2", "/arch:AVX2", "/std:c++17", "/EHsc"]
+        cl_bin = shutil.which("cl")
+        if cl_bin:
+            subprocess.run([cl_bin, *flags, build_lm_cpp, f"/Fe:{build_lm_bin}"], cwd=out_dir, check=True)
+            return
+        pf86 = os.environ.get("ProgramFiles(x86)", "")
+        vc_bats = sorted(glob.glob(os.path.join(pf86, "Microsoft Visual Studio", "*", "*", "VC", "Auxiliary", "Build", "vcvars64.bat"))) if pf86 else []
+        if vc_bats:
+            flag_str = " ".join(flags)
+            with tempfile.NamedTemporaryFile("w", suffix=".bat", delete=False, encoding="utf-8") as bf:
+                bf.write(f'@echo off\ncall "{vc_bats[-1]}" >nul\nif errorlevel 1 exit /b 1\ncl {flag_str} "{build_lm_cpp}" /Fe:"{build_lm_bin}"\n')
+                bat_path = bf.name
+            try:
+                subprocess.run([bat_path], cwd=out_dir, check=True)
+            finally:
+                if os.path.exists(bat_path):
+                    os.remove(bat_path)
+                obj_p = os.path.join(out_dir, "build_lm.obj")
+                if os.path.exists(obj_p):
+                    os.remove(obj_p)
+            return
+    raise RuntimeError("No C++17 compiler (g++, clang++, or cl) found to build build_lm.cpp")
+
+
 def rebuild_all(out_dir: str, exclude_ids: set[int], cache_dir: str) -> None:
     sys.path.insert(0, os.path.join(REPO_ROOT, "challenges"))
     import _heavy as H  # noqa: E402
@@ -204,9 +237,10 @@ def rebuild_all(out_dir: str, exclude_ids: set[int], cache_dir: str) -> None:
 
     build_lm_cpp = os.path.join(EX_ROOT, "wfst_cpu", "build_lm.cpp")
     build_lm_bin = os.path.join(out_dir, "build_lm" + (".exe" if os.name == "nt" else ""))
-    subprocess.run(["g++", "-O3", "-std=c++17", "-march=native", build_lm_cpp, "-o", build_lm_bin], check=True)
+    _compile_build_lm(build_lm_cpp, build_lm_bin, out_dir)
     subprocess.run([build_lm_bin, en_wfst_list, os.path.join(out_dir, "c23_wfst_en_clean_v2.bin")], cwd=REPO_ROOT, check=True)
-    subprocess.run([build_lm_bin, la_wfst_list, os.path.join(out_dir, "c23_wfst_latin_clean_v2.bin")], cwd=REPO_ROOT, check=True)
+    la_out_name = "c23_wfst_latin_clean_v3.bin" if 828 in exclude_ids else "c23_wfst_latin_clean_v2.bin"
+    subprocess.run([build_lm_bin, la_wfst_list, os.path.join(out_dir, la_out_name)], cwd=REPO_ROOT, check=True)
     subprocess.run(
         [
             sys.executable,
@@ -224,16 +258,17 @@ def rebuild_all(out_dir: str, exclude_ids: set[int], cache_dir: str) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify manifests or rebuild c23-models-v2 from Project Gutenberg")
+    ap = argparse.ArgumentParser(description="Verify manifests or rebuild c23-models-v3 from Project Gutenberg")
     ap.add_argument("--verify-manifests", action="store_true")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--corpus-cache", default="")
-    ap.add_argument("--exclude-gutenberg-ids", default="", help="Comma-separated PG IDs to omit during rebuild (e.g. 828)")
+    ap.add_argument("--exclude-gutenberg-ids", default="828", help="Comma-separated PG IDs to omit during rebuild (default: 828; pass none for all 75)")
     args = ap.parse_args()
     if args.verify_manifests or not args.out_dir:
         verify_manifests(quiet=False)
     if args.out_dir:
-        ex = {int(x.strip()) for x in args.exclude_gutenberg_ids.split(",") if x.strip()}
+        raw_ex = args.exclude_gutenberg_ids.strip().lower()
+        ex = set() if raw_ex in ("", "none") else {int(x.strip()) for x in raw_ex.split(",") if x.strip()}
         cache_dir = args.corpus_cache or os.path.join(args.out_dir, "pg_cache")
         rebuild_all(os.path.abspath(args.out_dir), ex, cache_dir)
 
