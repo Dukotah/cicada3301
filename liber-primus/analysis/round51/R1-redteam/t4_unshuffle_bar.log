@@ -1,0 +1,288 @@
+{
+ "n_perm": 200000,
+ "z_mean": 0.006104943423458804,
+ "z_sd": 0.9971516117093926,
+ "z_max": 6.0588411981062364,
+ "emp_tail": {
+  "3": 0.00451,
+  "4": 0.0005,
+  "5": 4e-05,
+  "6": 5e-06
+ },
+ "df_meanfit": 49.59545598297911,
+ "scaled_fit": {
+  "a": 1.0159362193249672,
+  "df": 48.81748975928087
+ },
+ "model_tail": {
+  "chi2_49": {
+   "3": 0.003605146440123601,
+   "4": 0.0003392509515781951,
+   "5": 2.45000849338539e-05,
+   "6": 1.4216587852972588e-06
+  },
+  "chi2_meanfit": {
+   "3": 0.004250523411032374,
+   "4": 0.0004131472883642151,
+   "5": 3.073216137638464e-05,
+   "6": 1.832274112569009e-06
+  },
+  "scaled": {
+   "3": 0.004503504425367675,
+   "4": 0.00045250208077135485,
+   "5": 3.4960279234057416e-05,
+   "6": 2.1733096183163553e-06
+  }
+ },
+ "max_over_seeds_chi2_49": {
+  "median": 7.5941045879192925,
+  "q05": 7.131856640836693,
+  "q95": 8.394172611456721,
+  "P_max_ge_8p59": 0.026424433365841438,
+  "P_max_ge_10": 0.000218071247797047,
+  "P_any_of_3gens_ge_10": 0.0006540710885543088,
+  "z_at_FW_alpha_0p05": 8.401894514344814,
+  "z_at_FW_alpha_0p05_3gens": 8.732009173206109
+ },
+ "max_over_seeds_chi2_meanfit": {
+  "median": 7.686023574151115,
+  "q05": 7.222324335843418,
+  "q95": 8.488509037564448,
+  "P_max_ge_8p59": 0.03601833890659567,
+  "P_max_ge_10": 0.0003074014645797485,
+  "P_any_of_3gens_ge_10": 0.0009219209358061198,
+  "z_at_FW_alpha_0p05": 8.496253719971035,
+  "z_at_FW_alpha_0p05_3gens": 8.827332792906786
+ },
+ "max_over_seeds_scaled": {
+  "median": 7.764875699323467,
+  "q05": 7.29571479431762,
+  "q95": 8.576938369029985,
+  "P_max_ge_8p59": 0.04796739660756222,
+  "P_max_ge_10": 0.0004430020610020069,
+  "P_any_of_3gens_ge_10": 0.001328417517467373,
+  "z_at_FW_alpha_0p05": 8.584776211804408,
+  "z_at_FW_alpha_0p05_3gens": 8.919850297568884
+ }
+}
+analysis/skeleton/corpus/apocrypha.txt 27.7 14.5 0.0
+analysis/skeleton/corpus/aurelius_meditations.txt 15.5 8.2 0.15
+analysis/skeleton/corpus/beowulf.txt 20.9 10.6 0.0
+analysis/skeleton/corpus/bhagavad_gita.txt 9.6 4.5 0.55
+analysis/skeleton/corpus/blake_marriage_heaven_hell.txt 10.8 5.5 0.4
+analysis/skeleton/corpus/book_of_enoch.txt 29.5 21.3 0.0
+analysis/skeleton/corpus/bunyan_pilgrims_progress.txt 11.4 7.1 0.3
+analysis/skeleton/corpus/chaucer_canterbury.txt 11.9 7.4 0.3
+analysis/skeleton/corpus/corpus_hermeticum_pymander.txt 24.1 16.1 0.0
+analysis/skeleton/corpus/dante_divine_comedy.txt 11.7 6.3 0.35
+analysis/skeleton/corpus/dhammapada.txt 33.3 20.9 0.0
+analysis/skeleton/corpus/diary_anne_frank_ctrl.txt 20.7 12.2 0.0
+analysis/skeleton/corpus/dostoyevsky_crime.txt 14.7 8.9 0.1
+analysis/skeleton/corpus/doyle_sherlock.txt 15.8 12.2 0.0
+analysis/skeleton/corpus/elder_edda.txt 19.9 8.6 0.1
+analysis/skeleton/corpus/emerson_essays_first.txt 10.1 3.6 0.45
+analysis/skeleton/corpus/emerson_essays_second.txt 24.7 16.9 0.0
+analysis/skeleton/corpus/homer_iliad.txt 19.3 14.6 0.0
+analysis/skeleton/corpus/homer_odyssey.txt 13.3 8.7 0.2
+analysis/skeleton/corpus/kafka_metamorphosis.txt 18.9 9.6 0.05
+analysis/skeleton/corpus/kjv_bible.txt 18.8 11.8 0.0
+analysis/skeleton/corpus/kybalion.txt 12.3 7.4 0.3
+analysis/skeleton/corpus/laotzu_tao_te_ching.txt 18.2 12.9 0.0
+analysis/skeleton/corpus/leviathan_hobbes.txt 25.0 16.8 0.0
+analysis/skeleton/corpus/machiavelli_prince.txt 20.8 12.8 0.0
+analysis/skeleton/corpus/melville_moby.txt 18.0 9.3 0.05
+analysis/skeleton/corpus/nietzsche_zarathustra.txt 14.2 5.6 0.15
+analysis/skeleton/corpus/plato_republic.txt 23.4 17.2 0.0
+analysis/skeleton/corpus/poetic_edda.txt 17.3 9.2 0.05
+analysis/skeleton/corpus/quran.txt 13.3 7.0 0.2
+analysis/skeleton/corpus/second_treatise_locke.txt 23.3 11.7 0.0
+analysis/skeleton/corpus/shakespeare_complete.txt 8.2 3.1 0.8
+analysis/skeleton/corpus/shelley_frankenstein.txt 28.2 18.0 0.0
+analysis/skeleton/corpus/stoker_dracula.txt 23.0 16.1 0.0
+analysis/skeleton/corpus/thoreau_walden.txt 21.6 12.1 0.0
+analysis/skeleton/corpus/twain_huck.txt 16.9 10.5 0.0
+analysis/skeleton/corpus/upanishads.txt 25.4 18.1 0.0
+data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt 24.2 18.5 0.0
+data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt 35.7 17.1 0.0
+data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt 20.5 11.9 0.0
+data/keys/armada18/blavatsky_secret_doctrine_v1.txt 30.3 20.7 0.0
+data/keys/armada18/crowley_book_of_lies_clean.txt 19.0 14.6 0.0
+data/keys/armada18/crowley_book_of_the_law_hermetic.txt 15.3 11.9 0.0
+data/keys/armada18/crowley_liber777_clean.txt 20.2 14.1 0.0
+data/keys/armada18/dante_inferno_cary.txt 11.0 7.0 0.4
+data/keys/armada18/dante_inferno_longfellow.txt 9.2 5.7 0.7
+data/keys/armada18/emerson_essays_first_series.txt 27.3 17.6 0.0
+data/keys/armada18/emerson_essays_second_series.txt 24.8 21.3 0.0
+data/keys/armada18/homer_odyssey_butler.txt 10.8 3.8 0.3
+data/keys/armada18/kjb_genesis.txt 17.9 8.6 0.1
+data/keys/armada18/kjb_gospel_john.txt 9.5 5.6 0.65
+data/keys/armada18/kjb_psalms.txt 23.5 12.6 0.0
+data/keys/armada18/kjb_revelation.txt 29.0 18.6 0.0
+data/keys/armada18/levi_history_of_magic.txt 35.9 22.9 0.0
+data/keys/armada18/lovecraft_call_of_cthulhu.txt 20.0 15.4 0.0
+data/keys/armada18/lovecraft_charles_dexter_ward.txt 17.9 14.2 0.0
+data/keys/armada18/lovecraft_colour_out_of_space.txt 21.4 16.4 0.0
+data/keys/armada18/lovecraft_dunwich_horror.txt 20.6 14.9 0.0
+data/keys/armada18/lovecraft_mountains_madness.txt 22.2 12.8 0.0
+data/keys/armada18/lovecraft_shunned_house.txt 22.5 17.4 0.0
+data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt 21.4 15.6 0.0
+data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt 15.0 9.8 0.05
+data/keys/armada18/magna_carta.txt 28.3 23.2 0.0
+data/keys/armada18/manly_hall_initiates_flame.txt 38.2 23.5 0.0
+data/keys/armada18/melville_moby_dick.txt 18.5 10.3 0.0
+data/keys/armada18/plato_republic_jowett.txt 28.9 18.4 0.0
+data/keys/armada18/poe_complete_works.txt 27.4 13.2 0.0
+data/keys/armada18/poe_tales_vol2.txt 25.4 18.6 0.0
+data/keys/armada18/shakespeare_hamlet.txt 7.6 5.0 0.85
+data/keys/armada18/shakespeare_tempest.txt 5.5 1.1 0.95
+data/keys/armada19/aesop_fables.txt 23.2 15.9 0.0
+data/keys/armada19/arabian_nights_burton_v1.txt 19.2 11.1 0.0
+data/keys/armada19/arabian_nights_lane.txt 26.9 19.9 0.0
+data/keys/armada19/aristotle_nicomachean_ethics.txt 20.7 10.6 0.0
+data/keys/armada19/bacon_novum_organum.txt 31.1 20.8 0.0
+data/keys/armada19/bhagavad_gita_arnold.txt 11.8 5.7 0.4
+data/keys/armada19/bible_douay_rheims.txt 25.4 11.5 0.0
+data/keys/armada19/blavatsky_secret_doctrine_v2.txt 27.5 15.8 0.0
+data/keys/armada19/bunyan_pilgrims_progress.txt 9.0 3.6 0.6
+data/keys/armada19/carroll_sylvie_and_bruno.txt 16.0 12.5 0.0
+data/keys/armada19/cervantes_don_quixote_ormsby.txt 16.3 10.5 0.0
+data/keys/armada19/cicero_tusculan_disputations.txt 20.0 12.5 0.0
+data/keys/armada19/dequincey_opium_eater.txt 20.3 15.6 0.0
+data/keys/armada19/gibbon_decline_fall_v1.txt 55.8 35.7 0.0
+data/keys/armada19/goethe_faust_taylor.txt 11.9 7.1 0.3
+data/keys/armada19/gospel_of_buddha_carus.txt 31.2 20.3 0.0
+data/keys/armada19/grimm_fairy_tales.txt 19.6 15.1 0.0
+data/keys/armada19/herodotus_histories.txt 20.4 16.5 0.0
+data/keys/armada19/hesiod_theogony_works.txt 15.9 9.2 0.05
+data/keys/armada19/homer_iliad.txt 12.5 7.9 0.05
+data/keys/armada19/kant_critique_pure_reason.txt 38.9 27.2 0.0
+data/keys/armada19/kjb_ezekiel.txt 25.2 19.5 0.0
+data/keys/armada19/kjb_isaiah.txt 20.6 11.7 0.0
+data/keys/armada19/kjb_job.txt 18.7 13.5 0.0
+data/keys/armada19/leibniz_theodicy.txt 22.3 11.9 0.0
+data/keys/armada19/lucretius_nature_things.txt 14.9 11.4 0.0
+data/keys/armada19/mahabharata_v1_ganguli.txt 23.2 15.6 0.0
+data/keys/armada19/mill_on_liberty.txt 29.9 21.4 0.0
+data/keys/armada19/milton_paradise_regained.txt 10.1 6.9 0.35
+data/keys/armada19/nietzsche_twilight_idols.txt 23.9 18.5 0.0
+data/keys/armada19/ovid_metamorphoses.txt 22.7 11.3 0.0
+data/keys/armada19/ovid_metamorphoses_viii_xv.txt 23.7 15.4 0.0
+data/keys/armada19/paine_age_of_reason.txt 27.6 21.6 0.0
+data/keys/armada19/paine_common_sense.txt 27.3 23.4 0.0
+data/keys/armada19/plato_symposium.txt 24.3 14.6 0.0
+data/keys/armada19/plato_timaeus.txt 31.3 20.0 0.0
+data/keys/armada19/schopenhauer_world_will.txt 30.4 19.3 0.0
+data/keys/armada19/shelley_frankenstein.txt 25.3 20.3 0.0
+data/keys/armada19/stoker_dracula.txt 17.3 10.9 0.0
+data/keys/armada19/suetonius_twelve_caesars.txt 35.8 22.7 0.0
+data/keys/armada19/tao_te_ching_legge.txt 19.2 15.0 0.0
+data/keys/armada19/thucydides_peloponnesian_war.txt 29.2 13.8 0.0
+data/keys/armada19/tyndale_new_testament.txt 16.0 12.9 0.0
+data/keys/armada19/upanishads_hume.txt 23.9 18.0 0.0
+data/keys/armada19/virgil_aeneid_dryden.txt 21.0 13.7 0.0
+data/keys/armada19/virgil_aeneid_latin.txt 8.8 5.4 0.55
+data/keys/armada19/voltaire_candide.txt 16.9 12.7 0.0
+data/keys/campaign13/cypherpunk_kafka_metamorphosis.txt 16.9 9.0 0.1
+data/keys/campaign13/cypherpunk_kafka_trial.txt 13.5 8.3 0.05
+data/keys/campaign13/cypherpunk_zamyatin_we.txt 17.6 9.5 0.05
+data/keys/campaign13/englishcanon_alice_wonderland.txt 18.4 12.8 0.0
+data/keys/campaign13/englishcanon_blake_thel.txt 12.6 5.9 0.35
+data/keys/campaign13/englishcanon_coleridge_poems.txt 18.8 8.2 0.05
+data/keys/campaign13/englishcanon_looking_glass.txt 15.7 11.8 0.0
+data/keys/campaign13/englishcanon_paradise_lost.txt 10.1 6.5 0.5
+data/keys/campaign13/englishcanon_shakespeare_sonnets.txt 6.0 2.2 0.95
+data/keys/campaign13/hermetica_chemical_wedding.txt 7.2 2.3 0.9
+data/keys/campaign13/hermetica_divine_pymander.txt 24.2 16.0 0.0
+data/keys/campaign13/hermetica_hermetic_museum.txt 23.4 12.1 0.0
+data/keys/campaign13/hermetica_kybalion.txt 32.0 20.9 0.0
+data/keys/campaign13/hermetica_mutus_liber_mclean.txt 24.9 18.4 0.0
+data/keys/campaign13/hermetica_splendor_solis.txt 23.7 13.5 0.0
+data/keys/campaign13/hermetica_theurgy_garstin.txt 25.0 16.6 0.0
+data/keys/campaign13/hermetica_turba_philosophorum.txt 18.0 13.0 0.0
+data/keys/campaign13/kg_bahir.txt 24.6 -0.1 0.25
+data/keys/campaign13/kg_enoch1.txt 29.6 18.1 0.0
+data/keys/campaign13/kg_enoch_laurence.txt 31.3 19.2 0.0
+data/keys/campaign13/kg_gospel_philip.txt 21.2 11.4 0.0
+data/keys/campaign13/kg_pistis_sophia.txt 34.7 25.9 0.0
+data/keys/campaign13/kg_sepher_yetzirah.txt 29.4 21.3 0.0
+data/keys/campaign13/kg_zohar.txt 31.3 24.7 0.0
+data/keys/campaign13/mathscience_abbott_flatland.txt 22.2 15.0 0.0
+data/keys/campaign13/mathscience_faraday_chemical_history_candle.txt 24.7 18.6 0.0
+data/keys/campaign13/mathscience_helmholtz_popular_lectures.txt 29.5 16.3 0.0
+data/keys/campaign13/mathscience_herschel_preliminary_discourse.txt 32.6 18.5 0.0
+data/keys/campaign13/mathscience_huygens_treatise_light.txt 29.2 19.9 0.0
+data/keys/campaign13/mathscience_jevons_principles_science.txt 31.1 21.2 0.0
+data/keys/campaign13/mathscience_laplace_probabilities.txt 41.1 27.3 0.0
+data/keys/campaign13/mathscience_newton_opticks.txt 32.8 19.5 0.0
+data/keys/campaign13/mathscience_poincare_foundations_science.txt 20.9 13.8 0.0
+data/keys/campaign13/mathscience_whewell_inductive_sciences.txt 34.7 20.1 0.0
+data/keys/campaign13/mysticism_poetry_cloud_unknowing.txt 16.1 11.5 0.0
+data/keys/campaign13/mysticism_poetry_dark_night_soul.txt 25.6 13.6 0.0
+data/keys/campaign13/mysticism_poetry_eckhart_sermons.txt 15.0 7.6 0.2
+data/keys/campaign13/mysticism_poetry_gitanjali.txt 21.7 16.3 0.0
+data/keys/campaign13/mysticism_poetry_imitation_of_christ.txt 13.0 7.0 0.3
+data/keys/campaign13/mysticism_poetry_julian_norwich.txt 20.2 12.1 0.0
+data/keys/campaign13/mysticism_poetry_masnavi_whinfield.txt 20.8 14.0 0.0
+data/keys/campaign13/mysticism_poetry_voice_of_silence.txt 22.3 15.4 0.0
+data/keys/campaign13/norse_gawain_weston.txt 23.6 16.9 0.0
+data/keys/campaign13/norse_grettissaga.txt 11.7 6.6 0.25
+data/keys/campaign13/norse_heimskringla_laing.txt 14.0 8.4 0.1
+data/keys/campaign13/norse_kalevala_crawford.txt 34.9 21.9 0.0
+data/keys/campaign13/norse_kalevala_kirby.txt 39.3 29.2 0.0
+data/keys/campaign13/norse_njalsaga_dasent.txt 11.9 6.8 0.3
+data/keys/campaign13/norse_poeticedda.txt 23.7 13.9 0.0
+data/keys/campaign13/norse_proseedda_brodeur.txt 14.7 7.2 0.05
+data/keys/campaign13/norse_volsungasaga_morris.txt 12.2 5.3 0.25
+data/keys/campaign13/occult_barrett_magus_v2.txt 30.3 14.0 0.0
+data/keys/campaign13/occult_crowley_book_of_lies.txt 114.0 12.0 0.0
+data/keys/campaign13/occult_crowley_book_of_thoth.txt 33.4 26.0 0.0
+data/keys/campaign13/occult_crowley_liber777.txt 22.4 13.3 0.0
+data/keys/campaign13/occult_enochian_calls.txt 32.7 24.6 0.0
+data/keys/campaign13/occult_levi_history_of_magic.txt 30.2 23.4 0.0
+data/keys/campaign13/occult_levi_transcendental_doctrine.txt 33.5 25.9 0.0
+data/keys/campaign13/occult_mathers_goetia_crowley.txt 27.4 11.9 0.0
+data/keys/campaign13/occult_regardie_golden_dawn_vol1.txt 39.7 21.6 0.0
+data/keys/campaign13/pg75994.txt 22.3 17.3 0.0
+data/keys/campaign13/philosophy_berkeley_principles.txt 21.5 15.8 0.0
+data/keys/campaign13/philosophy_boethius_consolation.txt 15.3 9.5 0.05
+data/keys/campaign13/philosophy_descartes_meditations.txt 18.1 11.0 0.0
+data/keys/campaign13/philosophy_hume_enquiry.txt 32.4 26.8 0.0
+data/keys/campaign13/philosophy_nietzsche_bge.txt 24.7 14.7 0.0
+data/keys/campaign13/philosophy_plato_republic.txt 26.0 16.5 0.0
+data/keys/campaign13/philosophy_spinoza_ethics.txt 30.4 13.3 0.0
+data/keys/campaign13/scripture_analects_confucius_legge.txt 27.9 16.8 0.0
+data/keys/campaign13/scripture_book_of_mormon.txt 22.7 13.9 0.0
+data/keys/campaign13/scripture_bookofdead_budge.txt 34.1 27.0 0.0
+data/keys/campaign13/scripture_popol_vuh.txt 29.4 22.9 0.0
+data/keys/campaign13/scripture_quran_pickthall.txt 14.1 8.0 0.05
+data/keys/campaign13/scripture_quran_rodwell.txt 14.1 9.6 0.05
+data/keys/campaign13/scripture_upanishads_muller_v1.txt 24.2 17.9 0.0
+data/keys/campaign13/scripture_upanishads_sbe.txt 12.3 6.3 0.25
+data/keys/book_of_the_law.txt 14.8 12.4 0.0
+data/keys/king_in_yellow.txt 19.9 12.4 0.0
+data/keys/mabinogion.txt 18.2 11.8 0.0
+data/keys/self_reliance.txt 23.8 14.6 0.0
+data/kjv.txt 19.7 11.7 0.0
+data/moby.txt 14.4 6.3 0.15
+data/pride.txt 18.2 9.2 0.05
+data/war.txt 18.8 11.2 0.0
+{
+ "LP1_plaintext": {
+  "words": 729,
+  "z_own": 0.7206467721040329,
+  "excess_MI": 0.0051542868787862045,
+  "z_scaled_to_2896": 2.9644162330986448
+ },
+ "cicada_koans_lp_sections": {
+  "words": 752,
+  "z_own": 1.062427797230802,
+  "z_scaled_to_2896": 4.248550114470965
+ }
+}
+{
+ "n_texts": 201,
+ "median_of_medians": 21.44718112285573,
+ "n_texts_median_lt_10": 10,
+ "n_texts_any_window_lt_10": 54,
+ "frac_windows_lt_10": 0.07985074626865672
+}

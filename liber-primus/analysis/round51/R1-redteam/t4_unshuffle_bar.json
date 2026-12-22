@@ -1,0 +1,1793 @@
+{
+ "n_perm": 200000,
+ "z_mean": 0.006104943423458804,
+ "z_sd": 0.9971516117093926,
+ "z_max": 6.0588411981062364,
+ "emp_tail": {
+  "3": 0.00451,
+  "4": 0.0005,
+  "5": 4e-05,
+  "6": 5e-06
+ },
+ "df_meanfit": 49.59545598297911,
+ "scaled_fit": {
+  "a": 1.0159362193249672,
+  "df": 48.81748975928087
+ },
+ "model_tail": {
+  "chi2_49": {
+   "3": 0.003605146440123601,
+   "4": 0.0003392509515781951,
+   "5": 2.45000849338539e-05,
+   "6": 1.4216587852972588e-06
+  },
+  "chi2_meanfit": {
+   "3": 0.004250523411032374,
+   "4": 0.0004131472883642151,
+   "5": 3.073216137638464e-05,
+   "6": 1.832274112569009e-06
+  },
+  "scaled": {
+   "3": 0.004503504425367675,
+   "4": 0.00045250208077135485,
+   "5": 3.4960279234057416e-05,
+   "6": 2.1733096183163553e-06
+  }
+ },
+ "max_over_seeds_chi2_49": {
+  "median": 7.5941045879192925,
+  "q05": 7.131856640836693,
+  "q95": 8.394172611456721,
+  "P_max_ge_8p59": 0.026424433365841438,
+  "P_max_ge_10": 0.000218071247797047,
+  "P_any_of_3gens_ge_10": 0.0006540710885543088,
+  "z_at_FW_alpha_0p05": 8.401894514344814,
+  "z_at_FW_alpha_0p05_3gens": 8.732009173206109
+ },
+ "max_over_seeds_chi2_meanfit": {
+  "median": 7.686023574151115,
+  "q05": 7.222324335843418,
+  "q95": 8.488509037564448,
+  "P_max_ge_8p59": 0.03601833890659567,
+  "P_max_ge_10": 0.0003074014645797485,
+  "P_any_of_3gens_ge_10": 0.0009219209358061198,
+  "z_at_FW_alpha_0p05": 8.496253719971035,
+  "z_at_FW_alpha_0p05_3gens": 8.827332792906786
+ },
+ "max_over_seeds_scaled": {
+  "median": 7.764875699323467,
+  "q05": 7.29571479431762,
+  "q95": 8.576938369029985,
+  "P_max_ge_8p59": 0.04796739660756222,
+  "P_max_ge_10": 0.0004430020610020069,
+  "P_any_of_3gens_ge_10": 0.001328417517467373,
+  "z_at_FW_alpha_0p05": 8.584776211804408,
+  "z_at_FW_alpha_0p05_3gens": 8.919850297568884
+ },
+ "LP1_plaintext": {
+  "words": 729,
+  "z_own": 0.7206467721040329,
+  "excess_MI": 0.0051542868787862045,
+  "z_scaled_to_2896": 2.9644162330986448
+ },
+ "cicada_koans_lp_sections": {
+  "words": 752,
+  "z_own": 1.062427797230802,
+  "z_scaled_to_2896": 4.248550114470965
+ },
+ "library": {
+  "n_texts": 201,
+  "median_of_medians": 21.44718112285573,
+  "n_texts_median_lt_10": 10,
+  "n_texts_any_window_lt_10": 54,
+  "frac_windows_lt_10": 0.07985074626865672,
+  "lowest": [
+   {
+    "text": "data/keys/armada18/shakespeare_tempest.txt",
+    "words": 22644,
+    "z_own_median": 5.473572739576622,
+    "z_own_min": 1.0781954710006618,
+    "z_L1scale_median": 5.8175804962473725,
+    "frac_lt_10": 0.95
+   },
+   {
+    "text": "data/keys/campaign13/englishcanon_shakespeare_sonnets.txt",
+    "words": 17764,
+    "z_own_median": 6.009258271300707,
+    "z_own_min": 2.156789007143172,
+    "z_L1scale_median": 5.55815078685848,
+    "frac_lt_10": 0.95
+   },
+   {
+    "text": "data/keys/campaign13/hermetica_chemical_wedding.txt",
+    "words": 38308,
+    "z_own_median": 7.247685252230537,
+    "z_own_min": 2.317276541201827,
+    "z_L1scale_median": 6.7516476886180845,
+    "frac_lt_10": 0.9
+   },
+   {
+    "text": "data/keys/armada18/shakespeare_hamlet.txt",
+    "words": 32145,
+    "z_own_median": 7.6031311219483655,
+    "z_own_min": 4.950051176455487,
+    "z_L1scale_median": 7.495771449125213,
+    "frac_lt_10": 0.85
+   },
+   {
+    "text": "analysis/skeleton/corpus/shakespeare_complete.txt",
+    "words": 968263,
+    "z_own_median": 8.245056313308003,
+    "z_own_min": 3.0836018749921164,
+    "z_L1scale_median": 8.09542761415879,
+    "frac_lt_10": 0.8
+   },
+   {
+    "text": "data/keys/armada19/virgil_aeneid_latin.txt",
+    "words": 66804,
+    "z_own_median": 8.843491029872,
+    "z_own_min": 5.4317614122282665,
+    "z_L1scale_median": 8.86659520883369,
+    "frac_lt_10": 0.55
+   },
+   {
+    "text": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+    "words": 60446,
+    "z_own_median": 9.020495008479946,
+    "z_own_min": 3.554197459948755,
+    "z_L1scale_median": 9.387072829072533,
+    "frac_lt_10": 0.6
+   },
+   {
+    "text": "data/keys/armada18/dante_inferno_longfellow.txt",
+    "words": 113750,
+    "z_own_median": 9.184024264830498,
+    "z_own_min": 5.705899879561283,
+    "z_L1scale_median": 8.942077483833643,
+    "frac_lt_10": 0.7
+   },
+   {
+    "text": "data/keys/armada18/kjb_gospel_john.txt",
+    "words": 19101,
+    "z_own_median": 9.473167308709787,
+    "z_own_min": 5.556849867815984,
+    "z_L1scale_median": 10.102413474692142,
+    "frac_lt_10": 0.65
+   },
+   {
+    "text": "analysis/skeleton/corpus/bhagavad_gita.txt",
+    "words": 20602,
+    "z_own_median": 9.568312516320566,
+    "z_own_min": 4.47504323973773,
+    "z_L1scale_median": 9.866788586336703,
+    "frac_lt_10": 0.55
+   },
+   {
+    "text": "data/keys/campaign13/englishcanon_paradise_lost.txt",
+    "words": 80176,
+    "z_own_median": 10.051959447623096,
+    "z_own_min": 6.514948442805197,
+    "z_L1scale_median": 10.276226403453538,
+    "frac_lt_10": 0.5
+   },
+   {
+    "text": "data/keys/armada19/milton_paradise_regained.txt",
+    "words": 18784,
+    "z_own_median": 10.122651339596407,
+    "z_own_min": 6.878183534113552,
+    "z_L1scale_median": 9.786802418278057,
+    "frac_lt_10": 0.35
+   }
+  ]
+ },
+ "library_all": [
+  {
+   "text": "analysis/skeleton/corpus/apocrypha.txt",
+   "words": 89111,
+   "z_own_median": 27.66902802501882,
+   "z_own_min": 14.458259380377777,
+   "z_L1scale_median": 27.35404278005243,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/aurelius_meditations.txt",
+   "words": 71887,
+   "z_own_median": 15.460241627122134,
+   "z_own_min": 8.197123668555454,
+   "z_L1scale_median": 15.010106739143916,
+   "frac_lt_10": 0.15
+  },
+  {
+   "text": "analysis/skeleton/corpus/beowulf.txt",
+   "words": 40053,
+   "z_own_median": 20.93671847213865,
+   "z_own_min": 10.636437811709545,
+   "z_L1scale_median": 20.90606775351757,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/bhagavad_gita.txt",
+   "words": 20602,
+   "z_own_median": 9.568312516320566,
+   "z_own_min": 4.47504323973773,
+   "z_L1scale_median": 9.866788586336703,
+   "frac_lt_10": 0.55
+  },
+  {
+   "text": "analysis/skeleton/corpus/blake_marriage_heaven_hell.txt",
+   "words": 6840,
+   "z_own_median": 10.75322838098873,
+   "z_own_min": 5.454523270248697,
+   "z_L1scale_median": 11.195169112949946,
+   "frac_lt_10": 0.4
+  },
+  {
+   "text": "analysis/skeleton/corpus/book_of_enoch.txt",
+   "words": 83145,
+   "z_own_median": 29.49842427569613,
+   "z_own_min": 21.253047381461496,
+   "z_L1scale_median": 28.523605308304745,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/bunyan_pilgrims_progress.txt",
+   "words": 57398,
+   "z_own_median": 11.37637254271242,
+   "z_own_min": 7.058049841516352,
+   "z_L1scale_median": 10.947464817723237,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "analysis/skeleton/corpus/chaucer_canterbury.txt",
+   "words": 278021,
+   "z_own_median": 11.9297435812643,
+   "z_own_min": 7.416124730575723,
+   "z_L1scale_median": 11.641808187367602,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "analysis/skeleton/corpus/corpus_hermeticum_pymander.txt",
+   "words": 55404,
+   "z_own_median": 24.13191194251626,
+   "z_own_min": 16.112476709870485,
+   "z_L1scale_median": 23.708688084537194,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/dante_divine_comedy.txt",
+   "words": 108886,
+   "z_own_median": 11.714961846233258,
+   "z_own_min": 6.265615807407146,
+   "z_L1scale_median": 11.10918526390942,
+   "frac_lt_10": 0.35
+  },
+  {
+   "text": "analysis/skeleton/corpus/dhammapada.txt",
+   "words": 293702,
+   "z_own_median": 33.34571713549039,
+   "z_own_min": 20.859345311053186,
+   "z_L1scale_median": 34.77296423798283,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/diary_anne_frank_ctrl.txt",
+   "words": 22692,
+   "z_own_median": 20.6933398619481,
+   "z_own_min": 12.242462830841488,
+   "z_L1scale_median": 23.26266870520227,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/dostoyevsky_crime.txt",
+   "words": 205295,
+   "z_own_median": 14.669253665318106,
+   "z_own_min": 8.937865028675667,
+   "z_L1scale_median": 13.534163909705708,
+   "frac_lt_10": 0.1
+  },
+  {
+   "text": "analysis/skeleton/corpus/doyle_sherlock.txt",
+   "words": 105301,
+   "z_own_median": 15.78615737485175,
+   "z_own_min": 12.240198577026039,
+   "z_L1scale_median": 15.447964060918837,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/elder_edda.txt",
+   "words": 152763,
+   "z_own_median": 19.88217382291381,
+   "z_own_min": 8.56568998555822,
+   "z_L1scale_median": 20.914934604536434,
+   "frac_lt_10": 0.1
+  },
+  {
+   "text": "analysis/skeleton/corpus/emerson_essays_first.txt",
+   "words": 80670,
+   "z_own_median": 10.131806719776371,
+   "z_own_min": 3.5988288249558678,
+   "z_L1scale_median": 10.437664527845167,
+   "frac_lt_10": 0.45
+  },
+  {
+   "text": "analysis/skeleton/corpus/emerson_essays_second.txt",
+   "words": 58898,
+   "z_own_median": 24.69415779862991,
+   "z_own_min": 16.868441458167666,
+   "z_L1scale_median": 24.46217936531969,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/homer_iliad.txt",
+   "words": 189578,
+   "z_own_median": 19.269961902675895,
+   "z_own_min": 14.562658341771263,
+   "z_L1scale_median": 20.275226247129424,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/homer_odyssey.txt",
+   "words": 129664,
+   "z_own_median": 13.293830138184576,
+   "z_own_min": 8.728918101693951,
+   "z_L1scale_median": 13.243493539712617,
+   "frac_lt_10": 0.2
+  },
+  {
+   "text": "analysis/skeleton/corpus/kafka_metamorphosis.txt",
+   "words": 22049,
+   "z_own_median": 18.87368357336348,
+   "z_own_min": 9.621681787733822,
+   "z_L1scale_median": 18.732312018937595,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "analysis/skeleton/corpus/kjv_bible.txt",
+   "words": 790412,
+   "z_own_median": 18.75985085263165,
+   "z_own_min": 11.778520293192264,
+   "z_L1scale_median": 19.602300369503244,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/kybalion.txt",
+   "words": 127440,
+   "z_own_median": 12.262764208905896,
+   "z_own_min": 7.354840032069963,
+   "z_L1scale_median": 12.890052991074874,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "analysis/skeleton/corpus/laotzu_tao_te_ching.txt",
+   "words": 10412,
+   "z_own_median": 18.239368009615117,
+   "z_own_min": 12.864946218410186,
+   "z_L1scale_median": 18.15400848011695,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/leviathan_hobbes.txt",
+   "words": 212954,
+   "z_own_median": 25.028698403435335,
+   "z_own_min": 16.837371440657073,
+   "z_L1scale_median": 26.126817637697997,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/machiavelli_prince.txt",
+   "words": 49828,
+   "z_own_median": 20.78386472379762,
+   "z_own_min": 12.838052298211093,
+   "z_L1scale_median": 21.480805817066432,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/melville_moby.txt",
+   "words": 216631,
+   "z_own_median": 17.962688819091643,
+   "z_own_min": 9.311791882625664,
+   "z_L1scale_median": 18.295907928934838,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "analysis/skeleton/corpus/nietzsche_zarathustra.txt",
+   "words": 113190,
+   "z_own_median": 14.158641602816324,
+   "z_own_min": 5.632775794018995,
+   "z_L1scale_median": 13.65728167490321,
+   "frac_lt_10": 0.15
+  },
+  {
+   "text": "analysis/skeleton/corpus/plato_republic.txt",
+   "words": 217249,
+   "z_own_median": 23.41025107299746,
+   "z_own_min": 17.226778313124512,
+   "z_L1scale_median": 21.319413921850035,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/poetic_edda.txt",
+   "words": 663325,
+   "z_own_median": 17.264199718133373,
+   "z_own_min": 9.246309850735106,
+   "z_L1scale_median": 16.240794397814675,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "analysis/skeleton/corpus/quran.txt",
+   "words": 201271,
+   "z_own_median": 13.30527599530011,
+   "z_own_min": 6.959848381314345,
+   "z_L1scale_median": 12.783993713806577,
+   "frac_lt_10": 0.2
+  },
+  {
+   "text": "analysis/skeleton/corpus/second_treatise_locke.txt",
+   "words": 56266,
+   "z_own_median": 23.263448997771867,
+   "z_own_min": 11.659038649764446,
+   "z_L1scale_median": 23.38410156943244,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/shakespeare_complete.txt",
+   "words": 968263,
+   "z_own_median": 8.245056313308003,
+   "z_own_min": 3.0836018749921164,
+   "z_L1scale_median": 8.09542761415879,
+   "frac_lt_10": 0.8
+  },
+  {
+   "text": "analysis/skeleton/corpus/shelley_frankenstein.txt",
+   "words": 75232,
+   "z_own_median": 28.22290342378097,
+   "z_own_min": 18.039738458982225,
+   "z_L1scale_median": 26.523710858419953,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/stoker_dracula.txt",
+   "words": 64081,
+   "z_own_median": 22.977533505899373,
+   "z_own_min": 16.12707655597133,
+   "z_L1scale_median": 22.854095868314957,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/thoreau_walden.txt",
+   "words": 116921,
+   "z_own_median": 21.62854687389857,
+   "z_own_min": 12.111375947230615,
+   "z_L1scale_median": 20.11978819396108,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/twain_huck.txt",
+   "words": 113369,
+   "z_own_median": 16.859500196893816,
+   "z_own_min": 10.491965443648304,
+   "z_L1scale_median": 16.632243769401427,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "analysis/skeleton/corpus/upanishads.txt",
+   "words": 17802,
+   "z_own_median": 25.35056559318342,
+   "z_own_min": 18.130244862264917,
+   "z_L1scale_median": 25.509515186794133,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "words": 64605,
+   "z_own_median": 24.160933531541257,
+   "z_own_min": 18.516007478119228,
+   "z_L1scale_median": 25.757219825718803,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "words": 49545,
+   "z_own_median": 35.72123489278606,
+   "z_own_min": 17.13688128255097,
+   "z_L1scale_median": 36.09378926484716,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "words": 80828,
+   "z_own_median": 20.520089497844452,
+   "z_own_min": 11.887540949306775,
+   "z_L1scale_median": 19.591427261710415,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "words": 320555,
+   "z_own_median": 30.30660842661517,
+   "z_own_min": 20.74499004703001,
+   "z_L1scale_median": 28.97323071191279,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "words": 11095,
+   "z_own_median": 18.953900523641764,
+   "z_own_min": 14.640093062457598,
+   "z_L1scale_median": 17.768001166533885,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "words": 6024,
+   "z_own_median": 15.273515634580104,
+   "z_own_min": 11.947613645745244,
+   "z_L1scale_median": 15.525371835831713,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/crowley_liber777_clean.txt",
+   "words": 19083,
+   "z_own_median": 20.162128546348608,
+   "z_own_min": 14.100283394491624,
+   "z_L1scale_median": 20.21684092626242,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/dante_inferno_cary.txt",
+   "words": 36649,
+   "z_own_median": 10.97235082868568,
+   "z_own_min": 6.9951632865759,
+   "z_L1scale_median": 10.529963992797338,
+   "frac_lt_10": 0.4
+  },
+  {
+   "text": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "words": 113750,
+   "z_own_median": 9.184024264830498,
+   "z_own_min": 5.705899879561283,
+   "z_L1scale_median": 8.942077483833643,
+   "frac_lt_10": 0.7
+  },
+  {
+   "text": "data/keys/armada18/emerson_essays_first_series.txt",
+   "words": 74738,
+   "z_own_median": 27.325513400346615,
+   "z_own_min": 17.592179533157857,
+   "z_L1scale_median": 27.183205825144395,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/emerson_essays_second_series.txt",
+   "words": 58898,
+   "z_own_median": 24.793325135730118,
+   "z_own_min": 21.26605492442675,
+   "z_L1scale_median": 25.24899726366699,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/homer_odyssey_butler.txt",
+   "words": 129664,
+   "z_own_median": 10.828618851521341,
+   "z_own_min": 3.798733775522683,
+   "z_L1scale_median": 11.00052874668248,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "data/keys/armada18/kjb_genesis.txt",
+   "words": 38290,
+   "z_own_median": 17.928309868757047,
+   "z_own_min": 8.589183171345962,
+   "z_L1scale_median": 17.88758240174768,
+   "frac_lt_10": 0.1
+  },
+  {
+   "text": "data/keys/armada18/kjb_gospel_john.txt",
+   "words": 19101,
+   "z_own_median": 9.473167308709787,
+   "z_own_min": 5.556849867815984,
+   "z_L1scale_median": 10.102413474692142,
+   "frac_lt_10": 0.65
+  },
+  {
+   "text": "data/keys/armada18/kjb_psalms.txt",
+   "words": 42688,
+   "z_own_median": 23.47946549721616,
+   "z_own_min": 12.62903155433796,
+   "z_L1scale_median": 22.157984232051334,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/kjb_revelation.txt",
+   "words": 12002,
+   "z_own_median": 29.007073230804593,
+   "z_own_min": 18.55416332910169,
+   "z_L1scale_median": 26.45731359801303,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/levi_history_of_magic.txt",
+   "words": 179536,
+   "z_own_median": 35.919548675004194,
+   "z_own_min": 22.92502021653214,
+   "z_L1scale_median": 33.45422083563672,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "words": 12040,
+   "z_own_median": 19.967425031140476,
+   "z_own_min": 15.438709296406653,
+   "z_L1scale_median": 20.537298566462752,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "words": 44924,
+   "z_own_median": 17.88657274651915,
+   "z_own_min": 14.245830268682667,
+   "z_L1scale_median": 17.172530120475535,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "words": 12491,
+   "z_own_median": 21.381059158106538,
+   "z_own_min": 16.35468664859801,
+   "z_L1scale_median": 22.275802954367794,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "words": 17606,
+   "z_own_median": 20.648147651336828,
+   "z_own_min": 14.944765311823089,
+   "z_L1scale_median": 21.358809513676057,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "words": 40508,
+   "z_own_median": 22.223483084085874,
+   "z_own_min": 12.786695354209254,
+   "z_L1scale_median": 21.54583738421427,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "words": 10961,
+   "z_own_median": 22.531038217621614,
+   "z_own_min": 17.385821557755072,
+   "z_L1scale_median": 22.92614471427361,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "words": 34445,
+   "z_own_median": 21.44718112285573,
+   "z_own_min": 15.587689189358384,
+   "z_L1scale_median": 21.048934888233447,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "words": 37395,
+   "z_own_median": 14.953656231424933,
+   "z_own_min": 9.799707795009494,
+   "z_L1scale_median": 15.421010527779705,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/armada18/magna_carta.txt",
+   "words": 14365,
+   "z_own_median": 28.283372759232982,
+   "z_own_min": 23.154713105313416,
+   "z_L1scale_median": 27.344538901176918,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "words": 13679,
+   "z_own_median": 38.151455674799166,
+   "z_own_min": 23.51738042649262,
+   "z_L1scale_median": 36.80339794010938,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/melville_moby_dick.txt",
+   "words": 216631,
+   "z_own_median": 18.46270371578788,
+   "z_own_min": 10.333171556821464,
+   "z_L1scale_median": 16.65385315263946,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/plato_republic_jowett.txt",
+   "words": 217249,
+   "z_own_median": 28.924641575071078,
+   "z_own_min": 18.43792249620623,
+   "z_L1scale_median": 28.845766723650506,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/poe_complete_works.txt",
+   "words": 451799,
+   "z_own_median": 27.355116346057393,
+   "z_own_min": 13.170828939827816,
+   "z_L1scale_median": 25.748621462341646,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/poe_tales_vol2.txt",
+   "words": 96838,
+   "z_own_median": 25.386655193793796,
+   "z_own_min": 18.597161394119205,
+   "z_L1scale_median": 26.468632331186473,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada18/shakespeare_hamlet.txt",
+   "words": 32145,
+   "z_own_median": 7.6031311219483655,
+   "z_own_min": 4.950051176455487,
+   "z_L1scale_median": 7.495771449125213,
+   "frac_lt_10": 0.85
+  },
+  {
+   "text": "data/keys/armada18/shakespeare_tempest.txt",
+   "words": 22644,
+   "z_own_median": 5.473572739576622,
+   "z_own_min": 1.0781954710006618,
+   "z_L1scale_median": 5.8175804962473725,
+   "frac_lt_10": 0.95
+  },
+  {
+   "text": "data/keys/armada19/aesop_fables.txt",
+   "words": 44646,
+   "z_own_median": 23.172243128093474,
+   "z_own_min": 15.89265740328959,
+   "z_L1scale_median": 21.846644576987174,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "words": 182456,
+   "z_own_median": 19.22472578572007,
+   "z_own_min": 11.100373086729848,
+   "z_L1scale_median": 18.868167326907752,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/arabian_nights_lane.txt",
+   "words": 272561,
+   "z_own_median": 26.90652381413004,
+   "z_own_min": 19.886910919419893,
+   "z_L1scale_median": 26.175627390220665,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "words": 116460,
+   "z_own_median": 20.747982963551983,
+   "z_own_min": 10.588525839427138,
+   "z_L1scale_median": 19.970318938986452,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/bacon_novum_organum.txt",
+   "words": 94394,
+   "z_own_median": 31.080081012345424,
+   "z_own_min": 20.776695942018087,
+   "z_L1scale_median": 30.123273393414912,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "words": 23650,
+   "z_own_median": 11.820203429976647,
+   "z_own_min": 5.727208918764445,
+   "z_L1scale_median": 11.509432261695844,
+   "frac_lt_10": 0.4
+  },
+  {
+   "text": "data/keys/armada19/bible_douay_rheims.txt",
+   "words": 992748,
+   "z_own_median": 25.418638573873,
+   "z_own_min": 11.506697979987152,
+   "z_L1scale_median": 23.334126281900424,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "words": 387347,
+   "z_own_median": 27.544522992604136,
+   "z_own_min": 15.821916654119097,
+   "z_L1scale_median": 25.550748766973193,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "words": 60446,
+   "z_own_median": 9.020495008479946,
+   "z_own_min": 3.554197459948755,
+   "z_L1scale_median": 9.387072829072533,
+   "frac_lt_10": 0.6
+  },
+  {
+   "text": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "words": 69131,
+   "z_own_median": 15.969749396643298,
+   "z_own_min": 12.530187910509648,
+   "z_L1scale_median": 15.79639746917331,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "words": 433859,
+   "z_own_median": 16.277699585380994,
+   "z_own_min": 10.540141198018041,
+   "z_L1scale_median": 15.835958053023303,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "words": 184526,
+   "z_own_median": 20.03562090573667,
+   "z_own_min": 12.483182881557536,
+   "z_L1scale_median": 19.573312634781928,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/dequincey_opium_eater.txt",
+   "words": 41812,
+   "z_own_median": 20.30014182450967,
+   "z_own_min": 15.59036186060615,
+   "z_L1scale_median": 19.675735367158154,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "words": 184851,
+   "z_own_median": 55.78987297798555,
+   "z_own_min": 35.703164407098406,
+   "z_L1scale_median": 53.786296880584274,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/goethe_faust_taylor.txt",
+   "words": 41575,
+   "z_own_median": 11.873344896964188,
+   "z_own_min": 7.066645547664146,
+   "z_L1scale_median": 11.216610796987865,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "words": 90067,
+   "z_own_median": 31.22566395924793,
+   "z_own_min": 20.280920635377182,
+   "z_L1scale_median": 30.89861236407991,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/grimm_fairy_tales.txt",
+   "words": 104661,
+   "z_own_median": 19.579318587774175,
+   "z_own_min": 15.066418715775907,
+   "z_L1scale_median": 19.43161233259608,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/herodotus_histories.txt",
+   "words": 40796,
+   "z_own_median": 20.434565579785037,
+   "z_own_min": 16.537464868749012,
+   "z_L1scale_median": 19.8269522495169,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/hesiod_theogony_works.txt",
+   "words": 93267,
+   "z_own_median": 15.931022705172794,
+   "z_own_min": 9.224344362094678,
+   "z_L1scale_median": 16.120053979917852,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/armada19/homer_iliad.txt",
+   "words": 157129,
+   "z_own_median": 12.483618211372042,
+   "z_own_min": 7.863331346533083,
+   "z_L1scale_median": 12.440795912481796,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "words": 212811,
+   "z_own_median": 38.88151771047934,
+   "z_own_min": 27.16511839455576,
+   "z_L1scale_median": 37.26676413457235,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/kjb_ezekiel.txt",
+   "words": 42478,
+   "z_own_median": 25.2143323681617,
+   "z_own_min": 19.525492196379375,
+   "z_L1scale_median": 25.847088726625024,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/kjb_isaiah.txt",
+   "words": 40115,
+   "z_own_median": 20.609682136715058,
+   "z_own_min": 11.715858459018532,
+   "z_L1scale_median": 20.597648155369576,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/kjb_job.txt",
+   "words": 21174,
+   "z_own_median": 18.701347329073585,
+   "z_own_min": 13.472800100556043,
+   "z_L1scale_median": 18.849031327676848,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/leibniz_theodicy.txt",
+   "words": 190365,
+   "z_own_median": 22.340989678053305,
+   "z_own_min": 11.946183556015729,
+   "z_L1scale_median": 22.55632010366726,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/lucretius_nature_things.txt",
+   "words": 77723,
+   "z_own_median": 14.919292506519188,
+   "z_own_min": 11.419433833988725,
+   "z_L1scale_median": 14.16442433724082,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "words": 155894,
+   "z_own_median": 23.217741128246665,
+   "z_own_min": 15.633650398694314,
+   "z_L1scale_median": 23.368667490867537,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/mill_on_liberty.txt",
+   "words": 55300,
+   "z_own_median": 29.87993075022471,
+   "z_own_min": 21.421903973808575,
+   "z_L1scale_median": 32.25270131089657,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/milton_paradise_regained.txt",
+   "words": 18784,
+   "z_own_median": 10.122651339596407,
+   "z_own_min": 6.878183534113552,
+   "z_L1scale_median": 9.786802418278057,
+   "frac_lt_10": 0.35
+  },
+  {
+   "text": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "words": 74636,
+   "z_own_median": 23.904513875331716,
+   "z_own_min": 18.522024633190007,
+   "z_L1scale_median": 22.977870374141386,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/ovid_metamorphoses.txt",
+   "words": 128275,
+   "z_own_median": 22.6997850742496,
+   "z_own_min": 11.256698009855121,
+   "z_L1scale_median": 23.018359772962164,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "words": 142678,
+   "z_own_median": 23.66208537122276,
+   "z_own_min": 15.416803996100956,
+   "z_L1scale_median": 23.360935310695076,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/paine_age_of_reason.txt",
+   "words": 75449,
+   "z_own_median": 27.572671183486463,
+   "z_own_min": 21.62587677378112,
+   "z_L1scale_median": 26.585976252856085,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/paine_common_sense.txt",
+   "words": 22528,
+   "z_own_median": 27.325641147334863,
+   "z_own_min": 23.42711093927777,
+   "z_L1scale_median": 26.8591171410405,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/plato_symposium.txt",
+   "words": 35801,
+   "z_own_median": 24.33493377464169,
+   "z_own_min": 14.559600601197086,
+   "z_L1scale_median": 22.743137835320375,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/plato_timaeus.txt",
+   "words": 75927,
+   "z_own_median": 31.33173824187223,
+   "z_own_min": 19.968214819103984,
+   "z_L1scale_median": 30.82675549923011,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/schopenhauer_world_will.txt",
+   "words": 193706,
+   "z_own_median": 30.432603362056277,
+   "z_own_min": 19.310251173335768,
+   "z_L1scale_median": 30.44065356384973,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/shelley_frankenstein.txt",
+   "words": 78203,
+   "z_own_median": 25.330869197698075,
+   "z_own_min": 20.275508994753825,
+   "z_L1scale_median": 25.71602604727213,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/stoker_dracula.txt",
+   "words": 165315,
+   "z_own_median": 17.312102250113387,
+   "z_own_min": 10.949687718846283,
+   "z_L1scale_median": 18.294962730318268,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "words": 233652,
+   "z_own_median": 35.76070473220191,
+   "z_own_min": 22.687601621655062,
+   "z_L1scale_median": 33.116098521463364,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/tao_te_ching_legge.txt",
+   "words": 13454,
+   "z_own_median": 19.17313426523649,
+   "z_own_min": 14.999153687531239,
+   "z_L1scale_median": 18.701584107240222,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "words": 208257,
+   "z_own_median": 29.231534832039173,
+   "z_own_min": 13.804114805290354,
+   "z_L1scale_median": 28.002539597829568,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/tyndale_new_testament.txt",
+   "words": 349429,
+   "z_own_median": 16.00361056331962,
+   "z_own_min": 12.856498044217584,
+   "z_L1scale_median": 16.110622253539503,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/upanishads_hume.txt",
+   "words": 20824,
+   "z_own_median": 23.88133507947661,
+   "z_own_min": 18.013824369471266,
+   "z_L1scale_median": 23.964582545870776,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "words": 110776,
+   "z_own_median": 21.009913689032835,
+   "z_own_min": 13.744329262790163,
+   "z_L1scale_median": 21.76684172358181,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "words": 66804,
+   "z_own_median": 8.843491029872,
+   "z_own_min": 5.4317614122282665,
+   "z_L1scale_median": 8.86659520883369,
+   "frac_lt_10": 0.55
+  },
+  {
+   "text": "data/keys/armada19/voltaire_candide.txt",
+   "words": 38862,
+   "z_own_median": 16.88391798420953,
+   "z_own_min": 12.729170506698539,
+   "z_L1scale_median": 16.131147683160354,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/cypherpunk_kafka_metamorphosis.txt",
+   "words": 22049,
+   "z_own_median": 16.890954856812087,
+   "z_own_min": 9.006323701532601,
+   "z_L1scale_median": 17.659718118647014,
+   "frac_lt_10": 0.1
+  },
+  {
+   "text": "data/keys/campaign13/cypherpunk_kafka_trial.txt",
+   "words": 84296,
+   "z_own_median": 13.502929436015911,
+   "z_own_min": 8.277805467830824,
+   "z_L1scale_median": 13.844027833721547,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/cypherpunk_zamyatin_we.txt",
+   "words": 64894,
+   "z_own_median": 17.595364767594916,
+   "z_own_min": 9.505983987349303,
+   "z_L1scale_median": 16.761146471723013,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_alice_wonderland.txt",
+   "words": 26776,
+   "z_own_median": 18.413672368075225,
+   "z_own_min": 12.808544526559515,
+   "z_L1scale_median": 18.436693929490936,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_blake_thel.txt",
+   "words": 6840,
+   "z_own_median": 12.636930983642756,
+   "z_own_min": 5.906121649166311,
+   "z_L1scale_median": 11.957860528836473,
+   "frac_lt_10": 0.35
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_coleridge_poems.txt",
+   "words": 385459,
+   "z_own_median": 18.834683719996214,
+   "z_own_min": 8.167760101731513,
+   "z_L1scale_median": 19.149006979869114,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_looking_glass.txt",
+   "words": 30153,
+   "z_own_median": 15.728161372356166,
+   "z_own_min": 11.797593441326319,
+   "z_L1scale_median": 15.72400694758138,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_paradise_lost.txt",
+   "words": 80176,
+   "z_own_median": 10.051959447623096,
+   "z_own_min": 6.514948442805197,
+   "z_L1scale_median": 10.276226403453538,
+   "frac_lt_10": 0.5
+  },
+  {
+   "text": "data/keys/campaign13/englishcanon_shakespeare_sonnets.txt",
+   "words": 17764,
+   "z_own_median": 6.009258271300707,
+   "z_own_min": 2.156789007143172,
+   "z_L1scale_median": 5.55815078685848,
+   "frac_lt_10": 0.95
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_chemical_wedding.txt",
+   "words": 38308,
+   "z_own_median": 7.247685252230537,
+   "z_own_min": 2.317276541201827,
+   "z_L1scale_median": 6.7516476886180845,
+   "frac_lt_10": 0.9
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_divine_pymander.txt",
+   "words": 21825,
+   "z_own_median": 24.176987028372523,
+   "z_own_min": 15.96871672116013,
+   "z_L1scale_median": 23.6847761116316,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_hermetic_museum.txt",
+   "words": 157455,
+   "z_own_median": 23.444891261992673,
+   "z_own_min": 12.12210427670519,
+   "z_L1scale_median": 22.62162088929756,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_kybalion.txt",
+   "words": 34294,
+   "z_own_median": 32.01319321311138,
+   "z_own_min": 20.85568661984324,
+   "z_L1scale_median": 31.483166246956706,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_mutus_liber_mclean.txt",
+   "words": 9003,
+   "z_own_median": 24.863897629292545,
+   "z_own_min": 18.40131750825342,
+   "z_L1scale_median": 24.23935488505671,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_splendor_solis.txt",
+   "words": 20115,
+   "z_own_median": 23.721881939191775,
+   "z_own_min": 13.504263508810746,
+   "z_L1scale_median": 25.218714311320994,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_theurgy_garstin.txt",
+   "words": 31101,
+   "z_own_median": 25.043629886947258,
+   "z_own_min": 16.630236684170203,
+   "z_L1scale_median": 22.721902757558944,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/hermetica_turba_philosophorum.txt",
+   "words": 40745,
+   "z_own_median": 18.04645240813246,
+   "z_own_min": 13.021268082750904,
+   "z_L1scale_median": 17.39763176754387,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_bahir.txt",
+   "words": 85103,
+   "z_own_median": 24.608866853112293,
+   "z_own_min": -0.1342321581327526,
+   "z_L1scale_median": 24.42562796939913,
+   "frac_lt_10": 0.25
+  },
+  {
+   "text": "data/keys/campaign13/kg_enoch1.txt",
+   "words": 45684,
+   "z_own_median": 29.583053519087514,
+   "z_own_min": 18.085101193605308,
+   "z_L1scale_median": 28.222838407729604,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_enoch_laurence.txt",
+   "words": 47845,
+   "z_own_median": 31.349500993452835,
+   "z_own_min": 19.222593439748078,
+   "z_L1scale_median": 31.40661878706281,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_gospel_philip.txt",
+   "words": 31404,
+   "z_own_median": 21.184209974390512,
+   "z_own_min": 11.410057720553933,
+   "z_L1scale_median": 22.025349286070707,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_pistis_sophia.txt",
+   "words": 120415,
+   "z_own_median": 34.70787899679347,
+   "z_own_min": 25.94306230225687,
+   "z_L1scale_median": 33.73603049157617,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_sepher_yetzirah.txt",
+   "words": 25297,
+   "z_own_median": 29.38906153630989,
+   "z_own_min": 21.303193532630424,
+   "z_L1scale_median": 27.460722317374753,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/kg_zohar.txt",
+   "words": 207451,
+   "z_own_median": 31.293560884861673,
+   "z_own_min": 24.68443813219475,
+   "z_L1scale_median": 31.64051768380707,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_abbott_flatland.txt",
+   "words": 34409,
+   "z_own_median": 22.223637083919414,
+   "z_own_min": 14.987990439385738,
+   "z_L1scale_median": 22.44544315223215,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_faraday_chemical_history_candle.txt",
+   "words": 41928,
+   "z_own_median": 24.673652324734228,
+   "z_own_min": 18.619242455354414,
+   "z_L1scale_median": 23.643271865342623,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_helmholtz_popular_lectures.txt",
+   "words": 66655,
+   "z_own_median": 29.54103810884781,
+   "z_own_min": 16.273628836224727,
+   "z_L1scale_median": 30.0652610064626,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_herschel_preliminary_discourse.txt",
+   "words": 99019,
+   "z_own_median": 32.60162822255289,
+   "z_own_min": 18.54752233918599,
+   "z_L1scale_median": 33.626922237571854,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_huygens_treatise_light.txt",
+   "words": 37857,
+   "z_own_median": 29.186577279005274,
+   "z_own_min": 19.925094925476223,
+   "z_L1scale_median": 29.773354006728326,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_jevons_principles_science.txt",
+   "words": 284274,
+   "z_own_median": 31.128827046980824,
+   "z_own_min": 21.190437050994465,
+   "z_L1scale_median": 30.921998722863627,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_laplace_probabilities.txt",
+   "words": 52434,
+   "z_own_median": 41.0954487700014,
+   "z_own_min": 27.316666696084695,
+   "z_L1scale_median": 43.54824178860369,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_newton_opticks.txt",
+   "words": 99243,
+   "z_own_median": 32.8436846331933,
+   "z_own_min": 19.54953219688882,
+   "z_L1scale_median": 30.80365154434394,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_poincare_foundations_science.txt",
+   "words": 197237,
+   "z_own_median": 20.87221739483486,
+   "z_own_min": 13.822467791123207,
+   "z_L1scale_median": 22.51947836533693,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mathscience_whewell_inductive_sciences.txt",
+   "words": 461577,
+   "z_own_median": 34.73199951522234,
+   "z_own_min": 20.05316936008137,
+   "z_L1scale_median": 35.121908136873174,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_cloud_unknowing.txt",
+   "words": 47137,
+   "z_own_median": 16.10276993525053,
+   "z_own_min": 11.540848566272597,
+   "z_L1scale_median": 16.552657286858775,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_dark_night_soul.txt",
+   "words": 183303,
+   "z_own_median": 25.560481867245308,
+   "z_own_min": 13.61482085741428,
+   "z_L1scale_median": 24.13131843311512,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_eckhart_sermons.txt",
+   "words": 242757,
+   "z_own_median": 15.009030050744578,
+   "z_own_min": 7.5672424535382214,
+   "z_L1scale_median": 15.043725660569526,
+   "frac_lt_10": 0.2
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_gitanjali.txt",
+   "words": 14527,
+   "z_own_median": 21.721623734094102,
+   "z_own_min": 16.281157291956102,
+   "z_L1scale_median": 22.619871295168846,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_imitation_of_christ.txt",
+   "words": 62643,
+   "z_own_median": 13.048003893783786,
+   "z_own_min": 6.961343450379182,
+   "z_L1scale_median": 11.31398624318896,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_julian_norwich.txt",
+   "words": 81536,
+   "z_own_median": 20.181246378823737,
+   "z_own_min": 12.081264885603787,
+   "z_L1scale_median": 20.775634759233455,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_masnavi_whinfield.txt",
+   "words": 117600,
+   "z_own_median": 20.783329904401594,
+   "z_own_min": 14.011663247213017,
+   "z_L1scale_median": 21.270823927140192,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/mysticism_poetry_voice_of_silence.txt",
+   "words": 15088,
+   "z_own_median": 22.327145523335115,
+   "z_own_min": 15.433535924511924,
+   "z_L1scale_median": 21.343212015988676,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/norse_gawain_weston.txt",
+   "words": 22087,
+   "z_own_median": 23.554291160406194,
+   "z_own_min": 16.877563337624867,
+   "z_L1scale_median": 21.63048341423679,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/norse_grettissaga.txt",
+   "words": 70961,
+   "z_own_median": 11.691965164373727,
+   "z_own_min": 6.614339452233654,
+   "z_L1scale_median": 11.591095864033786,
+   "frac_lt_10": 0.25
+  },
+  {
+   "text": "data/keys/campaign13/norse_heimskringla_laing.txt",
+   "words": 306377,
+   "z_own_median": 14.044955037415878,
+   "z_own_min": 8.391833842655243,
+   "z_L1scale_median": 13.88424959853857,
+   "frac_lt_10": 0.1
+  },
+  {
+   "text": "data/keys/campaign13/norse_kalevala_crawford.txt",
+   "words": 141512,
+   "z_own_median": 34.92659064450289,
+   "z_own_min": 21.92464344680794,
+   "z_L1scale_median": 33.95131156651546,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/norse_kalevala_kirby.txt",
+   "words": 81487,
+   "z_own_median": 39.25927011478137,
+   "z_own_min": 29.223416845648828,
+   "z_L1scale_median": 38.44098438288572,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/norse_njalsaga_dasent.txt",
+   "words": 141032,
+   "z_own_median": 11.91216185685967,
+   "z_own_min": 6.786336991335743,
+   "z_L1scale_median": 11.616043376453252,
+   "frac_lt_10": 0.3
+  },
+  {
+   "text": "data/keys/campaign13/norse_poeticedda.txt",
+   "words": 143314,
+   "z_own_median": 23.70124370277051,
+   "z_own_min": 13.857023528387645,
+   "z_L1scale_median": 22.66721363570731,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/norse_proseedda_brodeur.txt",
+   "words": 65019,
+   "z_own_median": 14.690475659368232,
+   "z_own_min": 7.205097886095836,
+   "z_L1scale_median": 14.511532102153312,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/norse_volsungasaga_morris.txt",
+   "words": 57731,
+   "z_own_median": 12.151023619187745,
+   "z_own_min": 5.282275984360853,
+   "z_L1scale_median": 12.151052568924637,
+   "frac_lt_10": 0.25
+  },
+  {
+   "text": "data/keys/campaign13/occult_barrett_magus_v2.txt",
+   "words": 58810,
+   "z_own_median": 30.277797437638718,
+   "z_own_min": 14.029086896322664,
+   "z_L1scale_median": 26.809382425962838,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_crowley_book_of_lies.txt",
+   "words": 23660,
+   "z_own_median": 113.9726927957714,
+   "z_own_min": 11.986826569805773,
+   "z_L1scale_median": 113.79605336817686,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_crowley_book_of_thoth.txt",
+   "words": 104051,
+   "z_own_median": 33.44664525730786,
+   "z_own_min": 25.977584255754774,
+   "z_L1scale_median": 33.551232183386134,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_crowley_liber777.txt",
+   "words": 31438,
+   "z_own_median": 22.356977392814258,
+   "z_own_min": 13.30647731672409,
+   "z_L1scale_median": 22.995024538793793,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_enochian_calls.txt",
+   "words": 8885,
+   "z_own_median": 32.73757298293824,
+   "z_own_min": 24.619371560772414,
+   "z_L1scale_median": 33.98165715511189,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_levi_history_of_magic.txt",
+   "words": 209425,
+   "z_own_median": 30.213232837390883,
+   "z_own_min": 23.358321462184385,
+   "z_L1scale_median": 30.93067276170333,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_levi_transcendental_doctrine.txt",
+   "words": 149126,
+   "z_own_median": 33.484285065148775,
+   "z_own_min": 25.87768583920172,
+   "z_L1scale_median": 33.274576358197486,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_mathers_goetia_crowley.txt",
+   "words": 43374,
+   "z_own_median": 27.44408286783281,
+   "z_own_min": 11.87260520701986,
+   "z_L1scale_median": 27.689589876279065,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/occult_regardie_golden_dawn_vol1.txt",
+   "words": 62782,
+   "z_own_median": 39.69434808890162,
+   "z_own_min": 21.618970468703548,
+   "z_L1scale_median": 35.001845527678384,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/pg75994.txt",
+   "words": 40744,
+   "z_own_median": 22.343575778013815,
+   "z_own_min": 17.304102722198177,
+   "z_L1scale_median": 22.261599678857245,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_berkeley_principles.txt",
+   "words": 37185,
+   "z_own_median": 21.49629638351192,
+   "z_own_min": 15.767017133136784,
+   "z_L1scale_median": 21.614187127828153,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_boethius_consolation.txt",
+   "words": 42919,
+   "z_own_median": 15.32247662769816,
+   "z_own_min": 9.526033246873004,
+   "z_L1scale_median": 15.064480433583027,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_descartes_meditations.txt",
+   "words": 33765,
+   "z_own_median": 18.110814159493803,
+   "z_own_min": 11.045551446535548,
+   "z_L1scale_median": 17.652973478427676,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_hume_enquiry.txt",
+   "words": 57266,
+   "z_own_median": 32.39475404658246,
+   "z_own_min": 26.801963701514516,
+   "z_L1scale_median": 33.76153241495093,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_nietzsche_bge.txt",
+   "words": 64081,
+   "z_own_median": 24.661779029018277,
+   "z_own_min": 14.736818289330333,
+   "z_L1scale_median": 22.98586791827642,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_plato_republic.txt",
+   "words": 217249,
+   "z_own_median": 25.99607676025915,
+   "z_own_min": 16.48904533099729,
+   "z_L1scale_median": 25.358557514660163,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/philosophy_spinoza_ethics.txt",
+   "words": 89110,
+   "z_own_median": 30.40013432385602,
+   "z_own_min": 13.324433000071327,
+   "z_L1scale_median": 29.131800273059774,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_analects_confucius_legge.txt",
+   "words": 29124,
+   "z_own_median": 27.94670096841469,
+   "z_own_min": 16.84450683097382,
+   "z_L1scale_median": 26.47216795087006,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_book_of_mormon.txt",
+   "words": 269344,
+   "z_own_median": 22.665734922616686,
+   "z_own_min": 13.930073983360822,
+   "z_L1scale_median": 23.33044813412333,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_bookofdead_budge.txt",
+   "words": 12772,
+   "z_own_median": 34.084700219705354,
+   "z_own_min": 27.046087149845267,
+   "z_L1scale_median": 32.73123009678817,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_popol_vuh.txt",
+   "words": 12791,
+   "z_own_median": 29.386768931644283,
+   "z_own_min": 22.869511502002386,
+   "z_L1scale_median": 30.489368285314274,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_quran_pickthall.txt",
+   "words": 421208,
+   "z_own_median": 14.09810621279894,
+   "z_own_min": 7.958743731792628,
+   "z_L1scale_median": 15.074156088922589,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/scripture_quran_rodwell.txt",
+   "words": 201271,
+   "z_own_median": 14.073849528239908,
+   "z_own_min": 9.61444986186824,
+   "z_L1scale_median": 13.499820827984681,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/keys/campaign13/scripture_upanishads_muller_v1.txt",
+   "words": 17802,
+   "z_own_median": 24.243964641853488,
+   "z_own_min": 17.887084471286894,
+   "z_L1scale_median": 22.54711850912451,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/campaign13/scripture_upanishads_sbe.txt",
+   "words": 181210,
+   "z_own_median": 12.343491788957236,
+   "z_own_min": 6.31069308819266,
+   "z_L1scale_median": 13.366157849310476,
+   "frac_lt_10": 0.25
+  },
+  {
+   "text": "data/keys/book_of_the_law.txt",
+   "words": 6069,
+   "z_own_median": 14.826281623909537,
+   "z_own_min": 12.444491207470307,
+   "z_L1scale_median": 14.659374175642071,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/king_in_yellow.txt",
+   "words": 72598,
+   "z_own_median": 19.913666793809035,
+   "z_own_min": 12.39918614197588,
+   "z_L1scale_median": 21.00215887241054,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/mabinogion.txt",
+   "words": 107933,
+   "z_own_median": 18.2121194813953,
+   "z_own_min": 11.81743419659632,
+   "z_L1scale_median": 16.333791784882905,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/keys/self_reliance.txt",
+   "words": 10195,
+   "z_own_median": 23.75511680314179,
+   "z_own_min": 14.570547511307234,
+   "z_L1scale_median": 24.109621806627956,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/kjv.txt",
+   "words": 790412,
+   "z_own_median": 19.678397149217496,
+   "z_own_min": 11.702934721882151,
+   "z_L1scale_median": 19.21326529551534,
+   "frac_lt_10": 0.0
+  },
+  {
+   "text": "data/moby.txt",
+   "words": 216631,
+   "z_own_median": 14.362558377008456,
+   "z_own_min": 6.2704147676787985,
+   "z_L1scale_median": 13.401940329885774,
+   "frac_lt_10": 0.15
+  },
+  {
+   "text": "data/pride.txt",
+   "words": 127864,
+   "z_own_median": 18.169108174440403,
+   "z_own_min": 9.236528750178342,
+   "z_L1scale_median": 17.04082687977543,
+   "frac_lt_10": 0.05
+  },
+  {
+   "text": "data/war.txt",
+   "words": 576803,
+   "z_own_median": 18.796985724897397,
+   "z_own_min": 11.207135020741948,
+   "z_L1scale_median": 18.423283057654803,
+   "frac_lt_10": 0.0
+  }
+ ]
+}

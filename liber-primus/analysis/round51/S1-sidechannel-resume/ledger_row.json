@@ -1,0 +1,32 @@
+{
+ "id": "R51-S1-SIDECHANNEL-RESUME",
+ "round": "51/S1-sidechannel-resume",
+ "lane": "round51/S1-sidechannel-resume",
+ "date": "2026-12-21",
+ "status": "negative",
+ "hypothesis": "Continuation of R50-L1: LP2's printed word spacing is seeded-PRNG output, either (a) i.i.d. length draws through an unknown table or (b) Fisher-Yates shuffle(s) of the true letter-count lengths. This lane covers R50-L1's not-covered generators, seed spaces, sub-unit shuffles, and Python 3 / numpy shuffles.",
+ "threshold": "Unchanged from R50-L1, fixed in advance. (a) sg.c byte-identical: stage 1 E<=3/64 words (interval, offsets 0..15) or <=3 violations/256 words (bin, 42 n's, + mod-bin); crosser E or V <=12 over 1,024 words. (b) unshuffle MI z>=10 crosser, stage-1 print z>=7; Addendum B adds R1's family-wise bar z>=8.4 as a 'candidate' list (not a crosser).",
+ "threshold_fixed_in_advance": true,
+ "positive_control": "passed",
+ "control_detail": "validate_sh2.json ALL_OK. Forward shuffles equal real CPython 3.14 random.shuffle, numpy 2.4.6 RandomState.shuffle, perl List::Util 1.63 shuffle, PHP5 shuffle on the real glibc stream, and the py2.7 algorithm, plus per-section cont/reseed references. plant_s1.json: sg 24/24 SMALL-seed plants recovered over 9 generators x {interval, bin, mod-bin}; the 1 extra pass is glibc seed 0, which is an alias of seed 1 (srandom(0)=srandom(1), verified). sh2 30/30 plants over 5 generators x 6 configs (English letter-count lengths) recovered at the exact seed at z 16.5-32.4; wrong-seed max 6.25 in 600k.",
+ "null": "sg: no wrong seed survived more than 30 of the 64 interval words in 1.3e9 seeds. Unshuffle: 20,000 within-unit permutations per config (nulls.json); printed order z 0.04-0.29. Over 1.05e8 config-seed scores, 15 reached z>=7 and the max was 8.02.",
+ "result": "Negative. 0 crossers. (a) i.i.d. draw->length, 1.32e9 seed-runs (1.5e10 interval + 5.9e10 bin tests), 0 stage-1 passes: Perl/drand48, glibc, PHP5 mt_rand (now full TIME), numpy init_genrand res53, mt32, bash 4.2/5.0, MSVC over full TIME and SMALL [0,2^25); py27 over SMALL; interleave mode 1 for py27/php5/d48/glibc/mtg53 over TIME and SMALL. (b) Unshuffle: py27, py3, numpy, Perl and PHP5 over [0,2^20) plus YYYYMMDD 2012-14 x 7 configs (whole / 8-section continuing / 8-section reseeded / 55-page continuing; join and page-split segmentation), max z 8.02; Perl and PHP5 whole-text over [2^20,2^25), max 7.74; py27 whole-text [2^20,3.1M), max 6.57.",
+ "coverage": "i.i.d.: 9 generators x (int(time) 2012-01-01..2014-02-01 U [0,2^25)), mode 0; mode 1 for 5 generators. Unshuffle: listed above. Unshuffle power is about 1 for novel-like prose only. For LP1-register plaintext a correct seed scores z 3.2+-4.1 (R51-R1 4b), so P(z>=10) is about 0.05-0.09 and those cells are effectively uncovered for a Cicada-register plaintext. The i.i.d. test is exact and independent of the plaintext.",
+ "not_covered": [
+  "unshuffle py3/np over TIME; py27 SMALL-B beyond 3.1M; py3/np SMALL-B; section/page configs over TIME and SMALL-B",
+  "unshuffle for any plaintext with weak length order, incl. LP1-register (power ~0.05-0.1 at bar 10): applies to R50 cells as well",
+  "per-section independent seeds (no power), per-page reseed, per-sentence/line or two-pass shuffles",
+  "i.i.d. mode 1 for mt32/bash/msvc; mode 2; key-filter-redraw interleaves; spacing drawn after the whole keystream",
+  "Python 3 randrange/randint/choice (getrandbits rejection), numpy randint/choice masks, PHP>=7.1 range scaling, bin n>256",
+  "page-split segmentation for the i.i.d. test; seeds outside TIME U SMALL (full 2^32); urandom/auto/float-time/ms/PID seedings"
+ ],
+ "three_conditionals": {
+  "key_space": "i.i.d.: 9 generators x (TIME U [0,2^25)) integer seeds; unshuffle: 5 shuffles x ([0,2^20) U dates) x 7 configs + d48/glibc whole [2^20,2^25)",
+  "transition_model": "i.i.d. step/bin lookup draws (own stream offset 0..15, or 1 length + L key draws per word), or Fisher-Yates per unit (whole/section/page, continuing or reseeded) of the true lengths",
+  "adjudicator_register": "none for i.i.d. (exact). Unshuffle uses adjacent length-order MI, which is strong in novel prose and weak in LP1 register, so its negatives are conditional on the register."
+ },
+ "evidence": "analysis/round51/S1-sidechannel-resume/RESULTS.md, results.json, plant_s1.json, validate_sh2.json, nulls.json, units.json, out/*.txt, progress.log",
+ "reproduce": "cd analysis/round51/S1-sidechannel-resume; python -X utf8 units.py; python -X utf8 nulls.py; (WSL) gcc -O3 -march=native -fopenmp -o sg sg.c && gcc -O3 -march=native -fopenmp -o sh2 sh2.c -lm && gcc -O2 -o refgen refgen.c; (WSL) python3 validate_sh2.py; python3 plant_s1.py all; ./queue.sh Q1; ./queue3.sh; ./queue5.sh (runs queue4.sh after); python -X utf8 aggregate.py",
+ "reopens_if": "Evidence for an uncovered seeding/generator or draw primitive (Python 3 randrange, numpy randint); evidence that the plaintext has strong word-length order (then unshuffle cells become informative); or a sub-unit or interleave model not listed.",
+ "notes": "Coordinator re-prioritisation at 21:22 (R1 power finding): unshuffle was deprioritised in favour of the exact i.i.d. test. Queues were stopped at the budget at 23:58 (2026-12-21). The machine was shared at load 16-20, and the lane used 2 threads."
+}

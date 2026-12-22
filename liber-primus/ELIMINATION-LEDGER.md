@@ -1482,6 +1482,24 @@ Record: `analysis/round49/SYNTHESIS.md`; rows `R49-*` in `LEDGER.json`.
 | R49-W1-LENORDER-REGISTERS | word-length order of LP2's spacing vs 10 registers | measured: less order than 79/80 prose windows |
 | R49-W2-LENMATCH-LIBRARY | LP2's length sequence copied from a library text | negative (0 runs ≥ 14 in 106 texts) |
 
+## Round 51 (2026-12-22) — LETTER-WISE INSTRUMENTS
+
+Record: `analysis/round51/PAPER.md`; rows `R51-*` in `LEDGER.json`.
+
+| row | what | verdict |
+|---|---|---|
+| R51-D1-M3L-DECODER-READJUDICATION | M3L-aware decoder power; 14.67 M trials at L=240 (numeric streams EN/LA, LP1 keys, hashed phrases) | negative (best z 5.48 vs bar 9.51; M3L prior adds ~5 % only at 24-36 runes) |
+| R51-I1-LETTERWISE-REGISTERS | EN_LETTER + LA_LETTER → panel-R51-14, `pf_v4_14`, bar14 | measured |
+| R51-I1-STANDING-POWER-LETTERWISE | standing pipeline on letter-wise M3L/coin plants | measured: 358/360, margin −1.3 to −3.8; no standing ≥60-rune negative voided |
+| R51-I1-SKELETON-LETTERCOUNT | R8 skeleton with letter counts | negative (565/2,896, chance) |
+| R51-I1-MULTISET-LETTERCOUNT | R45-W1 multiset + 2-length share with letter counts | measured (G 29.9 p 0.86; no 2-length deficit, p 0.14) |
+| R51-I1-PRINTED-LENGTH-INVENTORY | which rows assume in-order rune-counted spacing | audit: word-indexed schedule rows conditional on in-order spacing (power 0 under M3L shuffle) |
+| R51-T1-T7-WORDDENSITY-LEAKFINGERPRINT | T7 from register/style mixtures; leak fingerprint of 17 encoders | negative (best p 0.001); partial-reset lead post hoc only |
+| R51-S1-SIDECHANNEL-RESUME | spacing as PRNG output: draw→length 1.32e9 seeds × 9 generators; unshuffle 5 generators × 7 layouts | negative, 0 passes (unshuffle covers novel-like prose only) |
+| R51-R1-REDTEAM-ROUND50 | attack on Round 50 headlines | letter counts NO-ERROR-FOUND; "only M3L fits" and unshuffle power FOUND-ERROR; OEIS power 0.69 |
+
+> **Round 51 corrections to Round 50 (rows above kept as written):** R50-L3's "M3L is the only program that fits" is overstated (R51-R1); R50-L1's unshuffle negatives cover novel-like prose plaintext only; R50-L4's power is 0.69 letter-wise, not ~0.75.
+
 ## Round 50 (2026-12-21) — FRESH EYES
 
 Record: `analysis/round50/PAPER.md`; rows `R50-*` in `LEDGER.json`.

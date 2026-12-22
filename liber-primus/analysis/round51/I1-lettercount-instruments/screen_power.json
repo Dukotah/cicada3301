@@ -1,0 +1,573 @@
+{
+ "design": "R51 I1 M-A: natural-rate head-screen power of pf_v4_12 (frozen) and pf_v4_14 (frozen_op14) on letter-wise plants.\n500 plants per source x relation x encoder (bash 4.2 LP64/ILP32 alternating, R37 design), only filter = realised C[:40]\ndoublet-free, pass = either relation's threshold.  Encoders: M3L (lw.enc_m3l) and coin (R37's enc_exact/enc_pair, supp .83).\nReferences reproducing R37: EN_MODERN / LATIN test halves of panel-R36 under coin.   -> screen_power.json",
+ "thr12": {
+  "a1": 7.415484498169669,
+  "a2": 7.44123863293707
+ },
+ "thr14": {
+  "a1": 7.589724176270695,
+  "a2": 7.566748313565104
+ },
+ "cells": {
+  "EN_LETTER|m3l|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.406,
+   "pf_v4_12": {
+    "hits": 491,
+    "power": 0.982,
+    "wilson95": [
+     0.9661,
+     0.9905
+    ],
+    "skip_free_power": 0.9966,
+    "with_skip_power": 0.9606,
+    "a1_median": 20.881,
+    "a2_median": 18.171
+   },
+   "pf_v4_14": {
+    "hits": 496,
+    "power": 0.992,
+    "wilson95": [
+     0.9796,
+     0.9969
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9803,
+    "a1_median": 25.991,
+    "a2_median": 22.53
+   }
+  },
+  "EN_LETTER|m3l|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.474,
+   "pf_v4_12": {
+    "hits": 489,
+    "power": 0.978,
+    "wilson95": [
+     0.961,
+     0.9877
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9536,
+    "a1_median": 19.937,
+    "a2_median": 20.61
+   },
+   "pf_v4_14": {
+    "hits": 495,
+    "power": 0.99,
+    "wilson95": [
+     0.9768,
+     0.9957
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9789,
+    "a1_median": 25.218,
+    "a2_median": 26.2
+   }
+  },
+  "EN_LETTER|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.424,
+   "pf_v4_12": {
+    "hits": 497,
+    "power": 0.994,
+    "wilson95": [
+     0.9825,
+     0.998
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9858,
+    "a1_median": 20.579,
+    "a2_median": 17.574
+   },
+   "pf_v4_14": {
+    "hits": 498,
+    "power": 0.996,
+    "wilson95": [
+     0.9855,
+     0.9989
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9906,
+    "a1_median": 25.963,
+    "a2_median": 22.385
+   }
+  },
+  "EN_LETTER|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.436,
+   "pf_v4_12": {
+    "hits": 484,
+    "power": 0.968,
+    "wilson95": [
+     0.9487,
+     0.9802
+    ],
+    "skip_free_power": 0.9965,
+    "with_skip_power": 0.9312,
+    "a1_median": 19.381,
+    "a2_median": 20.204
+   },
+   "pf_v4_14": {
+    "hits": 488,
+    "power": 0.976,
+    "wilson95": [
+     0.9585,
+     0.9862
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.945,
+    "a1_median": 24.315,
+    "a2_median": 25.274
+   }
+  },
+  "KJV_LETTER|m3l|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.458,
+   "pf_v4_12": {
+    "hits": 497,
+    "power": 0.994,
+    "wilson95": [
+     0.9825,
+     0.998
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9869,
+    "a1_median": 20.845,
+    "a2_median": 16.567
+   },
+   "pf_v4_14": {
+    "hits": 498,
+    "power": 0.996,
+    "wilson95": [
+     0.9855,
+     0.9989
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9913,
+    "a1_median": 25.525,
+    "a2_median": 21.78
+   }
+  },
+  "KJV_LETTER|m3l|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.474,
+   "pf_v4_12": {
+    "hits": 489,
+    "power": 0.978,
+    "wilson95": [
+     0.961,
+     0.9877
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9536,
+    "a1_median": 19.948,
+    "a2_median": 20.987
+   },
+   "pf_v4_14": {
+    "hits": 492,
+    "power": 0.984,
+    "wilson95": [
+     0.9687,
+     0.9919
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9662,
+    "a1_median": 24.514,
+    "a2_median": 25.374
+   }
+  },
+  "KJV_LETTER|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.464,
+   "pf_v4_12": {
+    "hits": 488,
+    "power": 0.976,
+    "wilson95": [
+     0.9585,
+     0.9862
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9483,
+    "a1_median": 20.556,
+    "a2_median": 17.617
+   },
+   "pf_v4_14": {
+    "hits": 489,
+    "power": 0.978,
+    "wilson95": [
+     0.961,
+     0.9877
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9526,
+    "a1_median": 25.344,
+    "a2_median": 21.707
+   }
+  },
+  "KJV_LETTER|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.472,
+   "pf_v4_12": {
+    "hits": 487,
+    "power": 0.974,
+    "wilson95": [
+     0.956,
+     0.9847
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9449,
+    "a1_median": 19.447,
+    "a2_median": 20.633
+   },
+   "pf_v4_14": {
+    "hits": 489,
+    "power": 0.978,
+    "wilson95": [
+     0.961,
+     0.9877
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9534,
+    "a1_median": 23.822,
+    "a2_median": 24.789
+   }
+  },
+  "LA_LETTER|m3l|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.488,
+   "pf_v4_12": {
+    "hits": 492,
+    "power": 0.984,
+    "wilson95": [
+     0.9687,
+     0.9919
+    ],
+    "skip_free_power": 0.9922,
+    "with_skip_power": 0.9754,
+    "a1_median": 23.575,
+    "a2_median": 18.76
+   },
+   "pf_v4_14": {
+    "hits": 495,
+    "power": 0.99,
+    "wilson95": [
+     0.9768,
+     0.9957
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9795,
+    "a1_median": 25.212,
+    "a2_median": 21.058
+   }
+  },
+  "LA_LETTER|m3l|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.506,
+   "pf_v4_12": {
+    "hits": 484,
+    "power": 0.968,
+    "wilson95": [
+     0.9487,
+     0.9802
+    ],
+    "skip_free_power": 0.9838,
+    "with_skip_power": 0.9526,
+    "a1_median": 21.517,
+    "a2_median": 23.097
+   },
+   "pf_v4_14": {
+    "hits": 484,
+    "power": 0.968,
+    "wilson95": [
+     0.9487,
+     0.9802
+    ],
+    "skip_free_power": 0.9838,
+    "with_skip_power": 0.9526,
+    "a1_median": 23.628,
+    "a2_median": 25.212
+   }
+  },
+  "LA_LETTER|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.516,
+   "pf_v4_12": {
+    "hits": 492,
+    "power": 0.984,
+    "wilson95": [
+     0.9687,
+     0.9919
+    ],
+    "skip_free_power": 0.9917,
+    "with_skip_power": 0.9767,
+    "a1_median": 23.201,
+    "a2_median": 17.677
+   },
+   "pf_v4_14": {
+    "hits": 495,
+    "power": 0.99,
+    "wilson95": [
+     0.9768,
+     0.9957
+    ],
+    "skip_free_power": 0.9917,
+    "with_skip_power": 0.9884,
+    "a1_median": 25.127,
+    "a2_median": 19.786
+   }
+  },
+  "LA_LETTER|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.436,
+   "pf_v4_12": {
+    "hits": 486,
+    "power": 0.972,
+    "wilson95": [
+     0.9536,
+     0.9832
+    ],
+    "skip_free_power": 0.9823,
+    "with_skip_power": 0.9587,
+    "a1_median": 22.505,
+    "a2_median": 23.517
+   },
+   "pf_v4_14": {
+    "hits": 492,
+    "power": 0.984,
+    "wilson95": [
+     0.9687,
+     0.9919
+    ],
+    "skip_free_power": 0.9965,
+    "with_skip_power": 0.9679,
+    "a1_median": 24.537,
+    "a2_median": 25.567
+   }
+  },
+  "EN_DIGRAPH|m3l|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.46,
+   "pf_v4_12": {
+    "hits": 497,
+    "power": 0.994,
+    "wilson95": [
+     0.9825,
+     0.998
+    ],
+    "skip_free_power": 0.9963,
+    "with_skip_power": 0.9913,
+    "a1_median": 23.86,
+    "a2_median": 20.28
+   },
+   "pf_v4_14": {
+    "hits": 497,
+    "power": 0.994,
+    "wilson95": [
+     0.9825,
+     0.998
+    ],
+    "skip_free_power": 0.9963,
+    "with_skip_power": 0.9913,
+    "a1_median": 24.032,
+    "a2_median": 20.305
+   }
+  },
+  "EN_DIGRAPH|m3l|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.432,
+   "pf_v4_12": {
+    "hits": 491,
+    "power": 0.982,
+    "wilson95": [
+     0.9661,
+     0.9905
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9583,
+    "a1_median": 23.355,
+    "a2_median": 24.168
+   },
+   "pf_v4_14": {
+    "hits": 491,
+    "power": 0.982,
+    "wilson95": [
+     0.9661,
+     0.9905
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9583,
+    "a1_median": 23.512,
+    "a2_median": 24.406
+   }
+  },
+  "EN_DIGRAPH|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.438,
+   "pf_v4_12": {
+    "hits": 493,
+    "power": 0.986,
+    "wilson95": [
+     0.9714,
+     0.9932
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.968,
+    "a1_median": 23.839,
+    "a2_median": 20.44
+   },
+   "pf_v4_14": {
+    "hits": 493,
+    "power": 0.986,
+    "wilson95": [
+     0.9714,
+     0.9932
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.968,
+    "a1_median": 23.943,
+    "a2_median": 20.519
+   }
+  },
+  "EN_DIGRAPH|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.442,
+   "pf_v4_12": {
+    "hits": 495,
+    "power": 0.99,
+    "wilson95": [
+     0.9768,
+     0.9957
+    ],
+    "skip_free_power": 0.9964,
+    "with_skip_power": 0.9819,
+    "a1_median": 22.983,
+    "a2_median": 24.254
+   },
+   "pf_v4_14": {
+    "hits": 495,
+    "power": 0.99,
+    "wilson95": [
+     0.9768,
+     0.9957
+    ],
+    "skip_free_power": 0.9964,
+    "with_skip_power": 0.9819,
+    "a1_median": 23.209,
+    "a2_median": 24.398
+   }
+  },
+  "EN_MODERN_R36|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.494,
+   "pf_v4_12": {
+    "hits": 494,
+    "power": 0.988,
+    "wilson95": [
+     0.9741,
+     0.9945
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9757,
+    "a1_median": 23.978,
+    "a2_median": 19.146
+   },
+   "pf_v4_14": {
+    "hits": 494,
+    "power": 0.988,
+    "wilson95": [
+     0.9741,
+     0.9945
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9757,
+    "a1_median": 24.144,
+    "a2_median": 19.246
+   }
+  },
+  "EN_MODERN_R36|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.536,
+   "pf_v4_12": {
+    "hits": 498,
+    "power": 0.996,
+    "wilson95": [
+     0.9855,
+     0.9989
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9925,
+    "a1_median": 23.014,
+    "a2_median": 24.324
+   },
+   "pf_v4_14": {
+    "hits": 498,
+    "power": 0.996,
+    "wilson95": [
+     0.9855,
+     0.9989
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9925,
+    "a1_median": 23.045,
+    "a2_median": 24.41
+   }
+  },
+  "LATIN_R36|coin|keyskip1": {
+   "n": 500,
+   "frac_with_skip": 0.522,
+   "pf_v4_12": {
+    "hits": 492,
+    "power": 0.984,
+    "wilson95": [
+     0.9687,
+     0.9919
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.9693,
+    "a1_median": 24.541,
+    "a2_median": 19.791
+   },
+   "pf_v4_14": {
+    "hits": 494,
+    "power": 0.988,
+    "wilson95": [
+     0.9741,
+     0.9945
+    ],
+    "skip_free_power": 1.0,
+    "with_skip_power": 0.977,
+    "a1_median": 24.855,
+    "a2_median": 20.304
+   }
+  },
+  "LATIN_R36|coin|keyskip2": {
+   "n": 500,
+   "frac_with_skip": 0.486,
+   "pf_v4_12": {
+    "hits": 487,
+    "power": 0.974,
+    "wilson95": [
+     0.956,
+     0.9847
+    ],
+    "skip_free_power": 0.9922,
+    "with_skip_power": 0.9547,
+    "a1_median": 22.84,
+    "a2_median": 23.805
+   },
+   "pf_v4_14": {
+    "hits": 491,
+    "power": 0.982,
+    "wilson95": [
+     0.9661,
+     0.9905
+    ],
+    "skip_free_power": 0.9922,
+    "with_skip_power": 0.9712,
+    "a1_median": 23.259,
+    "a2_median": 24.326
+   }
+  }
+ }
+}

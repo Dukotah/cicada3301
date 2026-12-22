@@ -1,0 +1,111 @@
+{
+ "n_survivors": {
+  "12": 1304,
+  "14": 1299
+ },
+ "cells": {
+  "keyskip1|L120": {
+   "n12": 1304,
+   "n14": 1299,
+   "median12": 2.816,
+   "median14": 2.863,
+   "q99_12": 4.589,
+   "q99_14": 4.64,
+   "max12": 5.3677,
+   "max14": 5.3677,
+   "argmax_new_register_frac14": 0.1186,
+   "N=1e6": {
+    "gumbel12_this_run": 9.2693,
+    "gumbel14_this_run": 9.4825,
+    "shift": 0.2132,
+    "shift_boot_se": 0.6299,
+    "bar_of_record12": 10.4645,
+    "bar14": 10.6777
+   },
+   "N=131786": {
+    "gumbel12_this_run": 8.5926,
+    "gumbel14_this_run": 8.7824,
+    "shift": 0.1898,
+    "shift_boot_se": 0.5328,
+    "bar_of_record12": 9.6325,
+    "bar14": 9.8223
+   }
+  },
+  "keyskip1|L240": {
+   "n12": 448,
+   "n14": 449,
+   "median12": 3.3743,
+   "median14": 3.4323,
+   "q99_12": 5.006,
+   "q99_14": 5.038,
+   "max12": 5.8331,
+   "max14": 5.8331,
+   "argmax_new_register_frac14": 0.1225,
+   "N=1e6": {
+    "gumbel12_this_run": 10.3146,
+    "gumbel14_this_run": 10.3928,
+    "shift": 0.0782,
+    "shift_boot_se": 1.1284,
+    "bar_of_record12": 10.0529,
+    "bar14": 10.1311
+   }
+  },
+  "keyskip2|L120": {
+   "n12": 1304,
+   "n14": 1299,
+   "median12": 2.8189,
+   "median14": 2.8681,
+   "q99_12": 4.726,
+   "q99_14": 4.785,
+   "max12": 5.4675,
+   "max14": 5.4675,
+   "argmax_new_register_frac14": 0.1209,
+   "N=1e6": {
+    "gumbel12_this_run": 9.8208,
+    "gumbel14_this_run": 9.9417,
+    "shift": 0.1209,
+    "shift_boot_se": 0.6643,
+    "bar_of_record12": 10.4856,
+    "bar14": 10.6065
+   },
+   "N=131786": {
+    "gumbel12_this_run": 9.07,
+    "gumbel14_this_run": 9.1832,
+    "shift": 0.1133,
+    "shift_boot_se": 0.5626,
+    "bar_of_record12": 9.6549,
+    "bar14": 9.7681
+   }
+  },
+  "keyskip2|L240": {
+   "n12": 448,
+   "n14": 449,
+   "median12": 3.4163,
+   "median14": 3.4153,
+   "q99_12": 4.86,
+   "q99_14": 4.941,
+   "max12": 5.4098,
+   "max14": 5.4098,
+   "argmax_new_register_frac14": 0.1269,
+   "N=1e6": {
+    "gumbel12_this_run": 9.3172,
+    "gumbel14_this_run": 10.0729,
+    "shift": 0.7557,
+    "shift_boot_se": 0.9052,
+    "bar_of_record12": 10.3539,
+    "bar14": 11.1096
+   }
+  }
+ },
+ "harness_check_median12_L120_vs_R41": {
+  "keyskip1": [
+   2.816,
+   2.809
+  ],
+  "keyskip2": [
+   2.8189,
+   2.828
+  ]
+ },
+ "harness_check_pass_0.15": true
+}

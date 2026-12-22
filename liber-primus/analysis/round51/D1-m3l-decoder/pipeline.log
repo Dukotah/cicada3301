@@ -1,0 +1,70 @@
+calib en 24 [-140.33889231921984, 11.502437371866115]
+calib en 48 [-280.71530369519536, 16.351656873459678]
+calib en 96 [-560.7178962988118, 22.915744937045044]
+calib en 240 [-1401.346271298851, 36.15895821900827]
+calib en 480 [-2803.508168134312, 51.168898473165086]
+calib en 960 [-5604.546605983898, 72.81002351974077]
+calib la 24 [-136.43054121636314, 11.706813982884482]
+calib la 48 [-272.9464181240866, 16.54621898916527]
+calib la 96 [-546.2046663364035, 23.455514538639754]
+calib la 240 [-1365.5510813557942, 36.87104465302164]
+calib la 480 [-2731.570356057844, 52.170471460130095]
+calib la 960 [-5463.117213795482, 73.7124491038641]
+PC phi_primes 11777 12177 1 id -> 27.5061 12177 1 id True
+PC phi_primes 10963 11990 -1 atbash -> 25.8817 11990 -1 atbash True
+PC phi_primes 5102 5204 1 id -> 26.3917 5204 1 id True
+PC primes_m1 3612 47 1 id -> 25.9553 47 1 id True
+PC primes_m1 9640 10302 -1 atbash -> 25.7924 10302 -1 atbash True
+PC primes_m1 1541 1708 -1 id -> 27.9509 1708 -1 id True
+PC gp_DIVINITY 9519 1 1 id -> 27.0653 1 1 id True
+PC gp_DIVINITY 11503 2 1 atbash -> 26.1521 2 1 atbash True
+PC gp_DIVINITY 3612 1 -1 id -> 26.6053 1 -1 id True
+PC lw_FIRFUMFERENFE 12048 12 1 id -> 27.4707 12 1 id True
+PC lw_FIRFUMFERENFE 528 3 -1 atbash -> 26.4422 3 -1 atbash True
+PC lw_FIRFUMFERENFE 3603 8 1 id -> 26.7805 8 1 id True
+F1 rand00 trials 245884 best 4.0065 8435 -1 id 8492 7 s
+F1 rand01 trials 245884 best 3.9754 4833 -1 id 4843 14 s
+F1 rand02 trials 245884 best 4.5308 9640 -1 id 9761 20 s
+F1 rand03 trials 245884 best 4.2064 5375 -1 atbash 5889 28 s
+F1 rand04 trials 245884 best 4.185 262 1 id 145 34 s
+F1 rand05 trials 245884 best 4.6527 12648 -1 id 13535 41 s
+F1 rand06 trials 245884 best 4.3204 4302 1 id 122 48 s
+F1 rand07 trials 245884 best 3.7963 12114 -1 atbash 13327 59 s
+F1 rand08 trials 245884 best 3.7691 2933 1 id 230 68 s
+F1 rand09 trials 245884 best 4.516 8435 1 id 109 77 s
+F1 rand10 trials 245884 best 3.9294 12048 1 id 12526 85 s
+F1 rand11 trials 245884 best 4.2407 5506 -1 id 5934 94 s
+F1 rand12 trials 245884 best 3.9525 9172 -1 id 9610 102 s
+F1 rand13 trials 245884 best 4.2877 1470 1 id 86 111 s
+F1 rand14 trials 245884 best 3.7748 12648 -1 id 13300 120 s
+F1 rand15 trials 245884 best 4.2556 7570 -1 atbash 8276 127 s
+F1 rand16 trials 245884 best 4.0314 2933 -1 atbash 116 133 s
+F1 rand17 trials 245884 best 5.0817 7307 -1 id 7725 139 s
+F1 rand18 trials 245884 best 4.1325 946 -1 id 975 146 s
+F1 rand19 trials 245884 best 4.3937 8944 -1 id 9471 152 s
+F1 rand20 trials 245884 best 4.4283 12206 -1 id 107 159 s
+F1 rand21 trials 245884 best 4.1971 10144 1 id 10461 166 s
+F1 rand22 trials 245884 best 4.2096 10963 1 id 11298 174 s
+F1 rand23 trials 245884 best 4.1045 7030 1 atbash 7110 182 s
+F1 rand24 trials 245884 best 4.7123 7307 1 atbash 7391 190 s
+F1 rand25 trials 245884 best 4.0624 9871 1 atbash 10911 199 s
+F1 rand26 trials 245884 best 4.3671 9172 1 id 9606 208 s
+F1 rand27 trials 245884 best 4.3752 4833 -1 id 4895 217 s
+F1 rand28 trials 245884 best 4.0683 12114 1 atbash 12265 226 s
+F1 rand29 trials 245884 best 3.9313 8435 1 atbash 8464 234 s
+F1 rand30 trials 245884 best 4.3292 9871 1 id 9996 241 s
+F1 rand31 trials 245884 best 4.4026 12206 -1 atbash 13243 248 s
+F1 rand32 trials 245884 best 4.7946 9358 -1 atbash 9858 256 s
+F1 rand33 trials 245884 best 4.3463 6761 1 id 7426 263 s
+Traceback (most recent call last):
+  File "C:\Users\dukot\projects\cicada3301\liber-primus\analysis\round51\D1-m3l-decoder\adj.py", line 321, in <module>
+    main()
+  File "C:\Users\dukot\projects\cicada3301\liber-primus\analysis\round51\D1-m3l-decoder\adj.py", line 289, in main
+    t99 = float(zs[kq])
+                ~~^^^^
+IndexError: index 8360 is out of bounds for axis 0 with size 6630
+BAR.json missing: run null + bar first
+BAR.json missing: run null + bar first
+BAR.json missing: run null + bar first
+BAR.json missing: run null + bar first
+PIPELINE-DONE

@@ -1,0 +1,80 @@
+{
+ "length_weighted_power": {
+  "EN_MODERN_ho/W4_es": 0.755,
+  "EN_MODERN_ho/W4_noes": 0.755,
+  "EN_MODERN_ho/W8_es": 0.755,
+  "EN_MODERN_ho/W8_noes": 0.755,
+  "EN_DIG_ho/W4_es": 0.729,
+  "EN_DIG_ho/W4_noes": 0.729,
+  "EN_DIG_ho/W8_es": 0.728,
+  "EN_DIG_ho/W8_noes": 0.728,
+  "EN_LET_ho/W4_es": 0.693,
+  "EN_LET_ho/W4_noes": 0.693,
+  "EN_LET_ho/W8_es": 0.693,
+  "EN_LET_ho/W8_noes": 0.693,
+  "LP1_REAL_ho/W4_es": 0.655,
+  "LP1_REAL_ho/W4_noes": 0.655,
+  "LP1_REAL_ho/W8_es": 0.655,
+  "LP1_REAL_ho/W8_noes": 0.655,
+  "L4_power.json/EN_MODERN_ho/intr0": 0.762,
+  "L4_power.json/EN_KJV_ho/intr0": 0.789,
+  "L4_power.json/LP1_REAL_ho/intr0": 0.664,
+  "L4_power.json/LATIN_ho/intr0": 0.801,
+  "L4_power.json/EN_MODERN_ho/intr1": 0.742,
+  "L4_power.json/EN_KJV_ho/intr1": 0.81,
+  "L4_power.json/LP1_REAL_ho/intr1": 0.668,
+  "L4_power.json/LATIN_ho/intr1": 0.799
+ },
+ "early_stop_changed_any_trial_EN_MODERN_ho": 2,
+ "frac_true_z_lt_1_EN_MODERN_ho": 0.002,
+ "early_stop_changed_any_trial_EN_DIG_ho": 4,
+ "frac_true_z_lt_1_EN_DIG_ho": 0.006,
+ "early_stop_changed_any_trial_EN_LET_ho": 0,
+ "frac_true_z_lt_1_EN_LET_ho": 0.006,
+ "early_stop_changed_any_trial_LP1_REAL_ho": 2,
+ "frac_true_z_lt_1_LP1_REAL_ho": 0.006,
+ "bar": {
+  "n_null": 832000,
+  "u": 4.476989331245423,
+  "exp_bar": 8.36266108852872,
+  "gpd_shape": -0.02703310730012483,
+  "gpd_bar": 7.836239350606393,
+  "exp_bar_boot_95": [
+   8.279348974937749,
+   8.450027605078375
+  ],
+  "gpd_bar_boot_95": [
+   7.443136633128955,
+   8.262730293380963
+  ],
+  "null_exceed_obs": {
+   "6.0": 35,
+   "6.5": 8,
+   "7.0": 2,
+   "7.5": 1
+  },
+  "null_exceed_pred_exp": {
+   "6.0": 48.547201850817395,
+   "6.5": 8.969368784114238,
+   "7.0": 1.6571413658949805,
+   "7.5": 0.30616619437300535
+  },
+  "null_exceed_pred_gpd": {
+   "6.0": 38.251012895926095,
+   "6.5": 5.427825840023037,
+   "7.0": 0.6907787021980701,
+   "7.5": 0.07783940741301358
+  },
+  "power_EN_LET_at_exp_bar": 0.693,
+  "power_EN_MODERN_at_exp_bar": 0.755,
+  "power_EN_LET_at_gpd_bar": 0.754,
+  "power_EN_MODERN_at_gpd_bar": 0.796,
+  "power_EN_LET_at_gpd_hi_bar": 0.709,
+  "power_EN_MODERN_at_gpd_hi_bar": 0.76
+ },
+ "oeis_length_mix": {
+  "lt30": 0.22715142682735853,
+  "30_39": 0.13340172644672207,
+  "ge40": 0.6394468467259193
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "J_whole": {
+  "lenfile": "lens_join.txt",
+  "unitfile": "-",
+  "mode": "whole",
+  "mu0": 0.008567738364023672,
+  "sd0": 0.0017253915077535082,
+  "max_z_20000": 4.8965672810525085,
+  "printed_order_z": 0.044573567507426776
+ },
+ "J_sect_cont": {
+  "lenfile": "lens_join.txt",
+  "unitfile": "units_sect_join.txt",
+  "mode": "cont",
+  "mu0": 0.008559266127317278,
+  "sd0": 0.0017388912086300082,
+  "max_z_20000": 5.252270943127097,
+  "printed_order_z": 0.04909973155897018
+ },
+ "J_sect_reseed": {
+  "lenfile": "lens_join.txt",
+  "unitfile": "units_sect_join.txt",
+  "mode": "reseed",
+  "mu0": 0.008559266127317278,
+  "sd0": 0.0017388912086300082,
+  "max_z_20000": 5.252270943127097,
+  "printed_order_z": 0.04909973155897018
+ },
+ "J_page_cont": {
+  "lenfile": "lens_join.txt",
+  "unitfile": "units_page_join.txt",
+  "mode": "cont",
+  "mu0": 0.008556171053530874,
+  "sd0": 0.0017334432753189559,
+  "max_z_20000": 4.626322142035178,
+  "printed_order_z": 0.05103955035627639
+ },
+ "S_whole": {
+  "lenfile": "lens_split.txt",
+  "unitfile": "-",
+  "mode": "whole",
+  "mu0": 0.008445805983721634,
+  "sd0": 0.0017097090993824853,
+  "max_z_20000": 5.43485048509498,
+  "printed_order_z": 0.29085357037597415
+ },
+ "S_sect_cont": {
+  "lenfile": "lens_split.txt",
+  "unitfile": "units_sect_split.txt",
+  "mode": "cont",
+  "mu0": 0.008465430639251526,
+  "sd0": 0.0017047194759004245,
+  "max_z_20000": 4.7840470654951055,
+  "printed_order_z": 0.2801929273891252
+ },
+ "S_page_cont": {
+  "lenfile": "lens_split.txt",
+  "unitfile": "units_page_split.txt",
+  "mode": "cont",
+  "mu0": 0.008462390598499053,
+  "sd0": 0.0017071412420205446,
+  "max_z_20000": 5.077838726148993,
+  "printed_order_z": 0.2815762218440294
+ }
+}

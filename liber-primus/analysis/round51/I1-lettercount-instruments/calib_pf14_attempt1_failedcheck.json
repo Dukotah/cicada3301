@@ -1,0 +1,30 @@
+{
+ "n_heads": 524288,
+ "per_relation_fpr": 0.0005,
+ "12": {
+  "a1": {
+   "thr": 7.3698669863573745,
+   "fpr_heldout": 0.0005301458473179959
+  },
+  "a2": {
+   "thr": 7.774702532579597,
+   "fpr_heldout": 0.00034325990114114846
+  },
+  "total_fpr_heldout": 0.0007437297858058217,
+  "frozen_fpr_heldout_at_R37_thr": null
+ },
+ "14": {
+  "a1": {
+   "thr": 7.61737713964215,
+   "fpr_heldout": 0.0005301458473179959
+  },
+  "a2": {
+   "thr": 7.8594109692927825,
+   "fpr_heldout": 0.0003508878989442851
+  },
+  "total_fpr_heldout": 0.0007437297858058217,
+  "frozen_fpr_heldout_at_R37_thr": null
+ },
+ "pf_v4_12_frozen_total_fpr_this_draw": 0.000896453857421875,
+ "check_12_thr_within_0.15": false
+}

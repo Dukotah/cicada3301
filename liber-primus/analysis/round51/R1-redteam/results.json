@@ -1,0 +1,419 @@
+{
+ "T1_letter_counts": {
+  "verdict": "NO-ERROR-FOUND",
+  "english_pooled_letters_G": 24.71,
+  "best_english_text": "data/keys/armada19/ovid_metamorphoses.txt",
+  "best_english_G": 13.87,
+  "best_english_p_chi2_11": 0.2402705832239344,
+  "n_english_texts_G_lt_30": 7,
+  "n_texts": 205,
+  "best_rune_counted_text_G": 116.79,
+  "best_foreign": {
+   "G": 152.08282763619673,
+   "register": "dutch_havelaar",
+   "convention": "runes_digraph"
+  },
+  "foreign": {
+   "dutch_havelaar": {
+    "letters_native": 176.4,
+    "letters_folded": 176.4,
+    "runes_digraph": 152.1,
+    "runes_nodigraph": 176.4
+   },
+   "esperanto_krestomatio": {
+    "letters_native": 385.2,
+    "letters_folded": 385.2,
+    "runes_digraph": 423.0,
+    "runes_nodigraph": 385.2
+   },
+   "esperanto_koro_tero": {
+    "letters_native": 844.1,
+    "letters_folded": 844.1,
+    "runes_digraph": 791.5,
+    "runes_nodigraph": 844.1
+   },
+   "french_miserables": {
+    "letters_native": 318.0,
+    "letters_folded": 318.0,
+    "runes_digraph": 299.5,
+    "runes_nodigraph": 318.8
+   },
+   "italian_commedia": {
+    "letters_native": 469.2,
+    "letters_folded": 469.2,
+    "runes_digraph": 562.6,
+    "runes_nodigraph": 469.2
+   },
+   "spanish_quijote": {
+    "letters_native": 454.8,
+    "letters_folded": 454.8,
+    "runes_digraph": 420.2,
+    "runes_nodigraph": 454.8
+   },
+   "finnish_kalevala": {
+    "letters_native": 4440.5,
+    "letters_folded": 4440.5,
+    "runes_digraph": 4163.4,
+    "runes_nodigraph": 4440.5
+   },
+   "german_faust_g2229": {
+    "letters_native": 601.7,
+    "letters_folded": 596.4,
+    "runes_digraph": 589.3,
+    "runes_nodigraph": 596.4
+   },
+   "german_de2": {
+    "letters_native": 604.3,
+    "letters_folded": 591.7,
+    "runes_digraph": 571.7,
+    "runes_nodigraph": 591.7
+   },
+   "latin_28233": {
+    "letters_native": 940.8,
+    "letters_folded": 996.6,
+    "runes_digraph": 786.7,
+    "runes_nodigraph": 979.4
+   },
+   "latin_218": {
+    "letters_native": 1230.6,
+    "letters_folded": 1230.7,
+    "runes_digraph": 1073.5,
+    "runes_nodigraph": 1235.7
+   },
+   "latin_12472": {
+    "letters_native": 418.7,
+    "letters_folded": 418.7,
+    "runes_digraph": 424.7,
+    "runes_nodigraph": 418.8
+   },
+   "welsh_mabinogion": {
+    "letters_native": 1170.7,
+    "letters_folded": 1170.7,
+    "runes_digraph": 1286.3,
+    "runes_nodigraph": 1170.3
+   },
+   "old_english_beowulf": {
+    "letters_native": 203.6,
+    "letters_folded": 204.8,
+    "runes_digraph": 369.7,
+    "runes_nodigraph": 205.0
+   },
+   "old_norse_sagas": {
+    "letters_native": 329.7,
+    "letters_folded": 342.1,
+    "runes_digraph": 369.5,
+    "runes_nodigraph": 342.1
+   },
+   "greek_nt_nestle": {
+    "letters_native": 232.2,
+    "letters_folded": 423.8,
+    "runes_digraph": 351.2,
+    "runes_nodigraph": 423.8
+   },
+   "hebrew_wlc_consonants": {
+    "letters_native": 10039.0
+   }
+  },
+  "english_conventions_pooled": {
+   "letters": 24.71,
+   "runes_digraph": 145.94,
+   "letters_Y_for_TH": 185.0,
+   "letters_vowel_drop": 2488.77,
+   "letters_hyphen_whole": 21.85,
+   "letters_hyphen_counted": 22.94,
+   "letters_apostrophe_counted": 22.85,
+   "letters_drop_THE_A_AN": 81.89,
+   "letters_drop_short_le2": 33128.36
+  },
+  "smooth_tables": {
+   "shifted_poisson(1p)": 479.18,
+   "geometric(1p)": 1460.65,
+   "negbin_shifted(2p)": 185.45,
+   "lognormal_disc(2p)": 84.72,
+   "binomial_shifted(2p)": 708.45,
+   "gamma_disc(2p)": 133.21,
+   "dictionary_types": 6045.61,
+   "token_type_mixture(1p)": 14.49
+  },
+  "tail": "Long-word excess is register-specific: Ovid (Riley prose transl., names-heavy) G 13.9 (p 0.24, exact fit); War with 2% merged spaces 16.8; pooled tokens + 3% dictionary types 14.5. Not separable."
+ },
+ "T2_M3L_identifiability": {
+  "verdict": "FOUND-ERROR (overstatement)",
+  "letterwise_rivals_outside_99": {
+   "M3L": [
+    "T7"
+   ],
+   "M1L": [],
+   "M5L": [
+    "T7"
+   ],
+   "M7L": [
+    "T7"
+   ]
+  },
+  "D_given_W": {
+   "W": 2896,
+   "mean": 99.82758620689656,
+   "p_le_86": 0.08500317521380314,
+   "p_two_sided": 0.17000635042760628,
+   "poisson_p_le": 0.08878499157751447
+  },
+  "BF_M3L_over_coin_uniform": 6.893438534782983,
+  "BF_M3L_over_coin_loguniform": 9.167098182469301,
+  "LR_coinMLE_over_M3L": 2.785117524550655,
+  "pair_corr_AUC": 0.6813509444444444,
+  "pair_corr_power_5pct": 0.136,
+  "LP2_pairs_lag1_5": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "LP2_T_pct_M3L": 0.673,
+  "LP2_T_pct_coin": 0.8143333333333334,
+  "partial_reset_r_MLE": 0.861,
+  "partial_reset_r_95CI": [
+   0.6950000000000001,
+   1.052
+  ],
+  "M3L_sim_D": {
+   "mean": 103.77066666666667,
+   "q": [
+    77.995,
+    86.0,
+    104.0,
+    133.0050000000001
+   ],
+   "pct_LP2": 0.05366666666666667,
+   "sim_words_mean": 3018.3133333333335
+  }
+ },
+ "T3_L4_power": {
+  "verdict": "NO-ERROR-FOUND on early-stop/beam/bar; FOUND-ERROR (minor) on 0.75 for letter-wise plaintext",
+  "weighted_power": {
+   "EN_MODERN_ho/W4_es": 0.755,
+   "EN_MODERN_ho/W4_noes": 0.755,
+   "EN_MODERN_ho/W8_es": 0.755,
+   "EN_MODERN_ho/W8_noes": 0.755,
+   "EN_DIG_ho/W4_es": 0.729,
+   "EN_DIG_ho/W4_noes": 0.729,
+   "EN_DIG_ho/W8_es": 0.728,
+   "EN_DIG_ho/W8_noes": 0.728,
+   "EN_LET_ho/W4_es": 0.693,
+   "EN_LET_ho/W4_noes": 0.693,
+   "EN_LET_ho/W8_es": 0.693,
+   "EN_LET_ho/W8_noes": 0.693,
+   "LP1_REAL_ho/W4_es": 0.655,
+   "LP1_REAL_ho/W4_noes": 0.655,
+   "LP1_REAL_ho/W8_es": 0.655,
+   "LP1_REAL_ho/W8_noes": 0.655,
+   "L4_power.json/EN_MODERN_ho/intr0": 0.762,
+   "L4_power.json/EN_KJV_ho/intr0": 0.789,
+   "L4_power.json/LP1_REAL_ho/intr0": 0.664,
+   "L4_power.json/LATIN_ho/intr0": 0.801,
+   "L4_power.json/EN_MODERN_ho/intr1": 0.742,
+   "L4_power.json/EN_KJV_ho/intr1": 0.81,
+   "L4_power.json/LP1_REAL_ho/intr1": 0.668,
+   "L4_power.json/LATIN_ho/intr1": 0.799
+  },
+  "bar": {
+   "n_null": 832000,
+   "u": 4.476989331245423,
+   "exp_bar": 8.36266108852872,
+   "gpd_shape": -0.02703310730012483,
+   "gpd_bar": 7.836239350606393,
+   "exp_bar_boot_95": [
+    8.279348974937749,
+    8.450027605078375
+   ],
+   "gpd_bar_boot_95": [
+    7.443136633128955,
+    8.262730293380963
+   ],
+   "null_exceed_obs": {
+    "6.0": 35,
+    "6.5": 8,
+    "7.0": 2,
+    "7.5": 1
+   },
+   "null_exceed_pred_exp": {
+    "6.0": 48.547201850817395,
+    "6.5": 8.969368784114238,
+    "7.0": 1.6571413658949805,
+    "7.5": 0.30616619437300535
+   },
+   "null_exceed_pred_gpd": {
+    "6.0": 38.251012895926095,
+    "6.5": 5.427825840023037,
+    "7.0": 0.6907787021980701,
+    "7.5": 0.07783940741301358
+   },
+   "power_EN_LET_at_exp_bar": 0.693,
+   "power_EN_MODERN_at_exp_bar": 0.755,
+   "power_EN_LET_at_gpd_bar": 0.754,
+   "power_EN_MODERN_at_gpd_bar": 0.796,
+   "power_EN_LET_at_gpd_hi_bar": 0.709,
+   "power_EN_MODERN_at_gpd_hi_bar": 0.76
+  },
+  "early_stop_trials_changed": {
+   "early_stop_changed_any_trial_EN_MODERN_ho": 2,
+   "early_stop_changed_any_trial_EN_DIG_ho": 4,
+   "early_stop_changed_any_trial_EN_LET_ho": 0,
+   "early_stop_changed_any_trial_LP1_REAL_ho": 2
+  },
+  "true_key_z_lt_1": {
+   "frac_true_z_lt_1_EN_MODERN_ho": 0.002,
+   "frac_true_z_lt_1_EN_DIG_ho": 0.006,
+   "frac_true_z_lt_1_EN_LET_ho": 0.006,
+   "frac_true_z_lt_1_LP1_REAL_ho": 0.006
+  }
+ },
+ "T4_L1_unshuffle_bar": {
+  "verdict": "NO-ERROR-FOUND on 8.59 vs null; FOUND-ERROR on power claim (bar 10 / 'power ~1')",
+  "null_perm": {
+   "n_perm": 200000,
+   "z_mean": 0.006104943423458804,
+   "z_sd": 0.9971516117093926,
+   "z_max": 6.0588411981062364,
+   "emp_tail": {
+    "3": 0.00451,
+    "4": 0.0005,
+    "5": 4e-05,
+    "6": 5e-06
+   },
+   "model_tail": {
+    "chi2_49": {
+     "3": 0.003605146440123601,
+     "4": 0.0003392509515781951,
+     "5": 2.45000849338539e-05,
+     "6": 1.4216587852972588e-06
+    },
+    "chi2_meanfit": {
+     "3": 0.004250523411032374,
+     "4": 0.0004131472883642151,
+     "5": 3.073216137638464e-05,
+     "6": 1.832274112569009e-06
+    },
+    "scaled": {
+     "3": 0.004503504425367675,
+     "4": 0.00045250208077135485,
+     "5": 3.4960279234057416e-05,
+     "6": 2.1733096183163553e-06
+    }
+   }
+  },
+  "max_over_6p58e7": {
+   "max_over_seeds_chi2_49": {
+    "median": 7.5941045879192925,
+    "q05": 7.131856640836693,
+    "q95": 8.394172611456721,
+    "P_max_ge_8p59": 0.026424433365841438,
+    "P_max_ge_10": 0.000218071247797047,
+    "P_any_of_3gens_ge_10": 0.0006540710885543088,
+    "z_at_FW_alpha_0p05": 8.401894514344814,
+    "z_at_FW_alpha_0p05_3gens": 8.732009173206109
+   },
+   "max_over_seeds_chi2_meanfit": {
+    "median": 7.686023574151115,
+    "q05": 7.222324335843418,
+    "q95": 8.488509037564448,
+    "P_max_ge_8p59": 0.03601833890659567,
+    "P_max_ge_10": 0.0003074014645797485,
+    "P_any_of_3gens_ge_10": 0.0009219209358061198,
+    "z_at_FW_alpha_0p05": 8.496253719971035,
+    "z_at_FW_alpha_0p05_3gens": 8.827332792906786
+   },
+   "max_over_seeds_scaled": {
+    "median": 7.764875699323467,
+    "q05": 7.29571479431762,
+    "q95": 8.576938369029985,
+    "P_max_ge_8p59": 0.04796739660756222,
+    "P_max_ge_10": 0.0004430020610020069,
+    "P_any_of_3gens_ge_10": 0.001328417517467373,
+    "z_at_FW_alpha_0p05": 8.584776211804408,
+    "z_at_FW_alpha_0p05_3gens": 8.919850297568884
+   }
+  },
+  "cicada_register": {
+   "LP1_plaintext": {
+    "words": 729,
+    "z_own": 0.7700697227999461,
+    "z_at_2896": 3.1788479920816397,
+    "sigma_at_2896": 4.128000229022719,
+    "upper95_one_sided": 9.969408368824013
+   },
+   "cicada_2012_2013_texts": {
+    "words": 314,
+    "z_own": 3.5859876612887915,
+    "z_at_2896": 31.914263959546577,
+    "sigma_at_2896": 8.899713823353396,
+    "upper95_one_sided": 46.55429319896292
+   },
+   "LP1+2012_13": {
+    "words": 1043,
+    "z_own": 2.1028453234230153,
+    "z_at_2896": 6.092424887501618,
+    "sigma_at_2896": 2.897229206370899,
+    "upper95_one_sided": 10.858366931981747
+   }
+  },
+  "library": {
+   "n_texts": 201,
+   "median_of_medians": 21.44718112285573,
+   "n_texts_median_lt_10": 10,
+   "n_texts_any_window_lt_10": 54,
+   "frac_windows_lt_10": 0.07985074626865672
+  },
+  "library_lowest": [
+   [
+    "data/keys/armada18/shakespeare_tempest.txt",
+    5.5
+   ],
+   [
+    "data/keys/campaign13/englishcanon_shakespeare_sonnets.txt",
+    6.0
+   ],
+   [
+    "data/keys/campaign13/hermetica_chemical_wedding.txt",
+    7.2
+   ],
+   [
+    "data/keys/armada18/shakespeare_hamlet.txt",
+    7.6
+   ],
+   [
+    "analysis/skeleton/corpus/shakespeare_complete.txt",
+    8.2
+   ],
+   [
+    "data/keys/armada19/virgil_aeneid_latin.txt",
+    8.8
+   ],
+   [
+    "data/keys/armada19/bunyan_pilgrims_progress.txt",
+    9.0
+   ],
+   [
+    "data/keys/armada18/dante_inferno_longfellow.txt",
+    9.2
+   ],
+   [
+    "data/keys/armada18/kjb_gospel_john.txt",
+    9.5
+   ],
+   [
+    "analysis/skeleton/corpus/bhagavad_gita.txt",
+    9.6
+   ],
+   [
+    "data/keys/campaign13/englishcanon_paradise_lost.txt",
+    10.1
+   ],
+   [
+    "data/keys/armada19/milton_paradise_regained.txt",
+    10.1
+   ]
+  ]
+ }
+}

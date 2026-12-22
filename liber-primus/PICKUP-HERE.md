@@ -2,6 +2,15 @@
 
 _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete with one seed pending the oracle, C19 at 4/6, #64 drop-cap correction; C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
 
+> ## 2026-12-22 — Round 51 (letter-wise instruments) filed. Read `analysis/round51/PAPER.md`.
+>
+> - **Instruments are fine on letter-wise plaintext** (R51-I1/D1). Use panel-R51-14 (`round51/I1-lettercount-instruments/build_panel14.py`) and bar14 for new adjudication.
+> - **M3L is leading, not identified** (R51-R1). Do not lean on "86 doublets = word starts" until a statistic with real power separates M3L from the coin filter (best now: 14 %).
+> - **Withdrawn from the Round 50 list below:** the A/I one-letter-word constraint (invalid under shuffled spacing).
+> - **Side-channel:** draw→length exact test done for 9 generators over time + small seeds (`round51/S1-sidechannel-resume/`); remaining: Py3 `randrange`, numpy `randint`, full 2³². Unshuffle needs a register-matched statistic first.
+> - **Word-indexed key-schedule rows** (R37 U2b/U3, R38-C1, R39-C1, R38-C2-G3, R47-L2, R41 R14) are conditional on in-order spacing (R51-I1 inventory).
+> - **T7:** partial-reset prediction (filter stays on in runes ≈2750–4375, clears near 3139/3851) — check against any candidate key.
+>
 > ## 2026-12-21 — Round 50 (fresh eyes) filed. Read `analysis/round50/PAPER.md`.
 >
 > - **Printed word lengths are Latin-letter counts** (R50-L3, replicated, red-teamed). Rebuild printed-length instruments (R8 skeleton, R45-W1, length-scheduled key lanes) with letter counts; add a letter-wise English/Latin register to panel-R36 and re-measure standing margins.

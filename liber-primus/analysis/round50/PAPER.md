@@ -29,10 +29,17 @@ The round produced one new structural fact about the book and closed one communi
    plaintext is written one Latin letter per rune, the anti-repeat filter restarts at each true word boundary, and
    the true lengths are printed in shuffled order. It predicts 2,895/29 ≈ 100 doublets from the word count alone
    (LP2: 86, Poisson p = 0.18). It reads the R48 "6–8 silent symbols" as simply the space character.
+   > **Corrected by Round 51 (R51-R1, FOUND-ERROR: overstatement).** "Exactly one program fits" holds only against
+   > rivals that use rune-counted spacing. Give the coin, picker and deletion models letter-wise spacing and they also
+   > fit everything except T7. M3L is favoured only ~7–9:1, the best separating statistic has 14 % power, and
+   > P(D ≤ 86 | M3L) = 0.085. Read M3L as the leading model, not an identified one. See `round51/PAPER.md` §2.
 3. **The OEIS integer-sequence space was re-run with a decoder that follows key skips.** The community's closure of
    that space had decoded rigidly, which is blind after the first skip. All 312,897 distinct mod-29 OEIS keystreams
    were run at 62 structural starts: 931 M decodes against a pre-fixed family-wise bar, with ~0.75 length-weighted
    power. **0 crossers.** The real score distribution is indistinguishable from the random-key null.
+   > **Corrected by Round 51 (R51-R1).** The power figure is ~0.69 for letter-wise plaintext and ~0.66 for
+   > LP1-style plaintext, not 0.75. The bar holds under an alternative tail fit (7.84, range 7.44–8.26), and the
+   > real 7.17 stays below it. 0 crossers stands.
 4. **Two of the project's own inferences fail under attack** (red team L5): "the filter is machine-applied" and the
    coordinator's own "the spaces are a separate layer". Both are FOUND-ERROR (inference). The data behind them stand.
 5. **Spacing as a PRNG side-channel** is tested for the first time. The idea is that the decoy spaces were drawn by
@@ -40,6 +47,10 @@ The round produced one new structural fact about the book and closed one communi
    - i.i.d.-draw model: the full Python 2.7 time-seed window was negative, and PHP 5 was covered for 10 M seeds.
    - Unshuffle model: whole-text Fisher-Yates inverted for Python 2.7, Perl and PHP 5 over every 2012-01-01 to
      2014-02-01 time seed. Best z 8.59 against a pre-fixed bar of 10; planted controls returned at z 16–27.
+   > **Corrected by Round 51 (R51-R1, R51-S1).** The planted controls used novel-like English. A correct seed on
+   > LP1-style plaintext scores z 3.2 ± 4.1 (P(z ≥ 10) ≈ 0.05–0.09). So the unshuffle negatives cover only
+   > plaintext with novel-like length order. The i.i.d. draw→length negatives are exact and do not depend on the
+   > plaintext. S1 extended them to 1.32×10⁹ seeds across 9 generators.
 
 The cryptanalytic verdict is unchanged: LP2 is **OTP-class**. What changed is what we know about the *process*
 that made the book, and therefore which instruments are mis-specified.
@@ -172,6 +183,8 @@ family-wise α = 0.05.
   count at z ≥ 5: 4,341 vs 4,272 scaled.
 - **Measured power** is 0.83–0.97 for sequences with ≥ 40 terms, about 0.23–0.90 at 30 terms and about 0–0.15 at
   20 terms; weighted by OEIS's length mix it is ~0.75. Short entries are effectively unseen, and the ledger says so.
+  > **Round 51 (R51-R1):** re-measured as 0.69 letter-wise and 0.66 LP1-style. Early stopping costs ≤ 4/500 trials
+  > and beam 8 vs 4 is identical.
 
 **Arithmetic zoo.** 144 long generated sequences (20,000 terms: φ, σ, τ, ω, μ, π, prime gaps, p_n mod k,
 Fibonacci, Lucas, partial sums, differences, …) were run over whole sections from 62 starts. All 18 section-length
@@ -208,6 +221,9 @@ length-class order.
 - PHP 5 `shuffle()`: best z 8.10.
 - All three were run over the full time window, against a **pre-fixed bar of 10**. Six planted shuffles of English
   letter-count lengths returned at the exact seed with z 16–27.
+  > **Round 51 power note (R51-R1):** the controls were novel-like prose. On LP1-style plaintext a correct seed
+  > scores z 3.2 ± 4.1, so the test is near-blind there. The bar of 10 was conservative: the family-wise 5 % level
+  > is 8.4–8.9.
 - The 14 Python seeds at z ≥ 7 carry no prose lag-1 signature (z −3.9 to +3.9).
 
 **Not covered:**

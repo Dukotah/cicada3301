@@ -1,0 +1,43 @@
+[
+ {
+  "id": "R51-R1-REDTEAM-ROUND50",
+  "round": "51/R1-redteam",
+  "lane": "round51/R1-redteam",
+  "date": "2026-12-21",
+  "status": "audit",
+  "threshold_fixed_in_advance": false,
+  "hypothesis": "RED-TEAM of Round 50: (1) printed lengths are English Latin-letter counts; (2) M3L is the only zero-parameter program fitting all but T7; (3) L4 OEIS bar/early-stop/beam/power 0.75; (4) L1 unshuffle bar z>=10 and best real 8.59; (5) other overstatements in PAPER.md.",
+  "threshold": "Per target: (1) G vs LP2 lengths (df 11) - an alternative breaks the claim if it fits as well as English letters (G<=30); (2) a like-for-like rival fitting the same statistics, and ciphertext-only separation power; (3) L4's own pipeline, change in length-weighted power and GPD-vs-exponential bar; (4) analytic/simulated null of the max over 6.58e7 permutations, and correct-seed z for realistic plaintext registers.",
+  "positive_control": "passed",
+  "control_detail": "T3 reproduces L4's own power on EN_MODERN (0.755 vs L4 0.762) with their zoo.so; T4 permutation null reproduces L1's mu0/sd0 (z mean 0.006, sd 0.997); T5 reproduces L3's M3L row (outside 99%: T7 only).",
+  "null": "(2) L3 increment generator on letter-wise moby/pride/war/kjv windows; (3) L4 null_merged.npz (832k trials) refit with GPD + 300 bootstraps; (4) 200k uniform permutations of LP2 lengths.",
+  "result": "(1) NO-ERROR-FOUND: English letters pooled G 24.7, best text 13.9 (Ovid prose, p 0.24); best non-English 152 (Dutch digraph runes), Latin>=767, Greek 232, OE 204; best rune-counted English 117; Y-for-TH 185, vowel-drop>=2246, smooth tables>=85. Long-word residual is register-specific (names-heavy prose / 2% merges / 3% vocabulary all G~14-17). (2) FOUND-ERROR (overstatement): with letter-wise spacing M1L/M5L/M7L also fit all but T7; M3L is preferred only by D|W (BF 6.9-9.2, prior-dependent; coin MLE LR 2.8); doublet pair-correlation separates them at power 0.14 (AUC 0.68); partial-reset r 0.86 [0.70,1.05]; P(D<=86|W)=0.085. (3) Early stop changed <=4/500 true-key trials, W8 vs W4 no change; GPD bar 7.84 [7.44,8.26] vs exp 8.36, real max 7.17 below all; power 0.755 EN_MODERN but 0.69 letter-wise English, 0.66 LP1 register (minor FOUND-ERROR). (4) 8.59 vs null max over 6.58e7: median 7.6-7.8, P(>=8.59)=0.03-0.05 per generator (NO-ERROR, borderline); FW bar would be 8.4-8.9. FOUND-ERROR on power: correct-seed z for LP1 plaintext 3.2+-4.1 (LP1+2012-13: 6.1+-2.9), 8% of library windows <10, Shakespeare 5.5-8 - unshuffle negatives cover novel-like prose only.",
+  "coverage": "17 non-English corpora x 4 conventions; 205 English library texts; 9 English conventions; 6 smooth tables; 4 author programs x 200 reps; 2 x 3000 point-process sims; 2000 OEIS plants x 4 decoder variants; 200k permutations; 201 library texts x 20 windows.",
+  "not_covered": [
+   "non-English registers not in the fetched set (e.g. Irish, Icelandic modern, Sanskrit translit)",
+   "M3L variants with per-section/page shuffles",
+   "L4 power for intr=1 under letter-wise plaintext",
+   "L1 unshuffle with a register-matched MI statistic (e.g. punctuation-aware)",
+   "D1/I1 Round 51 instruments (not landed at audit time)"
+  ],
+  "three_conditionals": {
+   "key_space": "no key sweep (audit)",
+   "transition_model": "L3 increment generator / L4 zoo.so key-skip beam as configured",
+   "adjudicator_register": "G-test on length histograms; L4 trigram LMs (ENG/LAT) for T3"
+  },
+  "evidence": [
+   "liber-primus/analysis/round51/R1-redteam/RESULTS.md",
+   "liber-primus/analysis/round51/R1-redteam/results.json",
+   "liber-primus/analysis/round51/R1-redteam/t1_registers.json",
+   "liber-primus/analysis/round51/R1-redteam/t2_identify.json",
+   "liber-primus/analysis/round51/R1-redteam/t3_power_5103.json",
+   "liber-primus/analysis/round51/R1-redteam/t3_weight.json",
+   "liber-primus/analysis/round51/R1-redteam/t4_unshuffle_bar.json",
+   "liber-primus/analysis/round51/R1-redteam/t4b_cicada_register.json",
+   "liber-primus/analysis/round51/R1-redteam/t5_letterwise_rivals.json"
+  ],
+  "reproduce": "cd liber-primus/analysis/round51/R1-redteam; bash fetch_corpora.sh; python -X utf8 t1_registers.py; python -X utf8 t2_identify.py 3000; python -X utf8 t3_mkplants.py; wsl python3 t3_power.py 100 5103; python -X utf8 t3_weight.py; python -X utf8 t4_unshuffle_bar.py; python -X utf8 t4b_cicada_register.py; python -X utf8 t5_letterwise_rivals.py 200; python -X utf8 build_results.py",
+  "reopens_if": "A non-English or rune-counted register reaches G<=30; a ciphertext statistic separates M3L from coin/picker/delete at useful power; a register-matched unshuffle statistic restores power for LP1-like plaintext.",
+  "notes": "Downstream: treat the 86 doublet anchors as model-conditional (r in [0.70,1.05]); re-label L1 unshuffle coverage as 'novel-prose plaintext only'; quote OEIS power per register (letter-wise 0.69)."
+ }
+]

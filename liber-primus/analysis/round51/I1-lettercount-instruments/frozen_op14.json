@@ -1,0 +1,20 @@
+{
+ "m": 24,
+ "k": 2,
+ "rel": "both",
+ "pen": 2,
+ "pen_a1": 2,
+ "pen_a2": 2,
+ "thr": {
+  "a1": 7.589724176270695,
+  "a2": 7.566748313565104
+ },
+ "per_relation_fpr": 0.0005,
+ "fpr_target_total": 0.001,
+ "fpr_heldout_measured": 0.000888824462890625,
+ "panel": "analysis/round51/I1-lettercount-instruments/models/panel-r51-14.npz",
+ "panel_sha256": "a4b0e6697cc2d5268816e0ec7b2d510409da29f9fd0c086706c401dfbb7191c7",
+ "n_registers": 14,
+ "calibration": "2^19 wrong-key heads per ABI (bash4.2, bash4.2_i32), real C[:24], matched to the frozen pf_v4_12 per-relation exceedance rate on the same keys (R51 I1 calib_pf14.py, addendum A1)",
+ "fpr_measured": 0.000881195068359375
+}
