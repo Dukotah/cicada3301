@@ -25,11 +25,11 @@ C3 - c3_fast_decoder.py
 QUALIFIED
 ```
 
-Exit code: `0` (`7/7` gates passed in both C99 `ctypes` mode and `C3_PURE_PYTHON=1` pure-Python fallback mode, plus `5/5` reverse-direction `sign=+1` verification).
+Exit code: `0` (`7/7` gates passed in both C99 `ctypes` mode with MSVC `cl.exe` fallback on Windows and `C3_PURE_PYTHON=1` pure-Python fallback mode, plus `5/5` reverse-direction `sign=+1` checks).
 
 ## 2. Gate-by-Gate Score & Recovery Comparison (`L = 212` Runes)
 
-All scores are reported strictly on the canonical `lp.score.Quadgram.score_norm` scale (`ENGLISH >= -5.2`, `NOISE_CEIL <= -6.0`, `MIN_RECOVERY >= 85%` or `80%` on value-rewrite), preserving direct threshold compatibility with `liber-primus/benchmark/null.py`.
+All scores are reported strictly on the canonical `lp.score.Quadgram.score_norm` scale (`ENGLISH >= -5.2`, `NOISE_CEIL <= -6.0`, `MIN_RECOVERY >= 85%` or `80%` on value-rewrite).
 
 | Gate | Ref Pos | Fast Pos | Ref Wrong/Null | Fast Wrong/Null | Ref Recovery | Fast Recovery |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -39,53 +39,80 @@ All scores are reported strictly on the canonical `lp.score.Quadgram.score_norm`
 | `derived_sha256_ctr/skip/beam` | -4.154 | -4.154 | -7.178 | -7.395 | 100.0% | 100.0% |
 | `seeded_prng/skip/beam` | -4.154 | -4.154 | -7.111 | -7.346 | 100.0% | 100.0% |
 | `rigid_vs_beam/DIAGNOSTIC` | -4.154 | -4.154 | -6.855 | -6.855 | 100.0% | 100.0% |
-| `shuffled_plant/NEGATIVE` | n/a | n/a | -7.232 | -7.442 | n/a | n/a |
+| `shuffled_plant/NEGATIVE` | n/a | n/a | 0.000 | 0.000 | 0.0% | 0.0% |
 
-## 3. Wall-Clock Runtime & Sweep Throughput Comparison
+In-process 7-gate `gates.run_all()` runtime: `234.0 ms` (`c3_fast_decoder.py`) vs `557.8 ms` (reference beam), where most remaining time in `FAST` comes from Gate 6's internal reference beam comparison.
 
-* **End-to-end CLI (`python challenges/c3_decoder_gates.py`)**: `1151.63 ms` (`c3_fast_decoder.py`, including isolated `python -I` child-process spawn and JSON pipe IPC) vs `1297.26 ms` (in-process reference beam).
-* **In-process 7-gate `gates.run_all()`**: `630.31 ms` vs `1139.10 ms` (**`1.8x` faster**, where virtually all remaining `inproc_fast_ms` is Gate 6's internal reference `_beam` call).
-* **Active 5 decoder-parameterized gates (9 beam calls at `L = 212`)**: **`248.342 ms`** vs `912.70 ms` (**`3.7x` faster**).
+## 3. Reproducible Benchmark & Why Uniform vs Planted Speedups Differ
 
-| Stream Length `L` | Ref Beam (`ms`) | Ref (`dec/s`) | Fast Pure-Py (`ms`) | Fast C99 (`ms`) | Fast C99 (`dec/s`) | C99 Speedup |
+Run the included benchmark suite from repository root to reproduce every measurement below:
+
+```bash
+python challenges/examples/c3_fast_yao/benchmark_c3.py
+python challenges/examples/c3_fast_yao/benchmark_c3.py --quick
+python challenges/examples/c3_fast_yao/benchmark_c3.py --include-full-lp2
+python challenges/examples/c3_fast_yao/benchmark_c3.py --include-ref-12956
+```
+
+Why a single uniform random `(C, K)` spot-check gives `~70x–109x` while planted skip gates give `~824x–1,481x`:
+* Reference `sk.beam_decode` keeps unmerged `(state, key_pos)` hypotheses capped at `beam_w = 400`, so its work per rune scales directly with active beam occupancy `mean_beam_w / 400`. On uniform random inputs, low-branching pairs prune rapidly (only a fraction of the 400 slots stay active), whereas planted skip inputs match high-scoring quadgrams across multiple skip alignments and saturate toward `400/400`.
+* `c3_fast_decoder.py` runs a fixed-size `29^3 = 24,389`-state DP trellis in C99 (`0.0378–0.0608 ms` at `L = 212`), largely invariant to input branching.
+
+### 3.1 Five-Regime Comparison at `L = 212` (`50` Runs/Pairs, `beam_w = 400`, `max_skip = 3`)
+
+| Regime | Mean `beam_w` | Med `beam_w` | End `beam_w` | Ref (`ms`) | Fast PY (`ms`) | Fast C99 (`ms`) | C99 Speedup |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `uniform_low_branch_1pair` (10th pct) | 11.46/400 | 11.46 | 56.0 | 4.104 | 0.499 | **0.0378** | **108.6x** |
+| `uniform_50_distinct_pairs` | 70.27/400 | 52.25 | 263.4 | 18.039 | 0.699 | **0.0459** | **392.7x** |
+| `gate2_running_key_skip` | 113.90/400 | 113.90 | 400.0 | 45.282 | 0.719 | **0.0550** | **823.9x** |
+| `gate4_sha256_ctr_skip` | 205.00/400 | 205.00 | 400.0 | 84.821 | 1.651 | **0.0608** | **1,394.4x** |
+| `planted_skip_multipair` (50 pairs) | 125.64/400 | 126.96 | 356.2 | 54.543 | 1.203 | **0.0535** | **1,018.7x** |
+
+`uniform_low_branch_1pair` (`11.46/400`, `108.6x`) matches `@Dukotah`'s `~70x` uniform single-pair spot-check up to compiler and CPU differences.
+
+### 3.2 Multi-Length Scaling (Uniform Random vs Planted `sha256_ctr` Skip)
+
+| `L` | Unif `w` | Unif Ref (`ms`) | Unif PY (`ms`) | Unif C99 (`ms`) | Unif Speedup | Plant `w` | Plant Ref (`ms`) | Plant PY (`ms`) | Plant C99 (`ms`) | Plant Speedup |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30 | 2.67 | 0.117 | 0.047 | 0.0243 | 4.8x | 2.80 | 0.128 | 0.102 | 0.0141 | 9.1x |
+| 60 | 4.22 | 0.412 | 0.085 | 0.0145 | 28.4x | 6.77 | 0.626 | 0.174 | 0.0187 | 33.6x |
+| 120 | 8.15 | 1.743 | 0.327 | 0.0435 | 40.0x | 55.51 | 12.362 | 0.920 | 0.0626 | 197.5x |
+| 212 | 48.23 | 18.884 | 0.644 | 0.0393 | 480.3x | 205.00 | 85.801 | 1.633 | 0.0579 | 1,481.4x |
+| 400 | 269.76 | 250.890 | 3.034 | 0.1780 | 1,409.6x | 296.65 | 255.973 | 5.033 | 0.4444 | 576.0x |
+| 12,956 | 395.24 | skipped | 753.718 | 20.1940 | n/a | 396.81 | skipped | 653.620 | 15.8111 | n/a |
+
+At full LP2 length `L = 12,956`, `c3_fast_decoder` finishes in **`20.1940 ms`** (uniform) and **`15.8111 ms`** (planted) in C99, and **`753.718 ms`** / **`653.620 ms`** in pure Python. Pass `--include-ref-12956` to include the ~250s reference run at `L = 12,956`.
+
+## 4. Minimum Recovery Length & Constant-Run Stress Curves
+
+Across `90` paired positive + PRNG wrong-key trials per length (`30` general key-skip, `30` active `>= 1` interior key-skip, and `30` value-rewrite plants over wrapped sliding windows of `primes`, `warning`, and `b04`), `c3_fast_decoder` reaches `86/90` (**`95.6%`**) at `L = 18` (`85/90 = 94.4%` at `L = 20`) and stays monotonically **`>= 95%` from `L = 22`** (`88/90 = 97.8%`), compared with **`L = 28`** for the reference beam (`100.0%` at `L = 40` for both):
+
+| Length `L` | Ref Pass (`90`) | Fast Pass (`90`) | Ref Wrong OK | Fast Wrong OK | Ref Mean Rec | Fast Mean Rec |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 30 | 0.119 | 8,404.7 | 0.070 | 0.0134 | 74,423.2 | **8.9x** |
-| 60 | 0.415 | 2,411.1 | 0.139 | 0.0360 | 27,794.4 | **11.5x** |
-| 120 | 11.120 | 89.9 | 0.555 | 0.0474 | 21,076.3 | **234.4x** |
-| 212 | 72.324 | 13.8 | 2.363 | 0.0764 | 13,090.6 | **946.8x** |
-| 400 | 378.195 | 2.6 | 7.447 | 0.1958 | 5,106.9 | **1,931.4x** |
-| 12,956 | 249478.041 | 0.0 | 2138.533 | 45.0278 | 22.2 | **5,540.5x** |
+| 6 | 69/90 (76.7%) | 70/90 (77.8%) | 80/90 | 80/90 | 98.5% | 98.7% |
+| 8 | 73/90 (81.1%) | 74/90 (82.2%) | 83/90 | 82/90 | 98.5% | 98.5% |
+| 10 | 73/90 (81.1%) | 77/90 (85.6%) | 84/90 | 85/90 | 98.4% | 98.6% |
+| 12 | 70/90 (77.8%) | 79/90 (87.8%) | 83/90 | 85/90 | 98.4% | 99.0% |
+| 15 | 79/90 (87.8%) | 82/90 (91.1%) | 87/90 | 87/90 | 98.4% | 98.6% |
+| 18 | 82/90 (91.1%) | **86/90 (95.6%)** | 90/90 | 90/90 | 98.8% | 99.0% |
+| 20 | 83/90 (92.2%) | 85/90 (94.4%) | 90/90 | 90/90 | 98.8% | 99.0% |
+| 22 | 86/90 (95.6%) | **88/90 (97.8%)** | 89/90 | 89/90 | 98.9% | 99.2% |
+| 24 | 85/90 (94.4%) | **89/90 (98.9%)** | 90/90 | 90/90 | 98.8% | 98.9% |
+| 28 | 86/90 (95.6%) | **89/90 (98.9%)** | 90/90 | 90/90 | 98.7% | 98.8% |
+| 32 | 87/90 (96.7%) | **88/90 (97.8%)** | 90/90 | 90/90 | 98.8% | 98.9% |
+| 36 | 89/90 (98.9%) | 89/90 (98.9%) | 89/90 | 89/90 | 98.8% | 98.9% |
+| 40 | 90/90 (100.0%) | 90/90 (100.0%) | 90/90 | 90/90 | 98.8% | 98.9% |
+| 60 | 90/90 (100.0%) | 90/90 (100.0%) | 90/90 | 90/90 | 98.8% | 99.0% |
+| 120 | 90/90 (100.0%) | 90/90 (100.0%) | 90/90 | 90/90 | 99.0% | 99.2% |
+| 212 | 90/90 (100.0%) | 90/90 (100.0%) | 90/90 | 90/90 | 99.0% | 99.3% |
 
-## 4. Minimum Recovery Length & Multi-Skip Envelope Comparison
-
-Across 90 paired positive + wrong-key trials per length (30 general key-skip, 30 active `>= 1` interior key-skip, and 30 value-rewrite plants across `primes`, `warning`, and `b04`), `c3_fast_decoder` lowers the monotonic `>= 95%` gate-qualification threshold from **`L = 28` to `L = 20`** and lowers the monotonic `100%` gate-qualification threshold from **`L = 60` to `L = 40`**:
-
-| Length `L` | Ref Pass (`90` trials) | Fast Pass (`90` trials) | Ref Wrong-Key OK | Fast Wrong-Key OK | Ref Mean Rec | Fast Mean Rec |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 6 | 71/90 (78.9%) | **71/90 (78.9%)** | 79/90 | 79/90 | 99.4% | **99.3%** |
-| 8 | 72/90 (80.0%) | **72/90 (80.0%)** | 81/90 | 81/90 | 97.8% | **97.8%** |
-| 10 | 69/90 (76.7%) | **70/90 (77.8%)** | 83/90 | 84/90 | 98.6% | **98.6%** |
-| 12 | 79/90 (87.8%) | **79/90 (87.8%)** | 88/90 | 88/90 | 98.7% | **98.9%** |
-| 15 | 85/90 (94.4%) | **86/90 (95.6%)** | 90/90 | 90/90 | 98.5% | **99.1%** |
-| 18 | 84/90 (93.3%) | **84/90 (93.3%)** | 90/90 | 90/90 | 98.8% | **98.9%** |
-| 20 | 85/90 (94.4%) | **86/90 (95.6%)** | 90/90 | 90/90 | 99.1% | **99.2%** |
-| 22 | 86/90 (95.6%) | **87/90 (96.7%)** | 89/90 | 89/90 | 98.8% | **99.1%** |
-| 24 | 85/90 (94.4%) | **88/90 (97.8%)** | 90/90 | 90/90 | 98.6% | **99.0%** |
-| 28 | 88/90 (97.8%) | **88/90 (97.8%)** | 90/90 | 90/90 | 98.9% | **99.0%** |
-| 32 | 88/90 (97.8%) | **89/90 (98.9%)** | 90/90 | 90/90 | 99.0% | **99.0%** |
-| 36 | 89/90 (98.9%) | **89/90 (98.9%)** | 90/90 | 90/90 | 99.0% | **99.2%** |
-| 40 | 89/90 (98.9%) | **90/90 (100.0%)** | 90/90 | 90/90 | 98.7% | **99.1%** |
-| 60 | 90/90 (100.0%) | **90/90 (100.0%)** | 90/90 | 90/90 | 99.0% | **99.2%** |
-| 120 | 90/90 (100.0%) | **90/90 (100.0%)** | 90/90 | 90/90 | 98.9% | **99.1%** |
-| 212 | 90/90 (100.0%) | **90/90 (100.0%)** | 90/90 | 90/90 | 99.0% | **99.3%** |
-
-On the Round 18 L7-B constant-run pad stress family (`>= 4` consecutive skips inside run-8 repeated key blocks, 40 paired trials per length), the reference beam (`max_skip = 3`) qualifies **`0/40` (`0.0%`)** at `L = 16..60` and **`1/40` (`2.5%`)** at `L = 120..212`, whereas `c3_fast_decoder` (`max_skip = 64` constant-run walk) qualifies **`37/40` (`92.5%`)** at `L = 16`, **`39/40` (`97.5%`)** at `L = 24..32`, and **`40/40` (`100.0%`)** from `L = 60` through `L = 212`.
+On the constant-run pad stress family (`>= 4` consecutive skips inside run-8 repeated key blocks, `40` paired trials/length):
 
 | Constant-Run `L` | Ref Pass (`max_skip=3`) | Ref Mean Rec | Fast Pass (`max_skip=64`) | Fast Mean Rec |
 | ---: | ---: | ---: | ---: | ---: |
-| 16 | 0/40 (0.0%) | 33.1% | **37/40 (92.5%)** | **98.3%** |
-| 24 | 0/40 (0.0%) | 41.6% | **39/40 (97.5%)** | **98.9%** |
-| 32 | 0/40 (0.0%) | 37.7% | **39/40 (97.5%)** | **99.1%** |
-| 60 | 0/40 (0.0%) | 41.8% | **40/40 (100.0%)** | **99.8%** |
-| 120 | 1/40 (2.5%) | 40.9% | **40/40 (100.0%)** | **99.9%** |
-| 212 | 1/40 (2.5%) | 28.2% | **40/40 (100.0%)** | **99.9%** |
+| 16 | 0/40 (0.0%) | 47.7% | **38/40 (95.0%)** | **98.9%** |
+| 24 | 0/40 (0.0%) | 53.2% | **40/40 (100.0%)** | **100.0%** |
+| 32 | 0/40 (0.0%) | 51.2% | **40/40 (100.0%)** | **97.5%** |
+| 60 | 1/40 (2.5%) | 47.1% | **40/40 (100.0%)** | **100.0%** |
+| 120 | 1/40 (2.5%) | 38.3% | **40/40 (100.0%)** | **100.0%** |
+| 212 | 1/40 (2.5%) | 39.3% | **40/40 (100.0%)** | **99.7%** |

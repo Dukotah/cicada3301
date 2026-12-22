@@ -27,9 +27,11 @@ Architecture:
 """
 from array import array
 import ctypes
+import glob
 import hashlib
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -140,7 +142,13 @@ static double window_qscore(
     return sum;
 }
 
-int32_t c3_decode_core(
+#ifdef _WIN32
+#define C3_EXPORT __declspec(dllexport)
+#else
+#define C3_EXPORT
+#endif
+
+C3_EXPORT int32_t c3_decode_core(
     const int32_t *C, int32_t L, const int32_t *K, int32_t nK,
     int32_t sign, int32_t max_skip, double lam_skip, int32_t empty_s3,
     const double *llr_flat, const double *q_flat, const double *ch_flat,
@@ -356,10 +364,13 @@ def _load_c_lib(cache_dir):
         return None
     c_hash = hashlib.sha256(_C_SOURCE.encode("utf-8")).hexdigest()[:16]
     ext = ".dll" if os.name == "nt" else ".so"
-    so_path = os.path.join(cache_dir, f"libc3fast_v3_{c_hash}{ext}")
+    so_path = os.path.join(cache_dir, f"libc3fast_v4_{c_hash}{ext}")
     if not os.path.isfile(so_path):
         c_path = os.path.join(cache_dir, f"c3fast_{c_hash}_{os.getpid()}.c")
         tmp_so = os.path.join(cache_dir, f"libc3fast_{c_hash}_{os.getpid()}{ext}")
+        bat_path = os.path.join(cache_dir, f"c3build_{c_hash}_{os.getpid()}.bat")
+        msvc_tmp = [bat_path, os.path.join(cache_dir, f"c3fast_{c_hash}_{os.getpid()}.obj"),
+                    tmp_so[:-4] + ".exp", tmp_so[:-4] + ".lib"]
         try:
             with open(c_path, "w", encoding="utf-8") as cf:
                 cf.write(_C_SOURCE)
@@ -371,8 +382,23 @@ def _load_c_lib(cache_dir):
                         break
                 except Exception:
                     continue
+            if not os.path.isfile(so_path) and os.name == "nt":
+                vcbats = sorted(glob.glob(r"C:\Program Files*\Microsoft Visual Studio\*\*\VC\Auxiliary\Build\vcvars64.bat"))
+                msvc_jobs = [(["cl", "/nologo", "/O2", "/std:c11", "/LD", c_path, f"/Fe:{tmp_so}"], None)] if shutil.which("cl") else []
+                for vcbat in vcbats:
+                    msvc_jobs.append((["cmd.exe", "/c", bat_path], f'@call "{vcbat}" >nul 2>&1\r\n@cl /nologo /O2 /std:c11 /LD "{c_path}" "/Fe:{tmp_so}"\r\n'))
+                for cmd, bat_txt in msvc_jobs:
+                    try:
+                        if bat_txt is not None:
+                            with open(bat_path, "w", encoding="utf-8") as bf:
+                                bf.write(bat_txt)
+                        if subprocess.run(cmd, cwd=cache_dir, capture_output=True, timeout=30).returncode == 0 and os.path.isfile(tmp_so):
+                            os.replace(tmp_so, so_path)
+                            break
+                    except Exception:
+                        continue
         finally:
-            for fp in (c_path, tmp_so):
+            for fp in [c_path, tmp_so] + msvc_tmp:
                 if os.path.exists(fp):
                     try:
                         os.remove(fp)
