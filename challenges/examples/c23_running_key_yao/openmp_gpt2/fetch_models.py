@@ -17,7 +17,6 @@ WORK = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_RELEASE_BASES = [
     "https://github.com/y22t19053/cicada3301/releases/download/c23-models-v3",
     "https://github.com/y22t19053/cicada3301-lp2-exclusions/releases/download/v1.0.0",
-    "https://github.com/Dukotah/cicada3301/releases/download/c23-models-v3-mirror",
 ]
 
 
