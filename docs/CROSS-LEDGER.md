@@ -78,6 +78,13 @@ These are closed in **both**. Don't re-run them without a new instrument.
 - **Derive-from-shuffled nulls for self-derived keys.** When the key is computed from the text, re-derive it on every null draw.
 - **Page-marginal χ² can be structurally blind** under value-dependent self-keys or many-to-one output maps (their #11, #12: 0/10 plants). Check power before reading a negative.
 
+## Method lessons from zoran-kirsic-IR ([#62](https://github.com/Dukotah/cicada3301/issues/62))
+
+- **Plant one control at the very end of the key.** Two of their scans silently skipped the last few key offsets (V-SILENT the last ~4n, V-BACK the last back-steps + 4). Controls planted mid-key cannot see that.
+- **Plaintext language is a property of the instrument, not of the scorer.** The same English quadgram sees 28-29 of 29 Latin-script languages through a plain KEYSKIP or V-BACK Viterbi decoder at full page length, and only English and French through V-DELETE at 120 runes or a 64-rune V-SILENT decoder, whose extra freedom lets noise fit English nearly as well. Measure it per decoder.
+- **Measure language power at the scan's real size** (our note on the above). A control z measured on one 10^5-symbol key understates the bar for a 10^8-offset, many-test family by several null sd (max-stability: about β·ln(L/L0) + β·ln N). Quote the full-length numbers, or plant in a key of the real length.
+- **Non-uniform keys need a key-specific null.** A null from uniform random keys inflated z by +0.6 to +1.5 for image-pixel streams; scanning the same key over random anti-doublet ciphertexts removed two nominal p·N ≈ 0.04 candidates.
+
 ## Proposed interchange row
 
 If you want your results merged into `LEDGER.json`, send these fields (JSON or a table
