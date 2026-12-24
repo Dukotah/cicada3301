@@ -2,6 +2,10 @@
 #include "c23_wfst_helpers.hpp"
 #include <chrono>
 #include <iomanip>
+#include <sstream>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 
 static void write_vec_json(std::ostream& out, const uint8_t* ptr, int n) {
     out << "[";
@@ -17,7 +21,7 @@ int main(int argc, char** argv) {
         std::cerr << "Usage: " << argv[0]
                   << " <wfst_en.bin> <cipher.txt> <openmp_prior.txt|NONE> <out_fusion.json>"
                   << " [--key-model <wfst_k.bin>] [--extra-lex <extra_185k_gp.txt>]"
-                  << " [--supp 0.8074246] [--beam 6144] [--atbash 0]\n";
+                  << " [--supp 0.8074246] [--beam 6144] [--atbash 0] [--skip-export]\n";
         return 1;
     }
     std::string model_path = argv[1], cipher_path = argv[2], omp_path = argv[3], out_json = argv[4];
@@ -25,6 +29,7 @@ int main(int argc, char** argv) {
     float supp = 0.0f;
     int wfst_beam_w = 6144;
     bool atbash = false;
+    bool skip_export = false;
     for (int i = 5; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--key-model" && i + 1 < argc) key_model_path = argv[++i];
@@ -32,6 +37,7 @@ int main(int argc, char** argv) {
         else if (a == "--supp" && i + 1 < argc) supp = std::stof(argv[++i]);
         else if (a == "--beam" && i + 1 < argc) wfst_beam_w = std::stoi(argv[++i]);
         else if (a == "--atbash" && i + 1 < argc) atbash = (std::stoi(argv[++i]) != 0);
+        else if (a == "--skip-export") skip_export = true;
     }
     const bool cross_lang = (!key_model_path.empty() && key_model_path != model_path);
 
@@ -336,6 +342,21 @@ int main(int argc, char** argv) {
     out << "  \"P_pol\": "; write_vec_json(out, P_pol.data(), T); out << ",\n";
     if (op.valid) { out << "  \"P_openmp\": "; write_vec_json(out, op.final_P.data(), T); out << ",\n"; }
 
+    if (skip_export) {
+        out << "  \"islands\": [],\n";
+        out << "  \"slots\": [\n";
+        for (int m = 0; m < M; ++m) {
+            const auto& sl = pc.slots[m];
+            if (m > 0) out << ",\n";
+            out << "    {\"start\": " << sl.start << ", \"len\": " << sl.len
+                << ", \"ss\": " << (sl.is_sent_start ? 1 : 0)
+                << ", \"per\": " << (sl.is_period ? 1 : 0) << ", \"alts\": []}";
+        }
+        out << "\n  ],\n";
+        out << "  \"elapsed_sec\": " << std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() << "\n}\n";
+        return 0;
+    }
+
     out << "  \"islands\": [\n";
     bool first_isl = true;
     int m_idx = 0;
@@ -393,7 +414,10 @@ int main(int argc, char** argv) {
     out << "\n  ],\n";
 
     out << "  \"slots\": [\n";
-    std::vector<uint32_t> top_wids;
+    std::vector<std::string> slot_lines(M);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(dynamic)
+#endif
     for (int m = 0; m < M; ++m) {
         const auto& sl = pc.slots[m];
         struct Cand { std::vector<uint8_t> r; float omp_rel; float wfst_rel; };
@@ -412,6 +436,7 @@ int main(int argc, char** argv) {
                 if (alt.rel >= -4.2f) add_c(alt.r, alt.rel);
             }
         }
+        std::vector<uint32_t> top_wids;
         if ((int)cands.size() > 1 || cross_lang || (op.valid && op.slot_alts[m].size() > 1 && op.slot_alts[m][1].rel >= -2.8f)) {
             pol.top_dict_words_for_slot(P_base, m, cross_lang ? 10 : 8, top_wids);
             for (uint32_t wid : top_wids) {
@@ -434,17 +459,23 @@ int main(int argc, char** argv) {
             for (auto& c : cands) c.wfst_rel -= mx_sc;
         }
 
-        if (m > 0) out << ",\n";
-        out << "    {\"start\": " << sl.start << ", \"len\": " << sl.len
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(4);
+        oss << "    {\"start\": " << sl.start << ", \"len\": " << sl.len
             << ", \"ss\": " << (sl.is_sent_start ? 1 : 0)
             << ", \"per\": " << (sl.is_period ? 1 : 0) << ", \"alts\": [";
         for (size_t ci = 0; ci < cands.size(); ++ci) {
-            if (ci) out << ", ";
-            out << "{\"wfst_rel\": " << cands[ci].wfst_rel << ", \"omp_rel\": " << cands[ci].omp_rel << ", \"r\": ";
-            write_vec_json(out, cands[ci].r.data(), sl.len);
-            out << "}";
+            if (ci) oss << ", ";
+            oss << "{\"wfst_rel\": " << cands[ci].wfst_rel << ", \"omp_rel\": " << cands[ci].omp_rel << ", \"r\": ";
+            write_vec_json(oss, cands[ci].r.data(), sl.len);
+            oss << "}";
         }
-        out << "]}";
+        oss << "]}";
+        slot_lines[m] = oss.str();
+    }
+    for (int m = 0; m < M; ++m) {
+        if (m > 0) out << ",\n";
+        out << slot_lines[m];
     }
     out << "\n  ],\n";
     out << "  \"elapsed_sec\": " << std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() << "\n}\n";
