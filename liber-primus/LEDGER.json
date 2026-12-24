@@ -21,15 +21,15 @@
   "audit"
  ],
  "counts": {
-  "total": 462,
+  "total": 469,
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 158,
+   "negative": 164,
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 159,
+   "measured": 160,
    "audit": 65,
    "inconclusive": 14
   }
@@ -18398,6 +18398,204 @@
    "reproduce": "In y22t19053/cicada3301-lp2-exclusions at 49651b8: python c12_gpu_full_2pow32/verify_and_plant_c12.py (plants), then run_all_c12_gpu_waves.py (full sweep; needs an OpenCL GPU)",
    "reopens_if": "A plant is missed on re-run, or an artifact names a generator, seed width or picker outside the coverage.",
    "notes": "POST-HOC flag: the contributor's thresholds had no public commit before the run. Checked here 2026-12-22: input stream identical to ours; seed and stream totals add up; the best MT19937 record (seed 297878658) reproduces with NumPy and the best CPython record (seed 2777775896) with random.Random. The full sweep itself is the contributor's and was not re-run."
+  },
+  {
+   "id": "R51-COMM-PHASE1-MULTITRADITION",
+   "lane": "community/LP2-running-key",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "Some unsolved LP2 page is enciphered with a running key taken from one of 346 text streams (101,587,632 GP29 runes: Gutenberg esoterica, sutras and koans, Daozang texts, Sanskrit IAST, Pinyin and Wade-Giles transliterations, forward and reversed), at any key offset, under KEYSKIP1, KEYSKIP2, V-BACK, V-DELETE or V-SILENT (M 35/36/37). Contributed by y22t19053 (#70, YAO-LP2-PHASE1-MULTITRADITION-346).",
+   "status": "negative",
+   "threshold": "Operative rule (stage2_adjudicate.py): stage-1 z_full >= 8.05 (7.05 under 100 runes) AND one of: panel-R36 pmax >= bars_v3 at n = 4,774,618,704 (12.47-12.72 by length, plus 3.30 for V-DELETE/V-SILENT at >= 100 runes, about 15.8), the English quadgram null threshold, or East-Asian 4-gram z >= 7.78 (8.73 for V-DELETE/V-SILENT). n is per page (47 modes x corpus length), not multiplied by the 55 pages. The 'Gumbel p=0.01 bars 8.47-10.22' and 'pmax >= 11.1217' in the issue are not the rule the sweep applied: 11.1217 is the power certificate's bar at n = 1.02e8.",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "16 plants (English, Latin, Pinyin, Sanskrit IAST, Wade-Giles; 2-5 per construction) placed in the 101.6M-rune corpus and recovered blind at rank 1 (LCS 0.89-1.00); 0/8 null plants cleared. The certificate graded the plants at n = 1.02e8. Re-read here at the sweep's own n = 4.77e9, from the recorded stage-2 scores and our bars_v3: all 16 still clear, P14 (V-SILENT M=37, KSUB) by 0.013 on the panel bar (15.786 vs 15.773), and P03 (74 runes) only through the East-Asian gate.",
+   "null": "The decision bar is our bars_v3 (panel-R36 null of the max) with the Bonferroni n above. 30 paired doublet-preserving shuffled-ciphertext scans (5 pages x 6 modes; 5-10 per construction) are a sanity check, not a null of the max for 1,639 scans: real and null stage-1 z overlap (KEYSKIP1 mean 6.18 real vs 6.13 null; V-DELETE 6.26 vs 6.04).",
+   "result": "0 clearing in 1,639 full-corpus scans (166,502,128,848 alignments). One stage-1 crosser: page 45, KEYSKIP2, Aquinas Summa as key, z1 8.38 >= 8.05, rejected at stage 2 (pmax 2.61, English quadgram -7.42, East-Asian z 2.43). Best panel pmax 11.51 (page 47, V-DELETE, reversed Pinyin key) against its bar of 15.80.",
+   "coverage": "All 55 unsolved pages (segments identical to ours, same page boundaries) x 25 core modes (KEYSKIP1 7, KEYSKIP2 3, V-BACK 4, V-DELETE 5, V-SILENT 6; signs, Atbash and an East-Asian profile included) x every offset of the 346 streams. 22 more modes (F-interrupter arcs and extra Atbash/KSUB/M variants) on 12 priority pages only: 0, 1, 11-18, 29, 54. Only the rank-1 stage-1 hit of each scan was refined and adjudicated.",
+   "not_covered": [
+    "the 22 extra modes on the other 43 pages",
+    "texts outside the 346 streams; the corpus binary is not public and part of it comes from the contributor's private repositories and local files, so coverage is as the contributor reports it",
+    "key-skip rules beyond KEYSKIP2; plaintext languages beyond panel-R36's registers plus the East-Asian 4-gram",
+    "Track 1C (multi-variant C23 attack on three sections) was not adjudicated here"
+   ],
+   "three_conditionals": {
+    "key_space": "346 contributor text streams, every offset",
+    "transition_model": "KEYSKIP1, KEYSKIP2, V-BACK, V-DELETE (delta 0.187), V-SILENT (M 35/36/37)",
+    "adjudicator_register": "panel-R36 (12 registers) + English quadgram + East-Asian 4-gram"
+   },
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/70",
+    "https://github.com/y22t19053/cicada3301-lp2-exclusions/tree/49651b8/lp2_phase1_multitradition"
+   ],
+   "reproduce": "In y22t19053/cicada3301-lp2-exclusions at 49651b8: python lp2_phase1_multitradition/verify_track1a_controls.py, then python lp2_phase1_multitradition/track1b_full_lp2_sweep.py (needs the corpus build from track1a_build_corpus.py, part of which is private, and a CUDA GPU)",
+   "reopens_if": "A plant fails at the sweep's own bar on re-run, or a key text inside the 346 streams is argued for one of the modes run only on the priority pages.",
+   "notes": "POST-HOC flag: thresholds were frozen in code before the 2026-12-16 runs but first published 2026-12-21; the RFC 3161 / OpenTimestamps anchors were taken after the runs. Checked here 2026-12-24: the 55 segments concatenate to our 12,956-rune stream with our page boundaries; 1,639 x 101,587,632 and 47 x 101,587,632 give the stated alignment and trial totals; the bars reproduce with our bars_v3; the plants re-read at the sweep's bar as in control_detail. The GPU sweep itself is the contributor's and was not re-run."
+  },
+  {
+   "id": "R51-COMM-AADCT-CF-560-13",
+   "lane": "community/560.13-pad",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "Cicada OS DATA/560.13 (118,818,811 B, sha256 db79072c...) is LP2's key without collision-retry, under 16 compositions (add/sub/Beaufort, Atbash, reversed, NOT), 8 F-interrupter variants, 3 V-DELETE variants, or C17 V-PRODUCT / V-PREFIX / V-INTERVAL, at any offset, tested on 120-rune probe windows. Contributed by aadct (#74, stage CF).",
+   "status": "negative",
+   "threshold": "33.6 for compositions, F-interrupters and V-DELETE; 18.0 for the three C17 modes (lp2_attack/stage_cf_ext_pads.py, _mode_threshold, at e1ad57d).",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "10 plants per mode in a 250,000-symbol pad at L = 120: end-to-end recall 10/10 for compositions, F-interrupters, V-DELETE and C17 V-PREFIX; 9/10 for C17 V-PRODUCT and V-INTERVAL. The weakest V-DELETE plant scores 38.15 against its bar of 33.6.",
+   "null": "Extreme-value margin for about 1.19e8 offsets, calibrated by the contributor against planted hits and negative draws at L = 120; not re-derived here.",
+   "result": "0 hits in 10,574,862,658 trials. Best scores -43.01 (compositions), -33.97 (F-interrupters), -32.50 (V-DELETE) against 33.6; 3.76, -3.75, -1.88 (C17 product, prefix, interval) against 18.0.",
+   "coverage": "Every offset of 560.13 on 120-rune windows: Wulfic seg7_head (book page 0), seg14_head (page 33), seg15_head (page 40) and stream position 2739 for compositions; seg7_head and seg14_head for F-interrupters and V-DELETE; seg7_head only for C17.",
+   "not_covered": [
+    "non-English plaintext: the scorer is English-only",
+    "the rest of each page and all other pages",
+    "KEYSKIP / collision-retry on 560.13 (see R51-COMM-ZK-560-KEYSKIP and R51-COMM-ZK-560-VBACK)",
+    "Atbash+3, base-5 or rejection-sampled byte maps, and compositions outside the listed 16/8/3"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/74",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/e1ad57d/results/stage_cf_ext_pads.json"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions: ./scripts/fetch_upstream.sh && make && python3 -m lp2_attack.stage_cf_ext_pads",
+   "reopens_if": "A preregistered whole-page or non-English scan of 560.13 without collision-retry, or a plant that fails on re-run.",
+   "notes": "POST-HOC flag: thresholds sit in code at e1ad57d, with no separate commit before the first run (the contributor says so). English-only. Checked here 2026-12-24: the commit exists and results/stage_cf_ext_pads.json carries the thresholds, best scores and plant counts above. Not re-run."
+  },
+  {
+   "id": "R51-COMM-AADCT-CC-C23-MULTILANG",
+   "lane": "community/blind-running-key",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "A blind running-key beam decoder (no key in hand) recovers plaintext from 80-rune LP2 windows under V-DELETE or V-SILENT, sub or add, when key and plaintext come from one of six corpora: Latin, Old English, German, French, KJV English, and Emerson's essays with the vowels removed (vowelless English). Contributed by aadct (#75, stage CC).",
+   "status": "negative",
+   "threshold": "z >= 4.0 against 16 doublet-matched OTP null draws per (language, mode, sign) (lp2_attack/stage_cc_c23_multilang.py at e1ad57d). A secondary english_word_rate >= 0.45 filter applies only above z 4 and was never reached.",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "12/12 (language, mode) planted running-key controls on held-out 20 % splits, beam 256: LCS 0.38-0.86, margin over the matched null 6.1-66.9. Weakest recovery: Old English V-SILENT LCS 0.3846, Latin V-SILENT 0.4194, so this is a limited-power negative.",
+   "null": "16 doublet-matched OTP draws per cell; z is a Gaussian approximation, not an empirical tail for the maximum over 672 tests.",
+   "result": "0 hits in 672 scan tests; global max z 2.79 (Latin, V-DELETE, add, section 7).",
+   "coverage": "80-rune windows in Wulfic sections 7-9 and 11-15 (section 10, page 15, not scanned), 6 corpora x {V-DELETE, V-SILENT} x {sub, add}, beam width 192. Four non-English corpora plus two English ones.",
+   "not_covered": [
+    "KEYSKIP (see R49-C23-BLIND-RUNNINGKEY-KEYSKIP), Beaufort, beam width > 192, windows longer than 80 runes",
+    "languages and corpora outside the six",
+    "full recovery at the weakest controls (LCS 0.38-0.42)"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/75",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/e1ad57d/results/stage_cc_c23_multilang.json"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions: ./scripts/fetch_upstream.sh && make && python3 -m lp2_attack.stage_cc_c23_multilang",
+   "reopens_if": "A preregistered re-run with stronger controls (LCS >= 0.6 in every cell), longer windows or an empirical null of the maximum.",
+   "notes": "POST-HOC flag: threshold in code at e1ad57d, no separate commit before the run. Limited power. Checked here 2026-12-24: the commit exists and the results file reports max z 2.79, 0 hits, minimum control LCS 0.3846 and 16 nulls per cell. Not re-run."
+  },
+  {
+   "id": "R51-COMM-AADCT-CA-WORDPARITY",
+   "lane": "community/word-parity-split",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "Splitting LP2's 2,896 printed words by 0-indexed word-sum parity (sum of rune indices mod 2; Hemiize/cicada3301) separates them on (a) within-word lag-5 rune equality and (b) first-rune avoidance between equal-length odd words, beyond nulls built on that split. Replication and split-aware null suite by aadct (#76, stage CA).",
+   "status": "measured",
+   "threshold": "Preregistered in PREREG_CA_SPLIT_NULL.md (f5d1892): p < 0.005 under every applicable split-aware null N1-N6 (20,000 draws each, seed 20261222); look-elsewhere p < 0.01 on T5 (1,535 lag x mod x residue cells) and T6 (cutoff grid within the fixed split).",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "P1 planted lag-5 excess (+0.10 on even words): z 4.60, N1 and N4 p 5e-4. P2 planted odd first-rune avoidance (0/505): p 5e-4. C0 filtered random stream (q 0.8075): no false positive.",
+   "null": "N1 within-word shuffle, N2 with anti-doublet rejection, N3 slot-conditioned word shuffle across pages, N4 synthetic filtered stream re-split, N5 random relabelling of the parity vector, N6 random alphabet bijection re-split; 20,000 draws each.",
+   "result": "T1 lag-5: even 73/1,054 vs odd 31/1,051 (z 4.21). T2/T3 same-page equal-length pairs: odd 2/509 (rd <= 24) and 2/495 (dw <= 5) vs even 23/528 and 23/510 (contributor's same-section pairing: 2/541, 2/522). T1-T3 pass all applicable split-aware nulls (p <= 1.5e-4); T6 passes (p 5e-5); T5 fails look-elsewhere (p 0.13-0.19). Specific to 0-indexed sums: 1-indexed and prime-value sums collapse. Maintainer recomputation 2026-12-22 from our transcription: T1 exact; same-page T2/T3 counts as above; 4,000 random balanced word splits gave nothing as extreme on any of the three (p = 0.00025); 4,000 random 0/1 rune labellings matched T1 once and T2/T3 never.",
+   "coverage": "All 2,896 printed words / 12,956 runes, all 55 unsolved pages.",
+   "not_covered": [
+    "a null adjusted for choosing the split: the split, lag and cutoffs were chosen on these runes (by Hemiize) before any null was built",
+    "an independent prediction on other text (LP1, a future solved page)",
+    "a generating mechanism; parity-gated decrypt attacks gave 0 hits"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/76",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/f27ceb8/results/stage_ca_split_null.json",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/f5d1892/PREREG_CA_SPLIT_NULL.md"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions: ./scripts/fetch_upstream.sh && make && python3 -m lp2_attack.stage_ca_split_null",
+   "reopens_if": "Already open as an exploratory anomaly. Promote if an independent prediction (a different text or a newly solved LP2 page) shows the same split effect, or a generator-level mechanism reproduces it; demote if a selection-adjusted null over word-level functions absorbs it.",
+   "notes": "EXPLORATORY, post-hoc selection. The null suite was pushed (f5d1892, 2026-12-22T18:45:55Z) before its results (b96742d, 18:48:13Z, GitHub push times), but the split, lag and cutoffs were chosen on the same runes, so threshold_fixed_in_advance is false for the hypothesis as a whole. Original replication e1ad57d and audit 062a6bd are post-hoc. Errata f27ceb8: preregistration hash typo fixed; the preregistration's 'segments 7-15' are Wulfic's nine sections, which hold all 2,896 words, so the full-text scope is as preregistered in substance."
+  },
+  {
+   "id": "R51-COMM-ZK-560-KEYSKIP",
+   "lane": "community/560.13-pad",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "Cicada OS DATA/560.13 (sha256 db79072c..., identical to our pinned copy) is LP2's key under KEYSKIP (collision-retry, q ~ 0.8075, consumes key): (G) one key through pages 0-2, or (S) restarting on every page at any of ~1.19e8 offsets; bytes mapped mod 29, by rejection, or base-5; both signs. Plus Atbash, Beaufort, Atbash+3, reversed-key and NOT compositions on the first 64 runes of every page. Contributed by zoran-kirsic-IR (#62, E58/E59, ledger sections 87 and 90).",
+   "status": "negative",
+   "threshold": "Gumbel null of the scan maximum, fitted at 2e6 offsets and extrapolated to the full pad by max-stability (validated 2e5 -> 2e6); family-wise correction over 6 (G), 330 (S) and 1,430 (compositions) tests.",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "LP1 text (263 runes) enciphered with 560.13 from offset 12821: z 83.5, start and 100 % of runes recovered. Composition controls on 64 runes: z 11.0-25.9.",
+   "null": "Per-page Gumbel fit (>= 200 nulls of the same length and model at 2e6), extrapolated by loc + beta ln(L/L0).",
+   "result": "G: min p x 6 = 0.754. S: max z 3.85, min p x 330 = 1. Compositions: max z 4.52, p x 1,430 = 1. Top candidates decoded: unreadable.",
+   "coverage": "All 55 pages, every offset of 560.13, three byte maps, both signs. Plaintext language: the decoder scores with an English rune quadgram, but the contributor measured its power on 29 Latin-script UDHR languages (E70, key length 1e5): weakest control z 19.4 at 262 runes, so the full-page scans (G, S) also cover those languages on full-length pages. The 64-rune composition scan is English-only.",
+   "not_covered": [
+    "non-English plaintext on short pages (at 120 runes the weakest controls are z 6.8-13, below the bar a 1.19e8-offset, 330-test family needs) and on the 64-rune composition scan",
+    "V-DELETE, V-SILENT, V-TWOLAYER and V-BACK in this row (V-BACK: R51-COMM-ZK-560-VBACK)",
+    "byte or bit mappings other than mod 29 / rejection / base-5; non-Latin scripts; F-interrupters"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/62",
+    "https://github.com/zoran-kirsic-IR/liber-primus-lp2-research/blob/4e01b58/REPORT.md",
+    "https://github.com/zoran-kirsic-IR/liber-primus-lp2-research/blob/4e01b58/PREREGISTRATION.md"
+   ],
+   "reproduce": "In zoran-kirsic-IR/liber-primus-lp2-research: python priprema_podataka.py, fetch 560.13 per the README, then python -X utf8 cicada_istrazivanje.py --ext podaci/ext e58 (and e59)",
+   "reopens_if": "A control fails on re-run, or a mapping of 560.13 outside the three used is argued for.",
+   "notes": "Plan dates are self-reported: the working history is private; PREREGISTRATION.md fixes each plan text by SHA-256 (E58's written plan postdates its code, predates its results). Treated as post-hoc until the history or plan commits are public. Checked here: the 560.13 hash matches ours (2026-12-20). Not re-run. Language scoping per instrument, from the contributor's E70/E71 logs (arhiva/radni_skripti/c33_e70.log, c34_e71*.log), read here 2026-12-24."
+  },
+  {
+   "id": "R51-COMM-ZK-560-VBACK",
+   "lane": "community/560.13-pad",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "Cicada OS DATA/560.13 is LP2's key under V-BACK (on a would-be doublet the key pointer steps back and retries, up to B = 2), restarting on every page at any of ~1.19e8 offsets; mod 29 / rejection / base-5 byte maps; both signs; full pages. Contributed by zoran-kirsic-IR (#62, E74, ledger section 120).",
+   "status": "negative",
+   "threshold": "Plan section 118: instrument valid only if controls give p < 1e-3 and the V-BACK null passes a max-stability check (5 pages, 48 nulls at 2e5 and 48 at 2e6); then 48 nulls at 2e6 per page extrapolated to L, top three judged by p x 330.",
+   "threshold_fixed_in_advance": true,
+   "positive_control": "passed",
+   "control_detail": "LP1 text (263 runes) under V-BACK with 560.13: from offset 12821 z 80.4, from a random offset z 92.4, at the very end of the key z 89.6 (all p < 1e-45).",
+   "null": "48 x 2e6 V-BACK nulls per page, beta 6.2-14.2, extrapolated by max-stability; check passed (null p under the prediction: mean 0.48, fraction < 0.05 = 0.071 of 240), with location errors up to about 1 beta per decade, so p near a bar could be off by a factor of a few.",
+   "result": "330 tests: max z 3.49, min p 0.0064 x 330 = 1. Top three decoded with a true V-BACK path: unreadable.",
+   "coverage": "All 55 pages, full length, every offset of 560.13, three byte maps, both signs. Plaintext language: the contributor's V-BACK instrument with its English quadgram reached 29/29 Latin-script UDHR languages at 262 runes (weakest control z 15.6, Welsh) and 27/29 at 120 (E71, key length 1e5), so this negative also covers those languages on full-length pages.",
+   "not_covered": [
+    "more than 2 back-steps",
+    "non-English plaintext on short pages; non-Latin scripts",
+    "byte mappings other than the three used"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/62",
+    "https://github.com/zoran-kirsic-IR/liber-primus-lp2-research/blob/4e01b58/PREREGISTRATION.md",
+    "https://github.com/zoran-kirsic-IR/liber-primus-lp2-research/blob/4e01b58/REPORT.md"
+   ],
+   "reproduce": "In zoran-kirsic-IR/liber-primus-lp2-research: python priprema_podataka.py, fetch 560.13 per the README, then python -X utf8 cicada_istrazivanje.py --ext podaci/ext e74 --full",
+   "reopens_if": "A control fails on re-run, or more than two back-steps per retry are argued for.",
+   "notes": "Preregistered in public: plan section 118 was pushed in 1f1dc19 at 2026-12-22T23:31:47Z (GitHub push event), and the results commit 4f15fe6 is dated 2026-12-23T08:21Z. Not re-run here."
+  },
+  {
+   "id": "R51-COMM-ZK-STREAMS-VBACK",
+   "lane": "community/artefact-streams",
+   "round": "51/community",
+   "date": "2026-12-24",
+   "hypothesis": "One of the Cicada payloads or 478 globally flat Cicada-artefact byte streams is LP2's key under V-BACK (B = 2), restarting on every page at any offset, both signs, full pages. Contributed by zoran-kirsic-IR (#62, E65, ledger sections 102, 107, 116).",
+   "status": "negative",
+   "threshold": "Max z against the Gumbel mode of the noise, then the top three candidates judged with 200 same-length nulls of the same model, Gumbel p x N.",
+   "threshold_fixed_in_advance": false,
+   "positive_control": "passed",
+   "control_detail": "Weakest control z >= 20 on 66-262 runes, including one planted at the end of the key after the edge fix (G5).",
+   "null": "E65 V-BACK null grid by page and key length; 200 same-length nulls for the top three.",
+   "result": "27,280 tests: max z 7.09, below the noise mode 7.51; top three p x N = 1.",
+   "coverage": "Payloads + 478 globally flat streams x 55 pages x both signs. Language as for R51-COMM-ZK-560-VBACK (29/29 UDHR languages at 262 runes).",
+   "not_covered": [
+    "the 328 locally flat streams (reported later in REPORT.md, not adjudicated here)",
+    "more than 2 back-steps; short pages for non-English plaintext"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/62",
+    "https://github.com/zoran-kirsic-IR/liber-primus-lp2-research/blob/4e01b58/REPORT.md"
+   ],
+   "reproduce": "In zoran-kirsic-IR/liber-primus-lp2-research: python priprema_podataka.py, then python -X utf8 cicada_istrazivanje.py --ext podaci/ext e65 --full",
+   "reopens_if": "A control fails on re-run.",
+   "notes": "Plan dates self-reported (private history), so treated as post-hoc. The first run skipped the last (back-steps + 4) key offsets (G5); fixed and re-run with the same result. Not re-run here."
   }
  ],
  "round18_merged": "2026-08-26"

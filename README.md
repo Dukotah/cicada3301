@@ -27,7 +27,7 @@ a record of everything tried so far, and a set of challenges anyone can take on.
 - **A recent finding that held up:** the printed word lengths look like English words counted in Latin letters, not in
   runes. ([Round 50](liber-primus/analysis/round50/PAPER.md), re-tested in [Round 51](liber-primus/analysis/round51/PAPER.md))
 
-Every attempt is logged in `LEDGER.json` (462 rows), with what it covered and how it was checked.
+Every attempt is logged in `LEDGER.json` (469 rows), with what it covered and how it was checked.
 
 ## Find your way
 
