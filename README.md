@@ -58,7 +58,7 @@ advance. Run it with `--selftest` first to watch it accept a good key and reject
 
 ## Take on a challenge
 
-There are 27 bounded challenges, from a one-hour fix to open research. Most come with a script that tells you when you're done.
+There are 37 bounded challenges, from a one-hour fix to a whole pre-aimed research round (C28–C37). Most come with a script that tells you when you're done.
 13 challenges have been crossed so far, and everyone who crosses one goes in the
 [hall of fame](CHALLENGES.md#hall-of-fame).
 

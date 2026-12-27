@@ -37,18 +37,18 @@ Budgets are given in **agent-sessions** (one coordinated multi-agent run of a fe
 
 ## The ten rounds
 
-| # · claim issue | round | one line | class | hardware | claimable |
-|---|---|---|---|---|---|
-| **52** · [#82](https://github.com/Dukotah/cicada3301/issues/82) | [Tell M3L from the coin](#round-52--tell-m3l-from-the-coin) | a statistic with power ≥ 0.80 separating "filter resets at word starts" from "coin everywhere" | instrument | laptop | **now** |
-| **53** · [#83](https://github.com/Dukotah/cicada3301/issues/83) | [Finish the exact side-channel, re-score S2](#round-53--finish-the-exact-side-channel-and-re-score-s2-on-panel-14) | close the draw→length PRNG test; bring the 44.14 pp Round-19-judged seeds onto bar14 | completeness, shardable | CPU, donatable | **now** |
-| **54** · [#84](https://github.com/Dukotah/cicada3301/issues/84) | [A register-matched unshuffle statistic](#round-54--a-register-matched-unshuffle-statistic) | an order model that sees LP1-style prose before another unshuffle seed is spent | instrument | laptop | **now** |
-| **55** · [#85](https://github.com/Dukotah/cicada3301/issues/85) | [The 19 % leak as a pipeline fingerprint](#round-55--the-19--leak-as-a-pipeline-fingerprint) | enumerate two-stage encipher pipelines whose *natural* leak is ~19 % | mechanism | laptop | after 52 opens, or now |
-| **56** · [#86](https://github.com/Dukotah/cicada3301/issues/86) | [T7 with fewer parameters](#round-56--t7-with-fewer-parameters) | model comparison across session / partial-reset / stateful-generator classes with the C5b detector; ship a candidate-key check | mechanism | laptop | **now** |
-| **57** · [#87](https://github.com/Dukotah/cicada3301/issues/87) | [Re-adjudicate the conditional word-indexed rows](#round-57--re-adjudicate-the-conditional-word-indexed-rows) | the seven R51-flagged rows under both spacings with an arrangement-aware decoder | closure audit | CPU, days | after 52 |
-| **58** · [#88](https://github.com/Dukotah/cicada3301/issues/88) | [The construction axis at scale](#round-58--the-construction-axis-at-scale) | one certified multi-construction decoder, its power envelope, and the high-prior families re-run under every readable construction | bounded high-prior, shardable | CPU/GPU, donatable | after 57 starts |
-| **59** · [#89](https://github.com/Dukotah/cicada3301/issues/89) | [Every mark on the page, as data](#round-59--every-mark-on-the-page-as-data) | a machine-readable census of every non-rune mark mapped to stream position, then tested as selector and boundary | finite objects | laptop + eyes | **now** |
-| **60** · [#90](https://github.com/Dukotah/cicada3301/issues/90) | [Transcription lineage independence](#round-60--transcription-lineage-independence) | blind re-reads of pages nobody has re-read; a canon error-rate bound every decode inherits | data | vision models | **now** |
-| **61** · [#91](https://github.com/Dukotah/cicada3301/issues/91) | [Red team of 52–60, and the consolidated ceiling](#round-61--red-team-of-5260-and-the-consolidated-ceiling) | blind re-derivation of the claims the nine rounds made; `MEASURED-CEILING.md` and `PAPER.md` rewritten from them | red team | laptop | after ≥ 6 of 52–60 file |
+| # · claim issue | challenge | round | one line | class | hardware | claimable |
+|---|---|---|---|---|---|---|
+| **52** · [#82](https://github.com/Dukotah/cicada3301/issues/82) | **C28** | [Tell M3L from the coin](#round-52--tell-m3l-from-the-coin) | a statistic with power ≥ 0.80 separating "filter resets at word starts" from "coin everywhere" | instrument | laptop | **now** |
+| **53** · [#83](https://github.com/Dukotah/cicada3301/issues/83) | **C29** | [Finish the exact side-channel, re-score S2](#round-53--finish-the-exact-side-channel-and-re-score-s2-on-panel-14) | close the draw→length PRNG test; bring the 44.14 pp Round-19-judged seeds onto bar14 | completeness, shardable | CPU, donatable | **now** |
+| **54** · [#84](https://github.com/Dukotah/cicada3301/issues/84) | **C30** | [A register-matched unshuffle statistic](#round-54--a-register-matched-unshuffle-statistic) | an order model that sees LP1-style prose before another unshuffle seed is spent | instrument | laptop | **now** |
+| **55** · [#85](https://github.com/Dukotah/cicada3301/issues/85) | **C31** | [The 19 % leak as a pipeline fingerprint](#round-55--the-19--leak-as-a-pipeline-fingerprint) | enumerate two-stage encipher pipelines whose *natural* leak is ~19 % | mechanism | laptop | after 52 opens, or now |
+| **56** · [#86](https://github.com/Dukotah/cicada3301/issues/86) | **C32** | [T7 with fewer parameters](#round-56--t7-with-fewer-parameters) | model comparison across session / partial-reset / stateful-generator classes with the C5b detector; ship a candidate-key check | mechanism | laptop | **now** |
+| **57** · [#87](https://github.com/Dukotah/cicada3301/issues/87) | **C33** | [Re-adjudicate the conditional word-indexed rows](#round-57--re-adjudicate-the-conditional-word-indexed-rows) | the seven R51-flagged rows under both spacings with an arrangement-aware decoder | closure audit | CPU, days | after 52 |
+| **58** · [#88](https://github.com/Dukotah/cicada3301/issues/88) | **C34** | [The construction axis at scale](#round-58--the-construction-axis-at-scale) | one certified multi-construction decoder, its power envelope, and the high-prior families re-run under every readable construction | bounded high-prior, shardable | CPU/GPU, donatable | after 57 starts |
+| **59** · [#89](https://github.com/Dukotah/cicada3301/issues/89) | **C35** | [Every mark on the page, as data](#round-59--every-mark-on-the-page-as-data) | a machine-readable census of every non-rune mark mapped to stream position, then tested as selector and boundary | finite objects | laptop + eyes | **now** |
+| **60** · [#90](https://github.com/Dukotah/cicada3301/issues/90) | **C36** | [Transcription lineage independence](#round-60--transcription-lineage-independence) | blind re-reads of pages nobody has re-read; a canon error-rate bound every decode inherits | data | vision models | **now** |
+| **61** · [#91](https://github.com/Dukotah/cicada3301/issues/91) | **C37** | [Red team of 52–60, and the consolidated ceiling](#round-61--red-team-of-5260-and-the-consolidated-ceiling) | blind re-derivation of the claims the nine rounds made; `MEASURED-CEILING.md` and `PAPER.md` rewritten from them | red team | laptop | after ≥ 6 of 52–60 file |
 
 Four rounds (52, 53, 59, 60) have no dependency and can be claimed today, by four different people.
 
@@ -451,10 +451,13 @@ Rounds 53, 58-K3 and 60-T1 are **shardable**: several contributors can take shar
    through the lane's own glue, matched null, `RESULTS.md`, `results.json`, `ledger_row.json`; the round: `CAMPAIGN-PLAN.md`
    (copy the brief, add your changes as dated addenda), `SYNTHESIS.md` ≤ 1 page, the red-team lane's report. Write
    files only; the coordinator commits to `master`.
-4. **Hand back** one PR titled `Round NN: <title> (claimed by <handle>)`. CI runs `tests/validate.py`,
+4. **Check** before you call it done: `python challenges/c28_armada_round.py --round NN` must print `CONTRACT COMPLETE`
+   on your round folder; paste its output in the issue. It checks the contract below mechanically (lanes, PREREG hashes,
+   red-team report, sound ledger rows, the must-ship artefact), not the science.
+5. **Hand back** one PR titled `Round NN: <title> (claimed by <handle>)`. CI runs `tests/validate.py`,
    `validate_ledger.py` and the C27 shape checker. The coordinator runs its own X1 pass on your claims before any
    ledger row flips, and credits you in the row, the commit and `docs/HISTORY.md`.
-5. **Crossers** go to the oracle (`HUMAN-ORACLE.md`), never into a PR as a verdict. **Bounds**, not verdicts, in prose.
+6. **Crossers** go to the oracle (`HUMAN-ORACLE.md`), never into a PR as a verdict. **Bounds**, not verdicts, in prose.
 
 Budget guidance, honestly: a round here is two or three multi-agent sessions and a laptop's weekend of CPU, except
 53-G2 and 58-K3, which want donated cores. If you have spare agent budget this season and want a target that is
@@ -464,4 +467,4 @@ aimed, bounded and credited, this is the page.
 
 ## Changelog
 
-- 2026-12-27 — page created after Round 51; Rounds 52–61 forecast; `[armada]` issues #82–#91 opened.
+- 2026-12-27 — page created after Round 51; Rounds 52–61 forecast; `[armada]` issues #82–#91 opened; registered as challenges C28–C37 in `CHALLENGES.md` with `challenges/c28_armada_round.py` as the done-checker.

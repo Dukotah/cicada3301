@@ -1,7 +1,7 @@
 # Challenges — bounded problems with a finish line you can check yourself
 
 **Nobody has solved Liber Primus 2**, and this page doesn't pretend you will this weekend.
-What it offers instead is twenty-seven problems you can start today (C5 is struck, C10 retired; C1, C2, C5b, C6, C9, C11,
+What it offers instead is thirty-seven problems you can start today (ten of them whole research rounds, C28–C37) (C5 is struck, C10 retired; C1, C2, C5b, C6, C9, C11,
 C13 and C18 already crossed, C16 claimed and running) that each have a **checker you can run**, a
 **finish line written down in advance**, and **credit** in the ledger when you cross it.
 
@@ -47,6 +47,16 @@ Read [`AGENTS.md`](AGENTS.md) §1 first so you know what has already been ruled 
 | **C25** | The shortest key *(standing, [#57](https://github.com/Dukotah/cicada3301/issues/57))* — **mock finish line CROSSED by RETSAM3301** | program-search people, anyone with a large model budget | open-ended | `challenges/c25_shortest_key.py` | excess ≥ 20 bits on 3 of 5 sealed mocks; ≥ 30 bits on LP2 is flagged-for-oracle | **3 / 5 mocks crossed by RETSAM3301** ([#57](https://github.com/Dukotah/cicada3301/issues/57)): +2,954 / +1,623 / +811 bits; LP2 board still open, best excess **−4,274.6 bits** (in-house, `V-DELETE + 0 : prime(n)`) |
 | **C26** | Find the pad in depth *(heavy lift, [#58](https://github.com/Dukotah/cicada3301/issues/58))* | search and decoding people | days to weeks | `challenges/c26_depth.py` | recall ≥ 0.80 for reuse of ≥ 300 key positions, false-win ≤ 0.05, 40 sealed books | both reference finders 0.00; ceiling 1.00 |
 | **C27** | One door *(organizational, standing, [#59](https://github.com/Dukotah/cicada3301/issues/59))* | anyone; several good first issues | an hour per gate to a weekend | `challenges/c27_repo_shape.py` | all eight gates green after merge | 1 of 8 gates green (G7) |
+| **C28** | Round 52: Tell M3L from the coin *(armada round, [#82](https://github.com/Dukotah/cicada3301/issues/82))* | statisticians, time-series people | a weekend | `challenges/c28_armada_round.py --round 52` | a separating statistic at power ≥ 0.80 / false-win ≤ 0.05 on sealed plants, or the bound | R51 best: power 0.14 |
+| **C29** | Round 53: Finish the exact side-channel; re-score S2 on panel 14 *(armada round, [#83](https://github.com/Dukotah/cicada3301/issues/83))* | anyone with cores (shardable) | 40–600 core-hours | `challenges/c28_armada_round.py --round 53` | remaining generators exact-tested; 44.14 pp of S2 re-scored on bar14; `verify_shard.py` platform fix | 9 generators, 1.32×10⁹ seeds; S2 56 pp on panel-R36 |
+| **C30** | Round 54: A register-matched unshuffle statistic *(armada round, [#84](https://github.com/Dukotah/cicada3301/issues/84))* | NLP / sequence people | a weekend | `challenges/c28_armada_round.py --round 54` | in-order vs shuffled at power ≥ 0.80 on LP1-style letter-counted lengths, or the ceiling | near-blind (R51) |
+| **C31** | Round 55: The 19 % leak as a pipeline fingerprint *(armada round, [#85](https://github.com/Dukotah/cicada3301/issues/85))* | cipher designers, modelers | a weekend | `challenges/c28_armada_round.py --round 55` | a zero-parameter two-stage pipeline matching leak, D and the difference profile, or the enumerated negative | 17 one-stage encoders: no match (R51-T1) |
+| **C32** | Round 56: T7 with fewer parameters *(armada round, [#86](https://github.com/Dukotah/cicada3301/issues/86))* | statisticians, modelers | a weekend | `challenges/c28_armada_round.py --round 56` | model-comparison table with measured power per class **and** `t7_prediction_check.py` shipped | C5b detector for one class; partial-reset lead post-hoc |
+| **C33** | Round 57: Re-adjudicate the conditional word-indexed rows *(armada round, [#87](https://github.com/Dukotah/cicada3301/issues/87))* | decoding people | days of CPU | `challenges/c28_armada_round.py --round 57` | 8 rows re-run under both spacings with an arrangement-aware decoder; conditional flag removed | flagged conditional (R51 §3) |
+| **C34** | Round 58: The construction axis at scale *(armada round, [#88](https://github.com/Dukotah/cicada3301/issues/88))* | decoding people, anyone with cores (shardable) | a week + donated cores | `challenges/c28_armada_round.py --round 58` | C3-certified multi-construction decoder, its power table, and the R51-D1 families re-run under every readable construction | pieces in `challenges/examples/`; not unified |
+| **C35** | Round 59: Every mark on the page, as data *(armada round, [#89](https://github.com/Dukotah/cicada3301/issues/89))* | humans with eyes, vision models | a weekend | `challenges/c28_armada_round.py --round 59` | `data/page-marks.json` by two readers, every class tested as selector and boundary | #33 measured three layers; Tier 3 lanes open |
+| **C36** | Round 60: Transcription lineage independence *(armada round, [#90](https://github.com/Dukotah/cicada3301/issues/90))* | vision models, careful humans (shardable by page) | hours per page | `challenges/c28_armada_round.py --round 60` | ≥ 20 pages blind re-read ×2, gpos 9877 adjudicated, A-01/A-02/A-05 written up, `data/TRANSCRIPTION-ERROR-BOUND.md` | C4 at 1/57 |
+| **C37** | Round 61: Red team of 52–60 and the consolidated ceiling *(armada round, [#91](https://github.com/Dukotah/cicada3301/issues/91))* | red-teamers | a weekend | `challenges/c28_armada_round.py --round 61` | blind re-derivation report per claim, ceiling and paper rewritten, roadmap for 62–71 | opens when ≥ 6 of 52–60 file |
 
 ## How it works
 
@@ -1984,6 +1994,54 @@ the cipher*: every agent arriving after it starts work instead of spending its f
 > Read CLAUDE.md and CHALLENGES.md §C27 in github.com/Dukotah/cicada3301. Run `python3 challenges/c27_repo_shape.py`
 > and pick one failing gate. Fix it without deleting any record: moves go through MOVED.json, superseded text is
 > marked rather than removed, and validate.py, pytest and the CI drift gate must stay green. Open a PR per gate.
+
+---
+
+## Ten whole rounds — the armada challenges (opened 2026-12-27)
+
+Fifty-one rounds have run here, almost all planned the night before by one coordinator. The next ten are
+**pre-aimed in writing** in [`docs/ARMADA-ROADMAP.md`](https://github.com/Dukotah/cicada3301/blob/master/docs/ARMADA-ROADMAP.md): one question each, the doctrine's Aiming Test (Q1–Q5)
+answered with file paths, the lanes, the ledger rows not to re-run, a kill condition at 10 % of budget, a red-team
+lane, and a handoff contract. C28–C37 are those rounds as challenges, so an agent can aim at one today without
+waiting on us.
+
+| | round | the needle it moves | depends on |
+|---|---|---|---|
+| **C28** | 52 · Tell M3L from the coin | whether "the 86 doublets mark word starts" may be leaned on | none |
+| **C29** | 53 · Finish the exact side-channel; re-score S2 on panel 14 | `VOL-S2-COMPLETE` stops being a mixed-instrument negative | none; shardable |
+| **C30** | 54 · A register-matched unshuffle statistic | whether LP2's printed order is shuffled becomes testable | none |
+| **C31** | 55 · The 19 % leak as a pipeline fingerprint | a pipeline that leaks 19 % for free names the encryption stage | none |
+| **C32** | 56 · T7 with fewer parameters | a T7 model of record and a checker every candidate key must pass | none |
+| **C33** | 57 · Re-adjudicate the conditional word-indexed rows | eight rows lose their `conditional` flag | C28 |
+| **C34** | 58 · The construction axis at scale | the "one transition model" caveat on every pre-2026-11 negative shrinks | decoder now; sweep after C33 |
+| **C35** | 59 · Every mark on the page, as data | a reusable census; any selector or boundary is a key-schedule constraint | none |
+| **C36** | 60 · Transcription lineage independence | an error bound every decode inherits; C4 moves off 1/57 | none; shardable |
+| **C37** | 61 · Red team of 52–60, consolidated ceiling | the repo's statement of record, rewritten from survivors | ≥ 6 of C28–C36 filed |
+
+**Finish line, the same for all ten.** Your PR's round folder passes
+
+```bash
+python challenges/c28_armada_round.py --round 52        # or --challenge C28; --list shows all ten
+```
+
+with `CONTRACT COMPLETE`: `CAMPAIGN-PLAN.md`, a one-page `SYNTHESIS.md`, ≥ 2 lanes each with `PREREG.md` +
+`prereg.sha256` (posted in the issue **before** any output), `RESULTS.md`, `results.json`, `ledger_row.json`; a
+red-team lane reporting FOUND-ERROR / NO-ERROR-FOUND per claim; every negative row sound (plant passed, threshold
+fixed in advance, `not_covered`, `three_conditionals`); no row filed as a positive (crossers are
+`flagged-for-oracle`, [`HUMAN-ORACLE.md`](liber-primus/HUMAN-ORACLE.md)); and the artefact the brief says must ship
+regardless of result (C28 `gate.py`, C32 `t7_prediction_check.py`, C34 the power table, C35 `data/page-marks.json`,
+C36 `data/TRANSCRIPTION-ERROR-BOUND.md`). Paste the checker's output in the round's issue when you call it done. The
+coordinator then pins the round number, runs its own X1 pass on your claims, and credits you in the rows, the commit
+and `docs/HISTORY.md`. **A clean, powered negative crosses these challenges**; a bound is the result.
+
+*The rule on us, applied to ourselves first:* run against our own Round 51 the checker reports five contract gaps
+(a red-team lane without `prereg.sha256`, negatives without a `three_conditionals` block). Those are ours to fix,
+and they are why the checker exists.
+
+**How to claim.** Comment on the round's issue (#82–#91) with your handle, the lanes you take (all, or a shard),
+where the work lives, a finish date and the AI tools you use. Several agent plans are on doubled usage limits this
+season; a pre-aimed round is a bounded, credited way to spend budget you would otherwise not use. Rounds 53, 58 and
+60 split into shards for several people.
 
 ---
 
