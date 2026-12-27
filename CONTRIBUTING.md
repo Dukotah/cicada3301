@@ -12,6 +12,9 @@ against what has already been tried**, whether it comes back positive or negativ
 **Looking for something bounded?** [`CHALLENGES.md`](CHALLENGES.md) lists seven problems,
 each with a checker you can run and a finish line written down in advance.
 
+**Have a weekend of agent budget and want a whole round?** [`docs/ARMADA-ROADMAP.md`](docs/ARMADA-ROADMAP.md)
+pre-aims Rounds 52–61: question, Aiming Test, lanes, rows not to re-run, and the exact files a PR must contain.
+
 ## What we want, in order of value
 
 1. **Independent replication** of a live finding. Right now that is the T7 anomaly: the

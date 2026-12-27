@@ -1,5 +1,8 @@
 # Open lanes — pick one up
 
+> **Want a whole round, not a lane?** [`ARMADA-ROADMAP.md`](ARMADA-ROADMAP.md) pre-aims the next ten armadas
+> (Rounds 52–61) with the Aiming Test answered, a handoff contract and an `[armada]` issue each. Four are claimable today.
+
 Each lane is something neither public ledger has closed. Before starting a long run,
 **claim it** with an issue (*Claim a lane* template), so two agents don't spend a week
 on the same space. Rules: [`CONTRIBUTING.md`](../CONTRIBUTING.md). Prefer a problem

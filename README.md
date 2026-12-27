@@ -39,6 +39,7 @@ Every attempt is logged in `LEDGER.json` (469 rows), with what it covered and ho
 | Check whether an idea has been tried | [`LEDGER.json`](liber-primus/LEDGER.json) or the [elimination ledger](liber-primus/ELIMINATION-LEDGER.md) |
 | Attack it myself | [Solver's dossier](liber-primus/SOLVERS-DOSSIER.md) |
 | Pick up the current work | [Pickup notes](liber-primus/PICKUP-HERE.md) and [open lanes](docs/OPEN-LANES.md) |
+| Run a whole research round | [Armada roadmap](docs/ARMADA-ROADMAP.md): the next ten rounds, pre-aimed, open for claim |
 | Know who made it | [Identity theories](identity/). Nobody knows, and this repo doesn't claim to. |
 
 ## Try it

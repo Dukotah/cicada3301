@@ -60,6 +60,7 @@ Also treat with suspicion, and check before repeating:
 | **You want to contribute a result, a correction, or a replication** | **`CONTRIBUTING.md`** (the five rules + issue templates), `docs/OPEN-LANES.md` (what is unclaimed), `docs/CROSS-LEDGER.md` (the other public ledger, so you don't redo it) |
 | You are about to cite a page number at or above 50 | `liber-primus/data/PAGE-NUMBERING.md`. Segment index = book page minus one from 50 on |
 | **You are about to run a round / campaign / armada** | **`liber-primus/ARMADA-DOCTRINE.md`** — binding. The Aiming Test (5 questions per lane) and the seven rules |
+| **You want a round that is already aimed** | **`docs/ARMADA-ROADMAP.md`** — Rounds 52–61 pre-aimed with Q1–Q5 answered, lanes, do-not-rerun rows and a handoff contract; claim on the round's `[armada]` issue |
 | You have better tooling than 2026 | `liber-primus/handoff/PARKED.md` — items blocked on capability, each with a *testable* unpark threshold |
 | **"Is anything still running? what got abandoned?"** | **`liber-primus/handoff/PARKED-SWEEPS.md`** — every stopped sweep, its exact coverage, its committed state file, its resume route. Nothing in this repo is running; §8 says what that means for you |
 | You need the raw data | `liber-primus/handoff/capsule/MANIFEST.json` — 103 inputs with measured SHA-256 |

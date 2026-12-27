@@ -2,6 +2,12 @@
 
 _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete with one seed pending the oracle, C19 at 4/6, #64 drop-cap correction; C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
 
+> ## 2026-12-27 — Rounds 52–61 pre-aimed and open for claim: [`docs/ARMADA-ROADMAP.md`](../docs/ARMADA-ROADMAP.md).
+>
+> Ten forecast rounds, each with Aiming Test, lanes, do-not-rerun rows and a handoff contract. Claim on the round's
+> `[armada]` issue. 52 (M3L vs coin), 53 (side-channel + S2 re-score on panel 14), 59 (page-mark census) and 60
+> (transcription re-reads) have no dependency.
+
 > ## 2026-12-22 — Round 51 (letter-wise instruments) filed. Read `analysis/round51/PAPER.md`.
 >
 > - **Instruments are fine on letter-wise plaintext** (R51-I1/D1). Use panel-R51-14 (`round51/I1-lettercount-instruments/build_panel14.py`) and bar14 for new adjudication.
