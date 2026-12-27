@@ -74,7 +74,8 @@ Repeated references to one file do not constitute independent corroboration.
 | F 4 | PROGRESS.md | 4,691 | 4,669 |
 | capsule 67 | analysis/pp49_51/canonicalize.py | 5,656 | 5,931 |
 
-These are observed differences. The comparison cannot assign a cause.
+These are observed differences. The [local history audit](HISTORY.md) found
+matching older versions for two of these five claims.
 
 ### Machine-readable evidence and reproduction
 

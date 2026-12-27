@@ -2,11 +2,15 @@
 
 ## December 27, 2026
 
+**M03 verified.** The [local history audit](integrity/HISTORY.md) added 11
+distinct matches and confirmed earlier versions for two of five differing
+files. All 15 tests passed. Next, compare acquisition logs and secondary
+indexes (M04). Keep empty and error payloads separate from substantive copies.
+
 **M02-B verified.** The [historical comparison](integrity/PROVENANCE.md)
 reproduced 1,293 exact path matches, 60 after LF expansion, five differences,
 1,325 missing paths, three failed retrievals and one non-file claim. All 11
-tests passed. The full export reproduced the same report. Next, use the
-available local Git history to check differences and missing primary files.
+tests passed. The full export reproduced the same report.
 
 **M02-A verified.** The [integrity report](integrity/README.md) records 1,715
 files, 1,170 distinct contents and 181 repeated groups at `4821d6b`. The

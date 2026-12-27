@@ -19,7 +19,7 @@ outputs. This plan was recorded before computing the new SHA-256 inventory.
    failed retrievals and non-file claims. Report copies found elsewhere
    separately. Preserve suspect and unrecorded origin labels. Verify the
    results from an export and publish reproducible provenance notes.
-3. **M03 · Investigate outstanding provenance gaps.** First use local Git
+3. **M03 · [Verified](integrity/HISTORY.md).** First use local Git
    history to distinguish later edits, renames and earlier versions from files
    never observed in the available history. Prioritize primary artifacts and
    surface any remaining uncertainty. Avoid attributing authorship or
@@ -28,6 +28,10 @@ outputs. This plan was recorded before computing the new SHA-256 inventory.
    the original fetch records agree with later inventories. Keep malformed
    log entries and absent digests visible. Cross-check file identifiers in
    Lane A's signature timeline and image register without extracting payloads.
+5. **M05 · Audit signed-message chronology.** Compare reported UTC dates and
+   signature identifiers in the timeline with the replayed inventory. Preserve
+   equal timestamps, derivation labels and any mismatches. A signed timestamp
+   cannot independently establish a publication date.
 
 ## Sources
 
