@@ -7,7 +7,7 @@ outputs. This plan was recorded before computing the new SHA-256 inventory.
 
 ## Priorities and acceptance criteria
 
-1. **M02-A · Verify the committed collection.** Can the files under `corpus/`,
+1. **M02-A · [Verified](integrity/README.md).** Can the files under `corpus/`,
    `archive/`, `puzzles/` and `sources/` be identified by path, byte count and
    SHA-256 from a clean export? Include all eight lanes, supporting records
    and old branch copies. List equal-byte groups across paths. Require
