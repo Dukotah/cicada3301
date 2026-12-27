@@ -1,0 +1,34 @@
+# Offline archive backlog
+
+Use the historically recorded files and the Git snapshot at
+`4821d6b4802f925e20faf60599cbf9d76670588c`. Do not refresh source URLs or
+regenerate the original inventories. Record timing separately from deterministic
+outputs. This plan was recorded before computing the new SHA-256 inventory.
+
+## Priorities and acceptance criteria
+
+1. **M02-A · Verify the committed collection.** Can the files under `corpus/`,
+   `archive/`, `puzzles/` and `sources/` be identified by path, byte count and
+   SHA-256 from a clean export? Include all eight lanes, supporting records
+   and old branch copies. List equal-byte groups across paths. Require
+   deterministic regeneration, rejection of changed, missing and unexpected
+   files and isolation from symlinks. Store new tools outside the audited roots.
+2. **M02-B · Reconcile historical records.** How much of each historical file
+   inventory can a reader check offline? Match path, size and digest. Separate
+   exact matches, line-ending reconstructions, different bytes, missing paths,
+   failed retrievals and non-file claims. Report copies found elsewhere
+   separately. Preserve suspect and unrecorded origin labels. Verify the
+   results from an export and publish reproducible provenance notes.
+3. **M03 · Investigate outstanding provenance gaps.** First use local Git
+   history to distinguish later edits, renames and earlier versions from files
+   never observed in the available history. Prioritize primary artifacts and
+   surface any remaining uncertainty. Avoid attributing authorship or
+   assigning a publication date from a hash or filesystem timestamp.
+
+## Sources
+
+Start with the [Lane A inventory](../corpus/A-primary-artifacts/MANIFEST.json),
+[forensic target list](../corpus/G-forensics/TARGETS.json), [branch recovery
+record](../corpus/H-branch-recovery/RECOVERED.json) and [capsule inventory](../liber-primus/handoff/capsule/MANIFEST.json).
+The [signature audit](../corpus/A-primary-artifacts/replay/README.md) covers a
+different population.
