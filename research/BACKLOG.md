@@ -13,7 +13,7 @@ outputs. This plan was recorded before computing the new SHA-256 inventory.
    and old branch copies. List equal-byte groups across paths. Require
    deterministic regeneration, rejection of changed, missing and unexpected
    files and isolation from symlinks. Store new tools outside the audited roots.
-2. **M02-B · Reconcile historical records.** How much of each historical file
+2. **M02-B · [Verified](integrity/PROVENANCE.md).** How much of each historical file
    inventory can a reader check offline? Match path, size and digest. Separate
    exact matches, line-ending reconstructions, different bytes, missing paths,
    failed retrievals and non-file claims. Report copies found elsewhere
@@ -24,6 +24,10 @@ outputs. This plan was recorded before computing the new SHA-256 inventory.
    never observed in the available history. Prioritize primary artifacts and
    surface any remaining uncertainty. Avoid attributing authorship or
    assigning a publication date from a hash or filesystem timestamp.
+4. **M04 · Compare acquisition logs and secondary indexes.** Check whether
+   the original fetch records agree with later inventories. Keep malformed
+   log entries and absent digests visible. Cross-check file identifiers in
+   Lane A's signature timeline and image register without extracting payloads.
 
 ## Sources
 

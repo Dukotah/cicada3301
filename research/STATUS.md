@@ -2,10 +2,15 @@
 
 ## December 27, 2026
 
+**M02-B verified.** The [historical comparison](integrity/PROVENANCE.md)
+reproduced 1,293 exact path matches, 60 after LF expansion, five differences,
+1,325 missing paths, three failed retrievals and one non-file claim. All 11
+tests passed. The full export reproduced the same report. Next, use the
+available local Git history to check differences and missing primary files.
+
 **M02-A verified.** The [integrity report](integrity/README.md) records 1,715
 files, 1,170 distinct contents and 181 repeated groups at `4821d6b`. The
 checkout, a clean export and Git blobs agreed. Six regression tests passed.
-Next, reconcile the historical file records against that snapshot (M02-B).
 
 **Resume checkpoint.** The stop occurred during the directory inventory,
 before any Milestone 02 experiment or edit. At that point the last verified

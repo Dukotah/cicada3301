@@ -8,8 +8,8 @@ path, size and SHA-256 in the checkout, a clean Git export and the original
 Git blobs. [SHA256.jsonl](SHA256.jsonl) has **1,170 groups**, one per distinct
 content including singletons. Its SHA-256 is
 `fcbaa4458a34cda771ad493f2150bab8bd2a6e6e382a75328a3836d6c5d16311`.
-This is a new preservation baseline. Historical digest claims require a
-separate comparison with the inventories that predate this snapshot.
+This is a new preservation baseline. The [historical comparison](PROVENANCE.md)
+reports the older file claims and the limits of offline verification.
 
 | Collection | Files | Distinct within collection | Bytes across all paths |
 |---|---:|---:|---:|
