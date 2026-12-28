@@ -1,0 +1,1793 @@
+{
+  "base": "4821d6b4802f925e20faf60599cbf9d76670588c",
+  "blobs": 8271,
+  "claims_sha256": "4ef17f08c0b6b5b44dd954c26908ce5e763bd121cb24fe1940fabb2c3d4cf1fb",
+  "commits": 409,
+  "counts": {
+    "A": {
+      "earlier_raw": 1,
+      "snapshot_crlf": 13,
+      "snapshot_raw": 20,
+      "unmatched": 431
+    },
+    "A-sign": {
+      "snapshot_crlf": 6,
+      "snapshot_raw": 18
+    },
+    "B": {
+      "unmatched": 5
+    },
+    "B-derived": {
+      "unmatched": 1
+    },
+    "C": {
+      "same_raw": 1,
+      "unmatched": 1
+    },
+    "D": {
+      "snapshot_raw": 4,
+      "unmatched": 234
+    },
+    "F": {
+      "unmatched": 41
+    },
+    "G": {
+      "earlier_raw": 4,
+      "snapshot_raw": 138,
+      "unmatched": 327
+    },
+    "capsule": {
+      "earlier_crlf": 1,
+      "same_crlf": 3,
+      "same_raw": 2,
+      "snapshot_raw": 1,
+      "unmatched": 78
+    }
+  },
+  "paths": 7993,
+  "records": 1330,
+  "witnesses": [
+    {
+      "blob": "09fe068192b76a3697c47ec1d604b527703db798",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 1,
+      "path": "corpus/A-primary-artifacts/2014/signed_interconnectedness_decoded.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "05e3d26db1c62cab41062c13ea285d179758ddcc",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 20,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-key-in-front-of-you.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "d84bb81450813910370c9fa5130cb5dac5043440",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 21,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2012/from-here-on-out.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "71d6cdf77010b281ae252a7a169bd95a04096841",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 22,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-second-chance.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "7906deec84cfc26907ef417ee3ba7d727d1f5f53",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 23,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-coordinates.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "c663727c481f86ccedf26757800f60026ee56809",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 24,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-end-of-puzzle.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "d58e2d57733743c21516b5d1d537d9ccf00bb6b8",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 28,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-book-code-poem.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "87484321fd82e492963bce9353e85ed8452bc503",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 38,
+      "path": "corpus/C-community/irc/2013_winners-leak_irc-log.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "2f77acad8fb99d2a354882524e0d96255a635043",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 41,
+      "path": "corpus/D-archives/bytediff/2e00abc9db3456e2.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "004a4566658505f62a69b40e231c2ae85dc4a2cd",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 43,
+      "path": "corpus/D-archives/bytediff/d7f1a7cad6f4df26.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "6dc063a784bd24034be156aab1f506196bbb62ee",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 45,
+      "path": "corpus/D-archives/bytediff/e31c5f6518e7fd61.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "0c746eff9331b236077ae77dc962c25ff199d7f4",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 58,
+      "path": "corpus/D-archives/bytediff/55f4673c9dc4e8e9.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "2f61f1ef42a0e4df39c5a58e570a8d0f4f8f316a",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 60,
+      "path": "corpus/D-archives/bytediff/1c4f458a92ece266.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "f72f85c94053665298054143918d5f977ab6ab14",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 112,
+      "path": "corpus/A-primary-artifacts/pgp/messages/ky_2013-01-opening-book-code.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "bbcfeae8478c98d8e01101504f3e63e97bd13b62",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 113,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-01-rune-table-morse.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "bbcfeae8478c98d8e01101504f3e63e97bd13b62",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 115,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-01-rune-table-morse.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "2efa3c9fbf1e15742899ac35672ad56f91e9e9d4",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 121,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-cicada-os-message.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "63fd2fa5d2965b91e7e8128dc20c8074944bd083",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 124,
+      "path": "corpus/C-community/twitter/2013_cicada_twitter_feed.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "87484321fd82e492963bce9353e85ed8452bc503",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 132,
+      "path": "corpus/C-community/irc/2013_winners-leak_irc-log.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "e2b7382ac2cfb0adfe028cc063fc6048e0ad718e",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 222,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion-welcome.asc",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "004a4566658505f62a69b40e231c2ae85dc4a2cd",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 326,
+      "path": "corpus/D-archives/bytediff/d7f1a7cad6f4df26.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "0c746eff9331b236077ae77dc962c25ff199d7f4",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 328,
+      "path": "corpus/D-archives/bytediff/55f4673c9dc4e8e9.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "2f61f1ef42a0e4df39c5a58e570a8d0f4f8f316a",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 329,
+      "path": "corpus/D-archives/bytediff/1c4f458a92ece266.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "2f77acad8fb99d2a354882524e0d96255a635043",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 330,
+      "path": "corpus/D-archives/bytediff/2e00abc9db3456e2.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "6dc063a784bd24034be156aab1f506196bbb62ee",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 331,
+      "path": "corpus/D-archives/bytediff/e31c5f6518e7fd61.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "43bfeb6bf8dabaf25b0446cc519f8d91d205d8a7",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 403,
+      "path": "liber-primus/data/krisyotam_runes.txt",
+      "result": "earlier_raw",
+      "source": "A"
+    },
+    {
+      "blob": "09fe068192b76a3697c47ec1d604b527703db798",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 404,
+      "path": "corpus/A-primary-artifacts/2014/signed_interconnectedness_decoded.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "adc4a41fab31905ff9417646a14e507a5e1fdb45",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 426,
+      "path": "corpus/A-primary-artifacts/pgp/messages/ky_2014-01-final-message.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "8c8e3823902bfcb607366cf7d04d0d50b7a7ecea",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 451,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion5-liber-primus.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "8c8e3823902bfcb607366cf7d04d0d50b7a7ecea",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 455,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion5-liber-primus.asc",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "1d6cd4b92ccf8c3cae4f20ac89fc20aa9dd1d835",
+      "commit": "5b0f9b6f42799f01b8d142b7f66fc6a89e676b38",
+      "index": 464,
+      "path": "liber-primus/analysis/round43/F5-stored/onion2-timing_BotSottile_qn8jmPJr.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "1686bff9ca60efc8ae28e4dc9a9532e2d7354345",
+      "commit": "5b0f9b6f42799f01b8d142b7f66fc6a89e676b38",
+      "index": 467,
+      "path": "liber-primus/analysis/round43/F5-stored/onion2-timing_Cripion101_5bTLHqCN.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "47a4d27493afffedac5ed719fa7507358ff5a360",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 508,
+      "path": "corpus/D-archives/bytediff/2cfb7eb924b8b901.bin",
+      "result": "snapshot_raw",
+      "source": "A"
+    },
+    {
+      "blob": "b956951ebf43f89553038b6449dca132c127ea94",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 526,
+      "path": "corpus/A-primary-artifacts/2016-2017/pastebin_yEiTHhvF.txt",
+      "result": "snapshot_crlf",
+      "source": "A"
+    },
+    {
+      "blob": "2efa3c9fbf1e15742899ac35672ad56f91e9e9d4",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 116,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-cicada-os-message.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "e2b7382ac2cfb0adfe028cc063fc6048e0ad718e",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 117,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion-welcome.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "2efa3c9fbf1e15742899ac35672ad56f91e9e9d4",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 118,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-cicada-os-message.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "d58e2d57733743c21516b5d1d537d9ccf00bb6b8",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 119,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-book-code-poem.asc",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "blob": "7906deec84cfc26907ef417ee3ba7d727d1f5f53",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 120,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-coordinates.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "c663727c481f86ccedf26757800f60026ee56809",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 121,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-end-of-puzzle.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "e23635603e319d2a69013cce659ed4ece5c00089",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 122,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2012/hello-we-have-now.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "d84bb81450813910370c9fa5130cb5dac5043440",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 123,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2012/from-here-on-out.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "05e3d26db1c62cab41062c13ea285d179758ddcc",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 124,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-key-in-front-of-you.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "71d6cdf77010b281ae252a7a169bd95a04096841",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 125,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2012-01-second-chance.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "2efa3c9fbf1e15742899ac35672ad56f91e9e9d4",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 126,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-cicada-os-message.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "f72f85c94053665298054143918d5f977ab6ab14",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 127,
+      "path": "corpus/A-primary-artifacts/pgp/messages/ky_2013-01-opening-book-code.asc",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "blob": "bbcfeae8478c98d8e01101504f3e63e97bd13b62",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 128,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-01-rune-table-morse.asc",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "blob": "8bd13123ecb11cb797890b3b84e2e2603a6cc747",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 129,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2013/very-good.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "2efa3c9fbf1e15742899ac35672ad56f91e9e9d4",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 130,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2013-cicada-os-message.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "adc4a41fab31905ff9417646a14e507a5e1fdb45",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 131,
+      "path": "corpus/A-primary-artifacts/pgp/messages/ky_2014-01-final-message.asc",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "blob": "d0a2ac971fd21ebba249b502a6ece4094de6dcdc",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 132,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2014/liber_primus/00.jpg.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "e2b7382ac2cfb0adfe028cc063fc6048e0ad718e",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 133,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion-welcome.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "8c8e3823902bfcb607366cf7d04d0d50b7a7ecea",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 134,
+      "path": "corpus/A-primary-artifacts/pgp/messages/2014-01-onion5-liber-primus.asc",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "blob": "1f9a61b97d5de9c4ca57402c064365a503d956a9",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 135,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2014/the-work-of-a-private-man.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "5bfaaeaf5364291e8a38d27222946f9db93cd50b",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 136,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2014/hello-your-enlightenment.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "f8fa3ee84e89c7e7bfa5b0b0f6f6c461e8e89812",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 137,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2015/some-news-organizations.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "bed70cfda8a5dab14768cf96fee8bf122e4b8468",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 138,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2017/beware-false-paths.asc",
+      "result": "snapshot_raw",
+      "source": "A-sign"
+    },
+    {
+      "blob": "b956951ebf43f89553038b6449dca132c127ea94",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 139,
+      "path": "corpus/A-primary-artifacts/2016-2017/pastebin_yEiTHhvF.txt",
+      "result": "snapshot_crlf",
+      "source": "A-sign"
+    },
+    {
+      "index": 3,
+      "result": "unmatched",
+      "source": "B-derived",
+      "versions": {
+        "65f855094ee4cd7650396b92bccb97a133fd5ca3": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75"
+      }
+    },
+    {
+      "index": 0,
+      "result": "unmatched",
+      "source": "C",
+      "versions": {
+        "6b6b7caaef5a2bafb380b38f1d258dcca40010e9": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+        "7cdfb56c4f6aaa0c28cc865a621eb49e791b3db1": "009e92422bf0b54ea1d1edf8e3e0b0ecb912b5fa"
+      }
+    },
+    {
+      "blob": "d06182c7eec865456a7a01eccbf518f4116ca9a6",
+      "commit": "bf789850b1b95f73f6fe622f91d1ed21ab4bcab5",
+      "index": 1,
+      "path": "corpus/C-community/PROGRESS.md",
+      "result": "same_raw",
+      "source": "C",
+      "versions": {
+        "6eedc4b4e809e9f0f9b2125d92d8c4c6a88fe1e1": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+        "d06182c7eec865456a7a01eccbf518f4116ca9a6": "bf789850b1b95f73f6fe622f91d1ed21ab4bcab5"
+      }
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 123,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "D"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 124,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "D"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 125,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "D"
+    },
+    {
+      "blob": "8aa25e28065727370789a02ecc7d75a6b5defe64",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 156,
+      "path": "corpus/D-archives/bytediff/01078f41bb4b6778.bin",
+      "result": "snapshot_raw",
+      "source": "D"
+    },
+    {
+      "index": 4,
+      "result": "unmatched",
+      "source": "F",
+      "versions": {
+        "7ae69b51e84a623b0fbe91ab112ebcaf02925b21": "bf789850b1b95f73f6fe622f91d1ed21ab4bcab5",
+        "d69f4bda30f012bd5a31e83dac9beb6d94326985": "009e92422bf0b54ea1d1edf8e3e0b0ecb912b5fa"
+      }
+    },
+    {
+      "blob": "a0d8bd2d73613e01cd8a2103d5721b2b998ee482",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 68,
+      "path": "corpus/A-primary-artifacts/micheloosterhof_cicada-2016/stage01/4gq25.jpg.outguess",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "96e1f7248f9cceff7323affa90d90761e0330d06",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 70,
+      "path": "corpus/D-archives/iarchive/items/avowyfgl5lkzfj3n.onion/.htaccess",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "6d49088591eb884b083a20b1d69dbd8eefad3eb8",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 95,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2014/liber_primus/02.jpg.asc",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "cd529671eac6458a790f047d23895af264b11751",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 97,
+      "path": "corpus/A-primary-artifacts/ibotpeaches/messages/2014/welcome.asc",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 98,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 99,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 100,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "1becba2bb0a80e7b9b0a7715f15e56512a7e5f7e",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 102,
+      "path": "liber-primus/data/tmp.txt",
+      "result": "earlier_raw",
+      "source": "G"
+    },
+    {
+      "blob": "1becba2bb0a80e7b9b0a7715f15e56512a7e5f7e",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 103,
+      "path": "liber-primus/data/tmp.txt",
+      "result": "earlier_raw",
+      "source": "G"
+    },
+    {
+      "blob": "1becba2bb0a80e7b9b0a7715f15e56512a7e5f7e",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 104,
+      "path": "liber-primus/data/tmp.txt",
+      "result": "earlier_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 105,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 107,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "1c15fcdccb1fb5faa34efa1a9e2df2b82c957fe2",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 108,
+      "path": "corpus/A-primary-artifacts/_logs/tree_scream314_cicada3301.json",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "1becba2bb0a80e7b9b0a7715f15e56512a7e5f7e",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 111,
+      "path": "liber-primus/data/tmp.txt",
+      "result": "earlier_raw",
+      "source": "G"
+    },
+    {
+      "blob": "a0d8bd2d73613e01cd8a2103d5721b2b998ee482",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 112,
+      "path": "corpus/A-primary-artifacts/micheloosterhof_cicada-2016/stage01/4gq25.jpg.outguess",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 116,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 118,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 121,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 122,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 126,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 128,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 130,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 131,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 132,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 135,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 136,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 137,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 139,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 140,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 142,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 144,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 146,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 148,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 151,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 152,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 155,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 157,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 158,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 159,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 160,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 163,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 164,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 168,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 173,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 185,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 189,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 190,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 192,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 198,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 215,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 218,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 219,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 223,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 224,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 231,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 232,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 235,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 237,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 239,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 240,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 241,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 242,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 245,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 246,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 248,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 254,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 256,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 258,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 263,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 264,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 265,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 268,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 273,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 274,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 281,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 282,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 285,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 287,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 289,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 290,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 291,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 292,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 295,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 296,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 298,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 306,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 308,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 313,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 314,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 315,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "0d71498db2b85586687af4366559a50bd4116858",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 320,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/sources/community/scream314_2012.md",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "22d81c320256dc0d6da030a17b26b6cacfadcea6",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 322,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/sources/community/scream314_2014.md",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "eb3e46bed7d4b0f948b3760d97c2ae016bbf892a",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 325,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/sources/community/scream314_2017-pgp-message.md",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 329,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 331,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 333,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 335,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 337,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 339,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 341,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 343,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 345,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 347,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 349,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 351,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 353,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 355,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 357,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 359,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 361,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 363,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 367,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 369,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 371,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 373,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 375,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 377,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 379,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 381,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 383,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 385,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 387,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 389,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 391,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 393,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 415,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 417,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 419,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 429,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 431,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 433,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 435,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 437,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 439,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "commit": "3457643f6d13149989cee3b052ab2618c63c37bb",
+      "index": 441,
+      "path": "archive/branches-2026/claude_master-roadmap-libra-qk527u/liber-primus/analysis/campaign7/__init__.py",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "2f77acad8fb99d2a354882524e0d96255a635043",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 463,
+      "path": "corpus/D-archives/bytediff/2e00abc9db3456e2.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "004a4566658505f62a69b40e231c2ae85dc4a2cd",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 465,
+      "path": "corpus/D-archives/bytediff/d7f1a7cad6f4df26.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "6dc063a784bd24034be156aab1f506196bbb62ee",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 467,
+      "path": "corpus/D-archives/bytediff/e31c5f6518e7fd61.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "0c746eff9331b236077ae77dc962c25ff199d7f4",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 468,
+      "path": "corpus/D-archives/bytediff/55f4673c9dc4e8e9.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "2f61f1ef42a0e4df39c5a58e570a8d0f4f8f316a",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 469,
+      "path": "corpus/D-archives/bytediff/1c4f458a92ece266.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "47a4d27493afffedac5ed719fa7507358ff5a360",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 470,
+      "path": "corpus/D-archives/bytediff/2cfb7eb924b8b901.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "47a4d27493afffedac5ed719fa7507358ff5a360",
+      "commit": "06d5c93bc56b8b9cb24416e98d81fc2569f99f75",
+      "index": 477,
+      "path": "corpus/D-archives/bytediff/2cfb7eb924b8b901.bin",
+      "result": "snapshot_raw",
+      "source": "G"
+    },
+    {
+      "blob": "965cc32289ecf30edca9e17c83875c42e242f537",
+      "commit": "5886afad34babe6f408c8b26f289dc68a171f9f8",
+      "index": 67,
+      "path": "liber-primus/analysis/pp49_51/canonicalize.py",
+      "result": "same_crlf",
+      "source": "capsule",
+      "versions": {
+        "965cc32289ecf30edca9e17c83875c42e242f537": "5886afad34babe6f408c8b26f289dc68a171f9f8",
+        "de451380d07428ec60d9737d711bbde0c600b503": "5b0f9b6f42799f01b8d142b7f66fc6a89e676b38"
+      }
+    },
+    {
+      "blob": "d3ecab05c777a1b1d765574b5ae51952166a30e5",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 77,
+      "path": "liber-primus/data/kjv.txt",
+      "result": "same_crlf",
+      "source": "capsule",
+      "versions": {
+        "d3ecab05c777a1b1d765574b5ae51952166a30e5": "8463828dbf5948268f30db5583572e910f402152"
+      }
+    },
+    {
+      "blob": "8f3b363cf77f541d48cb0b9108c18b40ee6c361e",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 78,
+      "path": "liber-primus/data/moby.txt",
+      "result": "same_raw",
+      "source": "capsule",
+      "versions": {
+        "8f3b363cf77f541d48cb0b9108c18b40ee6c361e": "8463828dbf5948268f30db5583572e910f402152"
+      }
+    },
+    {
+      "blob": "fed4e26c5a45d8847727ea7a4c33523b85568c65",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 79,
+      "path": "liber-primus/data/pride.txt",
+      "result": "same_raw",
+      "source": "capsule",
+      "versions": {
+        "fed4e26c5a45d8847727ea7a4c33523b85568c65": "8463828dbf5948268f30db5583572e910f402152"
+      }
+    },
+    {
+      "blob": "b89b6a09336d2d711f14dde6ab7a1cf6c8b70b89",
+      "commit": "8463828dbf5948268f30db5583572e910f402152",
+      "index": 80,
+      "path": "liber-primus/data/war.txt",
+      "result": "same_crlf",
+      "source": "capsule",
+      "versions": {
+        "b89b6a09336d2d711f14dde6ab7a1cf6c8b70b89": "8463828dbf5948268f30db5583572e910f402152"
+      }
+    },
+    {
+      "blob": "4335a6a1573dafa08deecf7adda987c623db6d16",
+      "commit": "c2f0cfd9c24cddb4b65e0a02736e0cfb0ff74b59",
+      "index": 82,
+      "path": "liber-primus/analysis/round35/P1-restore-r19-panel/dl_mab_5160b/5160-0.txt",
+      "result": "earlier_crlf",
+      "source": "capsule"
+    },
+    {
+      "blob": "2abfc770349a512a393f5b9f53187f2694804ff6",
+      "commit": "16247939222c133166bd7f2c7676cae1a25fbbd6",
+      "index": 89,
+      "path": "corpus/B-liber-primus/fetched/zenodo_18199474/liber-primus__transcription--master.txt",
+      "result": "snapshot_raw",
+      "source": "capsule"
+    }
+  ]
+}

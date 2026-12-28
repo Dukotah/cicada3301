@@ -5,6 +5,7 @@ Every research file under `research/` carries its own `## Sources` section with 
 ## Primary source archives
 - **Uncovering Cicada Wiki** (community-maintained, the canonical solving archive) — the most complete record of every puzzle step.
 - **Cicada 3301 PGP-signed messages** — the only statements treated as authentically "from 3301" are those signed with the 3301 PGP key (fingerprint published in the puzzles). Anything unsigned is suspect.
+  [Replay the archived signatures offline](../corpus/A-primary-artifacts/replay/README.md) to check the 56 recorded signature IDs and review the two expected exceptions.
 
 ## Reliability tiers (how this repo weighs sources)
 1. **Primary artifacts** — the actual images, audio, runic pages, and PGP-signed text. Highest trust.
