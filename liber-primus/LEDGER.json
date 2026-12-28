@@ -21,15 +21,15 @@
   "audit"
  ],
  "counts": {
-  "total": 469,
+  "total": 472,
   "by_status": {
    "open": 20,
    "superseded": 5,
-   "negative": 164,
+   "negative": 166,
    "partially-run": 26,
    "eliminated": 5,
    "never-run": 10,
-   "measured": 160,
+   "measured": 161,
    "audit": 65,
    "inconclusive": 14
   }
@@ -18596,6 +18596,94 @@
    "reproduce": "In zoran-kirsic-IR/liber-primus-lp2-research: python priprema_podataka.py, then python -X utf8 cicada_istrazivanje.py --ext podaci/ext e65 --full",
    "reopens_if": "A control fails on re-run.",
    "notes": "Plan dates self-reported (private history), so treated as post-hoc. The first run skipped the last (back-steps + 4) key offsets (G5); fixed and re-run with the same result. Not re-run here."
+  },
+  {
+   "id": "R51-COMM-AADCT-RK55-RIGID",
+   "lane": "community/LP2-running-key",
+   "round": "51/community",
+   "date": "2026-12-26",
+   "threshold_fixed_in_advance": false,
+   "hypothesis": "One of 55 public-domain Gutenberg texts (33,763,888 runes) is the key of a rigid running key (Vigenere, Beaufort or Variant mod 29, no key skips, forward or reversed) over a 512-rune LP2 window with English plaintext. Contributed by aadct (#78).",
+   "status": "negative",
+   "threshold": "z_uni >= 6.914 (Bonferroni 0.05 over 1,201,823,556 trials, raw and D' arms together), LP1 Runeglish unigram log-likelihood.",
+   "positive_control": "passed",
+   "control_detail": "Contributor: 6 raw plants (3 operations, mid-key and end-of-key) recovered at z 15.56, but the planted text is part of the LP1 text the scorer was trained on. Checked here on text the scorer had not seen: 754 of 754 consecutive 512-rune windows of Emerson's essays (PG 16643) score above 6.914 when decrypted correctly (min 13.21, median 15.11).",
+   "null": "Gaussian expected maximum and a Bonferroni band; no shuffled-input null of the max. The best real z (5.84 raw) is below the expected maximum of 6.466.",
+   "result": "0 hits. Best raw window: The Adventures of Sherlock Holmes, Variant, forward, key offset 258,657, z_uni 5.84, bigram z -4.43.",
+   "coverage": "55 texts x 4 windows of 512 runes (stream start, position 6000, stream end, start of Wulfic segment 15) x 3 operations x forward and reversed x every offset.",
+   "not_covered": [
+    "running keys with key skips: of 200 KEYSKIP1 plants made here (median 15 skips in 512 runes) 2 clear the bar, so this scan has almost no power there",
+    "the D' arm (a mod-28 running key on the non-zero difference stream): only 204 of 730 held-out English windows clear the same bar, about 28 % power, so it is not claimed as a negative",
+    "non-English plaintext",
+    "LP2 outside the four windows"
+   ],
+   "three_conditionals": {
+    "key_space": "55 Gutenberg texts, every offset, both directions",
+    "transition_model": "rigid running key (no skips)",
+    "adjudicator_register": "English only (LP1 Runeglish unigram)"
+   },
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/78",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/fdfcb25/results/v2/new_corpora_rk_scan.json",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/fdfcb25/results/v2/gutenberg_corpora_manifest.json"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions at fdfcb25: ./scripts/fetch_upstream.sh && python3 scripts/v2/scan_new_corpora_rk.py --controls-only, then --corpora-dir corpora with the texts in the manifest",
+   "reopens_if": "A plant fails on re-run, or a rigid running key with a non-English plaintext is argued for one of these texts.",
+   "notes": "POST-HOC flag: no preregistration. Checked here 2026-12-26: the 8 controls re-run with the same z values; the best raw hit (Sherlock Holmes) and the best D' hit (PG 2388, Bhagavad Gita, z 5.942) recompute exactly from the Gutenberg files, whose SHA-256 match the manifest. The other 53 texts were not re-run. A rigid running key also does not explain LP2's doublet deficit (86 in 12,956 runes)."
+  },
+  {
+   "id": "R51-COMM-AADCT-ONION-PEEL",
+   "lane": "community/page-geometry",
+   "round": "51/community",
+   "date": "2026-12-26",
+   "threshold_fixed_in_advance": false,
+   "hypothesis": "Removing the outer runes, lines or words of each LP2 page leaves a core with a periodic key of period 1 to 40. Contributed by aadct (#78).",
+   "status": "negative",
+   "threshold": "None stated by the contributor. Read here against a null of the max: the best periodic-IoC z over all cores and periods 1-40.",
+   "positive_control": "passed",
+   "control_detail": "One plant: period 7 Vigenere inside a border of random runes. Unpeeled best period 1; peeled best period 7, IoC 0.053, z 241.74.",
+   "null": "Added here: 67 shuffles of the LP2 runes on the same page, line and word layout, same variants and periods. Null max over the cores: median 2.98, 95th percentile 3.63.",
+   "result": "Best core z 3.56 (page core with two runes and two lines removed, period 14), inside the null. The borders reach 4.92 (period 2) and 4.87 (period 4); those borders interleave the first runes of lines, whose skew is the known line-initial effect (C-02).",
+   "coverage": "55 pages, 594 lines, 36 core, border and edge streams, periods 1-40, language-agnostic.",
+   "not_covered": [
+    "power for short or weak periodic signals (one plant only)",
+    "non-periodic structure in the cores",
+    "a cipher that skips key runes, which breaks the period"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/78",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/fdfcb25/results/v2/onion_skin_results.json"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions at fdfcb25: ./scripts/fetch_upstream.sh && python3 scripts/v2/test_onion_skin.py",
+   "reopens_if": "A stated peel rule with its own control and null gives a core above the null of the max.",
+   "notes": "POST-HOC flag: no preregistration. Checked here 2026-12-26: the script re-run gives a byte-identical results file."
+  },
+  {
+   "id": "R51-COMM-AADCT-LAG5-BURST",
+   "lane": "community/word-parity-split",
+   "round": "51/community",
+   "date": "2026-12-26",
+   "threshold_fixed_in_advance": false,
+   "hypothesis": "Inside LP2 words, a lag-5 rune match (w[i] = w[i+5]) is followed by a second one (w[i+1] = w[i+6]) more often than chance. Follow-up to R51-COMM-AADCT-CA-WORDPARITY, contributed by aadct (#79).",
+   "status": "measured",
+   "threshold": "None fixed. Exact binomial tail against 1/29.",
+   "positive_control": "none",
+   "null": "Contributor: binomial against 1/29. Added here: 3,000 random streams with LP2's doublet rate on LP2's word layout, taking the smallest binomial p over lags 2-10.",
+   "result": "9 of 67 (13.4 %, binomial p 4.8e-4). Against the random streams p = 0.0007 at lag 5 and 0.0010 for the best of lags 2-10. Against LP2's own lag-5 match rate (104/2,105 = 4.94 %) the binomial tail is 0.0056, and 0.041 without word 2722, which holds a three-rune run (7 of 65). So most of the signal is the lag-5 excess already recorded, plus one word.",
+   "coverage": "All 2,896 printed words and 12,956 runes.",
+   "not_covered": [
+    "an independent prediction on other text",
+    "non-English baselines for the period-5 key test",
+    "a generating mechanism"
+   ],
+   "evidence": [
+    "https://github.com/Dukotah/cicada3301/issues/79",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/fdfcb25/results/v2/lag5_burst_audit.json",
+    "https://github.com/aadct/cicada3301-lp2-exclusions/blob/fdfcb25/results/v2/triad_generators.json"
+   ],
+   "reproduce": "In aadct/cicada3301-lp2-exclusions at fdfcb25: ./scripts/fetch_upstream.sh && python3 scripts/v2/verify_lag5_burst.py --emerson-path <PG 16643 text>",
+   "reopens_if": "Promote if the burst is predicted in advance on a different text or a newly solved page.",
+   "notes": "EXPLORATORY, post-hoc: lag 5 was chosen on these runes. Checked here 2026-12-26: both result files reproduce byte for byte, and the counts for lags 2-10 match a separate computation from our own transcription. The contributor's period-5 test (LP2 lag-5 differences chi2 19.15 against 87.66 +/- 17.96 for Emerson) speaks against a constant five-rune key per even word over English plaintext; it does not cover other languages."
   }
  ],
  "round18_merged": "2026-08-26"
