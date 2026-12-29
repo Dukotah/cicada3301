@@ -69,6 +69,11 @@ the page." It cannot be met:
   Cicada content was ever archived, even for a known onion.** And Wayback rejects
   wildcard/"any-onion" CDX queries (HTTP 403, auth required) → it supports **lookup of a
   known host only, not blind discovery** — and the AN-END address is exactly what is unknown.
+  > **Correction (2026-12-29, [#93](https://github.com/Dukotah/cicada3301/issues/93), maeguillermo2-lab).** Two statements in
+  > the bullet above are wrong. Real Cicada content *was* archived through onion.to: `corpus/D-archives` holds a capture of
+  > `cu343l33nqaekrnw.onion.to` from 2014-01-07 12:56:33 (368 bytes, SHA-256 `b9722427…`, `CONFLICTS-D.md` D-C-06), and #93
+  > reports a longer 430-byte capture from the same day. #93 also reports that wildcard listing of `*.onion.to` works logged
+  > out, which has not been re-run here. The AN END verdict does not change.
 - **DUTA/DUTA-10K** — public but ~2016+ illicit-category sampling; out of time window + topic.
 - **DARPA Memex CDR** — only code/schema on GitHub; bulk crawl data never publicly released.
 - **LIGHTS** (SRI/GaTech, KDD 2017) — largest era-appropriate crawl but not publicly
