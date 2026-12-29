@@ -14,7 +14,7 @@ and repository maintenance, not a cipher result or research-round submission.
 | M03 | Complete baseline history: 409 commits, 8,271 blobs, 1,330 source records; recorded report reproduced |
 | M04 | 63/531 manifest paths present, 61 verified raw matches and two different fingerprints; original reports retained |
 | M05 | 56 valid signature IDs have direct witnesses; zero chronology mismatches; creation timestamps do not independently date publication |
-| M06 | 694 complete path repairs with exact TSV witnesses; 585 log-only paths rather than 610 truncated tokens; all error/unparsed witnesses retained |
+| M06 | 694 affected log rows covering 501 distinct paths, all with exact TSV witnesses; 585 log-only paths rather than 610 truncated tokens; all error/unparsed witnesses retained |
 | M07 | 1,261 saved CDX rows, 48/52 requested captures witnessed; four unmatched requests and two conflicting capture-key groups retained |
 | M08 | All 486 rows retained: four raw-exact, 13 raw-different, 469 missing paths; 138 separate equal-byte copy witnesses |
 
@@ -23,6 +23,16 @@ Reports and methodology: [baseline](integrity/README.md),
 [M04](integrity/ACQUISITION.md), [chronology](integrity/CHRONOLOGY.md),
 [M06](integrity/ACQUISITION-EVIDENCE.md), [M07](integrity/CDX.md),
 [M08](integrity/TARGETS.md), and [reproduction commands](maintenance/README.md).
+
+## Corrections to the historical M04 counts
+
+Of 288 distinct SHA-256 digests in the G-forensics register, 15 appear in
+the preservation baseline and **273 are absent**. M04 reported the length
+of its 100-entry sample in `digests_absent`.
+
+Of 139 distinct signature carrier paths, **24 are absent from the baseline**.
+The Lane A manifest lists two of those paths, leaving **22 absent from both**
+inventories. A manifest entry alone does not establish that the bytes are present.
 
 ## Preservation, limitations and independent routing
 
@@ -46,7 +56,7 @@ controls are not an actual-engine result. [X2](https://github.com/Dukotah/cicada
 remains proposed/dependency-gated. This PR neither claims those lanes nor runs
 their cryptanalytic validation. See [BACKLOG.md](BACKLOG.md).
 
-## Submission verification
+## Submission verification at 639a954 (before PR review fixes)
 
 The original local **148-test** checkpoint was independently rerun before
 preparing the clean branch. The clean submission and a separate single-branch
@@ -68,7 +78,8 @@ zero maintained-document defects and 749 preserved historical findings. Reconcil
 CLI help, whitespace checks and Git object/history checks also pass. The separate
 clone does not contain the retired automation commit history.
 
-Only archive-maintenance checks run for an archive-only diff. Existing research
+Archive-only changes run archive checks. Mixed changes and CI workflow edits
+run both jobs. Project documentation changes require validation. Existing research
 commands/assertions remain unchanged and are not represented as passing here.
 The source branch's unrelated automation history and session logs are excluded
 from the clean contribution; the original local branch is preserved separately.

@@ -62,12 +62,10 @@ paths/blob fingerprints and recognizable credential candidates without printing
 matched values. It is a bounded static review, not proof that no possible secret
 exists. Review outputs and local development logs are not committed.
 
-The CI router selects the complete archive verification matrix only when every
-changed path is in the reviewed maintenance scope. Unknown/research paths retain
-the original research CI, whose commands and assertions are unchanged. A workflow
-change is maintenance-only only when that original job remains identical except
-for its routing condition. No research test is reported as passing on a
-maintenance-only run. Branch protections and required checks are not modified.
+The router checks both sides of renames. Archive changes run the archive
+matrix, and paths outside the archive scope (including project documentation)
+require research validation. Mixed changes and edits to the CI workflow run
+both jobs. Branch protections and required checks are unchanged.
 
 See [`research/STATUS.md`](../STATUS.md) for verified milestone status,
 limitations and submission-specific verification results.

@@ -17,6 +17,24 @@ class ReadOnlyAcquisitionTests(unittest.TestCase):
               patch.object(Path, 'write_bytes', side_effect=AssertionError('unexpected write'))):
             self.assertEqual(acquisition.collect_audit(), self.recorded)
 
+    def test_full_digest_count_before_sampling(self):
+        targets = json.loads((acquisition.REPO / 'corpus/G-forensics/TARGETS.json').read_bytes())
+        digests = {row['sha256'] for row in targets}
+        self.assertEqual(len(digests), 288)
+        self.assertEqual(len(digests.difference(acquisition._sha256_index())), 273)
+
+    def test_carriers_missing_from_baseline_and_manifest(self):
+        lane = acquisition.REPO / 'corpus/A-primary-artifacts'
+        timeline = json.loads((lane / 'SIGNATURE-TIMELINE.json').read_bytes())
+        manifest = json.loads((lane / 'MANIFEST.json').read_bytes())
+        carriers = {path for sig in timeline['distinct_signatures'] for path in sig['carried_by_files']}
+        baseline = {path for paths in acquisition._sha256_index().values() for path in paths}
+        missing = {path for path in carriers if 'corpus/A-primary-artifacts/' + path not in baseline}
+        self.assertEqual(len(missing), 24)
+        self.assertEqual(missing.difference(row['path'] for row in manifest['items']),
+                         set(self.recorded['signature_timeline']['carried_by_files_missing']))
+        self.assertEqual(len(self.recorded['signature_timeline']['carried_by_files_missing']), 22)
+
     def test_default_report_comparison_is_read_only(self):
         with (patch.object(Path, 'write_text', side_effect=AssertionError('unexpected write')),
               patch.object(Path, 'write_bytes', side_effect=AssertionError('unexpected write'))):

@@ -334,6 +334,7 @@ class RecordedAcquisitionEvidenceTests(unittest.TestCase):
         result = self.result
         rows = result['log_rows']
         self.assertEqual(len(result['path_parse_changes']), 694)
+        self.assertEqual(len({row['path'] for row in result['path_parse_changes']}), 501)
         for change in result['path_parse_changes']:
             self.assertTrue(change['tsv_log_rows'])
             for i in change['tsv_log_rows']:

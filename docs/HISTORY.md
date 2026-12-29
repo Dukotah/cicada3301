@@ -27,8 +27,8 @@ no publication date inferred and no armada lane claimed. M08 is queued for
 forensics-register path/digest provenance; see [backlog](../research/BACKLOG.md).
 
 **[M06: complete acquisition evidence](../research/integrity/ACQUISITION-EVIDENCE.md).**
-M04's status-log parser truncated 694 paths at spaces. Exact TSV witnesses
-support all 694 full paths; corrected log-only counts are **585 paths in eight
+M04's status-log parser truncated paths at spaces in 694 log rows covering
+501 distinct paths. Exact TSV witnesses support all 694 rows; corrected log-only counts are **585 paths in eight
 trees**, versus the preserved historical 610 tokens in nine. The downstream
 report retains every error/unparsed line, preserves M04 and all original
 evidence, and reproduces byte for byte in a clean export. All 49 integrity

@@ -102,6 +102,7 @@ strict raw-byte matches; none receive this transport allowance.
 | Corrected distinct log paths / log-only paths | **1,116 / 585** |
 | Historical first-token paths / log-only tokens | 1,141 / 610 |
 | Status rows with space-truncated paths | **694** |
+| Distinct complete paths in affected rows | **501** |
 | Changed rows with exact complete-path TSV witnesses | **694 / 694** |
 | Spurious first-token-only paths / corrected log-only trees | **25 / 8** |
 | Manifest paths never logged / malformed TSV rows | 0 / 0 |

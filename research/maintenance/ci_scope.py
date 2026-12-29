@@ -8,45 +8,21 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = '.github/workflows/ci.yml'
-ROUTING_LINES = ("    needs: scope\n"
-                 "    if: needs.scope.outputs.archive_only != 'true'\n")
 DOCUMENTS = {
-    '.gitignore', 'AGENTS.md', 'CONTRIBUTING.md', 'README.md',
-    'corpus/LICENSES.md', 'docs/AI-AUTHORITY-ROADMAP.md',
-    'docs/ARMADA-ROADMAP.md', 'docs/HISTORY.md',
-    'liber-primus/PICKUP-HERE.md', 'liber-primus/analysis/README.md',
-    'research/__init__.py', 'research/BACKLOG.md', 'research/STATUS.md', WORKFLOW,
+    '.gitignore', 'corpus/LICENSES.md', 'research/__init__.py',
+    'research/BACKLOG.md', 'research/STATUS.md',
 }
 
 
-def legacy_job_unchanged(before, after):
-    marker = '  validate:\n'
-    if before.count(marker) != 1 or after.count(marker) != 1:
-        return False
-    original = before.split(marker, 1)[1]
-    current = after.split(marker, 1)[1]
-    if current.startswith(ROUTING_LINES):
-        current = current[len(ROUTING_LINES):]
-    return current == original
+def archive_path(name):
+    path = PurePosixPath(name)
+    return (not path.is_absolute() and '..' not in path.parts and '\\' not in name
+            and path.as_posix() == name and
+            (name in DOCUMENTS or name.startswith(('research/integrity/', 'research/maintenance/'))))
 
 
-def archive_only(paths, before_workflow=None, after_workflow=None):
-    paths = list(paths)
-    if not paths:
-        return False
-    for name in paths:
-        path = PurePosixPath(name)
-        if (not name or path.is_absolute() or '..' in path.parts or '\\' in name or
-                path.as_posix() != name):
-            return False
-        if name not in DOCUMENTS and not name.startswith(('research/integrity/', 'research/maintenance/')):
-            return False
-    if WORKFLOW in paths:
-        if before_workflow is None or after_workflow is None:
-            return False
-        if not legacy_job_unchanged(before_workflow, after_workflow):
-            return False
-    return True
+def archive_only(paths):
+    return bool(paths) and all(map(archive_path, paths))
 
 
 def git(*args):
@@ -63,14 +39,14 @@ def main():
     if not base or set(base) == {'0'}:
         base = 'refs/remotes/origin/master'
     comparison = git('merge-base', base, args.head).decode().strip()
-    names = git('diff', '--name-only', '-z', comparison, args.head).decode('utf-8').split('\0')[:-1]
-    before = git('show', comparison + ':' + WORKFLOW).decode('utf-8') if WORKFLOW in names else None
-    after = git('show', args.head + ':' + WORKFLOW).decode('utf-8') if WORKFLOW in names else None
-    selected = archive_only(names, before, after)
+    names = git('diff', '--no-renames', '--name-only', '-z', comparison, args.head).decode('utf-8').split('\0')[:-1]
+    outputs = dict(archive_only=archive_only(names),
+                   archive_changed=WORKFLOW in names or any(map(archive_path, names)))
     if args.github_output:
         with args.github_output.open('a', encoding='utf-8', newline='\n') as stream:
-            stream.write('archive_only=' + str(selected).lower() + '\n')
-    print(json.dumps(dict(base=comparison, archive_only=selected, paths=names), sort_keys=True))
+            for key, value in outputs.items():
+                stream.write(f'{key}={str(value).lower()}\n')
+    print(json.dumps(dict(base=comparison, paths=names, **outputs), sort_keys=True))
 
 
 if __name__ == '__main__':

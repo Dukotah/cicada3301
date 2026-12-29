@@ -52,6 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       archive_only: ${{ steps.scope.outputs.archive_only }}
+      archive_changed: ${{ steps.scope.outputs.archive_changed }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -64,7 +65,7 @@ jobs:
 
   archive:
     needs: scope
-    if: needs.scope.outputs.archive_only == 'true'
+    if: needs.scope.outputs.archive_changed == 'true'
     name: archive (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     strategy:

@@ -20,7 +20,7 @@ missing receipts. New analysis stays downstream and records honest gaps.
 | M03: Git-history provenance | Completed and verified | [Original report](integrity/HISTORY.md) reproduces; complete baseline ancestry remains reachable |
 | M04: acquisition cross-check | Completed and verified, with method limits | [Original comparison](integrity/ACQUISITION.md); M06 corrects truncated paths and ambiguous summaries downstream |
 | M05: signed chronology | Completed and verified | [Chronology](integrity/CHRONOLOGY.md); signed creation time is not independently verified publication time |
-| M06: complete acquisition witnesses | Completed and verified | [Full path/line evidence](integrity/ACQUISITION-EVIDENCE.md); 694 repaired path witnesses; 585 corrected log-only paths |
+| M06: complete acquisition witnesses | Completed and verified | [Full path/line evidence](integrity/ACQUISITION-EVIDENCE.md); 694 affected log rows covering 501 distinct paths; 585 corrected log-only paths |
 | M07: saved CDX provenance | Completed and verified | [Saved indexes](integrity/CDX.md); 48/52 requested captures witnessed; four remain unmatched in this subset |
 | M08: target-register evidence | Completed and verified for hash/path scope | [486 retained rows](integrity/TARGETS.md); four raw-exact, 13 raw-different, 469 missing paths; 138 separate copy witnesses |
 | Round 53 / G3 | Partially completed externally; remaining engine validation outside this contribution's eligible scope | [Issue #83](https://github.com/Dukotah/cicada3301/issues/83) records another contributor's synthetic controls, not an integrated real-engine result from this PR |

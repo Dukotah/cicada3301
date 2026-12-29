@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from research.maintenance import ci_scope
@@ -8,8 +13,11 @@ class ArchiveScopeTests(unittest.TestCase):
         self.assertTrue(ci_scope.archive_only(['research/integrity/targets.py',
                                              'research/maintenance/test_audit.py']))
 
-    def test_reviewed_navigation_and_license_are_maintenance(self):
-        self.assertTrue(ci_scope.archive_only(['README.md', 'AGENTS.md', 'corpus/LICENSES.md']))
+    def test_project_documents_and_workflow_require_validation(self):
+        for name in ('README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'docs/HISTORY.md',
+                     'liber-primus/PICKUP-HERE.md', ci_scope.WORKFLOW):
+            with self.subTest(name=name):
+                self.assertFalse(ci_scope.archive_only([name]))
 
     def test_research_code_or_data_is_not_maintenance(self):
         for path in ('liber-primus/src/lp/solve.py', 'liber-primus/data/input.txt',
@@ -31,21 +39,33 @@ class ArchiveScopeTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertFalse(ci_scope.archive_only([name]))
 
-    def test_workflow_change_requires_an_unchanged_original_job(self):
-        before = 'jobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps: []\n'
-        after = before.replace('  validate:\n', '  validate:\n' + ci_scope.ROUTING_LINES)
-        self.assertTrue(ci_scope.archive_only([ci_scope.WORKFLOW], before, after))
-        self.assertFalse(ci_scope.archive_only([ci_scope.WORKFLOW]))
+    def test_rename_into_archive_runs_both_jobs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / 'research/maintenance/ci_scope.py'
+            script.parent.mkdir(parents=True)
+            script.write_bytes(Path(ci_scope.__file__).read_bytes())
 
-    def test_modified_original_commands_are_not_exempted(self):
-        before = 'jobs:\n  validate:\n    steps:\n      - run: original-command\n'
-        changed = before.replace('original-command', 'different-command')
-        self.assertFalse(ci_scope.archive_only([ci_scope.WORKFLOW], before, changed))
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                                '-c', 'commit.gpgsign=false', *args], cwd=root, check=True,
+                               stdout=subprocess.DEVNULL)
 
-    def test_missing_or_duplicate_job_marker_fails_closed(self):
-        before = 'jobs:\n  validate:\n    steps: []\n'
-        self.assertFalse(ci_scope.legacy_job_unchanged(before, before + before))
-        self.assertFalse(ci_scope.legacy_job_unchanged('jobs: {}', before))
+            git('init', '-q')
+            old = Path('challenges/solver.py')
+            new = Path('research/maintenance/solver.py')
+            (root / old).parent.mkdir()
+            (root / old).write_text('# unchanged\n')
+            git('add', '.')
+            git('commit', '-qm', 'base')
+            git('mv', old, new)
+            git('commit', '-qm', 'rename')
+            output = root / 'output'
+            result = json.loads(subprocess.check_output(
+                [sys.executable, script, '--base', 'HEAD^', '--github-output', output], cwd=root))
+            self.assertCountEqual(result['paths'], [old.as_posix(), new.as_posix()])
+            self.assertEqual(output.read_text().splitlines(),
+                             ['archive_only=false', 'archive_changed=true'])
 
 
 if __name__ == '__main__':
