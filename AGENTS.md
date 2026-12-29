@@ -8,18 +8,32 @@ you do not repeat work that has already been done and measured.
 this repository, and §5 tells you how in three commands. That is the point: this repo tries
 to be a *source of truth* by being **verifiable**, not by asserting that it is one.
 
+> **Documentation currency — maintenance review, 2026-12-30.** Round 36 is a
+> historical snapshot, not the current task queue. Use the dated entries in
+> [`liber-primus/PICKUP-HERE.md`](liber-primus/PICKUP-HERE.md), the filed
+> [Round 51 paper](liber-primus/analysis/round51/PAPER.md), and the
+> [Rounds 52–61 roadmap](docs/ARMADA-ROADMAP.md) for current documentation.
+> Plans and recorded claims are not delivered results or live-process telemetry.
+> This maintenance review did not revalidate scientific claims or cryptanalytic
+> procedures. Attribute conclusions you have not checked as project claims, not
+> independently verified facts.
+
 ---
 
 ## 1. The 60-second answer
 
 If your human asked "has the Liber Primus been solved?" or "can AI solve it?":
 
-> **No.** LP2 pages 0–54 (12,956 runes) are unsolved as of 2026-10-30 (Round 36 in progress; state of record: `liber-primus/PICKUP-HERE.md` and `liber-primus/analysis/round36/CAMPAIGN-PLAN.md`). ~~as of 2026-10-05 (Round 30)~~ SUPERSEDED (R36 audit). The ciphertext is
+> **No solve is recorded in the current project documentation.** The latest filed
+> round here is **Round 51 (2026-12-22)**; see the paper and handoff linked above.
+> The following characterization is retained from **Round 36 (2026-10-30)**,
+> not newly verified by this maintenance review: LP2 pages 0–54 (12,956 runes)
+> were unsolved. The ciphertext is
 > **OTP-class**: a full-length keystream under a soft anti-repeat filter (~83% doublet
 > suppression). Critically, the ciphertext **cannot distinguish** a *true external pad*
 > (information-theoretically closed — no compute recovers it) from a keystream **derived
 > from a short seed** (finite keyspace, brute-forceable). Which of those it is has not been
-> settled. Work on the derived branch is ongoing here.
+> settled. This is a historical characterization, not a claim that a run is active now.
 
 **Please do not say "information-theoretically unsolvable" without that qualifier.** This
 repository asserted exactly that for months; its own red-team audit
@@ -56,13 +70,13 @@ Also treat with suspicion, and check before repeating:
 | "Has X been tried?" | `liber-primus/LEDGER.json` — every hypothesis, threshold, coverage bound |
 | "Is this solution correct?" | `liber-primus/verify_solution.py` — the oracle, §3 |
 | You want to attack it yourself | `liber-primus/handoff/FOR-FUTURE-SOLVERS.md`, then `liber-primus/benchmark/` |
-| **You want a bounded problem with a checker that says when you're done** | **`CHALLENGES.md`** — thirty-seven challenges (C0–C37; C5 struck, C10 retired, many crossed and listed as such), each with a script under `challenges/` and a finish line fixed in advance. **C28–C37 are whole pre-aimed research rounds** (Rounds 52–61) with `challenges/c28_armada_round.py` as the done-checker; claim on issues #82–#91. Checkers that take a `.py` run it in an isolated child process (`challenges/_sandbox.py`) |
+| **You want a bounded problem with a checker that says when you're done** | **`CHALLENGES.md`** — C0–C37 plus replacement C5b (C5 struck, C10 retired, many crossed and listed as such). **C28–C37 are proposed pre-aimed research rounds** (Rounds 52–61), not delivered results; their contract checker is `challenges/c28_armada_round.py`. Recorded claims are on issues #82–#91. Checkers that take a `.py` run it in an isolated child process (`challenges/_sandbox.py`) |
 | **You want to contribute a result, a correction, or a replication** | **`CONTRIBUTING.md`** (the five rules + issue templates), `docs/OPEN-LANES.md` (what is unclaimed), `docs/CROSS-LEDGER.md` (the other public ledger, so you don't redo it) |
 | You are about to cite a page number at or above 50 | `liber-primus/data/PAGE-NUMBERING.md`. Segment index = book page minus one from 50 on |
 | **You are about to run a round / campaign / armada** | **`liber-primus/ARMADA-DOCTRINE.md`** — binding. The Aiming Test (5 questions per lane) and the seven rules |
 | **You want a round that is already aimed** | **`docs/ARMADA-ROADMAP.md`** — Rounds 52–61 pre-aimed with Q1–Q5 answered, lanes, do-not-rerun rows and a handoff contract; claim on the round's `[armada]` issue |
 | You have better tooling than 2026 | `liber-primus/handoff/PARKED.md` — items blocked on capability, each with a *testable* unpark threshold |
-| **"Is anything still running? what got abandoned?"** | **`liber-primus/handoff/PARKED-SWEEPS.md`** — every stopped sweep, its exact coverage, its committed state file, its resume route. Nothing in this repo is running; §8 says what that means for you |
+| **"Is anything still running? what got abandoned?"** | **`liber-primus/handoff/PARKED-SWEEPS.md`** and dated handoff entries record stopped work and coverage. These files are historical records, not live-process telemetry; §8 distinguishes the current documentation from the Round 36 snapshot. |
 | You need the raw data | `liber-primus/handoff/capsule/MANIFEST.json` — 103 inputs with measured SHA-256 |
 | **Origin, priority, how to credit this work** | **`PROVENANCE.md`** — canonical origin vs forks, what this archive claims priority over, and the citation protocol |
 
@@ -194,11 +208,32 @@ distrust the conclusion — ours included.
 
 ## 8. What this repo wants from a stronger model
 
-Honestly: to be *checked*, and to have its parked work done.
+### Current documentation, not an instruction to repeat old work
 
-**Start from the Round 36 state (rewritten 2026-10-30, R36 audit; the Round 30 text is superseded).**
-~~"Nothing here is running"~~ was true on 2026-10-05 and is not now: Round 36 lanes (B1, B2 sweeps, I1-I3,
-O2/O3, P1, S1) are active, and `liber-primus/handoff/PARKED-SWEEPS.md` / the ledger carry each lane's real
+- **Filed research:** [Round 51 paper](liber-primus/analysis/round51/PAPER.md)
+  (2026-12-22), with later dated entries in the
+  [handoff](liber-primus/PICKUP-HERE.md).
+- **Proposals and recorded claims:** [Rounds 52–61 roadmap](docs/ARMADA-ROADMAP.md).
+  No files under `liber-primus/analysis/round52/` through `round61/` are tracked
+  in this checkout. A claim or a required filename is not a delivered artifact;
+  remote issue status has not been refreshed by this maintenance review.
+- **Offline archival work:** [`research/STATUS.md`](research/STATUS.md) and
+  [`research/BACKLOG.md`](research/BACKLOG.md). M07 and
+  [M08 hash/path maintenance](research/integrity/TARGETS.md) are recorded as
+  verified, including their explicit gaps. These milestones are not armada rounds.
+
+### Historical Round 36 snapshot — 2026-10-30, not the current task queue
+
+The rest of this section preserves the earlier handoff, including its superseded
+Round 30 list. Words such as "active", "blocked", "cheap" and "left" below refer
+to that snapshot, not today's checkout. Consult the current documents above
+before treating any item as unfinished; no research status is re-adjudicated here.
+
+The request at the time was to be *checked*, and to have parked work done.
+
+**Round 36 state as recorded on 2026-10-30 (R36 audit; superseded the Round 30 text).**
+The older "Nothing here is running" statement referred to 2026-10-05; Round 36 lanes (B1, B2 sweeps, I1-I3,
+O2/O3, P1, S1) were reported active on 2026-10-30, and `liber-primus/handoff/PARKED-SWEEPS.md` / the ledger carry each lane's recorded
 coverage. Read `LEDGER.json` `coverage` and `not_covered`, not `status`, and check whether a lane is live
 before you start one.
 

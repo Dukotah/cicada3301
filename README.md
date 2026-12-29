@@ -34,6 +34,8 @@ Every attempt is logged in `LEDGER.json` (472 rows), with what it covered and ho
 | I want to… | Go to |
 |---|---|
 | Learn what Cicada 3301 is | [Overview](research/00-overview.md), then the [puzzles](puzzles/) |
+| Check the offline archive and acquisition evidence | [Audit status](research/STATUS.md); [M06 path-count correction](research/integrity/ACQUISITION-EVIDENCE.md); [M07 saved capture-index witnesses](research/integrity/CDX.md); [M08 target-register hash/path evidence](research/integrity/TARGETS.md) |
+| Check rights before reusing corpus material | [Corpus licensing notice](corpus/LICENSES.md), including verified terms and explicitly unknown rights |
 | Read the pages that are solved | [`SOLVED-PAGES.json`](liber-primus/SOLVED-PAGES.json) |
 | Know what has been ruled out, and how firmly | [Measured ceiling](liber-primus/MEASURED-CEILING.md) |
 | Check whether an idea has been tried | [`LEDGER.json`](liber-primus/LEDGER.json) or the [elimination ledger](liber-primus/ELIMINATION-LEDGER.md) |

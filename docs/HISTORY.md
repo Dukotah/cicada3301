@@ -5,6 +5,38 @@
 > behind each correction. Numbers below were true when written. For the current state, see the
 > [README](../README.md) and [`liber-primus/PICKUP-HERE.md`](../liber-primus/PICKUP-HERE.md).
 
+## Downstream archive audits — 2026-12-30
+
+**[M08: target-register hash/path evidence](../research/integrity/TARGETS.md).**
+Registered at `9e1a613` before implementation; all 486 rows retained, four
+raw-exact / 13 raw-different / 469 missing recorded paths, with equal-byte
+copies for 138 missing paths kept separate. The original baseline and reports
+are unchanged; 148 relevant tests pass and clean-export bytes agree. This is
+archival maintenance, not payload recovery or cryptanalytic validation. Earlier
+queued-M08 statements below describe the M07 closeout.
+
+**[M07: saved capture-index provenance](../research/integrity/CDX.md).**
+Preregistered at `b20da88` before implementation. All 1,261 saved CDX records
+are retained; 48/52 distinct requested captures have exact timestamp/URL
+witnesses. Four requests remain uncorroborated by this saved subset, and two
+unrequested duplicate capture keys retain differing digest claims. A failed
+fetch is not repaired by a successful capture listing. All 82 integrity tests,
+six known-page regressions and the original archive baseline pass; clean-export
+JSON is byte-identical. No original evidence changed, no payload recovered,
+no publication date inferred and no armada lane claimed. M08 is queued for
+forensics-register path/digest provenance; see [backlog](../research/BACKLOG.md).
+
+**[M06: complete acquisition evidence](../research/integrity/ACQUISITION-EVIDENCE.md).**
+M04's status-log parser truncated 694 paths at spaces. Exact TSV witnesses
+support all 694 full paths; corrected log-only counts are **585 paths in eight
+trees**, versus the preserved historical 610 tokens in nine. The downstream
+report retains every error/unparsed line, preserves M04 and all original
+evidence, and reproduces byte for byte in a clean export. All 49 integrity
+tests and six known-page regression checks pass. M05 chronology completion
+is also linked in [research/STATUS.md](../research/STATUS.md). No cipher search,
+armada claim or change to the cryptanalytic verdict. The historical README
+below remains unchanged.
+
 ---
 
 # Cicada 3301 — Research Archive & Liber Primus Cryptanalysis

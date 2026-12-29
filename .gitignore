@@ -244,7 +244,11 @@ liber-primus/analysis/round18/L3-ornaments/crops/
 liber-primus/analysis/round18/L5-payload/crops/
 # L6 — fetched pad material (Marsaglia CDROM etc). Large; hashes recorded in the lane's
 # results and in handoff/capsule/MANIFEST.json. Re-download via the lane's fetch script.
-liber-primus/analysis/round18/L6-offset-marsaglia/data/
+# Keep large payloads ignored, but do not hide authentic metadata receipts if
+# originals are later supplied. This does not create or reconstruct a receipt.
+liber-primus/analysis/round18/L6-offset-marsaglia/data/*
+!liber-primus/analysis/round18/L6-offset-marsaglia/data/MANIFEST.json
+!liber-primus/analysis/round18/L6-offset-marsaglia/data/checksums.sha256.txt
 # Sweep logs and caches regenerate from the sweeps themselves.
 liber-primus/analysis/round18/**/__pycache__/
 liber-primus/analysis/round18/**/*.log
@@ -543,3 +547,6 @@ liber-primus/analysis/round48/M1-leak-census/layout.txt
 # numba caches. Logs, JSON, PREREG/RESULTS/SYNTHESIS ARE committed.
 liber-primus/analysis/round49/r49_cache.npz
 liber-primus/analysis/round49/**/__pycache__/
+
+# Python interpreter caches.
+__pycache__/
