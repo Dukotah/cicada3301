@@ -1,0 +1,177 @@
+"""Opt-in M09 acquisition from the public Wayback Machine. Never follow redirects."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+import time
+from urllib.parse import urlencode
+
+from .records import batch, cdx
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+REGISTRATION = '59f705ca8dbef8142072b4e10b8a062478d592d9a045a24df4b75d4378dc1499'
+ARCHIVE = 'https://web.archive.org'
+HOST = 'cu343l33nqaekrnw.onion.to'
+REPLAYS = {
+    '20140107193916': f'https://{HOST}/',
+    '20140107140333': f'https://{HOST}/',
+    '20140107125633': f'http://{HOST}/',
+}
+SUFFIXES = ('onion.to', 'tor2web.org', 'tor2web.fi', 'onion.nu', 'onion.link',
+            'onion.city', 'onion.cab', 'onion.direct', 'onion')
+LIMIT = 5000
+REQUEST_HEADERS = {'User-Agent': 'cicada3301-archive-research/1.0 (Dukotah/cicada3301#93)',
+                   'Accept-Encoding': 'identity'}
+KEEP = {'date', 'content-type', 'content-length', 'content-encoding', 'location',
+        'content-location', 'memento-datetime', 'link', 'x-archive-src', 'retry-after',
+        'x-archive-orig-date', 'x-archive-orig-last-modified', 'x-archive-orig-etag',
+        'x-archive-orig-content-length', 'x-archive-orig-location', 'x-archive-orig-content-type'}
+
+
+def panel(registration):
+    if sha256(registration).hexdigest() != REGISTRATION:
+        raise ValueError('M09 registration changed')
+    labels = registration.decode().split('```text')[1].split('```')[0].split()
+    if len(labels) != 23 or len(set(labels)) != 23 or not all(re.fullmatch('[a-z2-7]{16}', x) for x in labels):
+        raise ValueError('unexpected panel')
+    return [f'{label}.{suffix}' for suffix in SUFFIXES for label in labels]
+
+
+def queries(hosts):
+    urls = {ts: f'{ARCHIVE}/web/{ts}id_/{original}' for ts, original in REPLAYS.items()}
+    for host in hosts:
+        params = urlencode(dict(url=host, matchType='host', output='json',
+                                limit=LIMIT, showResumeKey='true'))
+        urls[host] = f'{ARCHIVE}/cdx/search/cdx?{params}'
+    return urls
+
+
+def retrieve(url):
+    # curl >= 7.83; -q disables user configuration, no -L or decompression.
+    if not url.startswith(ARCHIVE + '/'):
+        raise ValueError('expected a Wayback URL')
+    with TemporaryDirectory() as tmp:
+        output = Path(tmp) / 'body'
+        cmd = ['curl', '-q', '-sS', '--proto', '=https', '--max-time', '75',
+               '--max-filesize', '4000000', '-o', str(output),
+               '-w', '%{response_code}\n%{url_effective}\n%{header_json}']
+        for name, value in REQUEST_HEADERS.items():
+            cmd.extend(['-H', f'{name}: {value}'])
+        process = subprocess.run([*cmd, url], capture_output=True)
+        if process.returncode:
+            return dict(status=None, error='curl', code=process.returncode), None
+        code, effective, fields = process.stdout.split(b'\n', 2)
+        if effective.strip().decode('ascii') != url:
+            raise ValueError('unexpected effective URL')
+        body = output.read_bytes()
+        if len(body) > 4_000_000:
+            raise ValueError('oversize response')
+        headers = {k.lower(): v for k, v in json.loads(fields).items() if k.lower() in KEEP}
+        return dict(status=int(code), headers=headers, bytes=len(body),
+                    sha256=sha256(body).hexdigest()), body
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+
+
+def request(key, url):
+    start = utc()
+    metadata, body = retrieve(url)
+    return dict(key=key, url=url, started_utc=start, retrieved_utc=utc(), **metadata), body
+
+
+def store(objects, digest, body):
+    path = objects / (digest + '.bin')
+    if not path.exists():
+        with path.open('xb') as stream:
+            stream.write(body)
+
+
+def completed_request(receipt, bodies):
+    if receipt['key'] == '20140107125633':
+        return receipt['status'] == 302
+    if receipt['status'] != 200:
+        return False
+    if receipt['key'] in REPLAYS:
+        return True
+    try:
+        return len(cdx(bodies[receipt['sha256']])) < LIMIT
+    except ValueError:
+        return False
+
+
+def collect(destination, urls, workers=1, previous=(), only=None):
+    destination = destination.resolve()
+    if any(destination.is_relative_to(ROOT / d) for d in ('archive', 'corpus', 'puzzles', 'sources')):
+        raise ValueError('choose a new directory outside preserved collections')
+    destination.mkdir()
+    objects = destination / 'objects'
+    objects.mkdir()
+    failures = throttles = 0
+    delay = 0
+    with (destination / 'requests.jsonl').open('xb') as log, ThreadPoolExecutor(workers) as pool:
+        completed = set()
+        for directory in previous:
+            raw, entries, bodies = batch(directory, urls)
+            for digest, body in bodies.items():
+                store(objects, digest, body)
+            log.write(raw)
+            for row in entries:
+                if completed_request(row, bodies):
+                    completed.add(row['key'])
+        log.flush()
+        pending = [(key, urls[key]) for key in (only if only is not None else urls) if key not in completed]
+        for i in range(0, len(pending), workers):
+            time.sleep(delay)
+            futures = []
+            for key, url in pending[i:i + workers]:
+                if futures:
+                    time.sleep(2)
+                futures.append(pool.submit(request, key, url))
+            delay = 1.2
+            for j, future in enumerate(futures, i + 1):
+                record, body = future.result()
+                if body is not None:
+                    store(objects, record['sha256'], body)
+                log.write((json.dumps(record) + '\n').encode('ascii'))
+                log.flush()
+                status = record['status']
+                if record['key'] in REPLAYS or status != 200 or record.get('bytes', 0) > 8:
+                    print(j, record['key'], status, record.get('bytes', record.get('code')), flush=True)
+                throttles += status in (401, 403, 429)
+                failures = failures + 1 if status is None or status >= 500 else 0
+                retry = record.get('headers', {}).get('retry-after', ['0'])[0]
+                if not retry.isdecimal():
+                    raise SystemExit(f'Archive requests retry after {retry}; partial run retained.')
+                if status in (401, 403, 429):
+                    delay = max(delay, 60 * throttles)
+                delay = max(delay, int(retry), min(90, 2 ** failures) if failures else 0)
+            if failures >= 6 or throttles >= 3:
+                raise SystemExit('Service unavailable or throttled; partial run retained.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('destination', type=Path, help='new directory for receipts and objects')
+    parser.add_argument('--workers', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--only', nargs='+', help='registered capture tokens or CDX hosts to retry')
+    parser.add_argument('--after', nargs='+', type=Path, default=[],
+                        help='carry forward these earlier batches and skip completed requests')
+    args = parser.parse_args()
+    urls = queries(panel((HERE / 'PREREG.md').read_bytes()))
+    if args.only and not set(args.only) <= urls.keys():
+        parser.error('unknown M09 request')
+    collect(args.destination, urls, args.workers, args.after, args.only)
+
+
+if __name__ == '__main__':
+    main()
