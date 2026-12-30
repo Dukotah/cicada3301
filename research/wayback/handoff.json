@@ -1,0 +1,26 @@
+{
+  "collector_at_handoff": "8e08d63e668e668dfa88d54893af24f0cd6fa5ce",
+  "process_observation": {
+    "batch": "pass2",
+    "pid": 1800,
+    "exit_code": 0,
+    "exit_utc": "2026-12-30T16:40:47.4572926Z",
+    "method": "Windows process handle retained through WaitForExit; ExitCode and ExitTime read after exit",
+    "workers": 2,
+    "carried_forward": ["snapshot", "index", "to", "pass1", "simple"]
+  },
+  "primary_log_slices": [
+    {"name": "python-replay", "first": 1, "last": 3, "sha256": "7e3d186507f8eef87e0b5cc44d425b444ebd2b69d65fd29768581f46540026bf"},
+    {"name": "python-initial-index", "first": 4, "last": 4, "sha256": "e36ef67dd9494c6c678fcec3c8b85e89b35fd6ba0e95931db534d29f92d32933"},
+    {"name": "snapshot", "first": 5, "last": 11, "sha256": "feddc996725500c323556d746c4181d5d1c8e9bf37aa4bf60ececf1089639759"},
+    {"name": "index", "first": 12, "last": 20, "sha256": "3e82a12dc24f73688429ddbeab89cdda8504609b29369fe74300e56779a0c09f"},
+    {"name": "to", "first": 21, "last": 37, "sha256": "6bc1df369ad25da293985ce6766ab865ec3a36f1ab36e05c2f349da532089e46"},
+    {"name": "pass1", "first": 38, "last": 65, "sha256": "e1c9005b12c195fdbe70dd23e7b89bdd074c53fa83cf780bf9ab2a240ec6da27"},
+    {"name": "simple", "first": 66, "last": 69, "sha256": "6d6008619c53c6862601e532af2884a2d6067e6a2f80d5707fe1cb91349ec3ac"},
+    {"name": "pass2-new", "first": 70, "last": 245, "sha256": "d18b4f0519720446babb8d2223e01098a7782a283db8183edce43d268a93850d"},
+    {"name": "pass2", "first": 5, "last": 245, "sha256": "0e920a3d35b1388b6a3521807502b53306e59443013f75b0f93ebd4c8a2fc814"}
+  ],
+  "supplemental_log_slices": [
+    {"name": "timemap", "first": 1, "last": 2, "sha256": "b2f828d0f70671087209edff355f5ceb7626fd8d060a88cc9605ba78c9c60477"}
+  ]
+}
