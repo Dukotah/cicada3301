@@ -43,4 +43,4 @@ and its baseline remain intact; all additions are under `research/wayback/`.
 Run `python -B -m research.wayback.audit` from the repository root with
 Python 3.12+ to check the snapshot offline. This work is independent of #94.
 
-AI assistance: OpenAI GPT via OpenCode.
+AI assistance: OpenAI GPT-6.3 Astra via OpenCode.
