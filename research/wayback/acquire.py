@@ -1,8 +1,10 @@
 """Opt-in M09 acquisition from the public Wayback Machine. Never follow redirects."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,7 +14,7 @@ from tempfile import TemporaryDirectory
 import time
 from urllib.parse import urlencode
 
-from .records import batch, cdx
+from .records import Inputs, batch, cdx, historical_index
 
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +30,9 @@ REPLAYS = {
 SUFFIXES = ('onion.to', 'tor2web.org', 'tor2web.fi', 'onion.nu', 'onion.link',
             'onion.city', 'onion.cab', 'onion.direct', 'onion')
 LIMIT = 5000
+MAX_ATTEMPTS = 6
+SPACING = 2.5
+TRANSIENT = {408, 429, 500, 502, 503, 504, None}
 REQUEST_HEADERS = {'User-Agent': 'cicada3301-archive-research/1.0 (Dukotah/cicada3301#93)',
                    'Accept-Encoding': 'identity'}
 KEEP = {'date', 'content-type', 'content-length', 'content-encoding', 'location',
@@ -52,6 +57,34 @@ def queries(hosts):
                                 limit=LIMIT, showResumeKey='true'))
         urls[host] = f'{ARCHIVE}/cdx/search/cdx?{params}'
     return urls
+
+
+def supplemental(urls, history):
+    """Post-registration controls, isolated from the 207 primary listings."""
+    result = {host: urls[host].replace('/cdx/search/cdx?', '/web/timemap/json?')
+              for host in (HOST, 'p7amjopgric7dfdi.onion.to')}
+    for item in history['conflicting_keys']:
+        stamp, original = item['key']
+        params = urlencode({'url': original, 'matchType': 'exact', 'from': stamp, 'to': stamp,
+                            'output': 'json', 'limit': LIMIT, 'showResumeKey': 'true'})
+        result['tie:' + stamp] = f'{ARCHIVE}/cdx/search/cdx?{params}'
+    for tid, info in history['capped'].items():
+        target = info['target']
+        params = urlencode(dict(output='json', collapse='digest', offset=2999, limit=2,
+                                url=target['query'], matchType=target['mode']))
+        result['boundary:' + tid] = f'{ARCHIVE}/cdx/search/cdx?{params}'
+        params = urlencode(dict(output='json', collapse='digest', limit=3001,
+                                url=target['query'], matchType=target['mode']))
+        result['prefix:' + tid] = f'{ARCHIVE}/cdx/search/cdx?{params}'
+        # Test for a pre-existing capture time beyond the old URL-key cutoff.
+        # This is a later index view, not an as-of reproduction of Lane D.
+        end = datetime.fromisoformat(info['log'][-1]['utc']).strftime('%Y%m%d%H%M%S')
+        params = urlencode(dict(output='json', collapse='digest', limit=-1, to=end,
+                                url=target['query'], matchType=target['mode']))
+        result['tail:' + tid] = f'{ARCHIVE}/cdx/search/cdx?{params}'
+    if len(result) != 19:
+        raise ValueError('unexpected supplemental scope')
+    return result
 
 
 def retrieve(url):
@@ -109,68 +142,134 @@ def completed_request(receipt, bodies):
         return False
 
 
-def collect(destination, urls, workers=1, previous=(), only=None):
+def retry_after(record):
+    """Absolute time, including a server-supplied HTTP date across restarts."""
+    end = datetime.fromisoformat(record['retrieved_utc']).timestamp()
+    value = record.get('headers', {}).get('retry-after', ['0'])[0]
+    if value.isdecimal():
+        return end + int(value)
+    try:
+        return parsedate_to_datetime(value).timestamp()
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f'invalid Retry-After: {value}') from None
+
+
+def collect(destination, urls, workers=1, previous=(), only=None, max_attempts=None):
+    if workers not in (1, 2) or max_attempts is not None and not 1 <= max_attempts <= MAX_ATTEMPTS:
+        raise ValueError('invalid collection bounds')
+    keys = list(dict.fromkeys(only if only is not None else urls))
+    if not set(keys) <= urls.keys():
+        raise ValueError('unregistered request')
     destination = destination.resolve()
     if any(destination.is_relative_to(ROOT / d) for d in ('archive', 'corpus', 'puzzles', 'sources')):
         raise ValueError('choose a new directory outside preserved collections')
     destination.mkdir()
     objects = destination / 'objects'
     objects.mkdir()
-    failures = throttles = 0
-    delay = 0
+    counts, completed, last = Counter(), set(), {}
+    earliest = 0
+
+    def remember(row, bodies):
+        nonlocal earliest
+        key = row['key']
+        last[key] = row
+        counts[key] += 1
+        if completed_request(row, bodies):
+            completed.add(key)
+        earliest = max(earliest, retry_after(row))
+
     with (destination / 'requests.jsonl').open('xb') as log, ThreadPoolExecutor(workers) as pool:
-        completed = set()
+        copied = set()
         for directory in previous:
             raw, entries, bodies = batch(directory, urls)
+            lines = set(raw.splitlines())
+            if copied & lines:
+                raise ValueError('overlapping previous batches')
+            copied.update(lines)
             for digest, body in bodies.items():
                 store(objects, digest, body)
             log.write(raw)
             for row in entries:
-                if completed_request(row, bodies):
-                    completed.add(row['key'])
+                remember(row, bodies)
         log.flush()
-        pending = [(key, urls[key]) for key in (only if only is not None else urls) if key not in completed]
-        for i in range(0, len(pending), workers):
-            time.sleep(delay)
-            futures = []
-            for key, url in pending[i:i + workers]:
-                if futures:
-                    time.sleep(2)
-                futures.append(pool.submit(request, key, url))
-            delay = 1.2
-            for j, future in enumerate(futures, i + 1):
+        bounds = {k: max_attempts or min(counts[k] + 1, MAX_ATTEMPTS) for k in keys}
+        pending, running = {}, set()
+
+        def schedule(key):
+            if key in completed or counts[key] >= bounds[key]:
+                return
+            if not counts[key]:
+                pending[key] = 0
+            elif last[key]['status'] in TRANSIENT:
+                end = datetime.fromisoformat(last[key]['retrieved_utc']).timestamp()
+                pending[key] = end + min(180, 15 * 2 ** (counts[key] - 1))
+
+        for key in keys:
+            schedule(key)
+        failures = throttles = 0
+        stop = None
+        while running or (pending and not stop):
+            delay = None
+            if pending and not stop and len(running) < workers:
+                # Give untried hosts priority; never queue two copies of one request.
+                key = min(pending, key=lambda k: (counts[k], pending[k]))
+                delay = max(earliest, pending[key]) - time.time()
+                if delay > 300:
+                    stop = 'long Retry-After'
+                    continue
+                if delay <= 0 or not running:
+                    if delay > 0:
+                        time.sleep(delay)
+                    del pending[key]
+                    running.add(pool.submit(request, key, urls[key]))
+                    earliest = time.time() + SPACING
+                    continue
+            done, running = wait(running, timeout=delay, return_when=FIRST_COMPLETED)
+            for future in done:
                 record, body = future.result()
                 if body is not None:
                     store(objects, record['sha256'], body)
                 log.write((json.dumps(record) + '\n').encode('ascii'))
                 log.flush()
+                remember(record, {record.get('sha256'): body})
+                key = record['key']
+                schedule(key)
                 status = record['status']
-                if record['key'] in REPLAYS or status != 200 or record.get('bytes', 0) > 8:
-                    print(j, record['key'], status, record.get('bytes', record.get('code')), flush=True)
-                throttles += status in (401, 403, 429)
+                print(counts[key], key, status, record.get('bytes', record.get('code')), flush=True)
+                throttles += status == 429
                 failures = failures + 1 if status is None or status >= 500 else 0
-                retry = record.get('headers', {}).get('retry-after', ['0'])[0]
-                if not retry.isdecimal():
-                    raise SystemExit(f'Archive requests retry after {retry}; partial run retained.')
-                if status in (401, 403, 429):
-                    delay = max(delay, 60 * throttles)
-                delay = max(delay, int(retry), min(90, 2 ** failures) if failures else 0)
-            if failures >= 6 or throttles >= 3:
-                raise SystemExit('Service unavailable or throttled; partial run retained.')
+                if status == 429:
+                    earliest = max(earliest, time.time() + 60 * throttles)
+                if failures:
+                    earliest = max(earliest, time.time() + min(120, 2 ** failures))
+                if status in (401, 403) or failures >= 8 or throttles >= 2:
+                    stop = 'service unavailable or access limited'
+        print('Completed', len(set(keys) & completed), 'of', len(keys), 'requested keys;',
+              sum(counts.values()), 'receipts including previous batches.', flush=True)
+        if stop:
+            raise SystemExit(f'{stop}; partial run retained.')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path, help='new directory for receipts and objects')
     parser.add_argument('--workers', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--max-attempts', type=int, choices=range(1, MAX_ATTEMPTS + 1),
+                        help='per-key total including history (default one more attempt, up to six)')
+    parser.add_argument('--supplemental', action='store_true',
+                        help='two time maps and seventeen Lane D metadata controls only')
     parser.add_argument('--only', nargs='+', help='registered capture tokens or CDX hosts to retry')
     parser.add_argument('--after', nargs='+', type=Path, default=[],
                         help='carry forward these earlier batches and skip completed requests')
     args = parser.parse_args()
-    urls = queries(panel((HERE / 'PREREG.md').read_bytes()))
+    hosts = panel((HERE / 'PREREG.md').read_bytes())
+    urls = queries(hosts)
+    if args.supplemental:
+        history, _, _ = historical_index(Inputs(ROOT), hosts)
+        urls = supplemental(urls, history)
     if args.only and not set(args.only) <= urls.keys():
         parser.error('unknown M09 request')
-    collect(args.destination, urls, args.workers, args.after, args.only)
+    collect(args.destination, urls, args.workers, args.after, args.only, args.max_attempts)
 
 
 if __name__ == '__main__':

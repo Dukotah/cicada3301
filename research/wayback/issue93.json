@@ -1,0 +1,57 @@
+[
+  {
+    "api_url": "https://api.github.com/repos/Dukotah/cicada3301/issues/93",
+    "author": "maeguillermo2-lab",
+    "body_sha256_utf8": "97db0e036e7d558ff89919e347dfeb8a0e4eb7fe18b5ee3d62f549d767decc7a",
+    "comments": 1,
+    "created_at": "2026-12-29T00:17:03Z",
+    "excerpts": [
+      {
+        "line": 14,
+        "text": "- https://web.archive.org/web/20140107140333id_/https://cu343l33nqaekrnw.onion.to/ : 368 bytes, sha256 `b9722427c162f3b2cc15ea5f9785ead5a5ba0ffb702010bcce85591e83fcf1dc`"
+      },
+      {
+        "line": 15,
+        "text": "- https://web.archive.org/web/20140107193916id_/https://cu343l33nqaekrnw.onion.to/ : 430 bytes, sha256 `75c2c847998a3ccab1e17c9d9b6f5606b484f6250e2dd48df3ac3145b76ad400`"
+      },
+      {
+        "line": 23,
+        "text": "**What we ran.** 23 Cicada onions \u00d7 9 hosts (direct `.onion`, onion.to, onion.city, onion.cab, onion.link, onion.direct, onion.nu, tor2web.org, tor2web.fi). Results:"
+      },
+      {
+        "line": 25,
+        "text": "- 402 captures across 13 onions, but only 17 distinct digests;"
+      }
+    ],
+    "html_url": "https://github.com/Dukotah/cicada3301/issues/93",
+    "response_bytes": 5939,
+    "response_sha256": "225a3c09daad2c912cb3bcc605fde6d3e1dcf73b7c7b0843c10b8dbe93a98a85",
+    "retrieved_utc": "2026-12-30T16:27:16Z",
+    "updated_at": "2026-12-29T23:13:35Z"
+  },
+  {
+    "api_url": "https://api.github.com/repos/Dukotah/cicada3301/issues/93/comments?per_page=100",
+    "author": "Dukotah",
+    "body_sha256_utf8": "b026b23713aac5413a0d20680a12f1045d24e2ea133b5c32164f2e60e127459b",
+    "created_at": "2026-12-29T23:13:35Z",
+    "excerpts": [
+      {
+        "line": 1,
+        "text": "@maeguillermo2-lab Thank you, you're right, and our own files back you up. `corpus/D-archives` already holds a capture of that onion from 2014-01-07 12:56:33 with the same SHA-256 as your 368-byte page (`b9722427\u2026`). `FINDINGS.md` was written before that corpus pass and never corrected. It now has a dated correction in section 3 that credits you."
+      },
+      {
+        "line": 3,
+        "text": "Your 430-byte capture from 19:39 fills a gap: our index lists it, but our fetch of it failed, so we never had the page itself. I haven't rerun the wildcard listing or the `matchType` trap, and the correction says the listing is your report."
+      },
+      {
+        "line": 5,
+        "text": "If you'd like to take it further, a PR with the 19:39 capture and your table of 402 captures and 17 digests would be welcome in `corpus/D-archives`. As you say, the AN END verdict doesn't change."
+      }
+    ],
+    "html_url": "https://github.com/Dukotah/cicada3301/issues/93#issuecomment-8203015001",
+    "response_bytes": 4677,
+    "response_sha256": "0a2bc59032d832021d0f0e1affcda52961efc19c48eaa39737d9b0ba6d01ecd3",
+    "retrieved_utc": "2026-12-30T16:27:17Z",
+    "updated_at": "2026-12-29T23:13:35Z"
+  }
+]
