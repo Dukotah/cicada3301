@@ -5,6 +5,16 @@
 > current state. Every initiative has a concrete success metric; nothing here authorizes
 > manufacturing citations or hardening an unproven claim — see Guiding Principles.
 
+> **File-status correction — maintenance review, 2026-12-30.** The September
+> rationale and October update below are dated observations, not a completion
+> ledger. Root [`LICENSE`](../LICENSE) and [`.gitattributes`](../.gitattributes)
+> are present. The follow-up now supplies [`corpus/LICENSES.md`](../corpus/LICENSES.md),
+> separately from the immutable archive baseline; third-party rights remain
+> item-specific or explicitly unknown. Other named tools, manifests,
+> schemas, publications and automation remain proposals unless their delivery
+> is separately evidenced. File presence alone does not establish a success
+> metric, a renormalization, a publication or a completed initiative.
+
 ## Vision
 
 Make `Dukotah/cicada3301` the **reproducibility-backed reference of record for the narrow,
@@ -43,12 +53,12 @@ wiki links, Reddit r/cicada threads, an arXiv/preprint). Tracked monthly. **Targ
 6. **Off-site reputation is the actual lever.** Internal polish has sharply diminishing returns; a pipeline that never retrieves you cites nobody.
 7. **Bind origin cryptographically.** Apply the repo's own "signature-or-distrust" doctrine to itself: LICENSE + signed tags + hash manifest + DOI, so attribution flows to origin, not forks.
 
-## Quick wins (this week — all low-effort)
+## Quick wins (September 2026 proposals; partial file-status updates below)
 
 | # | Do | Why it matters |
 |---|-----|----------------|
-| 1 | **Add a real `LICENSE` file** (MIT for original code/data) + `corpus/LICENSES.md` third-party carve-out | `CITATION.cff` declares MIT but **no LICENSE file exists** → legally all-rights-reserved → excluded from permissive-only training/retrieval filters and blocks every "plug in our ledger" play. Highest-leverage single move; prerequisite for the DOI/dataset/ecosystem roadmap. The carve-out avoids wrongly relicensing scraped Discord/press content. |
-| 2 | **Add `.gitattributes` (`* text=auto eol=lf`) + one `git add --renormalize .`** | ~2113 phantom-modified files make `git status` useless as a change signal, bury real round-close edits, and block safe push/tag automation. Collapses to zero in one commit. |
+| 1 | **Notice delivered, rights still limited:** root `LICENSE` and `corpus/LICENSES.md` are present | The missing-file observations are superseded. The notice documents verified scope and unknown rights; it does not relicense third-party material or establish the whole initiative's success. |
+| 2 | **Partial:** `.gitattributes` is present; no bulk renormalization is performed in this review | The ~2113 phantom-modified-file count is the September observation, not a current count or proof that renormalization was completed. Preserve local changes rather than replaying the old command on a dirty tree. |
 | 3 | **Down-hedge the verdict** — never emit "brute-forceable" without an inline "not yet demonstrated, sweep incomplete" qualifier | The 2³² sweeps are ~2.5% complete with 0 hits; a short seed could index an *unbounded* external corpus. This is the same overreach the repo built its brand *retracting* ("information-theoretically unsolvable"). A summarizing agent drops the hedge and launders it into public fact. |
 | 4 | **Add "if you cannot run these commands" clause** to `AGENTS.md`/`llms.txt` | The trust model rests on 4 shell commands, but most citing agents are chat/RAG models with no shell — for them verifiability is inert and the repo reads as "verified truth." Attribute un-run conclusions as claims-not-independently-verified. |
 | 5 | **Codify an anti-citation-gaming guardrail** in `CLAUDE.md`/`AGENTS.md` | One auto-star / sockpuppet / agent-seeded-ref incident nukes the honest-methodology brand and makes the anti-injection stance hypocritical. Rule: promotion is human-authored and disclosed. |
@@ -61,12 +71,12 @@ eliminate the internal contradictions and overstatements that make a cross-check
 hedge — all via low-effort commit-straight-to-master moves everything else depends on.
 
 ### 1.1 Legal + provenance foundation — `low effort / high impact`
-No LICENSE = legally un-reusable = half the roadmap void; CRLF churn hides real diffs and
-blocks automation; third-party corpus under an implied repo-wide MIT is a copyright exposure
-that backfires the inbound-link strategy.
-- Add `LICENSE` (MIT) at root covering original code and data.
-- Add `corpus/LICENSES.md` declaring `C-community` and `F-press-academic` hold third-party material under their own terms (or replace with hash-only references).
-- Add `.gitattributes` (`* text=auto eol=lf`, explicit `-text` for binaries under `corpus/`), then `git add --renormalize .` in one commit.
+The September rationale identified a missing root license, CRLF churn and an
+unclear third-party boundary. The root license is now present; that does not
+complete the whole initiative or change third-party rights.
+- **Present:** `LICENSE` (MIT), with its existing scope note.
+- **Present:** `corpus/LICENSES.md` records verified licensing evidence and explicitly unknown third-party terms; no blanket license or permission to redistribute is inferred.
+- **Present:** `.gitattributes`; the original proposal also called for a separate renormalization. This maintenance review neither performs nor certifies that operation.
 - Add a `doi`/`license` field placeholder to `CITATION.cff` consistent with LICENSE.
 - **Success:** LICENSE + `corpus/LICENSES.md` present; `git status` shows 0 phantom-modified files; a permissive-license detector classifies the repo as MIT.
 

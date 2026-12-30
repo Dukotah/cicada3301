@@ -7,7 +7,10 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
-import inventory
+if __package__:
+    from . import inventory
+else:
+    import inventory
 
 
 BASELINE = Path(__file__).with_name('historical.jsonl')

@@ -1,5 +1,37 @@
 # PICKUP-HERE — where the work left off, and what is still open
 
+> ## 2026-12-30 — M08 maintenance follow-up (archival hash/path evidence only)
+>
+> [M08 target-register evidence](../research/integrity/TARGETS.md) is verified:
+> all 486 rows retained, four raw-exact / 13 raw-different / 469 missing recorded
+> paths. Copies for 138 missing paths remain separate witnesses. The original
+> baseline and reports are unchanged; clean-export bytes agree; 148 relevant
+> tests pass. No image interpretation, payload recovery, cryptanalytic workflow
+> or armada result is claimed. Older queued-M08 entries below are historical.
+
+> ## 2026-12-30 — M07 saved capture-index handoff (archival only)
+>
+> [CDX provenance](../research/integrity/CDX.md): 48/52 distinct acquisition
+> captures have exact saved-index witnesses; four are unmatched here. Two
+> unrequested duplicate keys retain differing digest claims. Index matches do
+> not authenticate payloads or date publication. The original evidence and
+> completed milestones remain unchanged; 82 integrity tests pass and the clean
+> export reproduces byte for byte. [M08 is queued](../research/BACKLOG.md),
+> forensics-register hash/path provenance only, not started. G3 is locally
+> claimed and Round 61 remains dependency-gated; no cipher search or armada
+> claim was made.
+
+> ## 2026-12-30 — Offline archive handoff (M06; not an armada round)
+>
+> [Complete acquisition witnesses](../research/integrity/ACQUISITION-EVIDENCE.md)
+> correct M04's space-truncated log paths: **585 log-only paths in eight trees**,
+> not 610 truncated tokens in nine. All 694 repaired paths have exact TSV
+> witnesses; the old report and original evidence are preserved. M05 chronology
+> is complete. [Research status](../research/STATUS.md) and
+> [backlog](../research/BACKLOG.md) are the archival entry points. G3 is already
+> claimed in the local roadmap; Round 61 remains dependency-gated. No cipher
+> search was run and no armada contract is claimed complete.
+
 _Refreshed **2026-12-20** (C23 tiers A+B crossed, S2 volunteer lane complete with one seed pending the oracle, C19 at 4/6, #64 drop-cap correction; C19, C20 tier 1 and C21 all crossed by outside contributors 2026-12-14/15, see root `PICKUP-HERE.md` and `CHALLENGES.md`; Round 49 filed 2026-12-11, T1 PHP/bash/keyskip2 completed 2026-12-12; C5b crossed 2026-12-07; three instrument challenges opened 2026-12-06; outside crossings 2026-11-30; Round 48 / M1 independent pass 2026-11-27; Round 47 closeout 2026-11-25; Round 46 closeout 2026-11-24; Round 45 closeout 2026-11-24; Round 45 kickoff 2026-11-23; Round 44 closeout 2026-11-11). Read this first, then [`ELIMINATION-LEDGER.md`](ELIMINATION-LEDGER.md)
 
 > ## 2026-12-27 — Rounds 52–61 pre-aimed and open for claim: [`docs/ARMADA-ROADMAP.md`](../docs/ARMADA-ROADMAP.md).

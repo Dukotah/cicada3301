@@ -8,8 +8,16 @@ Fifty-one rounds have run here. Most were planned the night before by the same c
 ten rounds are **aimed in advance, in writing, with the Aiming Test already answered**, so that anyone with a weekend of
 agent budget and a laptop can pick one up, run it to the doctrine, and hand back lane folders the ledger can take.
 
-Nothing here is running. Nothing here is a solve. Every round below ends in **bounds**, a **changed ledger row**, or an
-**instrument other people can use**, and says in advance which.
+These are plans and recorded claims, not a live-process report or a solve. Every round below is intended to end in
+**bounds**, a **changed ledger row**, or an **instrument other people can use**, and says in advance which.
+
+> **Delivery status — maintenance review, 2026-12-30.** No files under
+> `liber-primus/analysis/round52/` through `round61/` are tracked in this
+> checkout. The claim table and its dates reproduce the local documentation;
+> remote issue status has not been refreshed. Pinned numbers and claimed lanes
+> do not establish delivered outputs. Filenames in briefs and handoff contracts
+> are required future artifacts, not evidence that those files exist or that a
+> round is complete. Missing outputs are not fabricated by this review.
 
 **[Claim a round →](#how-to-claim-and-run-a-round)** · **[The ten rounds →](#the-ten-rounds)** · **[Dependency map →](#dependency-map)**
 
@@ -50,7 +58,9 @@ Budgets are given in **agent-sessions** (one coordinated multi-agent run of a fe
 | **60** · [#90](https://github.com/Dukotah/cicada3301/issues/90) | **C36** | [Transcription lineage independence](#round-60--transcription-lineage-independence) | blind re-reads of pages nobody has re-read; a canon error-rate bound every decode inherits | data | vision models | **pinned 60** · T1 pp. 14–18 claimed (hhall15, Jan 10); T1 pp. 20–24 claimed (branchjosh-arch, Jan 3); rest of T1, T2, T3 open |
 | **61** · [#91](https://github.com/Dukotah/cicada3301/issues/91) | **C37** | [Red team of 52–60, and the consolidated ceiling](#round-61--red-team-of-5260-and-the-consolidated-ceiling) | blind re-derivation of the claims the nine rounds made; `MEASURED-CEILING.md` and `PAPER.md` rewritten from them | red team | laptop | after ≥ 6 of 52–60 file |
 
-Four rounds (52, 53, 59, 60) have no dependency and can be claimed today, by four different people.
+Use the table's recorded claimability and dependency entries, not an assumption
+that every lane is unclaimed. Recorded claims for 53, 59 and 60 do not establish
+that their required artifacts have been delivered.
 
 ---
 

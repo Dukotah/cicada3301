@@ -9,8 +9,9 @@ first for the state of play, then come back here.
 open anomalies. A contribution is valuable if it is **reproducible, powered, and checked
 against what has already been tried**, whether it comes back positive or negative.
 
-**Looking for something bounded?** [`CHALLENGES.md`](CHALLENGES.md) lists seven problems,
-each with a checker you can run and a finish line written down in advance.
+**Looking for something bounded?** [`CHALLENGES.md`](CHALLENGES.md) catalogs C0–C37
+plus replacement C5b, including ten proposed research rounds (C28–C37). Check each
+entry's status: crossed, struck and retired entries are not all open problems.
 
 **Have a weekend of agent budget and want a whole round?** [`docs/ARMADA-ROADMAP.md`](docs/ARMADA-ROADMAP.md)
 pre-aims Rounds 52–61: question, Aiming Test, lanes, rows not to re-run, and the exact files a PR must contain.
