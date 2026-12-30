@@ -5,10 +5,20 @@ import sys
 import tempfile
 import unittest
 
+from research.integrity.inventory import COLLECTIONS
 from research.maintenance import ci_scope
 
 
 class ArchiveScopeTests(unittest.TestCase):
+    def test_inventory_roots_trigger_archive_on_push_and_pull_request(self):
+        workflow = (ci_scope.ROOT / ci_scope.WORKFLOW).read_text(encoding='utf-8')
+        push, pull = workflow.split('  pull_request:', 1)
+        for root in COLLECTIONS:
+            with self.subTest(root=root):
+                self.assertTrue(ci_scope.archive_only([f'{root}/nested/file.bin']))
+                for event in (push, pull.split('  workflow_dispatch:', 1)[0]):
+                    self.assertIn(f'      - "{root}/**"', event.splitlines())
+
     def test_archive_code_and_tests_are_maintenance(self):
         self.assertTrue(ci_scope.archive_only(['research/integrity/targets.py',
                                              'research/maintenance/test_audit.py']))
@@ -39,7 +49,7 @@ class ArchiveScopeTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertFalse(ci_scope.archive_only([name]))
 
-    def test_rename_into_archive_runs_both_jobs(self):
+    def test_git_changes_and_job_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             script = root / 'research/maintenance/ci_scope.py'
@@ -51,21 +61,45 @@ class ArchiveScopeTests(unittest.TestCase):
                                 '-c', 'commit.gpgsign=false', *args], cwd=root, check=True,
                                stdout=subprocess.DEVNULL)
 
+            def check(paths, only, changed, event='pull_request', base='HEAD^', head='HEAD'):
+                output = root / 'output'
+                output.unlink(missing_ok=True)
+                result = json.loads(subprocess.check_output(
+                    [sys.executable, script, '--event', event, '--base', base, '--head', head,
+                     '--github-output', output], cwd=root))
+                self.assertCountEqual(result['paths'], paths)
+                self.assertEqual(output.read_text().splitlines(),
+                                 [f'archive_only={str(only).lower()}', f'archive_changed={str(changed).lower()}'])
+
             git('init', '-q')
-            old = Path('challenges/solver.py')
-            new = Path('research/maintenance/solver.py')
+            old = 'challenges/solver.py'
+            new = 'corpus/sample file.py'
             (root / old).parent.mkdir()
+            (root / new).parent.mkdir()
             (root / old).write_text('# unchanged\n')
             git('add', '.')
             git('commit', '-qm', 'base')
             git('mv', old, new)
             git('commit', '-qm', 'rename')
-            output = root / 'output'
-            result = json.loads(subprocess.check_output(
-                [sys.executable, script, '--base', 'HEAD^', '--github-output', output], cwd=root))
-            self.assertCountEqual(result['paths'], [old.as_posix(), new.as_posix()])
-            self.assertEqual(output.read_text().splitlines(),
-                             ['archive_only=false', 'archive_changed=true'])
+            check([old, new], False, True)
+            check([old, new], False, True, 'push', 'HEAD', 'HEAD^')
+            git('rm', new)
+            git('commit', '-qm', 'delete archive file')
+            check([new], True, True, 'push')
+            check([new], True, True)
+            (root / 'README.md').write_text('Project documentation\n')
+            git('add', 'README.md')
+            git('commit', '-qm', 'documentation')
+            check(['README.md'], False, False)
+            check([new, 'README.md'], False, True, base='HEAD^^')
+            (root / ci_scope.WORKFLOW).parent.mkdir(parents=True)
+            (root / ci_scope.WORKFLOW).write_text('name: example\n')
+            git('add', ci_scope.WORKFLOW)
+            git('commit', '-qm', 'workflow')
+            check([ci_scope.WORKFLOW], False, True)
+            check([], False, True, 'workflow_dispatch', '')
+            check([], False, True, 'push', '0' * 40)
+            check([], False, True, 'push', '1' * 40)
 
 
 if __name__ == '__main__':

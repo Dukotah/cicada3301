@@ -12,7 +12,10 @@ on:
     paths:
       - ".gitignore"
       - "CONTRIBUTING.md"
-      - "corpus/LICENSES.md"
+      - "archive/**"
+      - "corpus/**"
+      - "puzzles/**"
+      - "sources/**"
       - "liber-primus/**"
       - ".github/workflows/ci.yml"
       # The root entry points are what an arriving agent reads first. They were
@@ -33,7 +36,10 @@ on:
       - ".github/workflows/ci.yml"
       - ".gitignore"
       - "CONTRIBUTING.md"
-      - "corpus/LICENSES.md"
+      - "archive/**"
+      - "corpus/**"
+      - "puzzles/**"
+      - "sources/**"
       - "liber-primus/**"
       - "AGENTS.md"
       - "README.md"
@@ -61,7 +67,7 @@ jobs:
       - id: scope
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 -B research/maintenance/ci_scope.py --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
+        run: python3 -B research/maintenance/ci_scope.py --event "$GITHUB_EVENT_NAME" --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
 
   archive:
     needs: scope
