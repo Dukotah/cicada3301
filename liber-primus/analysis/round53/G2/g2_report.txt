@@ -1,0 +1,38 @@
+Cicada 3301 / LP2 — Round 53 (C29) Lane G2 GPU Report
+====================================================================
+GPU:            NVIDIA GeForce RTX 4060 (sm_89, 24 SMs, NVRTC 13.0)
+PREREG SHA-256: 3552c8baf3c29a757bd55b3f7a3db57cfe23d5b94fff3188c0ba7668a988fc02
+Total seeds:    1,950,696,430 (45.4182% of 2^32)
+Kernel time:    4036.0 s (483,329 seeds/s)
+Histogram sum:  hist14=1,950,696,430 hist12=1,950,696,430
+Save bar:       6.5 | Saved cands: 259 | Overflow: 0
+Thresholds:     bar14=10.6777 | bar12=10.4645 | legacy_S2=7.6342
+Crossers:       >=bar14: 0 | >=bar12: 0 | >=legacy_S2: 1
+
+Top candidates (exact GPU float64 re-eval, >= 7.0):
+  seed=  35563892  pmax14=7.670723 (  LP1_REAL)  pmax12=7.670723 (  LP1_REAL)  skips=0  ptr=119
+  seed=2286867315  pmax14=7.461927 (        CY)  pmax12=7.461927 (        CY)  skips=7  ptr=126
+  seed= 778991110  pmax14=7.425777 (  LP1_REAL)  pmax12=7.425777 (  LP1_REAL)  skips=6  ptr=125
+  seed= 794354675  pmax14=7.412347 (  LP1_REAL)  pmax12=7.412347 (  LP1_REAL)  skips=1  ptr=120
+  seed=3168427051  pmax14=7.410307 (     NORSE)  pmax12=7.410307 (     NORSE)  skips=5  ptr=124
+  seed=2884517600  pmax14=7.341482 (     NORSE)  pmax12=7.341482 (     NORSE)  skips=2  ptr=121
+  seed=3012521059  pmax14=7.311987 (  LP1_REAL)  pmax12=7.311987 (  LP1_REAL)  skips=4  ptr=123
+  seed=3864096881  pmax14=7.180336 (     NORSE)  pmax12=7.180336 (     NORSE)  skips=4  ptr=123
+  seed=2456664964  pmax14=7.170530 (    EN_KJV)  pmax12=7.170530 (    EN_KJV)  skips=3  ptr=122
+  seed=1547983601  pmax14=7.127643 ( EN_MODERN)  pmax12=7.127643 ( EN_MODERN)  skips=1  ptr=120
+  seed= 325254043  pmax14=7.125634 (  LP1_REAL)  pmax12=7.125634 (  LP1_REAL)  skips=5  ptr=124
+  seed=1525423452  pmax14=7.091754 (     GREEK)  pmax12=7.091754 (     GREEK)  skips=2  ptr=121
+  seed= 281303675  pmax14=7.075540 (        CY)  pmax12=7.075540 (        CY)  skips=3  ptr=122
+  seed=3618021609  pmax14=7.075071 (     LATIN)  pmax12=7.075071 (     LATIN)  skips=3  ptr=122
+  seed=2221052539  pmax14=7.061789 (     GREEK)  pmax12=7.061789 (     GREEK)  skips=3  ptr=122
+  seed=2316504311  pmax14=7.059406 (     LATIN)  pmax12=7.059406 (     LATIN)  skips=4  ptr=123
+  seed=3052144285  pmax14=7.058455 (        OE)  pmax12=7.058455 (        OE)  skips=4  ptr=123
+  seed=2281083092  pmax14=7.005221 (     NORSE)  pmax12=7.005221 (     NORSE)  skips=3  ptr=122
+
+Per-worker best:
+  w0: seeds=328,686,333  best14=7.670723@35563892  best12=7.670723@35563892
+  w1: seeds=324,919,293  best14=7.425777@778991110  best12=7.425777@778991110
+  w2: seeds=324,241,149  best14=7.127643@1547983601  best12=7.127643@1547983601
+  w3: seeds=324,890,621  best14=7.461927@2286867315  best12=7.461927@2286867315
+  w4: seeds=323,547,389  best14=7.410307@3168427051  best12=7.410307@3168427051
+  w5: seeds=324,411,645  best14=7.180336@3864096881  best12=7.180336@3864096881

@@ -1,0 +1,64 @@
+{
+  "id": "R53-G2-VOL-S2-COMPLETE-PANEL14",
+  "round": "53/G2",
+  "lane": "round53/G2",
+  "date": "2027-01-01",
+  "status": "negative",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "hypothesis": "Py2.7 MT19937 random29 keyskip1 'exact' (pair=0, max_skip=3, offset=0, sign=-1, beam_w=64) across the full 1,950,696,430-seed Round 36 state_after window (45.4182% of 2^32) re-scored on panel-R51-14 (bar14=10.6777) and simultaneously panel-R36 12-reg (bar12=10.4645).",
+  "prereg_sha256": "3552c8baf3c29a757bd55b3f7a3db57cfe23d5b94fff3188c0ba7668a988fc02",
+  "total_seeds": 1950696430,
+  "coverage_fraction_2e32": 0.45418190537020564,
+  "bar14_L120_N1e6": 10.6777,
+  "bar12_L120_N1e6": 10.4645,
+  "claim_bar_s2_legacy": 7.6341931878728095,
+  "n_crossers_bar14": 0,
+  "n_crossers_bar12": 0,
+  "n_crossers_claim_s2_legacy": 1,
+  "legacy_crosser_oracle_status": "seed 35563892 (R19/R36 anchor, pmax14=7.670723299260, skips=0) collapsed on independent L=240 tail [120:240] (z14=+1.535, LP1_REAL); flagged-for-oracle only, rejected",
+  "best14": {
+    "seed": 35563892,
+    "pmax14": 7.6707232992600884,
+    "pmax12": 7.6707232992600884,
+    "arg14": "LP1_REAL",
+    "arg12": "LP1_REAL",
+    "beam_score": -6.6517654331000635,
+    "ptr_end": 119,
+    "n_skips": 0,
+    "nchars": 137
+  },
+  "cand_overflow_total": 0,
+  "n_cands_saved_ge_6_5": 259,
+  "n_new_reg_cands_ge_6_5": 2,
+  "hardware": "NVIDIA GeForce RTX 4060 (sm_89, 24 SMs, NVRTC 13.0, zero-MSVC, fast64 bit-exact FP64)",
+  "elapsed_kernel_s": 4035.960165599985,
+  "avg_seeds_per_s": 483328.9601385374,
+  "positive_controls_detail": {
+    "v1_s1_pair_64": "PASS (worst |dpmax|=8.882e-16, |dbeam|=0.0)",
+    "v2_s1_plant_777": "PASS (pmax12=17.931158509762)",
+    "heldout_s2_en_letter_1234567891": "PASS (pmax14=20.402009147899, |d|=0.0)",
+    "heldout_s2_la_letter_3000000017": "PASS (pmax14=18.983673654452, |d|=0.0)",
+    "natural_exact_skip_s2_2027001337": "PASS independently in pure Python (oracle_l240.json, pmax14=19.811732188788, skips=7, ptr_end=126, 117/120 true runes, |d|=0.0); raw results.json carried exact_skip_plant=null",
+    "anchors_live_re_found_in_w0": [
+      35563892,
+      325254043
+    ]
+  },
+  "not_covered": [
+    "Remaining 54.5818% of 2^32 (2,344,270,866 seeds outside the 6 Round 36 state_after intervals)",
+    "Non-zero keystream offset (offset != 0), sign = +1, max_skip > 3, beam_w > 64",
+    "Registers outside panel-R51-14 (only 12 panel-R36 registers + EN_LETTER + LA_LETTER)",
+    "Per-seed archival below pmax = 6.5 (only hist14[2600] / hist12[2600] counts retained below 6.5)",
+    "PRNGs other than Py2.7 MT19937 random29 and non-'exact' relations (pair, skip, autokey, etc.)"
+  ],
+  "three_conditionals": {
+    "key_space": "Py2.7 MT19937 random29 integer seeds in the 6 Round 36 state_after intervals (1,950,696,430 seeds = 45.4182% of 2^32); remaining 2,344,270,866 seeds are uncovered.",
+    "transition_model": "keyskip1 'exact' (pair=0, max_skip=3, offset=0, sign=-1, beam_w=64, L=120 screen; L=240 independent oracle check for top seeds and legacy-bar crosser).",
+    "adjudicator_register": "panel-R51-14 (12 panel-R36 registers + EN_LETTER + LA_LETTER), calibrated at L=120 N=1e6 (bar14=10.6777, bar12=10.4645); negatives are conditional on plaintext matching one of these 14 registers."
+  },
+  "evidence": "analysis/round53/G2/RESULTS.md, results.json, oracle_l240.json, g2_report.txt, PREREG.md, prereg.sha256, g2_cuda.cu, run_g2_gpu.py",
+  "reproduce": "python -u run_g2_gpu.py --preset full --kernel fast64 --block-size 256 --chunk-size 8388608 --save-bar 6.5 (requires g2_meta.json, g2_qtab.f64, g2_lmt14.f32 built from Round 36/51 inputs; SHA-256 recorded in results.json)",
+  "reopens_if": "Evidence for a seed in the uncovered 54.5818% of 2^32, a non-zero offset / sign=+1 / max_skip>3, an uncovered plaintext register outside panel-R51-14, or a PRNG / relation other than Py2.7 MT19937 keyskip1 'exact'.",
+  "claim_comment_url": "https://github.com/Dukotah/cicada3301/issues/83#issuecomment-8286188681"
+}
