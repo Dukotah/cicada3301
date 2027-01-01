@@ -1,0 +1,34 @@
+{
+  "id": "R53-G1-MEGA-GPU",
+  "round": "53/G1",
+  "lane": "round53/G1",
+  "date": "2027-01-01",
+  "status": "negative",
+  "hypothesis": "LP2's printed word-length sequence (JOIN or SPLIT) is direct or interleaved seeded-PRNG output through an unknown monotone or bin table (exact draw->length side-channel, extending R50-L1/R51-S1 to full 2^32 for all 10 stream generators, uncovered mode 1/2 cells, SPLIT segmentation, Python 3 raw u32 & _randbelow rejection sampling, and NumPy RandomState.randint masked rejection sampling).",
+  "threshold": "Fixed in advance (PREREG.md SHA-256 4559b24e1c0b3f80ac24979e47013650eced288d1b6b5c8ae352137804e75c9f, posted on #83 at 2027-01-01T15:18:32Z before run start 15:25:35Z). Stage 1: interval E<=3 over KI=64 words, bin/modbin/rejbin V<=3 over KB=256 words across 42 NSET sizes. Crosser: E<=12 or V<=12 over 1,024 words (flagged-for-oracle only).",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "control_detail": "GPU selftest on RTX 4060 (nvrtc-13.0 sm_89): 108/108 stream dumps x 200 draws = 0 mismatches; 126/126 rejection-sampling dumps x 60 draws against live CPython 3.11.9 random.randrange and live NumPy 1.26.4 RandomState.randint = 0 mismatches; 21/21 planted positive controls recovered (14 interval m0/m1/m2, 1 py3u32 modbin n=29, 6 py3rb/npri rejbin n=14,29,40). Also matched official sg.c on 36/36 SUMMARY+PASS checks and CPython 3.14.4 / NumPy 2.5.5 on VPS.",
+  "null": "Exact table-free survival histograms over 80 groups (histogram conservation verified 80/80). Across 880,859,530,240 interval tests (stream m0/m1/m2), max survival was 31/64; across 397,564,928 rejection-sampling seeds (96,011,930,112 bin tests total), max rejection-bin survival bucket was 124/256. Zero stage-1 passes and zero crossers.",
+  "result": "Negative: 0 stage-1 passes, 0 crossers across 88,881,082,880 seeds (880,859,530,240 interval tests, 96,011,930,112 bin/modbin/rejbin tests, 1,487/1,487 chunks, 62.43 min on RTX 4060).",
+  "coverage": "FULL32 [0,2^32) JOIN mode 0 OI=16 for 10 stream gens (py27, py3u32, mtg53, mt32, php5, d48, glibc, bash42, bash50, msvc); SMALL U TIME ([0,2^25) U [1325376000,1391212800)) JOIN mode 2 OI=4 (all 10) and mode 1 OI=4 (py3u32, mt32, bash42, bash50, msvc); py3u32 JOIN mode 0 OB=1 (SMALL U TIME); py3rb and npri rejbin OB=1 (SMALL U TIME, JOIN and SPLIT); SPLIT mode 0 OI=16 OB=1 (SMALL U TIME, all 10 stream gens); FULL32 [0,2^32) JOIN mode 1 and mode 2 OI=4 for d48, glibc, bash42, bash50, msvc. Exact plaintext-agnostic test (power unaffected by prose register).",
+  "not_covered": [
+    "PHP 5 live binary validation (legacy MT19937 twist matches sg.c; RAND_RANGE FP edge rounding untested against PHP 5.x runtime)",
+    ".NET System.Random, BBS, ISAAC, LFSR/Geffe/Gollmann, KISS/MWC/WELL (no reference runtime per PARKED.md P-4)",
+    "Reverse rune order (canonical forward word-length order only)",
+    "Offsets beyond OI=16 (mode 0) / OI=4 (mode 1, 2) / OB=1 (bin/modbin/rejbin)",
+    "py3rb and npri beyond SMALL U TIME, and mode 1/2 for py3rb/npri",
+    "MT generators (py27, py3u32, mtg53, mt32, php5) beyond SMALL U TIME for mode 1 and mode 2",
+    "Float / millisecond / PID / /dev/urandom / multi-word seedings, and Fisher-Yates unshuffle (sh2.c)",
+    "Round 53 Lane G2 (VOL-S2-COMPLETE 44.14 pp panel-R51-14 re-score)"
+  ],
+  "three_conditionals": {
+    "key_space": "FULL32 [0,2^32) for 10 stream gens (mode 0 JOIN) and 5 non-MT gens (mode 1,2 JOIN); SMALL [0,2^25) U TIME [1325376000,1391212800) for remaining mode 1/2, SPLIT, py3u32 OB=1, and py3rb/npri rejbin cells",
+    "transition_model": "Exact table-free i.i.d. draw->length (own offset, word-then-key, key-then-word) and bin/modbin/rejection-sampled bin lookup (42 table sizes NSET 8..256) on canonical JOIN (lp2_lengths.txt) and SPLIT (lens_split.txt)",
+    "adjudicator_register": "none (exact draw->length test is plaintext-agnostic)"
+  },
+  "evidence": "liber-primus/analysis/round53/G1/PREREG.md, prereg.sha256, RESULTS.md, results.json, g1_report.txt, sg_cuda.cu, run_g1_gpu.py, nvrtc_backend.py, RUN_MEGA_PLUS.bat",
+  "reproduce": "python run_g1_gpu.py --preset mega_plus (Windows RTX 4060, CUDA 13.0 NVRTC, no cl.exe required) or python3 run_g1_gpu.py --cpu --preset selftest",
+  "reopens_if": "A reference runtime becomes available for .NET System.Random, BBS, ISAAC, LFSR, or PHP 5.x binary edge-rounding validation; or evidence appears for reverse rune order, larger offsets, py3rb/npri outside SMALL U TIME, or non-integer/multi-word seedings.",
+  "notes": "PREREG.md SHA-256 posted on issue #83 (#issuecomment-8284158218) at 2027-01-01T15:18:32Z before mega_plus start at 2027-01-01T15:25:35Z. Prior v1 quick pilot disclosed transparently in PREREG.md. Ready for Round 53 R1 red-team verification."
+}
