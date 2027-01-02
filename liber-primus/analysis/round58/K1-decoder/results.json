@@ -1,0 +1,28 @@
+{
+  "lane": "K1-decoder",
+  "challenge": "C34",
+  "round": 58,
+  "decoder": "challenges/examples/c34_unified_decoder.py",
+  "decoder_sha256": "6cdc97a2786f48ee8f93a67743fa098e9c4c3b46bfb62d1bf39d328a5da09f05",
+  "c3_gates": "7/7 passed",
+  "c3_verdict": "QUALIFIED",
+  "constructions": [
+    "KEYSKIP",
+    "V-NULL",
+    "V-BACK",
+    "V-DELETE",
+    "V-SILENT",
+    "V-PRODUCT",
+    "V-PREFIX",
+    "V-INTERVAL"
+  ],
+  "excluded": {
+    "V-TWOLAYER": "non-identifiable per C13 / ARMADA-ROADMAP"
+  },
+  "r3_stats": [
+    "ioc_n",
+    "min_distinct_32",
+    "compress_ratio"
+  ],
+  "prereg_sha256": "7932404579eae22a9d2f9168d37e48700a7b4105a7f93fa3e1f33a87de5aa956"
+}

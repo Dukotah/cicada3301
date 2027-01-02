@@ -1,0 +1,27 @@
+{
+  "lane": "R1-red-team",
+  "challenge": "C34",
+  "round": 58,
+  "doublet_law_all_8_preserved": true,
+  "gpu_parity_5of5_max_dp": 1e-05,
+  "gpu_parity_5of5_min_arg_match": 1.0,
+  "k3_top1_cpu_redecode_max_err": 3e-06,
+  "k3_total_trials_verified": 52447980,
+  "k3_crossers": 0,
+  "prereg_hashes_verified": {
+    "K1-decoder": "7932404579eae22a9d2f9168d37e48700a7b4105a7f93fa3e1f33a87de5aa956",
+    "K2-power-table": "b99b2890634de15cd8f4ce675b5d1ef51a7f1998893ef8927bc658cfd4ecda8d",
+    "K3-sweep": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7",
+    "K4-bars": "c68da9f0ea10638ee29381e60654ec67c119470cd654b1aa87eed4c2a764d2d6",
+    "R1-red-team": "5a21488a21687539a37541fbd824f91cf7bc9820536e9422f138e535dcab152c"
+  },
+  "pre_sweep_fixes": [
+    "c34_unified_decoder.py: fixed decode_hidden_beam (space p=29, s_skip 0..3, while-loop hidden steps) and re-certified 7/7 C3 gates before K2.",
+    "pack_r58_data.py: fixed V-PREFIX sign=+1 plant key negation (negate shift tokens only, not take(28) tokens) and V-NULL enc_null(...)[:240] slice before parity check.",
+    "run_r58_gpu.py: removed -O3 from NVRTC options, fixed ctypes addressof in _launch, added adaptive per-construction save_thr before K4/K3, fixed F3 elapsed_s timer."
+  ],
+  "minor_notes": [
+    "Windows time.time() 15.6 ms tick granularity under-reports V-PREFIX/V-INTERVAL F1 elapsed_s in JSON checkpoints (0.01s); trial counts, histograms, best_pmax, and best_tid are unaffected and independently verified on CPU.",
+    "Round 58 roadmap dependency note: #87 (C33/R57) has 0 claims (blocked on #82). F1/F2/F3 at structural starts are not word-indexed, so K3 proceeded independently; disclosed in CAMPAIGN-PLAN.md."
+  ]
+}

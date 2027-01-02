@@ -1,0 +1,14 @@
+{
+  "id": "R58-K2-POWER-TABLE-14",
+  "round": 58,
+  "lane": "K2-power-table",
+  "date": "2027-01-02",
+  "status": "measured",
+  "hypothesis": "Quantify per-construction x per-register detection power at L=240 on panel-R51-14 before scaling K3.",
+  "result": "5 new constructions achieve power_T1e7=1.00 on EN_MODERN and EN_LETTER (V-PREFIX, V-NULL, V-BACK, V-PRODUCT, V-INTERVAL at bw=16; KEYSKIP also 1.00 at bw=400, not re-run). V-DELETE and V-SILENT fall to power_T1e7=0.00 at both bw=64 and bw=400 sensitivity check (0/4 plants clear ~24.4-25.6 bars).",
+  "evidence": [
+    "liber-primus/analysis/round58/K2-power-table/power_table.json",
+    "liber-primus/analysis/round58/K2-power-table/bw400_sensitivity.json"
+  ],
+  "prereg_sha256": "b99b2890634de15cd8f4ce675b5d1ef51a7f1998893ef8927bc658cfd4ecda8d"
+}

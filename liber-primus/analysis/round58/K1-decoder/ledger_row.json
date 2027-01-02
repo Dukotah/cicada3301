@@ -1,0 +1,15 @@
+{
+  "id": "R58-K1-UNIFIED-DECODER",
+  "round": 58,
+  "lane": "K1-decoder",
+  "date": "2027-01-02",
+  "status": "measured",
+  "hypothesis": "One committed C3-certified decoder unifies KEYSKIP, V-NULL, V-BACK, V-DELETE, V-SILENT, V-PRODUCT, V-PREFIX, and V-INTERVAL with doctrine R3 stats.",
+  "result": "7/7 C3 gates passed (QUALIFIED); GPU NVRTC kernels match pure Python to max|dp|=0.00001 across 320 parity trials (64 x 5 constructions, sign=-1/+1, rmap=0/1).",
+  "evidence": [
+    "challenges/examples/c34_unified_decoder.py",
+    "liber-primus/analysis/round58/K1-decoder/c3_certificate.txt",
+    "liber-primus/analysis/round58/R1-red-team/parity_result.json"
+  ],
+  "prereg_sha256": "7932404579eae22a9d2f9168d37e48700a7b4105a7f93fa3e1f33a87de5aa956"
+}
