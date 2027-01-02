@@ -73,13 +73,15 @@ def renewal_llr(doublet_pos: np.ndarray, n_runes: int, f_gap: np.ndarray, surv_g
     if p0 is None:
         p0 = max(k / (n_runes - 1), 1e-9)
     if k == 0:
-        ll1 = math.log(float(surv_gap[min(n_runes - 1, max_g)]))
+        m = n_runes - 1
+        eq_tail = max(1.0 - float(np.sum(eq_init[1:min(m, max_g) + 1])), 1e-300)
+        ll1 = math.log(eq_tail)
     else:
         ll1 = math.log(float(eq_init[min(int(d[0]) + 1, max_g)]))
         if k > 1:
             gaps = np.minimum(np.diff(d), max_g)
             ll1 += float(np.sum(np.log(f_gap[gaps])))
-        tail = (n_runes - 1) - int(d[-1])
+        tail = (n_runes - 2) - int(d[-1])
         if tail > 0:
             ll1 += math.log(float(surv_gap[min(tail, max_g)]))
     ll0 = k * math.log(p0) + (n_runes - 1 - k) * math.log1p(-p0)

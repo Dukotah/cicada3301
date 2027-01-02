@@ -5,10 +5,10 @@
   "date": "2027-01-02",
   "status": "audit",
   "hypothesis": "Verify S1/S2/S3/gate.py against rival constructions (F2 deletion, Z4(m=35-37) silent picker, F3 two-layer shift, partial-reset r=0.861/0.50), recompute LP2 anchors and PREREG SHA-256s, and check isolated execution.",
-  "result": "2 FOUND-ERROR, 5 NO-ERROR-FOUND. Both FOUND-ERROR flags isolate the mean-D confounder: (1) unconditioned S1 S2/S5 leak mean-D offset (EN 0.444 vs LA 0.024); (2) unconditioned coin-0.813 thresholds trigger 51.5% FPR on Z4(m=37) and 38.0% FPR on M3L partial-reset r=0.861. PREREG SHA-256s, LP2 anchors (N=12956, W=2896, D=86, 23 straddles), S2 quadrature/DP, S3 repro/delta-AUC, and isolated gate.py all NO-ERROR-FOUND.",
+  "result": "2 FOUND-ERROR, 5 NO-ERROR-FOUND. Both FOUND-ERROR flags isolate the mean-D confounder and rival non-identifiability: (1) unconditioned S1 S2/S5 leak mean-D offset (EN 0.444 vs LA 0.024); (2) unconditioned coin-0.813 thresholds trigger 47.5% FPR on Z4(m=37) and 35.5% FPR on M3L partial-reset r=0.861, while under true exact n=86 conditioning every rival stays near chance across S1/S2/S3/gate.py (M3L vs rival S2 TPR@5% = 0.040-0.180; fresh-seed EN cond n=86 AUC=0.6941, TPR=0.135 vs S2 0.7437/0.120). PREREG SHA-256s, LP2 anchors (N=12956, W=2896, D=86, 23 straddles), S2 quadrature/DP, S3 repro/delta-AUC, and isolated gate.py all NO-ERROR-FOUND.",
   "positive_control": "passed",
   "threshold_fixed_in_advance": true,
-  "coverage": "8 rival families x 200 sealed streams/class (F2 0.187/0.1925, Z4 m=35/36/37, F3 0.187, partial-reset r=0.861/0.50), independent LP2 parse, 4 PREREG SHA-256 checks, python3 -I gate.py --self-test.",
+  "coverage": "8 rival families x 200 sealed streams/class at BOTH exact n=86 (exact rejection; exact Bayes IS for 4.6-sigma tail r=0.50 with ESS=12635.2) and unconditioned vs 0.813, evaluated through S1 short-lag, S2 exact DP marginal likelihood, S3 covariate LDA (60/class), and gate.py; Coin exact-k quantile drift proof; independent LP2 parse; 4 PREREG SHA-256 checks; python3 -I gate.py --self-test.",
   "not_covered": "Rival constructions combined with non-uniform keys or correlated word lengths.",
   "three_conditionals": {
     "key_space": "Uniform key mod 29 (literal simulations for F2, Z4, F3)",

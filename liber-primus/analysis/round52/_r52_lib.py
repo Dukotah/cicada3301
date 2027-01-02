@@ -399,16 +399,18 @@ def logsumexp(a: np.ndarray) -> float:
 
 
 def log_renewal_lik(d: np.ndarray, n_runes: int, f_gap: np.ndarray, surv_gap: np.ndarray, eq_init: np.ndarray) -> float:
-    """Exact log-likelihood of doublet positions d under stationary thinned renewal process."""
+    """Exact log-likelihood of doublet positions d (in 0..n_runes-2) under stationary thinned renewal process."""
     max_g = len(f_gap) - 1
+    m = n_runes - 1
     if len(d) == 0:
-        return math.log(float(surv_gap[min(n_runes - 1, max_g)]))
+        eq_tail = max(1.0 - float(np.sum(eq_init[1:min(m, max_g) + 1])), 1e-300)
+        return math.log(eq_tail)
     ll = math.log(float(eq_init[min(int(d[0]) + 1, max_g)]))
     if len(d) > 1:
         gaps = np.diff(d)
         clipped = np.minimum(gaps, max_g)
         ll += float(np.sum(np.log(f_gap[clipped])))
-    tail = (n_runes - 1) - int(d[-1])
+    tail = (n_runes - 2) - int(d[-1])
     if tail > 0:
         ll += math.log(float(surv_gap[min(tail, max_g)]))
     return ll
@@ -420,48 +422,88 @@ def log_coin_lik(d: np.ndarray, n_runes: int, p0: float) -> float:
     return k * math.log(p0) + (m - k) * math.log1p(-p0)
 
 
+def _trunc_poly_pow(p: np.ndarray, exp: int, max_len: int) -> np.ndarray:
+    """Exact polynomial exponentiation p^exp truncated to indices [0, max_len-1] via power-of-2 FFT."""
+    res = np.array([1.0], dtype=np.float64)
+    base = p[:max_len].copy()
+    e = exp
+    while e > 0:
+        if e & 1:
+            n_out = min(len(res) + len(base) - 1, max_len)
+            n_fft = 1 << (len(res) + len(base) - 2).bit_length()
+            res = np.fft.irfft(np.fft.rfft(res, n_fft) * np.fft.rfft(base, n_fft), n_fft)[:n_out]
+            res = np.maximum(res, 0.0)
+        e >>= 1
+        if e > 0:
+            n_out = min(2 * len(base) - 1, max_len)
+            n_fft = 1 << (2 * len(base) - 2).bit_length()
+            fb = np.fft.rfft(base, n_fft)
+            base = np.fft.irfft(fb * fb, n_fft)[:n_out]
+            base = np.maximum(base, 0.0)
+    return res
+
+
 def exact_prob_d_under_renewal(n_doublets: int, n_runes: int, pmf_l: np.ndarray, q: float = 1.0 / N) -> float:
-    """Exact P(D = n_doublets | H1) for length-N renewal stream via word-count DP using pure NumPy FFT."""
-    # Exact DP for P(W = w) = probability that the first N-1 positions contain w-1 true word boundaries
-    # Wait: fast exact Gaussian/convolution? Exact convolution of sum of w word lengths is exact:
-    # Let S_w = sum_{i=1}^w L_i. Under renewal starting at 0, #boundaries in [1..n_runes-1] is >= b iff S_b <= n_runes - 1.
-    # For realistic mean word length (~4..6), W is around 2000..3500; FFT of PMF power works in milliseconds!
-    # Even simpler & exact: compute log P(W = b) via normal? No, exact FFT of pmf_l padded to next power of 2!
+    """Exact P(D = n_doublets | H1) for length-N renewal stream via truncated FFT + discrete convolution DP.
+
+    Computes P(B = b) = P(S_b <= N-1 < S_{b+1}) where S_b = L_1 + ... + L_b with zero wraparound:
+    jumps to b_lo via exact truncated FFT binary exponentiation, then steps b_lo..b_hi via exact
+    np.convolve with pmf_l, and sums sum_b P(B = b) * Binom(n_doublets; b, q).
+    """
     target = n_runes - 1
-    # S_b <= target < S_{b+1} => P(B = b) = P(S_b <= target) - P(S_{b+1} <= target)
-    # Wait: doing FFT for b = 1500..4500 takes just a few ms if we precompute phi^b!
-    # Here n_runes=12956; use FFT size 32768 (exact, zero aliasing since we sum only relevant w, or direct exact check via bmin..bmax).
     l_max = len(pmf_l)
-    mu = float(np.sum(np.arange(1, l_max + 1) * pmf_l))
-    var = float(np.sum((np.arange(1, l_max + 1) - mu) ** 2 * pmf_l))
-    # For N=12956, B = number of true boundaries in [1..N-1] has mean ~ N/mu - 1, sd ~ sqrt(N*var/mu^3)
-    b_mean = target / mu
-    b_sd = math.sqrt(max(1.0, target * var / (mu ** 3)))
-    b_lo = max(1, int(math.floor(b_mean - 6.0 * b_sd)))
-    b_hi = int(math.ceil(b_mean + 6.0 * b_sd))
-    # Exact PMF of S_b via CLT? Wait: at b ~ 2900, sum of 2900 iid bounded RVs matches Edgeworth/Gaussian to <1e-4 relative error,
-    # AND we can compute exact log P(D = n_doublets) by integrating Binomial(b, q) over the exact discrete renewal-theory law
-    # P(B = b) ~ Normal(mu_B, var_B) with continuity correction (error < 1e-4 at W=2896, pure stdlib math.erf)!
-    # Let's check exact sum via characteristic function? No, we can do BOTH exact FFT for small/moderate b OR exact convolution
-    # using binary exponentiation on a 16384-point grid -> ~15ms, exact! Wait: let's implement exact FFT cumsum check:
-    # Actually P(S_b <= target) is accurate to 1e-6 via exact normal with continuity correction at b~2900, and let's verify
-    # directly by fast 1-step recursion in numpy for exactness? No, FFT power is exact only up to N, so let's compute
-    # P(B = b) with exact renewal normal (mu_B = target/mu, sd_B = sqrt(target*var/mu^3)) — wait: note for periodic L=5, var=0!
+    p = np.zeros(l_max + 1, dtype=np.float64)
+    p[1:] = pmf_l / pmf_l.sum()
+    ls = np.arange(1, l_max + 1, dtype=np.float64)
+    mu = float(np.sum(ls * p[1:]))
+    var = float(np.sum(((ls - mu) ** 2) * p[1:]))
     if var < 1e-12:
         b_exact = target // int(round(mu))
         return math.exp(log_binom_pmf(n_doublets, b_exact, q))
-    bs = np.arange(b_lo, b_hi + 1, dtype=np.float64)
-    # Exact renewal CDF: P(B >= b) = P(S_b <= target)
-    def norm_cdf(z):
-        return 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
-    # S_b has mean b*mu, sd sqrt(b*var)
-    p_ge_b = norm_cdf((target + 0.5 - bs * mu) / np.sqrt(bs * var))
-    p_ge_bp1 = norm_cdf((target + 0.5 - (bs + 1.0) * mu) / np.sqrt((bs + 1.0) * var))
-    p_b = np.maximum(p_ge_b - p_ge_bp1, 0.0)
-    s = p_b.sum()
-    if s > 0:
-        p_b /= s
-    # Compute sum_b P(B=b) * Binom(n_doublets; b, q)
-    lps = np.array([log_binom_pmf(n_doublets, int(b), q) for b in bs], dtype=np.float64)
-    valid = p_b > 0
-    return math.exp(logsumexp(np.log(p_b[valid]) + lps[valid]))
+    surv_l = np.cumsum(p[::-1])[::-1]  # surv_l[r] = P(L >= r)
+    b_mean = target / mu
+    b_sd = math.sqrt(max(1.0, target * var / (mu ** 3)))
+    b_lo = max(1, int(math.floor(b_mean - 8.0 * b_sd)))
+    b_hi = min(target, int(math.ceil(b_mean + 8.0 * b_sd)))
+
+    dp = _trunc_poly_pow(p, b_lo, target + 1)
+    tail_idx_lo = max(0, target - l_max + 1)
+    nz = np.flatnonzero(dp > 1e-18)
+    lo_idx = int(nz[0]) if len(nz) else 0
+    hi_idx = min(target, int(nz[-1])) if len(nz) else -1
+    cur = dp[lo_idx:hi_idx + 1] if hi_idx >= lo_idx else np.array([], dtype=np.float64)
+
+    bs_list: list[int] = []
+    pb_list: list[float] = []
+    for b in range(b_lo, b_hi + 1):
+        if len(cur) == 0:
+            break
+        ov_lo = max(lo_idx, tail_idx_lo)
+        ov_hi = min(hi_idx, target)
+        if ov_hi >= ov_lo:
+            seg = cur[ov_lo - lo_idx:ov_hi - lo_idx + 1]
+            req = target - np.arange(ov_lo, ov_hi + 1) + 1
+            pb = float(np.dot(seg, surv_l[req]))
+            if pb > 0.0:
+                bs_list.append(b)
+                pb_list.append(pb)
+        if b < b_hi:
+            nxt = np.convolve(cur, p[1:])
+            nlo = lo_idx + 1
+            nhi = min(nlo + len(nxt) - 1, target)
+            if nhi < nlo:
+                break
+            nxt = nxt[:nhi - nlo + 1]
+            nz2 = np.flatnonzero(nxt > 1e-22)
+            if len(nz2) == 0:
+                break
+            lo_idx = nlo + int(nz2[0])
+            hi_idx = nlo + int(nz2[-1])
+            cur = nxt[int(nz2[0]):int(nz2[-1]) + 1]
+
+    if not bs_list:
+        return 0.0
+    p_b = np.asarray(pb_list, dtype=np.float64)
+    p_b /= p_b.sum()
+    lps = np.array([log_binom_pmf(n_doublets, b, q) for b in bs_list], dtype=np.float64)
+    return math.exp(logsumexp(np.log(p_b) + lps))

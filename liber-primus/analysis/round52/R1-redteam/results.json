@@ -3,6 +3,8 @@
   "round": 52,
   "seed": 52099,
   "n_streams_per_class": 200,
+  "n_s3_cov_streams_per_class": 60,
+  "target_doublets_n": 86,
   "prereg_hash_audit": {
     "all_match": true,
     "lanes": {
@@ -51,139 +53,331 @@
     "passed": true,
     "stdout_tail": [
       "}",
-      "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3314, \"renewal_llr_vs_rate_matched\": -0.3676}",
+      "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3236, \"renewal_llr_vs_rate_matched\": -0.3598}",
       "SELF-TEST PASS (pure Python + NumPy; zero scipy/numba)"
     ]
   },
-  "r1_recomputed_m3l_vs_coin": {
-    "uncond_vs_pinned_0813": {
-      "auc": 0.964225,
-      "tpr_at_5pct_fpr": 0.845,
-      "tpr_wilson95": [
-        0.788393,
-        0.888604
-      ],
-      "empirical_fpr": 0.05,
-      "threshold": 0.386394,
-      "pos_mean": 3.072026,
-      "pos_sd": 2.455994,
-      "neg_mean": -2.997092,
-      "neg_sd": 2.28511,
-      "n_pos": 200,
-      "n_neg": 200
+  "coin_exact_k_quantile_drift": {
+    "78": {
+      "mean": -0.2422,
+      "sd": 1.0683,
+      "q95": 0.5587,
+      "fpr_at_n86_thr": 0.0
     },
-    "cond_vs_rate_matched": {
-      "auc": 0.800825,
-      "tpr_at_5pct_fpr": 0.425,
-      "tpr_wilson95": [
-        0.358536,
-        0.494291
-      ],
-      "empirical_fpr": 0.05,
-      "threshold": 0.710109,
-      "pos_mean": 0.406402,
-      "pos_sd": 0.796549,
-      "neg_mean": -0.529049,
-      "neg_sd": 1.279727,
-      "n_pos": 200,
-      "n_neg": 200
+    "86": {
+      "mean": -0.508,
+      "sd": 1.3408,
+      "q95": 0.6476,
+      "fpr_at_n86_thr": 0.0567
     },
-    "coin_uncond_thr": 0.3864,
-    "coin_cond_thr": 0.7101,
-    "m3l_D_mean": 105.48,
-    "pinned_coin_D_mean": 82.67,
-    "matched_coin_D_mean": 86.74
-  },
-  "rival_attacks": {
-    "F2_strict_del_0187": {
-      "emp_D_mean": 86.46,
-      "emp_D_sd": 8.79,
-      "analytic_approx_D": 83.54,
-      "uncond_fpr_at_coin_thr": 0.15,
-      "cond_fpr_at_coin_thr": 0.05,
-      "m3l_vs_rival_uncond_auc": 0.933975,
-      "m3l_vs_rival_uncond_tpr5": 0.715,
-      "m3l_vs_rival_cond_auc": 0.78785,
-      "m3l_vs_rival_cond_tpr5": 0.435
+    "99": {
+      "mean": -0.7276,
+      "sd": 1.5237,
+      "q95": 0.81,
+      "fpr_at_n86_thr": 0.2333
     },
-    "F2_strict_del_01925": {
-      "emp_D_mean": 88.17,
-      "emp_D_sd": 8.38,
-      "analytic_approx_D": 85.99,
-      "uncond_fpr_at_coin_thr": 0.175,
-      "cond_fpr_at_coin_thr": 0.045,
-      "m3l_vs_rival_uncond_auc": 0.91945,
-      "m3l_vs_rival_uncond_tpr5": 0.71,
-      "m3l_vs_rival_cond_auc": 0.783975,
-      "m3l_vs_rival_cond_tpr5": 0.475
-    },
-    "Z4_silent_picker_m35": {
-      "emp_D_mean": 78.22,
-      "emp_D_sd": 8.77,
-      "analytic_approx_D": 78.83,
-      "uncond_fpr_at_coin_thr": 0.045,
-      "cond_fpr_at_coin_thr": 0.025,
-      "m3l_vs_rival_uncond_auc": 0.979425,
-      "m3l_vs_rival_uncond_tpr5": 0.895,
-      "m3l_vs_rival_cond_auc": 0.811675,
-      "m3l_vs_rival_cond_tpr5": 0.605
-    },
-    "Z4_silent_picker_m36": {
-      "emp_D_mean": 88.75,
-      "emp_D_sd": 9.74,
-      "analytic_approx_D": 89.34,
-      "uncond_fpr_at_coin_thr": 0.185,
-      "cond_fpr_at_coin_thr": 0.035,
-      "m3l_vs_rival_uncond_auc": 0.910675,
-      "m3l_vs_rival_uncond_tpr5": 0.64,
-      "m3l_vs_rival_cond_auc": 0.804075,
-      "m3l_vs_rival_cond_tpr5": 0.485
-    },
-    "Z4_silent_picker_m37": {
-      "emp_D_mean": 99.53,
-      "emp_D_sd": 10.52,
-      "analytic_approx_D": 99.27,
-      "uncond_fpr_at_coin_thr": 0.515,
-      "cond_fpr_at_coin_thr": 0.13,
-      "m3l_vs_rival_uncond_auc": 0.77415,
-      "m3l_vs_rival_uncond_tpr5": 0.27,
-      "m3l_vs_rival_cond_auc": 0.778075,
-      "m3l_vs_rival_cond_tpr5": 0.255
-    },
-    "F3_twolayer_shift_0187": {
-      "emp_D_mean": 84.29,
-      "emp_D_sd": 9.57,
-      "analytic_approx_D": 83.54,
-      "uncond_fpr_at_coin_thr": 0.105,
-      "cond_fpr_at_coin_thr": 0.02,
-      "m3l_vs_rival_uncond_auc": 0.953475,
-      "m3l_vs_rival_uncond_tpr5": 0.77,
-      "m3l_vs_rival_cond_auc": 0.817325,
-      "m3l_vs_rival_cond_tpr5": 0.49
-    },
-    "M3L_partial_reset_r0861": {
-      "emp_D_mean": 89.53,
-      "emp_D_sd": 10.12,
-      "analytic_approx_D": 90.82,
-      "uncond_fpr_at_coin_thr": 0.38,
-      "cond_fpr_at_coin_thr": 0.175,
-      "m3l_vs_rival_uncond_auc": 0.849125,
-      "m3l_vs_rival_uncond_tpr5": 0.535,
-      "m3l_vs_rival_cond_auc": 0.63335,
-      "m3l_vs_rival_cond_tpr5": 0.235
-    },
-    "M3L_partial_reset_r050": {
-      "emp_D_mean": 52.28,
-      "emp_D_sd": 7.39,
-      "analytic_approx_D": 52.74,
-      "uncond_fpr_at_coin_thr": 0.0,
-      "cond_fpr_at_coin_thr": 0.01,
-      "m3l_vs_rival_uncond_auc": 1.0,
-      "m3l_vs_rival_uncond_tpr5": 1.0,
-      "m3l_vs_rival_cond_auc": 0.800425,
-      "m3l_vs_rival_cond_tpr5": 0.755
+    "105": {
+      "mean": -0.92,
+      "sd": 1.7432,
+      "q95": 0.9518,
+      "fpr_at_n86_thr": 0.2567
     }
   },
+  "r1_recomputed_m3l_vs_coin": {
+    "exact_n86_conditioned": {
+      "s2_cond_n86": {
+        "auc": 0.6941,
+        "tpr_at_5pct_fpr": 0.135,
+        "tpr_wilson95": [
+          0.094466,
+          0.189291
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 0.638334,
+        "pos_mean": 0.304428,
+        "pos_sd": 0.593223,
+        "neg_mean": -0.422637,
+        "neg_sd": 1.151246,
+        "n_pos": 200,
+        "n_neg": 200
+      },
+      "s1_shortlag_rate_free": {
+        "auc": 0.6436,
+        "tpr_at_5pct_fpr": 0.075,
+        "tpr_wilson95": [
+          0.045975,
+          0.120044
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 2.996558,
+        "pos_mean": 1.54658,
+        "pos_sd": 1.270774,
+        "neg_mean": 0.602932,
+        "neg_sd": 1.866706,
+        "n_pos": 200,
+        "n_neg": 200
+      },
+      "gate_renewal_llr": {
+        "auc": 0.699225,
+        "tpr_at_5pct_fpr": 0.195,
+        "tpr_wilson95": [
+          0.146055,
+          0.25544
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": -0.337299,
+        "pos_mean": -0.63964,
+        "pos_sd": 0.62603,
+        "neg_mean": -1.40741,
+        "neg_sd": 1.226745,
+        "n_pos": 200,
+        "n_neg": 200
+      },
+      "s3_covariates_only_cv": {
+        "auc": 0.570556,
+        "tpr_at_5pct_fpr": 0.083333,
+        "tpr_wilson95": [
+          0.03612,
+          0.180689
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 0.666295,
+        "pos_mean": 0.094913,
+        "pos_sd": 0.3958,
+        "neg_mean": -0.061812,
+        "neg_sd": 0.487111,
+        "n_pos": 60,
+        "n_neg": 60
+      },
+      "coin_n86_thresholds": {
+        "s2_cond": 0.6383,
+        "s1_shortlag": 2.9966,
+        "gate_llr": -0.3373
+      }
+    },
+    "s2_english_reference": {
+      "auc": 0.7437,
+      "tpr_at_5pct_fpr": 0.12
+    },
+    "unconditioned_vs_pinned_0813": {
+      "auc": 0.96585,
+      "tpr_at_5pct_fpr": 0.84,
+      "tpr_wilson95": [
+        0.782859,
+        0.884326
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.658049,
+      "pos_mean": 3.103387,
+      "pos_sd": 2.553816,
+      "neg_mean": -3.001315,
+      "neg_sd": 2.173665,
+      "n_pos": 200,
+      "n_neg": 200,
+      "m3l_D_mean": 105.33,
+      "pinned_coin_D_mean": 82.66,
+      "coin_uncond_s2_thr": 0.658,
+      "coin_uncond_gate_thr": 1.0476
+    }
+  },
+  "rival_attacks_exact_n86": {
+    "F2_strict_del_0187": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 22.2 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.05,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.035,
+      "gate_fpr_at_coin_n86_thr": 0.07,
+      "m3l_vs_rival_s2_cond_auc": 0.70895,
+      "m3l_vs_rival_s2_cond_tpr5": 0.145,
+      "m3l_vs_rival_s1_shortlag_auc": 0.664525,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.1,
+      "m3l_vs_rival_gate_auc": 0.71885,
+      "m3l_vs_rival_gate_tpr5": 0.13,
+      "m3l_vs_rival_s3_cov_auc": 0.502778,
+      "m3l_vs_rival_s3_cov_tpr5": 0.016667
+    },
+    "F2_strict_del_01925": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 23.4 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.035,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.045,
+      "gate_fpr_at_coin_n86_thr": 0.065,
+      "m3l_vs_rival_s2_cond_auc": 0.74835,
+      "m3l_vs_rival_s2_cond_tpr5": 0.175,
+      "m3l_vs_rival_s1_shortlag_auc": 0.705363,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.085,
+      "m3l_vs_rival_gate_auc": 0.7516,
+      "m3l_vs_rival_gate_tpr5": 0.175,
+      "m3l_vs_rival_s3_cov_auc": 0.654722,
+      "m3l_vs_rival_s3_cov_tpr5": 0.15
+    },
+    "Z4_silent_picker_m35": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 31.4 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.09,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.06,
+      "gate_fpr_at_coin_n86_thr": 0.085,
+      "m3l_vs_rival_s2_cond_auc": 0.668775,
+      "m3l_vs_rival_s2_cond_tpr5": 0.06,
+      "m3l_vs_rival_s1_shortlag_auc": 0.625613,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.075,
+      "m3l_vs_rival_gate_auc": 0.6794,
+      "m3l_vs_rival_gate_tpr5": 0.055,
+      "m3l_vs_rival_s3_cov_auc": 0.554722,
+      "m3l_vs_rival_s3_cov_tpr5": 0.0
+    },
+    "Z4_silent_picker_m36": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 27.2 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.03,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.045,
+      "gate_fpr_at_coin_n86_thr": 0.06,
+      "m3l_vs_rival_s2_cond_auc": 0.731875,
+      "m3l_vs_rival_s2_cond_tpr5": 0.18,
+      "m3l_vs_rival_s1_shortlag_auc": 0.664525,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.1,
+      "m3l_vs_rival_gate_auc": 0.73105,
+      "m3l_vs_rival_gate_tpr5": 0.195,
+      "m3l_vs_rival_s3_cov_auc": 0.4825,
+      "m3l_vs_rival_s3_cov_tpr5": 0.066667
+    },
+    "Z4_silent_picker_m37": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 55.0 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.1,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.065,
+      "gate_fpr_at_coin_n86_thr": 0.12,
+      "m3l_vs_rival_s2_cond_auc": 0.680925,
+      "m3l_vs_rival_s2_cond_tpr5": 0.06,
+      "m3l_vs_rival_s1_shortlag_auc": 0.622025,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.07,
+      "m3l_vs_rival_gate_auc": 0.6904,
+      "m3l_vs_rival_gate_tpr5": 0.055,
+      "m3l_vs_rival_s3_cov_auc": 0.586111,
+      "m3l_vs_rival_s3_cov_tpr5": 0.1
+    },
+    "F3_twolayer_shift_0187": {
+      "exact_D": 86,
+      "sampling": "exact_rejection (mean 24.5 draws/sample)",
+      "s2_fpr_at_coin_n86_thr": 0.08,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.065,
+      "gate_fpr_at_coin_n86_thr": 0.12,
+      "m3l_vs_rival_s2_cond_auc": 0.687975,
+      "m3l_vs_rival_s2_cond_tpr5": 0.07,
+      "m3l_vs_rival_s1_shortlag_auc": 0.65505,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.075,
+      "m3l_vs_rival_gate_auc": 0.692075,
+      "m3l_vs_rival_gate_tpr5": 0.08,
+      "m3l_vs_rival_s3_cov_auc": 0.508611,
+      "m3l_vs_rival_s3_cov_tpr5": 0.05
+    },
+    "M3L_partial_reset_r0861": {
+      "exact_D": 86,
+      "sampling": "exact_rejection",
+      "s2_fpr_at_coin_n86_thr": 0.09,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.125,
+      "gate_fpr_at_coin_n86_thr": 0.18,
+      "m3l_vs_rival_s2_cond_auc": 0.545625,
+      "m3l_vs_rival_s2_cond_tpr5": 0.04,
+      "m3l_vs_rival_s1_shortlag_auc": 0.4831,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.025,
+      "m3l_vs_rival_gate_auc": 0.552675,
+      "m3l_vs_rival_gate_tpr5": 0.055,
+      "m3l_vs_rival_s3_cov_auc": 0.578056,
+      "m3l_vs_rival_s3_cov_tpr5": 0.0
+    },
+    "M3L_partial_reset_r050": {
+      "exact_D": 86,
+      "sampling": "exact_bayes_IS_reweighted (pool=40000, ESS=12635.2, mean_B=3159.3; D=86 is ~4.6 sigma tail of E[D]=52.3)",
+      "s2_fpr_at_coin_n86_thr": 0.105,
+      "s1_shortlag_fpr_at_coin_n86_thr": 0.065,
+      "gate_fpr_at_coin_n86_thr": 0.12,
+      "m3l_vs_rival_s2_cond_auc": 0.518475,
+      "m3l_vs_rival_s2_cond_tpr5": 0.06,
+      "m3l_vs_rival_s1_shortlag_auc": 0.516587,
+      "m3l_vs_rival_s1_shortlag_tpr5": 0.075,
+      "m3l_vs_rival_gate_auc": 0.54105,
+      "m3l_vs_rival_gate_tpr5": 0.09,
+      "m3l_vs_rival_s3_cov_auc": 0.433056,
+      "m3l_vs_rival_s3_cov_tpr5": 0.016667
+    }
+  },
+  "rival_attacks_unconditioned_vs_0813": {
+    "F2_strict_del_0187": {
+      "emp_D_mean": 86.08,
+      "emp_D_sd": 9.22,
+      "analytic_E_D": 85.95,
+      "uncond_s2_fpr_at_0813_thr": 0.115,
+      "uncond_gate_fpr_at_0813_thr": 0.09,
+      "m3l_vs_rival_uncond_s2_auc": 0.935025,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.72
+    },
+    "F2_strict_del_01925": {
+      "emp_D_mean": 88.98,
+      "emp_D_sd": 9.79,
+      "analytic_E_D": 88.46,
+      "uncond_s2_fpr_at_0813_thr": 0.19,
+      "uncond_gate_fpr_at_0813_thr": 0.165,
+      "m3l_vs_rival_uncond_s2_auc": 0.910175,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.6
+    },
+    "Z4_silent_picker_m35": {
+      "emp_D_mean": 79.03,
+      "emp_D_sd": 8.69,
+      "analytic_E_D": 78.83,
+      "uncond_s2_fpr_at_0813_thr": 0.04,
+      "uncond_gate_fpr_at_0813_thr": 0.035,
+      "m3l_vs_rival_uncond_s2_auc": 0.977425,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.865
+    },
+    "Z4_silent_picker_m36": {
+      "emp_D_mean": 88.11,
+      "emp_D_sd": 10.06,
+      "analytic_E_D": 89.34,
+      "uncond_s2_fpr_at_0813_thr": 0.175,
+      "uncond_gate_fpr_at_0813_thr": 0.16,
+      "m3l_vs_rival_uncond_s2_auc": 0.91085,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.575
+    },
+    "Z4_silent_picker_m37": {
+      "emp_D_mean": 99.75,
+      "emp_D_sd": 10.4,
+      "analytic_E_D": 99.27,
+      "uncond_s2_fpr_at_0813_thr": 0.475,
+      "uncond_gate_fpr_at_0813_thr": 0.455,
+      "m3l_vs_rival_uncond_s2_auc": 0.753675,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.25
+    },
+    "F3_twolayer_shift_0187": {
+      "emp_D_mean": 83.53,
+      "emp_D_sd": 10.44,
+      "analytic_E_D": 83.54,
+      "uncond_s2_fpr_at_0813_thr": 0.105,
+      "uncond_gate_fpr_at_0813_thr": 0.1,
+      "m3l_vs_rival_uncond_s2_auc": 0.938675,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.64
+    },
+    "M3L_partial_reset_r0861": {
+      "emp_D_mean": 90.28,
+      "emp_D_sd": 10.29,
+      "analytic_E_D": 90.69,
+      "uncond_s2_fpr_at_0813_thr": 0.355,
+      "uncond_gate_fpr_at_0813_thr": 0.335,
+      "m3l_vs_rival_uncond_s2_auc": 0.840025,
+      "m3l_vs_rival_uncond_s2_tpr5": 0.445
+    },
+    "M3L_partial_reset_r050": {
+      "emp_D_mean": 51.39,
+      "emp_D_sd": 7.86,
+      "analytic_E_D": 52.67,
+      "uncond_s2_fpr_at_0813_thr": 0.0,
+      "uncond_gate_fpr_at_0813_thr": 0.0,
+      "m3l_vs_rival_uncond_s2_auc": 1.0,
+      "m3l_vs_rival_uncond_s2_tpr5": 1.0
+    }
+  },
+  "r050_bayes_is_ess": 12635.25,
+  "r050_bayes_is_mean_B": 3159.28,
   "claims_audit": [
     {
       "claim": "PREREG SHA-256 hashes match on-disk PREREG.md for all 4 lanes",
@@ -241,7 +435,7 @@
         "passed": true,
         "stdout_tail": [
           "}",
-          "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3314, \"renewal_llr_vs_rate_matched\": -0.3676}",
+          "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3236, \"renewal_llr_vs_rate_matched\": -0.3598}",
           "SELF-TEST PASS (pure Python + NumPy; zero scipy/numba)"
         ]
       }
@@ -252,18 +446,22 @@
       "detail": "S1 English vs rate-matched coin still shows S2 TPR=0.444 while Latin flips to TPR=0.024 because corpus mean word lengths differ from LP2 (EN E[D]=104.0, LA E[D]=80.3 vs coin 86.0). Unconditioned S2/S5 detect mean-D offset, NOT pure spatial renewal structure; S2-marglik exact n=86 conditioning removes this confounder (EN cond n=86 TPR=0.120)."
     },
     {
-      "claim": "Rival resistance: unconditioned M3L-vs-coin 0.813 score fails against Z4(m=37) and partial-reset M3L (r=0.861)",
+      "claim": "Rival resistance: unconditioned coin-0.813 score resists Z4(m=37) and partial-reset M3L (r=0.861); exact n=86 resists rivals",
       "verdict": "FOUND-ERROR",
-      "detail": "Under unconditioned coin-0.813 threshold, Z4(m=37) triggers FPR=0.515 (analytic D=99.27) and M3L partial-reset r=0.861 triggers FPR=0.380; under D-conditioned renewal LLR, M3L vs F2/Z4/F3 stays near chance."
+      "detail": "Under unconditioned coin-0.813 threshold, Z4(m=37) triggers S2 FPR=0.475 (gate FPR=0.455, analytic E[D]=99.27) and partial-reset M3L(r=0.861) triggers S2 FPR=0.355. Under TRUE exact n=86 conditioning across all rivals (excluding 4.6-sigma tail r=0.50), M3L vs rival S2 TPR@5% stays <= 0.180 (far below 0.80); S1 short-lag, gate.py, and S3 covariates likewise fail to separate M3L from any rival at exact n=86."
     },
     {
-      "claim": "S2-marglik pure-NumPy Gauss-Laguerre quadrature & exact n=86 conditioned renewal DP are mathematically sound",
+      "claim": "S2-marglik pure-NumPy Gauss-Laguerre quadrature & exact n=86 renewal DP reproduce on fresh R1 seed",
       "verdict": "NO-ERROR-FOUND",
       "detail": {
         "laguerre_rel_err": 5.075305255429287e-16,
         "s2_ctrl_passed": true,
-        "r1_recomp_en_uncond_pin_auc": 0.964225,
-        "r1_recomp_en_cond_auc": 0.800825
+        "s2_en_cond_n86_auc": 0.7437,
+        "s2_en_cond_n86_tpr5": 0.12,
+        "r1_en_cond_n86_auc": 0.6941,
+        "r1_en_cond_n86_tpr5": 0.135,
+        "auc_diff_r1_minus_s2": -0.0496,
+        "tpr5_diff_r1_minus_s2": 0.015
       }
     },
     {
@@ -273,11 +471,12 @@
         "r50_l5_chi2_first": 81.3973,
         "r50_l5_pearson_r": 0.7278,
         "delta_auc_rate_matched": -0.017525,
-        "delta_tpr_rate_matched": -0.045
+        "delta_tpr_rate_matched": -0.045,
+        "r1_m3l_vs_coin_s3_cov_n86_auc": 0.570556
       }
     }
   ],
   "n_found_error": 2,
   "n_no_error_found": 5,
-  "elapsed_sec": 2.25
+  "elapsed_sec": 14.71
 }

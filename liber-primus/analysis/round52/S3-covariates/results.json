@@ -37,18 +37,18 @@
   },
   "vs_pinned_coin_0813": {
     "base_only": {
-      "auc": 0.9539,
+      "auc": 0.953925,
       "tpr_at_5pct_fpr": 0.77,
       "tpr_wilson95": [
         0.706917,
         0.822907
       ],
       "empirical_fpr": 0.05,
-      "threshold": 0.936891,
-      "pos_mean": 2.923597,
-      "pos_sd": 2.56464,
-      "neg_mean": -2.839859,
-      "neg_sd": 2.310823,
+      "threshold": 0.945017,
+      "pos_mean": 2.931705,
+      "pos_sd": 2.564648,
+      "neg_mean": -2.831761,
+      "neg_sd": 2.310762,
       "n_pos": 200,
       "n_neg": 200
     },
@@ -76,15 +76,15 @@
         0.849548
       ],
       "empirical_fpr": 0.05,
-      "threshold": 0.676738,
-      "pos_mean": 2.468817,
-      "pos_sd": 2.248707,
-      "neg_mean": -2.463427,
-      "neg_sd": 2.045467,
+      "threshold": 0.676698,
+      "pos_mean": 2.468869,
+      "pos_sd": 2.248764,
+      "neg_mean": -2.463479,
+      "neg_sd": 2.045461,
       "n_pos": 200,
       "n_neg": 200
     },
-    "delta_auc": -0.0041,
+    "delta_auc": -0.004125,
     "delta_tpr_at_5pct_fpr": 0.03
   },
   "vs_rate_matched_coin": {
@@ -96,11 +96,11 @@
         0.474203
       ],
       "empirical_fpr": 0.05,
-      "threshold": 0.467581,
-      "pos_mean": -0.103225,
-      "pos_sd": 1.10685,
-      "neg_mean": -2.734651,
-      "neg_sd": 2.372856,
+      "threshold": 0.475707,
+      "pos_mean": -0.095118,
+      "pos_sd": 1.106848,
+      "neg_mean": -2.726554,
+      "neg_sd": 2.37289,
       "n_pos": 200,
       "n_neg": 200
     },
@@ -128,11 +128,11 @@
         0.428585
       ],
       "empirical_fpr": 0.05,
-      "threshold": 1.376484,
-      "pos_mean": 0.932224,
-      "pos_sd": 0.873414,
-      "neg_mean": -0.948288,
-      "neg_sd": 1.78797,
+      "threshold": 1.376487,
+      "pos_mean": 0.932216,
+      "pos_sd": 0.873402,
+      "neg_mean": -0.948279,
+      "neg_sd": 1.787972,
       "n_pos": 200,
       "n_neg": 200
     },
@@ -210,5 +210,5 @@
       "n_neg": 200
     }
   },
-  "elapsed_sec": 5.67
+  "elapsed_sec": 5.68
 }

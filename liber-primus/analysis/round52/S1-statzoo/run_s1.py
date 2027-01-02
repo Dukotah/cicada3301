@@ -147,21 +147,20 @@ def _wordpos_joint_score(d: np.ndarray, printed_lens: np.ndarray, n_runes: int) 
     widx = np.clip(widx, 0, len(printed_lens) - 1)
     pos = d - starts[widx]
     wlen = printed_lens[widx]
-    # Bucket: pos_is_first, pos_is_last (straddle), wlen <= 3, 4-5, >=6
-    is_last = (pos == wlen - 1)
+    # Disjoint partition of positions: first-short (<=4), first-long (>=5), last/straddle (len>=2 only), interior
     is_first = (pos == 0)
-    # Compare empirical counts in 4 cells (first-short, first-long, last/straddle, interior)
+    is_last = (pos == wlen - 1) & ~is_first
     obs = np.array([
         int((is_first & (wlen <= 4)).sum()),
         int((is_first & (wlen >= 5)).sum()),
         int(is_last.sum()),
         int((~is_first & ~is_last).sum()),
     ], dtype=np.float64)
-    # Expected probabilities from printed word layout
+    # Expected probabilities from printed word layout (exact partition summing to 1.0)
     n_tot = float(printed_lens.sum())
     p_first_s = float((printed_lens <= 4).sum()) / n_tot
     p_first_l = float((printed_lens >= 5).sum()) / n_tot
-    p_last = float(len(printed_lens)) / n_tot
+    p_last = float((printed_lens >= 2).sum()) / n_tot
     p_int = max(1e-6, 1.0 - p_first_s - p_first_l - p_last)
     probs = np.array([p_first_s, p_first_l, p_last, p_int], dtype=np.float64)
     probs /= probs.sum()

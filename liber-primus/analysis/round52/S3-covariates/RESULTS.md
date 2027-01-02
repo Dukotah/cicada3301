@@ -2,7 +2,7 @@
 
 **Verdict:** `negative` — adding R50-L5 line-start glyph-width bias and LP2 page/line boundaries as covariates adds **no separating power** ($\Delta\text{AUC} = -0.0175$ rate-matched, $-0.0041$ pinned).  
 **PREREG SHA-256:** `166d4d2e73c864c412cf2e50e4197773b0a64ceec956ac791b62cc8bcb20edf0`  
-**Reproduce:** `python3 liber-primus/analysis/round52/S3-covariates/run_s3.py` (seed `52030`, 200 streams/class, elapsed `5.67 s`, pure Python + NumPy).
+**Reproduce:** `python3 liber-primus/analysis/round52/S3-covariates/run_s3.py` (seed `52030`, 200 streams/class, elapsed `5.68 s`, pure Python + NumPy).
 
 ## Pure-NumPy Reproduction of R50-L5 Glyph-Width Bias
 - `n_lines = 594`, `n_full = 558` (≥ 19 runes), `sep_width_rel = 0.3127`.
@@ -23,8 +23,8 @@
 ## Sealed Plant ΔPower (200 streams/class, 5-fold CV LDA)
 | Comparison | Base AUC / TPR@5% | Covariates-only AUC / TPR@5% | Combined AUC / TPR@5% | $\Delta\text{AUC}$ | $\Delta\text{TPR}@5\%$ |
 |---|---:|---:|---:|---:|---:|
-| **vs Pinned `0.813`** | — / 0.770 | — / — | — / 0.800 | **-0.0041** | +0.030 (noise; AUC decreased) |
-| **vs Rate-Matched** | — / 0.405 | — / — | — / 0.360 | **-0.0175** | **-0.045** |
+| **vs Pinned `0.813`** | 0.954 / 0.770 | 0.464 / 0.035 | 0.950 / 0.800 | **-0.0041** | +0.030 (noise; AUC decreased) |
+| **vs Rate-Matched** | 0.872 / 0.405 | 0.468 / 0.035 | 0.855 / 0.360 | **-0.0175** | **-0.045** |
 
 ## Positive Controls (Honest Reporting)
 - Preregistered `2.5x` line-start enrichment: TPR@5% = `0.870` (at $N=12{,}956$, ~595 lines, ~86 doublets, expected null line straddles is only `3.94`, so `2.5x` = Poisson ~10 vs ~3.9 is finite-sample bounded below `0.95`).

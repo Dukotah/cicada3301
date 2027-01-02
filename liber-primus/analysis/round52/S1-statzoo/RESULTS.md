@@ -2,7 +2,7 @@
 
 **Verdict:** `negative` — no ciphertext-only statistic separates M3L from a rate-matched coin filter at power ≥ 0.80 (FPR ≤ 0.05) at $N = 12{,}956$.  
 **PREREG SHA-256:** `0cdfffa498386c7715c7cb5e8affce3228d14ac0182353141cdffb7de74f8b54`  
-**Reproduce:** `python3 liber-primus/analysis/round52/S1-statzoo/run_s1.py` (seed `52010`, 250 streams/class, elapsed `8.54 s`, pure Python + NumPy).
+**Reproduce:** `python3 liber-primus/analysis/round52/S1-statzoo/run_s1.py` (seed `52010`, 250 streams/class, elapsed `8.23 s`, pure Python + NumPy).
 
 ## Corpus Summary (SPEC Section 4 cleaning slices applied)
 | Register | Files | Words | Mean word length | $E[W]$ at 12,956 | $E[D_{\text{M3L}}]$ |
@@ -16,7 +16,7 @@
 |---:|---|:---:|---:|---:|---:|---:|
 | 1 | `S1_shortlag_pair_llr` | ✓ | 0.657 / 0.188 | 0.683 / 0.088 | 0.064 | 0.124 |
 | 2 | `S2_gap_renewal_llr` | ✓ | 0.950 / 0.776 | 0.872 / 0.444* | 0.024* | 0.192* |
-| 3 | `S3_wordpos_joint` | ✓ | 0.509 / 0.060 | 0.547 / 0.068 | 0.060 | 0.076 |
+| 3 | `S3_wordpos_joint` | ✓ | 0.509 / 0.048 | 0.545 / 0.072 | 0.060 | 0.076 |
 | 4 | `S4_sep_dist` | ✓ | 0.479 / 0.016 | 0.516 / 0.028 | 0.060 | 0.032 |
 | 5 | `S5_dw_count` | ✓ | 0.938 / 0.736 | 0.900 / 0.556* | 0.252* | 0.420* |
 | 6 | `S6_gap_fft_power` | — | 0.562 / 0.064 | 0.574 / 0.064 | 0.100 | 0.096 |
@@ -33,5 +33,5 @@
 - **Positive controls (`passed = True`):** Periodic $L=5$ ($q = 1/29$) `renewal_llr`: **AUC 1.000 / TPR 1.000**; periodic $L=5$ ($q = 0.5$) `fft_p5`: **AUC 1.000 / TPR 1.000**.
 
 ## LP2 Evaluation & `gpos 9877` Sensitivity
-- Canonical LP2 ($N=12{,}956, W=2{,}896, D=86$): `S1 = 0.6951`, `S2_pinned = -1.0563`, `S2_matched = -1.0924`, `S5_pinned = -0.9914`, `S7_t7_ac1 = 0.380`.
-- Excluding `gpos 9877` (rune index `23`, neighbors `[19, 23, 26]`): **`D = 86` unchanged**, `S2_matched = -1.0910` ($\Delta = +0.00147$).
+- Canonical LP2 ($N=12{,}956, W=2{,}896, D=86$): `S1 = 0.6951`, `S2_pinned = -1.0481`, `S2_matched = -1.0843`, `S5_pinned = -0.9914`, `S7_t7_ac1 = 0.380`.
+- Excluding `gpos 9877` (rune index `23`, neighbors `[19, 23, 26]`): **`D = 86` unchanged**, `S2_matched = -1.0828` ($\Delta = +0.00147$).
