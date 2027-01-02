@@ -1,0 +1,124 @@
+{
+  "lp2_observed": {
+    "n": 12956,
+    "doublets": 86,
+    "lag1": 0.00663836356619066,
+    "lag2": 0.034043538675312644
+  },
+  "n_reps": 20,
+  "constructions": {
+    "KEYSKIP": {
+      "D_mean": 86.6,
+      "D_sd": 8.1,
+      "D_min": 73,
+      "D_max": 103,
+      "lag1_mean": 0.006685,
+      "lag2_mean": 0.035406,
+      "lp2_z": -0.074,
+      "central_99_band": [
+        62.6,
+        110.6
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-NULL": {
+      "D_mean": 86.1,
+      "D_sd": 5.9,
+      "D_min": 72,
+      "D_max": 94,
+      "lag1_mean": 0.006646,
+      "lag2_mean": 0.03558,
+      "lp2_z": -0.017,
+      "central_99_band": [
+        62.2,
+        110.0
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-BACK": {
+      "D_mean": 88.4,
+      "D_sd": 11.09,
+      "D_min": 60,
+      "D_max": 106,
+      "lag1_mean": 0.006824,
+      "lag2_mean": 0.035418,
+      "lp2_z": -0.217,
+      "central_99_band": [
+        59.8,
+        117.0
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-DELETE": {
+      "D_mean": 86.55,
+      "D_sd": 10.09,
+      "D_min": 67,
+      "D_max": 107,
+      "lag1_mean": 0.006681,
+      "lag2_mean": 0.035012,
+      "lp2_z": -0.055,
+      "central_99_band": [
+        60.6,
+        112.5
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-SILENT": {
+      "D_mean": 85.9,
+      "D_sd": 7.68,
+      "D_min": 72,
+      "D_max": 102,
+      "lag1_mean": 0.006631,
+      "lag2_mean": 0.034742,
+      "lp2_z": 0.013,
+      "central_99_band": [
+        62.0,
+        109.8
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-PRODUCT": {
+      "D_mean": 88.55,
+      "D_sd": 8.19,
+      "D_min": 73,
+      "D_max": 110,
+      "lag1_mean": 0.006835,
+      "lag2_mean": 0.035387,
+      "lp2_z": -0.311,
+      "central_99_band": [
+        64.3,
+        112.8
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-PREFIX": {
+      "D_mean": 88.85,
+      "D_sd": 12.5,
+      "D_min": 64,
+      "D_max": 114,
+      "lag1_mean": 0.006858,
+      "lag2_mean": 0.035912,
+      "lp2_z": -0.228,
+      "central_99_band": [
+        56.6,
+        121.1
+      ],
+      "preserves_doublet_law": true
+    },
+    "V-INTERVAL": {
+      "D_mean": 83.25,
+      "D_sd": 7.46,
+      "D_min": 64,
+      "D_max": 95,
+      "lag1_mean": 0.006426,
+      "lag2_mean": 0.036058,
+      "lp2_z": 0.369,
+      "central_99_band": [
+        59.7,
+        106.8
+      ],
+      "preserves_doublet_law": true
+    }
+  },
+  "elapsed_s": 2.39
+}

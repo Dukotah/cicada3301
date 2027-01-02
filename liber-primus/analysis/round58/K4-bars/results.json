@@ -1,0 +1,81 @@
+{
+  "lane": "K4-bars",
+  "challenge": "C34",
+  "round": 58,
+  "k4_bars_sha256": "dcc844c160612f3e3143e355ca820a19352c246b4ba19dac620fdfebb3127004",
+  "T_per_construction": 10489596,
+  "T_all5": 52447980,
+  "bars": {
+    "V-PREFIX": {
+      "n_null": 2097152,
+      "null_max": 6.35121,
+      "tq": 4.2356,
+      "beta": 0.28023,
+      "q_eff": 0.001,
+      "bar_T_cons": 7.6695,
+      "bar_T_all5": 8.1205,
+      "pred_med_null_max": 6.4816,
+      "n_ge5": 120,
+      "n_ge6": 3,
+      "rate_per_s": 14762211.1,
+      "elapsed_s": 0.14
+    },
+    "V-NULL": {
+      "n_null": 2097152,
+      "null_max": 5.79529,
+      "tq": 4.2,
+      "beta": 0.26805,
+      "q_eff": 0.001093,
+      "bar_T_cons": 7.5086,
+      "bar_T_all5": 7.9401,
+      "pred_med_null_max": 6.3724,
+      "n_ge5": 111,
+      "n_ge6": 0,
+      "rate_per_s": 3733866.4,
+      "elapsed_s": 0.56
+    },
+    "V-BACK": {
+      "n_null": 2097152,
+      "null_max": 6.83531,
+      "tq": 4.95624,
+      "beta": 0.24265,
+      "q_eff": 0.001,
+      "bar_T_cons": 7.9296,
+      "bar_T_all5": 8.3202,
+      "pred_med_null_max": 6.901,
+      "n_ge5": 1760,
+      "n_ge6": 19,
+      "rate_per_s": 2099743.2,
+      "elapsed_s": 1.0
+    },
+    "V-INTERVAL": {
+      "n_null": 2097152,
+      "null_max": 11.34466,
+      "tq": 9.4,
+      "beta": 0.29359,
+      "q_eff": 0.001194,
+      "bar_T_cons": 13.0495,
+      "bar_T_all5": 13.522,
+      "pred_med_null_max": 11.805,
+      "n_ge5": 1957465,
+      "n_ge6": 1401058,
+      "rate_per_s": 3569798.0,
+      "elapsed_s": 0.59
+    },
+    "V-PRODUCT": {
+      "n_null": 2097152,
+      "null_max": 11.18404,
+      "tq": 8.8,
+      "beta": 0.29007,
+      "q_eff": 0.00128,
+      "bar_T_cons": 12.4262,
+      "bar_T_all5": 12.8931,
+      "pred_med_null_max": 11.1966,
+      "n_ge5": 1763584,
+      "n_ge6": 962131,
+      "rate_per_s": 612451.4,
+      "elapsed_s": 3.42
+    }
+  },
+  "prereg_sha256": "c68da9f0ea10638ee29381e60654ec67c119470cd654b1aa87eed4c2a764d2d6"
+}

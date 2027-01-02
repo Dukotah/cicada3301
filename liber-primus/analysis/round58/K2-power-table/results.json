@@ -1,0 +1,63 @@
+{
+  "lane": "K2-power-table",
+  "challenge": "C34",
+  "round": 58,
+  "power_table_sha256": "49186d8b3f3c586ec098500a13636677c412763a907c92240cc49c1ef0811995",
+  "qualifies_for_k3": [
+    "V-NULL",
+    "V-BACK",
+    "V-PRODUCT",
+    "V-PREFIX",
+    "V-INTERVAL"
+  ],
+  "ceilings_dropped": [
+    "V-DELETE",
+    "V-SILENT"
+  ],
+  "bw400_sensitivity": {
+    "V-SILENT": {
+      "bw": 400,
+      "n": 4,
+      "true_pmax14": [
+        17.41,
+        11.49,
+        20.73,
+        19.09
+      ],
+      "wrong_pmax14": [
+        7.38,
+        9.18,
+        9.68,
+        8.37
+      ],
+      "true_mean": 17.18,
+      "wrong_mean": 8.65,
+      "mean_lcs": 0.573,
+      "elapsed_s": 26.0
+    },
+    "V-DELETE": {
+      "bw": 400,
+      "n": 4,
+      "true_pmax14": [
+        19.35,
+        15.02,
+        19.91,
+        11.4
+      ],
+      "wrong_pmax14": [
+        11.78,
+        10.9,
+        12.33,
+        11.88
+      ],
+      "true_mean": 16.42,
+      "wrong_mean": 11.72,
+      "mean_lcs": 0.63,
+      "elapsed_s": 34.4
+    }
+  },
+  "excluded": {
+    "V-TWOLAYER": "non-identifiable per C13 / ARMADA-ROADMAP"
+  },
+  "prereg_sha256": "b99b2890634de15cd8f4ce675b5d1ef51a7f1998893ef8927bc658cfd4ecda8d"
+}

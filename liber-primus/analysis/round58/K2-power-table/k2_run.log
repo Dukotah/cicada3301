@@ -1,0 +1,10 @@
+Loaded panel14 (14 regs) from /var/storage/output/r53_g2_gpu/g2_lmt14.f32
+[K2] KEYSKIP     bw=400 null_mean= 2.14 bar1e7=11.09 | EN_MOD lcs=0.999 pow=1.00 | EN_LET pow=1.00 | mean14=1.00 -> excluded_do_not_rerun_R51_D1 (35.6s)
+[K2] V-NULL      bw= 16 null_mean= 1.55 bar1e7=11.87 | EN_MOD lcs=0.994 pow=1.00 | EN_LET pow=1.00 | mean14=1.00 -> qualifies (1.5s)
+[K2] V-BACK      bw= 16 null_mean= 2.51 bar1e7= 9.80 | EN_MOD lcs=0.999 pow=1.00 | EN_LET pow=1.00 | mean14=1.00 -> qualifies (2.1s)
+[K2] V-DELETE    bw= 64 null_mean=11.75 bar1e7=25.57 | EN_MOD lcs=0.798 pow=0.00 | EN_LET pow=0.00 | mean14=0.06 -> dropped_ceiling_power_lt_0.60 (108.8s)
+[K2] V-SILENT    bw= 64 null_mean= 9.15 bar1e7=24.41 | EN_MOD lcs=0.396 pow=0.00 | EN_LET pow=0.00 | mean14=0.01 -> dropped_ceiling_power_lt_0.60 (69.2s)
+[K2] V-PRODUCT   bw= 16 null_mean= 5.93 bar1e7=13.64 | EN_MOD lcs=0.991 pow=1.00 | EN_LET pow=1.00 | mean14=0.99 -> qualifies (2.9s)
+[K2] V-PREFIX    bw= 16 null_mean= 1.33 bar1e7= 7.96 | EN_MOD lcs=1.000 pow=1.00 | EN_LET pow=1.00 | mean14=1.00 -> qualifies (1.1s)
+[K2] V-INTERVAL  bw= 16 null_mean= 6.42 bar1e7=15.68 | EN_MOD lcs=0.962 pow=1.00 | EN_LET pow=1.00 | mean14=0.97 -> qualifies (1.6s)
+saved /root/cicada3301_r58/liber-primus/analysis/round58/K2-power-table/power_table.json

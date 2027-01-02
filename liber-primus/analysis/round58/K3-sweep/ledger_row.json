@@ -1,0 +1,555 @@
+[
+  {
+    "id": "R58-K3-VPREFIX-F1",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.670 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.120).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.351, tq=4.236, beta=0.280).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PREFIX decrypts under R51-D1 family F1 (34 numeric streams (17 x {v, v-1}), 61,471 (st, off) pairs, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 8,360,056 trials. Max pmax14=6.127 (CPU re-decode 6.127, err=0.000003, reg=DE, ioc_n=1.0124, min_d32=16, compress_ratio=0.7415): phi_primes_m1 st=10690 off=10999 s=-1 rm=1.",
+    "coverage": "8,360,056 trials (100% of R51-D1 F1 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F1 (8,360,056 trials)",
+      "transition_model": "V-PREFIX (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PREFIX_F1.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VPREFIX-F2",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.670 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.120).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.351, tq=4.236, beta=0.280).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PREFIX decrypts under R51-D1 family F2 (173 word/constant key families (1,333 shift tasks), 61 structural starts, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 325,252 trials. Max pmax14=5.297 (CPU re-decode 5.297, err=0.000001, reg=CY, ioc_n=0.9968, min_d32=15, compress_ratio=0.7356): lw_THEPRIMESARESACRED off=10 st=528 s=+1 rm=0.",
+    "coverage": "325,252 trials (100% of R51-D1 F2 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F2 (325,252 trials)",
+      "transition_model": "V-PREFIX (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PREFIX_F2.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VPREFIX-F3",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.670 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.120).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.351, tq=4.236, beta=0.280).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PREFIX decrypts under R51-D1 family F3 (14,096 R49-T1d phrase forms x 4 hashes (md5/sha1/sha256/sha512) x chain x {mod, scale} x 8 sect starts x +/-1) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 1,804,288 trials. Max pmax14=6.324 (CPU re-decode 6.324, err=0.000001, reg=HEBREW, ioc_n=1.0658, min_d32=16, compress_ratio=0.7402): sha512_scale \"looked\" st=3612 s=-1.",
+    "coverage": "1,804,288 trials (100% of R51-D1 F3 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F3 (1,804,288 trials)",
+      "transition_model": "V-PREFIX (bw=16, L=240, sign={-1,+1}, rmap=id)",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PREFIX_F3.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VNULL-F1",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.509 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=7.940).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=5.795, tq=4.200, beta=0.268).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-NULL decrypts under R51-D1 family F1 (34 numeric streams (17 x {v, v-1}), 61,471 (st, off) pairs, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 8,360,056 trials. Max pmax14=6.575 (CPU re-decode 6.575, err=0.000000, reg=GREEK, ioc_n=1.0340, min_d32=15, compress_ratio=0.7174): phi_n st=12469 off=197 s=+1 rm=1.",
+    "coverage": "8,360,056 trials (100% of R51-D1 F1 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F1 (8,360,056 trials)",
+      "transition_model": "V-NULL (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-NULL_F1.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VNULL-F2",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.509 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=7.940).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=5.795, tq=4.200, beta=0.268).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-NULL decrypts under R51-D1 family F2 (173 word/constant key families (1,333 shift tasks), 61 structural starts, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 325,252 trials. Max pmax14=5.782 (CPU re-decode 5.782, err=0.000003, reg=LP1_REAL, ioc_n=1.0102, min_d32=14, compress_ratio=0.7246): lw_BOOKOFTHELAW off=4 st=5102 s=+1 rm=1.",
+    "coverage": "325,252 trials (100% of R51-D1 F2 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F2 (325,252 trials)",
+      "transition_model": "V-NULL (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-NULL_F2.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VNULL-F3",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.509 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=7.940).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=5.795, tq=4.200, beta=0.268).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-NULL decrypts under R51-D1 family F3 (14,096 R49-T1d phrase forms x 4 hashes (md5/sha1/sha256/sha512) x chain x {mod, scale} x 8 sect starts x +/-1) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 1,804,288 trials. Max pmax14=6.286 (CPU re-decode 6.286, err=0.000000, reg=EN_LETTER, ioc_n=1.0249, min_d32=16, compress_ratio=0.7246): sha1_mod \"ONLYTHROUGH\" st=7960 s=-1.",
+    "coverage": "1,804,288 trials (100% of R51-D1 F3 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F3 (1,804,288 trials)",
+      "transition_model": "V-NULL (bw=16, L=240, sign={-1,+1}, rmap=id)",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-NULL_F3.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VBACK-F1",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.930 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.320).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.835, tq=4.956, beta=0.243).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-BACK decrypts under R51-D1 family F1 (34 numeric streams (17 x {v, v-1}), 61,471 (st, off) pairs, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 8,360,056 trials. Max pmax14=6.787 (CPU re-decode 6.787, err=0.000003, reg=EN_KJV, ioc_n=1.0971, min_d32=15, compress_ratio=0.7167): primes st=9871 off=10846 s=-1 rm=1.",
+    "coverage": "8,360,056 trials (100% of R51-D1 F1 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F1 (8,360,056 trials)",
+      "transition_model": "V-BACK (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-BACK_F1.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VBACK-F2",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.930 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.320).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.835, tq=4.956, beta=0.243).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-BACK decrypts under R51-D1 family F2 (173 word/constant key families (1,333 shift tasks), 61 structural starts, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 325,252 trials. Max pmax14=6.021 (CPU re-decode 6.021, err=0.000003, reg=OE, ioc_n=1.0921, min_d32=15, compress_ratio=0.7083): lw_BELIEVENOTHING off=1 st=3466 s=+1 rm=0.",
+    "coverage": "325,252 trials (100% of R51-D1 F2 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F2 (325,252 trials)",
+      "transition_model": "V-BACK (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-BACK_F2.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VBACK-F3",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 7.930 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=8.320).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=6.835, tq=4.956, beta=0.243).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-BACK decrypts under R51-D1 family F3 (14,096 R49-T1d phrase forms x 4 hashes (md5/sha1/sha256/sha512) x chain x {mod, scale} x 8 sect starts x +/-1) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 1,804,288 trials. Max pmax14=6.730 (CPU re-decode 6.730, err=0.000003, reg=GREEK, ioc_n=1.0000, min_d32=16, compress_ratio=0.7208): sha1_scale \"INSTEAD\" st=5506 s=-1.",
+    "coverage": "1,804,288 trials (100% of R51-D1 F3 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F3 (1,804,288 trials)",
+      "transition_model": "V-BACK (bw=16, L=240, sign={-1,+1}, rmap=id)",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-BACK_F3.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VINTERVAL-F1",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 13.050 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=13.522).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.345, tq=9.400, beta=0.294).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-INTERVAL decrypts under R51-D1 family F1 (34 numeric streams (17 x {v, v-1}), 61,471 (st, off) pairs, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 8,360,056 trials. Max pmax14=11.968 (CPU re-decode 11.968, err=0.000001, reg=EN_MODERN, ioc_n=1.1992, min_d32=16, compress_ratio=0.7083): primes_div2_m1 st=946 off=1209 s=-1 rm=1.",
+    "coverage": "8,360,056 trials (100% of R51-D1 F1 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F1 (8,360,056 trials)",
+      "transition_model": "V-INTERVAL (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-INTERVAL_F1.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VINTERVAL-F2",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 13.050 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=13.522).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.345, tq=9.400, beta=0.294).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-INTERVAL decrypts under R51-D1 family F2 (173 word/constant key families (1,333 shift tasks), 61 structural starts, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 325,252 trials. Max pmax14=11.480 (CPU re-decode 11.480, err=0.000001, reg=EN_MODERN, ioc_n=1.1234, min_d32=15, compress_ratio=0.7042): const_7 off=0 st=5375 s=+1 rm=0.",
+    "coverage": "325,252 trials (100% of R51-D1 F2 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F2 (325,252 trials)",
+      "transition_model": "V-INTERVAL (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-INTERVAL_F2.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VINTERVAL-F3",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 13.050 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=13.522).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.345, tq=9.400, beta=0.294).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-INTERVAL decrypts under R51-D1 family F3 (14,096 R49-T1d phrase forms x 4 hashes (md5/sha1/sha256/sha512) x chain x {mod, scale} x 8 sect starts x +/-1) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 1,804,288 trials. Max pmax14=11.634 (CPU re-decode 11.634, err=0.000000, reg=EN_MODERN, ioc_n=1.1992, min_d32=14, compress_ratio=0.7208): sha512_mod \"JOURNEYDEEPWITHINANDYOUW\" st=6527 s=-1.",
+    "coverage": "1,804,288 trials (100% of R51-D1 F3 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F3 (1,804,288 trials)",
+      "transition_model": "V-INTERVAL (bw=16, L=240, sign={-1,+1}, rmap=id)",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-INTERVAL_F3.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VPRODUCT-F1",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 12.426 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=12.893).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.184, tq=8.800, beta=0.290).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PRODUCT decrypts under R51-D1 family F1 (34 numeric streams (17 x {v, v-1}), 61,471 (st, off) pairs, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 8,360,056 trials. Max pmax14=10.772 (CPU re-decode 10.772, err=0.000001, reg=EN_MODERN, ioc_n=1.2346, min_d32=14, compress_ratio=0.7208): digits_pi st=6262 off=6543 s=+1 rm=0.",
+    "coverage": "8,360,056 trials (100% of R51-D1 F1 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F1 (8,360,056 trials)",
+      "transition_model": "V-PRODUCT (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PRODUCT_F1.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VPRODUCT-F2",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 12.426 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=12.893).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.184, tq=8.800, beta=0.290).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PRODUCT decrypts under R51-D1 family F2 (173 word/constant key families (1,333 shift tasks), 61 structural starts, +/-1, {id, atbash}) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 325,252 trials. Max pmax14=10.754 (CPU re-decode 10.754, err=0.000003, reg=EN_MODERN, ioc_n=1.1022, min_d32=13, compress_ratio=0.7208): gp_MABINOGION off=0 st=12469 s=-1 rm=1.",
+    "coverage": "325,252 trials (100% of R51-D1 F2 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F2 (325,252 trials)",
+      "transition_model": "V-PRODUCT (bw=16, L=240, sign={-1,+1}, rmap={id,atbash})",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PRODUCT_F2.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VPRODUCT-F3",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "negative",
+    "threshold_fixed_in_advance": true,
+    "positive_control": "passed",
+    "control_detail": "K1 C3 7/7 QUALIFIED; K2 EN_MODERN/EN_LETTER power_T1e7=1.00 (L=240, bw=16); GPU vs CPU parity 64/64 max|dp|=0.00001, arg_match=1.000.",
+    "threshold": "pmax14 >= 12.426 (K4 bar_T_cons, 2,097,152 matched random-key nulls, alpha=0.05 over 10,489,596 trials/construction; global 5-cons bar_T_all5=12.893).",
+    "null": "2,097,152 matched random-key nulls on real LP2 structural starts (null_max=11.184, tq=8.800, beta=0.290).",
+    "hypothesis": "LP2 ciphertext at structural starts under construction V-PRODUCT decrypts under R51-D1 family F3 (14,096 R49-T1d phrase forms x 4 hashes (md5/sha1/sha256/sha512) x chain x {mod, scale} x 8 sect starts x +/-1) to any of the 14 panel-R51-14 registers.",
+    "result": "0 crossers in 1,804,288 trials. Max pmax14=10.952 (CPU re-decode 10.952, err=0.000002, reg=EN_MODERN, ioc_n=1.2862, min_d32=15, compress_ratio=0.7042): sha256_mod \"GARBAGE\" st=3612 s=-1.",
+    "coverage": "1,804,288 trials (100% of R51-D1 F3 grid, 14 registers simultaneously, L=240).",
+    "not_covered": [
+      "Non-structural/arbitrary mid-page offsets beyond F1/F2 grids",
+      "Word-indexed streams (deferred to Round 57 / C33)",
+      "V-DELETE and V-SILENT (intrinsic power_T1e7=0.00 ceiling at L=240)",
+      "V-TWOLAYER (non-identifiable per C13)",
+      "Plaintext lengths shorter than L=240 or non-panel-R51-14 registers/languages",
+      "Other beam widths beyond bw=16 (though EN_MODERN/EN_LETTER power is already 1.00 at bw=16)"
+    ],
+    "three_conditionals": {
+      "key_space": "R51-D1 F3 (1,804,288 trials)",
+      "transition_model": "V-PRODUCT (bw=16, L=240, sign={-1,+1}, rmap=id)",
+      "adjudicator_register": "panel-R51-14 (14 registers simultaneously)"
+    },
+    "evidence": [
+      "liber-primus/analysis/round58/K3-sweep/shards/V-PRODUCT_F3.json",
+      "liber-primus/analysis/round58/K4-bars/k4_bars.json",
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VDELETE-CEILING",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "parked-with-cause",
+    "hypothesis": "Re-run R51-D1 F1/F2/F3 under hidden-step construction V-DELETE at L=240.",
+    "result": "Not run in K3 per K2 gate (power >= 0.60): K2 measured power_T1e7=0.00 on EN_MODERN/EN_LETTER at bw=64 (null_mean=11.75, bar_T1e7=25.57). Sensitivity check at bw=400 (n=4) gave true_mean=16.42 vs wrong_mean=11.72 (mean_lcs=0.63), 0/4 clearing ~25.6.",
+    "evidence": [
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/K2-power-table/bw400_sensitivity.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  },
+  {
+    "id": "R58-K3-VSILENT-CEILING",
+    "round": 58,
+    "lane": "K3-sweep",
+    "date": "2027-01-02",
+    "status": "parked-with-cause",
+    "hypothesis": "Re-run R51-D1 F1/F2/F3 under hidden-step construction V-SILENT at L=240.",
+    "result": "Not run in K3 per K2 gate (power >= 0.60): K2 measured power_T1e7=0.00 on EN_MODERN/EN_LETTER at bw=64 (null_mean=9.15, bar_T1e7=24.41). Sensitivity check at bw=400 (n=4) gave true_mean=17.18 vs wrong_mean=8.65 (mean_lcs=0.573), 0/4 clearing ~24.4.",
+    "evidence": [
+      "liber-primus/analysis/round58/K2-power-table/power_table.json",
+      "liber-primus/analysis/round58/K2-power-table/bw400_sensitivity.json"
+    ],
+    "prereg_sha256": "114e45071bd97b116f9040e4c028906b52e39fb31af58fb876621e3a06f761a7"
+  }
+]

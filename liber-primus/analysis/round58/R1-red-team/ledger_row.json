@@ -1,0 +1,15 @@
+{
+  "id": "R58-R1-RED-TEAM-AUDIT",
+  "round": 58,
+  "lane": "R1-red-team",
+  "date": "2027-01-02",
+  "status": "audit",
+  "hypothesis": "Verify K1, K2, K3, K4, doublet-law preservation, GPU/CPU parity, and top-1 shard re-decodes.",
+  "result": "NO-ERROR-FOUND on all 8 audited Round 58 claims. 8/8 constructions preserve LP2 doublet law (|z|<=0.37); GPU/CPU parity 320/320 max|dp|=0.00001; K3 15/15 top-1 CPU re-decode max|gpu-cpu|=0.000003.",
+  "evidence": [
+    "liber-primus/analysis/round58/R1-red-team/doublet_audit.json",
+    "liber-primus/analysis/round58/R1-red-team/parity_result.json",
+    "liber-primus/analysis/round58/R1-red-team/k3_top1_cpu_redecode.json"
+  ],
+  "prereg_sha256": "5a21488a21687539a37541fbd824f91cf7bc9820536e9422f138e535dcab152c"
+}

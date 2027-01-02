@@ -1,0 +1,17 @@
+C3 - challenges/examples/c34_unified_decoder.py
+  [PASS] running_key/no_filter/rigid            recovered -4.154  wrong -7.435
+         recovery 100.0%   THEPRIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] running_key/skip_filter/beam           recovered -4.154  wrong -7.217
+         recovery 100.0%   THEPRIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] running_key/rewrite_filter/beam        recovered -4.229  wrong -7.248
+         recovery 98.6%   THEPWIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] derived_sha256_ctr/skip/beam           recovered -4.154  wrong -7.178
+         recovery 100.0%   THEPRIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] seeded_prng/skip/beam                  recovered -4.154  wrong -7.111
+         recovery 100.0%   THEPRIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] rigid_vs_beam/DIAGNOSTIC               recovered -4.154  wrong -6.855
+         recovery 100.0%   THEPRIMESARESACREDANDTHETOTIENTFUNCTIONISSACREDA
+  [PASS] shuffled_plant/NEGATIVE                recovered 0.000  wrong 0.000
+
+7/7 gates passed
+QUALIFIED
