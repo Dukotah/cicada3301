@@ -1,0 +1,26 @@
+{
+  "id": "R52-S1-STATZOO",
+  "round": "52",
+  "lane": "S1",
+  "date": "2027-01-02",
+  "status": "negative",
+  "hypothesis": "At least one of 10 ciphertext-only statistics separates M3L from the coin filter at TPR >= 0.80 and FPR <= 0.05 on N=12,956 sealed plants across letter-wise English, Latin, and Old English.",
+  "result": "No statistic clears 0.80 at 5% FPR. Pure-spacing baseline S1 reproduces R51 (EN AUC 0.683, TPR 0.088; LA 0.064; OE 0.124). Unconditioned S2/S5 reach 0.776/0.736 vs pinned 0.813 coin in EN only via mean-D offset (E[D]=104.0 vs 83.2), collapsing to 0.200/0.208 in LA (E[D]=80.3). Excluding gpos 9877 leaves D=86 unchanged (delta S2=+0.00147).",
+  "threshold": "TPR >= 0.80 at empirical FPR <= 0.05 (Q5 kill < 0.30 on primary 5)",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "coverage": "10 ciphertext-only statistics x 250 sealed streams/class x 3 letter-wise languages (EN, LA, OE) x 2 coin baselines (pinned 0.813, rate-matched 86/12955) + 2 periodic L=5 positive controls (TPR 1.000) + gpos 9877 sensitivity.",
+  "not_covered": "Exact n=86 conditioning (covered in S2-marglik), typesetting glyph-width wrap covariates (S3-covariates), rival constructions F2/Z4/F3/partial-reset (R1-redteam), unshuffled word-order models (Round 54), and T7 autocorrelation (+0.380).",
+  "three_conditionals": {
+    "key_space": "Uniform key mod 29 (ciphertext-only; no key recovery attempted)",
+    "transition_model": "M3L (strict anti-repeat inside true words, cleared at every true word start, shuffled printed lengths) vs coin filter (supp=0.813 pinned and p0=86/12955 rate-matched)",
+    "adjudicator_register": "Letter-wise 22-rune EN/LA/OE corpora (cleaned per SPEC Section 4; panel-R51-14 convention)"
+  },
+  "evidence": [
+    "liber-primus/analysis/round52/S1-statzoo/PREREG.md",
+    "liber-primus/analysis/round52/S1-statzoo/prereg.sha256",
+    "liber-primus/analysis/round52/S1-statzoo/results.json",
+    "liber-primus/analysis/round52/S1-statzoo/RESULTS.md"
+  ],
+  "reproduce": "python3 liber-primus/analysis/round52/S1-statzoo/run_s1.py"
+}

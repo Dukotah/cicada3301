@@ -1,0 +1,26 @@
+{
+  "id": "R52-S2-MARGLIK",
+  "round": "52",
+  "lane": "S2",
+  "date": "2027-01-02",
+  "status": "negative",
+  "hypothesis": "Pure-NumPy exact renewal-gap DP marginal likelihood and C5b-style Gauss-Laguerre alternating marginal likelihood separate M3L from a constant-rate coin at exact n=86 doublets with TPR >= 0.80 at FPR <= 0.05.",
+  "result": "Exact n=86 conditioned renewal marginal likelihood improves AUC over R51 (0.681 -> 0.731-0.751) but reaches only TPR@5%FPR = 0.120 (EN), 0.105 (LA), 0.165 (OE), well below 0.80 and Q5's 0.30 floor. LP2 conditional log-BF is +0.592 (EN, BF=1.81), +0.994 (LA, BF=2.70), +0.691 (OE, BF=2.00). Pure-NumPy C5b alternating detector is blind to micro-scale word-start renewal (AUC 0.512-0.537; LP2 score -1.976). Positive controls both 1.000.",
+  "threshold": "TPR >= 0.80 at empirical FPR <= 0.05 conditioned on exact n=86 doublets",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "coverage": "200 streams/class x 3 letter-wise languages (EN, LA, OE) conditioned at exact n=86 plus unconditioned vs pinned 0.813 and rate-matched coin; pure-NumPy C5b port (50/class); periodic L=5 and 15-cut alternating positive controls (both TPR 1.000).",
+  "not_covered": "Word-length autocorrelation between adjacent words (approximated in S1 S9), non-M3L filter mechanisms (R1-redteam), and T7 autocorrelation.",
+  "three_conditionals": {
+    "key_space": "Uniform key mod 29 (ciphertext-only doublet process)",
+    "transition_model": "Exact i.i.d. word-length renewal thinned by q=1/29 vs homogeneous Bernoulli coin, exact n=86 conditioning",
+    "adjudicator_register": "Letter-wise 22-rune EN/LA/OE corpora (cleaned per SPEC Section 4)"
+  },
+  "evidence": [
+    "liber-primus/analysis/round52/S2-marglik/PREREG.md",
+    "liber-primus/analysis/round52/S2-marglik/prereg.sha256",
+    "liber-primus/analysis/round52/S2-marglik/results.json",
+    "liber-primus/analysis/round52/S2-marglik/RESULTS.md"
+  ],
+  "reproduce": "python3 liber-primus/analysis/round52/S2-marglik/run_s2.py"
+}
