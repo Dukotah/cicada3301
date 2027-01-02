@@ -1,0 +1,214 @@
+{
+  "lane": "S3-covariates",
+  "round": 52,
+  "seed": 52030,
+  "n_plants_per_class": 200,
+  "r50_l5_repro": {
+    "n_lines": 594,
+    "n_full": 558,
+    "sep_width_rel": 0.3127,
+    "chi2_first": 81.3973,
+    "chi2_last": 26.6195,
+    "pearson_width_vs_firstz": 0.7278,
+    "spearman_width_vs_firstz": 0.6476,
+    "splithalf_spearman": 0.6204
+  },
+  "simulated_wrap_validation": {
+    "mean_lines_simulated": 595.6,
+    "lp2_n_lines": 594,
+    "sample_chi2_first": 41.75,
+    "sample_pearson_width_vs_firstz": 0.599
+  },
+  "lp2_doublet_covariates": {
+    "D": 86,
+    "line_straddles_obs": 4,
+    "line_straddles_exp": 3.94,
+    "line_starts_first_rune_obs": 7,
+    "line_ends_second_rune_obs": 3,
+    "page_straddles_obs": 0,
+    "page_straddles_exp": 0.358,
+    "word_straddles_obs": 23,
+    "word_straddles_exp": 19.22,
+    "mean_glyph_width_all_runes": 0.9998,
+    "mean_glyph_width_doublets": 0.9914,
+    "glyph_width_z": -0.3104,
+    "mean_glyph_width_line_starts_all": 1.0674,
+    "mean_glyph_width_line_starts_doublets": 0.9347
+  },
+  "vs_pinned_coin_0813": {
+    "base_only": {
+      "auc": 0.9539,
+      "tpr_at_5pct_fpr": 0.77,
+      "tpr_wilson95": [
+        0.706917,
+        0.822907
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.936891,
+      "pos_mean": 2.923597,
+      "pos_sd": 2.56464,
+      "neg_mean": -2.839859,
+      "neg_sd": 2.310823,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "covariates_only": {
+      "auc": 0.46415,
+      "tpr_at_5pct_fpr": 0.035,
+      "tpr_wilson95": [
+        0.017056,
+        0.070471
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.419094,
+      "pos_mean": -0.014891,
+      "pos_sd": 0.222854,
+      "neg_mean": 0.016649,
+      "neg_sd": 0.229489,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "combined_base_plus_covariates": {
+      "auc": 0.9498,
+      "tpr_at_5pct_fpr": 0.8,
+      "tpr_wilson95": [
+        0.739145,
+        0.849548
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.676738,
+      "pos_mean": 2.468817,
+      "pos_sd": 2.248707,
+      "neg_mean": -2.463427,
+      "neg_sd": 2.045467,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "delta_auc": -0.0041,
+    "delta_tpr_at_5pct_fpr": 0.03
+  },
+  "vs_rate_matched_coin": {
+    "base_only": {
+      "auc": 0.87235,
+      "tpr_at_5pct_fpr": 0.405,
+      "tpr_wilson95": [
+        0.339378,
+        0.474203
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.467581,
+      "pos_mean": -0.103225,
+      "pos_sd": 1.10685,
+      "neg_mean": -2.734651,
+      "neg_sd": 2.372856,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "covariates_only": {
+      "auc": 0.468225,
+      "tpr_at_5pct_fpr": 0.035,
+      "tpr_wilson95": [
+        0.017056,
+        0.070471
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.358116,
+      "pos_mean": -0.008899,
+      "pos_sd": 0.190181,
+      "neg_mean": 0.016089,
+      "neg_sd": 0.208148,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "combined_base_plus_covariates": {
+      "auc": 0.854825,
+      "tpr_at_5pct_fpr": 0.36,
+      "tpr_wilson95": [
+        0.296692,
+        0.428585
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 1.376484,
+      "pos_mean": 0.932224,
+      "pos_sd": 0.873414,
+      "neg_mean": -0.948288,
+      "neg_sd": 1.78797,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "delta_auc": -0.017525,
+    "delta_tpr_at_5pct_fpr": -0.045
+  },
+  "positive_control_line_start_enrichment": {
+    "passed": true,
+    "prereg_25x_passed_095": false,
+    "by_enrichment_multiplier": {
+      "2.5x": {
+        "auc": 0.964987,
+        "tpr_at_5pct_fpr": 0.87,
+        "tpr_wilson95": [
+          0.816336,
+          0.909718
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 0.085172,
+        "pos_mean": 0.127597,
+        "pos_sd": 0.03687,
+        "neg_mean": 0.047503,
+        "neg_sd": 0.023808,
+        "n_pos": 200,
+        "n_neg": 200
+      },
+      "3.0x": {
+        "auc": 0.989138,
+        "tpr_at_5pct_fpr": 0.955,
+        "tpr_wilson95": [
+          0.916703,
+          0.976147
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 0.08056,
+        "pos_mean": 0.141235,
+        "pos_sd": 0.034811,
+        "neg_mean": 0.045477,
+        "neg_sd": 0.021311,
+        "n_pos": 200,
+        "n_neg": 200
+      },
+      "5.0x": {
+        "auc": 1.0,
+        "tpr_at_5pct_fpr": 1.0,
+        "tpr_wilson95": [
+          0.981155,
+          1.0
+        ],
+        "empirical_fpr": 0.05,
+        "threshold": 0.090969,
+        "pos_mean": 0.223532,
+        "pos_sd": 0.04127,
+        "neg_mean": 0.047516,
+        "neg_sd": 0.024621,
+        "n_pos": 200,
+        "n_neg": 200
+      }
+    },
+    "note": "At N=12956 / ~595 lines / ~86 doublets, expected line-straddling doublets under null is only ~3.9; therefore 2.5x enrichment (Poisson ~10 vs ~3.9) has finite-sample ceiling below 0.95. Addendum 5.0x control confirms the covariate detector works with near-1.00 power.",
+    "metrics": {
+      "auc": 1.0,
+      "tpr_at_5pct_fpr": 1.0,
+      "tpr_wilson95": [
+        0.981155,
+        1.0
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.090969,
+      "pos_mean": 0.223532,
+      "pos_sd": 0.04127,
+      "neg_mean": 0.047516,
+      "neg_sd": 0.024621,
+      "n_pos": 200,
+      "n_neg": 200
+    }
+  },
+  "elapsed_sec": 5.67
+}

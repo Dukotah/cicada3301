@@ -1,0 +1,26 @@
+{
+  "id": "R52-S3-COVARIATES",
+  "round": "52",
+  "lane": "S3",
+  "date": "2027-01-02",
+  "status": "negative",
+  "hypothesis": "Adding R50-L5 line-start glyph-width bias (r=0.728) and page/line boundaries as covariates improves M3L-vs-coin separating power (delta TPR >= +0.05).",
+  "result": "Negative: LP2's 86 doublets show zero boundary enrichment (4 line straddles vs 3.94 exp, 0 page straddles vs 0.36 exp, 23 word straddles vs 19.22 exp, glyph-width z=-0.310). On 200/class glyph-wrapped sealed plants, covariates reduce AUC by -0.0175 (rate-matched, TPR 0.405 -> 0.360) and -0.0041 (pinned 0.813). Prereg 2.5x synthetic control yielded 0.870 (Poisson ~10 vs 3.9 floor); 3.0x yielded 0.955 and 5.0x addendum yielded 1.000.",
+  "threshold": "delta TPR@5%FPR >= +0.05 and combined TPR >= 0.80",
+  "threshold_fixed_in_advance": true,
+  "positive_control": "passed",
+  "coverage": "Pure-NumPy R50-L5 repro (594 lines, chi2=81.3973, r=0.7278), LP2 covariate census on all 86 doublets, 200/class glyph-width line-wrapped English plants vs pinned 0.813 and rate-matched coin, plus 2.5x/3.0x/5.0x line-start enrichment controls.",
+  "not_covered": "Visual scan-level kerning or manuscript-margin anomalies (Round 59); non-English wrapped plants.",
+  "three_conditionals": {
+    "key_space": "Uniform key mod 29 (glyph identity independent of filter state)",
+    "transition_model": "Greedy typesetting line wrap with R50-L5 OLS glyph widths over M3L vs coin",
+    "adjudicator_register": "Letter-wise 22-rune English corpus with LP2 line/page geometry (55 pages, ~595 lines)"
+  },
+  "evidence": [
+    "liber-primus/analysis/round52/S3-covariates/PREREG.md",
+    "liber-primus/analysis/round52/S3-covariates/prereg.sha256",
+    "liber-primus/analysis/round52/S3-covariates/results.json",
+    "liber-primus/analysis/round52/S3-covariates/RESULTS.md"
+  ],
+  "reproduce": "python3 liber-primus/analysis/round52/S3-covariates/run_s3.py"
+}

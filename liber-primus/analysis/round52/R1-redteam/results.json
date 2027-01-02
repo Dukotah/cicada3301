@@ -1,0 +1,283 @@
+{
+  "lane": "R1-redteam",
+  "round": 52,
+  "seed": 52099,
+  "n_streams_per_class": 200,
+  "prereg_hash_audit": {
+    "all_match": true,
+    "lanes": {
+      "S1-statzoo": {
+        "recorded": "0cdfffa498386c7715c7cb5e8affce3228d14ac0182353141cdffb7de74f8b54",
+        "actual": "0cdfffa498386c7715c7cb5e8affce3228d14ac0182353141cdffb7de74f8b54",
+        "match": true
+      },
+      "S2-marglik": {
+        "recorded": "6db8b59086dccf4f726e0b2b75578e42a0f8e76b0686e1aaed2c6b29ff060c8e",
+        "actual": "6db8b59086dccf4f726e0b2b75578e42a0f8e76b0686e1aaed2c6b29ff060c8e",
+        "match": true
+      },
+      "S3-covariates": {
+        "recorded": "166d4d2e73c864c412cf2e50e4197773b0a64ceec956ac791b62cc8bcb20edf0",
+        "actual": "166d4d2e73c864c412cf2e50e4197773b0a64ceec956ac791b62cc8bcb20edf0",
+        "match": true
+      },
+      "R1-redteam": {
+        "recorded": "ce6212e79fc1086330732f41e2724d7af6f6c815ecf146689c20bbd30e3d83cb",
+        "actual": "ce6212e79fc1086330732f41e2724d7af6f6c815ecf146689c20bbd30e3d83cb",
+        "match": true
+      }
+    }
+  },
+  "lp2_independent_recheck": {
+    "n_runes": 12956,
+    "n_runes_ok": true,
+    "stream_sha256": "023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585",
+    "sha256_ok": true,
+    "n_words": 2896,
+    "n_words_ok": true,
+    "D": 86,
+    "D_ok": true,
+    "straddling_doublets": 23,
+    "straddling_ok": true,
+    "n_pages": 55,
+    "n_lines": 594,
+    "gpos_9877_excl_D": 86,
+    "gpos_9877_affects_D": false
+  },
+  "gate_isolated_check": {
+    "returncode": 0,
+    "has_scipy_import": false,
+    "has_numba_import": false,
+    "passed": true,
+    "stdout_tail": [
+      "}",
+      "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3314, \"renewal_llr_vs_rate_matched\": -0.3676}",
+      "SELF-TEST PASS (pure Python + NumPy; zero scipy/numba)"
+    ]
+  },
+  "r1_recomputed_m3l_vs_coin": {
+    "uncond_vs_pinned_0813": {
+      "auc": 0.964225,
+      "tpr_at_5pct_fpr": 0.845,
+      "tpr_wilson95": [
+        0.788393,
+        0.888604
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.386394,
+      "pos_mean": 3.072026,
+      "pos_sd": 2.455994,
+      "neg_mean": -2.997092,
+      "neg_sd": 2.28511,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "cond_vs_rate_matched": {
+      "auc": 0.800825,
+      "tpr_at_5pct_fpr": 0.425,
+      "tpr_wilson95": [
+        0.358536,
+        0.494291
+      ],
+      "empirical_fpr": 0.05,
+      "threshold": 0.710109,
+      "pos_mean": 0.406402,
+      "pos_sd": 0.796549,
+      "neg_mean": -0.529049,
+      "neg_sd": 1.279727,
+      "n_pos": 200,
+      "n_neg": 200
+    },
+    "coin_uncond_thr": 0.3864,
+    "coin_cond_thr": 0.7101,
+    "m3l_D_mean": 105.48,
+    "pinned_coin_D_mean": 82.67,
+    "matched_coin_D_mean": 86.74
+  },
+  "rival_attacks": {
+    "F2_strict_del_0187": {
+      "emp_D_mean": 86.46,
+      "emp_D_sd": 8.79,
+      "analytic_approx_D": 83.54,
+      "uncond_fpr_at_coin_thr": 0.15,
+      "cond_fpr_at_coin_thr": 0.05,
+      "m3l_vs_rival_uncond_auc": 0.933975,
+      "m3l_vs_rival_uncond_tpr5": 0.715,
+      "m3l_vs_rival_cond_auc": 0.78785,
+      "m3l_vs_rival_cond_tpr5": 0.435
+    },
+    "F2_strict_del_01925": {
+      "emp_D_mean": 88.17,
+      "emp_D_sd": 8.38,
+      "analytic_approx_D": 85.99,
+      "uncond_fpr_at_coin_thr": 0.175,
+      "cond_fpr_at_coin_thr": 0.045,
+      "m3l_vs_rival_uncond_auc": 0.91945,
+      "m3l_vs_rival_uncond_tpr5": 0.71,
+      "m3l_vs_rival_cond_auc": 0.783975,
+      "m3l_vs_rival_cond_tpr5": 0.475
+    },
+    "Z4_silent_picker_m35": {
+      "emp_D_mean": 78.22,
+      "emp_D_sd": 8.77,
+      "analytic_approx_D": 78.83,
+      "uncond_fpr_at_coin_thr": 0.045,
+      "cond_fpr_at_coin_thr": 0.025,
+      "m3l_vs_rival_uncond_auc": 0.979425,
+      "m3l_vs_rival_uncond_tpr5": 0.895,
+      "m3l_vs_rival_cond_auc": 0.811675,
+      "m3l_vs_rival_cond_tpr5": 0.605
+    },
+    "Z4_silent_picker_m36": {
+      "emp_D_mean": 88.75,
+      "emp_D_sd": 9.74,
+      "analytic_approx_D": 89.34,
+      "uncond_fpr_at_coin_thr": 0.185,
+      "cond_fpr_at_coin_thr": 0.035,
+      "m3l_vs_rival_uncond_auc": 0.910675,
+      "m3l_vs_rival_uncond_tpr5": 0.64,
+      "m3l_vs_rival_cond_auc": 0.804075,
+      "m3l_vs_rival_cond_tpr5": 0.485
+    },
+    "Z4_silent_picker_m37": {
+      "emp_D_mean": 99.53,
+      "emp_D_sd": 10.52,
+      "analytic_approx_D": 99.27,
+      "uncond_fpr_at_coin_thr": 0.515,
+      "cond_fpr_at_coin_thr": 0.13,
+      "m3l_vs_rival_uncond_auc": 0.77415,
+      "m3l_vs_rival_uncond_tpr5": 0.27,
+      "m3l_vs_rival_cond_auc": 0.778075,
+      "m3l_vs_rival_cond_tpr5": 0.255
+    },
+    "F3_twolayer_shift_0187": {
+      "emp_D_mean": 84.29,
+      "emp_D_sd": 9.57,
+      "analytic_approx_D": 83.54,
+      "uncond_fpr_at_coin_thr": 0.105,
+      "cond_fpr_at_coin_thr": 0.02,
+      "m3l_vs_rival_uncond_auc": 0.953475,
+      "m3l_vs_rival_uncond_tpr5": 0.77,
+      "m3l_vs_rival_cond_auc": 0.817325,
+      "m3l_vs_rival_cond_tpr5": 0.49
+    },
+    "M3L_partial_reset_r0861": {
+      "emp_D_mean": 89.53,
+      "emp_D_sd": 10.12,
+      "analytic_approx_D": 90.82,
+      "uncond_fpr_at_coin_thr": 0.38,
+      "cond_fpr_at_coin_thr": 0.175,
+      "m3l_vs_rival_uncond_auc": 0.849125,
+      "m3l_vs_rival_uncond_tpr5": 0.535,
+      "m3l_vs_rival_cond_auc": 0.63335,
+      "m3l_vs_rival_cond_tpr5": 0.235
+    },
+    "M3L_partial_reset_r050": {
+      "emp_D_mean": 52.28,
+      "emp_D_sd": 7.39,
+      "analytic_approx_D": 52.74,
+      "uncond_fpr_at_coin_thr": 0.0,
+      "cond_fpr_at_coin_thr": 0.01,
+      "m3l_vs_rival_uncond_auc": 1.0,
+      "m3l_vs_rival_uncond_tpr5": 1.0,
+      "m3l_vs_rival_cond_auc": 0.800425,
+      "m3l_vs_rival_cond_tpr5": 0.755
+    }
+  },
+  "claims_audit": [
+    {
+      "claim": "PREREG SHA-256 hashes match on-disk PREREG.md for all 4 lanes",
+      "verdict": "NO-ERROR-FOUND",
+      "detail": {
+        "S1-statzoo": {
+          "recorded": "0cdfffa498386c7715c7cb5e8affce3228d14ac0182353141cdffb7de74f8b54",
+          "actual": "0cdfffa498386c7715c7cb5e8affce3228d14ac0182353141cdffb7de74f8b54",
+          "match": true
+        },
+        "S2-marglik": {
+          "recorded": "6db8b59086dccf4f726e0b2b75578e42a0f8e76b0686e1aaed2c6b29ff060c8e",
+          "actual": "6db8b59086dccf4f726e0b2b75578e42a0f8e76b0686e1aaed2c6b29ff060c8e",
+          "match": true
+        },
+        "S3-covariates": {
+          "recorded": "166d4d2e73c864c412cf2e50e4197773b0a64ceec956ac791b62cc8bcb20edf0",
+          "actual": "166d4d2e73c864c412cf2e50e4197773b0a64ceec956ac791b62cc8bcb20edf0",
+          "match": true
+        },
+        "R1-redteam": {
+          "recorded": "ce6212e79fc1086330732f41e2724d7af6f6c815ecf146689c20bbd30e3d83cb",
+          "actual": "ce6212e79fc1086330732f41e2724d7af6f6c815ecf146689c20bbd30e3d83cb",
+          "match": true
+        }
+      }
+    },
+    {
+      "claim": "LP2 canonical anchors (N=12956, W=2896, D=86, 23 straddles, SHA-256, 55 pages, 594 lines)",
+      "verdict": "NO-ERROR-FOUND",
+      "detail": {
+        "n_runes": 12956,
+        "n_runes_ok": true,
+        "stream_sha256": "023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585",
+        "sha256_ok": true,
+        "n_words": 2896,
+        "n_words_ok": true,
+        "D": 86,
+        "D_ok": true,
+        "straddling_doublets": 23,
+        "straddling_ok": true,
+        "n_pages": 55,
+        "n_lines": 594,
+        "gpos_9877_excl_D": 86,
+        "gpos_9877_affects_D": false
+      }
+    },
+    {
+      "claim": "Standalone gate.py runs under python3 -I --self-test with zero scipy/numba",
+      "verdict": "NO-ERROR-FOUND",
+      "detail": {
+        "returncode": 0,
+        "has_scipy_import": false,
+        "has_numba_import": false,
+        "passed": true,
+        "stdout_tail": [
+          "}",
+          "LP2: {\"n_runes\": 12956, \"doublets\": 86, \"stream_sha256\": \"023312066df471005264b9cbe7997cb77d2a9a6a2dc9b3316d22674023af1585\", \"renewal_llr_vs_pinned_0813\": -0.3314, \"renewal_llr_vs_rate_matched\": -0.3676}",
+          "SELF-TEST PASS (pure Python + NumPy; zero scipy/numba)"
+        ]
+      }
+    },
+    {
+      "claim": "S1 unconditioned S2_gap_renewal_llr / S5_dw_count vs rate-matched coin isolates spacing from mean D",
+      "verdict": "FOUND-ERROR",
+      "detail": "S1 English vs rate-matched coin still shows S2 TPR=0.444 while Latin flips to TPR=0.024 because corpus mean word lengths differ from LP2 (EN E[D]=104.0, LA E[D]=80.3 vs coin 86.0). Unconditioned S2/S5 detect mean-D offset, NOT pure spatial renewal structure; S2-marglik exact n=86 conditioning removes this confounder (EN cond n=86 TPR=0.120)."
+    },
+    {
+      "claim": "Rival resistance: unconditioned M3L-vs-coin 0.813 score fails against Z4(m=37) and partial-reset M3L (r=0.861)",
+      "verdict": "FOUND-ERROR",
+      "detail": "Under unconditioned coin-0.813 threshold, Z4(m=37) triggers FPR=0.515 (analytic D=99.27) and M3L partial-reset r=0.861 triggers FPR=0.380; under D-conditioned renewal LLR, M3L vs F2/Z4/F3 stays near chance."
+    },
+    {
+      "claim": "S2-marglik pure-NumPy Gauss-Laguerre quadrature & exact n=86 conditioned renewal DP are mathematically sound",
+      "verdict": "NO-ERROR-FOUND",
+      "detail": {
+        "laguerre_rel_err": 5.075305255429287e-16,
+        "s2_ctrl_passed": true,
+        "r1_recomp_en_uncond_pin_auc": 0.964225,
+        "r1_recomp_en_cond_auc": 0.800825
+      }
+    },
+    {
+      "claim": "S3-covariates R50-L5 repro and line/page/glyph-width delta-power claim",
+      "verdict": "NO-ERROR-FOUND",
+      "detail": {
+        "r50_l5_chi2_first": 81.3973,
+        "r50_l5_pearson_r": 0.7278,
+        "delta_auc_rate_matched": -0.017525,
+        "delta_tpr_rate_matched": -0.045
+      }
+    }
+  ],
+  "n_found_error": 2,
+  "n_no_error_found": 5,
+  "elapsed_sec": 2.25
+}
